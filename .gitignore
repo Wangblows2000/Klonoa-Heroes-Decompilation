@@ -1,0 +1,6 @@
+build/
+*.gba
+*.elf
+tools/agbcc/
+__pycache__/
+assets/

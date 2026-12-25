@@ -1,0 +1,96 @@
+#include "global.h"
+
+INCLUDE_ASM("asm/nonmatchings/entity/entity_83", sub_0801CD28);
+
+INCLUDE_ASM("asm/nonmatchings/entity/entity_83", sub_0801CD78);
+
+void *sub_0801CE2C(u8 *arg0, s32 arg1) {
+    s32 temp_r0;
+
+    temp_r0 = sub_08024648(0x83, 0);
+    if (temp_r0 == 0) {
+        return NULL;
+    }
+    M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
+    M2C_FIELD(temp_r0, void (**)(s32, void *, s32), 0x40) = sub_0801CD78;
+    sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x81);
+    sub_080346B0((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
+    sub_08034680((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
+    sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) (s8) M2C_FIELD(temp_r0, u8 *, 0x2F), 4);
+    sub_080410D0((void *) temp_r0, 0x10, 0x10);
+    M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(temp_r0, s32 *, 0x10) = 0;
+    M2C_FIELD(temp_r0, s32 *, 0x14) = 0x800;
+    M2C_FIELD(temp_r0, s32 *, 0x18) = 0;
+    M2C_FIELD(temp_r0, s32 *, 0x44) = 0x1E;
+    M2C_FIELD(temp_r0, s32 *, 0x48) = arg1;
+    M2C_FIELD(temp_r0, s8 *, 2) = 1;
+    sub_08065D44(0xFE);
+    if (sub_08025044() != 0) {
+        sub_08024164((void *) temp_r0, 0x96);
+    }
+    return (void *) temp_r0;
+}
+
+void Entity83_State1(u8 *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) - 1;
+    M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
+    if (temp_r0 <= 0) {
+        M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    }
+}
+
+INCLUDE_ASM("asm/nonmatchings/entity/entity_83", Entity83_State2);
+
+void Entity83_State3(void) {
+
+}
+
+void Entity83_State4(u8 *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) - 1;
+    M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
+    if (temp_r0 <= 0) {
+        M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    }
+}
+
+void Entity83_State5(u8 *arg0) {
+    sub_080526B4(M2C_FIELD(arg0, s32 *, 0x38));
+    sub_080344B0(M2C_FIELD(arg0, u32 *, 0x34));
+    sub_08052FE0((s32) arg0);
+}
+
+s32 sub_0801CFC4(u8 *arg0, u8 *arg1)
+{
+  s32 temp_r5;
+  s32 temp_r0;
+  s32 temp_r2;
+  u8 temp_r0_2;
+  u8 *temp_r1;
+  temp_r2 = (M2C_FIELD(arg1, s32 *, 4) - M2C_FIELD(arg0, s32 *, 4)) >> 8;
+  temp_r0 = (M2C_FIELD(arg1, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0xC)) >> 8;
+  if (((temp_r2 * temp_r2) + (temp_r0 * temp_r0)) <= 0x3FF)
+  {
+    temp_r1 = M2C_FIELD(arg0, void **, 0x38);
+    temp_r5 = M2C_FIELD(temp_r1 + 0x10, s16 *, 0xa);
+    M2C_FIELD(temp_r1, s16 *, 0x1A) = M2C_FIELD(M2C_FIELD(arg1, void **, 0x38), s16 *, 0x1A);
+    temp_r0_2 = M2C_FIELD(sub_0804E0D0(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 3, 0), u8 *, 1);
+    if ((temp_r0_2 == 0x76) || (temp_r0_2 == 0x89))
+    {
+      return 1;
+    }
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s16 *, 0x1A) = temp_r5;
+    goto block_5;
+  }
+  block_5:
+  return 0;
+
+}
+
+INCLUDE_ASM("asm/nonmatchings/entity/entity_83", Entity83_Update);
