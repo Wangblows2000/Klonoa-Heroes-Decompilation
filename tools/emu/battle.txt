@@ -1,0 +1,75 @@
+300 0
+8 8
+100 0
+8 8
+100 0
+8 8
+100 0
+100 0
+8 1
+140 0
+8 1
+140 0
+200 0 shot_000.ppm
+30 40
+150 0 shot_001.ppm
+8 1
+250 0 shot_002.ppm
+8 8
+200 0 shot_003.ppm
+45 40 shot_004.ppm
+6 1 shot_005.ppm
+20 0
+6 1
+20 0 shot_006.ppm
+8 2
+12 0 shot_007.ppm
+45 10 shot_008.ppm
+6 1 shot_009.ppm
+20 0
+6 1
+20 0 shot_010.ppm
+8 2
+12 0 shot_011.ppm
+45 40 shot_012.ppm
+6 1 shot_013.ppm
+20 0
+6 1
+20 0 shot_014.ppm
+8 2
+12 0 shot_015.ppm
+45 20 shot_016.ppm
+6 1 shot_017.ppm
+20 0
+6 1
+20 0 shot_018.ppm
+8 2
+12 0 shot_019.ppm
+45 40 shot_020.ppm
+6 1 shot_021.ppm
+20 0
+6 1
+20 0 shot_022.ppm
+8 2
+12 0 shot_023.ppm
+45 10 shot_024.ppm
+6 1 shot_025.ppm
+20 0
+6 1
+20 0 shot_026.ppm
+8 2
+12 0 shot_027.ppm
+45 40 shot_028.ppm
+6 1 shot_029.ppm
+20 0
+6 1
+20 0 shot_030.ppm
+8 2
+12 0 shot_031.ppm
+45 40 shot_032.ppm
+6 1 shot_033.ppm
+20 0
+6 1
+20 0 shot_034.ppm
+8 2
+12 0 shot_035.ppm
