@@ -12,20 +12,20 @@ void Entity6D_State1(struct Entity *self)
     self->state = (u8) (self->state + 1);
     self->callback = 0;
   }
-  M2C_FIELD(self, s32 *, 0x44) = (s32) (M2C_FIELD(self, s32 *, 0x44) - 1);
+  ENTITY_DATA(self, Entity6DData)->unk_00 = (s32) (ENTITY_DATA(self, Entity6DData)->unk_00 - 1);
 }
 
 void Entity6D_State2(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity6DData)->unk_00 - 1;
+  ENTITY_DATA(self, Entity6DData)->unk_00 = temp_r0;
   if (temp_r0 == 0)
   {
     self->posX = (s32) self->velX;
     self->posY = (s32) self->velY;
     self->posZ = (s32) self->velZ;
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+    self->callback = sub_08024A98;
     self->state = (u8) (self->state + 1);
   }
 }

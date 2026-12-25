@@ -53,8 +53,8 @@ void *sub_0801CE2C(u8 *arg0, struct Entity *arg1)
 void Entity83_State1(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity83Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity83Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = (u8) (self->state + 1);
@@ -70,8 +70,8 @@ void Entity83_State3(struct Entity *None)
 void Entity83_State4(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity83Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity83Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = (u8) (self->state + 1);

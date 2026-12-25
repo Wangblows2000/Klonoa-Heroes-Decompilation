@@ -104,7 +104,13 @@ void sub_0804A6E4(s32 arg0)
 
 extern void (*const gUnk_082521C4_04A6F8[])(void *) __asm__("gUnk_082521C4");
 
-void sub_0804A6F8(u8 *a) { if (sub_08049AC4(a) >= 0) gUnk_082521C4_04A6F8[a[3]](a); }
+void sub_0804A6F8(u8 *a)
+{
+  if (sub_08049AC4(a) >= 0)
+  {
+    gUnk_082521C4_04A6F8[a[3]](a);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804A588", sub_0804A720);
 
@@ -204,7 +210,10 @@ void sub_0804A90C(s32 arg0)
 
 extern void (*const gUnk_082521DC_04A920[])(void *) __asm__("gUnk_082521DC");
 
-void sub_0804A920(u8 *arg0) { gUnk_082521DC_04A920[arg0[3]](arg0); }
+void sub_0804A920(u8 *arg0)
+{
+  gUnk_082521DC_04A920[arg0[3]](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804A588", sub_0804A938);
 
@@ -223,7 +232,10 @@ void sub_0804AA18(s32 arg0)
 
 extern void (*const gUnk_082521F4_04AA24[])(void *) __asm__("gUnk_082521F4");
 
-void sub_0804AA24(u8 *arg0) { gUnk_082521F4_04AA24[arg0[3]](arg0); }
+void sub_0804AA24(u8 *arg0)
+{
+  gUnk_082521F4_04AA24[arg0[3]](arg0);
+}
 
 void sub_0804AA3C(void)
 {
@@ -231,7 +243,11 @@ void sub_0804AA3C(void)
 
 extern s32 (*const gUnk_082521FC_04AA40[])(void *, s32, s32, s32) __asm__("gUnk_082521FC");
 
-s32 sub_0804AA40(void *a, s32 b, s32 c, s32 d) { u8 *p = M2C_FIELD(M2C_FIELD(a, void **, 0x38), u8 **, 4); return gUnk_082521FC_04AA40[*p](a, b, c, d); }
+s32 sub_0804AA40(void *a, s32 b, s32 c, s32 d)
+{
+  u8 *p = M2C_FIELD(M2C_FIELD(a, void **, 0x38), u8 **, 4);
+  return gUnk_082521FC_04AA40[*p](a, b, c, d);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804A588", sub_0804AA60);
 
@@ -274,9 +290,25 @@ void sub_0804B110(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
 }
 
-void sub_0804B11C(struct E_04B11C *a) { u16 v = a->n >> 2; sub_080550D8(0x4000052, (v << 8) | (16 - v)); if (!a->n--) { a->n = 120; a->st++; } }
+void sub_0804B11C(struct E_04B11C *a)
+{
+  u16 v = a->n >> 2;
+  sub_080550D8(0x4000052, (v << 8) | (16 - v));
+  if (!(a->n--))
+  {
+    a->n = 120;
+    a->st++;
+  }
+}
 
-void sub_0804B158(struct E_04B158 *a) { if (!a->n--) { a->n = 48; a->st++; } }
+void sub_0804B158(struct E_04B158 *a)
+{
+  if (!(a->n--))
+  {
+    a->n = 48;
+    a->st++;
+  }
+}
 
 void sub_0804B178(void)
 {
@@ -365,7 +397,14 @@ void sub_0804B2B8(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
 }
 
-void sub_0804B2C4(struct E_04B2C4 *a) { if (!a->n--) { a->st++; sub_0804B178(); } }
+void sub_0804B2C4(struct E_04B2C4 *a)
+{
+  if (!(a->n--))
+  {
+    a->st++;
+    sub_0804B178();
+  }
+}
 
 void sub_0804B2E4(void)
 {
@@ -443,11 +482,81 @@ void sub_0804B754(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 3) = (u8) (M2C_FIELD(arg0, u8 *, 3) + 1);
 }
 
-void sub_0804B78C(void) { u8 *g = ((u8 *) &gUnk_03003670); if (g[0x16B] == 0) { if (M2C_FIELD(g, s8 *, 0x106) == 0) sub_0804EDD0(0x800006FF, 3); else sub_0804EDD0(4, 3); } else if (g[0x16B] == 7) sub_0804EDD0(0x8000045D, 1); else if (g[0x16B] == 3) sub_0804EDD0(0x8000045F, 1); else if (g[0x16B] == 5) sub_0804EDD0(0x8000047D, 1); }
+void sub_0804B78C(void)
+{
+  u8 *g = (u8 *) (&gUnk_03003670);
+  if (g[0x16B] == 0)
+  {
+    if (M2C_FIELD(g, s8 *, 0x106) == 0)
+    {
+      sub_0804EDD0(0x800006FF, 3);
+    }
+    else
+    {
+      sub_0804EDD0(4, 3);
+    }
+  }
+  else
+  {
+    if (g[0x16B] == 7)
+    {
+      sub_0804EDD0(0x8000045D, 1);
+    }
+    else
+    {
+      if (g[0x16B] == 3)
+      {
+        sub_0804EDD0(0x8000045F, 1);
+      }
+      else
+      {
+        if (g[0x16B] == 5)
+        {
+          sub_0804EDD0(0x8000047D, 1);
+        }
+      }
+    }
+  }
+}
 
 struct S_04B7F8 { u8 f[8]; volatile u16 a[4]; };
 
-void sub_0804B7F8(u8 *a) { if ((*(struct S_04B7F8 *) &gUnk_03005F60).a[1] & 1) { switch (M2C_FIELD(a, s32 *, 0x44)) { case 0: default: { u8 z = 0; a[2] = 3; a[3] = z; } m4aSongNumStart(0x26F); break; case 1: a[3] = 2; m4aSongNumStart(0x79); break; case 2: a[3] = 6; m4aSongNumStart(0x79); break; case 3: a[3] = 4; m4aSongNumStart(0x79); break; } } }
+void sub_0804B7F8(u8 *a)
+{
+  if ((*((struct S_04B7F8 *) (&gUnk_03005F60))).a[1] & 1)
+  {
+    switch (M2C_FIELD(a, s32 *, 0x44))
+    {
+      case 0:
+
+      default:
+      {
+        u8 z = 0;
+        a[2] = 3;
+        a[3] = z;
+      }
+        m4aSongNumStart(0x26F);
+        break;
+
+      case 1:
+        a[3] = 2;
+        m4aSongNumStart(0x79);
+        break;
+
+      case 2:
+        a[3] = 6;
+        m4aSongNumStart(0x79);
+        break;
+
+      case 3:
+        a[3] = 4;
+        m4aSongNumStart(0x79);
+        break;
+
+    }
+
+  }
+}
 
 struct S_04B854 { u8 f[8]; volatile u16 a[4]; };
 

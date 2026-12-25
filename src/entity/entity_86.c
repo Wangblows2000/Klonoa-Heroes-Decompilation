@@ -79,8 +79,8 @@ void Entity86_State1(struct Entity *self)
   {
     if (4 & gUnk_020316C0.unk_07)
     {
-      M2C_FIELD(self, void (**)(s32), 0x3C) = sub_08003798;
-      M2C_FIELD(self, s32 *, 0x4C) = 0x3C;
+      self->callback = sub_08003798;
+      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
     }
@@ -89,8 +89,8 @@ void Entity86_State1(struct Entity *self)
   {
     if (8 & gUnk_020316C0.unk_07)
     {
-      M2C_FIELD(self, void (**)(s32), 0x3C) = sub_08003798;
-      M2C_FIELD(self, s32 *, 0x4C) = 0x3C;
+      self->callback = sub_08003798;
+      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
     }
@@ -101,8 +101,8 @@ void Entity86_State2(struct Entity *self)
 {
   s32 temp_r0;
   sub_08003800(self);
-  temp_r0 = M2C_FIELD(self, s32 *, 0x4C) - 1;
-  M2C_FIELD(self, s32 *, 0x4C) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
+  ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
   if (temp_r0 <= 0)
   {
     M2C_FIELD(self, void (**)(s32, s32, s32), 0x40) = sub_080037EC;
@@ -126,10 +126,10 @@ void Entity86_State4(struct Entity *self)
 {
   u8 *var_r4;
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x4C);
+  temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08;
   if (temp_r0 > 0)
   {
-    M2C_FIELD(self, s32 *, 0x4C) = (s32) (temp_r0 - 1);
+    ENTITY_DATA(self, Entity86Data)->unk_08 = (s32) (temp_r0 - 1);
     if (((s32) self->posY) <= 0x800)
     {
       self->posY = 0x800;
@@ -145,13 +145,13 @@ void Entity86_State4(struct Entity *self)
     {
       sub_0800436C(((u8 *) self) + 4, (s32) ((s8) ((u8) self->direction)));
       sub_080345F0(self->sprite);
-      M2C_FIELD(self, s32 *, 0x4C) = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 5;
       m4aSongNumStart(0xD4);
     }
     else
     {
-      M2C_FIELD(self, s32 *, 0x4C) = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 5;
     }
   }
@@ -169,7 +169,7 @@ INCLUDE_ASM("asm/nonmatchings/entity/entity_86", Entity86_State6);
 void Entity86_State7(struct Entity *self)
 {
   self->direction = 0U;
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08003710;
+  self->callback = sub_08003710;
   M2C_FIELD(self, void (**)(), 0x40) = sub_08024D80;
   if (self->type == 0x86)
   {
@@ -191,8 +191,8 @@ void Entity86_State8(struct Entity *self)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  M2C_FIELD(self, s32 *, 0x4C) = 0;
-  M2C_FIELD(self, void (**)(), 0x3C) = sub_080037C4;
+  ENTITY_DATA(self, Entity86Data)->unk_08 = 0;
+  self->callback = sub_080037C4;
   self->state = 9;
   var_r4 = gUnk_0203170C;
   do
@@ -261,8 +261,8 @@ void Entity86_State5(struct Entity *self)
   if (sub_08034824(self->sprite) != 0)
   {
     sub_080345E4(self->sprite);
-    temp_r0 = M2C_FIELD(self, s32 *, 0x4C) - 1;
-    M2C_FIELD(self, s32 *, 0x4C) = temp_r0;
+    temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
+    ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
     if (temp_r0 <= 0)
     {
       gUnk_020316C0.unk_48 = 1;

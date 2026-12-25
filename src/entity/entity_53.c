@@ -16,7 +16,7 @@ void Entity53_Update(struct Entity *self)
   {
     if (((((u32) sub_08006ED4(self->posX, self->posZ)) > 1) && (self->posY <= 0x7FF)) || (self->posY < 0))
     {
-      sub_080410D0(self, (s16) (M2C_FIELD(self, s32 *, 0x48) >> 4), 32);
+      sub_080410D0(self, (s16) (ENTITY_DATA(self, Entity53Data)->unk_04 >> 4), 32);
       sub_08024218(self, 1, 0);
     }
     else
@@ -25,7 +25,7 @@ void Entity53_Update(struct Entity *self)
     }
   }
   sub_08024B10(self, 0xB9);
-  sub_08007B04(((u8 *) self) + 4, M2C_FIELD(self, s32 *, 0x48));
+  sub_08007B04(((u8 *) self) + 4, ENTITY_DATA(self, Entity53Data)->unk_04);
   sub_0800E58C(self);
   return;
   move:

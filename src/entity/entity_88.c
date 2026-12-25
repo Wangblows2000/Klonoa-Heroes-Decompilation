@@ -61,8 +61,8 @@ void Entity88_State1(struct Entity *self)
 {
   if (sub_08006ED4(self->posX, self->posZ) != 0)
   {
-    M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) | 0x8000);
-    M2C_FIELD(self, s32 *, 0x44) = 0x78;
+    ENTITY_DATA(self, Entity88Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity88Data)->unk_04 | 0x8000);
+    ENTITY_DATA(self, Entity88Data)->unk_00 = 0x78;
     self->velZ = 0;
     self->velY = 0;
     self->velX = 0;
@@ -73,8 +73,8 @@ void Entity88_State1(struct Entity *self)
 void Entity88_State2(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity88Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity88Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = (u8) (self->state + 1);
@@ -92,9 +92,9 @@ extern void (*const gUnk_08250160_004468[])(void * arg0) __asm__("gUnk_08250160"
 
 void Entity88_Update(struct Entity *self)
 {
-  if ((!(M2C_FIELD(self, s32 *, 0x48) & 0x8000)) && sub_08024218(self, 1, 0))
+  if ((!(ENTITY_DATA(self, Entity88Data)->unk_04 & 0x8000)) && sub_08024218(self, 1, 0))
   {
-    M2C_FIELD(self, s32 *, 0x48) |= 0x8000;
+    ENTITY_DATA(self, Entity88Data)->unk_04 |= 0x8000;
   }
   gUnk_08250160_004468[((u8 *) self)[2]](self);
   if (((u8 *) self)[0])

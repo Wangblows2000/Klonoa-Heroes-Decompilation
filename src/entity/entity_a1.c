@@ -34,12 +34,12 @@ void EntityA1_Update(struct Entity *self)
   s32 temp_r4;
   s32 var_r1;
   u8 *temp_r6;
-  temp_r6 = M2C_FIELD(self, void **, 0x44);
-  temp_r0 = M2C_FIELD(self, s32 *, 0x48);
+  temp_r6 = ENTITY_DATA(self, EntityA1Data)->unk_00;
+  temp_r0 = ENTITY_DATA(self, EntityA1Data)->unk_04;
   if (temp_r0 > 0)
   {
     temp_r4 = temp_r0 - 1;
-    M2C_FIELD(self, s32 *, 0x48) = temp_r4;
+    ENTITY_DATA(self, EntityA1Data)->unk_04 = temp_r4;
     var_r1 = temp_r4 / 10;
     if (var_r1 > 3)
     {

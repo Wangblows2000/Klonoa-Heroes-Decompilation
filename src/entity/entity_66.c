@@ -36,7 +36,7 @@ void Entity66_Update(struct Entity *self)
   s32 temp_r0;
   u8 temp_r1;
   u8 *temp_r5;
-  temp_r5 = M2C_FIELD(self, void **, 0x48);
+  temp_r5 = ENTITY_DATA(self, Entity66Data)->unk_04;
   if (sub_08034824(self->sprite) != 0)
   {
     self->substate = 0U;
@@ -56,17 +56,17 @@ void Entity66_Update(struct Entity *self)
       self->posY = (s32) temp_r1;
       self->posZ = (s32) M2C_FIELD(temp_r5, s32 *, 0xC);
     }
-    if (M2C_FIELD(self, s32 *, 0x44) == M2C_FIELD(self, s32 *, 0x4C))
+    if (ENTITY_DATA(self, Entity66Data)->unk_00 == ENTITY_DATA(self, Entity66Data)->unk_08)
     {
-      sub_080241F0(temp_r5, M2C_FIELD(self, s32 *, 0x50));
+      sub_080241F0(temp_r5, ENTITY_DATA(self, Entity66Data)->unk_0C);
     }
   }
   else
   {
-    M2C_FIELD(self, s32 *, 0x44) = 0;
+    ENTITY_DATA(self, Entity66Data)->unk_00 = 0;
   }
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity66Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity66Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     sub_08024200(temp_r5);

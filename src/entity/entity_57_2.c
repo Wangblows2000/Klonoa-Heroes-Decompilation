@@ -112,11 +112,11 @@ void Entity57_State2_Sub8(struct Entity *self, struct Entity57Data *data)
   {
     if (M2C_FIELD(self, s32 *, 0x44) & 2)
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+      self->callback = 0;
     }
     else
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+      self->callback = sub_08024A98;
     }
   }
 }

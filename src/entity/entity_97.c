@@ -45,10 +45,10 @@ void Entity97_State1(struct Entity *self)
   s32 temp_r1;
   s32 temp_r2_2;
   u8 *temp_r3;
-  temp_r3 = M2C_FIELD(self, void **, 0x44);
-  M2C_FIELD(self, s32 *, 0x50) += 0x10;
-  temp_r1 = M2C_FIELD(self, s32 *, 0x4C) + self->velY;
-  M2C_FIELD(self, s32 *, 0x4C) = temp_r1;
+  temp_r3 = ENTITY_DATA(self, Entity97Data)->unk_00;
+  ENTITY_DATA(self, Entity97Data)->unk_0C += 0x10;
+  temp_r1 = ENTITY_DATA(self, Entity97Data)->unk_08 + self->velY;
+  ENTITY_DATA(self, Entity97Data)->unk_08 = temp_r1;
   temp_r2_2 = self->velY + self->accelY;
   self->velY = temp_r2_2;
   if (temp_r1 <= 0x1000)
@@ -56,19 +56,19 @@ void Entity97_State1(struct Entity *self)
     if (temp_r2_2 < 0)
     {
       sub_08024E68(temp_r3);
-      M2C_FIELD(self, s32 *, 0x50) = 0x100;
+      ENTITY_DATA(self, Entity97Data)->unk_0C = 0x100;
       self->state = 2;
       return;
     }
   }
-  M2C_FIELD(temp_r3, s32 *, 8) = (s32) M2C_FIELD(self, s32 *, 0x4C);
+  M2C_FIELD(temp_r3, s32 *, 8) = (s32) ENTITY_DATA(self, Entity97Data)->unk_08;
 }
 
 void Entity97_State2(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x50) - 0x10;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity97Data)->unk_0C - 0x10;
+  ENTITY_DATA(self, Entity97Data)->unk_0C = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = 3;
@@ -77,4 +77,7 @@ void Entity97_State2(struct Entity *self)
 
 extern void (*const gUnk_0824FFE8_000A70[])(u8 *arg0) __asm__("gUnk_0824FFE8");
 
-void Entity97_Update(u8 *arg0) { gUnk_0824FFE8_000A70[arg0[2]](arg0); }
+void Entity97_Update(struct Entity *self)
+{
+  gUnk_0824FFE8_000A70[((u8 *) self)[2]](self);
+}

@@ -67,11 +67,11 @@ void *sub_080007D0(u8 *arg0)
 void Entity8B_State1(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x50) + 0x10;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity8BData)->unk_0C + 0x10;
+  ENTITY_DATA(self, Entity8BData)->unk_0C = temp_r0;
   if (temp_r0 > 0xFF)
   {
-    M2C_FIELD(self, s32 *, 0x50) = 0x100;
+    ENTITY_DATA(self, Entity8BData)->unk_0C = 0x100;
     self->state = 2;
   }
 }
@@ -114,11 +114,11 @@ void Entity8B_State3(struct Entity *self)
   s32 v1;
   s32 v0;
   u8 *temp_r4;
-  temp_r4 = M2C_FIELD(self, void **, 0x44);
-  M2C_FIELD(self, s32 *, 0x50) = (s32) (M2C_FIELD(self, s32 *, 0x50) - 0x10);
-  M2C_FIELD(self, s32 *, 0x4C) = M2C_FIELD(self, s32 *, 0x4C) + self->velY;
+  temp_r4 = ENTITY_DATA(self, Entity8BData)->unk_00;
+  ENTITY_DATA(self, Entity8BData)->unk_0C = (s32) (ENTITY_DATA(self, Entity8BData)->unk_0C - 0x10);
+  ENTITY_DATA(self, Entity8BData)->unk_08 = ENTITY_DATA(self, Entity8BData)->unk_08 + self->velY;
   self->velY = (s32) (self->velY + self->accelY);
-  if (0 >= M2C_FIELD(self, s32 *, 0x4C))
+  if (0 >= ENTITY_DATA(self, Entity8BData)->unk_08)
   {
     M2C_FIELD(temp_r4, s32 *, 8) = 0;
     v0 = 0x80;
@@ -127,7 +127,7 @@ void Entity8B_State3(struct Entity *self)
     self->state = 4;
     return;
   }
-  M2C_FIELD(temp_r4, s32 *, 8) = M2C_FIELD(self, s32 *, 0x4C);
+  M2C_FIELD(temp_r4, s32 *, 8) = ENTITY_DATA(self, Entity8BData)->unk_08;
 }
 
 void Entity8B_State4(struct Entity *self)
@@ -138,4 +138,7 @@ void Entity8B_State4(struct Entity *self)
 
 extern void (*const gUnk_0824FFD4_000928[])(u8 *arg0) __asm__("gUnk_0824FFD4");
 
-void Entity8B_Update(u8 *arg0) { gUnk_0824FFD4_000928[arg0[2]](arg0); }
+void Entity8B_Update(struct Entity *self)
+{
+  gUnk_0824FFD4_000928[((u8 *) self)[2]](self);
+}

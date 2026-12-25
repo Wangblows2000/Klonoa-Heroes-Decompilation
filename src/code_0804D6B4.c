@@ -8,7 +8,10 @@ void sub_0804D770(void)
 
 extern void (*const gUnk_082526C0_04D774[])(void *) __asm__("gUnk_082526C0");
 
-void sub_0804D774(u8 *arg0) { gUnk_082526C0_04D774[arg0[1]](arg0); }
+void sub_0804D774(u8 *arg0)
+{
+  gUnk_082526C0_04D774[arg0[1]](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804D78C);
 
@@ -68,7 +71,39 @@ INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E124);
 
 INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E1C8);
 
-void *sub_0804E258(void *a, s32 b, s32 c, s32 d) { u32 k = M2C_FIELD(M2C_FIELD(M2C_FIELD(a, void **, 0x38), void **, 4), u16 *, 26); u8 *r = 0; switch (k) { case 0: default: break; case 1: r = sub_0804E124(a, c, (u32 *)d); break; case 2: case 3: r = sub_0804E1C8(a, c, (u32 *)d); break;  } if (r) { if (M2C_FIELD(r, u32 *, 0x30) & 0x80400000) return 0; sub_0804DE6C(a, r, b & 3); } return r; }
+void *sub_0804E258(void *a, s32 b, s32 c, s32 d)
+{
+  u32 k = M2C_FIELD(M2C_FIELD(M2C_FIELD(a, void **, 0x38), void **, 4), u16 *, 26);
+  u8 *r = 0;
+  switch (k)
+  {
+    case 0:
+
+    default:
+      break;
+
+    case 1:
+      r = sub_0804E124(a, c, (u32 *) d);
+      break;
+
+    case 2:
+
+    case 3:
+      r = sub_0804E1C8(a, c, (u32 *) d);
+      break;
+
+  }
+
+  if (r)
+  {
+    if (M2C_FIELD(r, u32 *, 0x30) & 0x80400000)
+    {
+      return 0;
+    }
+    sub_0804DE6C(a, r, b & 3);
+  }
+  return r;
+}
 
 void *sub_0804E2B4(s32 arg0, s32 arg1)
 {
@@ -188,19 +223,85 @@ void *sub_0804E58C(u8 *arg0)
 
 struct D_04E594 { u32 s, d, c; };
 
-s32 sub_0804E594(u8 *a, u32 b, s32 c) { b += 0x6000000; if (c) { volatile struct D_04E594 *d = (volatile struct D_04E594 *)0x40000D4; d->s = (u32)(a + M2C_FIELD(a, s32 *, 20)); d->d = (u32)b; d->c = (M2C_FIELD(a, s32 *, 16) / 4) | 0x84000000; d->c; } else { CpuSet(a + M2C_FIELD(a, s32 *, 20), (void *)b, ((M2C_FIELD(a, s32 *, 16) / 4) & 0x1FFFFF) | 0x4000000); } return M2C_FIELD(a, s32 *, 16); }
+s32 sub_0804E594(u8 *a, u32 b, s32 c)
+{
+  b += 0x6000000;
+  if (c)
+  {
+    volatile struct D_04E594 *d = (volatile struct D_04E594 *) 0x40000D4;
+    d->s = (u32) (a + M2C_FIELD(a, s32 *, 20));
+    d->d = (u32) b;
+    d->c = (M2C_FIELD(a, s32 *, 16) / 4) | 0x84000000;
+    d->c;
+  }
+  else
+  {
+    CpuSet(a + M2C_FIELD(a, s32 *, 20), (void *) b, ((M2C_FIELD(a, s32 *, 16) / 4) & 0x1FFFFF) | 0x4000000);
+  }
+  return M2C_FIELD(a, s32 *, 16);
+}
 
 struct D_04E5EC { u32 s, d, c; };
 
-s32 sub_0804E5EC(u8 *a, u32 b, s32 c) { b += 0x6010000; if (c) { volatile struct D_04E5EC *d = (volatile struct D_04E5EC *)0x40000D4; d->s = (u32)(a + M2C_FIELD(a, s32 *, 20)); d->d = (u32)b; d->c = (M2C_FIELD(a, s32 *, 16) / 4) | 0x84000000; d->c; } else { CpuSet(a + M2C_FIELD(a, s32 *, 20), (void *)b, ((M2C_FIELD(a, s32 *, 16) / 4) & 0x1FFFFF) | 0x4000000); } return M2C_FIELD(a, s32 *, 16); }
+s32 sub_0804E5EC(u8 *a, u32 b, s32 c)
+{
+  b += 0x6010000;
+  if (c)
+  {
+    volatile struct D_04E5EC *d = (volatile struct D_04E5EC *) 0x40000D4;
+    d->s = (u32) (a + M2C_FIELD(a, s32 *, 20));
+    d->d = (u32) b;
+    d->c = (M2C_FIELD(a, s32 *, 16) / 4) | 0x84000000;
+    d->c;
+  }
+  else
+  {
+    CpuSet(a + M2C_FIELD(a, s32 *, 20), (void *) b, ((M2C_FIELD(a, s32 *, 16) / 4) & 0x1FFFFF) | 0x4000000);
+  }
+  return M2C_FIELD(a, s32 *, 16);
+}
 
-s32 sub_0804E644(u8 *a, u32 b, s32 c, s32 d) { u32 *p; u8 *q; s32 i; if (a[6] != 8) return 0; p = (u32 *)(b + 0x6000000); q = a + M2C_FIELD(a, s32 *, 20); c <<= 4; for (i = 0; i < M2C_FIELD(a, s32 *, 16); i += 4) { *p++ = ((q[0] + c) & 0xFF) | (((q[1] + c) & 0xFF) << 8) | (((q[2] + c) & 0xFF) << 16) | (((q[3] + c) & 0xFF) << 24); q += 4; } return M2C_FIELD(a, s32 *, 16); }
+s32 sub_0804E644(u8 *a, u32 b, s32 c, s32 d)
+{
+  u32 *p;
+  u8 *q;
+  s32 i;
+  if (a[6] != 8)
+  {
+    return 0;
+  }
+  p = (u32 *) (b + 0x6000000);
+  q = a + M2C_FIELD(a, s32 *, 20);
+  c <<= 4;
+  for (i = 0; i < M2C_FIELD(a, s32 *, 16); i += 4)
+  {
+    *(p++) = ((((q[0] + c) & 0xFF) | (((q[1] + c) & 0xFF) << 8)) | (((q[2] + c) & 0xFF) << 16)) | (((q[3] + c) & 0xFF) << 24);
+    q += 4;
+  }
+
+  return M2C_FIELD(a, s32 *, 16);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E6A0);
 
 struct D_04E710 { u32 s, d, c; };
 
-s32 sub_0804E710(u8 *a, void *b, s32 c) { if (c) { volatile struct D_04E710 *d = (volatile struct D_04E710 *)0x40000D4; d->s = (u32)(a + M2C_FIELD(a, s32 *, 28)); d->d = (u32)b; d->c = (M2C_FIELD(a, s32 *, 24) / 4) | 0x84000000; d->c; } else { CpuSet(a + M2C_FIELD(a, s32 *, 28), b, ((M2C_FIELD(a, s32 *, 24) / 4) & 0x1FFFFF) | 0x4000000); } return M2C_FIELD(a, s32 *, 24); }
+s32 sub_0804E710(u8 *a, void *b, s32 c)
+{
+  if (c)
+  {
+    volatile struct D_04E710 *d = (volatile struct D_04E710 *) 0x40000D4;
+    d->s = (u32) (a + M2C_FIELD(a, s32 *, 28));
+    d->d = (u32) b;
+    d->c = (M2C_FIELD(a, s32 *, 24) / 4) | 0x84000000;
+    d->c;
+  }
+  else
+  {
+    CpuSet(a + M2C_FIELD(a, s32 *, 28), b, ((M2C_FIELD(a, s32 *, 24) / 4) & 0x1FFFFF) | 0x4000000);
+  }
+  return M2C_FIELD(a, s32 *, 24);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E760);
 
@@ -208,9 +309,37 @@ INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E824);
 
 INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E8D4);
 
-s32 sub_0804E97C(void *a, s32 b, s32 c) { u32 n = M2C_FIELD(a, u8 *, 7); if (n == 0) return 0; if (n > 16) n = 16; c &= 1; b &= 15; return ((s32 (*)(s32, s32, s32, u8 *)) sub_08054FD4)(b, c, n, (u8 *)a + M2C_FIELD(a, s32 *, 8)); }
+s32 sub_0804E97C(void *a, s32 b, s32 c)
+{
+  u32 n = M2C_FIELD(a, u8 *, 7);
+  if (n == 0)
+  {
+    return 0;
+  }
+  if (n > 16)
+  {
+    n = 16;
+  }
+  c &= 1;
+  b &= 15;
+  return ((s32 (*)(s32, s32, s32, u8 *)) sub_08054FD4)(b, c, n, ((u8 *) a) + M2C_FIELD(a, s32 *, 8));
+}
 
-s32 sub_0804E9AC(void *a, s32 b, s32 c, u32 d, s32 e) { u32 n = d; if (n == 0) return 0; if (n > 16) n = 16; e &= 1; b &= 15; return ((s32 (*)(s32, s32, s32, u8 *)) sub_08054FD4)(b, e, n, (u8 *)a + M2C_FIELD(a, s32 *, 8) + c * 32); }
+s32 sub_0804E9AC(void *a, s32 b, s32 c, u32 d, s32 e)
+{
+  u32 n = d;
+  if (n == 0)
+  {
+    return 0;
+  }
+  if (n > 16)
+  {
+    n = 16;
+  }
+  e &= 1;
+  b &= 15;
+  return ((s32 (*)(s32, s32, s32, u8 *)) sub_08054FD4)(b, e, n, (((u8 *) a) + M2C_FIELD(a, s32 *, 8)) + (c * 32));
+}
 
 void *sub_0804E9E0(u8 *arg0, s32 arg1)
 {

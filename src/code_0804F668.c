@@ -16,7 +16,14 @@ void sub_0804F8AC(void)
   sub_08055120();
 }
 
-void sub_0804F8D0(void) { *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; *(volatile u16 *)0x4000200 = 0x2003; sub_080550D8(0x4000004, 24); }
+void sub_0804F8D0(void)
+{
+  *((volatile u16 *) 0x4000208) = 0;
+  sub_08054CF8((s32) sub_0804F8AC);
+  *((volatile u16 *) 0x4000208) = 1;
+  *((volatile u16 *) 0x4000200) = 0x2003;
+  sub_080550D8(0x4000004, 24);
+}
 
 void sub_0804F90C(void)
 {
@@ -34,13 +41,40 @@ extern u8 gUnk_03003670_04F918[] __asm__("gUnk_03003670");
 
 void sub_0804F918(void) { sub_0804F668(); *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; *(volatile u16 *)0x4000200 = 0x2003; sub_080550D8(0x4000004, 24); sub_08044EB0(&gUnk_03003670_04F918[0x1A0]); gUnk_03003670_04F918[1]++; }
 
-void sub_0804F974(void) { sub_0804F668(); *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; m4aMPlayAllStop(); sub_08044BD0(); *(volatile u16 *)0x4000200 = 0x2043; sub_080550D8(0x4000004, 24); sub_0804F7DC(((u8 *) &gUnk_03003670)); ((u8 *) &gUnk_03003670)[1]++; }
+void sub_0804F974(void)
+{
+  sub_0804F668();
+  *((volatile u16 *) 0x4000208) = 0;
+  sub_08054CF8((s32) sub_0804F8AC);
+  *((volatile u16 *) 0x4000208) = 1;
+  m4aMPlayAllStop();
+  sub_08044BD0();
+  *((volatile u16 *) 0x4000200) = 0x2043;
+  sub_080550D8(0x4000004, 24);
+  sub_0804F7DC((u8 *) (&gUnk_03003670));
+  ((u8 *) (&gUnk_03003670))[1]++;
+}
 
 extern u8 gUnk_03003670_04F9D0[] __asm__("gUnk_03003670");
 
 void sub_0804F9D0(void) { sub_0804F668(); *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; m4aMPlayAllStop(); gUnk_03003670_04F9D0[204] = 0; sub_08044F84(); *(volatile u16 *)0x4000200 = 0x2043; sub_080550D8(0x4000004, 24); sub_0804F7DC(gUnk_03003670_04F9D0); gUnk_03003670_04F9D0[1]++; m4aSongNumStart(0); }
 
-void sub_0804FA38(void) { u8 *g; sub_0804F668(); *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; m4aMPlayAllStop(); sub_080451A4(); *(volatile u16 *)0x4000200 = 0x2003; sub_080550D8(0x4000004, 24); g = ((u8 *) &gUnk_03003670); M2C_FIELD(g, u16 *, 216) = 0; M2C_FIELD(g, u16 *, 218) = 0; g[1]++; }
+void sub_0804FA38(void)
+{
+  u8 *g;
+  sub_0804F668();
+  *((volatile u16 *) 0x4000208) = 0;
+  sub_08054CF8((s32) sub_0804F8AC);
+  *((volatile u16 *) 0x4000208) = 1;
+  m4aMPlayAllStop();
+  sub_080451A4();
+  *((volatile u16 *) 0x4000200) = 0x2003;
+  sub_080550D8(0x4000004, 24);
+  g = (u8 *) (&gUnk_03003670);
+  M2C_FIELD(g, u16 *, 216) = 0;
+  M2C_FIELD(g, u16 *, 218) = 0;
+  g[1]++;
+}
 
 void sub_0804FA98(void)
 {

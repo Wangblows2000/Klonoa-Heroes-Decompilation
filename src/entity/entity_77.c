@@ -70,32 +70,32 @@ void Entity77_Update(struct Entity *self)
   s32 temp_r1;
   struct Stats *temp_r2;
   temp_r2 = self->stats;
-  temp_r1 = M2C_FIELD(self, s32 *, 0x48);
+  temp_r1 = ENTITY_DATA(self, Entity77Data)->unk_04;
   if (!(temp_r1 & 0x8000))
   {
     if (((s32) temp_r2->unk_00) <= 0)
     {
-      M2C_FIELD(self, s32 *, 0x4C) = 0x258;
-      M2C_FIELD(self, s32 *, 0x48) = (s32) (temp_r1 | 0x8000);
+      ENTITY_DATA(self, Entity77Data)->unk_08 = 0x258;
+      ENTITY_DATA(self, Entity77Data)->unk_04 = (s32) (temp_r1 | 0x8000);
     }
   }
   else
   {
-    temp_r0 = M2C_FIELD(self, s32 *, 0x4C) - 1;
-    M2C_FIELD(self, s32 *, 0x4C) = temp_r0;
+    temp_r0 = ENTITY_DATA(self, Entity77Data)->unk_08 - 1;
+    ENTITY_DATA(self, Entity77Data)->unk_08 = temp_r0;
     if (temp_r0 <= 0)
     {
       temp_r2->unk_00 = (s16) ((u16) temp_r2->unk_02);
-      M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) & 0xFFFF7FFF);
+      ENTITY_DATA(self, Entity77Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity77Data)->unk_04 & 0xFFFF7FFF);
       sub_0801D628(self, 0);
       m4aSongNumStart(0xF8);
     }
   }
-  temp_r0_2 = M2C_FIELD(self, s32 *, 0x50) - 1;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0_2;
+  temp_r0_2 = ENTITY_DATA(self, Entity77Data)->unk_0C - 1;
+  ENTITY_DATA(self, Entity77Data)->unk_0C = temp_r0_2;
   sub_0801C258((s32) self, 0, temp_r0_2 / 20);
-  if (((s32) M2C_FIELD(self, s32 *, 0x50)) <= 0)
+  if (((s32) ENTITY_DATA(self, Entity77Data)->unk_0C) <= 0)
   {
-    M2C_FIELD(self, s32 *, 0x50) = 0x3C;
+    ENTITY_DATA(self, Entity77Data)->unk_0C = 0x3C;
   }
 }

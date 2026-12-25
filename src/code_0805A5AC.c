@@ -583,7 +583,80 @@ INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_08060344);
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_080605E4);
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_080607A0);
+void sub_080607A0(void)
+{
+  typedef struct 
+  {
+    u16 u[7];
+    s16 cur;
+    u16 n;
+    u16 a[33];
+    u32 bits;
+    s16 cur2;
+    u16 n2;
+    u16 b[32];
+    u32 bits2;
+    s16 c[2];
+  } T;
+  typedef struct 
+  {
+    s32 x;
+    s32 cur;
+    u16 x8;
+    u16 xA;
+    u16 xC;
+    u16 xE;
+    s16 x10;
+    u16 x12;
+    T t[3];
+    u16 dn;
+    u16 d[71];
+    u16 n;
+    u16 ids[64];
+    s8 q[64];
+    s8 r[64];
+    s8 e[8];
+    s8 f[8];
+    u16 g;
+    u16 list[64];
+    s16 cnt;
+    u16 p426;
+    u16 x428;
+    u16 x42A;
+    u16 x42C;
+  } G;
+  sub_0805644C((u8 *) (&gUnk_020316C0));
+  if (((G *) ((u8 *) (&gUnk_030069D0)))->x428 & 0x40)
+  {
+    sub_0805646C(7, 9, 18, 2, 0x272, 2);
+  }
+  else
+  {
+    if (((G *) ((u8 *) (&gUnk_030069D0)))->x428 & 0x100)
+    {
+      sub_0805646C(7, 9, 16, 2, 0x2F6, 2);
+    }
+    else
+    {
+      sub_0805646C(8, 9, 16, 2, 0x252, 2);
+    }
+  }
+  if (M2C_FIELD((u8 *) (&gUnk_03005F60), volatile u16 *, 10) & 0xF3)
+  {
+    m4aMPlayFadeIn(gUnk_0203FB60, 3);
+    m4aSongNumStart(0x26F);
+    if (((G *) ((u8 *) (&gUnk_030069D0)))->x428 & 8)
+    {
+      ((G *) ((u8 *) (&gUnk_030069D0)))->x = 0;
+      ((G *) ((u8 *) (&gUnk_030069D0)))->x8 = 2;
+    }
+    else
+    {
+      sub_0804F228();
+    }
+  }
+  sub_08056438((u8 *) (&gUnk_020316C0), 7);
+}
 
 void sub_08060874(void)
 {

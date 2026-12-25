@@ -16,7 +16,22 @@ u16 sub_080550FC(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_08055120);
 
-void sub_08055140(void) { s32 i; for (i = 0; i < 3; i++) { u8 *g = gUnk_0828FE50; u32 t; s32 o = i * 4 + (u32)g; t = (u32)gUnk_0828FD24; o = *(s32 *)(o + t); t -= 4; o += t; sub_080564F4(g + (s32)o, 0x13DC0 + i * 128); } }
+void sub_08055140(void)
+{
+  s32 i;
+  for (i = 0; i < 3; i++)
+  {
+    u8 *g = gUnk_0828FE50;
+    u32 t;
+    s32 o = (i * 4) + ((u32) g);
+    t = (u32) gUnk_0828FD24;
+    o = *((s32 *) (o + t));
+    t -= 4;
+    o += t;
+    sub_080564F4(g + ((s32) o), 0x13DC0 + (i * 128));
+  }
+
+}
 
 void sub_0805517C(void)
 {
@@ -76,7 +91,47 @@ s32 sub_08055318(u16 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_08055358);
 
-s32 sub_080553E0(u8 *a) { u16 v = sub_08059884(a); if (v == 0xFFFF) return 0; if (a[1] == 'W') return sub_080551CC(v); else if (a[1] == 'D') return sub_08055240(v); else if (a[1] == 'A') return sub_080552C4(v); else if (a[1] == 'I') return sub_08055318(v); else if (a[1] == 'E') return sub_08055358(v); return 0; }
+s32 sub_080553E0(u8 *a)
+{
+  u16 v = sub_08059884(a);
+  if (v == 0xFFFF)
+  {
+    return 0;
+  }
+  if (a[1] == 'W')
+  {
+    return sub_080551CC(v);
+  }
+  else
+  {
+    if (a[1] == 'D')
+    {
+      return sub_08055240(v);
+    }
+    else
+    {
+      if (a[1] == 'A')
+      {
+        return sub_080552C4(v);
+      }
+      else
+      {
+        if (a[1] == 'I')
+        {
+          return sub_08055318(v);
+        }
+        else
+        {
+          if (a[1] == 'E')
+          {
+            return sub_08055358(v);
+          }
+        }
+      }
+    }
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_08055440);
 
@@ -99,7 +154,47 @@ INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_08055554);
 
 INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_080555E0);
 
-s32 sub_08055668(u8 *a) { u16 v = sub_08059884(a); if (v == 0xFFFF) return 0; if (a[1] == 'W') return sub_08055440(v); else if (a[1] == 'D') return sub_080554A8(v); else if (a[1] == 'A') return sub_08055518(v); else if (a[1] == 'I') return sub_08055554(v); else if (a[1] == 'E') return sub_080555E0(v); return 0; }
+s32 sub_08055668(u8 *a)
+{
+  u16 v = sub_08059884(a);
+  if (v == 0xFFFF)
+  {
+    return 0;
+  }
+  if (a[1] == 'W')
+  {
+    return sub_08055440(v);
+  }
+  else
+  {
+    if (a[1] == 'D')
+    {
+      return sub_080554A8(v);
+    }
+    else
+    {
+      if (a[1] == 'A')
+      {
+        return sub_08055518(v);
+      }
+      else
+      {
+        if (a[1] == 'I')
+        {
+          return sub_08055554(v);
+        }
+        else
+        {
+          if (a[1] == 'E')
+          {
+            return sub_080555E0(v);
+          }
+        }
+      }
+    }
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080550FC", sub_080556C8);
 

@@ -32,7 +32,7 @@ void Entity81_Update(struct Entity *self)
   temp_r0 = sub_08024218(self, 1, 0);
   if (temp_r0 != 0)
   {
-    sub_0804779C(temp_r0, M2C_FIELD(self, s32 *, 0x48), 3, 1);
+    sub_0804779C(temp_r0, ENTITY_DATA(self, Entity81Data)->unk_04, 3, 1);
     goto block_3;
   }
   temp_r0_2 = self->posX + self->velX;

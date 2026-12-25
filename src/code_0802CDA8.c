@@ -89,7 +89,20 @@ s32 sub_0802CFA0(void)
   return 0;
 }
 
-void sub_0802D000(s32 arg0) { void *a = M2C_FIELD(gUnk_03000034, void **, 8); void *b = M2C_FIELD(gUnk_03000034, void **, 0); if (arg0 == 0) { sub_0802E9BC(b); if (M2C_FIELD(a, s32 *, 0x198) & 0x800) sub_0803359C(a); sub_08033168(a, 0, 0); } }
+void sub_0802D000(s32 arg0)
+{
+  void *a = M2C_FIELD(gUnk_03000034, void **, 8);
+  void *b = M2C_FIELD(gUnk_03000034, void **, 0);
+  if (arg0 == 0)
+  {
+    sub_0802E9BC(b);
+    if (M2C_FIELD(a, s32 *, 0x198) & 0x800)
+    {
+      sub_0803359C(a);
+    }
+    sub_08033168(a, 0, 0);
+  }
+}
 
 s32 sub_0802D040(void)
 {
@@ -184,7 +197,19 @@ void sub_0802D14C(s32 arg0)
 struct V2_02D18C { s32 x, y; };
 struct Cm_02D18C { struct V2_02D18C a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; };
 
-void sub_0802D18C(void *arg0) { struct Cm_02D18C *p = arg0; p->a.x = 0; p->a.y = 0; p->b.x = 0; p->b.y = 0; p->c = p->b; p->d = p->a; p->g = 0; p->f = 0; p->h = 0; }
+void sub_0802D18C(void *arg0)
+{
+  struct Cm_02D18C *p = arg0;
+  p->a.x = 0;
+  p->a.y = 0;
+  p->b.x = 0;
+  p->b.y = 0;
+  p->c = p->b;
+  p->d = p->a;
+  p->g = 0;
+  p->f = 0;
+  p->h = 0;
+}
 
 void sub_0802D1B0(s32 arg0)
 {
@@ -232,7 +257,15 @@ void sub_0802D2E4(u8 *arg0)
 struct V2_02D340 { s32 x, y; };
 struct Cm_02D340 { struct V2_02D340 a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; };
 
-void sub_0802D340(void *arg0) { struct Cm_02D340 *p = arg0; p->b.x = 0; p->b.y = 0; p->c = p->b; p->f &= ~1; p->h = 0; }
+void sub_0802D340(void *arg0)
+{
+  struct Cm_02D340 *p = arg0;
+  p->b.x = 0;
+  p->b.y = 0;
+  p->c = p->b;
+  p->f &= ~1;
+  p->h = 0;
+}
 
 void sub_0802D35C(u8 *arg0)
 {
@@ -244,7 +277,24 @@ void sub_0802D35C(u8 *arg0)
 
 struct V2_02D36C { s32 x, y; };
 
-void sub_0802D36C(void *arg0) { struct V2_02D36C a, b; if (M2C_FIELD(arg0, u16 *, 0x22) == 0) { sub_0802D35C(arg0); } else { a.x = M2C_FIELD(arg0, s32 *, 0); a.y = a.x; b.x = M2C_FIELD(arg0, s32 *, 4); b.y = b.x; sub_0802D1E0((u8 *)arg0 + 24, &a, &b, M2C_FIELD(arg0, s32 *, 0x28) - M2C_FIELD(arg0, s32 *, 0x14)); M2C_FIELD(arg0, s32 *, 0) = a.x; } }
+void sub_0802D36C(void *arg0)
+{
+  struct V2_02D36C a;
+  struct V2_02D36C b;
+  if (M2C_FIELD(arg0, u16 *, 0x22) == 0)
+  {
+    sub_0802D35C(arg0);
+  }
+  else
+  {
+    a.x = M2C_FIELD(arg0, s32 *, 0);
+    a.y = a.x;
+    b.x = M2C_FIELD(arg0, s32 *, 4);
+    b.y = b.x;
+    sub_0802D1E0(((u8 *) arg0) + 24, &a, &b, M2C_FIELD(arg0, s32 *, 0x28) - M2C_FIELD(arg0, s32 *, 0x14));
+    M2C_FIELD(arg0, s32 *, 0) = a.x;
+  }
+}
 
 void sub_0802D3AC(u8 *arg0)
 {
@@ -259,7 +309,21 @@ s32 sub_0802D3C0(void)
   return (s32) sub_08034400(sub_080343D0(0x18), 0x17);
 }
 
-void *sub_0802D3D4(u32 *arg0, u32 arg1) { u32 o; u8 *q; if (arg0 != 0 && arg0[0] > arg1) { q = (u8 *)arg0 + arg1 * 4; o = *(u32 *)(q + 4); if (o != 0) return (void *)(o + (u32)arg0); } return 0; }
+void *sub_0802D3D4(u32 *arg0, u32 arg1)
+{
+  u32 o;
+  u8 *q;
+  if ((arg0 != 0) && (arg0[0] > arg1))
+  {
+    q = ((u8 *) arg0) + (arg1 * 4);
+    o = *((u32 *) (q + 4));
+    if (o != 0)
+    {
+      return (void *) (o + ((u32) arg0));
+    }
+  }
+  return 0;
+}
 
 s32 sub_0802D3F8(u8 *arg0)
 {
@@ -350,7 +414,20 @@ s32 sub_0802D694(void)
   return sub_0804E58C(temp_r0);
 }
 
-s32 sub_0802D6AC(void) { s32 r; void *p = sub_0802CC30(); if (p != 0) r = ((s32 (*)(void *)) sub_0804E574)(p); else r = 0; return r; }
+s32 sub_0802D6AC(void)
+{
+  s32 r;
+  void *p = sub_0802CC30();
+  if (p != 0)
+  {
+    r = ((s32 (*)(void *)) sub_0804E574)(p);
+  }
+  else
+  {
+    r = 0;
+  }
+  return r;
+}
 
 s32 sub_0802D6C4(s32 arg0, u32 arg1, s32 arg2)
 {
@@ -382,7 +459,22 @@ INCLUDE_ASM("asm/nonmatchings/code_0802CDA8", sub_0802D70C);
 
 INCLUDE_ASM("asm/nonmatchings/code_0802CDA8", sub_0802D7D0);
 
-void sub_0802D82C(s32 arg0, s32 arg1, u32 arg2, s32 arg3) { arg1 += 0x6000000; if (arg3 != 0) { volatile u32 *d = (volatile u32 *)0x40000D4; d[0] = arg0; d[1] = arg1; d[2] = (arg2 >> 2) | 0x84000000; d[2]; } else CpuSet((void *)arg0, (void *)arg1, ((arg2 / 4) & 0x1FFFFF) | 0x4000000); }
+void sub_0802D82C(s32 arg0, s32 arg1, u32 arg2, s32 arg3)
+{
+  arg1 += 0x6000000;
+  if (arg3 != 0)
+  {
+    volatile u32 *d = (volatile u32 *) 0x40000D4;
+    d[0] = arg0;
+    d[1] = arg1;
+    d[2] = (arg2 >> 2) | 0x84000000;
+    d[2];
+  }
+  else
+  {
+    CpuSet((void *) arg0, (void *) arg1, ((arg2 / 4) & 0x1FFFFF) | 0x4000000);
+  }
+}
 
 s32 sub_0802D86C(s32 arg0)
 {

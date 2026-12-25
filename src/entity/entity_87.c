@@ -31,8 +31,8 @@ void Entity87_State5(struct Entity *self)
 {
   u8 *var_r4;
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x4C) - 1;
-  M2C_FIELD(self, s32 *, 0x4C) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity87Data)->unk_08 - 1;
+  ENTITY_DATA(self, Entity87Data)->unk_08 = temp_r0;
   if (temp_r0 <= 0)
   {
     gUnk_020316C0.unk_48 = 1;

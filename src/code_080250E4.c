@@ -374,7 +374,26 @@ void sub_080262C0(u8 *arg0)
   sub_08052E50((s32) (arg0 + 0x180), 0x500, 0x9000);
 }
 
-void sub_080262F8(void *arg0) { s32 a, b; if (M2C_FIELD(arg0, u8 *, 0x22)) { a = 3; b = 19; M2C_FIELD(arg0, u8 *, 0x22) = 0; M2C_FIELD(arg0, s32 *, 0xB4) = 0x20; } else { a = 3; b = 18; M2C_FIELD(arg0, u8 *, 0x22) = 1; M2C_FIELD(arg0, s32 *, 0xB4) = 0x2020; } sub_080550D8(0x4000008, (a << 2) | (b << 8)); }
+void sub_080262F8(void *arg0)
+{
+  s32 a;
+  s32 b;
+  if (M2C_FIELD(arg0, u8 *, 0x22))
+  {
+    a = 3;
+    b = 19;
+    M2C_FIELD(arg0, u8 *, 0x22) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0x20;
+  }
+  else
+  {
+    a = 3;
+    b = 18;
+    M2C_FIELD(arg0, u8 *, 0x22) = 1;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0x2020;
+  }
+  sub_080550D8(0x4000008, (a << 2) | (b << 8));
+}
 
 void sub_0802633C(u8 *arg0)
 {
@@ -406,7 +425,22 @@ void sub_08026400(s32 arg0, s32 arg1, s32 arg2)
 
 struct S26_026460 { u8 a[15]; u8 f, g, h, i, j, k, l, m, n, o; };
 
-void sub_08026460(void **arg0) { struct S26_026460 **p = (struct S26_026460 **)arg0; s32 i; for (i = 0; i < 8; i++) { p[i]->f = 0; p[i]->g = 0; p[i]->h = 0; p[i]->j = 0; p[i]->m = 0; p[i]->n = 0; p[i]->o = 0; } }
+void sub_08026460(void **arg0)
+{
+  struct S26_026460 **p = (struct S26_026460 **) arg0;
+  s32 i;
+  for (i = 0; i < 8; i++)
+  {
+    p[i]->f = 0;
+    p[i]->g = 0;
+    p[i]->h = 0;
+    p[i]->j = 0;
+    p[i]->m = 0;
+    p[i]->n = 0;
+    p[i]->o = 0;
+  }
+
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08026490);
 

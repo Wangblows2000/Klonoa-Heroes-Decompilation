@@ -16,7 +16,7 @@ void Entity57_State1_Sub1(struct Entity *self, struct Entity57Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080249C8;
+  self->callback = sub_080249C8;
   self->substate = 2;
   sub_0804E308(self, self->type);
   v1 = 0x7FFF & data->unk_02;
@@ -163,11 +163,11 @@ void Entity57_State1_Sub10(struct Entity *self, struct Entity57Data *data)
   {
     if (M2C_FIELD(self, s32 *, 0x44) & 2)
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+      self->callback = 0;
     }
     else
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+      self->callback = sub_08024A98;
     }
   }
 }

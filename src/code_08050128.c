@@ -1,6 +1,19 @@
 #include "global.h"
 
-void sub_08050128(s32 a) { void *p; sub_08050110(); p = sub_080343D0(10); ((s32 (*)(void *, s32, s32, s32)) sub_0804E97C)(p, 7, 1, 1); ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7600, 1); p = sub_080343D0(11); ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7280, 0); p = sub_080343D0(34); ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7400, 0); p = sub_080343D0(7); ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7D80, 1); }
+void sub_08050128(s32 a)
+{
+  void *p;
+  sub_08050110();
+  p = sub_080343D0(10);
+  ((s32 (*)(void *, s32, s32, s32)) sub_0804E97C)(p, 7, 1, 1);
+  ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7600, 1);
+  p = sub_080343D0(11);
+  ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7280, 0);
+  p = sub_080343D0(34);
+  ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7400, 0);
+  p = sub_080343D0(7);
+  ((s32 (*)(void *, s32, s32)) sub_0804E5EC)(p, 0x7D80, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_08050188);
 
@@ -18,7 +31,7 @@ INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_080502B4);
 
 void sub_08050344(void)
 {
-  gUnk_03003670.unk_108 = 0;
+  M2C_FIELD((u8 *) (&gUnk_03003670), s32 *, 0x108) = 0;
   gUnk_03003670.unk_122 = 0;
   sub_08054AA4();
   sub_0804E9FC();
@@ -88,7 +101,10 @@ void sub_08050B9C(void)
 extern s8 gUnk_03003670_050BC0[] __asm__("gUnk_03003670");
 extern void (**const gUnk_08252814_050BC0[])(void) __asm__("gUnk_08252814");
 
-void sub_08050BC0(void) { gUnk_08252814_050BC0[gUnk_03003670_050BC0[0]][gUnk_03003670_050BC0[1]](); }
+void sub_08050BC0(void)
+{
+  gUnk_08252814_050BC0[gUnk_03003670_050BC0[0]][gUnk_03003670_050BC0[1]]();
+}
 
 s32 sub_08050BEC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
 {
@@ -209,7 +225,14 @@ INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_08050D8C);
 
 INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_08050E04);
 
-s32 sub_08050E84(s32 a) { if (a) return 0; return 0; }
+s32 sub_08050E84(s32 a)
+{
+  if (a)
+  {
+    return 0;
+  }
+  return 0;
+}
 
 s32 sub_08050E8C(void)
 {
@@ -233,7 +256,16 @@ s32 sub_08050E90(s32 arg0, u8 *arg1, s32 arg2, s32 arg3)
   return 1;
 }
 
-s32 sub_08050EB4(s32 a, s32 *p, s32 c, s32 d) { s16 x = p[0] - c; s16 z = p[2] - d; if (x - z >= 0) return 0; return 1; }
+s32 sub_08050EB4(s32 a, s32 *p, s32 c, s32 d)
+{
+  s16 x = p[0] - c;
+  s16 z = p[2] - d;
+  if ((x - z) >= 0)
+  {
+    return 0;
+  }
+  return 1;
+}
 
 s32 sub_08050ED8(s32 arg0, u8 *arg1, s32 arg2, s32 arg3)
 {
@@ -290,11 +322,41 @@ s32 sub_08050F24(s32 arg0, u8 *arg1, s32 arg2, s32 arg3)
   return 1;
 }
 
-s32 sub_08050F48(s32 a, s32 *p, s32 c, s32 d) { s16 x = p[0] - c; s16 z = p[2] - d; if (x - z >= 0) return 0; return 1; }
+s32 sub_08050F48(s32 a, s32 *p, s32 c, s32 d)
+{
+  s16 x = p[0] - c;
+  s16 z = p[2] - d;
+  if ((x - z) >= 0)
+  {
+    return 0;
+  }
+  return 1;
+}
 
-s32 sub_08050F6C(s32 a, s32 *p, s32 c, s32 d) { s16 x = p[0] - c; s16 z = p[2] - d; if (x - z <= 0) return 0; return 1; }
+s32 sub_08050F6C(s32 a, s32 *p, s32 c, s32 d)
+{
+  s16 x = p[0] - c;
+  s16 z = p[2] - d;
+  if ((x - z) <= 0)
+  {
+    return 0;
+  }
+  return 1;
+}
 
-u8 sub_08050F90(s32 a, s32 *p, s32 c, s32 d) { s16 x = p[0] - c; s16 z = p[2] - d; if (x + z >= 32) return 0; else return 1; }
+u8 sub_08050F90(s32 a, s32 *p, s32 c, s32 d)
+{
+  s16 x = p[0] - c;
+  s16 z = p[2] - d;
+  if ((x + z) >= 32)
+  {
+    return 0;
+  }
+  else
+  {
+    return 1;
+  }
+}
 
 s32 sub_08050FB4(u8 *arg0)
 {
@@ -309,7 +371,32 @@ INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_08050FD0);
 
 INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_08051058);
 
-s32 sub_080510DC(u32 a, void *b, s32 c, s32 d, s32 e) { if (a > 31) { if (M2C_FIELD(b, u32 *, 0x30) & 0x8000000) { if (*M2C_FIELD(b, s16 **, 0x38) != 0) return 0; } else { if (!(M2C_FIELD(b, u32 *, 0x30) & 0x4E00000)) return 0; if (a != 32) return 0; } return 1; } return gUnk_08252870[a](b, c, d * 32, e * 32, 0); }
+s32 sub_080510DC(u32 a, void *b, s32 c, s32 d, s32 e)
+{
+  if (a > 31)
+  {
+    if (M2C_FIELD(b, u32 *, 0x30) & 0x8000000)
+    {
+      if ((*M2C_FIELD(b, s16 **, 0x38)) != 0)
+      {
+        return 0;
+      }
+    }
+    else
+    {
+      if (!(M2C_FIELD(b, u32 *, 0x30) & 0x4E00000))
+      {
+        return 0;
+      }
+      if (a != 32)
+      {
+        return 0;
+      }
+    }
+    return 1;
+  }
+  return gUnk_08252870[a](b, c, d * 32, e * 32, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08050128", sub_0805113C);
 

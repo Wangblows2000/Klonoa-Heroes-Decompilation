@@ -19,13 +19,13 @@ void Entity50_Update(struct Entity *self)
       sub_0800E58C(self);
       return;
     }
-    temp_r0 = M2C_FIELD(self, s32 *, 0x44);
+    temp_r0 = ENTITY_DATA(self, Entity50Data)->unk_00;
     if (temp_r0 <= 0)
     {
       sub_0800E58C(self);
       return;
     }
-    M2C_FIELD(self, s32 *, 0x44) = (s32) (temp_r0 - 1);
+    ENTITY_DATA(self, Entity50Data)->unk_00 = (s32) (temp_r0 - 1);
     if (((s32) M2C_FIELD(self->stats, s16 *, 0)) <= 0)
     {
       sub_0800E58C(self);

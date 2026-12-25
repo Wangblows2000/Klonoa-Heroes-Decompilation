@@ -66,13 +66,13 @@ void *sub_08025088(s32 arg0, s32 arg1)
 void EntityB5_Update(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, EntityB5Data)->unk_00 - 1;
+  ENTITY_DATA(self, EntityB5Data)->unk_00 = temp_r0;
   if (temp_r0 == 0)
   {
-    if (((s32 (*)()) M2C_FIELD(self, s32 (**)(void *), 0x4C))(self) != 0)
+    if (((s32 (*)()) ENTITY_DATA(self, EntityB5Data)->unk_08)(self) != 0)
     {
-      M2C_FIELD(self, s32 *, 0x44) = (s32) M2C_FIELD(self, s32 *, 0x48);
+      ENTITY_DATA(self, EntityB5Data)->unk_00 = (s32) ENTITY_DATA(self, EntityB5Data)->unk_04;
       return;
     }
     sub_08052FE0((s32) self);

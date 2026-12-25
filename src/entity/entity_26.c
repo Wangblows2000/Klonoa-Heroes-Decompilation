@@ -65,7 +65,7 @@ INCLUDE_ASM("asm/nonmatchings/entity/entity_26", Entity26_State1);
 void Entity26_State2(struct Entity *self)
 {
   sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 5);
-  M2C_FIELD(self, s32 *, 0x44) = (s32) ((0x7F & sub_08054DF8()) + 0x1E);
+  ENTITY_DATA(self, Entity26Data)->unk_00 = (s32) ((0x7F & sub_08054DF8()) + 0x1E);
   self->state = 3;
   self->velX = 0;
   self->velY = 0;
@@ -75,8 +75,8 @@ void Entity26_State2(struct Entity *self)
 void Entity26_State3(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = 1;
@@ -91,7 +91,7 @@ void Entity26_State4(struct Entity *self)
 {
   sub_080347BC((s32) self->sprite, (s32) self->direction, 4);
   self->direction = 0;
-  M2C_FIELD(self, s32 *, 0x44) = (s32) ((0xFF & sub_08054DF8()) + 0x78);
+  ENTITY_DATA(self, Entity26Data)->unk_00 = (s32) ((0xFF & sub_08054DF8()) + 0x78);
   self->state = 5;
   self->velX = 0;
   self->velY = 0;
@@ -101,8 +101,8 @@ void Entity26_State4(struct Entity *self)
 void Entity26_State5(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = 8;
@@ -113,7 +113,7 @@ void Entity26_State6(struct Entity *self)
 {
   sub_080347BC((s32) self->sprite, (s32) self->direction, 1);
   self->direction = 0;
-  M2C_FIELD(self, s32 *, 0x44) = (s32) ((0xFF & sub_08054DF8()) + 0x78);
+  ENTITY_DATA(self, Entity26Data)->unk_00 = (s32) ((0xFF & sub_08054DF8()) + 0x78);
   self->state = 7;
   self->velX = 0;
   self->velY = 0;
@@ -123,8 +123,8 @@ void Entity26_State6(struct Entity *self)
 void Entity26_State7(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = 1;
@@ -138,37 +138,37 @@ void Entity26_State7(struct Entity *self)
 void Entity26_State8(struct Entity *self)
 {
   s32 z;
-  M2C_FIELD(self, s32 *, 0x4C) &= ~0x40;
-  if (M2C_FIELD(self, s32 *, 0x4C) & 1)
+  ENTITY_DATA(self, Entity26Data)->unk_08 &= ~0x40;
+  if (ENTITY_DATA(self, Entity26Data)->unk_08 & 1)
   {
     if (sub_08054DF8() & 1)
     {
-      M2C_FIELD(self, s32 *, 0x48) = (self->direction + 2) & 6;
+      ENTITY_DATA(self, Entity26Data)->unk_04 = (self->direction + 2) & 6;
     }
     else
     {
-      M2C_FIELD(self, s32 *, 0x48) = (self->direction - 2) & 6;
+      ENTITY_DATA(self, Entity26Data)->unk_04 = (self->direction - 2) & 6;
     }
   }
   else
   {
-    if (M2C_FIELD(self, s32 *, 0x4C) & 2)
+    if (ENTITY_DATA(self, Entity26Data)->unk_08 & 2)
     {
-      M2C_FIELD(self, s32 *, 0x48) = sub_080242C8(self);
-      M2C_FIELD(self, s32 *, 0x4C) |= 0x40;
+      ENTITY_DATA(self, Entity26Data)->unk_04 = sub_080242C8(self);
+      ENTITY_DATA(self, Entity26Data)->unk_08 |= 0x40;
     }
     else
     {
-      M2C_FIELD(self, s32 *, 0x48) = sub_080066E8((s32) self);
+      ENTITY_DATA(self, Entity26Data)->unk_04 = sub_080066E8((s32) self);
     }
   }
-  M2C_FIELD(self, s32 *, 0x48) = ((s32 (*)(s32, s32, void *)) sub_080243C0)(self->direction, M2C_FIELD(self, s32 *, 0x48), ((u8 *) self) + 4);
-  if (M2C_FIELD(self, s32 *, 0x48) != self->direction)
+  ENTITY_DATA(self, Entity26Data)->unk_04 = ((s32 (*)(s32, s32, void *)) sub_080243C0)(self->direction, ENTITY_DATA(self, Entity26Data)->unk_04, ((u8 *) self) + 4);
+  if (ENTITY_DATA(self, Entity26Data)->unk_04 != self->direction)
   {
     sub_080347BC((s32) self->sprite, self->direction, 5);
     z = 0;
     ((u8 *) self)[2] = 9;
-    M2C_FIELD(self, s32 *, 0x44) = 16;
+    ENTITY_DATA(self, Entity26Data)->unk_00 = 16;
     self->velX = z;
     self->velY = z;
     self->velZ = z;
@@ -183,16 +183,16 @@ void Entity26_State9(struct Entity *self)
 {
   s32 temp_r0;
   s32 temp_r2;
-  if (self->direction == (temp_r2 = M2C_FIELD(self, s32 *, 0x48)))
+  if (self->direction == (temp_r2 = ENTITY_DATA(self, Entity26Data)->unk_04))
   {
     self->state = 0xA;
     return;
   }
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
-    M2C_FIELD(self, s32 *, 0x44) = 0x10;
+    ENTITY_DATA(self, Entity26Data)->unk_00 = 0x10;
     self->direction = (s8) sub_08006784(temp_r2, (s32) self->direction);
   }
 }
@@ -223,7 +223,7 @@ void Entity26_State10(struct Entity *self)
     }
     self->velZ = (s32) (var_r0_3 >> 8);
     sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 2);
-    M2C_FIELD(self, s32 *, 0x44) = (s32) ((0x7F & sub_08054DF8()) + 0x3C);
+    ENTITY_DATA(self, Entity26Data)->unk_00 = (s32) ((0x7F & sub_08054DF8()) + 0x3C);
     var_r0 = 0xB;
   }
   self->state = var_r0;
@@ -235,8 +235,8 @@ void Entity26_State11(struct Entity *self)
   s32 temp_r0;
   s32 temp_r1;
   s8 var_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 < 0x1)
   {
     var_r0 = 1;
@@ -247,7 +247,7 @@ void Entity26_State11(struct Entity *self)
     var_r0 = 0xC;
     goto block_8;
   }
-  temp_r1 = M2C_FIELD(self, s32 *, 0x4C);
+  temp_r1 = ENTITY_DATA(self, Entity26Data)->unk_08;
   if ((1 & temp_r1) || (((v0 = 2) & temp_r1) && (!(0x40 & temp_r1))))
   {
     var_r0 = 8;
@@ -263,33 +263,33 @@ void Entity26_State12(struct Entity *self)
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
-  M2C_FIELD(self, s32 *, 0x44) = 0x10;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = 0x10;
   self->state = 0xD;
 }
 
 void Entity26_State13(struct Entity *self)
 {
-  if (self->direction == M2C_FIELD(self, s32 *, 0x48))
+  if (self->direction == ENTITY_DATA(self, Entity26Data)->unk_04)
   {
-    sub_080347BC((s32) self->sprite, M2C_FIELD(self, s32 *, 0x48), 6);
-    M2C_FIELD(self, s32 *, 0x44) = 4;
-    M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) | 0x10);
+    sub_080347BC((s32) self->sprite, ENTITY_DATA(self, Entity26Data)->unk_04, 6);
+    ENTITY_DATA(self, Entity26Data)->unk_00 = 4;
+    ENTITY_DATA(self, Entity26Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity26Data)->unk_08 | 0x10);
     self->state = 0xE;
     return;
   }
-  M2C_FIELD(self, s32 *, 0x44) -= 1;
-  if (M2C_FIELD(self, s32 *, 0x44) <= 0)
+  ENTITY_DATA(self, Entity26Data)->unk_00 -= 1;
+  if (ENTITY_DATA(self, Entity26Data)->unk_00 <= 0)
   {
-    M2C_FIELD(self, s32 *, 0x44) = 0x10;
-    self->direction = (s8) sub_08006784(M2C_FIELD(self, s32 *, 0x48), (s32) self->direction);
+    ENTITY_DATA(self, Entity26Data)->unk_00 = 0x10;
+    self->direction = (s8) sub_08006784(ENTITY_DATA(self, Entity26Data)->unk_04, (s32) self->direction);
   }
 }
 
 void Entity26_State14(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 == 0)
   {
     sub_080241B8(self, 4);
@@ -299,8 +299,8 @@ void Entity26_State14(struct Entity *self)
   if (sub_08034824(self->sprite) != 0)
   {
     sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 5);
-    M2C_FIELD(self, s32 *, 0x44) = 0x3C;
-    M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) & (~0x10));
+    ENTITY_DATA(self, Entity26Data)->unk_00 = 0x3C;
+    ENTITY_DATA(self, Entity26Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity26Data)->unk_08 & (~0x10));
     self->state = 0x11;
     self->substate = 1;
   }
@@ -315,38 +315,38 @@ void Entity26_State15(struct Entity *self)
   self->accelZ = 0;
   self->accelY = 0;
   self->accelX = 0;
-  M2C_FIELD(self, s32 *, 0x44) = 4;
-  M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) | 0x20);
-  M2C_FIELD(self, s32 *, 0x50) = (s32) (0xB400 / ((s32) gUnk_03003080));
+  ENTITY_DATA(self, Entity26Data)->unk_00 = 4;
+  ENTITY_DATA(self, Entity26Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity26Data)->unk_08 | 0x20);
+  ENTITY_DATA(self, Entity26Data)->unk_0C = (s32) (0xB400 / ((s32) gUnk_03003080));
 }
 
 void Entity26_State16(struct Entity *self)
 {
   s32 n;
-  if ((--M2C_FIELD(self, s32 *, 0x44)) <= 0)
+  if ((--ENTITY_DATA(self, Entity26Data)->unk_00) <= 0)
   {
     ((u8 *) self)[0x2F] = (((u8 *) self)[0x2F] + 1) & 7;
-    if (M2C_FIELD(self, s32 *, 0x50) >= 64)
+    if (ENTITY_DATA(self, Entity26Data)->unk_0C >= 64)
     {
-      M2C_FIELD(self, s32 *, 0x44) = 4;
+      ENTITY_DATA(self, Entity26Data)->unk_00 = 4;
     }
     else
     {
-      M2C_FIELD(self, s32 *, 0x44) = 20 - (M2C_FIELD(self, s32 *, 0x50) >> 2);
+      ENTITY_DATA(self, Entity26Data)->unk_00 = 20 - (ENTITY_DATA(self, Entity26Data)->unk_0C >> 2);
     }
   }
-  if ((--M2C_FIELD(self, s32 *, 0x50)) <= 0)
+  if ((--ENTITY_DATA(self, Entity26Data)->unk_0C) <= 0)
   {
     sub_080347BC((s32) self->sprite, self->direction, 5);
     ((u8 *) self)[2] = 1;
-    M2C_FIELD(self, s32 *, 0x4C) &= ~0x20;
+    ENTITY_DATA(self, Entity26Data)->unk_08 &= ~0x20;
   }
   else
   {
-    sub_08027B50(M2C_FIELD(self, s32 *, 0x48), ((u8 *) self) + 0x1C, 8, 2);
+    sub_08027B50(ENTITY_DATA(self, Entity26Data)->unk_04, ((u8 *) self) + 0x1C, 8, 2);
     n = sub_08024E28(180);
-    self->accelX = (self->accelX * M2C_FIELD(self, s32 *, 0x50)) / n;
-    self->accelZ = (self->accelZ * M2C_FIELD(self, s32 *, 0x50)) / n;
+    self->accelX = (self->accelX * ENTITY_DATA(self, Entity26Data)->unk_0C) / n;
+    self->accelZ = (self->accelZ * ENTITY_DATA(self, Entity26Data)->unk_0C) / n;
     sub_08024DE0(((u8 *) self) + 0x1C);
   }
   sub_080347BC((s32) self->sprite, self->direction, 3);
@@ -355,8 +355,8 @@ void Entity26_State16(struct Entity *self)
 void Entity26_State17(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity26Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity26Data)->unk_00 = temp_r0;
   if (temp_r0 < 0)
   {
     self->state = (u8) self->substate;

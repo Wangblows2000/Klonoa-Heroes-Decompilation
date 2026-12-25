@@ -51,7 +51,7 @@ void Entity3A_State1_Sub1(struct Entity *self, struct Entity3AData *data)
 {
   u8 *temp_r0;
   sub_08054EB4();
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080198F8;
+  self->callback = sub_080198F8;
   M2C_FIELD(self, void (**)(), 0x40) = sub_08019B8C;
   sub_08034C6C(self->sprite, 0x3A, 3);
   sub_080346A0(self->sprite, 4);
@@ -252,7 +252,7 @@ void Entity3A_State1_Sub18(struct Entity *self)
   if (sub_08034824(self->sprite) != 0)
   {
     sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080198F8;
+    self->callback = sub_080198F8;
     self->substate = 0x13;
     sub_080346BC(self->sprite);
   }
@@ -312,7 +312,7 @@ void Entity3A_State1_Sub22(struct Entity *self)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080198F8;
+  self->callback = sub_080198F8;
   sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 2);
   self->substate = 0x17;
 }
@@ -581,7 +581,7 @@ void Entity3A_State2_Sub14(struct Entity *self, struct Entity3AData *data)
   sub_08034C6C(self->sprite, 0x79, 1);
   sub_080346A0(self->sprite, 4);
   sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080198F8;
+  self->callback = sub_080198F8;
   data->unk_00 = 8;
   self->substate = 0xF;
   m4aSongNumStart(0xF9);
@@ -630,7 +630,7 @@ void Entity3A_State3_Sub1(struct Entity *self, struct Entity3AData *data)
 {
   u8 *temp_r0;
   sub_08054EB4();
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08019B24;
+  self->callback = sub_08019B24;
   M2C_FIELD(self, void (**)(), 0x40) = sub_08019B8C;
   sub_08034C6C(self->sprite, 0x76, 1);
   sub_080346A0(self->sprite, 4);

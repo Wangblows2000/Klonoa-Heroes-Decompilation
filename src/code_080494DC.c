@@ -479,7 +479,13 @@ void sub_0804A1A4(s32 arg0)
 
 extern void (*const gUnk_08252194_04A1B8[])(void *) __asm__("gUnk_08252194");
 
-void sub_0804A1B8(u8 *a) { if (sub_08049AC4(a) >= 0) gUnk_08252194_04A1B8[a[3]](a); }
+void sub_0804A1B8(u8 *a)
+{
+  if (sub_08049AC4(a) >= 0)
+  {
+    gUnk_08252194_04A1B8[a[3]](a);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_0804A1E0);
 
@@ -587,6 +593,12 @@ void sub_0804A444(s32 arg0)
 
 extern void (*const gUnk_082521AC_04A458[])(void *) __asm__("gUnk_082521AC");
 
-void sub_0804A458(u8 *a) { if (sub_08049AC4(a) >= 0) gUnk_082521AC_04A458[a[3]](a); }
+void sub_0804A458(u8 *a)
+{
+  if (sub_08049AC4(a) >= 0)
+  {
+    gUnk_082521AC_04A458[a[3]](a);
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_0804A480);

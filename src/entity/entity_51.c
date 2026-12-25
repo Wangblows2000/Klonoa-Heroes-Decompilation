@@ -16,24 +16,24 @@ INCLUDE_ASM("asm/nonmatchings/entity/entity_51", sub_080055A0);
 void Entity51_State1(struct Entity *self, s32 arg1)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
-  M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) + 0x20);
+  temp_r0 = ENTITY_DATA(self, Entity51Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity51Data)->unk_00 = temp_r0;
+  ENTITY_DATA(self, Entity51Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_08 + 0x20);
   if (((s32) (temp_r0 & 3)) <= 1)
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+    self->callback = 0;
   }
   else
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+    self->callback = sub_08024A98;
   }
   if (arg1 & 2U)
   {
-    M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) + 1);
+    ENTITY_DATA(self, Entity51Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_04 + 1);
   }
-  if (((s32) M2C_FIELD(self, s32 *, 0x44)) <= 0)
+  if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+    self->callback = sub_08024A98;
     self->state = 2;
   }
 }
@@ -43,47 +43,47 @@ void Entity51_State2(struct Entity *self, s32 arg1)
   if (4 & arg1)
   {
     self->state = 3;
-    M2C_FIELD(self, s32 *, 0x44) = 0x3C;
+    ENTITY_DATA(self, Entity51Data)->unk_00 = 0x3C;
   }
   if (2 & arg1)
   {
-    M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) + 1);
+    ENTITY_DATA(self, Entity51Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_04 + 1);
   }
 }
 
 void Entity51_State3(struct Entity *self, s32 arg1)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
-  M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) + sub_08024E10(temp_r0 * 0x10));
-  if (((s32) M2C_FIELD(self, s32 *, 0x44)) <= 0)
+  temp_r0 = ENTITY_DATA(self, Entity51Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity51Data)->unk_00 = temp_r0;
+  ENTITY_DATA(self, Entity51Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_08 + sub_08024E10(temp_r0 * 0x10));
+  if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
     self->state = 4;
-    M2C_FIELD(self, s32 *, 0x44) = 0x3C;
+    ENTITY_DATA(self, Entity51Data)->unk_00 = 0x3C;
   }
   if (2 & arg1)
   {
-    M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) + 1);
+    ENTITY_DATA(self, Entity51Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_04 + 1);
   }
 }
 
 void Entity51_State4(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity51Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity51Data)->unk_00 = temp_r0;
   if (((s32) (temp_r0 & 3)) <= 1)
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+    self->callback = 0;
   }
   else
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+    self->callback = sub_08024A98;
   }
-  if (((s32) M2C_FIELD(self, s32 *, 0x44)) <= 0)
+  if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
-    M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+    self->callback = 0;
     self->state = 5;
   }
 }

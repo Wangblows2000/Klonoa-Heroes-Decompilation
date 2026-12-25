@@ -48,13 +48,13 @@ void Entity96_Update(struct Entity *self)
 {
   s32 sp0;
   u8 *temp_r0;
-  if (!(M2C_FIELD(self, s32 *, 0x4C) & 8))
+  if (!(ENTITY_DATA(self, Entity96Data)->unk_08 & 8))
   {
     temp_r0 = sub_08024218(self, 1, &sp0);
     if (temp_r0 != 0)
     {
       sub_0804779C(temp_r0, sp0, 2, 1);
-      M2C_FIELD(self, s32 *, 0x4C) = (s32) (M2C_FIELD(self, s32 *, 0x4C) | 8);
+      ENTITY_DATA(self, Entity96Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity96Data)->unk_08 | 8);
     }
   }
   if (sub_08034824(self->sprite) != 0)

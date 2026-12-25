@@ -149,7 +149,7 @@ extern u8 gUnk_03006D74[];
 extern u8 gUnk_03006E00[];
 extern struct G_03006E10 gUnk_03006E10;
 extern u8 gUnk_03006F14[];
-extern u8 gEEPROMConfig[];
+extern u32 * gEEPROMConfig;
 extern u8 SoundMainRAM_Buffer[];
 extern u8 SOUND_INFO_PTR[];
 extern s16 gUnk_03007FF8;

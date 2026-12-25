@@ -49,9 +49,12 @@ $(BUILD)/%.o: %.s baserom.gba
 	@$(AS) $(ASFLAGS) --MD $(@:.o=.d) -o $@ $<
 
 report: $(ELF)
-	python3 tools/report.py --json $(BUILD)/report.json --markdown docs/progress.md
+	python3 tools/report.py --json $(BUILD)/report.json --markdown docs/progress.md --readme README.md
 
 clean:
 	rm -rf $(BUILD) $(ROM) $(ELF)
+
+# asm files disappear as functions get matched; stale dependency lists must not break the build
+asm/nonmatchings/%.s: ;
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)

@@ -52,7 +52,7 @@ void Entity58_State2_Sub1(struct Entity *self, struct Entity58Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_080249C8;
+  self->callback = sub_080249C8;
   sub_0804E308(self, self->type);
   sub_080347BC((s32) self->sprite, self->direction, 6);
   self->substate = 2;
@@ -149,11 +149,11 @@ void Entity58_State2_Sub6(struct Entity *self, struct Entity58Data *data)
   {
     if (M2C_FIELD(self, s32 *, 0x44) & 2)
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = 0;
+      self->callback = 0;
     }
     else
     {
-      M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A98;
+      self->callback = sub_08024A98;
     }
   }
 }

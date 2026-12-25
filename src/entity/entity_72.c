@@ -51,7 +51,7 @@ void Entity72_Update(struct Entity *self)
       if (temp_r5 <= 0x2000U)
       {
         var_r8 = 0;
-        if (M2C_FIELD(self, s32 *, 0x4C) == 2)
+        if (ENTITY_DATA(self, Entity72Data)->unk_08 == 2)
         {
           if (((s32) temp_r7) <= 0xFFF)
           {
@@ -76,14 +76,14 @@ void Entity72_Update(struct Entity *self)
       }
     }
   }
-  temp_r0_2 = M2C_FIELD(self, s32 *, 0x50) - 1;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0_2;
+  temp_r0_2 = ENTITY_DATA(self, Entity72Data)->unk_0C - 1;
+  ENTITY_DATA(self, Entity72Data)->unk_0C = temp_r0_2;
   if (temp_r0_2 == 0)
   {
-    sub_0800A81C(M2C_FIELD(self, s32 *, 0x44), M2C_FIELD(self, s32 *, 0x48), M2C_FIELD(self, s32 *, 0x4C));
-    sub_0800A850(M2C_FIELD(self, s32 *, 0x44), M2C_FIELD(self, s32 *, 0x48));
+    sub_0800A81C(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04, ENTITY_DATA(self, Entity72Data)->unk_08);
+    sub_0800A850(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04);
   }
-  if ((((s32) M2C_FIELD(self, s32 *, 0x50)) <= 0) && (var_r8 != 0))
+  if ((((s32) ENTITY_DATA(self, Entity72Data)->unk_0C) <= 0) && (var_r8 != 0))
   {
     sub_08052FE0((s32) self);
   }

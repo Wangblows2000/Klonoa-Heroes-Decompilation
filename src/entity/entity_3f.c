@@ -348,7 +348,7 @@ void Entity3F_State2_Sub20(struct Entity *self, struct Entity3FData *data)
     self->substate = (u8) (self->substate + 1);
     sub_08024B10(self, 0xDF);
     sub_080344E8(self->sprite, (s32) ((s8) ((u8) self->direction)), 3U, 3);
-    M2C_FIELD(self, void (**)(void *), 0x3C) = sub_08024A80;
+    self->callback = sub_08024A80;
     sub_080345F0(self->sprite);
     data->unk_02 = (u16) (0x7FFF & data->unk_02);
     M2C_FIELD(M2C_FIELD(self->stats, void **, 0x24), s32 *, 0x48) = 0;
@@ -822,7 +822,7 @@ void Entity3F_State2_Sub24(struct Entity *self, struct Entity3FData *data)
   self->velZ = 0;
   data->unk_00 = 2;
   data->unk_0C = 0;
-  M2C_FIELD(self, void (**)(void *), 0x3C) = sub_0800F470;
+  self->callback = sub_0800F470;
   self->substate = (u8) (self->substate + 1);
   sub_08024B10(self, 0xE0);
 }

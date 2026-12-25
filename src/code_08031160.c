@@ -11,7 +11,24 @@ s32 sub_08031160(u8 *arg0, u8 *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/code_08031160", sub_0803119C);
 
-s32 sub_08031220(void *arg0, s32 arg1) { u16 v, w; s32 x; (*(u16 * *) &gUnk_0300003C) = M2C_FIELD(arg0, u16 **, 0xB4); v = sub_0802F8FC((*(u16 * *) &gUnk_0300003C)[1]); v &= 0x3F; v |= 0x20; w = sub_0802CC6C(arg1 + 0x334, 2); x = (w & 0x3F00) | v; if (w != x) sub_0802CC54((u8 *)(arg1 + 0x334), 2, x); M2C_FIELD(arg0, s32 *, 0xB4) += 4; return 1; }
+s32 sub_08031220(void *arg0, s32 arg1)
+{
+  u16 v;
+  u16 w;
+  s32 x;
+  *((u16 **) (&gUnk_0300003C)) = M2C_FIELD(arg0, u16 **, 0xB4);
+  v = sub_0802F8FC((*((u16 **) (&gUnk_0300003C)))[1]);
+  v &= 0x3F;
+  v |= 0x20;
+  w = sub_0802CC6C(arg1 + 0x334, 2);
+  x = (w & 0x3F00) | v;
+  if (w != x)
+  {
+    sub_0802CC54((u8 *) (arg1 + 0x334), 2, x);
+  }
+  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08031160", sub_0803127C);
 
@@ -67,9 +84,55 @@ s32 sub_080314FC(u8 *arg0, s32 arg1)
 
 struct Q_031520 { u8 a[0x1AE]; u8 b; u8 c[0x13D]; s32 d; u8 e[0x8C]; s32 f; s32 g; };
 
-s32 sub_08031520(void *arg0, void *arg1) { struct Q_031520 *q = arg1; s32 *f = &q->f; s32 w; if (((s32 (*)(s32)) sub_0804E578)(f[1]) == 8) { if (q->b) { sub_0802D47C(); q->b = 0; } w = 0x4A; } else { if (q->b == 0) { sub_0802D494(); q->b++; } w = 0x94; } sub_0802CD24((s32)q + 0x334, q->d, 2, 0, 29, w); M2C_FIELD(arg0, s32 *, 0xB4) += 4; return 1; }
+s32 sub_08031520(void *arg0, void *arg1)
+{
+  struct Q_031520 *q = arg1;
+  s32 *f = &q->f;
+  s32 w;
+  if (((s32 (*)(s32)) sub_0804E578)(f[1]) == 8)
+  {
+    if (q->b)
+    {
+      sub_0802D47C();
+      q->b = 0;
+    }
+    w = 0x4A;
+  }
+  else
+  {
+    if (q->b == 0)
+    {
+      sub_0802D494();
+      q->b++;
+    }
+    w = 0x94;
+  }
+  sub_0802CD24(((s32) q) + 0x334, q->d, 2, 0, 29, w);
+  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  return 1;
+}
 
-s32 sub_08031598(void *arg0, s32 arg1) { u16 v, w; (*(s16 * *) &gUnk_03000038) = M2C_FIELD(arg0, s16 **, 0xB4); w = v = sub_0802CC6C(arg1 + 0x334, 0); if ((*(s16 * *) &gUnk_03000038)[1] == 0) v |= 0x400; else v &= ~0x400; if (w != v) sub_0802CC54((u8 *)(arg1 + 0x334), 0, v); M2C_FIELD(arg0, s32 *, 0xB4) += 4; return 1; }
+s32 sub_08031598(void *arg0, s32 arg1)
+{
+  u16 v;
+  u16 w;
+  *((s16 **) (&gUnk_03000038)) = M2C_FIELD(arg0, s16 **, 0xB4);
+  w = (v = sub_0802CC6C(arg1 + 0x334, 0));
+  if ((*((s16 **) (&gUnk_03000038)))[1] == 0)
+  {
+    v |= 0x400;
+  }
+  else
+  {
+    v &= ~0x400;
+  }
+  if (w != v)
+  {
+    sub_0802CC54((u8 *) (arg1 + 0x334), 0, v);
+  }
+  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  return 1;
+}
 
 s32 sub_080315FC(u8 *arg0, u8 *arg1)
 {
@@ -91,7 +154,20 @@ s32 sub_08031644(u8 *arg0, u8 *arg1)
   return 1;
 }
 
-s32 sub_0803168C(void *arg0, void *arg1) { (*(s16 * *) &gUnk_03000038) = M2C_FIELD(arg0, s16 **, 0xB4); if ((*(s16 * *) &gUnk_03000038)[1] == 0) M2C_FIELD(arg1, s32 *, 0x198) |= 0x800; else M2C_FIELD(arg1, s32 *, 0x198) &= ~0x800; M2C_FIELD(arg0, s32 *, 0xB4) += 4; return 1; }
+s32 sub_0803168C(void *arg0, void *arg1)
+{
+  *((s16 **) (&gUnk_03000038)) = M2C_FIELD(arg0, s16 **, 0xB4);
+  if ((*((s16 **) (&gUnk_03000038)))[1] == 0)
+  {
+    M2C_FIELD(arg1, s32 *, 0x198) |= 0x800;
+  }
+  else
+  {
+    M2C_FIELD(arg1, s32 *, 0x198) &= ~0x800;
+  }
+  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  return 1;
+}
 
 s32 sub_080316DC(u8 *arg0, u8 *arg1)
 {
@@ -249,7 +325,20 @@ s32 sub_0803191C(u8 *arg0, u8 *arg1)
   return 1;
 }
 
-s32 sub_08031988(s32 arg0, s16 arg1) { s32 i; s16 *p = (s16 *)(arg0 + 0x330); for (i = 0; i < 2; i++) if (p[i] == arg1 || p[i] == -1) return i; return -1; }
+s32 sub_08031988(s32 arg0, s16 arg1)
+{
+  s32 i;
+  s16 *p = (s16 *) (arg0 + 0x330);
+  for (i = 0; i < 2; i++)
+  {
+    if ((p[i] == arg1) || (p[i] == (-1)))
+    {
+      return i;
+    }
+  }
+
+  return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08031160", sub_080319BC);
 
@@ -337,7 +426,20 @@ s32 sub_08031BDC(u8 *arg0, u8 *arg1)
 
 struct E4_031C0C { u16 a; u8 b; u8 c; };
 
-void *sub_08031C0C(void *arg0) { struct E4_031C0C *p = arg0; s32 i; for (i = 0; i < 2; i++, p++) if (p->b == 0) return p; return 0; }
+void *sub_08031C0C(void *arg0)
+{
+  struct E4_031C0C *p = arg0;
+  s32 i;
+  for (i = 0; i < 2; i++, p++)
+  {
+    if (p->b == 0)
+    {
+      return p;
+    }
+  }
+
+  return 0;
+}
 
 void *sub_08031C2C(u8 *arg0, u16 arg1)
 {

@@ -3,6 +3,63 @@
 
 /* Layouts are derived from observed accesses. unk_XX fields have no established meaning. */
 
+struct Entity;
+struct Entity01Data;
+struct Entity03Data;
+struct Entity06Data;
+struct Entity09Data;
+struct Entity0BData;
+struct Entity0DData;
+struct Entity0FData;
+struct Entity11Data;
+struct Entity14Data;
+struct Entity19Data;
+struct Entity1CData;
+struct Entity1FData;
+struct Entity21Data;
+struct Entity23Data;
+struct Entity26Data;
+struct Entity27Data;
+struct Entity2AData;
+struct Entity2DData;
+struct Entity31Data;
+struct Entity33Data;
+struct Entity35Data;
+struct Entity36Data;
+struct Entity37Data;
+struct Entity39Data;
+struct Entity3AData;
+struct Entity3BData;
+struct Entity3CData;
+struct Entity3DData;
+struct Entity3EData;
+struct Entity3FData;
+struct Entity46Data;
+struct Entity51Data;
+struct Entity57Data;
+struct Entity58Data;
+struct Entity5FData;
+struct Entity62Data;
+struct Entity6AData;
+struct Entity6DData;
+struct Entity70Data;
+struct Entity73Data;
+struct Entity74Data;
+struct Entity7AData;
+struct Entity7CData;
+struct Entity7DData;
+struct Entity80Data;
+struct Entity83Data;
+struct Entity86Data;
+struct Entity87Data;
+struct Entity88Data;
+struct Entity8BData;
+struct Entity8EData;
+struct Entity97Data;
+struct EntityA3Data;
+struct Sprite;
+struct Stats;
+#define ENTITY_DATA(entity, T) ((struct T *) ((u8 *) (entity) + sizeof(struct Entity)))
 struct Sprite;
 struct Stats;
 
@@ -127,6 +184,12 @@ struct Entity14Data {
     /* 0x0C */ u8 *unk_0C;
 };
 
+struct Entity19Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 unk_08;
+};
+
 struct Entity1CData {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -163,6 +226,13 @@ struct Entity23Data {
     /* 0x08 */ u32 unk_08;
 };
 
+struct Entity26Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
 struct Entity27Data {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
@@ -177,6 +247,26 @@ struct Entity2AData {
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ u8 pad_06[0x4];
     /* 0x0A */ s16 unk_0A;
+};
+
+struct Entity31Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity33Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ void *unk_0C;
+};
+
+struct Entity35Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
 };
 
 struct Entity36Data {
@@ -299,6 +389,27 @@ struct Entity46Data {
     /* 0x0C */ s32 unk_0C;
 };
 
+struct Entity50Data {
+    /* 0x00 */ s32 unk_00;
+};
+
+struct Entity51Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+};
+
+struct Entity53Data {
+    /* 0x00 */ u8 pad_00[0x4];
+    /* 0x04 */ s32 unk_04;
+};
+
+struct Entity54Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 unk_08;
+};
+
 struct Entity57Data {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
@@ -316,6 +427,12 @@ struct Entity58Data {
     /* 0x0F */ s8 unk_0F;
 };
 
+struct Entity5FData {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+};
+
 struct Entity62Data {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
@@ -323,6 +440,27 @@ struct Entity62Data {
     /* 0x05 */ u8 pad_05[0x3];
     /* 0x08 */ void *unk_08;
     /* 0x0C */ u32 unk_0C;
+};
+
+struct Entity65Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity66Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity67Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity6AData {
@@ -335,6 +473,10 @@ struct Entity6AData {
     /* 0x0F */ s8 unk_0F;
 };
 
+struct Entity6DData {
+    /* 0x00 */ s32 unk_00;
+};
+
 struct Entity70Data {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
@@ -342,6 +484,13 @@ struct Entity70Data {
     /* 0x08 */ u16 unk_08;
     /* 0x0A */ u8 pad_0A[0x2];
     /* 0x0C */ void *unk_0C;
+};
+
+struct Entity72Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity73Data {
@@ -362,6 +511,20 @@ struct Entity74Data {
     /* 0x0C */ s32 unk_0C;
 };
 
+struct Entity77Data {
+    /* 0x00 */ u8 pad_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity78Data {
+    /* 0x00 */ u8 pad_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
 struct Entity7CData {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
@@ -375,9 +538,92 @@ struct Entity7DData {
     /* 0x0A */ s16 unk_0A;
 };
 
+struct Entity7FData {
+    /* 0x00 */ u8 *unk_00;
+};
+
+struct Entity80Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+};
+
+struct Entity81Data {
+    /* 0x00 */ u8 pad_00[0x4];
+    /* 0x04 */ s32 unk_04;
+};
+
+struct Entity83Data {
+    /* 0x00 */ s32 unk_00;
+};
+
+struct Entity85Data {
+    /* 0x00 */ u8 *unk_00;
+};
+
+struct Entity86Data {
+    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x08 */ s32 unk_08;
+};
+
+struct Entity87Data {
+    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x08 */ s32 unk_08;
+};
+
+struct Entity88Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+};
+
+struct Entity8BData {
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity8EData {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ u8 pad_04[0x8];
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity96Data {
+    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x08 */ s32 unk_08;
+};
+
+struct Entity97Data {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct EntityA1Data {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ s32 unk_04;
+};
+
 struct EntityA3Data {
     /* 0x00 */ u8 pad_00[0x8];
     /* 0x08 */ u8 *unk_08;
+};
+
+struct EntityA9Data {
+    /* 0x00 */ s32 unk_00;
+};
+
+struct EntityAAData {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ s32 unk_04;
+};
+
+struct EntityB5Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void *unk_08;
 };
 
 struct G_02031440 {
@@ -485,7 +731,7 @@ struct G_03003670 {
     /* 0x105 */ s8 unk_105;
     /* 0x106 */ s8 unk_106;
     /* 0x107 */ s8 unk_107;
-    /* 0x108 */ s32 unk_108;
+    /* 0x108 */ u32 unk_108;
     /* 0x10C */ u8 *unk_10C;
     /* 0x110 */ u8 pad_110[0xD];
     /* 0x11D */ s8 unk_11D;

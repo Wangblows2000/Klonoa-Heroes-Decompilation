@@ -27,7 +27,19 @@ INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_08056594);
 
 INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_0805671C);
 
-INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_080568F0);
+void sub_080568F0(u16 *arg0)
+{
+  s32 z = 0;
+  u16 i = 0;
+  while (1) {
+    if (i < *gEEPROMConfig)
+      ;
+    else
+      break;
+    *arg0++ = z;
+    i += sizeof(u16);
+  }
+}
 
 void sub_08056918(void)
 {

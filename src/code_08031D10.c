@@ -30,11 +30,52 @@ s32 sub_08031D48(s32 arg0)
 
 struct X_031D5C { u8 a[176]; s32 b0, b4, b8; s16 bc, be; u16 c0; s16 c2; s32 c4, c8; u8 e[8]; s16 d4; u8 f[14]; };
 
-void sub_08031D5C(void *arg0) { struct X_031D5C *p = arg0; memset(p, 0, 228); sub_0802D18C(p); sub_0802D18C(p->a + 64); M2C_FIELD(p, s32 *, 64) = 0x100; M2C_FIELD(p, s32 *, 68) = 0x100; sub_0802D1B0((s32)(p->a + 128)); p->b0 = 0; p->b4 = p->b8 = 0; p->c0 = 0xFFFF; p->be = -1; p->bc = -1; p->c2 = 0; p->c4 = 0; p->c8 = 0; p->d4 = -1; }
+void sub_08031D5C(void *arg0)
+{
+  struct X_031D5C *p = arg0;
+  memset(p, 0, 228);
+  sub_0802D18C(p);
+  sub_0802D18C(p->a + 64);
+  M2C_FIELD(p, s32 *, 64) = 0x100;
+  M2C_FIELD(p, s32 *, 68) = 0x100;
+  sub_0802D1B0((s32) (p->a + 128));
+  p->b0 = 0;
+  p->b4 = (p->b8 = 0);
+  p->c0 = 0xFFFF;
+  p->be = -1;
+  p->bc = -1;
+  p->c2 = 0;
+  p->c4 = 0;
+  p->c8 = 0;
+  p->d4 = -1;
+}
 
 struct E228_031DCC { u8 a[176]; s32 f; u8 b[48]; };
 
-void *sub_08031DCC(void *arg0, s32 arg1) { s32 i; struct E228_031DCC *q; if (arg1 == (s32)arg0) i = 0; else i = (arg1 - M2C_FIELD(arg0, s32 *, 0x100)) / 228 + 1; for (q = M2C_FIELD(arg0, struct E228_031DCC **, 0x100) + i; i < 16; i++, q++) if (q->f == 0) { sub_08031D5C(q); M2C_FIELD(arg0, s32 *, 0xFC)++; return q; } return 0; }
+void *sub_08031DCC(void *arg0, s32 arg1)
+{
+  s32 i;
+  struct E228_031DCC *q;
+  if (arg1 == ((s32) arg0))
+  {
+    i = 0;
+  }
+  else
+  {
+    i = ((arg1 - M2C_FIELD(arg0, s32 *, 0x100)) / 228) + 1;
+  }
+  for (q = M2C_FIELD(arg0, struct E228_031DCC **, 0x100) + i; i < 16; i++, q++)
+  {
+    if (q->f == 0)
+    {
+      sub_08031D5C(q);
+      M2C_FIELD(arg0, s32 *, 0xFC)++;
+      return q;
+    }
+  }
+
+  return 0;
+}
 
 void *sub_08031E2C(u8 *arg0, s16 arg1)
 {
@@ -60,7 +101,20 @@ void *sub_08031E2C(u8 *arg0, s16 arg1)
 
 struct E228_031E64 { u8 a[176]; s32 f; u8 b[48]; };
 
-void *sub_08031E64(void *arg0, s32 arg1) { struct E228_031E64 *p; s32 i; for (i = 0, p = M2C_FIELD(arg0, struct E228_031E64 **, 0x100); i < 16; i++, p++) if (p->f & arg1) return p; return 0; }
+void *sub_08031E64(void *arg0, s32 arg1)
+{
+  struct E228_031E64 *p;
+  s32 i;
+  for (i = 0, p = M2C_FIELD(arg0, struct E228_031E64 **, 0x100); i < 16; i++, p++)
+  {
+    if (p->f & arg1)
+    {
+      return p;
+    }
+  }
+
+  return 0;
+}
 
 void sub_08031E90(u8 *arg0, s32 arg1)
 {

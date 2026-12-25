@@ -5,11 +5,11 @@ INCLUDE_ASM("asm/nonmatchings/entity/entity_7f", sub_08002FF8);
 void Entity7F_Update(struct Entity *self)
 {
   u8 *p = ((u8 *) self) + 0x44;
-  u8 *q = M2C_FIELD(self, u8 **, 0x44) + 0x44;
-  sub_08002650(self, M2C_FIELD(self, u8 **, 0x44), 0x600);
-  if (M2C_FIELD(self, u8 **, 0x44))
+  u8 *q = ENTITY_DATA(self, Entity7FData)->unk_00 + 0x44;
+  sub_08002650(self, ENTITY_DATA(self, Entity7FData)->unk_00, 0x600);
+  if (ENTITY_DATA(self, Entity7FData)->unk_00)
   {
-    p[14] = (ArcTan2(M2C_FIELD(M2C_FIELD(self, u8 **, 0x44), s32 *, 4) - self->posX, M2C_FIELD(q, s16 *, 0xC)) >> 8) - 0x40;
+    p[14] = (ArcTan2(M2C_FIELD(ENTITY_DATA(self, Entity7FData)->unk_00, s32 *, 4) - self->posX, M2C_FIELD(q, s16 *, 0xC)) >> 8) - 0x40;
   }
   else
   {

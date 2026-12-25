@@ -77,20 +77,20 @@ void Entity65_Update(struct Entity *self)
   s32 temp_r5;
   u8 *temp_r0;
   u8 *temp_r6;
-  temp_r0 = M2C_FIELD(self, void **, 0x48);
-  temp_r1 = M2C_FIELD(self, s32 *, 0x44);
+  temp_r0 = ENTITY_DATA(self, Entity65Data)->unk_04;
+  temp_r1 = ENTITY_DATA(self, Entity65Data)->unk_00;
   temp_r3 = temp_r1 - 1;
-  M2C_FIELD(self, s32 *, 0x44) = temp_r3;
+  ENTITY_DATA(self, Entity65Data)->unk_00 = temp_r3;
   if (M2C_FIELD(temp_r0, u8 *, 0) == 3)
   {
     temp_r6 = M2C_FIELD(temp_r0, void **, 0x38);
     if (M2C_FIELD(temp_r6, s16 *, 0) > 0)
     {
-      if (temp_r3 <= M2C_FIELD(self, s32 *, 0x4C))
+      if (temp_r3 <= ENTITY_DATA(self, Entity65Data)->unk_08)
       {
-        temp_r4 = M2C_FIELD(self, s32 *, 0x50);
+        temp_r4 = ENTITY_DATA(self, Entity65Data)->unk_0C;
         sp0 = self;
-        temp_r5 = ((temp_r4 * temp_r1) / M2C_FIELD(self, s32 *, 0x4C)) - ((temp_r3 * temp_r4) / M2C_FIELD(self, s32 *, 0x4C));
+        temp_r5 = ((temp_r4 * temp_r1) / ENTITY_DATA(self, Entity65Data)->unk_08) - ((temp_r3 * temp_r4) / ENTITY_DATA(self, Entity65Data)->unk_08);
         if (temp_r5 > 0)
         {
           if (M2C_FIELD(temp_r6, s16 *, 0) < (M2C_FIELD(temp_r6, s16 *, 2) - temp_r5))
@@ -111,9 +111,9 @@ void Entity65_Update(struct Entity *self)
   }
   else
   {
-    M2C_FIELD(self, s32 *, 0x44) = 0;
+    ENTITY_DATA(self, Entity65Data)->unk_00 = 0;
   }
-  if (M2C_FIELD(self, s32 *, 0x44) <= 0)
+  if (ENTITY_DATA(self, Entity65Data)->unk_00 <= 0)
   {
     sp0 = self;
     sub_080344B0((u32) self->sprite);

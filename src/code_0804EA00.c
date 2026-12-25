@@ -86,9 +86,49 @@ s32 sub_0804EAD0(s32 arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804EAE8);
 
-void sub_0804ED88(u32 a, s32 b) { s32 i; M2C_FIELD(((u8 *) &gUnk_03003670), u32 *, 0x108) = a; for (i = 0; i < 32; i++) { if (a & 1) m4aMPlayFadeOutTemporarily(gUnk_082526D0[i], b); else if (a == 0) break; a >>= 1; } }
+void sub_0804ED88(u32 a, s32 b)
+{
+  s32 i;
+  gUnk_03003670.unk_108 = a;
+  for (i = 0; i < 32; i++)
+  {
+    if (a & 1)
+    {
+      m4aMPlayFadeOutTemporarily(gUnk_082526D0[i], b);
+    }
+    else
+    {
+      if (a == 0)
+      {
+        break;
+      }
+    }
+    a >>= 1;
+  }
 
-void sub_0804EDD0(u32 a, s32 b) { s32 i; M2C_FIELD(((u8 *) &gUnk_03003670), u32 *, 0x108) = 0; for (i = 0; i < 32; i++) { if (a & 1) m4aMPlayFadeIn(gUnk_082526D0[i], b); else if (a == 0) break; a >>= 1; } }
+}
+
+void sub_0804EDD0(u32 a, s32 b)
+{
+  s32 i;
+  gUnk_03003670.unk_108 = 0;
+  for (i = 0; i < 32; i++)
+  {
+    if (a & 1)
+    {
+      m4aMPlayFadeIn(gUnk_082526D0[i], b);
+    }
+    else
+    {
+      if (a == 0)
+      {
+        break;
+      }
+    }
+    a >>= 1;
+  }
+
+}
 
 void sub_0804EE18(s32 arg0)
 {
@@ -115,7 +155,17 @@ struct B_04EE44 { s32 *p; s32 b, c; };
 extern struct A_04EE44 gUnk_0806D420_04EE44[] __asm__("gSongTable");
 extern struct B_04EE44 gUnk_0806D39C_04EE44[] __asm__("gMPlayTable");
 
-s32 sub_0804EE44(u16 a) { struct A_04EE44 *t = gUnk_0806D420_04EE44; struct A_04EE44 *p = &t[a]; s32 n = p->b; if (p->a == *gUnk_0806D39C_04EE44[n].p) return 0; return -1; }
+s32 sub_0804EE44(u16 a)
+{
+  struct A_04EE44 *t = gUnk_0806D420_04EE44;
+  struct A_04EE44 *p = &t[a];
+  s32 n = p->b;
+  if (p->a == (*gUnk_0806D39C_04EE44[n].p))
+  {
+    return 0;
+  }
+  return -1;
+}
 
 s32 sub_0804EE7C(s32 arg0)
 {
@@ -226,7 +276,36 @@ s32 sub_0804F100(void)
   }
 }
 
-s32 sub_0804F120(void) { s32 m = ((s8 *) &gUnk_03003670)[0]; if (m == 4 || m == 8) { switch (((s8 *) &gUnk_03003670)[3]) { case 0: case 1: case 2: case 4: case 5: case 7: return 0; case 3: case 6: break; } } return -1; }
+s32 sub_0804F120(void)
+{
+  s32 m = ((s8 *) (&gUnk_03003670))[0];
+  if ((m == 4) || (m == 8))
+  {
+    switch (((s8 *) (&gUnk_03003670))[3])
+    {
+      case 0:
+
+      case 1:
+
+      case 2:
+
+      case 4:
+
+      case 5:
+
+      case 7:
+        return 0;
+
+      case 3:
+
+      case 6:
+        break;
+
+    }
+
+  }
+  return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804F178);
 

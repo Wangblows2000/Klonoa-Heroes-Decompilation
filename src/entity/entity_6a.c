@@ -132,7 +132,7 @@ void Entity6A_Update(struct Entity *self)
   gUnk_08250D98[self->state](self, v0);
   if (self->active != 0)
   {
-    temp_r3 = M2C_FIELD(self, void **, 0x44);
+    temp_r3 = ENTITY_DATA(self, Entity6AData)->unk_00;
     sub_0801F8C0((((s32) M2C_FIELD(temp_r3, s32 *, 4)) >> 8) - gUnk_03005F60.unk_62, (((s32) M2C_FIELD(temp_r3, s32 *, 0xC)) >> 8) - gUnk_03005F60.unk_64);
   }
 }

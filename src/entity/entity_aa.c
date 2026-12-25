@@ -22,11 +22,11 @@ void *sub_08011648(struct Entity *self, s32 arg1, s32 arg2)
 void EntityAA_Update(struct Entity *self)
 {
   u8 *temp_r1;
-  temp_r1 = M2C_FIELD(self, void **, 0x44);
+  temp_r1 = ENTITY_DATA(self, EntityAAData)->unk_00;
   self->posX = (s32) M2C_FIELD(temp_r1, s32 *, 4);
   self->posY = (s32) M2C_FIELD(temp_r1, s32 *, 8);
   self->posZ = (s32) M2C_FIELD(temp_r1, s32 *, 0xC);
-  if ((M2C_FIELD(self, s32 *, 0x48) == 0) && (sub_08034824(self->sprite) != 0))
+  if ((ENTITY_DATA(self, EntityAAData)->unk_04 == 0) && (sub_08034824(self->sprite) != 0))
   {
     sub_080344B0((u32) self->sprite);
     sub_08052FE0((s32) self);

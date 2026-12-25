@@ -21,18 +21,18 @@ void *sub_08000A88(u8 *arg0)
 void Entity8E_State1(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x50) + 0x10;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity8EData)->unk_0C + 0x10;
+  ENTITY_DATA(self, Entity8EData)->unk_0C = temp_r0;
   if (temp_r0 > 0xFF)
   {
-    M2C_FIELD(self, s32 *, 0x50) = 0x100;
+    ENTITY_DATA(self, Entity8EData)->unk_0C = 0x100;
     self->state = (u8) (self->state + 1);
   }
 }
 
 void Entity8E_State2(struct Entity *self)
 {
-  if (M2C_FIELD(self, s32 *, 0x44) != 0)
+  if (ENTITY_DATA(self, Entity8EData)->unk_00 != 0)
   {
     self->state = (u8) (self->state + 1);
   }
@@ -41,15 +41,18 @@ void Entity8E_State2(struct Entity *self)
 void Entity8E_State3(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(self, s32 *, 0x50) - 0x10;
-  M2C_FIELD(self, s32 *, 0x50) = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity8EData)->unk_0C - 0x10;
+  ENTITY_DATA(self, Entity8EData)->unk_0C = temp_r0;
   if (temp_r0 <= 0)
   {
-    M2C_FIELD(self, s32 *, 0x50) = 0;
+    ENTITY_DATA(self, Entity8EData)->unk_0C = 0;
     self->state = (u8) (self->state + 1);
   }
 }
 
 extern void (*const gUnk_0824FFF8_000B14[])(u8 *arg0) __asm__("gUnk_0824FFF8");
 
-void Entity8E_Update(u8 *arg0) { gUnk_0824FFF8_000B14[arg0[2]](arg0); }
+void Entity8E_Update(struct Entity *self)
+{
+  gUnk_0824FFF8_000B14[((u8 *) self)[2]](self);
+}
