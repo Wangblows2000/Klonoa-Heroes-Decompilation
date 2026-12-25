@@ -84,7 +84,7 @@ _0804A974:
 	ldr r0, [r6, #52]
 	bl sub_080346BC
 	mov r0, #75
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r0, r6, #0
 _0804A9EE:
 	pop {r3}

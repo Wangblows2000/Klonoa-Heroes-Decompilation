@@ -38,7 +38,7 @@ _08046BB4:
 	cmp r6, r0
 	bne _08046BF2
 	mov r0, #52
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #1
 	str r0, [r4, #72]
 	add r0, r4, #0

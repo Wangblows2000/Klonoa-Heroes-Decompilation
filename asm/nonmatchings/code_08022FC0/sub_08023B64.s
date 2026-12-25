@@ -52,7 +52,7 @@ _08023BB0:
 	add r0, #4
 	strb r0, [r4, #8]
 	ldr r0, _08023BC8
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08023BE2
 _08023BC8:
 	.4byte 0x26F
@@ -66,7 +66,7 @@ _08023BCC:
 	add r0, #1
 	strb r0, [r4, #8]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08023BE2:
 	mov r0, #9
 	ldrsb r0, [r4, r0]
@@ -90,7 +90,7 @@ _08023BFC:
 	cmp r1, r0
 	beq _08023C0E
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08023C0E:
 	mov r1, #9
 	ldrsb r1, [r4, r1]

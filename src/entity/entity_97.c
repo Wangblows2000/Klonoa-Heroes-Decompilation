@@ -1,53 +1,80 @@
 #include "global.h"
 
-s32 sub_08000940(u8 *arg0) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-
-    temp_r1 = ((s32) M2C_FIELD(arg0, s32 *, 0) >> 8) - M2C_FIELD(gUnk_03005F60, s16 *, 0x62);
-    if ((temp_r1 >= -0x20) && (temp_r1 <= (s32) (M2C_FIELD(gUnk_03003670, s16 *, 0xE4) + 0x20))) {
-        temp_r1_2 = ((s32) M2C_FIELD(arg0, s32 *, 8) >> 8) - M2C_FIELD(gUnk_03005F60, s16 *, 0x64);
-        if ((temp_r1_2 >= -0x20) && (temp_r1_2 <= (s32) (M2C_FIELD(gUnk_03003670, s16 *, 0xE6) + 0x20))) {
-            return 1;
-        }
+s32 sub_08000940(u8 *arg0)
+{
+  s32 temp_r1;
+  s32 temp_r1_2;
+  temp_r1 = (((s32) M2C_FIELD(arg0, s32 *, 0)) >> 8) - gUnk_03005F60.unk_62;
+  if ((temp_r1 >= (-0x20)) && (temp_r1 <= ((s32) (gUnk_03003670.unk_E4 + 0x20))))
+  {
+    temp_r1_2 = (((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8) - gUnk_03005F60.unk_64;
+    if ((temp_r1_2 >= (-0x20)) && (temp_r1_2 <= ((s32) (gUnk_03003670.unk_E6 + 0x20))))
+    {
+      return 1;
     }
-    return 0;
+  }
+  return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_97", sub_080009A0);
+void *sub_080009A0(struct Entity *self)
+{
+  u8 *e;
+  if (sub_08000940(((u8 *) self) + 4) && ((e = sub_08024888(151, 139)) != 0))
+  {
+    M2C_FIELD(e, void **, 0x3C) = sub_08000704;
+    M2C_FIELD(e, u8 **, 0x44) = self;
+    M2C_FIELD(e, s32 *, 4) = self->posX;
+    M2C_FIELD(e, s32 *, 8) = self->posY;
+    M2C_FIELD(e, s32 *, 12) = self->posZ;
+    M2C_FIELD(e, s32 *, 0x4C) = self->posY;
+    M2C_FIELD(e, s32 *, 0x14) = 0x120;
+    M2C_FIELD(e, s32 *, 0x20) = -8;
+    M2C_FIELD(e, s32 *, 0x50) = 0;
+    e[2] = 1;
+    self->velX = (self->velY = (self->velZ = 0));
+    M2C_FIELD(self, u32 *, 0x30) |= 0x80;
+    M2C_FIELD(self, u32 *, 0x30) |= 0x80000000;
+    return e;
+  }
+  sub_08024E68(self);
+  return 0;
+}
 
-void Entity97_State1(u8 *arg0)
+void Entity97_State1(struct Entity *self)
 {
   s32 temp_r1;
   s32 temp_r2_2;
   u8 *temp_r3;
-  temp_r3 = M2C_FIELD(arg0, void **, 0x44);
-  M2C_FIELD(arg0, s32 *, 0x50) += 0x10;
-  temp_r1 = M2C_FIELD(arg0, s32 *, 0x4C) + M2C_FIELD(arg0, s32 *, 0x14);
-  M2C_FIELD(arg0, s32 *, 0x4C) = temp_r1;
-  temp_r2_2 = M2C_FIELD(arg0, s32 *, 0x14) + M2C_FIELD(arg0, s32 *, 0x20);
-  M2C_FIELD(arg0, s32 *, 0x14) = temp_r2_2;
+  temp_r3 = M2C_FIELD(self, void **, 0x44);
+  M2C_FIELD(self, s32 *, 0x50) += 0x10;
+  temp_r1 = M2C_FIELD(self, s32 *, 0x4C) + self->velY;
+  M2C_FIELD(self, s32 *, 0x4C) = temp_r1;
+  temp_r2_2 = self->velY + self->accelY;
+  self->velY = temp_r2_2;
   if (temp_r1 <= 0x1000)
   {
     if (temp_r2_2 < 0)
     {
       sub_08024E68(temp_r3);
-      M2C_FIELD(arg0, s32 *, 0x50) = 0x100;
-      M2C_FIELD(arg0, s8 *, 2) = 2;
+      M2C_FIELD(self, s32 *, 0x50) = 0x100;
+      self->state = 2;
       return;
     }
   }
-  M2C_FIELD(temp_r3, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x4C);
+  M2C_FIELD(temp_r3, s32 *, 8) = (s32) M2C_FIELD(self, s32 *, 0x4C);
 }
 
-void Entity97_State2(u8 *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x50) - 0x10;
-    M2C_FIELD(arg0, s32 *, 0x50) = temp_r0;
-    if (temp_r0 <= 0) {
-        M2C_FIELD(arg0, s8 *, 2) = 3;
-    }
+void Entity97_State2(struct Entity *self)
+{
+  s32 temp_r0;
+  temp_r0 = M2C_FIELD(self, s32 *, 0x50) - 0x10;
+  M2C_FIELD(self, s32 *, 0x50) = temp_r0;
+  if (temp_r0 <= 0)
+  {
+    self->state = 3;
+  }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_97", Entity97_Update);
+extern void (*const gUnk_0824FFE8_000A70[])(u8 *arg0) __asm__("gUnk_0824FFE8");
+
+void Entity97_Update(u8 *arg0) { gUnk_0824FFE8_000A70[arg0[2]](arg0); }

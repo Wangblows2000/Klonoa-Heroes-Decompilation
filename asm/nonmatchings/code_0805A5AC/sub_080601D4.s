@@ -67,7 +67,7 @@ sub_080601D4:
 	beq _080602AC
 	strh r2, [r3, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080602A2
 _08060268:
 	.4byte gUnk_020316C0
@@ -97,7 +97,7 @@ _08060288:
 	bne _080602D4
 	strh r7, [r1, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080602A2:
 	ldr r0, _080602C8
 	ldrh r1, [r0, #18]
@@ -116,7 +116,7 @@ _080602AC:
 	mov r0, #11
 	str r0, [r3, #0]
 	ldr r0, _080602D0
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080602F6
 _080602C8:
 	.4byte gUnk_030069D0
@@ -135,9 +135,9 @@ _080602D4:
 	beq _080602F6
 	ldr r0, _08060334
 	mov r1, #3
-	bl sub_08065F0C
+	bl m4aMPlayFadeIn
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	bl sub_0804F228
 _080602F6:
 	ldr r0, _08060338

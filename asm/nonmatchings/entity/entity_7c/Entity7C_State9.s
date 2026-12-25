@@ -14,7 +14,7 @@ Entity7C_State9:
 	lsl r0, r0, #1
 	bl sub_08064B94
 	ldr r0, _08002284
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r0, r5, #4
 	mov r1, #128
 	lsl r1, r1, #2

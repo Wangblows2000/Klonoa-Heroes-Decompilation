@@ -1,7 +1,7 @@
 	thumb_func_start sub_08054C38
 sub_08054C38:
 	push {r4, lr}
-	bl sub_08065664
+	bl m4aSoundVSync
 	ldr r0, _08054C58
 	ldr r1, _08054C5C
 	add r0, r0, r1

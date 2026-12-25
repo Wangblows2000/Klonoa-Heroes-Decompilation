@@ -1,10 +1,34 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_b5", sub_08024FF0);
+void sub_08024FF0(struct Entity *self, s32 arg1)
+{
+  u8 *priv0;
+  s32 var_r1;
+  s32 var_r3;
+  s32 var_r2;
+  priv0 = ((u8 *) self) + 0x38;
+  var_r1 = ((0 - ((s8) (2 & M2C_FIELD(M2C_FIELD(priv0, void **, 0x0), u8 *, 0x30)))) >> 0x1F) & 0x02000000;
+  if (1 & arg1)
+  {
+    var_r1 |= 0x01000000;
+    var_r2 = 0x14;
+  }
+  else
+  {
+    var_r2 = 1;
+  }
+  var_r3 = 0xA;
+  if (2 & arg1)
+  {
+    var_r3 = 0x14;
+    var_r2 = 1;
+  }
+  sub_0804178C(var_r3, var_r1, var_r2, 0x10, self);
+}
 
 s32 sub_08025044(void)
 {
-  if (M2C_FIELD(gUnk_03003670, s8 *, 0xCC) == 0xA)
+  if (gUnk_03003670.unk_CC == 0xA)
   {
     return 1;
   }
@@ -14,11 +38,13 @@ s32 sub_08025044(void)
   }
 }
 
-s32 sub_08025064(s32 arg0) {
-    if ((sub_08025044() != 0) || (sub_080250F8(arg0) == 0)) {
-        return 1;
-    }
-    return 0;
+s32 sub_08025064(s32 arg0)
+{
+  if ((sub_08025044() != 0) || (sub_080250F8(arg0) == 0))
+  {
+    return 1;
+  }
+  return 0;
 }
 
 void *sub_08025088(s32 arg0, s32 arg1)
@@ -37,16 +63,18 @@ void *sub_08025088(s32 arg0, s32 arg1)
   return temp_r0;
 }
 
-void EntityB5_Update(u8 *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) - 1;
-    M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
-    if (temp_r0 == 0) {
-        if (((s32 (*)()) (M2C_FIELD(arg0, s32 (**)(void *), 0x4C)))(arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(arg0, s32 *, 0x48);
-            return;
-        }
-        sub_08052FE0((s32) arg0);
+void EntityB5_Update(struct Entity *self)
+{
+  s32 temp_r0;
+  temp_r0 = M2C_FIELD(self, s32 *, 0x44) - 1;
+  M2C_FIELD(self, s32 *, 0x44) = temp_r0;
+  if (temp_r0 == 0)
+  {
+    if (((s32 (*)()) M2C_FIELD(self, s32 (**)(void *), 0x4C))(self) != 0)
+    {
+      M2C_FIELD(self, s32 *, 0x44) = (s32) M2C_FIELD(self, s32 *, 0x48);
+      return;
     }
+    sub_08052FE0((s32) self);
+  }
 }

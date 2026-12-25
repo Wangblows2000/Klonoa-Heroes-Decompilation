@@ -239,7 +239,7 @@ _08062BBE:
 	ldr r0, _08062C30
 	strh r6, [r0, #16]
 	ldr r0, _08062C34
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08062C10:
 	add sp, #12
 	pop {r3, r4, r5}

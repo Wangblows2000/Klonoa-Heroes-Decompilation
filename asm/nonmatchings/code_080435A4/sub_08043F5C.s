@@ -264,7 +264,7 @@ _08044166:
 _0804416A:
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804447E
 _08044174:
 	ldrh r1, [r3, #10]
@@ -290,7 +290,7 @@ _08044182:
 	mov r3, #2
 	bl sub_080437AC
 	mov r0, #129
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804447E
 _080441A8:
 	ldr r2, _080441C4
@@ -378,7 +378,7 @@ _08044240:
 	str r0, [r6, #12]
 _08044258:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080442AA
 _08044260:
 	mov r0, #0
@@ -387,13 +387,13 @@ _08044260:
 	mov r0, #26
 	bl sub_08043CE4
 	ldr r0, _08044274
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080442AA
 _08044274:
 	.4byte 0x26F
 _08044278:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #5
 	mov r1, #1
 	mov r2, #2
@@ -415,7 +415,7 @@ _0804428A:
 	b _080442AA
 _080442A4:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080442AA:
 	ldr r3, _080442CC
 	ldrh r1, [r3, #12]
@@ -460,7 +460,7 @@ _080442E8:
 	ldr r0, [r7, #36]
 	strh r0, [r6, #20]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r2, #20
 	ldrsh r0, [r6, r2]
 	cmp r0, #1
@@ -523,7 +523,7 @@ _08044350:
 	b _0804447E
 _0804436E:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804447E
 _08044376:
 	ldrh r1, [r3, #10]
@@ -552,7 +552,7 @@ _08044384:
 	bl sub_080437AC
 _080443A8:
 	ldr r0, _080443B0
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804447E
 _080443B0:
 	.4byte 0x26F
@@ -598,7 +598,7 @@ _08044400:
 	str r0, [r6, #12]
 _08044408:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804447E
 _08044410:
 	ldrh r1, [r3, #12]
@@ -612,7 +612,7 @@ _08044410:
 	b _08044166
 _08044422:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08044166
 _0804442A:
 	ldrh r1, [r3, #12]
@@ -626,7 +626,7 @@ _0804442A:
 	cmp r0, #1
 	beq _08044444
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08044444:
 	str r5, [r7, #36]
 	b _0804447E
@@ -654,7 +654,7 @@ _08044448:
 	mov r3, #2
 	bl sub_080437AC
 	ldr r0, _08044490
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0804447E:
 	add sp, #24
 	pop {r3, r4, r5}

@@ -151,7 +151,7 @@ _08063800:
 	sub r0, r2, #1
 	strh r0, [r1, #0]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0806384C
 _0806380C:
 	ldrh r1, [r2, #12]
@@ -185,7 +185,7 @@ _08063840:
 	add r0, #1
 	strh r0, [r1, #0]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0806384C:
 	ldr r5, _080638BC
 	ldr r0, _080638C0
@@ -272,7 +272,7 @@ _080638EC:
 	mov r0, #8
 	strh r0, [r1, #16]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0806391E
 	.align 2, 0
 _080638FC:
@@ -284,7 +284,7 @@ _08063900:
 	cmp r0, #0
 	beq _0806391E
 	ldr r0, _08063930
-	bl sub_08065D44
+	bl m4aSongNumStart
 	strh r4, [r5, #8]
 	mov r1, #161
 	lsl r1, r1, #2

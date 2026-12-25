@@ -619,7 +619,7 @@ _0805847A:
 	strh r0, [r2, #0]
 	mov r0, #157
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08058488:
 	ldr r0, _080584D4
 	ldr r1, [r0, #0]

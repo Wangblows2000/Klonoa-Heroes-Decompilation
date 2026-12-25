@@ -14,7 +14,7 @@ sub_0803AE40:
 	mov r2, #5
 	bl memcpy
 	mov r0, #106
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r4, _0803AEB4
 	mov r1, #172
 	lsl r1, r1, #1
@@ -130,7 +130,7 @@ _0803AED0:
 	add r0, #1
 	strb r0, [r7, #2]
 	mov r0, #94
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r0, r7, #4
 	mov r1, #5
 	bl sub_08037E78
@@ -169,7 +169,7 @@ _0803AF98:
 	add r1, #1
 	strb r1, [r0, #0]
 	mov r0, #93
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #23
 	mov r1, #18
 	mov r2, #7
@@ -189,7 +189,7 @@ _0803AFBC:
 	mov r2, #7
 	bl sub_08041508
 	mov r0, #93
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803AFD8:
 	mov r0, #5
 _0803AFDA:

@@ -76,14 +76,14 @@ _08045676:
 	cmp r0, #2
 	bgt _080456B0
 	mov r0, #90
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804572E
 	.align 2, 0
 _080456AC:
 	.4byte gUnk_03003670
 _080456B0:
 	mov r0, #91
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804572E
 _080456B8:
 	add r0, r1, #0
@@ -140,7 +140,7 @@ _080456FA:
 	add r0, r0, r1
 	strh r0, [r2, #0]
 	mov r0, #92
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r0, r5, #0
 	bl sub_0803FC50
 _0804572E:

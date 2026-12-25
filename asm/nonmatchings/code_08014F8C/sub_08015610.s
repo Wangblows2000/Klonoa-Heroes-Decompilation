@@ -64,7 +64,7 @@ _08015668:
 	bne _08015698
 _08015686:
 	ldr r0, _08015694
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0801569E
 	.align 2, 0
 _08015690:
@@ -73,7 +73,7 @@ _08015694:
 	.4byte 0x26F
 _08015698:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801569E:
 	ldr r0, [r4, #4]
 	ldr r2, _08015708
@@ -106,7 +106,7 @@ _080156D2:
 	cmp r6, r0
 	beq _080156E0
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080156E0:
 	mov r3, #128
 	lsl r3, r3, #2

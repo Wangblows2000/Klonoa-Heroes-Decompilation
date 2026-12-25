@@ -40,7 +40,7 @@ _0803D27A:
 	cmp r0, #1
 	bne _0803D28E
 	mov r0, #67
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803D28E:
 	ldrb r1, [r5, #0]
 	mov r0, #0

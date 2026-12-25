@@ -36,7 +36,7 @@ _08033E20:
 	strh r2, [r1, #0]
 _08033E36:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033EA8
 	.align 2, 0
 _08033E40:
@@ -59,7 +59,7 @@ _08033E44:
 	mov r0, #2
 	strh r0, [r1, #0]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033F16
 _08033E6C:
 	.4byte 0x31A
@@ -86,7 +86,7 @@ _08033E7C:
 	strh r0, [r1, #0]
 _08033E96:
 	ldr r0, _08033EA4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033F16
 	.align 2, 0
 _08033EA0:
@@ -128,7 +128,7 @@ _08033EE2:
 	strh r0, [r1, #0]
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033F16
 _08033EEE:
 	ldrh r1, [r5, #4]
@@ -150,7 +150,7 @@ _08033EEE:
 _08033F0E:
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08033F16:
 	pop {r4, r5, r6}
 	pop {r0}

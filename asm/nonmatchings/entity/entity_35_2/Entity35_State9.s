@@ -28,7 +28,7 @@ _0801DFEC:
 	mov r3, #1
 	bl sub_0804779C
 	mov r0, #192
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #48]
 	ldr r1, _0801E068
 	and r0, r1

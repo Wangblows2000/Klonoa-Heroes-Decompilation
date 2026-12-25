@@ -22,7 +22,7 @@ sub_08038D44:
 	bl sub_08039178
 _08038D70:
 	ldr r0, _08038D80
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08038D76:
 	mov r0, #0
 	b _08038FF2
@@ -59,7 +59,7 @@ _08038DAC:
 	beq _08038D76
 _08038DB6:
 	mov r0, #105
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r0, r6, #0
 	bl sub_0803F3EC
 	bl sub_08053034

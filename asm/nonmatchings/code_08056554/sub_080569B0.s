@@ -7,8 +7,8 @@ sub_080569B0:
 	sub sp, #8
 	mov r8, r0
 	mov r9, r1
-	bl sub_08065E78
-	bl sub_08066348
+	bl m4aMPlayAllStop
+	bl m4aSoundVSyncOff
 	ldr r7, _080569D4
 	add r0, r7, #0
 	bl sub_080568F0
@@ -24,7 +24,7 @@ _080569DA:
 	bgt _080569EC
 	mov r0, #0
 	add r1, r7, #0
-	bl sub_08064DDC
+	bl EEPROMRead
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _080569D8
@@ -46,7 +46,7 @@ _08056A02:
 	bgt _08056A14
 	mov r0, #0
 	add r1, r7, #0
-	bl sub_08064E8C
+	bl EEPROMWrite
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056A00
@@ -66,7 +66,7 @@ _08056A22:
 	lsl r0, r4, #16
 	lsr r0, r0, #16
 	add r1, r7, #0
-	bl sub_08064E8C
+	bl EEPROMWrite
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056A20
@@ -101,7 +101,7 @@ _08056A62:
 	bgt _08056A74
 	lsr r0, r6, #16
 	add r1, r7, #0
-	bl sub_08064DDC
+	bl EEPROMRead
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056A60
@@ -162,7 +162,7 @@ _08056AC4:
 	lsl r0, r0, #16
 	lsr r0, r0, #16
 	add r1, r7, #0
-	bl sub_08064E8C
+	bl EEPROMWrite
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056AC2

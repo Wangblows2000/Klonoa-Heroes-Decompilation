@@ -69,7 +69,7 @@ _08021014:
 	mov r0, #10
 	strb r0, [r4, #20]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, _08021034
 	mov r1, #2
 	bl sub_0804ED88
@@ -86,7 +86,7 @@ _08021038:
 	mov r0, #8
 	strb r0, [r4, #20]
 	ldr r0, _08021060
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0802104C:
 	add r0, r4, #0
 	bl sub_08020AFC

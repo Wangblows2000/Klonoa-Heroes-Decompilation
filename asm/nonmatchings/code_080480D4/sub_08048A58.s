@@ -89,7 +89,7 @@ _08048A94:
 	add r0, #1
 	str r0, [r7, #76]
 	ldr r0, _08048B38
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08048B14:
 	ldr r0, [r7, #68]
 	cmp r0, #0

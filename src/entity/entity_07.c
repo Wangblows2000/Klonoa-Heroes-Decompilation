@@ -1,5 +1,6 @@
 #include "global.h"
 
-s32 Entity07_Spawn(s32 arg0) {
-    return (s32) sub_08014164(arg0, 7);
+s32 Entity07_Spawn(struct Entity *self)
+{
+  return (s32) sub_08014164(self, 7);
 }

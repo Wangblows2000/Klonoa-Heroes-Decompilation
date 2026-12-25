@@ -29,7 +29,7 @@ _0804B980:
 	str r0, [r4, #72]
 _0804B994:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r5, #1
 	b _0804BA18
 _0804B99E:
@@ -39,7 +39,7 @@ _0804B99E:
 	cmp r0, #0
 	beq _0804B9B8
 	ldr r0, _0804B9B4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	strb r5, [r4, #3]
 	b _0804BA52
 	.align 2, 0
@@ -88,7 +88,7 @@ _0804B9EC:
 	strb r0, [r1, #0]
 _0804BA06:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #0
 	strb r0, [r4, #3]
 	b _0804BA52

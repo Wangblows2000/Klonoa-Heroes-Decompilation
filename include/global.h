@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "macros.h"
+#include "structs.h"
 #include "variables.h"
 #include "functions.h"
 

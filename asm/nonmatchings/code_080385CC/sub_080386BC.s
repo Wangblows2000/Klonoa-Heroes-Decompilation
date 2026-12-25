@@ -70,7 +70,7 @@ _08038734:
 	add r0, r0, r1
 	str r4, [r0, #0]
 	mov r0, #109
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldrb r0, [r4, #2]
 	add r0, #1
 	strb r0, [r4, #2]

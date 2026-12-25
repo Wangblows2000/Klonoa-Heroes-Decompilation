@@ -49,7 +49,7 @@ _08020EAA:
 	cmp r3, r0
 	beq _08020EB8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08020EB8:
 	mov r3, #28
 	ldrsb r3, [r4, r3]
@@ -99,7 +99,7 @@ _08020EDA:
 	mov r0, #6
 	strb r0, [r4, #20]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08020F34
 _08020F1C:
 	.4byte gUnk_03005F60
@@ -112,7 +112,7 @@ _08020F20:
 	mov r0, #4
 	strb r0, [r4, #20]
 	ldr r0, _08020F48
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08020F34:
 	add r0, r4, #0
 	bl sub_08020AD8

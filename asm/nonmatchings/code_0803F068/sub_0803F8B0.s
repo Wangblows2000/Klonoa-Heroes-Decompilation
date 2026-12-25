@@ -69,7 +69,7 @@ _0803F8FE:
 	bl sub_08038C3C
 	mov r0, #149
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803F944:
 	mov r1, #6
 	ldrsh r0, [r4, r1]

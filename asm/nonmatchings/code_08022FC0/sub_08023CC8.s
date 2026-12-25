@@ -34,7 +34,7 @@ _08023CF4:
 	add r0, #1
 	strb r0, [r4, #8]
 	ldr r0, _08023D0C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08023D26
 _08023D0C:
 	.4byte 0x26F
@@ -48,7 +48,7 @@ _08023D10:
 	add r0, #2
 	strb r0, [r4, #8]
 	ldr r0, _08023D88
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08023D26:
 	mov r1, #13
 	ldrsb r1, [r4, r1]

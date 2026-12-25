@@ -5,8 +5,8 @@ sub_08056DC8:
 	mov r6, r8
 	push {r6, r7}
 	sub sp, #8
-	bl sub_08065E78
-	bl sub_08066348
+	bl m4aMPlayAllStop
+	bl m4aSoundVSyncOff
 	ldr r4, _08056DEC
 	add r0, r4, #0
 	bl sub_080568F0
@@ -26,7 +26,7 @@ _08056DF2:
 	lsl r0, r5, #16
 	lsr r0, r0, #16
 	add r1, r7, #0
-	bl sub_08064DDC
+	bl EEPROMRead
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056DF0
@@ -96,7 +96,7 @@ _08056E74:
 	lsl r0, r0, #16
 	lsr r0, r0, #16
 	add r1, r7, #0
-	bl sub_08064DDC
+	bl EEPROMRead
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056E9C
@@ -142,7 +142,7 @@ _08056EA8:
 	bl sub_08056554
 	lsl r0, r0, #16
 	lsr r4, r0, #16
-	bl sub_080663C4
+	bl m4aSoundVSyncOn
 	add r0, r4, #0
 	add sp, #8
 	pop {r3, r4}

@@ -178,7 +178,7 @@ _0800CE98:
 	lsr r0, r0, #24
 	strh r0, [r6, #4]
 	mov r0, #200
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0800CED2:
 	add r0, r4, #0
 	add r0, #28

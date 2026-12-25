@@ -84,7 +84,7 @@ _0803FDDA:
 	lsl r1, r1, #24
 	bl sub_0803F800
 	ldr r0, _0803FE28
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldrb r0, [r4, #17]
 	mov r1, #13
 	bl sub_0803DB80

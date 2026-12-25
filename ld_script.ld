@@ -3,6 +3,8 @@ OUTPUT_ARCH(arm)
 ENTRY(_start)
 INCLUDE sym_ram.ld
 end = 0x0822AA28;
+gNumMusicPlayers = 11;
+gMaxLines = 0;
 
 SECTIONS
 {
@@ -243,9 +245,9 @@ SECTIONS
         build/src/code_08058FD8.o(.text);
         build/src/code_0805A5AC.o(.text);
         build/src/code_0806096C.o(.text);
-        build/src/code_08064D18.o(.text);
-        build/src/code_08065D70.o(.text);
-        build/src/code_0806715C.o(.text);
+        build/src/lib/agb_eeprom.o(.text);
+        build/asm/m4a_1.o(.text);
+        build/src/lib/m4a.o(.text);
         build/asm/libagbsyscall.o(.text);
         *libgcc.a:_call_via_rX.o(.text);
         *libgcc.a:_divsi3.o(.text);
@@ -263,6 +265,8 @@ SECTIONS
         *libc.a:strlen.o(.text);
         . = ALIGN(4);
         build/data/rodata.o(.rodata);
+        build/src/lib/agb_eeprom.o(.rodata);
+        build/data/rodata2.o(.rodata);
         *libc.a:impure.o(.rodata);
         . = ALIGN(4);
         *libc.a:syscalls.o(.rodata);

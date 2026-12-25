@@ -35,7 +35,7 @@ Entity3C_State10:
 	mov r0, sp
 	bl sub_0801F0FC
 	mov r0, #207
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801E8B2:
 	mov r1, #0
 	ldrsh r0, [r6, r1]

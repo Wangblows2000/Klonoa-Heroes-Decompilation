@@ -66,7 +66,7 @@ _08033A2C:
 	strh r3, [r2, #0]
 _08033A54:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033ADC
 _08033A5C:
 	.4byte 0x31A
@@ -110,7 +110,7 @@ _08033A8C:
 	mov r0, #63
 	strh r0, [r1, #0]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033C24
 _08033AB4:
 	.4byte 0x31A
@@ -127,7 +127,7 @@ _08033AB8:
 	add r0, r7, r1
 	strh r2, [r0, #0]
 	ldr r0, _08033AD8
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033C24
 	.align 2, 0
 _08033AD8:
@@ -208,7 +208,7 @@ _08033B16:
 	add r0, r7, r1
 	strh r6, [r0, #0]
 	add r0, r2, #0
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08033C24
 _08033B7C:
 	.4byte gUnk_03000054
@@ -291,7 +291,7 @@ _08033BBE:
 	add r0, r7, r2
 	strh r5, [r0, #0]
 	add r0, r4, #0
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08033C24:
 	pop {r3, r4, r5}
 	mov r8, r3

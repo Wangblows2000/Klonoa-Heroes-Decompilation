@@ -181,7 +181,7 @@ _080109DA:
 	mov r2, #0
 	bl sub_080113AC
 	mov r0, #226
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08010A66:
 	ldr r0, [r6, #52]
 	bl sub_08034824

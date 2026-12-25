@@ -63,7 +63,7 @@ _0804EB78:
 	bne _0804EB8C
 	mov r0, #202
 	lsl r0, r0, #1
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EB88:
 	.4byte 0x10304
@@ -93,7 +93,7 @@ _0804EB9A:
 	b _0804ED6A
 _0804EBB8:
 	ldr r0, _0804EBD4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EBC0:
 	.4byte 0x10405
@@ -109,7 +109,7 @@ _0804EBD4:
 	.4byte 0x199
 _0804EBD8:
 	mov r0, #1
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EBE0:
 	ldr r0, _0804EBF0
@@ -118,7 +118,7 @@ _0804EBE0:
 	b _0804ED54
 _0804EBE8:
 	mov r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EBF0:
 	.4byte 0x20406
@@ -138,7 +138,7 @@ _0804EBFC:
 	b _0804ED6A
 _0804EC0E:
 	mov r0, #3
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 	.align 2, 0
 _0804EC18:
@@ -152,7 +152,7 @@ _0804EC20:
 	b _0804ED5C
 _0804EC28:
 	mov r0, #4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EC30:
 	.4byte 0x40407
@@ -184,7 +184,7 @@ _0804EC54:
 	b _0804ED6A
 _0804EC64:
 	add r0, r4, #0
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804EC6C:
 	.4byte 0x50407
@@ -210,7 +210,7 @@ _0804EC7C:
 	bne _0804ED6A
 _0804EC96:
 	mov r0, #5
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 	.align 2, 0
 _0804ECA0:
@@ -227,7 +227,7 @@ _0804ECA8:
 	cmp r2, r0
 	bne _0804ECCC
 	mov r0, #8
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ECC0:
 	.4byte 0x60308
@@ -237,7 +237,7 @@ _0804ECC8:
 	.4byte 0x60200
 _0804ECCC:
 	mov r0, #6
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ECD4:
 	ldr r0, _0804ECFC
@@ -258,7 +258,7 @@ _0804ECD4:
 	bne _0804ED6A
 _0804ECF4:
 	mov r0, #7
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ECFC:
 	.4byte 0x7030A
@@ -268,7 +268,7 @@ _0804ED04:
 	.4byte 0x11F
 _0804ED08:
 	mov r0, #11
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ED10:
 	ldr r0, _0804ED2C
@@ -300,15 +300,15 @@ _0804ED34:
 	.4byte _0804ED64
 _0804ED54:
 	mov r0, #10
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ED5C:
 	mov r0, #13
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804ED6A
 _0804ED64:
 	mov r0, #11
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0804ED6A:
 	ldr r0, _0804ED80
 	ldr r2, _0804ED84

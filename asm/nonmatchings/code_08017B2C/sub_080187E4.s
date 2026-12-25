@@ -49,7 +49,7 @@ _08018822:
 	cmp r0, #2
 	bne _08018850
 	ldr r0, _0801884C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08018872
 _08018848:
 	.4byte 0x454
@@ -57,7 +57,7 @@ _0801884C:
 	.4byte 0x26F
 _08018850:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08018872
 _08018858:
 	ldrh r1, [r3, #10]
@@ -71,7 +71,7 @@ _08018858:
 	ldrb r0, [r0, #2]
 	strb r0, [r4, #8]
 	ldr r0, _080188E0
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08018872:
 	ldr r0, [r4, #4]
 	ldr r2, _080188E4
@@ -104,7 +104,7 @@ _080188A6:
 	cmp r6, r0
 	beq _080188B4
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080188B4:
 	mov r3, #128
 	lsl r3, r3, #2

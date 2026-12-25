@@ -24,7 +24,7 @@ Entity39_State2_Sub16:
 	mov r1, #60
 	bl sub_0800B744
 	ldr r0, _08009414
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0800946C
 	.align 2, 0
 _08009410:

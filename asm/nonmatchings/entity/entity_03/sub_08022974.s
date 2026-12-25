@@ -34,7 +34,7 @@ _080229AC:
 	mov r0, #8
 	strh r0, [r4, #6]
 	mov r0, #171
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080229C0
 _080229BC:
 	mov r0, #16

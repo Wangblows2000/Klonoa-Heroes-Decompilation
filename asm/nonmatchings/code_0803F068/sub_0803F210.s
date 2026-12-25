@@ -68,7 +68,7 @@ _0803F23E:
 	orr r1, r2
 	str r1, [r0, #44]
 	ldr r0, _0803F37C
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803F2A2:
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
@@ -115,7 +115,7 @@ _0803F2A2:
 	orr r1, r2
 	str r1, [r0, #44]
 	ldr r0, _0803F37C
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803F308:
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
@@ -162,7 +162,7 @@ _0803F308:
 	orr r1, r2
 	str r1, [r0, #44]
 	ldr r0, _0803F37C
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803F36E:
 	pop {r3}
 	mov r8, r3

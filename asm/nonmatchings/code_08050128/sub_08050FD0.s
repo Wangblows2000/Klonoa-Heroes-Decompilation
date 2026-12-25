@@ -51,7 +51,7 @@ sub_08050FD0:
 	add r0, r4, #0
 	bl sub_0803F6F0
 	mov r0, #112
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08051050
 _08051048:
 	sub r1, #1

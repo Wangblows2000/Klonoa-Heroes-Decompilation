@@ -110,7 +110,7 @@ _0801E73C:
 	orr r0, r1
 	strh r0, [r6, #2]
 	mov r0, #205
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801E764:
 	pop {r4, r5, r6, r7}
 	pop {r0}

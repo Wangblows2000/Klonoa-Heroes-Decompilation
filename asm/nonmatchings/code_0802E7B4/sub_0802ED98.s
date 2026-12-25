@@ -39,7 +39,7 @@ _0802EDD4:
 _0802EDE0:
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0802EF28
 _0802EDEA:
 	ldrh r0, [r2, #0]

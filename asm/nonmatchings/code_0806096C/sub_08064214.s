@@ -73,7 +73,7 @@ _0806428E:
 	cmp r0, #0
 	bgt _080642D8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #1
 	strh r0, [r4, #10]
 	b _080642D8
@@ -93,7 +93,7 @@ _080642BC:
 	cmp r0, #0
 	ble _080642D8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	strh r5, [r4, #10]
 _080642D8:
 	ldr r4, _08064384
@@ -606,7 +606,7 @@ _080646E2:
 	mov r0, #11
 	strh r0, [r6, #16]
 	mov r0, #124
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080648EE
 _080646F4:
 	.4byte gUnk_0825C890
@@ -658,7 +658,7 @@ _08064750:
 	mov r4, #0
 	mov r8, r4
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r5, r10
 	cmp r5, #1
 	beq _080647A8
@@ -846,7 +846,7 @@ _080648C8:
 	mov r0, #8
 	strh r0, [r6, #16]
 	ldr r0, _080648D4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080648EE
 _080648D4:
 	.4byte 0x26F
@@ -860,7 +860,7 @@ _080648D8:
 	mov r1, #8
 	strh r1, [r0, #16]
 	ldr r0, _08064904
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080648EE:
 	add sp, #40
 	pop {r3, r4, r5}

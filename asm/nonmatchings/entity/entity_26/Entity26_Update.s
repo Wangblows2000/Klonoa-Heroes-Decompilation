@@ -184,7 +184,7 @@ _0800D776:
 	lsr r0, r0, #24
 	str r0, [r5, #72]
 	mov r0, #200
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0800D7A4:
 	ldr r1, [r5, #76]
 	mov r4, #2

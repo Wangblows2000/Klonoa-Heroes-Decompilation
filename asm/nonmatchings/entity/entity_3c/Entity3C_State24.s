@@ -20,7 +20,7 @@ Entity3C_State24:
 	lsl r1, r1, #2
 	bl sub_08007B04
 	ldr r0, _0801EF38
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801EEDC:
 	ldrh r0, [r4, #0]
 	mov r1, #7

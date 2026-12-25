@@ -103,7 +103,7 @@ _0803FCE4:
 	and r0, r1
 	str r0, [r2, #44]
 	ldr r0, _0803FD54
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldrb r0, [r4, #17]
 	mov r1, #13
 	bl sub_0803DB80

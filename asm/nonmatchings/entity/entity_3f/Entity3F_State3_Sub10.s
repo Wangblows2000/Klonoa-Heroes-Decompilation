@@ -128,7 +128,7 @@ _08010148:
 	mov r2, #0
 	bl sub_08011648
 	mov r0, #221
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080101A6:
 	ldrh r0, [r6, #0]
 	sub r0, #1
@@ -150,7 +150,7 @@ _080101A6:
 	and r1, r0
 	strh r1, [r6, #2]
 	mov r0, #221
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080101D2:
 	ldr r2, [r6, #8]
 	ldr r0, [r2, #4]

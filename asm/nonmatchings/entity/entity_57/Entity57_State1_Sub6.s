@@ -38,7 +38,7 @@ Entity57_State1_Sub6:
 	strh r0, [r4, #0]
 	strb r6, [r5, #3]
 	mov r0, #215
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080126F6:
 	add sp, #12
 	pop {r4, r5, r6}

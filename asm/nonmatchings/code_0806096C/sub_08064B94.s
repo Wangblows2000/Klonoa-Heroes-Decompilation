@@ -21,12 +21,12 @@ sub_08064B94:
 	add r0, r3, r1
 	lsl r0, r0, #16
 	lsr r0, r0, #16
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08064BC2:
 	pop {r0}
 	bx r0
 	.align 2, 0
 _08064BC8:
-	.4byte gUnk_0806D420
+	.4byte gSongTable
 _08064BCC:
-	.4byte gUnk_0806D39C
+	.4byte gMPlayTable

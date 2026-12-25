@@ -1,42 +1,263 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", sub_080147EC);
+u8 *sub_080147EC(u8 *arg0)
+{
+  s32 a;
+  s32 b;
+  u8 *p;
+  a = ((u16) sub_08024E9C(arg0)) | 0x80000;
+  b = 0;
+  while ((p = ((u8 *(*)(u8 *, u8 *, s32 *, s32, s32 *)) sub_08050D8C)(arg0, arg0 + 4, &a, 5, &b)) != 0)
+  {
+    if ((((p[1] == 1) || (p[1] == 2)) && (!(M2C_FIELD(p, u32 *, 0x30) & 1))) && (sub_0802451C(arg0, p + 4) == 0))
+    {
+      return p;
+    }
+  }
+
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", sub_08014850);
 
-s32 sub_080148A8(s32 arg0, u8 *arg1) {
-    s32 sp0[3];
-    u8 *temp_r1;
-
-    temp_r1 = M2C_FIELD(arg1, void **, 8);
-    if ((M2C_FIELD(temp_r1, u8 *, 0) == 5) && ((u32) (u8) (M2C_FIELD(temp_r1, u8 *, 1) - 1) <= 1U)) {
-        return sub_080532FC(arg0 + 4, temp_r1 + 4, ((u8 *) sp0));
-    }
-    return -1;
+s32 sub_080148A8(s32 arg0, u8 *arg1)
+{
+  s32 sp0[3];
+  u8 *temp_r1;
+  temp_r1 = M2C_FIELD(arg1, void **, 8);
+  if ((M2C_FIELD(temp_r1, u8 *, 0) == 5) && (((u32) ((u8) (M2C_FIELD(temp_r1, u8 *, 1) - 1))) <= 1U))
+  {
+    return sub_080532FC(arg0 + 4, temp_r1 + 4, (u8 *) sp0);
+  }
+  return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", sub_080148D8);
+s32 sub_080148D8(u8 *arg0, u8 *arg1)
+{
+  switch (M2C_FIELD(arg0, s8 *, 0x2F))
+  {
+    case 0:
+      if ((M2C_FIELD(arg1, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0xC)) < 0)
+    {
+      return 1;
+    }
+      break;
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", sub_08014928);
+    case 2:
+      if ((M2C_FIELD(arg1, s32 *, 4) - M2C_FIELD(arg0, s32 *, 4)) > 0)
+    {
+      return 1;
+    }
+      break;
 
-void Entity37_State0(void) {
+    case 4:
+      if ((M2C_FIELD(arg1, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0xC)) > 0)
+    {
+      return 1;
+    }
+      break;
 
+    case 6:
+      if ((M2C_FIELD(arg1, s32 *, 4) - M2C_FIELD(arg0, s32 *, 4)) < 0)
+    {
+      return 1;
+    }
+      break;
+
+  }
+
+  return 0;
+}
+
+s32 sub_08014928(struct Entity *self, u8 *arg1)
+{
+  s32 x;
+  s32 z;
+  s32 r;
+  x = (M2C_FIELD(arg1, s32 *, 4) - self->posX) >> 8;
+  x = x * x;
+  z = (M2C_FIELD(arg1, s32 *, 0xC) - self->posZ) >> 8;
+  z = z * z;
+  r = sub_08024EA4(self);
+  r = r * r;
+  if ((x + z) >= r)
+  {
+    r = 0;
+  }
+  else
+  {
+    r = 1;
+  }
+  return r;
+}
+
+void Entity37_State0(struct Entity *None)
+{
 }
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State1);
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State2);
+void Entity37_State2(struct Entity *self, struct Entity37Data *data)
+{
+  struct Entity37Data *v0;
+  v0 = data;
+  if (self->direction == data->unk_04)
+  {
+    self->state = 3;
+    return;
+  }
+  v0->unk_00 = data->unk_00 - 1;
+  if (((s32) data->unk_00) <= 0)
+  {
+    if (0x40 & data->unk_02)
+    {
+      data->unk_00 = 8;
+    }
+    else
+    {
+      data->unk_00 = 0x10;
+    }
+    self->direction = (s8) sub_08006784((s32) data->unk_04, (s32) self->direction);
+  }
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State3);
+void Entity37_State3(struct Entity *self, struct Entity37Data *data)
+{
+  if (sub_08024E94(self) <= 8)
+  {
+    ((u8 *) self)[2] = 1;
+    return;
+  }
+  if (data->unk_02 & 0x40)
+  {
+    sub_08027B50(self->direction, ((u8 *) self) + 0x10, 3, 2);
+    sub_08024DE0(((u8 *) self) + 0x10);
+    data->unk_00 = sub_08024E28((sub_08054DF8() & 0x7F) + 60);
+    ((u8 *) self)[2] = 5;
+  }
+  else
+  {
+    sub_08027B50(self->direction, ((u8 *) self) + 0x10, 1, 2);
+    sub_08024DE0(((u8 *) self) + 0x10);
+    data->unk_00 = sub_08024E28((sub_08054DF8() & 0x7F) + 60);
+    ((u8 *) self)[2] = 4;
+  }
+  sub_080347BC((s32) self->sprite, self->direction, 2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State4);
+void Entity37_State4(struct Entity *self, struct Entity37Data *data)
+{
+  if ((--data->unk_00) <= 0)
+  {
+    ((u8 *) self)[2] = 1;
+  }
+  else
+  {
+    if (data->unk_02 & 1)
+    {
+      ((u8 *) self)[2] = 1;
+    }
+    else
+    {
+      if (data->unk_02 & 2)
+      {
+        if (!(data->unk_02 & 0x10))
+        {
+          ((u8 *) self)[2] = 1;
+        }
+      }
+      else
+      {
+        if (data->unk_02 & 0x40)
+        {
+          if (!(data->unk_02 & 0x10))
+          {
+            ((u8 *) self)[2] = 1;
+          }
+        }
+      }
+    }
+  }
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State5);
+void Entity37_State5(struct Entity *self, struct Entity37Data *data)
+{
+  u8 *p = data->unk_08;
+  if (((p[0] == 5) && ((p[1] == 1) || (p[1] == 2))) && (!(M2C_FIELD(p, u32 *, 0x30) & 1)))
+  {
+    if (sub_08014928(self, p))
+    {
+      self->velX = (self->velY = (self->velZ = 0));
+      ((u8 *) self)[2] = 6;
+      sub_080347BC((s32) self->sprite, self->direction, 6);
+    }
+    else
+    {
+      if (sub_08024460(((u8 *) self) + 4, data->unk_08 + 4, self->direction))
+      {
+        ((u8 *) self)[2] = 1;
+      }
+      else
+      {
+        if (data->unk_02 & 1)
+        {
+          ((u8 *) self)[2] = 1;
+        }
+      }
+    }
+  }
+  else
+  {
+    M2C_FIELD(data, s16 *, 2) &= ~0x40;
+    ((u8 *) self)[2] = 1;
+  }
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State6);
+void Entity37_State6(struct Entity *self, struct Entity37Data *data)
+{
+  s32 temp_r0;
+  s32 temp_r5;
+  u8 *temp_r4;
+  if (sub_08034824(self->sprite))
+  {
+    temp_r4 = data->unk_08;
+    if (((M2C_FIELD(temp_r4, u8 *, 0) == 5) && (((u32) ((u8) (M2C_FIELD(temp_r4, u8 *, 1) - 1))) <= 1U)) && ((temp_r0 = M2C_FIELD(temp_r4, s32 *, 0x30), temp_r5 = temp_r0 & 1, temp_r5 == 0)))
+    {
+      M2C_FIELD(temp_r4, s32 *, 0x30) = (s32) (temp_r0 | 1);
+      M2C_FIELD(temp_r4, s32 *, 0x10) = (s32) (((s32) (self->posX - M2C_FIELD(temp_r4, s32 *, 4))) / 60);
+      M2C_FIELD(temp_r4, s32 *, 0x1C) = temp_r5;
+      M2C_FIELD(temp_r4, s32 *, 0x14) = (s32) ((0x4000 - M2C_FIELD(temp_r4, s32 *, 8)) / 0x10);
+      M2C_FIELD(temp_r4, s32 *, 0x20) = -0x22;
+      M2C_FIELD(temp_r4, s32 *, 0x18) = (s32) (((s32) (self->posZ - M2C_FIELD(temp_r4, s32 *, 0xC))) / 60);
+      M2C_FIELD(temp_r4, s32 *, 0x24) = temp_r5;
+      M2C_FIELD(temp_r4, s32 *, 0x44) = 3;
+      M2C_FIELD(data->unk_08, s32 *, 0x48) = (s32) ((0x3F & sub_08054DF8()) + 0x1A4);
+      M2C_FIELD(data->unk_08, s32 *, 0x4C) = 1;
+      sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+      data->unk_02 = (u16) (0x80 | data->unk_02);
+      sub_08024B10(self, 0xC2);
+      self->state = 7;
+    }
+    else
+    {
+      self->state = 1;
+    }
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State7);
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_State8);
+void Entity37_State8(struct Entity *self, struct Entity37Data *data)
+{
+  if (0x80 & data->unk_02)
+  {
+    M2C_FIELD(data->unk_08, s32 *, 0x44) = 3;
+    M2C_FIELD(data->unk_08, s32 *, 0x48) = (s32) ((0x3F & sub_08054DF8()) + 0x1A4);
+    M2C_FIELD(data->unk_08, s32 *, 0x4C) = 1;
+    M2C_FIELD(data->unk_08, s32 *, 0x30) = (s32) (M2C_FIELD(data->unk_08, s32 *, 0x30) & (~1));
+  }
+  sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+  sub_08024E68(self);
+}
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", Entity37_Update);

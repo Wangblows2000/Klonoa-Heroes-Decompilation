@@ -27,7 +27,7 @@ sub_08042714:
 	cmp r0, #0
 	beq _080427A2
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	bl sub_08054DF8
 	mov r1, #250
 	lsl r1, r1, #2
@@ -61,7 +61,7 @@ _0804278A:
 	cmp r5, #1
 	bne _0804279E
 	mov r0, #94
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #8
 	b _080427A0
 _0804279E:

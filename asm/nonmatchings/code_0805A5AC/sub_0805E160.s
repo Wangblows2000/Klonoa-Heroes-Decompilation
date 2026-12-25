@@ -46,7 +46,7 @@ _0805E19A:
 	cmp r0, #0
 	beq _0805E1DC
 	mov r0, #124
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0805E35A
 	.align 2, 0
 _0805E1C0:
@@ -251,7 +251,7 @@ _0805E342:
 	mov r2, r8
 	strh r0, [r2, #16]
 	ldr r0, _0805E3B0
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805E35A:
 	add sp, #12
 	pop {r3, r4, r5}

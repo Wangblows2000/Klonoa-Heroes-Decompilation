@@ -47,7 +47,7 @@ _0803E3CE:
 	mov r0, #2
 	bl sub_08039178
 	mov r0, #95
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
 	mov r1, #128
@@ -75,7 +75,7 @@ _0803E406:
 	mov r0, #2
 	bl sub_08039178
 	mov r0, #95
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
 	mov r1, #128
@@ -103,7 +103,7 @@ _0803E43E:
 	mov r0, #2
 	bl sub_08039178
 	mov r0, #95
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
 	mov r1, #128
@@ -153,7 +153,7 @@ _0803E49C:
 	mov r0, #3
 	bl sub_08039178
 	mov r0, #96
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #56]
 	ldr r0, [r0, #44]
 	mov r1, #128
@@ -193,7 +193,7 @@ _0803E500:
 	mov r0, #1
 	bl sub_08039798
 	ldr r0, _0803E514
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0803E536
 	.align 2, 0
 _0803E514:

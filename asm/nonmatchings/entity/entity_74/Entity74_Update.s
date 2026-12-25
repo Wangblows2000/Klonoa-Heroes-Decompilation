@@ -63,7 +63,7 @@ Entity74_Update:
 	mov r3, #0
 	bl sub_0804E0D0
 	mov r0, #229
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0800B0DA
 _0800B0CE:
 	ldr r1, [sp, #24]

@@ -75,7 +75,7 @@ _08040526:
 	mov r2, #1
 	bl sub_0803823C
 	mov r0, #95
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08040590
 _08040554:
 	.4byte 0xFFFF7FFF

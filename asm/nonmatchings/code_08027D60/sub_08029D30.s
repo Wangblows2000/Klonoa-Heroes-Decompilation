@@ -513,7 +513,7 @@ _0802A0C4:
 	cmp r0, #6
 	bgt _0802A146
 	mov r0, #21
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802A146:
 	ldr r1, [r6, #0]
 	add r0, r1, r5
@@ -529,7 +529,7 @@ _0802A146:
 	cmp r0, #6
 	ble _0802A166
 	mov r0, #24
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802A166:
 	ldr r5, _0802A1A4
 	ldr r0, [r5, #0]
@@ -542,7 +542,7 @@ _0802A166:
 	cmp r0, #4
 	bhi _0802A180
 	mov r0, #21
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802A180:
 	ldr r0, [r5, #0]
 	add r0, r0, r4
@@ -553,7 +553,7 @@ _0802A180:
 	cmp r0, #1
 	bhi _0802A196
 	mov r0, #24
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802A196:
 	ldr r0, _0802A1A4
 	ldr r0, [r0, #0]
@@ -918,7 +918,7 @@ _0802A420:
 	cmp r0, #0
 	bne _0802A480
 	mov r0, #132
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 	ldr r0, [r4, #0]
 	add r0, r0, r5
 	mov r1, #16

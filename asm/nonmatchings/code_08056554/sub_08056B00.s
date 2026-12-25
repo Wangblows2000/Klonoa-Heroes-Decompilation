@@ -9,8 +9,8 @@ sub_08056B00:
 	str r0, [sp, #0]
 	str r1, [sp, #4]
 	str r2, [sp, #8]
-	bl sub_08065E78
-	bl sub_08066348
+	bl m4aMPlayAllStop
+	bl m4aSoundVSyncOff
 	ldr r4, _08056C2C
 	add r0, r4, #0
 	bl sub_080568F0
@@ -92,7 +92,7 @@ _08056BB6:
 	lsl r0, r0, #16
 	lsr r0, r0, #16
 	add r1, r5, #0
-	bl sub_08064E8C
+	bl EEPROMWrite
 	lsl r0, r0, #16
 	lsr r6, r0, #16
 	lsl r0, r4, #2
@@ -133,7 +133,7 @@ _08056C0C:
 	lsl r0, r0, #16
 	lsr r0, r0, #16
 	add r1, r5, #0
-	bl sub_08064F68
+	bl EEPROMCompare
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056C3C
@@ -159,7 +159,7 @@ _08056C3C:
 	mov r0, #0
 	bl exit
 _08056C48:
-	bl sub_080663C4
+	bl m4aSoundVSyncOn
 	add sp, #20
 	pop {r3, r4, r5}
 	mov r8, r3

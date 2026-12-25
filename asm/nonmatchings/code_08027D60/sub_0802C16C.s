@@ -446,7 +446,7 @@ _0802C494:
 	bl sub_08028A2C
 _0802C4C8:
 	mov r0, #130
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0802C578
 _0802C4D0:
 	.4byte 0x41563254
@@ -831,7 +831,7 @@ _0802C78A:
 	b _0802C8D8
 _0802C7A2:
 	mov r0, #131
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 	b _0802C8D8
 	.align 2, 0
 _0802C7AC:
@@ -868,7 +868,7 @@ _0802C7DE:
 	cmp r0, r1
 	bne _0802C7F0
 	mov r0, #131
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802C7F0:
 	mov r7, r8
 	mov r1, #10

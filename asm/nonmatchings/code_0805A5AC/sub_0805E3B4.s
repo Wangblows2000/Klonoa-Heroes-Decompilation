@@ -183,7 +183,7 @@ _0805E510:
 	add r0, #1
 	str r0, [r4, #4]
 	ldr r0, _0805E588
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #4]
 	mov r1, #3
 	bl DivRem
@@ -466,7 +466,7 @@ _0805E602:
 	mov r0, #2
 	str r0, [r6, #0]
 	mov r0, #129
-	bl sub_08065D44
+	bl m4aSongNumStart
 	bl sub_0805578C
 _0805E79C:
 	add r0, r5, #0

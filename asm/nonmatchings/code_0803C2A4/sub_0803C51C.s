@@ -78,7 +78,7 @@ _0803C580:
 	orr r0, r5
 	str r0, [r1, #44]
 	mov r0, #119
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0803C5DE
 _0803C5B0:
 	ldr r1, [r4, #56]
@@ -101,7 +101,7 @@ _0803C5B0:
 	and r0, r1
 	str r0, [r2, #44]
 	mov r0, #119
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803C5DE:
 	pop {r4, r5, r6}
 	pop {r1}

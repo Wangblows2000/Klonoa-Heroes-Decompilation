@@ -153,7 +153,7 @@ _08040E5A:
 	bne _08040E90
 	mov r0, #152
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08040E90
 	.align 2, 0
 _08040E78:

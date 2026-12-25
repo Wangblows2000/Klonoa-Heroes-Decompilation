@@ -236,7 +236,7 @@ sub_0805FEC4:
 	bl sub_08056924
 	ldr r0, _080601B0
 	mov r1, #3
-	bl sub_08065EEC
+	bl m4aMPlayFadeOutTemporarily
 	ldr r1, _080601B4
 	strh r6, [r1, #8]
 	strh r6, [r1, #18]

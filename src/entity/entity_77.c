@@ -1,65 +1,101 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_77", sub_0801C21C);
+void sub_0801C21C(void *arg0, s32 arg1)
+{
+  s32 i;
+  u8 *p = (u8 *) (&gUnk_020316C0);
+  s32 t = ((s32 (*)(s32)) sub_08054F2C)(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), u8 *, 0x17));
+  for (i = 0; i < 16; i++)
+  {
+    ((struct 
+    {
+      u8 a[0x274];
+      u16 b[1][16];
+    } *) p)->b[arg1][i] = sub_08054F80((t * 16) + i, 1);
+  }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_77", sub_0801C258);
-
-void *sub_0801C2D8(s32 arg0) {
-    s32 temp_r0;
-    u8 *temp_r0_2;
-
-    temp_r0 = sub_08024648(0x77, 0);
-    if (temp_r0 == 0) {
-        return NULL;
-    }
-    M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
-    M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08019B8C;
-    sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x77);
-    sub_080346BC((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
-    sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) (s8) M2C_FIELD(temp_r0, u8 *, 0x2F), 0);
-    sub_080410D0((void *) temp_r0, 0x10, 0x10);
-    M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
-    temp_r0_2 = sub_0804E2B4(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
-    M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 2) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
-    M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 0) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
-    if (sub_08025044() != 0) {
-        sub_08024164((void *) temp_r0, 0x96);
-    }
-    sub_08024FF0((void *) temp_r0, 1);
-    M2C_FIELD(temp_r0, s32 *, 0x44) = arg0;
-    M2C_FIELD(temp_r0, s32 *, 0x50) = 0x3C;
-    sub_080346A0((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 4);
-    sub_0801C21C((void *) temp_r0, 0);
-    return (void *) temp_r0;
 }
 
-void Entity77_Update(u8 *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r1;
-    u8 *temp_r2;
+void sub_0801C258(struct Entity *self, s32 arg1, s32 arg2)
+{
+  struct T
+  {
+    u8 a[0x274];
+    u16 b[1][16];
+  };
+  struct T *t = (struct T *) ((u8 *) (&gUnk_020316C0));
+  s32 b = ((s32 (*)(s32)) sub_08054F2C)(M2C_FIELD(self->sprite, u8 *, 0x17)) * 16;
+  sub_08054F94(b + 0x10B, t->b[arg1][arg2 + 11]);
+  arg2 = (arg2 + 1) % 3;
+  sub_08054F94(b + 0x10C, t->b[arg1][arg2 + 11]);
+  arg2 = (arg2 + 1) % 3;
+  sub_08054F94(b + 0x10D, t->b[arg1][arg2 + 11]);
+}
 
-    temp_r2 = M2C_FIELD(arg0, void **, 0x38);
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x48);
-    if (!(temp_r1 & 0x8000)) {
-        if ((s32) M2C_FIELD(temp_r2, s16 *, 0) <= 0) {
-            M2C_FIELD(arg0, s32 *, 0x4C) = 0x258;
-            M2C_FIELD(arg0, s32 *, 0x48) = (s32) (temp_r1 | 0x8000);
-        }
-    } else {
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C) - 1;
-        M2C_FIELD(arg0, s32 *, 0x4C) = temp_r0;
-        if (temp_r0 <= 0) {
-            M2C_FIELD(temp_r2, s16 *, 0) = (s16) M2C_FIELD(temp_r2, u16 *, 2);
-            M2C_FIELD(arg0, s32 *, 0x48) = (s32) (M2C_FIELD(arg0, s32 *, 0x48) & 0xFFFF7FFF);
-            sub_0801D628(arg0, 0);
-            sub_08065D44(0xF8);
-        }
+void *sub_0801C2D8(struct Entity *self)
+{
+  s32 temp_r0;
+  u8 *temp_r0_2;
+  temp_r0 = sub_08024648(0x77, 0);
+  if (temp_r0 == 0)
+  {
+    return 0;
+  }
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
+  M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08019B8C;
+  sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x77);
+  sub_080346BC((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
+  sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 0);
+  sub_080410D0((void *) temp_r0, 0x10, 0x10);
+  M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
+  temp_r0_2 = sub_0804E2B4(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
+  M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 2) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
+  M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 0) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
+  if (sub_08025044() != 0)
+  {
+    sub_08024164((void *) temp_r0, 0x96);
+  }
+  sub_08024FF0((void *) temp_r0, 1);
+  M2C_FIELD(temp_r0, s32 *, 0x44) = self;
+  M2C_FIELD(temp_r0, s32 *, 0x50) = 0x3C;
+  sub_080346A0((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 4);
+  sub_0801C21C((void *) temp_r0, 0);
+  return (void *) temp_r0;
+}
+
+void Entity77_Update(struct Entity *self)
+{
+  s32 temp_r0;
+  s32 temp_r0_2;
+  s32 temp_r1;
+  struct Stats *temp_r2;
+  temp_r2 = self->stats;
+  temp_r1 = M2C_FIELD(self, s32 *, 0x48);
+  if (!(temp_r1 & 0x8000))
+  {
+    if (((s32) temp_r2->unk_00) <= 0)
+    {
+      M2C_FIELD(self, s32 *, 0x4C) = 0x258;
+      M2C_FIELD(self, s32 *, 0x48) = (s32) (temp_r1 | 0x8000);
     }
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x50) - 1;
-    M2C_FIELD(arg0, s32 *, 0x50) = temp_r0_2;
-    sub_0801C258((s32) arg0, 0, temp_r0_2 / 20);
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x50) <= 0) {
-        M2C_FIELD(arg0, s32 *, 0x50) = 0x3C;
+  }
+  else
+  {
+    temp_r0 = M2C_FIELD(self, s32 *, 0x4C) - 1;
+    M2C_FIELD(self, s32 *, 0x4C) = temp_r0;
+    if (temp_r0 <= 0)
+    {
+      temp_r2->unk_00 = (s16) ((u16) temp_r2->unk_02);
+      M2C_FIELD(self, s32 *, 0x48) = (s32) (M2C_FIELD(self, s32 *, 0x48) & 0xFFFF7FFF);
+      sub_0801D628(self, 0);
+      m4aSongNumStart(0xF8);
     }
+  }
+  temp_r0_2 = M2C_FIELD(self, s32 *, 0x50) - 1;
+  M2C_FIELD(self, s32 *, 0x50) = temp_r0_2;
+  sub_0801C258((s32) self, 0, temp_r0_2 / 20);
+  if (((s32) M2C_FIELD(self, s32 *, 0x50)) <= 0)
+  {
+    M2C_FIELD(self, s32 *, 0x50) = 0x3C;
+  }
 }

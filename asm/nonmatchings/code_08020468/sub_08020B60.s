@@ -157,7 +157,7 @@ sub_08020B60:
 	mov r0, #3
 	strb r0, [r7, #20]
 	mov r0, #18
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08020D1A
 	.align 2, 0
 _08020CCC:

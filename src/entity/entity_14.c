@@ -19,11 +19,11 @@ void sub_0800D834(s32 arg0, s32 arg1, s32 arg2)
   }
 }
 
-void *sub_0800D858(s32 arg0, s32 arg1, s32 arg2)
+void *sub_0800D858(struct Entity *self, s32 arg1, s32 arg2)
 {
   s32 temp_r0;
   u8 *temp_r6;
-  temp_r0 = sub_08024648(arg1, arg0);
+  temp_r0 = sub_08024648(arg1, self);
   if (temp_r0 == 0)
   {
     return 0;
@@ -54,6 +54,7 @@ void *sub_0800D858(s32 arg0, s32 arg1, s32 arg2)
   return (void *) temp_r0;
 }
 
-s32 Entity14_Spawn(s32 arg0) {
-    return (s32) sub_0800D858(arg0, 0x14, 0x14);
+s32 Entity14_Spawn(struct Entity *self)
+{
+  return (s32) sub_0800D858(self, 0x14, 0x14);
 }

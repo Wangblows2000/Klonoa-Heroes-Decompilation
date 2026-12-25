@@ -49,7 +49,7 @@ Entity3E_State12:
 	mov r0, #13
 	strb r0, [r7, #2]
 	mov r0, #217
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08011DF4:
 	add sp, #12
 	pop {r3}

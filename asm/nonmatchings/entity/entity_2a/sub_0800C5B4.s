@@ -69,7 +69,7 @@ _0800C620:
 	mov r3, #1
 	bl sub_08024D98
 	mov r0, #171
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0800C68A
 _0800C642:
 	cmp r3, #0

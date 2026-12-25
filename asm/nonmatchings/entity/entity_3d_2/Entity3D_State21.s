@@ -136,7 +136,7 @@ _08001798:
 	.4byte 0xFEFF
 _0800179C:
 	mov r0, #172
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldrh r1, [r7, #2]
 	add r0, r4, #0
 	orr r0, r1

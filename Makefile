@@ -12,6 +12,11 @@ OBJCOPY  := $(PREFIX)objcopy
 
 CPPFLAGS := -P -undef -nostdinc -Iinclude
 CFLAGS   := -mthumb-interwork -O2 -fhex-asm -w
+
+# Nintendo SDK libraries were built separately
+$(BUILD)/src/lib/agb_eeprom.o: CFLAGS := -mthumb-interwork -O1 -fprologue-bugfix -fhex-asm -w
+$(BUILD)/src/lib/m4a.o: CC1 := $(AGBCC)/bin/old_agbcc
+
 ASFLAGS  := -mcpu=arm7tdmi -mthumb-interwork -I.
 
 C_SRCS   := $(shell find src -name '*.c')
@@ -32,7 +37,7 @@ $(ROM): $(ELF)
 $(ELF): $(OBJS) ld_script.ld sym_ram.ld
 	$(LD) -T ld_script.ld -Map $(BUILD)/$(ROM:.gba=.map) -o $@ $(OBJS) $(AGBCC)/lib/libgcc.a $(AGBCC)/lib/libc.a
 
-$(BUILD)/src/%.o: src/%.c $(wildcard include/*.h)
+$(BUILD)/src/%.o: src/%.c $(wildcard include/*.h include/gba/*.h)
 	@mkdir -p $(@D)
 	@$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
 	@$(CC1) $(CFLAGS) -o $(@:.o=.s) $(@:.o=.i)

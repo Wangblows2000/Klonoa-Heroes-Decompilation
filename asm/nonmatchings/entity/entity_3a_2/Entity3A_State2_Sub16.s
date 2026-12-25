@@ -20,7 +20,7 @@ _0801AD60:
 	bne _0801AD76
 	mov r0, #132
 	lsl r0, r0, #1
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801AD76:
 	mov r1, #0
 	ldrsh r0, [r4, r1]

@@ -104,7 +104,7 @@ _080431F0:
 	str r4, [sp, #0]
 	bl sub_0804EF94
 	mov r0, #21
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08043230
 _08043220:
 	ldr r0, _08043240
@@ -113,7 +113,7 @@ _08043220:
 	strb r1, [r0, #0]
 	strb r2, [r0, #1]
 	mov r0, #21
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08043230:
 	ldrb r0, [r5, #2]
 	add r0, #1

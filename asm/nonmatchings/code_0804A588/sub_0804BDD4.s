@@ -91,7 +91,7 @@ _0804BE86:
 	ldr r0, [r5, #72]
 	bl sub_0804BCE8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #2
 	str r0, [sp, #0]
 	str r0, [sp, #4]
@@ -119,7 +119,7 @@ _0804BEBE:
 	ldr r0, [r5, #72]
 	bl sub_0804BCE8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #2
 	str r0, [sp, #0]
 	str r0, [sp, #4]
@@ -142,7 +142,7 @@ _0804BEE4:
 	cmp r4, #0
 	beq _0804BF1C
 	ldr r0, _0804BF0C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, _0804BF10
 	ldr r1, _0804BF14
 	add r0, r0, r1
@@ -173,7 +173,7 @@ _0804BF1C:
 	add r0, r0, r2
 	strb r1, [r0, #0]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	strb r4, [r5, #3]
 _0804BF38:
 	add sp, #12

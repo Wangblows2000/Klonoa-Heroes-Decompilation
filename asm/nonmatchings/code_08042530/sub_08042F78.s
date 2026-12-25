@@ -43,7 +43,7 @@ _08042FBE:
 	add r0, #1
 	strb r0, [r5, #2]
 	mov r0, #135
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08042FD6:
 	pop {r4, r5}
 	pop {r0}

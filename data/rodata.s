@@ -1129,113 +1129,20 @@ gUnk_0806AAF4:
 
 	.global gUnk_0806AAFC
 gUnk_0806AAFC:
-	.incbin "baserom.gba", 0x06AAFC, 0x14
+	.incbin "baserom.gba", 0x06AAFC, 0x8
 
-	.global gUnk_0806AB10
-gUnk_0806AB10:
+	.global EEPROM_V122
+EEPROM_V122:
+	.incbin "baserom.gba", 0x06AB04, 0xC
+
+	.global gEEPROMConfig512
+gEEPROMConfig512:
 	.incbin "baserom.gba", 0x06AB10, 0xC
 
-	.global gUnk_0806AB1C
-gUnk_0806AB1C:
+	.global gEEPROMConfig8k
+gEEPROMConfig8k:
 	.incbin "baserom.gba", 0x06AB1C, 0xC
 
-	.global gUnk_0806AB28
-gUnk_0806AB28:
-	.incbin "baserom.gba", 0x06AB28, 0x24
-	.4byte sub_08064C34
-	.incbin "baserom.gba", 0x06AB50, 0x38
-
-	.global gUnk_0806AB88
-gUnk_0806AB88:
-	.4byte sub_08065470
-	.4byte sub_080654E0
-	.4byte sub_08065500
-	.4byte sub_0806551C
-	.4byte sub_08065530
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_08065560
-	.4byte sub_0806556C
-	.4byte sub_08065580
-	.4byte sub_08065594
-	.4byte sub_080655C4
-	.4byte sub_080655D8
-	.4byte sub_080655EC
-	.4byte sub_08065600
-	.4byte sub_08065BF4
-	.4byte sub_08065614
-	.4byte sub_08065C08
-	.4byte sub_08065620
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_08065638
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_08065470
-	.4byte sub_0806564C
-	.4byte sub_08065470
-	.4byte sub_08065B8C
-	.4byte sub_080661B8
-	.4byte sub_08065918
-	.4byte sub_0806659C
-	.4byte sub_08066664
-	.4byte sub_08065450
-	.4byte sub_08065438
-
-	.global gUnk_0806AC18
-gUnk_0806AC18:
-	.incbin "baserom.gba", 0x06AC18, 0xB4
-
-	.global gUnk_0806ACCC
-gUnk_0806ACCC:
-	.incbin "baserom.gba", 0x06ACCC, 0x30
-
-	.global gUnk_0806ACFC
-gUnk_0806ACFC:
-	.incbin "baserom.gba", 0x06ACFC, 0x18
-
-	.global gUnk_0806AD14
-gUnk_0806AD14:
-	.incbin "baserom.gba", 0x06AD14, 0x84
-
-	.global gUnk_0806AD98
-gUnk_0806AD98:
-	.incbin "baserom.gba", 0x06AD98, 0x18
-
-	.global gUnk_0806ADB0
-gUnk_0806ADB0:
-	.incbin "baserom.gba", 0x06ADB0, 0x3C
-
-	.global gUnk_0806ADEC
-gUnk_0806ADEC:
-	.incbin "baserom.gba", 0x06ADEC, 0x10
-
-	.global gUnk_0806ADFC
-gUnk_0806ADFC:
-	.incbin "baserom.gba", 0x06ADFC, 0x34
-
-	.global gUnk_0806AE30
-gUnk_0806AE30:
-	.4byte sub_080670B0
-	.4byte sub_080670C4
-	.4byte sub_0806710C
-	.4byte sub_080670B0
-	.4byte sub_08067120
-	.4byte sub_08067134
-	.4byte sub_08067148
-	.4byte sub_0806715C
-	.4byte sub_08067170
-	.4byte sub_0806717C
-	.4byte sub_08067188
-	.4byte sub_0806719C
-	.incbin "baserom.gba", 0x06AE60, 0x253C
-
-	.global gUnk_0806D39C
-gUnk_0806D39C:
-	.incbin "baserom.gba", 0x06D39C, 0x84
-
-	.global gUnk_0806D420
-gUnk_0806D420:
-	.incbin "baserom.gba", 0x06D420, 0x1E2B30
+	.global gEEPROMMaxTime
+gEEPROMMaxTime:
+	.incbin "baserom.gba", 0x06AB28, 0x8

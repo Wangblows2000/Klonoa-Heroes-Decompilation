@@ -1,10 +1,10 @@
 #include "global.h"
 
-void *sub_0800C54C(s32 arg0, s32 arg1)
+void *sub_0800C54C(struct Entity *self, s32 arg1)
 {
   u8 *temp_r0;
   u8 *temp_r4;
-  temp_r0 = sub_0800C44C(arg0, arg1, 0x30);
+  temp_r0 = sub_0800C44C(self, arg1, 0x30);
   if (temp_r0 == 0)
   {
     return 0;
@@ -16,6 +16,7 @@ void *sub_0800C54C(s32 arg0, s32 arg1)
   return temp_r0;
 }
 
-s32 Entity30_Spawn(s32 arg0) {
-    return (s32) sub_0800C54C(arg0, 0x30);
+s32 Entity30_Spawn(struct Entity *self)
+{
+  return (s32) sub_0800C54C(self, 0x30);
 }

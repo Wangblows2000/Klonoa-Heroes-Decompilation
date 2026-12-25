@@ -118,7 +118,7 @@ _0800F7C6:
 	mov r0, #12
 	strh r0, [r5, #14]
 	mov r0, #225
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #8
 	strb r0, [r4, #3]
 _0800F824:

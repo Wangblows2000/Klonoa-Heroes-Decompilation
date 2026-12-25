@@ -58,7 +58,7 @@ _0805D810:
 	mov r0, #0
 	strh r0, [r4, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0805D876
 	.align 2, 0
 _0805D848:
@@ -83,7 +83,7 @@ _0805D85C:
 	mov r0, #1
 	strh r0, [r4, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805D876:
 	ldr r0, _0805D89C
 	ldrh r0, [r0, #18]
@@ -102,7 +102,7 @@ _0805D87E:
 	mov r0, #15
 	strh r0, [r1, #16]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0805D8C4
 _0805D89C:
 	.4byte gUnk_030069D0
@@ -120,7 +120,7 @@ _0805D8A4:
 	mov r0, #14
 	strh r0, [r4, #16]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	strh r5, [r4, #18]
 _0805D8C0:
 	mov r4, #8
@@ -327,7 +327,7 @@ _0805D9CC:
 	mov r0, #12
 	strh r0, [r7, #16]
 	ldr r0, _0805DAB8
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805DA66:
 	add sp, #12
 	pop {r3, r4, r5}

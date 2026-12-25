@@ -2,8 +2,8 @@
 sub_08056CB8:
 	push {r4, r5, r6, r7, lr}
 	mov r6, #0
-	bl sub_08065E78
-	bl sub_08066348
+	bl m4aMPlayAllStop
+	bl m4aSoundVSyncOff
 	ldr r0, _08056D00
 	bl sub_080568F0
 _08056CCA:
@@ -39,7 +39,7 @@ _08056CF6:
 _08056D00:
 	.4byte gUnk_020316C0
 _08056D04:
-	.4byte gUnk_03006FAC
+	.4byte gEEPROMConfig
 _08056D08:
 	.4byte 0x6003300
 _08056D0C:
@@ -47,7 +47,7 @@ _08056D0C:
 _08056D10:
 	add r0, r4, #0
 	add r1, r5, #0
-	bl sub_08064E8C
+	bl EEPROMWrite
 	lsl r0, r0, #16
 	lsr r2, r0, #16
 	mov r0, #63
@@ -83,7 +83,7 @@ _08056D42:
 _08056D54:
 	add r0, r4, #0
 	add r1, r5, #0
-	bl sub_08064F68
+	bl EEPROMCompare
 	lsl r0, r0, #16
 	cmp r0, #0
 	bne _08056D88
@@ -103,7 +103,7 @@ _08056D78:
 _08056D7C:
 	.4byte 0x127
 _08056D80:
-	.4byte gUnk_03006FAC
+	.4byte gEEPROMConfig
 _08056D84:
 	.4byte gUnk_020316C0
 _08056D88:
@@ -134,7 +134,7 @@ _08056DA4:
 	cmp r4, r0
 	bcc _08056DA4
 _08056DBA:
-	bl sub_080663C4
+	bl m4aSoundVSyncOn
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0

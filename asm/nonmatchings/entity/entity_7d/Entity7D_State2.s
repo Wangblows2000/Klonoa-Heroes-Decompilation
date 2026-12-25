@@ -115,7 +115,7 @@ _08002982:
 	add r0, #1
 	strb r0, [r5, #2]
 	mov r0, #213
-	bl sub_08065D44
+	bl m4aSongNumStart
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

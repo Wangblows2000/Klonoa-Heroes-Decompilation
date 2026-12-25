@@ -79,7 +79,7 @@ _0804F20A:
 	mov r0, #8
 	strb r0, [r1, #0]
 	strb r2, [r1, #1]
-	bl sub_08065E78
+	bl m4aMPlayAllStop
 	pop {r4}
 	pop {r0}
 	bx r0

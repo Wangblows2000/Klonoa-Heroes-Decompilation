@@ -21,7 +21,7 @@ sub_08043248:
 	cmp r2, #0
 	beq _0804332C
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #1
 	str r0, [r4, #32]
 	b _0804332C
@@ -57,7 +57,7 @@ _0804329C:
 	b _0804332C
 _080432B4:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804332C
 _080432BC:
 	ldrh r0, [r7, #10]
@@ -116,7 +116,7 @@ _0804331A:
 	cmp r0, #0
 	beq _0804332C
 	ldr r0, _08043334
-	bl sub_08065D44
+	bl m4aSongNumStart
 	str r5, [r4, #32]
 _0804332C:
 	pop {r4, r5, r6, r7}

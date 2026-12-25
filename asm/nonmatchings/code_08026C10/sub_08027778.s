@@ -174,7 +174,7 @@ _080278AC:
 	mov r0, #12
 	strb r0, [r5, #4]
 	ldr r0, _080278C8
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080278E4
 _080278C8:
 	.4byte 0x26F
@@ -189,7 +189,7 @@ _080278CC:
 	mov r0, #16
 	strb r0, [r5, #4]
 	ldr r0, _08027928
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080278E4:
 	mov r2, #20
 	ldrsh r1, [r5, r2]
@@ -217,7 +217,7 @@ _080278E4:
 	add r0, r5, #0
 	bl sub_080262F8
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08027964
 _08027928:
 	.4byte 0x26F

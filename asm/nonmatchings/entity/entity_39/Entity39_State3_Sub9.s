@@ -119,7 +119,7 @@ _080099D2:
 	mov r0, #234
 	bl sub_08064B94
 	ldr r0, _08009A4C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #3
 	strb r0, [r5, #7]
 _08009A3E:

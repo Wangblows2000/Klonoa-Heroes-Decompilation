@@ -179,7 +179,7 @@ _0805AC1A:
 	cmp r0, #0
 	beq _0805ACB4
 	ldr r0, _0805AC6C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r1, #133
 	lsl r1, r1, #3
 	add r0, r7, r1
@@ -341,7 +341,7 @@ _0805AD5A:
 	cmp r4, #0
 	beq _0805ADA0
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, _0805AD9C
 	add r1, r5, r0
 	ldrh r0, [r1, #0]
@@ -366,7 +366,7 @@ _0805ADA0:
 	cmp r0, #0
 	beq _0805ADC4
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r2, _0805ADE8
 	add r1, r5, r2
 	ldrh r0, [r1, #0]
@@ -390,7 +390,7 @@ _0805ADC4:
 	b _0805AFCA
 _0805ADD8:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, _0805ADF0
 	mov r0, #2
 	strh r0, [r1, #8]
@@ -428,7 +428,7 @@ _0805ADF4:
 	ble _0805AE28
 _0805AE22:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805AE28:
 	ldr r3, _0805AE54
 	mov r2, #8
@@ -479,7 +479,7 @@ _0805AE58:
 	cmp r0, r4
 	bgt _0805AE9E
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805AE8A:
 	mov r7, #8
 	ldrsh r0, [r5, r7]
@@ -541,7 +541,7 @@ _0805AED2:
 	cmp r0, r7
 	bge _0805AEFE
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805AEFE:
 	ldr r0, _0805AF20
 	mov r3, #161
@@ -582,7 +582,7 @@ _0805AF28:
 	cmp r0, #0
 	ble _0805AF4E
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805AF4E:
 	ldr r0, _0805B040
 	mov r3, #161
@@ -609,7 +609,7 @@ _0805AF68:
 	mov r1, #0
 	strh r1, [r0, #8]
 	ldr r0, _0805B048
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805AF80:
 	ldrh r1, [r6, #10]
 	mov r0, #1
@@ -620,7 +620,7 @@ _0805AF80:
 	cmp r0, #0
 	beq _0805AFCA
 	mov r0, #125
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r3, _0805B040
 	ldr r7, _0805B04C
 	add r0, r3, r7
@@ -1689,7 +1689,7 @@ _0805B820:
 	mov r0, #6
 	str r0, [r1, #0]
 	mov r0, #129
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805B83E:
 	ldr r4, _0805B8F0
 	mov r0, #133
@@ -1716,7 +1716,7 @@ _0805B83E:
 	add r0, #1
 	str r0, [r4, #4]
 	ldr r0, _0805B8F4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r4, #4]
 	mov r1, #3
 	bl DivRem

@@ -23,7 +23,7 @@ sub_080605E4:
 	beq _0806064A
 	strh r4, [r1, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08060642
 	.align 2, 0
 _0806061C:
@@ -44,7 +44,7 @@ _08060628:
 	bne _08060684
 	strh r3, [r1, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08060642:
 	ldr r0, _08060670
 	ldrh r0, [r0, #18]
@@ -60,7 +60,7 @@ _0806064A:
 	cmp r0, #0
 	beq _080606BE
 	ldr r0, _08060678
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, _08060670
 	mov r2, #16
 	ldrsh r0, [r1, r2]
@@ -90,7 +90,7 @@ _08060684:
 	cmp r0, #0
 	beq _080606BE
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, _080606B4
 	ldrh r0, [r1, #16]
 	mov r3, #16
@@ -172,7 +172,7 @@ _0806072A:
 	cmp r0, #0
 	beq _0806076A
 	ldr r0, _0806075C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, _08060760
 	mov r2, #16
 	ldrsh r0, [r1, r2]
@@ -202,14 +202,14 @@ _0806076E:
 	bne _08060788
 	ldr r0, _08060784
 	mov r1, #3
-	bl sub_08065F0C
+	bl m4aMPlayFadeIn
 	bl sub_0804F228
 	b _08060794
 _08060784:
 	.4byte gUnk_0203FB60
 _08060788:
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, _0806079C
 	mov r0, #13
 	str r0, [r1, #0]

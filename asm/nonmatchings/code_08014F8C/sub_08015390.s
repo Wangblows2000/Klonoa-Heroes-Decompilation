@@ -187,7 +187,7 @@ sub_08015390:
 	ldr r1, _08015588
 	bl sub_080550D8
 	mov r0, #23
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #2
 	strb r0, [r5, #8]
 	add sp, #20

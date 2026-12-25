@@ -20,7 +20,7 @@ Entity39_State4_Sub3:
 	lsl r1, r1, #2
 	bl sub_08007B04
 	ldr r0, _0800A2B0
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0800A254:
 	ldrh r0, [r4, #0]
 	mov r1, #7

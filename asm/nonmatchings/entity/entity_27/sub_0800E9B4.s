@@ -69,7 +69,7 @@ _0800EA20:
 	mov r3, #1
 	bl sub_08024D98
 	mov r0, #171
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0800EA8A
 _0800EA42:
 	cmp r3, #0

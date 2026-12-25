@@ -27,7 +27,7 @@ sub_0805B9E8:
 	ble _0805BA20
 _0805BA1A:
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805BA20:
 	ldr r3, _0805BA48
 	mov r4, #10
@@ -76,7 +76,7 @@ _0805BA50:
 	cmp r1, r4
 	bgt _0805BA7E
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805BA7E:
 	mov r1, #10
 	ldrsh r0, [r5, r1]
@@ -118,7 +118,7 @@ _0805BAA4:
 	cmp r0, r7
 	bge _0805BACC
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805BACC:
 	ldrh r0, [r4, #0]
 	add r0, #5
@@ -154,7 +154,7 @@ _0805BAF0:
 	cmp r0, #0
 	ble _0805BB12
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805BB12:
 	ldrh r0, [r4, #0]
 	sub r0, #5

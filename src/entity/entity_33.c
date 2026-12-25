@@ -1,11 +1,11 @@
 #include "global.h"
 
-void *sub_0800BCE8(s32 arg0, s32 arg1)
+void *sub_0800BCE8(struct Entity *self, s32 arg1)
 {
   s32 temp_r0;
   s16 var_r1;
   u8 *temp_r0_2;
-  temp_r0 = sub_08024648(arg1, arg0);
+  temp_r0 = sub_08024648(arg1, self);
   if (temp_r0 == 0)
   {
     return 0;
@@ -31,6 +31,7 @@ void *sub_0800BCE8(s32 arg0, s32 arg1)
   return (void *) temp_r0;
 }
 
-s32 Entity33_Spawn(s32 arg0) {
-    return (s32) sub_0800BCE8(arg0, 0x33);
+s32 Entity33_Spawn(struct Entity *self)
+{
+  return (s32) sub_0800BCE8(self, 0x33);
 }

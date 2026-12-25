@@ -7,7 +7,7 @@ sub_080568F0:
 	ldr r3, _080568FC
 	b _0805690A
 _080568FC:
-	.4byte gUnk_03006FAC
+	.4byte gEEPROMConfig
 _08056900:
 	strh r4, [r2, #0]
 	add r2, #2

@@ -52,7 +52,7 @@ _080189DC:
 	cmp r3, r0
 	beq _080189EA
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080189EA:
 	mov r0, #140
 	lsl r0, r0, #3
@@ -135,7 +135,7 @@ _08018A14:
 	mov r0, #6
 	strb r0, [r6, #8]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08018AE0
 _08018AA0:
 	.4byte 0x45F
@@ -166,7 +166,7 @@ _08018AB4:
 	mov r0, #8
 	strb r0, [r6, #8]
 	ldr r0, _08018AE8
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08018AE0:
 	add sp, #16
 	pop {r4, r5, r6}

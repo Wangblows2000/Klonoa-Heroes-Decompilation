@@ -50,7 +50,7 @@ sub_08040C50:
 	cmp r1, r0
 	blt _08040CBE
 	mov r0, #112
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08040CBE:
 	ldr r1, _08040CF0
 	mov r2, #145

@@ -29,7 +29,7 @@ _08044556:
 	str r0, [r6, #68]
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, [sp, #20]
 	strb r5, [r1, #27]
 	mov r2, r8
@@ -76,7 +76,7 @@ _080445AE:
 	str r0, [r6, #68]
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [sp, #20]
 	strb r5, [r0, #27]
 	mov r1, r8
@@ -145,7 +145,7 @@ _080445EA:
 	mov r1, r8
 	strb r4, [r1, #27]
 	ldr r0, _08044650
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _08044712
 _08044650:
 	.4byte 0x26F
@@ -239,7 +239,7 @@ _080446C0:
 	mov r3, #0
 	bl sub_080437AC
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r1, [sp, #20]
 	strb r4, [r1, #27]
 _08044712:
@@ -301,7 +301,7 @@ _08044720:
 	str r0, [r6, #72]
 	mov r0, #200
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r1, r10
 	mov r2, r8
 	str r1, [r2, #40]

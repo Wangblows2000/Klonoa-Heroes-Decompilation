@@ -38,7 +38,7 @@ sub_080369A0:
 	add r0, r4, #0
 	bl sub_0804AA40
 	mov r0, #72
-	bl sub_08065D44
+	bl m4aSongNumStart
 	str r5, [r4, #68]
 _080369F8:
 	ldr r0, [r4, #52]

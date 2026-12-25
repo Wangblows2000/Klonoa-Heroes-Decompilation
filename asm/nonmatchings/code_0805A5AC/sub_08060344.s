@@ -23,7 +23,7 @@ sub_08060344:
 	beq _080603AA
 	strh r5, [r1, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _080603A2
 	.align 2, 0
 _0806037C:
@@ -44,7 +44,7 @@ _08060388:
 	bne _080603D4
 	strh r3, [r1, #18]
 	mov r0, #120
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080603A2:
 	ldr r0, _080603C8
 	ldrh r0, [r0, #18]
@@ -62,7 +62,7 @@ _080603AA:
 	b _080604F4
 _080603BC:
 	ldr r0, _080603D0
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r5, #2
 	b _080604F4
 	.align 2, 0
@@ -264,7 +264,7 @@ _080604F4:
 	cmp r4, #0
 	beq _0806055A
 	ldr r0, _0806059C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r5, #2
 _0806055A:
 	cmp r5, #0
@@ -284,7 +284,7 @@ _0806055E:
 	beq _080605A8
 	ldr r0, _080605A4
 	mov r1, #3
-	bl sub_08065F0C
+	bl m4aMPlayFadeIn
 	mov r0, #0
 	str r0, [r4, #0]
 	strh r5, [r4, #8]
@@ -311,7 +311,7 @@ _080605A8:
 	beq _080605C4
 	ldr r0, _080605C0
 	mov r1, #3
-	bl sub_08065F0C
+	bl m4aMPlayFadeIn
 	bl sub_0804F228
 	b _080605D6
 	.align 2, 0
@@ -326,7 +326,7 @@ _080605CA:
 	mov r0, #13
 	str r0, [r1, #0]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080605D6:
 	add sp, #12
 	pop {r4, r5, r6}

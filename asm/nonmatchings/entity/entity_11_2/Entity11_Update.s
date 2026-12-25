@@ -82,7 +82,7 @@ _08008564:
 	strb r0, [r5, #2]
 	str r4, [r6, #12]
 	mov r0, #181
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08008596:
 	ldr r0, [r5, #16]
 	ldr r1, [r5, #28]

@@ -35,7 +35,7 @@ sub_080471BC:
 	cmp r0, #0
 	beq _08047208
 	mov r0, #56
-	bl sub_08065D44
+	bl m4aSongNumStart
 _08047208:
 	ldrb r0, [r5, #0]
 	add r0, #1

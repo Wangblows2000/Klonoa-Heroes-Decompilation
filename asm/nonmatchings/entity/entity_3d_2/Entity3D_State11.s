@@ -144,7 +144,7 @@ _080013EC:
 	add r1, r4, #0
 	bl sub_08001B04
 	mov r0, #172
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r6, #10
 	cmp r6, #10
 	ble _080013EC

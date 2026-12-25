@@ -60,14 +60,14 @@ sub_080387B4:
 	and r0, r1
 	str r0, [r2, #44]
 	mov r0, #109
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldrb r0, [r7, #2]
 	add r0, #1
 	strb r0, [r7, #2]
 	mov r0, #110
 	bl sub_08064B94
 	mov r0, #111
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, [r7, #28]
 	mov r1, r8
 	str r0, [r1, #4]

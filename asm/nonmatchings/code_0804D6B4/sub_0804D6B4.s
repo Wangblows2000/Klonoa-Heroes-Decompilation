@@ -51,7 +51,7 @@ _0804D6E2:
 	neg r0, r0
 	str r0, [r5, #36]
 	ldr r0, _0804D72C
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0804D738
 _0804D728:
 	.4byte gUnk_082525D8

@@ -109,7 +109,7 @@ _0801AA68:
 	cmp r0, #7
 	bgt _0801AB30
 	mov r0, #245
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0801AB0A:
 	add r7, #3
 	mov r0, #3

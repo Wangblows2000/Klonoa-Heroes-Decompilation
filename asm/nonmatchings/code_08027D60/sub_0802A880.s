@@ -388,7 +388,7 @@ _0802AB4E:
 	cmp r0, #2
 	bne _0802AB8C
 	mov r0, #131
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802AB8C:
 	mov r2, #0
 	ldrsh r0, [r6, r2]
@@ -407,7 +407,7 @@ _0802AB8C:
 	cmp r1, r0
 	bne _0802ABB2
 	mov r0, #131
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _0802ABB2:
 	ldr r4, [sp, #64]
 	ldr r7, [sp, #60]
@@ -858,10 +858,10 @@ _0802AEE0:
 	mov r1, #90
 	strh r1, [r0, #0]
 	ldr r0, _0802AF14
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r0, _0802AF18
 	mov r1, #6
-	bl sub_08065EDC
+	bl m4aMPlayFadeOut
 	b _0802AF56
 _0802AF0C:
 	.4byte gUnk_03000004
@@ -884,7 +884,7 @@ _0802AF1C:
 _0802AF30:
 	bl sub_08028A2C
 	mov r0, #130
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0802AF56
 _0802AF3C:
 	ldrb r0, [r0, #0]
@@ -896,7 +896,7 @@ _0802AF3C:
 	mov r1, #0
 	bl sub_08028A2C
 	mov r0, #130
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0802AF56:
 	ldr r3, [sp, #52]
 	ldr r4, [sp, #56]

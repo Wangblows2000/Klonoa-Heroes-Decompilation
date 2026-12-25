@@ -276,7 +276,7 @@ _08018678:
 	ldr r1, _08018700
 	bl sub_080550D8
 	mov r0, #22
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #2
 	strb r0, [r7, #8]
 	add sp, #20

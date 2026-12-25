@@ -1,5 +1,6 @@
 #include "global.h"
 
-s32 Entity05_Spawn(s32 arg0) {
-    return (s32) sub_080229E4(arg0, 5);
+s32 Entity05_Spawn(struct Entity *self)
+{
+  return (s32) sub_080229E4(self, 5);
 }

@@ -439,7 +439,7 @@ _08061382:
 	cmp r1, r0
 	beq _080613A4
 	add r0, r4, #0
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080613A4:
 	add sp, #40
 	pop {r3, r4}
@@ -484,6 +484,6 @@ _080613F0:
 _080613F4:
 	.4byte gUnk_030069D0
 _080613F8:
-	.4byte gUnk_0806D420
+	.4byte gSongTable
 _080613FC:
-	.4byte gUnk_0806D39C
+	.4byte gMPlayTable

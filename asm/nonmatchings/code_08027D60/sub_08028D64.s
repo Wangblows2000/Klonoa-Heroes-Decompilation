@@ -43,7 +43,7 @@ _08028DA4:
 	cmp r0, #16
 	bne _08028DB8
 	mov r0, #133
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _08028DB8:
 	ldr r0, [r7, #0]
 	add r1, r0, r4
@@ -86,7 +86,7 @@ _08028DE0:
 	mov r0, #133
 	bl sub_08064B94
 	mov r0, #134
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 	b _08028E2C
 _08028E10:
 	.4byte 0x1F10
@@ -100,7 +100,7 @@ _08028E14:
 	mov r0, #133
 	bl sub_08064B94
 	mov r0, #134
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 _08028E2C:
 	ldr r5, _08028EEC
 	ldr r4, [r5, #0]
@@ -201,7 +201,7 @@ _08028EC4:
 	mov r0, #7
 	strb r0, [r3, #0]
 	mov r0, #134
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 	b _08028F1C
 _08028EEC:
 	.4byte gUnk_03000004
@@ -244,7 +244,7 @@ _08028F1C:
 	mov r0, #90
 	strb r0, [r1, #0]
 	mov r0, #133
-	bl sub_08065DBC
+	bl m4aSongNumStartOrContinue
 	b _08028FFE
 	.align 2, 0
 _08028F40:

@@ -57,7 +57,7 @@ _0803E298:
 _0803E2A8:
 	bl sub_0803E1E8
 	mov r0, #95
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0803E30E
 _0803E2B4:
 	ldrb r0, [r4, #17]
@@ -76,7 +76,7 @@ _0803E2B4:
 	bl sub_0803E170
 	mov r0, #149
 	lsl r0, r0, #2
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0803E30E
 _0803E2DE:
 	bl sub_08058DAC
@@ -91,11 +91,11 @@ _0803E2DE:
 	add r1, r5, #0
 	bl sub_0803F800
 	mov r0, #96
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0803E30E
 _0803E302:
 	mov r0, #124
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0803E308:
 	mov r0, #1
 	neg r0, r0

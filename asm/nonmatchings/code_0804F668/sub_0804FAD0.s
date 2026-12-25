@@ -75,7 +75,7 @@ _0804FB66:
 _0804FB78:
 	.4byte gUnk_03003660
 _0804FB7C:
-	bl sub_08065E78
+	bl m4aMPlayAllStop
 	ldr r2, _0804FB9C
 	add r0, r2, #0
 	add r0, #204

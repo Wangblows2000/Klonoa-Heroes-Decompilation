@@ -21,6 +21,7 @@ void *sub_0800EA94(s32 arg0, s32 arg1)
   return (void *) arg0;
 }
 
-s32 Entity27_Spawn(s32 arg0) {
-    return (s32) sub_0800EA94(arg0, 0x27);
+s32 Entity27_Spawn(struct Entity *self)
+{
+  return (s32) sub_0800EA94(self, 0x27);
 }

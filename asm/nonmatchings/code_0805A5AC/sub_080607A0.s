@@ -65,9 +65,9 @@ _08060810:
 	beq _08060860
 	ldr r0, _08060850
 	mov r1, #3
-	bl sub_08065F0C
+	bl m4aMPlayFadeIn
 	ldr r0, _08060854
-	bl sub_08065D44
+	bl m4aSongNumStart
 	ldr r2, _08060858
 	mov r1, #133
 	lsl r1, r1, #3

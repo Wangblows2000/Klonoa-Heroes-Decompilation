@@ -157,7 +157,7 @@ _08003A12:
 	mov r0, #4
 	strb r0, [r3, #2]
 	mov r0, #211
-	bl sub_08065D44
+	bl m4aSongNumStart
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov r9, r4

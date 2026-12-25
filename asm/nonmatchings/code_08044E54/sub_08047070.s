@@ -31,7 +31,7 @@ sub_08047070:
 	cmp r0, #0
 	beq _080470B6
 	mov r0, #56
-	bl sub_08065D44
+	bl m4aSongNumStart
 _080470B6:
 	add r0, r4, #0
 	bl sub_08046984

@@ -1,5 +1,6 @@
 #include "global.h"
 
-s32 Entity47_Spawn(s32 arg0) {
-    return (s32) sub_08004FCC(arg0, 0x47);
+s32 Entity47_Spawn(struct Entity *self)
+{
+  return (s32) sub_08004FCC(self, 0x47);
 }

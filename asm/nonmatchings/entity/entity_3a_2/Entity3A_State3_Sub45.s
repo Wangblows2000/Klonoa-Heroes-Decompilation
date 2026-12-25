@@ -37,7 +37,7 @@ _0801C06E:
 	lsl r0, r0, #1
 	bl sub_08064B94
 	ldr r0, _0801C0D4
-	bl sub_08065D44
+	bl m4aSongNumStart
 	add r6, #1
 	cmp r6, #7
 	ble _0801C06E

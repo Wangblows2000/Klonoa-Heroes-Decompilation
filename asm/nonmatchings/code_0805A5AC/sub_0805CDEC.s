@@ -95,7 +95,7 @@ _0805CE78:
 	cmp r0, #0
 	beq _0805CEC8
 	mov r0, #124
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0805D076
 _0805CEAC:
 	.4byte gUnk_030069D0
@@ -275,7 +275,7 @@ _0805CF74:
 	strh r0, [r7, #16]
 	strh r1, [r7, #18]
 	mov r0, #121
-	bl sub_08065D44
+	bl m4aSongNumStart
 	b _0805D076
 _0805D020:
 	.4byte gUnk_030069D0
@@ -319,7 +319,7 @@ _0805D064:
 	beq _0805D076
 	strh r2, [r7, #16]
 	ldr r0, _0805D088
-	bl sub_08065D44
+	bl m4aSongNumStart
 _0805D076:
 	add sp, #12
 	pop {r3, r4, r5}

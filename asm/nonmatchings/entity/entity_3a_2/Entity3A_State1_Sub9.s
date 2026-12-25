@@ -81,7 +81,7 @@ _08019FCE:
 	mov r2, #3
 	bl sub_080347BC
 	mov r0, #237
-	bl sub_08065D44
+	bl m4aSongNumStart
 	mov r0, #10
 	strb r0, [r5, #3]
 	add sp, #12
