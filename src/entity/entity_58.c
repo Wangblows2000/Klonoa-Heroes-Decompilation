@@ -62,7 +62,49 @@ void Entity58_State2_Sub1(struct Entity *self, struct Entity58Data *data)
   self->flags = v0 & 0xFFEFFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_58", Entity58_State2_Sub2);
+void Entity58_State2_Sub2(struct Entity *self, struct Entity58Data *data)
+{
+  s32 tmp[3];
+  u8 *p;
+  if (((u16) data->unk_02) & 1)
+  {
+    self->velX = 0;
+    self->velZ = 0;
+    data->unk_0D = sub_08054DF8();
+    data->unk_00 = 20;
+  }
+  else
+  {
+    data->unk_00 -= 1;
+    if (data->unk_00 <= 0)
+    {
+      data->unk_00 = 20;
+      p = sub_08006590(self, 0xB504);
+      if (p != 0)
+      {
+        data->unk_0D = sub_08006C50(((u8 *) self) + 4, p + 4);
+        self->direction = sub_08053200(((u8 *) self) + 4, p + 4, tmp);
+      }
+    }
+  }
+  p = sub_08006590(self, 48);
+  if (p != 0)
+  {
+    sub_080347BC((s32) self->sprite, self->direction, 0);
+    data->unk_00 = 60;
+    self->substate = 3;
+    self->direction = sub_08053200(((u8 *) self) + 4, p + 4, tmp);
+    self->velX = 0;
+    self->velZ = 0;
+  }
+  else
+  {
+    self->velX += ((gUnk_0806A82C[(data->unk_0D + 0x40) & 0xFF] >> 4) * 0xC0) / 2000;
+    self->velY = (0x700 - self->posY) >> 3;
+    self->velZ += ((gUnk_0806A82C[data->unk_0D] >> 4) * 0xC0) / 2000;
+    sub_08007840(((u8 *) self) + 0x10, 0xC0, 0);
+  }
+}
 
 void Entity58_State2_Sub3(struct Entity *self, struct Entity58Data *data)
 {
@@ -169,7 +211,89 @@ void Entity58_State2_Sub7(struct Entity *self)
   sub_08052FE0((s32) self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_58", Entity58_State2);
+typedef struct { u8 pad[6]; u8 a:4; u8 b:4; } NibB_012E1C;
+
+void Entity58_State2(u8 *arg0) {
+  s32 v[3];
+  s32 tmp;
+  s32 k;
+  u8 *q = arg0 + 0x44;
+  u8 *b = M2C_FIELD(q, u8 **, 4) + 0x44;
+  u8 *t = M2C_FIELD(arg0, u8 **, 0x38);
+  if (M2C_FIELD(b, u16 *, 2) & 0x8000)
+    M2C_FIELD(q, u16 *, 2) |= 0x4000;
+  if (!(M2C_FIELD(q, u16 *, 2) & 0xC000))
+  {
+    if (sub_08024218(arg0, (M2C_FIELD(q, u16 *, 2) & 0x20) == 0, &tmp) != 0)
+    {
+      sub_08024D84((s32) arg0, (tmp + 4) & 7, 4, 1);
+      M2C_FIELD(q, s16 *, 0xA) = 8;
+      M2C_FIELD(q, u16 *, 2) |= 0x20;
+    }
+    else
+      M2C_FIELD(q, u16 *, 2) &= 0xFFDF;
+  }
+  v[0] = M2C_FIELD(arg0, s32 *, 0x10) + M2C_FIELD(arg0, s32 *, 0x1C);
+  v[1] = M2C_FIELD(arg0, s32 *, 0x14) + M2C_FIELD(arg0, s32 *, 0x20);
+  v[2] = M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x24);
+  if (sub_08007624(arg0 + 4, v) == 0)
+    M2C_FIELD(q, u16 *, 2) &= 0xFFFE;
+  else
+  {
+    M2C_FIELD(q, u16 *, 2) |= 1;
+    M2C_FIELD(q, s16 *, 0xA) = 0;
+  }
+  if (M2C_FIELD(q, s16 *, 0xA) > 0)
+  {
+    M2C_FIELD(q, s16 *, 0xA) -= 1;
+    M2C_FIELD(arg0, s32 *, 0x1C) -= M2C_FIELD(arg0, s32 *, 0x1C) >> 3;
+    M2C_FIELD(arg0, s32 *, 0x20) -= M2C_FIELD(arg0, s32 *, 0x20) >> 3;
+    M2C_FIELD(arg0, s32 *, 0x24) -= M2C_FIELD(arg0, s32 *, 0x24) >> 3;
+  }
+  else
+  {
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+  }
+  k = ((NibB_012E1C *) b)->a;
+  if (M2C_FIELD(q, u8 *, 0xC) != k)
+  {
+    M2C_FIELD(q, u8 *, 0xC) = k;
+    switch (k)
+    {
+      case 0: default:
+        M2C_FIELD(arg0, u8 *, 3) = 7;
+        break;
+      case 1: case 2: case 3: case 5:
+        break;
+      case 4:
+        M2C_FIELD(arg0, u8 *, 2) = 1;
+        M2C_FIELD(arg0, u8 *, 3) = 1;
+        if (M2C_FIELD(q, u16 *, 2) & 0x8000)
+        {
+          M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 4);
+          M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 8);
+          M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 0xC);
+        }
+        return;
+    }
+  }
+  gUnk_082507C0[M2C_FIELD(arg0, u8 *, 3)](arg0, q);
+  if (M2C_FIELD(arg0, u8 *, 0) == 0)
+    return;
+  if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+  {
+    if (M2C_FIELD(t, s16 *, 0) <= 0)
+    {
+      M2C_FIELD(arg0, u8 *, 3) = 5;
+      M2C_FIELD(q, u16 *, 2) |= 0x8000;
+      M2C_FIELD(t, s16 *, 0x2C) = 0;
+    }
+    if (M2C_FIELD(t, s16 *, 0x2C) > 0)
+      M2C_FIELD(t, s16 *, 0x2C) -= 1;
+  }
+}
 
 extern void (*const gUnk_082507E0_012FB8[])(void * arg0) __asm__("gUnk_082507E0");
 

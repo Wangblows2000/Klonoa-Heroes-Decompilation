@@ -4,7 +4,70 @@ void Entity11_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_11_2", Entity11_State1);
+void Entity11_State1(struct Entity *a, struct Entity11Data *b)
+{
+  b->unk_02 &= 0xFFBF;
+  if (sub_08024E94(a) <= 8)
+  {
+    if (sub_08024E94(a) > 7)
+    {
+      b->unk_04 = sub_080066E8(a);
+      if (a->direction != b->unk_04)
+      {
+        ((u8 *) a)[2] = 2;
+        b->unk_00 = 4;
+        sub_080347BC((s32) a->sprite, a->direction, 2);
+        return;
+      }
+    }
+    else
+    {
+      a->direction = sub_08024E94(a) & 6;
+    }
+    if (M2C_FIELD(a->sprite, s8 *, 16))
+    {
+      sub_080347BC((s32) a->sprite, a->direction, 0);
+    }
+  }
+  else
+  {
+    b->unk_04 = (a->direction + ((sub_08054DF8() % 4) * 2)) & 6;
+    if (b->unk_02 & 1)
+    {
+      b->unk_02 |= 0x40;
+    }
+    else
+    {
+      if (b->unk_02 & 2)
+      {
+        b->unk_04 = sub_080242C8(a);
+        b->unk_02 |= 0x40;
+      }
+      else
+      {
+        if (b->unk_02 & 4)
+        {
+          b->unk_04 = sub_080066E8(a);
+        }
+      }
+    }
+    if (b->unk_04 != a->direction)
+    {
+      s32 z;
+      sub_080347BC((s32) a->sprite, a->direction, 2);
+      z = 0;
+      ((u8 *) a)[2] = 2;
+      b->unk_00 = 4;
+      a->velX = z;
+      a->velY = z;
+      a->velZ = z;
+    }
+    else
+    {
+      ((u8 *) a)[2] = 3;
+    }
+  }
+}
 
 void Entity11_State2(struct Entity *self, struct Entity11Data *data)
 {
@@ -64,7 +127,51 @@ void Entity11_State3(struct Entity *self, struct Entity11Data *data)
   self->state = var_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_11_2", Entity11_State4);
+void Entity11_State4(struct Entity *a, struct Entity11Data *b)
+{
+  s32 v[3];
+  s32 w[3];
+  s32 n;
+  if ((--b->unk_00) <= 0)
+  {
+    ((u8 *) a)[2] = 1;
+  }
+  else
+  {
+    if (b->unk_02 & 1)
+    {
+      ((u8 *) a)[2] = 1;
+    }
+    else
+    {
+      u16 z = b->unk_02 & 2;
+      if (z)
+      {
+        if (!(b->unk_02 & 0x40))
+        {
+          ((u8 *) a)[2] = 1;
+        }
+      }
+      else
+      {
+        if (sub_08007CD8(a, b))
+        {
+          b->unk_04 = sub_080066E8(a);
+          sub_08027B50(b->unk_04, w, 6, 7);
+          v[0] = a->posX + w[0];
+          v[1] = a->posY + w[1];
+          v[2] = a->posZ + w[2];
+          n = z;
+          sub_080511F8(v, b->unk_04, &n);
+          if (n <= 5)
+          {
+            ((u8 *) a)[2] = 7;
+          }
+        }
+      }
+    }
+  }
+}
 
 void Entity11_State5(struct Entity *self, struct Entity11Data *data)
 {
@@ -182,7 +289,43 @@ void Entity11_State10(struct Entity *self, struct Entity11Data *data)
   sub_080347BC((s32) self->sprite, (s32) self->direction, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_11_2", Entity11_State11);
+void Entity11_State11(struct Entity *a, struct Entity11Data *b)
+{
+  u8 *t = b->unk_0C;
+  b->unk_00--;
+  if (((M2C_FIELD(t, s32 *, 4) > 0) && (M2C_FIELD(t, s32 *, 12) > 0)) && (M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s16 *, 0) > 0))
+  {
+    s32 x = M2C_FIELD(t, s32 *, 4) - a->posX;
+    s32 k = a->posY - 0x1500;
+    s32 y = M2C_FIELD(t, s32 *, 8) - k;
+    s32 z = M2C_FIELD(t, s32 *, 12) - a->posZ;
+    if (((((u32) (x + 0x100)) <= 0x200) && (((u32) (y + 0x100)) <= 0x200)) && (((u32) (z + 0x100)) <= 0x200))
+    {
+      ((u8 *) a)[2] = 12;
+      a->posX = M2C_FIELD(t, s32 *, 4);
+      a->posY = M2C_FIELD(t, s32 *, 8) + 0x1500;
+      a->posZ = M2C_FIELD(t, s32 *, 12);
+    }
+    else
+    {
+      a->posX += x >> 3;
+      a->posY += y >> 3;
+      a->posZ += z >> 3;
+    }
+  }
+  else
+  {
+    sub_08024608(sub_080245B4(t), 0, 0);
+    b->unk_00 = 0;
+    b->unk_04 = 0;
+    b->unk_02 &= 0xFFDF;
+    b->unk_06 = 0;
+    b->unk_0A = 120;
+    b->unk_02 |= 8;
+    ((u8 *) a)[2] = 1;
+  }
+  sub_0803F43C(t);
+}
 
 void Entity11_State12(struct Entity *self, struct Entity11Data *data)
 {
@@ -195,7 +338,7 @@ void Entity11_State12(struct Entity *self, struct Entity11Data *data)
   }
   self->posY = 0x1500;
   data->unk_0A--;
-  t = M2C_FIELD(data, u8 **, 12);
+  t = data->unk_0C;
   if (sub_08006564(t) && (data->unk_0A > 0))
   {
     sub_0803F43C(t);
@@ -217,7 +360,7 @@ void Entity11_State13(struct Entity *self, struct Entity11Data *data)
 {
   if (0x20 & data->unk_02)
   {
-    sub_08024608(sub_080245B4(data->unk_0C), 0, 0);
+    sub_08024608(sub_080245B4((s32) data->unk_0C), 0, 0);
   }
   sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
   sub_08024E68(self);

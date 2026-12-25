@@ -3,4 +3,4 @@ build/
 *.elf
 tools/agbcc/
 __pycache__/
-assets/
+/assets/

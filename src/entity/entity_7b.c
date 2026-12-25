@@ -15,6 +15,91 @@ void sub_0801C6BC(void *arg0)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7b", sub_0801C728);
+void *sub_0801C728(s32 *arg0, s32 arg1)
+{
+  u8 *p = (u8 *) sub_08024648(0x7B, 0);
+  if (p == 0)
+  {
+    return 0;
+  }
+  M2C_FIELD(p, void (**)(void *), 0x3C) = sub_0801C6BC;
+  sub_08034CB0(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
+  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 2);
+  sub_080410D0(p, 4, 4);
+  M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
+  M2C_FIELD(p, s32 *, 0x4) = arg0[0];
+  M2C_FIELD(p, s32 *, 0x8) = arg0[1];
+  M2C_FIELD(p, s32 *, 0xC) = arg0[2];
+  M2C_FIELD(p, s32 *, 0x44) = 0;
+  M2C_FIELD(p, s32 *, 0x48) = arg1;
+  M2C_FIELD(p, s32 *, 0x4C) = 0;
+  M2C_FIELD(p, s32 *, 0x50) = arg1 / 0x10;
+  M2C_FIELD(p, s8 *, 0x2) = 1;
+  if (sub_08025044() != 0)
+  {
+    sub_08024164(p, 0x96);
+  }
+  return p;
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7b", Entity7B_Update);
+void Entity7B_Update(struct Entity *self)
+{
+  s32 sp0[3];
+  s32 d;
+  s32 temp_r0_3;
+  s32 temp_r0_4;
+  s32 temp_r1;
+  s32 temp_r2;
+  s32 temp_r2_2;
+  s32 temp_r3;
+  s32 temp_r6;
+  s32 var_r0;
+  u32 temp_r0_2;
+  u8 *temp_r0;
+  if (ENTITY_DATA(self, Entity7BData)->unk_00 <= 0x1F)
+  {
+    ENTITY_DATA(self, Entity7BData)->unk_08 += ENTITY_DATA(self, Entity7BData)->unk_0C;
+    ENTITY_DATA(self, Entity7BData)->unk_0C -= ENTITY_DATA(self, Entity7BData)->unk_04 / 512;
+    if (self->state != 0)
+    {
+      temp_r6 = ENTITY_DATA(self, Entity7BData)->unk_08 >> 8;
+      temp_r0 = sub_08006590(self, temp_r6 + 8);
+      if (temp_r0 != 0)
+      {
+        temp_r2_2 = ((s32) (M2C_FIELD(temp_r0, s32 *, 4) - self->posX)) >> 8;
+        temp_r0_2 = (M2C_FIELD(temp_r0, s32 *, 0xC) - self->posZ) * 3;
+        temp_r0_3 = ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F))) >> 9;
+        d = (temp_r2_2 * temp_r2_2) + (temp_r0_3 * temp_r0_3);
+        temp_r6 *= temp_r6;
+        if (d < temp_r6)
+        {
+          self->velX = self->posX;
+          self->velY = (s32) self->posY;
+          self->velZ = self->posZ;
+          self->posX = (s32) M2C_FIELD(temp_r0, s32 *, 4);
+          self->posY = (s32) M2C_FIELD(temp_r0, s32 *, 8);
+          self->posZ = (s32) M2C_FIELD(temp_r0, s32 *, 0xC);
+          if (sub_0804E0D0(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0) != 0)
+          {
+            sub_0804779C(temp_r0, sub_08053200(((u8 *) self) + 0x10, temp_r0 + 4, (u8 *) sp0), 2, 1);
+            self->state = 0U;
+          }
+          self->posX = (s32) self->velX;
+          self->posY = (s32) self->velY;
+          self->posZ = (s32) self->velZ;
+        }
+      }
+    }
+  }
+  temp_r0_4 = ENTITY_DATA(self, Entity7BData)->unk_00 + 1;
+  ENTITY_DATA(self, Entity7BData)->unk_00 = temp_r0_4;
+  if (temp_r0_4 > 0x34)
+  {
+    sub_080526B4((s32) self->stats);
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+  }
+}

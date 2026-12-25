@@ -103,41 +103,41 @@ void sub_08008804(u8 *arg0, u8 *arg1)
   }
 }
 
-void sub_08008888(u8 *arg0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 **a5, s32 a6)
+void sub_08008888(struct Entity *self, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 **a5, s32 a6)
 {
-  switch (M2C_FIELD(arg0, s8 *, 0x2F))
+  switch (self->direction)
   {
     case 0:
 
     default:
-      *a1 = (M2C_FIELD(arg0, s32 *, 4) >> 8) - 16;
-      *a2 = (M2C_FIELD(arg0, s32 *, 4) >> 8) + 16;
-      *a3 = (M2C_FIELD(arg0, s32 *, 12) >> 8) - 8;
-      *a4 = (M2C_FIELD(arg0, s32 *, 12) >> 8) + a6;
+      *a1 = (self->posX >> 8) - 16;
+      *a2 = (self->posX >> 8) + 16;
+      *a3 = (self->posZ >> 8) - 8;
+      *a4 = (self->posZ >> 8) + a6;
       *a5 = a4;
       break;
 
     case 2:
-      *a1 = (M2C_FIELD(arg0, s32 *, 12) >> 8) - 16;
-      *a2 = (M2C_FIELD(arg0, s32 *, 12) >> 8) + 16;
-      *a3 = (M2C_FIELD(arg0, s32 *, 4) >> 8) - a6;
-      *a4 = (M2C_FIELD(arg0, s32 *, 4) >> 8) + 8;
+      *a1 = (self->posZ >> 8) - 16;
+      *a2 = (self->posZ >> 8) + 16;
+      *a3 = (self->posX >> 8) - a6;
+      *a4 = (self->posX >> 8) + 8;
       *a5 = a3;
       break;
 
     case 4:
-      *a1 = (M2C_FIELD(arg0, s32 *, 4) >> 8) - 16;
-      *a2 = (M2C_FIELD(arg0, s32 *, 4) >> 8) + 16;
-      *a3 = (M2C_FIELD(arg0, s32 *, 12) >> 8) - a6;
-      *a4 = (M2C_FIELD(arg0, s32 *, 12) >> 8) + 8;
+      *a1 = (self->posX >> 8) - 16;
+      *a2 = (self->posX >> 8) + 16;
+      *a3 = (self->posZ >> 8) - a6;
+      *a4 = (self->posZ >> 8) + 8;
       *a5 = a3;
       break;
 
     case 6:
-      *a1 = (M2C_FIELD(arg0, s32 *, 12) >> 8) - 16;
-      *a2 = (M2C_FIELD(arg0, s32 *, 12) >> 8) + 16;
-      *a3 = (M2C_FIELD(arg0, s32 *, 4) >> 8) - 8;
-      *a4 = (M2C_FIELD(arg0, s32 *, 4) >> 8) + a6;
+      *a1 = (self->posZ >> 8) - 16;
+      *a2 = (self->posZ >> 8) + 16;
+      *a3 = (self->posX >> 8) - 8;
+      *a4 = (self->posX >> 8) + a6;
       *a5 = a4;
       break;
 
@@ -145,9 +145,129 @@ void sub_08008888(u8 *arg0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 **a5, s32 a6
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_46", sub_0800891C);
+void *sub_0800891C(struct Entity *a, s32 b)
+{
+  s32 v0;
+  s32 v1;
+  s32 v2;
+  s32 v3;
+  s32 *v4;
+  s32 v5;
+  s32 v6;
+  u8 *t;
+  u8 *r;
+  sub_08008888(a, &v0, &v1, &v2, &v3, &v4, b);
+  r = 0;
+  v6 = 0;
+  v5 = 0x20B504;
+  if ((a->direction == 0) || (a->direction == 4))
+  {
+    do
+    {
+      t = sub_08050E04(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      if (t)
+      {
+        s32 x = M2C_FIELD(t, s32 *, 4) >> 8;
+        if ((v0 <= x) && (x <= v1))
+        {
+          x = M2C_FIELD(t, s32 *, 12) >> 8;
+          if ((v2 <= x) && (x <= v3))
+          {
+            *v4 = x;
+            r = t;
+          }
+        }
+      }
+    }
+    while (t);
+  }
+  else
+  {
+    do
+    {
+      t = sub_08050E04(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      if (t)
+      {
+        s32 x = M2C_FIELD(t, s32 *, 12) >> 8;
+        if ((v0 <= x) && (x <= v1))
+        {
+          x = M2C_FIELD(t, s32 *, 4) >> 8;
+          if ((v2 <= x) && (x <= v3))
+          {
+            *v4 = x;
+            r = t;
+          }
+        }
+      }
+    }
+    while (t);
+  }
+  return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_46", sub_08008A00);
+void *sub_08008A00(u8 *a, s32 b)
+{
+  s32 v0;
+  s32 v1;
+  s32 v2;
+  s32 v3;
+  s32 *v4;
+  u8 *t;
+  u8 *r;
+  u8 *g;
+  s32 x;
+  s32 y;
+  s32 k;
+  sub_08008888(a, &v0, &v1, &v2, &v3, &v4, b);
+  r = 0;
+  if ((M2C_FIELD(a, s8 *, 0x2F) == 0) || (M2C_FIELD(a, s8 *, 0x2F) == 4))
+  {
+    g = (u8 *) (&gUnk_03003670);
+    t = M2C_FIELD(g, u8 **, 0x134);
+    x = M2C_FIELD(t, s32 *, 4);
+    if (x > 0)
+    {
+      y = M2C_FIELD(t, s32 *, 12);
+      if (((y > 0) && (M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s16 *, 0) > 0)) && (!(M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s32 *, 0x2C) & 0x40)))
+      {
+        k = x >> 8;
+        if ((v0 <= k) && (k <= v1))
+        {
+          k = y >> 8;
+          if ((v2 <= k) && (k <= v3))
+          {
+            *v4 = k;
+            r = t;
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    g = (u8 *) (&gUnk_03003670);
+    t = M2C_FIELD(g, u8 **, 0x134);
+    y = M2C_FIELD(t, s32 *, 4);
+    if (y > 0)
+    {
+      x = M2C_FIELD(t, s32 *, 12);
+      if (((x > 0) && (M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s16 *, 0) > 0)) && (!(M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s32 *, 0x2C) & 0x40)))
+      {
+        k = x >> 8;
+        if ((v0 <= k) && (k <= v1))
+        {
+          k = y >> 8;
+          if ((v2 <= k) && (k <= v3))
+          {
+            *v4 = k;
+            r = t;
+          }
+        }
+      }
+    }
+  }
+  return r;
+}
 
 s32 sub_08008AA4(struct Entity *self, u8 *arg1)
 {

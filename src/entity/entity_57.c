@@ -50,7 +50,34 @@ void Entity57_State1_Sub2(struct Entity *self)
   self->substate = 3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_57", Entity57_State1_Sub3);
+void Entity57_State1_Sub3(struct Entity *self, struct Entity57Data *data)
+{
+  s32 a;
+  s32 x;
+  s32 y;
+  s32 z;
+  struct Stats *t;
+  self->direction = M2C_FIELD(data->unk_04, u8 *, 0x2F);
+  a = M2C_FIELD(data->unk_04, u8 *, 0x49);
+  if ((self->type == 0x57) || (self->type == 0x9B))
+  {
+    a += 0x40;
+  }
+  else
+  {
+    a -= 0x40;
+  }
+  x = M2C_FIELD(data->unk_04, s32 *, 4) + ((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 0x20);
+  y = M2C_FIELD(data->unk_04, s32 *, 8);
+  z = M2C_FIELD(data->unk_04, s32 *, 0xC) + ((gUnk_0806A82C[a & 0xFF] >> 4) * 0x20);
+  t = self->stats;
+  t->unk_34 = x;
+  t->unk_38 = y;
+  t->unk_3C = z;
+  self->velX = (x - self->posX) >> 3;
+  self->velY = (y - self->posY) >> 3;
+  self->velZ = (z - self->posZ) >> 3;
+}
 
 void Entity57_State1_Sub4(struct Entity *self, struct Entity57Data *data)
 {
@@ -95,7 +122,24 @@ void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
   self->substate = 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_57", Entity57_State1_Sub6);
+void Entity57_State1_Sub6(struct Entity *self, struct Entity57Data *data)
+{
+  s32 sp8[1];
+  s32 sp0[2];
+  sub_08027B50((((s8) ((u8) self->direction)) + 4) & 7, (u8 *) sp0, (s32) ((s16) data->unk_00), 0x20);
+  self->velX = ((struct { s32 f; } *) (sp0))->f;
+  self->velY = 0x20;
+  self->velZ = ((struct { volatile s32 f; } *) (sp8))->f;
+  data->unk_00 = ((u16) ((s16) data->unk_00)) - 1;
+  if (0 < ((s32) ((s16) data->unk_00)))
+  {
+    return;
+  }
+  data->unk_02 = (u16) (data->unk_02 | 0x100);
+  data->unk_00 = 0x1E;
+  self->substate = 7;
+  m4aSongNumStart(0xD7);
+}
 
 void Entity57_State1_Sub7(struct Entity *self, struct Entity57Data *data)
 {

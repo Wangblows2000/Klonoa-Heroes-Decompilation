@@ -4,7 +4,7 @@ void *sub_0800C54C(struct Entity *self, s32 arg1)
 {
   u8 *temp_r0;
   u8 *temp_r4;
-  temp_r0 = sub_0800C44C(self, arg1, 0x30);
+  temp_r0 = ((void *(*)(s32, s32, s32)) sub_0800C44C)(self, arg1, 0x30);
   if (temp_r0 == 0)
   {
     return 0;

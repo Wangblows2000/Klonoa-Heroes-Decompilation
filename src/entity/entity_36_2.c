@@ -18,7 +18,62 @@ s32 sub_080221E0(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_36_2", Entity36_State1);
+void Entity36_State1(struct Entity *self, struct Entity36Data *data)
+{
+  M2C_FIELD(data, s16 *, 0x2) &= ~0x10;
+  if (sub_080221E0(self) != 0)
+  {
+    data->unk_04 = sub_080066B8((s32) self);
+    self->state = 5;
+    return;
+  }
+  if (data->unk_05 <= 8)
+  {
+    if (data->unk_05 <= 7)
+    {
+      data->unk_04 = data->unk_05;
+      self->direction = data->unk_05;
+    }
+    return;
+  }
+  if (1 & data->unk_02)
+  {
+    if (sub_08054DF8() & 1)
+    {
+      data->unk_04 = (self->direction + 2) & 6;
+    }
+    else
+    {
+      data->unk_04 = (self->direction - 2) & 6;
+    }
+  }
+  else
+  {
+    if (2 & data->unk_02)
+    {
+      data->unk_04 = sub_080242C8(self);
+      data->unk_02 |= 0x10;
+    }
+    else
+    {
+      data->unk_04 = sub_08054DF8() & 6;
+    }
+  }
+  data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+  if (data->unk_04 != self->direction)
+  {
+    sub_080347BC((s32) self->sprite, self->direction, 2);
+    self->state = 2;
+    data->unk_00 = 8;
+    self->velX = 0;
+    self->velY = 0;
+    self->velZ = 0;
+  }
+  else
+  {
+    self->state = 3;
+  }
+}
 
 void Entity36_State2(struct Entity *self, struct Entity36Data *data)
 {
@@ -84,10 +139,10 @@ void Entity36_State5(struct Entity *self, struct Entity36Data *data)
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
-  temp_r0 = (s8) data->unk_05;
+  temp_r0 = (s8) ((u8) data->unk_05);
   if (((s32) temp_r0) <= 7)
   {
-    data->unk_04 = (u8) data->unk_05;
+    data->unk_04 = (u8) ((u8) data->unk_05);
   }
   else
   {

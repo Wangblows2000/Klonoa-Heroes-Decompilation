@@ -47,4 +47,48 @@ void Entity87_State5(struct Entity *self)
   while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_87", Entity87_Update);
+extern void (*const gUnk_08250134_003FA8[])(u8 *) __asm__("gUnk_08250134");
+extern u8 gUnk_020316C0_003FA8[] __asm__("gUnk_020316C0");
+
+void Entity87_Update(u8 *a)
+{
+  s32 v[3];
+  s32 w[3];
+  s32 d;
+  u8 *t;
+  if (!(M2C_FIELD(a, s32 *, 80) & 0x8000) && !(M2C_FIELD(gUnk_020316C0_003FA8, u16 *, 2) & 0x8000)) {
+    t = sub_08024218(a, ((M2C_FIELD(a, u32 *, 80) >> 2) & 1) == 0, &d);
+    if (t) {
+      sub_0804779C(t, d, 1, 1);
+      sub_08024D84(a, (d + 4) & 7, 1, 1);
+      M2C_FIELD(a, s32 *, 80) |= 4;
+    } else M2C_FIELD(a, s32 *, 80) &= ~4;
+  }
+  gUnk_08250134_003FA8[a[2]](a);
+  if (a[0]) {
+    v[0] = M2C_FIELD(a, s32 *, 16) + M2C_FIELD(a, s32 *, 28);
+    v[1] = M2C_FIELD(a, s32 *, 20) + M2C_FIELD(a, s32 *, 32);
+    v[2] = M2C_FIELD(a, s32 *, 24) + M2C_FIELD(a, s32 *, 36);
+    w[0] = 0;
+    w[1] = 0;
+    w[2] = 0;
+    d = sub_08053200(w, v, w);
+    if (sub_080511E0(a + 4, d) == 0) {
+      M2C_FIELD(a, s32 *, 4) += v[0];
+      M2C_FIELD(a, s32 *, 8) += v[1];
+      M2C_FIELD(a, s32 *, 12) += v[2];
+      M2C_FIELD(a, s32 *, 80) &= ~1;
+    } else M2C_FIELD(a, s32 *, 80) |= 1;
+    sub_08007840(a + 28, 0x800, 4);
+    if (!(M2C_FIELD(a, s32 *, 80) & 0x8000)) {
+      u8 *s = M2C_FIELD(a, u8 **, 0x38);
+      if (M2C_FIELD(s, s16 *, 0x2C)) M2C_FIELD(s, s16 *, 0x2C)--;
+      if (M2C_FIELD(s, s16 *, 0) <= 0) {
+        M2C_FIELD(s, s16 *, 0x2C) = 0;
+        M2C_FIELD(a, s32 *, 80) |= 0x8000;
+        if (gUnk_020316C0_003FA8[7] & 8) a[2] = 8;
+        else a[2] = 10;
+      }
+    }
+  }
+}

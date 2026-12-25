@@ -42,7 +42,38 @@ void sub_0801D474(void *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_96", sub_0801D504);
+void *sub_0801D504(s32 *arg0, s32 arg1)
+{
+  u8 *p = (u8 *) sub_08024648(0x96, 0);
+  if (p == 0)
+  {
+    return 0;
+  }
+  if (arg1 == 0x200)
+  {
+    M2C_FIELD(p, void (**)(void *), 0x3C) = sub_0801D3E4;
+  }
+  else
+  {
+    M2C_FIELD(p, void (**)(void *), 0x3C) = sub_0801D474;
+  }
+  M2C_FIELD(p, void (**)(void), 0x40) = sub_08024D80;
+  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
+  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 3);
+  sub_08034898(M2C_FIELD(p, u8 **, 0x34), 0x22);
+  sub_080410D0(p, 0x30, 0x30);
+  M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
+  M2C_FIELD(p, s32 *, 0x4) = arg0[0];
+  M2C_FIELD(p, s32 *, 0x8) = arg0[1];
+  M2C_FIELD(p, s32 *, 0xC) = arg0[2];
+  if (sub_08025044() != 0)
+  {
+    sub_08024164(p, 0x96);
+  }
+  return p;
+}
 
 void Entity96_Update(struct Entity *self)
 {

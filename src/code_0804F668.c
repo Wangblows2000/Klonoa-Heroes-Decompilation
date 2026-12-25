@@ -81,7 +81,7 @@ void sub_0804FA98(void)
   u32 temp_r2;
   sub_08052DCC();
   sub_08041124();
-  if (((temp_r2 = gUnk_03003670.unk_00) == 0) && (gUnk_03005F60.unk_0A & 4))
+  if (((temp_r2 = gUnk_03003670.unk_00) == 0) && (M2C_FIELD((u8 *) (&gUnk_03005F60), u16 *, 0xA) & 4))
   {
     gUnk_03003670.unk_00 = temp_r2;
     gUnk_03003670.unk_01 = gUnk_03003670.unk_00;
@@ -140,11 +140,23 @@ void sub_0804FCC0(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804F668", sub_0804FCC4);
+void sub_0804FCC4(void)
+{
+  sub_0804EE18(0x800007FF);
+  sub_0804F668();
+  *((volatile u16 *) 0x4000208) = 0;
+  sub_08054CF8((s32) sub_0804F8AC);
+  *((volatile u16 *) 0x4000208) = 1;
+  *((volatile u16 *) 0x4000200) = 0x2003;
+  sub_080550D8(0x04000004, 0x18U);
+  sub_080550D8(0x04000000, 0x1060U);
+  sub_0802E2B8((s8) gUnk_03003670.unk_D0, (s8) gUnk_03003670.unk_D1, (u8) gUnk_03003670.unk_D7, 0);
+  ((u8 *) (&gUnk_03003670))[1]++;
+}
 
 s32 sub_0804FD48(void)
 {
-  if (0x80001 == (((((u8) gUnk_03003670.unk_D0) << 0x10) | (((u8) gUnk_03003670.unk_D1) << 8)) | ((u8) gUnk_03003670.unk_D7)))
+  if (0x80001 == (((gUnk_03003670.unk_D0 << 0x10) | (gUnk_03003670.unk_D1 << 8)) | ((u8) gUnk_03003670.unk_D7)))
   {
     return 0;
   }
@@ -158,7 +170,7 @@ void sub_0804FD80(void)
   sub_0802E328();
   sub_0805305C();
   sub_08053098();
-  if ((sub_0804FD48() == 1) && (8 & gUnk_03005F60.unk_0A))
+  if ((sub_0804FD48() == 1) && (8 & M2C_FIELD((u8 *) (&gUnk_03005F60), u16 *, 0xA)))
   {
     sub_0804F5CC();
   }
@@ -170,7 +182,17 @@ void sub_0804FDB8(void)
   sub_0804F5CC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804F668", sub_0804FDCC);
+extern u8 gUnk_03003670_04FDCC[] __asm__("gUnk_03003670");
+
+void sub_0804FDCC(void)
+{
+  sub_0804F668();
+  *(volatile u16 *)0x4000208 = 0; sub_08054CF8((s32)sub_0804F8AC); *(volatile u16 *)0x4000208 = 1; *(volatile u16 *)0x4000200 = 0x2003;
+  sub_080550D8(0x04000004, 0x18U);
+  sub_080550D8(0x04000000, 0x1F60U);
+  if (sub_0802E38C(gUnk_03003670_04FDCC[0xD7], ((s8 *)gUnk_03003670_04FDCC)[3], 0) == 0) sub_0804F040();
+  gUnk_03003670_04FDCC[1]++;
+}
 
 void sub_0804FE3C(void)
 {

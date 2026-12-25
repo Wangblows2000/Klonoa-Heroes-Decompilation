@@ -4,9 +4,9 @@ void sub_08024D80(void)
 {
 }
 
-void sub_08024D84(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void sub_08024D84(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
 {
-  sub_08027B50(arg1, arg0 + 0x1C, arg2, arg3);
+  sub_08027B50(arg1, ((u8 *) self) + 0x1C, arg2, arg3);
 }
 
 void sub_08024D98(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
@@ -140,4 +140,48 @@ void *sub_08024EAC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_8c", Entity8C_Update);
+void Entity8C_Update(struct Entity *self)
+{
+  u8 *t;
+  if (ENTITY_DATA(self, Entity8CData)->unk_04 == 0)
+  {
+    if (sub_08034824(self->sprite) != 0)
+    {
+      sub_080344B0((u32) self->sprite);
+      sub_08052FE0((s32) self);
+      return;
+    }
+  }
+  else
+  {
+    if (ENTITY_DATA(self, Entity8CData)->unk_04 > 0)
+    {
+      if (sub_08034824(self->sprite) != 0)
+      {
+        ENTITY_DATA(self, Entity8CData)->unk_04 -= 1;
+      }
+    }
+  }
+  if ((ENTITY_DATA(self, Entity8CData)->unk_00 != 0) || ((ENTITY_DATA(self, Entity8CData)->unk_0C >= 0) && ((--ENTITY_DATA(self, Entity8CData)->unk_0C) == 0)))
+  {
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+    return;
+  }
+  t = ENTITY_DATA(self, Entity8CData)->unk_08;
+  if (t != 0)
+  {
+    self->posX = M2C_FIELD(t, s32 *, 0x4) + self->velX;
+    self->posY = M2C_FIELD(t, s32 *, 0x8) + self->velY;
+    self->posZ = M2C_FIELD(t, s32 *, 0xC) + self->velZ;
+  }
+  else
+  {
+    self->posX += self->velX;
+    self->posY += self->velY;
+    self->posZ += self->velZ;
+    self->velX += self->accelX;
+    self->velY += self->accelY;
+    self->velZ += self->accelZ;
+  }
+}

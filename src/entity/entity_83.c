@@ -61,7 +61,37 @@ void Entity83_State1(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_83", Entity83_State2);
+void Entity83_State2(struct Entity *self)
+{
+  s32 r;
+  s32 v;
+  u8 *t = sub_08006604(self, 0xB504);
+  if (t != 0)
+  {
+    self->posX = M2C_FIELD(t, s32 *, 0x4);
+    self->posZ = M2C_FIELD(t, s32 *, 0xC);
+  }
+  else
+  {
+    self->posX = self->posX - (0x1000 - (sub_08054DF8() & 0x1FFF));
+    self->posZ = self->posZ - (0x1000 - (sub_08054DF8() & 0x1FFF));
+  }
+  if (sub_08054DF8() & 7)
+  {
+    self->velX = (sub_08054DF8() & 0x3FF) + (-0x200);
+    self->velY = -0x800;
+    self->velZ = (sub_08054DF8() & 0x3FF) + (-0x200);
+  }
+  else
+  {
+    self->velX = 0;
+    self->velY = -0x800;
+    self->velZ = 0;
+  }
+  ENTITY_DATA(self, Entity83Data)->unk_00 = 0x258;
+  self->state += 2;
+  sub_080347BC((s32) self->sprite, self->direction, 5);
+}
 
 void Entity83_State3(struct Entity *None)
 {

@@ -116,7 +116,44 @@ void Entity1F_State4(struct Entity *self, struct Entity1FData *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1f_2", Entity1F_State5);
+void Entity1F_State5(struct Entity *a, struct Entity1FData *b)
+{
+  s32 v[3];
+  s32 i;
+  s32 x;
+  s32 z;
+  s32 k;
+  s32 d;
+  u8 *s = a->stats;
+  v[0] = a->posX;
+  v[1] = a->posY + 0x800;
+  v[2] = a->posZ;
+  for (i = 0; i < 8; i++)
+  {
+    x = (sub_08054DF8() & 0x7F) - 0x3F;
+    z = (sub_08054DF8() & 0x7F) - 0x3F;
+    k = 80 - (sub_08054DF8() & 0x3F);
+    if (k <= 15)
+    {
+      k = 16;
+    }
+    v[0] = a->posX + (x << 8);
+    v[1] = a->posY;
+    v[2] = a->posZ + (z << 8);
+    ((void *(*)(void *a, void *b, s16 c, s16 d, s32 e, s32 f, void *g)) sub_0800E734)(((u8 *) a) + 4, v, k, k + 10, M2C_FIELD(s, s16 *, 20), M2C_FIELD(s, s16 *, 26), a);
+  }
+
+  d = a->direction;
+  a->direction = sub_080066B8(a);
+  sub_08024218(a, 1, 0);
+  a->direction = d;
+  sub_08007B04(((u8 *) a) + 4, 0x100);
+  sub_08024B10(a, 185);
+  b->unk_00 = 0;
+  a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0)))));
+  sub_080347BC((s32) a->sprite, a->direction, 2);
+  ((u8 *) a)[2] = 6;
+}
 
 void Entity1F_State6(struct Entity *self, struct Entity1FData *data)
 {

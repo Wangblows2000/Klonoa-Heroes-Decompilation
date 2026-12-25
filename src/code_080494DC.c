@@ -57,7 +57,17 @@ void sub_08049654(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 3) = (u8) (M2C_FIELD(arg0, u8 *, 3) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_0804967C);
+void sub_0804967C(u8 *arg0)
+{
+  M2C_FIELD(arg0, s32 *, 0x10) = (gUnk_0806A82C[(M2C_FIELD(arg0, s32 *, 0x48) & 0xFF) + 0x40] * M2C_FIELD(arg0, s32 *, 0x44)) / M2C_FIELD(arg0, s32 *, 0x50);
+  M2C_FIELD(arg0, s32 *, 0x18) = (gUnk_0806A82C[M2C_FIELD(arg0, s32 *, 0x48) & 0xFF] * M2C_FIELD(arg0, s32 *, 0x44)) / M2C_FIELD(arg0, s32 *, 0x50);
+  M2C_FIELD(arg0, s32 *, 0x44)++;
+  M2C_FIELD(arg0, s32 *, 0x48) -= 7;
+  if (M2C_FIELD(arg0, s32 *, 0x44) >= M2C_FIELD(arg0, s32 *, 0x50))
+  {
+    arg0[3]++;
+  }
+}
 
 void sub_080496E8(s32 arg0)
 {
@@ -250,7 +260,51 @@ void sub_08049C64(u8 *arg0, s32 arg1)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_08049C90);
+extern s32 gUnk_0806A310_049C90[][3] __asm__("gUnk_0806A310");
+
+void *sub_08049C90(u8 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+{
+  u8 *s;
+  s32 z;
+  s32 n;
+  u8 *p = sub_08049AF8(arg0, arg3);
+  if (p == 0)
+  {
+    return 0;
+  }
+  z = 0;
+  p[2] = 2;
+  p[3] = z;
+  s = M2C_FIELD(arg0, u8 **, 0x38);
+  s[0x26]++;
+  if (M2C_FIELD(s, s8 *, 0x26) == 3)
+  {
+    s[0x26] = -s[0x26];
+  }
+  M2C_FIELD(p, s32 *, 4) = arg1[0] & (~0xFF);
+  M2C_FIELD(p, s32 *, 8) = arg1[1] & (~0xFF);
+  M2C_FIELD(p, s32 *, 12) = arg1[2] & (~0xFF);
+  p[0x2F] = arg2;
+  M2C_FIELD(p, s32 *, 0x10) = gUnk_0806A310_049C90[arg2][0];
+  M2C_FIELD(p, s32 *, 0x14) = gUnk_0806A310_049C90[arg2][1];
+  M2C_FIELD(p, s32 *, 0x18) = gUnk_0806A310_049C90[arg2][2];
+  M2C_FIELD(p, s32 *, 0x20) = -16;
+  M2C_FIELD(p, s32 *, 0x48) = z;
+  M2C_FIELD(p, s32 *, 0x4C) = z;
+  if (M2C_FIELD(p, s8 *, 0x2D) == 1)
+  {
+    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), 0, 9);
+    n = sub_08034D14(M2C_FIELD(p, void **, 0x34));
+    sub_080344E8(M2C_FIELD(p, void **, 0x34), M2C_FIELD(p, s8 *, 0x2F), 9, ((u32) gUnk_03003670.unk_16C) % n);
+  }
+  else
+  {
+    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), 0, 8);
+    n = sub_08034D14(M2C_FIELD(p, void **, 0x34));
+    sub_080344E8(M2C_FIELD(p, void **, 0x34), M2C_FIELD(p, s8 *, 0x2F), 8, ((u32) gUnk_03003670.unk_16C) % n);
+  }
+  return p;
+}
 
 void sub_08049D98(u8 *arg0)
 {
@@ -373,7 +427,51 @@ void sub_08049F18(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_08049F40);
+extern s32 gUnk_0806A310_049F40[][3] __asm__("gUnk_0806A310");
+
+void *sub_08049F40(u8 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+{
+  u8 *s;
+  s32 z;
+  s32 n;
+  u8 *p = sub_08049AF8(arg0, arg3);
+  if (p == 0)
+  {
+    return 0;
+  }
+  z = 0;
+  p[2] = 3;
+  p[3] = z;
+  s = M2C_FIELD(arg0, u8 **, 0x38);
+  s[0x26]++;
+  if (M2C_FIELD(s, s8 *, 0x26) == 5)
+  {
+    s[0x26] = -s[0x26];
+  }
+  M2C_FIELD(p, s32 *, 4) = arg1[0] & (~0xFF);
+  M2C_FIELD(p, s32 *, 8) = arg1[1] & (~0xFF);
+  M2C_FIELD(p, s32 *, 12) = arg1[2] & (~0xFF);
+  p[0x2F] = arg2;
+  M2C_FIELD(p, s32 *, 0x10) = gUnk_0806A310_049F40[arg2][0];
+  M2C_FIELD(p, s32 *, 0x14) = gUnk_0806A310_049F40[arg2][1];
+  M2C_FIELD(p, s32 *, 0x18) = gUnk_0806A310_049F40[arg2][2];
+  M2C_FIELD(p, s32 *, 0x20) = -16;
+  M2C_FIELD(p, s32 *, 0x48) = z;
+  M2C_FIELD(p, s32 *, 0x4C) = z;
+  if (M2C_FIELD(p, s8 *, 0x2D) == 1)
+  {
+    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), 0, 7);
+    n = sub_08034D14(M2C_FIELD(p, void **, 0x34));
+    sub_080344E8(M2C_FIELD(p, void **, 0x34), M2C_FIELD(p, s8 *, 0x2F), 7, ((u32) gUnk_03003670.unk_16C) % n);
+  }
+  else
+  {
+    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), 0, 0);
+    n = sub_08034D14(M2C_FIELD(p, void **, 0x34));
+    sub_080344E8(M2C_FIELD(p, void **, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0, ((u32) gUnk_03003670.unk_16C) % n);
+  }
+  return p;
+}
 
 void sub_0804A048(u8 *arg0)
 {

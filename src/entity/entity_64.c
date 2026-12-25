@@ -1,6 +1,6 @@
 #include "global.h"
 
-void *sub_080110F0(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3)
+void *sub_080110F0(s32 arg0, struct Entity *arg1, u8 *arg2, s32 arg3)
 {
   s32 temp_r0;
   u8 *temp_r0_2;
@@ -16,9 +16,9 @@ void *sub_080110F0(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3)
   sub_080346BC(M2C_FIELD(temp_r0, void **, 0x34));
   sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 3);
   M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
-  M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
-  M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 8);
-  M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+  M2C_FIELD(temp_r0, s32 *, 4) = (s32) arg1->posX;
+  M2C_FIELD(temp_r0, s32 *, 8) = (s32) arg1->posY;
+  M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) arg1->posZ;
   M2C_FIELD(temp_r0, s32 *, 0x1C) = (s32) M2C_FIELD(arg2, s32 *, 0);
   M2C_FIELD(temp_r0, s32 *, 0x20) = (s32) M2C_FIELD(arg2, s32 *, 4);
   M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) M2C_FIELD(arg2, s32 *, 8);
@@ -181,4 +181,52 @@ void *sub_080113AC(u8 *arg0, u8 *arg1, s32 arg2)
   return (void *) temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_64", Entity64_Update);
+void Entity64_Update(struct Entity *self)
+{
+  s32 tmp;
+  if ((ENTITY_DATA(self, Entity64Data)->unk_00 == 2) && (sub_08024218(self, 1, &tmp) != 0))
+  {
+    self->velX = (self->velZ = 0);
+    ENTITY_DATA(self, Entity64Data)->unk_00 -= 1;
+    sub_080347BC((s32) self->sprite, self->direction, 0);
+  }
+  if (sub_08006ED4(self->posX + self->velX, self->posZ + self->velZ) == 0)
+  {
+    self->posX += self->velX;
+    self->posZ += self->velZ;
+  }
+  else
+  {
+    if (ENTITY_DATA(self, Entity64Data)->unk_00 == 2)
+    {
+      ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+      sub_080347BC((s32) self->sprite, self->direction, 0);
+    }
+  }
+  if ((M2C_FIELD(self->stats, s16 *, 0) <= 0) && (ENTITY_DATA(self, Entity64Data)->unk_00 == 2))
+  {
+    ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+    sub_080347BC((s32) self->sprite, self->direction, 0);
+  }
+  ENTITY_DATA(self, Entity64Data)->unk_04 -= 1;
+  if ((ENTITY_DATA(self, Entity64Data)->unk_04 <= 0) && (ENTITY_DATA(self, Entity64Data)->unk_00 == 2))
+  {
+    ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+    sub_080347BC((s32) self->sprite, self->direction, 0);
+  }
+  if ((ENTITY_DATA(self, Entity64Data)->unk_00 == 1) && (sub_08034824(self->sprite) != 0))
+  {
+    ENTITY_DATA(self, Entity64Data)->unk_00 -= 1;
+  }
+  if (ENTITY_DATA(self, Entity64Data)->unk_00 == 0)
+  {
+    sub_080526B4((s32) self->stats);
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+  }
+  else
+  {
+    ENTITY_DATA(self, Entity64Data)->unk_08 = (ENTITY_DATA(self, Entity64Data)->unk_08 + 6) & 0xFF;
+    ENTITY_DATA(self, Entity64Data)->unk_0C = ((gUnk_0806A82C[ENTITY_DATA(self, Entity64Data)->unk_08 & 0xFF] >> 4) / 8) + 0xE0;
+  }
+}

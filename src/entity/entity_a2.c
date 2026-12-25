@@ -1,6 +1,32 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_a2", sub_0800B808);
+void sub_0800B808(u8 *a)
+{
+  u16 m[4];
+  s32 k;
+  s32 t = M2C_FIELD(a, s32 *, 0x48);
+  if (t <= 0xFF)
+  {
+    ((void (*)(s16 a, s16 b, void *c)) sub_08006C18)(t, t, m);
+    k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) sub_08052C70)(m[0], m[1], m[2], m[3]);
+    sub_08034868(M2C_FIELD(a, s32 *, 0x34), k, 0);
+    sub_080357C8(M2C_FIELD(a, u8 **, 0x34), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+  }
+  else
+  {
+    if (t > 0x100)
+    {
+      ((void (*)(s16 a, s16 b, void *c)) sub_08006C18)(t, t, m);
+      k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) sub_08052C70)(m[0], m[1], m[2], m[3]);
+      sub_08034868(M2C_FIELD(a, s32 *, 0x34), k, 1);
+      sub_080357C8(M2C_FIELD(a, u8 **, 0x34), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+    else
+    {
+      sub_080350BC(M2C_FIELD(a, u8 **, 0x34), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+  }
+}
 
 void *sub_0800B89C(struct Entity *self)
 {
@@ -29,4 +55,39 @@ void *sub_0800B89C(struct Entity *self)
   return e;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_a2", EntityA2_Update);
+void EntityA2_Update(struct Entity *p)
+{
+  u8 *q = ((u8 *) p) + 0x44;
+  if (M2C_FIELD(M2C_FIELD(q, u8 **, 8), u16 *, 0) != 0x3903)
+  {
+    sub_080526B4((s32) p->stats);
+    sub_080344B0((s32) p->sprite);
+    sub_08052FE0(p);
+    return;
+  }
+  if (M2C_FIELD(q, s16 *, 0) <= 0)
+  {
+    if (sub_08024218(p, ((M2C_FIELD(q, u16 *, 2) >> 3) & 1) == 0, 0))
+    {
+      M2C_FIELD(q, u16 *, 2) |= 8;
+    }
+    else
+    {
+      M2C_FIELD(q, u16 *, 2) &= 0xFFF7;
+    }
+  }
+  else
+  {
+    M2C_FIELD(q, s16 *, 0)--;
+  }
+  if (sub_08034824(p->sprite))
+  {
+    sub_080345E4(p->sprite);
+  }
+  if (M2C_FIELD(q, u16 *, 2) & 0x100)
+  {
+    sub_080526B4((s32) p->stats);
+    sub_080344B0((s32) p->sprite);
+    sub_08052FE0(p);
+  }
+}

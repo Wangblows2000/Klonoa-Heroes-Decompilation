@@ -1,8 +1,61 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_080373F0);
+extern Game_0373F0 gUnk_03003670_0373F0 __asm__("gUnk_03003670");
+extern void (*const gUnk_0825169C_0373F0[])(void *) __asm__("gUnk_0825169C");
+void sub_080373F0(Ent_0373F0 *arg0)
+{
+    sub_0803F9F8(arg0);
+    sub_08040A34(arg0, 11, 12);
+    if (!(arg0->st->flags & 0x80))
+        gUnk_0825169C_0373F0[arg0->f2](arg0);
+    sub_08040350(arg0);
+    if (sub_0805125C(arg0, &arg0->x, &arg0->vx) != 0) {
+        if (arg0->st->flags & 0x1000) {
+            arg0->vx = -arg0->vx;
+            arg0->vz = -arg0->vz;
+            arg0->ax = -arg0->ax;
+            arg0->az = -arg0->az;
+            m4aSongNumStart(0x232);
+        } else {
+            arg0->vx = 0;
+            arg0->vz = 0;
+            arg0->ax = 0;
+            arg0->az = 0;
+        }
+    }
+    sub_08040380(arg0);
+    if (!(arg0->st->flags & 0x8000))
+        sub_0803C6C4(gUnk_03003670_0373F0.map, &arg0->x);
+    if (arg0->f2 != 5)
+        sub_08036C14(arg0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_080374AC);
+void sub_080374AC(Ent_0374AC *a, s32 i)
+{
+    St_0374AC *st = a->st;
+    s8 *e = ((s8 (*)[12]) &gUnk_03003090)[i];
+    s32 v0, v1, v2, v3;
+    sub_0803FB8C(a, e[8]);
+    if (e[0] != e[4])
+        v0 = sub_0803FE5C(e[0], i, 0, 0);
+    else
+        v0 = sub_0803FE5C(e[0], i, 0, 1);
+    if (e[1] != e[5])
+        v1 = sub_0803FE5C(e[1], i, 1, 0);
+    else
+        v1 = sub_0803FE5C(e[1], i, 1, 1);
+    if (e[2] != e[6])
+        v2 = sub_0803FE5C(e[2], i, 2, 0);
+    else
+        v2 = sub_0803FE5C(e[2], i, 2, 1);
+    if (e[3] != e[7])
+        v3 = sub_0803FE5C(e[3], i, 3, 0);
+    else
+        v3 = sub_0803FE5C(e[3], i, 3, 1);
+    sub_0803EF04(st->f25, st->f27, v0, v1, v2, v3);
+    sub_0803EF2C(st->f25, st->f27, v0, v1, v2, v3);
+    sub_0803ED80(st->f25, st->f27, e[10]);
+}
 
 s8 sub_080375B8(s32 arg0, s32 arg1)
 {
@@ -122,7 +175,19 @@ void sub_08037AD0(void)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08037B00);
+extern s32 gUnk_030030C0_037B00[] __asm__("gUnk_030030C0");
+void sub_08037B00(Ent_037B00 *p, s32 b, s8 c)
+{
+    s32 i;
+    gUnk_030030C0_037B00[p->f4C] += c;
+    if (gUnk_030030C0_037B00[p->f4C] <= 0)
+        gUnk_030030C0_037B00[p->f4C] = 1;
+    sub_0804EA00(gUnk_0806914C, 35, gUnk_082516D0[0] + p->f4C * 10);
+    for (i = 0; i < 12; i++) {
+        sub_0804EA00(gUnk_080694BC, 60, gUnk_082516D0[0] + i * 10);
+        sub_0804EA10(gUnk_030030C0_037B00[i], 140, gUnk_082516D0[0] + i * 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08037B84);
 
@@ -170,7 +235,41 @@ void sub_08037FF0(u8 *arg0)
   sub_08035B0C(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, (s32) M2C_FIELD(arg0, s8 *, 0x2F));
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08038008);
+void *sub_08038008(V3_038008 *a, V3_038008 *b, V3_038008 *c, s32 d, s32 e, s32 f, s32 g, s32 h)
+{
+    void *s;
+    s32 v;
+    Ent_038008 *p = (Ent_038008 *)sub_08053034();
+    if (p == 0 || (s = sub_08034460()) == 0)
+        return 0;
+    sub_08052FE0(p);
+    p->f0 = 2;
+    p->f1 = 2;
+    p->cb = sub_08037FF0;
+    p->spr = s;
+    p->f2 = 0;
+    p->f44 = f;
+    p->f48 = g;
+    p->f4C = h;
+    p->f50 = d;
+    p->dir = e;
+    v = (s32)sub_080343D0(14);
+    sub_08034CF0(p->spr, v);
+    if (p->f4C == 0)
+        (*(Game_038008 *) &gUnk_03003670).f104++;
+    p->x = a->x;
+    p->y = a->y;
+    p->z = a->z;
+    p->vx = b->x;
+    p->vy = b->y;
+    p->vz = b->z;
+    p->ax = c->x;
+    p->ay = c->y;
+    p->az = c->z;
+    p->flags |= 0x100000;
+    sub_080347BC(p->spr, p->dir, d);
+    return p;
+}
 
 void sub_080380D4(u8 *arg0)
 {
@@ -205,7 +304,36 @@ void sub_08038118(u8 *arg0)
   sub_08052FE0((s32) arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08038148);
+extern void (*const gUnk_082516F4_038148[])(void *) __asm__("gUnk_082516F4");
+void sub_08038148(Ent_038148 *p)
+{
+    gUnk_082516F4_038148[p->f2](p);
+    if (p->flags & 2) {
+        p->x += p->vx;
+        p->y += p->vy;
+        p->z += p->vz;
+        p->vx += p->ax;
+        p->vy += p->ay;
+        p->vz += p->az;
+    }
+    if (p->ax != 0 && p->vx * p->ax >= 0) {
+        p->vx = 0;
+        p->ax = 0;
+        p->vz = 0;
+        p->az = 0;
+    }
+    if (p->az != 0 && p->vz * p->az >= 0) {
+        p->vx = 0;
+        p->ax = 0;
+        p->vz = 0;
+        p->az = 0;
+    }
+    if (p->y < 0) {
+        p->y = 0;
+        p->vy = 0;
+        p->ay = 0;
+    }
+}
 
 u32 sub_080381D8(u32 arg0)
 {
@@ -235,7 +363,33 @@ void sub_08038220(s32 arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_0803823C);
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03823C;
+typedef struct Ent_03823C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03823C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03823C;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03823C;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03823C;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03823C *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03823C *pl; u8 p138[8]; Key_03823C k[3]; s32 f158; u8 p15C[0x3A]; u8 f196; } Game_03823C;
+
+void *sub_0803823C(s32 a, s32 b, s32 c)
+{
+    Ent_03823C *p;
+    b = sub_080381D8(b);
+    if (b == (*(Game_03823C *) &gUnk_03003670).fF4 || (p = (Ent_03823C *)sub_08053034()) == 0)
+        return 0;
+    sub_08052FE0(p);
+    p->f0 = 2;
+    p->f1 = 3;
+    p->f2 = 0;
+    p->f44 = a;
+    p->f48 = b;
+    p->f4C = c;
+    p->f50 = b;
+    (*(Game_03823C *) &gUnk_03003670).fF4 = b;
+    if (p->f4C >= 0)
+        (*(Game_03823C *) &gUnk_03003670).fF5 = p->f4C;
+    p->flags |= 0x100000;
+    (*(Game_03823C *) &gUnk_03003670).f122 = 1;
+    return p;
+}
 
 void sub_080382C8(s32 arg0, s32 arg1)
 {
@@ -404,8 +558,6 @@ void sub_08038544(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
 }
 
-extern s16 gUnk_0806A82C_038550[] __asm__("gUnk_0806A82C");
-
 void sub_08038550(u8 *arg0)
 {
   s32 n;
@@ -420,7 +572,7 @@ void sub_08038550(u8 *arg0)
   {
     n += 4;
   }
-  gUnk_03003670.unk_12C = gUnk_0806A82C_038550[(M2C_FIELD(arg0, s32 *, 72) & 0xFF) + 64] >> n;
+  gUnk_03003670.unk_12C = gUnk_0806A82C[(M2C_FIELD(arg0, s32 *, 72) & 0xFF) + 64] >> n;
   v = M2C_FIELD(arg0, s32 *, 68)--;
   if (v == 0)
   {

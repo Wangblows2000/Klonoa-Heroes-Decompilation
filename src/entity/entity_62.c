@@ -1,6 +1,46 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_62", sub_08005848);
+void sub_08005848(u8 *a)
+{
+  u8 *q = a + 0x44;
+  s32 r;
+  if (M2C_FIELD(q, u16 *, 2) & 0x100)
+  {
+    r = 0;
+  }
+  else
+  {
+    if (M2C_FIELD(q, u16 *, 2) & 0x400)
+    {
+      r = sub_08035B0C(M2C_FIELD(a, u8 **, 0x34), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+    else
+    {
+      r = sub_080350BC(M2C_FIELD(a, u8 **, 0x34), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+  }
+  if ((M2C_FIELD(q, u16 *, 2) & 0x1000) && M2C_FIELD(q, u8 **, 12))
+  {
+    if (M2C_FIELD(q, u16 *, 2) & 0x100)
+    {
+      sub_08035B0C(M2C_FIELD(q, u8 **, 12), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+    else
+    {
+      sub_080350BC(M2C_FIELD(q, u8 **, 12), a + 4, M2C_FIELD(a, s8 *, 0x2F));
+    }
+  }
+  if ((!(M2C_FIELD(q, u16 *, 2) & 0x100)) && (r < 0))
+  {
+    u8 *s = M2C_FIELD(a, u8 **, 0x38);
+    if (M2C_FIELD(s, s16 *, 0x2C))
+    {
+      s32 x = r & 0x1FF;
+      s32 y = ((r >> 16) & 0xFF) - (M2C_FIELD(a, s32 *, 8) >> 8);
+      sub_080410D8(M2C_FIELD(s, s16 *, 0), M2C_FIELD(s, s16 *, 2), x, y - 30, M2C_FIELD(s, s8 *, 0x30));
+    }
+  }
+}
 
 void sub_08005920(s32 arg0, s32 arg1, s32 arg2)
 {

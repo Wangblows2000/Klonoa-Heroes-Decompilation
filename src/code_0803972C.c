@@ -27,7 +27,56 @@ void sub_08039780(u8 *arg0)
   gUnk_0825177C_039780[arg0[2]](arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039798);
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_039798;
+typedef struct Ent_039798 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039798 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039798;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_039798;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_039798;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039798 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_039798 *pl; u8 p138[8]; Key_039798 k[4]; u8 p160[0x36]; u8 f196; } Game_039798;
+extern u8 gUnk_03005F60_039798[] __asm__("gUnk_03005F60");
+extern u8 gUnk_03003670_039798[] __asm__("gUnk_03003670");
+
+void sub_08039798(s32 arg0)
+{
+    Ent_039798 *q = (*(Game_039798 *) &gUnk_03003670_039798).pl;
+    Ent_039798 *p;
+    q->st->flags |= 0xA000;
+    q->flags |= 0x80000001;
+    p = (Ent_039798 *)sub_08053034();
+    if (p == 0) {
+        switch (arg0) {
+        case 0:
+        default:
+            (*(Game_039798 *) &gUnk_03003670_039798).f0++;
+            (*(Game_039798 *) &gUnk_03003670_039798).f1 = 0;
+            break;
+        case 1:
+            sub_0804F040();
+            break;
+        }
+    } else {
+        sub_08052FE0(p);
+        p->f0 = 2;
+        p->f1 = 12;
+        p->cb = 0;
+        p->f2 = 0;
+        p->f48 = 0x180;
+        p->f4C = 1;
+        switch (arg0) {
+        case 0:
+        default:
+            p->f50 = (s32)sub_080343D0(25);
+            break;
+        case 1:
+            p->f50 = (s32)sub_080343D0(26);
+            break;
+        }
+        p->f44 = 0;
+        p->f2D = arg0;
+        gUnk_03005F60_039798[1] = 1;
+        (*(Game_039798 *) &gUnk_03003670_039798).f123 = 1;
+        p->flags |= 0x100000;
+    }
+}
 
 void sub_0803984C(u8 *arg0)
 {
@@ -66,7 +115,30 @@ void sub_08039854(u8 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_080398B4);
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039944);
+void sub_08039944(Ent_039944 *p)
+{
+    u8 *d = gUnk_0202B000;
+    void *o = sub_08034400(p->f50, p->f4C);
+    void *q;
+    s32 i, a, n;
+    p->f4C++;
+    if (p->f4C >= 60)
+        p->f4C = 60;
+    sub_0804E56C(o);
+    q = sub_0804E57C(o);
+    n = 0x1000;
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(o, 14, 0, 1);
+    sub_08052E50(q, n, 0x7000);
+    sub_0804E8D4(o, 0x180, 14, d);
+    a = 0x3800;
+    for (i = 0; i < 20; i++) {
+        sub_08052E50(d, 44, a);
+        a += 0x40;
+        d += 0x40;
+    }
+    if (++p->f44 == 60)
+        p->f2++;
+}
 
 void sub_080399DC(u8 *arg0)
 {
@@ -123,7 +195,32 @@ void sub_08039ABC(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039B18);
+void sub_08039B18(Ent_039B18 *p)
+{
+    Rc_039B18 *o;
+    s32 i, n;
+    if (p->f48 == (*(Game_039B18 *) &gUnk_03003670).f196) {
+        n = 0;
+        o = (Rc_039B18 *)p->f50;
+        for (i = p->f44; i < p->f4C; i++) {
+            if (o->f2 == (*(Game_039B18 *) &gUnk_03003670).f196 && (o->f1E >= 0 || (u16)o->f1E == 0x8182)) {
+                if (o->f1E == 0 || (u16)o->f1E == 0x8182)
+                    o->f1E = 0;
+                sub_08027C60(o);
+                n = 1;
+            }
+            o++;
+            p->f44++;
+            if (n == 1)
+                break;
+        }
+        p->f50 = (s32)o;
+        if (p->f44 >= p->f4C)
+            sub_08052FE0(p);
+    } else {
+        sub_08052FE0(p);
+    }
+}
 
 void sub_08039BB0(s32 arg0)
 {
@@ -393,4 +490,33 @@ INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A910);
 
 INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803AA50);
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803ABC0);
+s32 sub_0803ABC0(Ent_03ABC0 *p)
+{
+    Ent_03ABC0 *q = (*(Game_03ABC0 *) &gUnk_03003670).pl;
+    s32 dx = q->x - p->x;
+    s32 dz = q->z - p->z;
+    s32 r;
+    if (dx < 0)
+        dx = -dx;
+    if (dz < 0)
+        dz = -dz;
+    r = 0xF00;
+    if (q->st->flags & 0x1000)
+        r *= 4;
+    else if (!(q->st->flags & 0x8000000))
+        r *= 2;
+    switch (p->f50) {
+    case 0:
+    case 1:
+    case 4:
+        if (dx + dz < r && q->y < p->y + 0x1000)
+            return 1;
+        break;
+    case 2:
+    case 3:
+        if (dx + dz < r && q->y < p->y + 0x1000)
+            p->f2 = 3;
+        break;
+    }
+    return 0;
+}

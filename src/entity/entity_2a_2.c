@@ -9,7 +9,7 @@ INCLUDE_ASM("asm/nonmatchings/entity/entity_2a_2", Entity2A_State1);
 void Entity2A_State2(struct Entity *self, struct Entity2AData *data)
 {
   u32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
+  temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = temp_r0;
   if (((s32) (temp_r0 << 0x10)) <= 0)
   {
@@ -49,8 +49,8 @@ void Entity2A_State5(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State6(struct Entity *self, struct Entity2AData *data)
 {
   u16 temp_r0;
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = data->unk_00 - 1;
+  temp_r0 = ((u16) data->unk_00) - 1;
+  data->unk_00 = ((u16) data->unk_00) - 1;
   if ((((s32) (temp_r0 << 0x10)) <= 0) && (sub_08034824(self->sprite) != 0))
   {
     self->state = 1;
@@ -74,7 +74,7 @@ void Entity2A_State7(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State8(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
+  temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = temp_r0;
   if (((temp_r0 << 0x10) <= 0) && (sub_08034824(self->sprite) != 0))
   {
@@ -109,7 +109,7 @@ void Entity2A_State10(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State11(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
+  temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = temp_r0;
   if (((s32) (temp_r0 << 0x10)) <= 0)
   {
@@ -125,7 +125,7 @@ void Entity2A_State12(struct Entity *self, struct Entity2AData *data)
 {
   s32 var_r0;
   s32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
+  temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = temp_r0;
   if (((s32) (temp_r0 << 0x10)) <= 0)
   {
@@ -148,7 +148,28 @@ void Entity2A_State13(struct Entity *self, struct Entity2AData *data)
   self->state = 0xE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_2a_2", Entity2A_State14);
+void Entity2A_State14(struct Entity *self, struct Entity2AData *data)
+{
+  data->unk_00 -= 1;
+  if (data->unk_00 <= 0)
+  {
+    data->unk_00 = 4;
+    self->direction = (((u8) self->direction) - 1) & 7;
+    sub_08024218(self, 1, 0);
+  }
+  if (sub_08007840(((u8 *) self) + 0x10, 0x1000, sub_08024E10(8)) <= 7)
+  {
+    data->unk_04 = sub_08054DF8() & 6;
+    data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+    self->velX = (self->velY = (self->velZ = 0));
+    sub_080347BC((s32) self->sprite, self->direction, 5);
+    data->unk_02 |= 0x10;
+    data->unk_00 = 0x14;
+    self->state = 2;
+    self->substate = 3;
+    data->unk_02 &= 0xFDFF;
+  }
+}
 
 void Entity2A_State15(struct Entity *self, struct Entity2AData *data)
 {
@@ -165,12 +186,42 @@ void Entity2A_State15(struct Entity *self, struct Entity2AData *data)
   sub_080347BC((s32) self->sprite, (s32) self->direction, 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_2a_2", Entity2A_State16);
+void Entity2A_State16(struct Entity *self, struct Entity2AData *data)
+{
+  data->unk_00 -= 1;
+  if (data->unk_00 <= 0)
+  {
+    self->direction = (((u8) self->direction) + 1) & 7;
+    if (data->unk_0A > 63)
+    {
+      data->unk_00 = 4;
+    }
+    else
+    {
+      data->unk_00 = 20 - (data->unk_0A >> 2);
+    }
+  }
+  data->unk_0A -= 1;
+  if ((data->unk_0A <= 0) || (data->unk_02 & 0x20))
+  {
+    sub_080347BC((s32) self->sprite, self->direction, 5);
+    self->velX = (self->velY = (self->velZ = 0));
+    self->state = 1;
+    data->unk_02 &= 0xFBFF;
+  }
+  else
+  {
+    sub_08027B50(data->unk_04, ((u8 *) self) + 0x10, 8, 2);
+    self->velX = (self->velX * data->unk_0A) / sub_08024E28(180);
+    self->velZ = (self->velZ * data->unk_0A) / sub_08024E28(180);
+    sub_08024DE0(((u8 *) self) + 0x10);
+  }
+}
 
 void Entity2A_State17(struct Entity *self, struct Entity2AData *data)
 {
   s8 temp_r4;
-  if ((0 >= ((s32) ((data->unk_00 -= 1) << 0x10))) || ((temp_r4 = self->direction, temp_r4 != sub_080066B8((s32) self))))
+  if ((0 >= ((s32) ((M2C_FIELD(data, u16 *, 0) -= 1) << 0x10))) || ((temp_r4 = self->direction, temp_r4 != sub_080066B8((s32) self))))
   {
     self->state = (u8) self->substate;
   }

@@ -35,4 +35,40 @@ s32 sub_08002D28(s32 arg0)
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7e", Entity7E_Update);
+void Entity7E_Update(struct Entity *a)
+{
+  s32 v;
+  u8 *t;
+  u8 *q = ((u8 *) a) + 0x44;
+  if ((!(M2C_FIELD(q, s16 *, 10) & 0x8000)) && (!(gUnk_020316C0.unk_02 & 0x8000)))
+  {
+    t = sub_08024218(a, ((M2C_FIELD(q, u16 *, 10) >> 2) & 1) == 0, &v);
+    if (t)
+    {
+      sub_0804779C(t, v, 1, 1);
+      M2C_FIELD(q, s16 *, 10) |= 4;
+    }
+    else
+    {
+      M2C_FIELD(q, s16 *, 10) &= ~4;
+    }
+  }
+  gUnk_082500B0[((u8 *) a)[2]](a, q);
+  if (((u8 *) a)[0])
+  {
+    if (!(M2C_FIELD(q, s16 *, 10) & 0x8000))
+    {
+      u8 *s = a->stats;
+      if (M2C_FIELD(s, s16 *, 0x2C))
+      {
+        M2C_FIELD(s, s16 *, 0x2C)--;
+      }
+      if (M2C_FIELD(s, s16 *, 0) <= 0)
+      {
+        M2C_FIELD(s, s16 *, 0x2C) = 0;
+        M2C_FIELD(q, s16 *, 10) |= 0x8000;
+        ((u8 *) a)[2] = 7;
+      }
+    }
+  }
+}

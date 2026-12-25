@@ -1,8 +1,8 @@
 #include "global.h"
 
-s32 sub_0800D814(s32 arg0)
+s32 sub_0800D814(struct Entity *self)
 {
-  if (sub_08006590((void *) arg0, sub_08024E9C(arg0)) != 0)
+  if (sub_08006590((void *) self, sub_08024E9C(self)) != 0)
   {
     return 1;
   }

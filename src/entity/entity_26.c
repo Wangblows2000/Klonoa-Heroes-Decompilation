@@ -60,7 +60,76 @@ s32 sub_0800D050(struct Entity *self)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_26", Entity26_State1);
+void Entity26_State1(struct Entity *self)
+{
+  ENTITY_DATA(self, Entity26Data)->unk_00 = 0;
+  if (sub_08024E94(self) <= 8)
+  {
+    if (sub_08024E94(self) <= 7)
+    {
+      self->direction = (ENTITY_DATA(self, Entity26Data)->unk_04 = sub_08024E94(self) & 6);
+      if ((sub_08006590(self, 40) != 0) && (self->direction == sub_080066B8((s32) self)))
+      {
+        self->state = 0xC;
+      }
+    }
+    else
+    {
+      ENTITY_DATA(self, Entity26Data)->unk_04 = sub_080066E8((s32) self);
+      if ((sub_08006590(self, 40) != 0) && (!(sub_080066B8((s32) self) & 1)))
+      {
+        self->state = 0xC;
+      }
+      else
+      {
+        self->state = 9;
+        ENTITY_DATA(self, Entity26Data)->unk_00 = 0x10;
+      }
+    }
+    sub_080347BC((s32) self->sprite, self->direction, 5);
+  }
+  else
+  {
+    switch (sub_08054DF8() & 7)
+    {
+      case 0:
+        self->state = 2;
+        break;
+
+      case 1:
+        self->state = 4;
+        break;
+
+      case 2:
+        self->state = 6;
+        break;
+
+      case 3:
+
+      case 4:
+        self->state = 8;
+        break;
+
+      case 5:
+
+      case 6:
+
+      case 7:
+        self->state = 0xA;
+        break;
+
+    }
+
+    if (ENTITY_DATA(self, Entity26Data)->unk_08 & 2)
+    {
+      self->state = 8;
+    }
+    if (sub_0800D050(self) != 0)
+    {
+      self->state = 0xC;
+    }
+  }
+}
 
 void Entity26_State2(struct Entity *self)
 {

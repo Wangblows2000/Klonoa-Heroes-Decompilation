@@ -1,6 +1,35 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_6d", sub_0801C510);
+void *sub_0801C510(s32 *arg0, s32 *arg1, s32 arg2)
+{
+  u8 *p = (u8 *) sub_08024648(0x6D, 0);
+  if (p == 0)
+  {
+    return 0;
+  }
+  M2C_FIELD(p, void (**)(u8 *), 0x3C) = sub_08024A98;
+  sub_08034CB0(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
+  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
+  sub_080410D0(p, 0x10, 0x20);
+  M2C_FIELD(p, s32 *, 0x4) = arg0[0];
+  M2C_FIELD(p, s32 *, 0x8) = arg0[1] + 0x1000;
+  M2C_FIELD(p, s32 *, 0xC) = arg0[2];
+  M2C_FIELD(p, s32 *, 0x10) = arg1[0];
+  M2C_FIELD(p, s32 *, 0x14) = 0xA000;
+  M2C_FIELD(p, s32 *, 0x18) = arg1[2];
+  M2C_FIELD(p, s32 *, 0x44) = arg2;
+  M2C_FIELD(p, s32 *, 0x48) = 0;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
+  M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
+  if (sub_08025044() != 0)
+  {
+    sub_08024164(p, 0x96);
+  }
+  M2C_FIELD(p, s8 *, 0x2) = 1;
+  return p;
+}
 
 void Entity6D_State1(struct Entity *self)
 {

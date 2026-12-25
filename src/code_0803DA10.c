@@ -96,7 +96,33 @@ s32 sub_0803DB9C(u8 *arg0, u8 *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/code_0803DA10", sub_0803DBD4);
 
-INCLUDE_ASM("asm/nonmatchings/code_0803DA10", sub_0803DE74);
+s32 sub_0803DE74(Ent_03DE74 *e)
+{
+    s32 buf[2];
+    Eq_03DE74 *q = e->st->f20;
+    s32 n = e->st->f27;
+    s32 m = 0;
+    s32 i;
+    s32 r;
+    for (i = 0; i < 2; i++) {
+        sub_080597EC(buf, n, i);
+        if (sub_0803DB9C(buf, gUnk_08069B98) == 1) {
+            q->s[i].a[5] = -1;
+        } else {
+            q->s[i].a[0] = sub_080595A4(buf, 0);
+            q->s[i].a[1] = sub_080595A4(buf, 1);
+            q->s[i].a[2] = sub_080595A4(buf, 2);
+            q->s[i].a[3] = sub_080595A4(buf, 3);
+            q->s[i].a[4] = sub_080595A4(buf, 4);
+            q->s[i].a[5] = sub_080595A4(buf, 16);
+            m |= 1 << q->s[i].a[5];
+        }
+    }
+    q->f38 = m;
+    e->st->flags &= ~0xC00;
+    if (sub_0803DBD4(e, 1, 3, 0) != 0)
+        e->st->flags |= 0xC00;
+}
 
 struct GS_03DF48 { u8 pad[0x101]; u8 f; };
 
@@ -269,7 +295,74 @@ s32 sub_0803E1E8(s16 *p, s32 arg1)
   return d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803DA10", sub_0803E238);
+struct E31_03E238 { s16 a0, a2, a4, a6; u8 p8[9], id; u8 p12[2]; s16 a14; u8 p16[0x56]; };
+
+s32 sub_0803E238(s32 arg0, u32 arg1)
+{
+  struct E31_03E238 *p = &((struct E31_03E238 *) (&gUnk_03003100))[arg0];
+  s32 o;
+  switch (arg1)
+  {
+    case 0:
+      return -1;
+
+    case 1:
+      if (p->a0 != p->a2)
+    {
+      sub_0803E1E8((void *) p, 30);
+      m4aSongNumStart(95);
+      break;
+    }
+      goto fail;
+
+    case 2:
+      if (p->a0 != p->a2)
+    {
+      sub_0803E1E8((void *) p, 60);
+      m4aSongNumStart(95);
+      break;
+    }
+      goto fail;
+
+    case 3:
+      if (p->a0 != p->a2)
+    {
+      sub_0803E1E8((void *) p, 100);
+      m4aSongNumStart(95);
+      break;
+    }
+      goto fail;
+
+    case 4:
+      if (sub_08053424(p->id, 3) && (p->a4 != p->a6))
+    {
+      sub_0803E170((void *) p, 250);
+      m4aSongNumStart(0x254);
+      break;
+    }
+      goto fail;
+
+    case 5:
+      o = sub_08058DAC();
+      if (sub_0803F814(o, 0xE0000000))
+    {
+      sub_0803F800(o, 0xE0000000);
+      m4aSongNumStart(96);
+      break;
+    }
+      goto fail;
+
+    default:
+      fail:
+    m4aSongNumStart(124);
+
+      return -1;
+
+  }
+
+  sub_08058E54(arg1);
+  return 0;
+}
 
 extern u8 gUnk_03003670_03E31C[] __asm__("gUnk_03003670");
 
@@ -493,4 +586,31 @@ void sub_0803EF94(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
   M2C_FIELD(arg4, s32 *, 0) = (s32) gUnk_03003670.unk_164;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803DA10", sub_0803EFE4);
+struct E31_03EFE4 { s16 a0, a2, a4, a6; u8 p8[12]; s16 a14, a16, a18; u8 p1a[0x22]; s32 a3c; u8 p40[0x28]; s16 a68; u8 p6a[2]; };
+
+s32 sub_0803EFE4(s32 arg0, s16 *arg1, s16 *arg2, s32 *arg3)
+{
+  struct E31_03EFE4 *p = &((struct E31_03EFE4 *) (&gUnk_03003100))[arg0];
+  s32 old;
+  s32 r;
+  *arg3 = gUnk_03003670.unk_160;
+  old = sub_08058DAC();
+  sub_08058DA0(arg0);
+  *arg2 = (p->a2 = ((s16 (*)(void)) sub_08059E30)());
+  sub_08058DA0(old);
+  if (p->a0 > p->a2)
+  {
+    p->a0 = p->a2;
+  }
+  *arg1 = p->a0;
+  if (sub_080533DC(arg0) != 1)
+  {
+    *arg1 = -(*arg1);
+    r = -p->a14;
+  }
+  else
+  {
+    r = p->a14;
+  }
+  return r;
+}

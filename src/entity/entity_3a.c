@@ -2,7 +2,28 @@
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_3a", sub_080198F8);
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3a", sub_08019988);
+void sub_08019988(u8 *arg0)
+{
+  u16 m[4];
+  s32 s;
+  sub_08034B2C(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, u8 *, 0x1));
+  if (M2C_FIELD(arg0, s32 *, 0x44) != 0)
+  {
+    s16 *t = gUnk_0806A82C;
+    s = t[((M2C_FIELD(arg0, s32 *, 0x44) << 8) / 80) & 0xFF] >> 4;
+    if (s != 0x100)
+    {
+      sub_08006C18(s, 0x100, m);
+      s = ((s32 (*)(u16, u16, u16, u16)) sub_08052C70)(m[0], m[1], m[2], m[3]);
+      sub_08034868(M2C_FIELD(arg0, s32 *, 0x34), s, 0);
+      sub_080357C8(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+    }
+    else
+    {
+      sub_080350BC(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+    }
+  }
+}
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_3a", sub_08019A18);
 

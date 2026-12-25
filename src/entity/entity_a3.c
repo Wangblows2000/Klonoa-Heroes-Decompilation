@@ -45,7 +45,34 @@ void EntityA3_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_a3", EntityA3_State1);
+void EntityA3_State1(struct Entity *a, struct EntityA3Data *b)
+{
+  s32 v[3];
+  if (b->unk_02 & 1)
+  {
+    sub_08027B50(sub_08007A34(((u8 *) a) + 16), v, 24, 1);
+    v[0] += a->velX;
+    v[2] += a->velZ;
+    ((u8 *) b)[4] = sub_08007718(((u8 *) a) + 4, v, ((u8 *) b)[4]);
+  }
+  else
+  {
+    if (b->unk_02 & 8)
+    {
+      ((u8 *) b)[4] = sub_08006718(a) - 0x80;
+    }
+  }
+  ((u8 *) b)[4] += ((u8 *) b)[5];
+  a->velX = (gUnk_0806A82C[(((u8 *) b)[4] + 0x40) & 0xFF] >> 4) * 2;
+  a->velZ = (gUnk_0806A82C[((u8 *) b)[4]] >> 4) * 2;
+  if (M2C_FIELD(b->unk_08, u8 *, 0x4B) == 4)
+  {
+    b->unk_02 |= 0x200;
+    ((u8 *) a)[2]++;
+  }
+}
+
+extern u16 gUnk_0806A82C_00BB5C[] __asm__("gUnk_0806A82C");
 
 void EntityA3_State2(struct Entity *self, struct EntityA3Data *data)
 {
@@ -60,8 +87,8 @@ void EntityA3_State2(struct Entity *self, struct EntityA3Data *data)
   else
   {
     a = sub_08006C50(((u8 *) self) + 4, t + 4);
-    self->velX = (((s16) gUnk_0806A82C[(a + 0x40) & 0xFF]) >> 4) * 2;
-    self->velZ = (((s16) gUnk_0806A82C[a & 0xFF]) >> 4) * 2;
+    self->velX = (((s16) gUnk_0806A82C_00BB5C[(a + 0x40) & 0xFF]) >> 4) * 2;
+    self->velZ = (((s16) gUnk_0806A82C_00BB5C[a & 0xFF]) >> 4) * 2;
   }
 }
 
@@ -75,4 +102,50 @@ void EntityA3_State3(struct Entity *self, struct EntityA3Data *data)
   sub_08052FE0((s32) self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_a3", EntityA3_Update);
+void EntityA3_Update(struct Entity *a)
+{
+  s32 v[3];
+  u8 *q = ((u8 *) a) + 0x44;
+  if (M2C_FIELD(M2C_FIELD(q, u8 **, 8), u16 *, 0) != 0x3903)
+  {
+    sub_080526B4((s32) a->stats);
+    sub_080344B0((s32) a->sprite);
+    sub_08052FE0(a);
+    return;
+  }
+  if (sub_08024218(a, ((M2C_FIELD(q, u16 *, 2) >> 3) & 1) == 0, 0))
+  {
+    M2C_FIELD(q, u16 *, 2) |= 8;
+  }
+  else
+  {
+    M2C_FIELD(q, u16 *, 2) &= 0xFFF7;
+  }
+  gUnk_0825042C[((u8 *) a)[2]](a, q);
+  if (((u8 *) a)[0])
+  {
+    if (!(M2C_FIELD(q, u16 *, 2) & 0x200))
+    {
+      sub_08027B50(sub_08007A34(((u8 *) a) + 16), v, 24, 1);
+      if (sub_08006ED4((a->posX + a->velX) + v[0], (a->posZ + a->velZ) + v[2]) == 0)
+      {
+        a->posX += a->velX;
+        a->posZ += a->velZ;
+        M2C_FIELD(q, u16 *, 2) &= 0xFFFE;
+      }
+      else
+      {
+        M2C_FIELD(q, u16 *, 2) |= 1;
+      }
+    }
+    else
+    {
+      a->posX += a->velX;
+      a->posZ += a->velZ;
+    }
+    if (M2C_FIELD(a->stats, s16 *, 0) <= 0)
+    {
+      EntityA3_State3(a, q);
+    }
+  }
+}

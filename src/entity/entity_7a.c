@@ -51,7 +51,21 @@ void Entity7A_State1(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7a", Entity7A_State2);
+void Entity7A_State2(struct Entity *self)
+{
+  s32 v[3];
+  s32 w[3];
+  u8 *p = ENTITY_DATA(self, Entity7AData)->unk_00;
+  v[0] = M2C_FIELD(p, s32 *, 0x4) + ((gUnk_0806A82C[(((M2C_FIELD(p, s32 *, 0x44) >> 8) + ENTITY_DATA(self, Entity7AData)->unk_04) + 0x40) & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8));
+  v[1] = 0;
+  v[2] = M2C_FIELD(p, s32 *, 0xC) + ((gUnk_0806A82C[((M2C_FIELD(p, s32 *, 0x44) >> 8) + ENTITY_DATA(self, Entity7AData)->unk_04) & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8));
+  w[0] = (v[0] - self->posX) >> 3;
+  w[1] = 0;
+  w[2] = (v[2] - self->posZ) >> 3;
+  sub_080077F4(w, 0x200);
+  self->velX = w[0];
+  self->velZ = w[2];
+}
 
 void Entity7A_State3(struct Entity *self)
 {
@@ -74,4 +88,64 @@ void Entity7A_State4(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7a", Entity7A_Update);
+void Entity7A_Update(struct Entity *self)
+{
+  s32 d;
+  u8 *t;
+  struct Stats *q;
+  u8 *p = ENTITY_DATA(self, Entity7AData)->unk_00;
+  if (M2C_FIELD(p, u16 *, 0x0) != 0x7503)
+  {
+    sub_080526B4((s32) self->stats);
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+    return;
+  }
+  t = sub_08024218(self, !((((u32) ENTITY_DATA(self, Entity7AData)->unk_08) >> 3) & 1), &d);
+  if (t != 0)
+  {
+    if (self->state > 1)
+    {
+      d = sub_080066B8((s32) p);
+    }
+    sub_0804779C(t, d, 3, 1);
+    ENTITY_DATA(self, Entity7AData)->unk_08 |= 8;
+  }
+  else
+  {
+    ENTITY_DATA(self, Entity7AData)->unk_08 &= ~8;
+  }
+  gUnk_08250C90[self->state](self);
+  if (self->active == 0)
+  {
+    return;
+  }
+  self->posX += self->velX;
+  self->posY += self->velY;
+  self->posZ += self->velZ;
+  if (M2C_FIELD(p, s32 *, 0x48) <= 0)
+  {
+    sub_080526B4((s32) self->stats);
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+    return;
+  }
+  if (ENTITY_DATA(self, Entity7AData)->unk_0C != 0)
+  {
+    ENTITY_DATA(self, Entity7AData)->unk_0C = 0;
+    self->state = 3;
+  }
+  self->direction = sub_080066B8((s32) self);
+  q = self->stats;
+  if (q->unk_2C != 0)
+  {
+    q->unk_2C -= 1;
+  }
+  if (q->unk_00 <= 0)
+  {
+    sub_08025158(self->type);
+    sub_080526B4((s32) self->stats);
+    sub_080344B0((u32) self->sprite);
+    sub_08052FE0((s32) self);
+  }
+}

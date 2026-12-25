@@ -148,7 +148,47 @@ void sub_08031E90(u8 *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08031ED4);
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08031F94);
+void sub_08031F94(u8 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+  s32 var_r2;
+  u8 *var_r1;
+  u8 *temp_r4;
+  u8 *temp_r4_2;
+  u8 *temp_r5;
+  u8 *temp_r5_2;
+  memset(arg0, 0, 0xA1CU);
+  if (arg1 != 0)
+  {
+    M2C_FIELD(arg0, s32 *, 0x194) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x100) = arg1;
+    sub_08031E90(arg0, 0);
+    sub_08031D5C(arg0);
+    M2C_FIELD(arg0, s32 *, 0xB4) = arg2;
+    temp_r4 = arg0 + 0x1D8;
+    sub_0802D18C(temp_r4);
+    temp_r5 = arg0 + 0x218;
+    sub_0802D18C(temp_r5);
+    M2C_FIELD(temp_r4, s32 *, 0) = 0;
+    M2C_FIELD(temp_r4, s32 *, 4) = 0;
+    M2C_FIELD(temp_r5, s32 *, 0) = 0xF000;
+    M2C_FIELD(temp_r5, s32 *, 4) = 0xA000;
+    temp_r5_2 = arg0 + 0x258;
+    sub_0802D18C(temp_r5_2);
+    temp_r4_2 = arg0 + 0x298;
+    sub_0802D18C(temp_r4_2);
+    M2C_FIELD(temp_r5_2, s32 *, 0) = 0;
+    M2C_FIELD(temp_r5_2, s32 *, 4) = 0;
+    M2C_FIELD(temp_r4_2, s32 *, 0) = 0xF000;
+    M2C_FIELD(temp_r4_2, s32 *, 4) = 0xA000;
+    M2C_FIELD(arg0, s8 *, 0x1AC) = 6;
+    sub_08031ED4((s32) (arg0 + 0x334));
+    for (var_r2 = 0; var_r2 < 2; var_r2++)
+    {
+      M2C_FIELD(arg0 + (var_r2 * 2), u16 *, 0x330) |= 0xFFFF;
+    }
+
+  }
+}
 
 void sub_08032068(u8 *arg0)
 {
@@ -341,7 +381,40 @@ INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_080326E0);
 
 INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_0803286C);
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_080329B8);
+void sub_080329B8(Bg_0329B8 *p)
+{
+    s32 x = sub_08031D48(p->x);
+    s32 y = sub_08031D48(p->y);
+    s32 t, pal, i;
+    u32 at;
+    if (p->fDD == 0) {
+        t = 0x2F4;
+        pal = 9;
+    } else {
+        t = 0x334;
+        pal = 10;
+    }
+    switch (p->fC0) {
+    case 0:
+        at = (p->fD6 << 28) | 0x80004000;
+        if (p->fD7 != 0)
+            at |= 0x400;
+        for (i = 0; i < 3; i++) {
+            sub_08052A88(t, pal, x, y, at, p->fD2);
+            t += 8;
+            x += 32;
+        }
+        break;
+    case 1:
+        at = 0x40000000;
+        if (p->fD7 != 0)
+            at |= 0x400;
+        if (p->fDE != 0)
+            t += p->fDE * 4;
+        sub_08052A88(t, pal, x - 8, y - 8, at, p->fD2);
+        break;
+    }
+}
 
 s32 sub_08032A9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
@@ -372,7 +445,19 @@ s32 sub_08032BD8(u8 *arg0)
 
 INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08032C04);
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_080330B0);
+void sub_080330B0(Loc_0330B0 *arg0, s32 arg1)
+{
+    u16 a = sub_08031D48(arg0->x);
+    u16 b = sub_08031D48(arg0->y);
+    s32 i;
+    a &= 0x1FF;
+    b &= 0x1FF;
+    i = arg0->fD0;
+    if (sub_0802CC6C(arg1, i + 3) != a)
+        sub_0802CC54(arg1, i + 3, a);
+    if (sub_0802CC6C(arg1, i + 7) != b)
+        sub_0802CC54(arg1, i + 7, b);
+}
 
 void sub_08033124(u8 *arg0, u8 *arg1)
 {
@@ -396,7 +481,38 @@ void sub_08033124(u8 *arg0, u8 *arg1)
 
 INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08033168);
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_0803359C);
+void sub_0803359C(Bg_03359C *p)
+{
+    s32 n, r, t, z;
+    if (p->f198 & 0x600) {
+        if (p->f1A4 == p->f1A6) {
+            if (p->f198 & 0x400) {
+                p->f198 &= ~0xC00;
+                return;
+            }
+            p->f198 &= ~0x200;
+            n = 0;
+        } else if (p->f198 & 0x400)
+            n = p->f1A4;
+        else
+            n = p->f1A6 - p->f1A4;
+        r = sub_08032A9C(n, -112, p->f1A6 * p->f1A6, 0, 4);
+    } else {
+        r = 4;
+    }
+    t = 0x2C2;
+    z = 0;
+    for (n = 2; n >= 0; n--, r += 32) {
+        if (r > -32) {
+            sub_08052A88(t, 11, r, 2, 0x80004000, z);
+            t += 8;
+            sub_08052A88(t, 11, r, 18, 0x40004000, z);
+            t += 4;
+        } else {
+            t += 12;
+        }
+    }
+}
 
 void sub_08033680(u8 *arg0, s32 arg1)
 {
@@ -473,7 +589,153 @@ s32 sub_080336FC(void)
   return m;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08033748);
+s32 sub_08033748(u16 a)
+{
+  u32 lo = a;
+  u32 t = a & 0xFF00;
+  u32 hi = t;
+  u32 k;
+  u32 n;
+  if (t == 0x100)
+  {
+    if (sub_08053C00((a >> 4) & 15, a & 15) == 0)
+    {
+      goto ok;
+    }
+  }
+  else
+  {
+    if (t == 0x200)
+    {
+      k = a & 0x60;
+      n = a & 0x1F;
+      if (k == 0)
+      {
+        k = 0;
+      }
+      else
+      {
+        if (k == 0x20)
+        {
+          k = 1;
+        }
+        else
+        {
+          if (k == 0x40)
+          {
+            k = 2;
+          }
+          else
+          {
+            k = 0xFF;
+          }
+        }
+      }
+      if (n == 0)
+      {
+        if (k == 0xFF)
+        {
+          goto ok;
+        }
+        if (sub_080533DC(k) == 1)
+        {
+          goto ok;
+        }
+        return 0;
+      }
+      else
+      {
+        if (n <= 5)
+        {
+          if (n == 1)
+          {
+            n = 1;
+          }
+          else
+          {
+            if (n == 2)
+            {
+              n = 2;
+            }
+            else
+            {
+              if (n == 3)
+              {
+                n = 3;
+              }
+              else
+              {
+                if (n == 4)
+                {
+                  n = 4;
+                }
+                else
+                {
+                  n = 5;
+                }
+              }
+            }
+          }
+          if (k != 0xFF)
+          {
+            if (sub_080533DC(k) == 0)
+            {
+              return 0;
+            }
+            if (((s32 (*)(s32)) sub_080533CC)(k) >= n)
+            {
+              goto ok;
+            }
+            return 0;
+          }
+          else
+          {
+            if (sub_080336FC() >= n)
+            {
+              goto ok;
+            }
+            return 0;
+          }
+          return 0;
+        }
+      }
+    }
+    else
+    {
+      if (t == 0)
+      {
+        if (a == 30)
+        {
+          if (sub_080544B8() == 1)
+          {
+            goto ok;
+          }
+          return 0;
+        }
+        else
+        {
+          if (((s32 (*)(u32)) sub_08053574)(a) >= 0)
+          {
+            goto ok;
+          }
+        }
+      }
+      else
+      {
+        if (hi > 0x6FFF)
+        {
+          if (sub_08034018((a >> 8) & 15, (a >> 4) & 15, lo & 15) != 0)
+          {
+            ok:
+            return 1;
+
+          }
+        }
+      }
+    }
+  }
+  return 0;
+}
 
 void sub_0803382C(s32 arg0)
 {

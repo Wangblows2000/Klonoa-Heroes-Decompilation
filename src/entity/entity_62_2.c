@@ -33,7 +33,36 @@ void *sub_08005A6C(u8 *arg0)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_62_2", sub_08005ABC);
+void sub_08005ABC(struct Entity *a, s32 n)
+{
+  u8 *q = ((u8 *) a) + 0x44;
+  if (n == 1)
+  {
+    M2C_FIELD(q, u16 *, 2) |= 0x1000;
+    sub_080347BC(M2C_FIELD(q, s32 *, 12), a->direction, 2);
+  }
+  else
+  {
+    if (n == 3)
+    {
+      M2C_FIELD(q, u16 *, 2) |= 0x1000;
+      sub_080347BC(M2C_FIELD(q, s32 *, 12), a->direction, 4);
+    }
+    else
+    {
+      if (n == 5)
+      {
+        M2C_FIELD(q, u16 *, 2) |= 0x1000;
+        sub_080347BC(M2C_FIELD(q, s32 *, 12), a->direction, 6);
+      }
+      else
+      {
+        M2C_FIELD(q, u16 *, 2) &= 0xEFFF;
+      }
+    }
+  }
+  sub_080347BC((s32) a->sprite, a->direction, n);
+}
 
 void sub_08005B50(struct Entity *self, s32 arg1)
 {
@@ -342,7 +371,28 @@ void Entity62_State11(struct Entity *self, struct Entity62Data *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_62_2", Entity62_State12);
+void Entity62_State12(struct Entity *a, struct Entity62Data *b)
+{
+  if (((s16) b->unk_00) <= 0x2FF)
+  {
+    M2C_FIELD(b, s16 *, 0) += 8;
+  }
+  a->velX = (a->accelX - a->posX) >> 5;
+  a->velZ = (a->accelZ - a->posZ) >> 5;
+  if (sub_08007840(((u8 *) a) + 16, (s16) b->unk_00, 2) <= 7)
+  {
+    a->posX = a->accelX;
+    a->posZ = a->accelZ;
+    b->unk_00 = (a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0))))));
+    sub_08005ABC(a, 8);
+    b->unk_02 &= 0xFDFF;
+    ((u8 *) a)[2] = 3;
+    b->unk_02 &= 0xFBFF;
+    a->flags &= 0x7FFFFFFF;
+  }
+  a->posX += a->velX;
+  a->posZ += a->velZ;
+}
 
 void Entity62_State13(struct Entity *self, struct Entity62Data *data)
 {

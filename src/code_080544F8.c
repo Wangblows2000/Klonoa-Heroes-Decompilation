@@ -77,7 +77,41 @@ void sub_08054A00(void)
   sub_08055004();
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08054A2C);
+void sub_08054A2C(void)
+{
+  volatile u32 t;
+  volatile u32 *d;
+  t = 0;
+  d = (volatile u32 *) 0x40000D4;
+  d[0] = (u32) (&t);
+  d[1] = 0x2000000;
+  d[2] = 0x85010000;
+  d[2];
+  t = 0;
+  d = (volatile u32 *) 0x40000D4;
+  d[0] = (u32) (&t);
+  d[1] = 0x3000000;
+  d[2] = 0x85001F80;
+  d[2];
+  t = 0;
+  d = (volatile u32 *) 0x40000D4;
+  d[0] = (u32) (&t);
+  d[1] = 0x6000000;
+  d[2] = 0x85006000;
+  d[2];
+  t = 0;
+  d = (volatile u32 *) 0x40000D4;
+  d[0] = (u32) (&t);
+  d[1] = 0x5000000;
+  d[2] = 0x85000100;
+  d[2];
+  t = 160;
+  d = (volatile u32 *) 0x40000D4;
+  d[0] = (u32) (&t);
+  d[1] = 0x7000000;
+  d[2] = 0x85000100;
+  d[2];
+}
 
 struct D_054AA4 { u32 s, d, c; };
 
@@ -159,7 +193,28 @@ void sub_08054BF8(void)
   *((u32 *) gUnk_03007FFC) = (u32) gUnk_030061D0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08054C38);
+typedef struct { u8 p[0x121]; s8 x121; u8 q[0x4E]; s32 a[2]; s32 b[2]; s32 c[2]; s8 on; u8 idx; } GH_054C38;
+
+void sub_08054C38(void)
+{
+  volatile u32 *d;
+  s8 i;
+  m4aSoundVSync();
+  if ((*(GH_054C38 *) &gUnk_03003670).x121) {
+    if ((*(GH_054C38 *) &gUnk_03003670).x121 == 1) sub_08064BD0();
+    else if ((*(GH_054C38 *) &gUnk_03003670).x121 == 2) sub_08064BE0();
+    (*(GH_054C38 *) &gUnk_03003670).x121 = 0;
+  }
+  d = (volatile u32 *)0x40000B0;
+  d[0] = 0; d[1] = 0; d[2] = 0; d[2];
+  if ((*(GH_054C38 *) &gUnk_03003670).on == 1) {
+    i = (*(GH_054C38 *) &gUnk_03003670).idx & 1;
+    d[0] = (*(GH_054C38 *) &gUnk_03003670).a[i]; d[1] = (*(GH_054C38 *) &gUnk_03003670).b[i]; d[2] = (*(GH_054C38 *) &gUnk_03003670).c[i]; d[2];
+  }
+  ((void (*)(void)) sub_08064B88)();
+  { u8 *g = ((u8 *) &gUnk_03005F60); (*(u16 *)(g + 80))++; }
+  sub_08054BD8();
+}
 
 void sub_08054CE4(void)
 {
@@ -326,7 +381,7 @@ s32 sub_08054F38(u16 *a, s32 b)
 u16 sub_08054F80(s32 arg0, s32 arg1)
 {
   u8 *v0;
-  v0 = gUnk_03002A88;
+  v0 = (u8 *) (&gUnk_03002A88);
   return M2C_FIELD(((arg0 + (arg1 << 8)) << 1) + v0, s16 *, 0);
 }
 
@@ -386,7 +441,7 @@ void sub_08055004(void)
   s32 i;
   s32 *q = (s32 *) (&gUnk_03001A88);
   s32 z = 0;
-  u16 *p = (u16 *) (&gUnk_03002A88);
+  u16 *p = gUnk_03002A88;
   for (i = 0x200; i != 0; i--)
   {
     *(q++) = z;
@@ -400,7 +455,7 @@ void sub_08055028(void)
   s32 i;
   u16 *p;
   u16 z = 0;
-  p = (u16 *) (&gUnk_03002A88);
+  p = gUnk_03002A88;
   for (i = 0x200; i != 0; i--)
   {
     *(p++) = z;
@@ -408,11 +463,64 @@ void sub_08055028(void)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08055044);
+struct T_055044 { s8 a, b, c, d; u16 e, f; };
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08055090);
+void sub_08055044(void)
+{
+  s32 v1;
+  s16 v0;
+  struct T_055044 *p = (struct T_055044 *) (&gUnk_03001A88);
+  s32 new_var3;
+  struct T_055044 *new_var2;
+  int new_var;
+  u16 *q = gUnk_03002A88;
+  u16 *b = q;
+  s8 z = 0;
+  s32 i = 0x200;
+  do
+  {
+    if (p->a)
+    {
+      new_var2 = p;
+      *q = p->e;
+      new_var2->a = z;
+    }
+    i--;
+    p++;
+    q++;
+  }
+  while (0 != i);
+  v0 = (*b) != 0x7FFF;
+  if (v0)
+  {
+    new_var = (*b) != 0x3FBE;
+    v1 = new_var;
+    if (v1)
+    {
+      q = b;
+      *q = (new_var3 = i);
+      return;
+    }
+  }
+  return;
+}
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_080550B0);
+s32 sub_08055090(void)
+{
+  ((struct { s32 * f; } *) ((void *) 0x040000D4))->f = gUnk_03002A88;
+  ((struct { u8 pad[4]; volatile s32 f; } *) ((void *) 0x040000D4))->f = 0x05000000;
+  return ((struct { u8 pad[8]; volatile s32 f; } *) ((void *) 0x040000D4))->f = -0x7ffffe00;
+}
+
+s32 sub_080550B0(void)
+{
+  s32 sp0;
+  sp0 = 0;
+  ((struct { s32 * f; } *) ((void *) 0x040000D4))->f = &sp0;
+  ((struct { u8 pad[4]; s32 * f; } *) ((void *) 0x040000D4))->f = gUnk_03002E88;
+  ((struct { u8 pad[8]; volatile s32 f; } *) ((void *) 0x040000D4))->f = 0x85000040;
+  return ((struct { u8 pad[8]; volatile s32 f; } *) ((void *) 0x040000D4))->f;
+}
 
 void sub_080550D8(s32 arg0, u16 arg1)
 {

@@ -197,7 +197,27 @@ s32 sub_0804EEB4(void)
   return gUnk_03003670.unk_160;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804EEC4);
+void sub_0804EEC4(s32 a, s32 b)
+{
+  if (b == 1)
+  {
+    gUnk_03003670.unk_D0 = gUnk_03003670.unk_CC;
+    gUnk_03003670.unk_D1 = gUnk_03003670.unk_CD;
+    gUnk_03003670.unk_D2 = 0;
+    gUnk_03003670.unk_D3 = 0;
+    gUnk_03003670.unk_D4 = b;
+    gUnk_03003670.unk_D5 = 2;
+  }
+  else
+  {
+    gUnk_03003670.unk_D0 = gUnk_03003670.unk_CC;
+    gUnk_03003670.unk_D1 = gUnk_03003670.unk_CD;
+    gUnk_03003670.unk_D2 = gUnk_03003670.unk_CE + 1;
+    gUnk_03003670.unk_D3 = a;
+    gUnk_03003670.unk_D4 = 1;
+    gUnk_03003670.unk_D5 = b;
+  }
+}
 
 extern u8 gUnk_03003670_04EF40[] __asm__("gUnk_03003670");
 
@@ -209,7 +229,7 @@ s32 sub_0804EF94(s32 a, s32 b, s32 c, s32 d, s32 e) { s32 v; if (sub_08052504(a,
 
 s32 sub_0804EFF8(void)
 {
-  return (((u8) gUnk_03003670.unk_CC) << 8) | ((u8) gUnk_03003670.unk_CD);
+  return (gUnk_03003670.unk_CC << 8) | gUnk_03003670.unk_CD;
 }
 
 void sub_0804F010(void)
@@ -224,7 +244,7 @@ void sub_0804F010(void)
 
 void sub_0804F040(void)
 {
-  if (((s8) ((u8) gUnk_03003670.unk_CC)) == 0xA)
+  if (((s8) gUnk_03003670.unk_CC) == 0xA)
   {
     sub_0804F010();
     return;
@@ -307,9 +327,49 @@ s32 sub_0804F120(void)
   return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804F178);
+extern u8 gUnk_03003670_04F178[] __asm__("gUnk_03003670");
 
-INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804F228);
+void sub_0804F178(u8 *a)
+{
+  s32 x, y;
+  gUnk_03003660[0] = a[0];
+  gUnk_03003660[1] = a[1];
+  gUnk_03003660[2] = a[2];
+  x = gUnk_03003660[1] - 48;
+  y = gUnk_03003660[2] - 48;
+  gUnk_03003660[3] = 48;
+  switch (gUnk_03003660[0]) {
+  case 87:
+    if (x == 5 && y == 1) {
+      if (sub_080544B8() == 1 || ((s32 (*)(s32 a)) sub_080533CC)(0) > 1) gUnk_03003660[3] = 49;
+    } else if (x == 7 && y == 2) {
+      if (sub_080544B8() == 1 || ((s32 (*)(s32 a)) sub_080533CC)(0) > 3) gUnk_03003660[3] = 49;
+    }
+    break;
+  case 65:
+    if (x == 7 && y == 2) {
+      if (sub_080544B8() == 1 || ((s32 (*)(s32 a)) sub_080533CC)(0) > 3) gUnk_03003660[3] = 49;
+    }
+    break;
+  }
+  gUnk_03003670_04F178[3] = 3;
+  gUnk_03003670_04F178[0] = 8;
+  gUnk_03003670_04F178[1] = 0;
+  m4aMPlayAllStop();
+}
+
+extern u8 gUnk_03003670_04F228[] __asm__("gUnk_03003670");
+
+void sub_0804F228(void)
+{
+  switch ((s8)gUnk_03003670_04F228[3]) {
+  case 0: default: sub_0804488C(2, 0, 2); break;
+  case 1: sub_0804488C(1, 0, 2); sub_0803ED4C(); break;
+  case 2: case 4: sub_0804488C(4, 0, 2); break;
+  case 3: sub_0804488C(4, 1, 2); break;
+  case 5: case 6: case 7: sub_0804488C(5, 0, 2); break;
+  }
+}
 
 void sub_0804F2A0(s32 arg0, s32 arg1, s32 arg2)
 {

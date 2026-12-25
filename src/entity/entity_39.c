@@ -174,7 +174,7 @@ void Entity39_State2_Sub5(struct Entity *self, struct Entity39Data *data)
     self->state = 0x13;
     return;
   }
-  temp_r0 = data->unk_09 - 1;
+  temp_r0 = ((u8) data->unk_09) - 1;
   data->unk_09 = temp_r0;
   if (((s32) (temp_r0 << 0x18)) < 0)
   {
@@ -371,7 +371,32 @@ void Entity39_State2_Sub15(struct Entity *self, struct Entity39Data *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State2_Sub16);
+void Entity39_State2_Sub16(struct Entity *self, struct Entity39Data *data)
+{
+  s32 v[3];
+  if (data->unk_02 & 1)
+  {
+    data->unk_00 = 0x3C;
+    data->unk_05 = 0x11;
+    self->substate = 0x14;
+    ((void (*)(void *a, s32 b, s32 c)) sub_0800B744)(sub_08006604(self, 0xB504), 0x3C, self->direction);
+    m4aSongNumStart(0x105);
+  }
+  else
+  {
+    if (data->unk_02 & 0x80)
+    {
+      sub_08027B50((self->direction + 4) & 7, v, 1, 0x10);
+    }
+    else
+    {
+      sub_08027B50(self->direction, v, 1, 0x10);
+    }
+    self->velX += v[0];
+    self->velZ += v[2];
+    sub_080077F4(((u8 *) self) + 0x10, 0x400);
+  }
+}
 
 void Entity39_State2_Sub17(struct Entity *self, struct Entity39Data *data)
 {
@@ -406,7 +431,71 @@ void Entity39_State2_Sub19(struct Entity *self, struct Entity39Data *data)
   self->substate = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", sub_08009514);
+void sub_08009514(struct Entity *a, struct Entity39Data *b)
+{
+  s32 v;
+  u8 *t;
+  if (!(b->unk_02 & 0xA000))
+  {
+    t = sub_08024218(a, ((b->unk_02 >> 3) & 1) == 0, &v);
+    if (t)
+    {
+      switch (((u8) a->direction) & 3)
+      {
+        case 0:
+          if (a->posX > M2C_FIELD(t, s32 *, 4))
+        {
+          sub_0804779C(t, 2, 2, 1);
+        }
+        else
+        {
+          sub_0804779C(t, 6, 2, 1);
+        }
+          break;
+
+        case 1:
+          if ((((a->posX - M2C_FIELD(t, s32 *, 4)) + a->posZ) - M2C_FIELD(t, s32 *, 12)) > 0)
+        {
+          sub_0804779C(t, 3, 2, 1);
+        }
+        else
+        {
+          sub_0804779C(t, 7, 2, 1);
+        }
+          break;
+
+        case 2:
+          if (a->posZ > M2C_FIELD(t, s32 *, 12))
+        {
+          sub_0804779C(t, 4, 2, 1);
+        }
+        else
+        {
+          sub_0804779C(t, 0, 2, 1);
+        }
+          break;
+
+        case 3:
+          if ((a->posX - M2C_FIELD(t, s32 *, 4)) > (a->posZ - M2C_FIELD(t, s32 *, 12)))
+        {
+          sub_0804779C(t, 1, 2, 1);
+        }
+        else
+        {
+          sub_0804779C(t, 5, 2, 1);
+        }
+          break;
+
+      }
+
+      b->unk_02 |= 8;
+    }
+    else
+    {
+      b->unk_02 &= 0xFFF7;
+    }
+  }
+}
 
 s32 sub_080095EC(u8 *arg0)
 {
@@ -421,7 +510,64 @@ s32 sub_080095EC(u8 *arg0)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State2);
+void Entity39_State2(struct Entity *a, struct Entity39Data *b)
+{
+  s32 v[3];
+  s32 w[3];
+  s32 d;
+  u8 *p;
+  sub_08009514(a, b);
+  gUnk_082502AC[((u8 *) a)[3]](a, b);
+  if (((u8 *) a)[0])
+  {
+    v[0] = (v[1] = (v[2] = 0));
+    if (a->velX || a->velZ)
+    {
+      d = sub_08053200(v, ((u8 *) a) + 16, w);
+      w[0] = a->posX + (w[0] * 32);
+      w[2] = a->posZ + (w[2] * 32);
+    }
+    else
+    {
+      d = 0;
+      w[0] = a->posX;
+      w[2] = a->posZ;
+    }
+    if (sub_080511E0(w, d) == 0)
+    {
+      a->posX += a->velX;
+      a->posZ += a->velZ;
+      b->unk_02 &= 0xFFFE;
+    }
+    else
+    {
+      b->unk_02 |= 1;
+    }
+    if (b->unk_02 & 0x1000)
+    {
+      if (((u8 *) b)[6] == 1)
+      {
+        p = sub_08025088(sub_080095EC, 40);
+        if (p)
+        {
+          M2C_FIELD(p, u8 **, 0x50) = a;
+        }
+        ((u8 *) b)[7] = 2;
+        ((u8 *) b)[6]--;
+      }
+      else
+      {
+        ((u8 *) b)[6]--;
+      }
+    }
+    if ((!(b->unk_02 & 0x8000)) && (M2C_FIELD(a->stats, s16 *, 0) <= 0))
+    {
+      b->unk_02 |= 0x8000;
+      ((u8 *) b)[7] = 1;
+      ((u8 *) a)[3] = 19;
+    }
+  }
+}
 
 void Entity39_State3_Sub1(struct Entity *self, struct Entity39Data *data)
 {
@@ -548,7 +694,56 @@ void Entity39_State3_Sub8(struct Entity *self, struct Entity39Data *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State3_Sub9);
+void Entity39_State3_Sub9(struct Entity *a, struct Entity39Data *b)
+{
+  s32 v[3];
+  if (b->unk_02 & 1)
+  {
+    sub_08027B50(sub_08007A34(((u8 *) a) + 16), v, 24, 1);
+    v[0] += a->velX;
+    v[2] += a->velZ;
+    ((u8 *) b)[4] = sub_08007718(((u8 *) a) + 4, v, ((u8 *) b)[4]);
+  }
+  else
+  {
+    if (b->unk_02 & 8)
+    {
+      ((u8 *) b)[4] = sub_08006718(a) - 0x80;
+    }
+    else
+    {
+      if (b->unk_02 & 0x40)
+      {
+        ((u8 *) b)[4] = sub_08006718(a) - 0x80;
+      }
+      else
+      {
+        s16 d = ((u8 *) b)[4] - sub_08006718(a);
+        if (((d > 0) && (d < 128)) || (d < (-128)))
+        {
+          ((u8 *) b)[4]--;
+        }
+        else
+        {
+          ((u8 *) b)[4]++;
+        }
+      }
+    }
+  }
+  a->velX = (gUnk_0806A82C[(((u8 *) b)[4] + 0x40) & 0xFF] >> 4) * 2;
+  a->velZ = (gUnk_0806A82C[((u8 *) b)[4]] >> 4) * 2;
+  if ((--b->unk_00) <= 0)
+  {
+    a->velX = (a->velY = (a->velZ = 0));
+    ((u8 *) a)[3] = 27;
+    ((u8 *) b)[5] = 4;
+    b->unk_00 = 120;
+    sub_080347BC((s32) a->sprite, a->direction, 10);
+    sub_08064B94(234);
+    m4aSongNumStart(0x10B);
+    ((u8 *) b)[7] = 3;
+  }
+}
 
 void Entity39_State3_Sub10(struct Entity *self, struct Entity39Data *data)
 {
@@ -616,7 +811,7 @@ void Entity39_State3_Sub13(struct Entity *self, struct Entity39Data *data)
   {
     self->velY = (self->velZ = 0);
     self->velX = 0;
-    temp_r0_2 = data->unk_09 - 1;
+    temp_r0_2 = ((u8) data->unk_09) - 1;
     data->unk_09 = temp_r0_2;
     if ((temp_r0_2 << 0x18) <= 0)
     {
@@ -672,7 +867,31 @@ void Entity39_State3_Sub16(struct Entity *self)
   self->substate = 0x11;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", sub_08009C14);
+s32 sub_08009C14(s32 x, s32 y, s32 n)
+{
+  s32 i;
+  for (i = 1; i <= n; i++)
+  {
+    if (sub_080067F0((x >> 8) - (i * 32), y >> 8) > 5)
+    {
+      s32 k = n + 1;
+      k -= i;
+      return x + (k << 13);
+    }
+  }
+
+  for (i = 1; i <= n; i++)
+  {
+    if (sub_080067F0((x >> 8) + (i * 32), y >> 8) > 5)
+    {
+      s32 k = n + 1;
+      k -= i;
+      return x - (k << 13);
+    }
+  }
+
+  return x;
+}
 
 void Entity39_State3_Sub17(struct Entity *self, struct Entity39Data *data)
 {
@@ -764,7 +983,31 @@ void Entity39_State3_Sub20(struct Entity *self)
   self->substate = 0x15;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", sub_08009DF4);
+s32 sub_08009DF4(s32 x, s32 y, s32 n)
+{
+  s32 i;
+  for (i = 1; i <= n; i++)
+  {
+    if (sub_080067F0(x >> 8, (y >> 8) - (i * 32)) > 5)
+    {
+      s32 k = n + 1;
+      k -= i;
+      return y + (k << 13);
+    }
+  }
+
+  for (i = 1; i <= n; i++)
+  {
+    if (sub_080067F0(x >> 8, (y >> 8) + (i * 32)) > 5)
+    {
+      s32 k = n + 1;
+      k -= i;
+      return y - (k << 13);
+    }
+  }
+
+  return y;
+}
 
 void Entity39_State3_Sub21(struct Entity *self, struct Entity39Data *data)
 {
@@ -826,7 +1069,65 @@ void Entity39_State3_Sub23(struct Entity *self, struct Entity39Data *data)
   sub_0800A534(((s32) self->posX) >> 0xD, ((s32) self->posZ) >> 0xD, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State3_Sub24);
+void Entity39_State3_Sub24(struct Entity *a, struct Entity39Data *b)
+{
+  s32 d;
+  u8 *t = sub_08006604(a, 0xB504);
+  if (t)
+  {
+    if ((a->posX >> 8) > (gUnk_03003670.unk_08 / 2))
+    {
+      if (M2C_FIELD(t, s32 *, 12) < a->posZ)
+      {
+        d = 3;
+      }
+      else
+      {
+        d = 1;
+      }
+    }
+    else
+    {
+      if (M2C_FIELD(t, s32 *, 12) < a->posZ)
+      {
+        d = 5;
+      }
+      else
+      {
+        d = 7;
+      }
+    }
+  }
+  else
+  {
+    if ((a->posX >> 8) > (gUnk_03003670.unk_08 / 2))
+    {
+      if ((a->posZ >> 8) > (gUnk_03003670.unk_0A / 2))
+      {
+        d = 3;
+      }
+      else
+      {
+        d = 1;
+      }
+    }
+    else
+    {
+      if ((a->posZ >> 8) > (gUnk_03003670.unk_0A / 2))
+      {
+        d = 5;
+      }
+      else
+      {
+        d = 7;
+      }
+    }
+  }
+  sub_08027B50(d, ((u8 *) a) + 16, 1, 1);
+  b->unk_00 = 45;
+  ((u8 *) a)[3] = 27;
+  ((u8 *) b)[5] = 25;
+}
 
 void Entity39_State3_Sub25(struct Entity *self, struct Entity39Data *data)
 {
@@ -858,7 +1159,65 @@ void Entity39_State3_Sub28(struct Entity *self, struct Entity39Data *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State3);
+void Entity39_State3(struct Entity *a, struct Entity39Data *b)
+{
+  s32 v[3];
+  sub_08009514(a, b);
+  gUnk_08250304[((u8 *) a)[3]](a, b);
+  if (((u8 *) a)[0])
+  {
+    sub_08027B50(sub_08007A34(((u8 *) a) + 16), v, 24, 1);
+    ((u8 *) b)[11] = sub_08006ED4((a->posX + a->velX) + v[0], (a->posZ + a->velZ) + v[2]);
+    if (b->unk_02 & 16)
+    {
+      if (b->unk_0B != 2)
+      {
+        a->posX += a->velX;
+        a->posY += a->velY;
+        a->posZ += a->velZ;
+        b->unk_02 &= 0xFFFE;
+      }
+      else
+      {
+        b->unk_02 |= 1;
+      }
+      if (a->velX || a->velZ)
+      {
+        v[0] = (v[1] = (v[2] = 0));
+        ((u8 *) b)[4] = sub_08053200(v, ((u8 *) a) + 16, v);
+      }
+      if (b->unk_09 <= 0)
+      {
+        a->direction = sub_08006784(((u8 *) b)[4], a->direction);
+        ((u8 *) b)[9] = 3;
+      }
+      else
+      {
+        b->unk_09--;
+      }
+    }
+    else
+    {
+      if (b->unk_0B == 0)
+      {
+        a->posX += a->velX;
+        a->posY += a->velY;
+        a->posZ += a->velZ;
+        b->unk_02 &= 0xFFFE;
+      }
+      else
+      {
+        b->unk_02 |= 1;
+      }
+    }
+    if ((!(b->unk_02 & 0x8000)) && (M2C_FIELD(a->stats, s16 *, 0) <= 0))
+    {
+      b->unk_02 |= 0x8000;
+      ((u8 *) a)[2] = 4;
+      ((u8 *) a)[3] = 1;
+    }
+  }
+}
 
 void Entity39_State4_Sub1(struct Entity *self, struct Entity39Data *data)
 {
@@ -886,7 +1245,34 @@ void Entity39_State4_Sub2(struct Entity *self, struct Entity39Data *data)
   sub_08023FB0((s32) self->type);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", Entity39_State4_Sub3);
+void Entity39_State4_Sub3(struct Entity *a, struct Entity39Data *b)
+{
+  s32 v[3];
+  if ((--b->unk_00) <= 0)
+  {
+    sub_08064B94(0x108);
+    ((u8 *) a)[3] = 4;
+    sub_08007B04(((u8 *) a) + 4, 0x200);
+    m4aSongNumStart(0x109);
+  }
+  if ((b->unk_00 % 8) == 0)
+  {
+    s32 x;
+    s32 y;
+    x = (sub_08054DF8() % 32) << 8;
+    x += -0x1000;
+    y = a->posX;
+    y += x;
+    v[0] = y;
+    v[1] = a->posY;
+    x = (sub_08054DF8() % 32) << 8;
+    x += -0x1000;
+    y = a->posZ;
+    y += x;
+    v[2] = y;
+    sub_08007B04(v, 0x100);
+  }
+}
 
 void Entity39_State4_Sub4(struct Entity *self)
 {

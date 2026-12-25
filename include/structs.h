@@ -161,6 +161,7 @@ struct Entity0BData {
     /* 0x06 */ u8 pad_06[0x2];
     /* 0x08 */ u16 unk_08;
     /* 0x0A */ u16 unk_0A;
+    /* 0x0C */ u8 unk_0C;
 };
 
 struct Entity11Data {
@@ -170,12 +171,12 @@ struct Entity11Data {
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ u8 *unk_0C;
 };
 
 struct Entity14Data {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
+    /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
@@ -186,7 +187,7 @@ struct Entity14Data {
 
 struct Entity19Data {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
 };
 
@@ -210,10 +211,11 @@ struct Entity1FData {
 };
 
 struct Entity21Data {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x4];
+    /* 0x06 */ u8 pad_06[0x2];
+    /* 0x08 */ s16 unk_08;
     /* 0x0A */ u8 unk_0A;
 };
 
@@ -242,7 +244,7 @@ struct Entity27Data {
 };
 
 struct Entity2AData {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ u8 pad_06[0x4];
@@ -251,7 +253,7 @@ struct Entity2AData {
 
 struct Entity31Data {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
 };
@@ -273,7 +275,7 @@ struct Entity36Data {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 unk_05;
+    /* 0x05 */ s8 unk_05;
     /* 0x06 */ u8 pad_06[0x2];
     /* 0x08 */ s32 unk_08;
 };
@@ -294,9 +296,9 @@ struct Entity39Data {
     /* 0x06 */ u8 unk_06;
     /* 0x07 */ s8 unk_07;
     /* 0x08 */ s8 unk_08;
-    /* 0x09 */ u8 unk_09;
+    /* 0x09 */ s8 unk_09;
     /* 0x0A */ s8 unk_0A;
-    /* 0x0B */ u8 pad_0B[0x1];
+    /* 0x0B */ s8 unk_0B;
     /* 0x0C */ void *unk_0C;
 };
 
@@ -306,16 +308,16 @@ struct Entity3AData {
     /* 0x04 */ s8 unk_04;
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u8 pad_08[0x1];
+    /* 0x08 */ s8 unk_08;
     /* 0x09 */ s8 unk_09;
-    /* 0x0A */ u8 pad_0A[0x1];
+    /* 0x0A */ s8 unk_0A;
     /* 0x0B */ s8 unk_0B;
     /* 0x0C */ s8 unk_0C;
     /* 0x0D */ s8 unk_0D;
     /* 0x0E */ u8 pad_0E[0x2];
-    /* 0x10 */ void *unk_10;
+    /* 0x10 */ u8 *unk_10;
     /* 0x14 */ void *unk_14;
-    /* 0x18 */ void *unk_18;
+    /* 0x18 */ s32 unk_18;
     /* 0x1C */ void *unk_1C;
     /* 0x20 */ void *unk_20;
     /* 0x24 */ u8 pad_24[0x8];
@@ -339,7 +341,7 @@ struct Entity3CData {
     /* 0x04 */ s8 unk_04;
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ s8 unk_06;
-    /* 0x07 */ u8 pad_07[0x1];
+    /* 0x07 */ s8 unk_07;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
     /* 0x0C */ u8 pad_0C[0x2];
@@ -347,7 +349,7 @@ struct Entity3CData {
 };
 
 struct Entity3DData {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ s16 unk_00;
     /* 0x02 */ u8 pad_02[0x2];
     /* 0x04 */ s8 unk_04;
     /* 0x05 */ u8 unk_05;
@@ -372,13 +374,13 @@ struct Entity3EData {
 struct Entity3FData {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
+    /* 0x04 */ u8 unk_04;
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ s8 unk_06;
     /* 0x07 */ s8 unk_07;
-    /* 0x08 */ void *unk_08;
+    /* 0x08 */ u8 *unk_08;
     /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
+    /* 0x0E */ s16 unk_0E;
 };
 
 struct Entity46Data {
@@ -397,6 +399,7 @@ struct Entity51Data {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
+    /* 0x0C */ void *unk_0C;
 };
 
 struct Entity53Data {
@@ -413,9 +416,10 @@ struct Entity54Data {
 struct Entity57Data {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ void *unk_04;
+    /* 0x04 */ u8 *unk_04;
     /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u8 pad_0A[0x4];
+    /* 0x0A */ u8 pad_0A[0x3];
+    /* 0x0D */ u8 unk_0D;
     /* 0x0E */ s8 unk_0E;
     /* 0x0F */ s8 unk_0F;
 };
@@ -423,13 +427,21 @@ struct Entity57Data {
 struct Entity58Data {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u8 pad_04[0xB];
+    /* 0x04 */ u8 pad_04[0x9];
+    /* 0x0D */ u8 unk_0D;
+    /* 0x0E */ u8 pad_0E[0x1];
     /* 0x0F */ s8 unk_0F;
+};
+
+struct Entity5AData {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
 };
 
 struct Entity5FData {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ u32 unk_04;
     /* 0x08 */ s32 unk_08;
 };
 
@@ -440,6 +452,13 @@ struct Entity62Data {
     /* 0x05 */ u8 pad_05[0x3];
     /* 0x08 */ void *unk_08;
     /* 0x0C */ u32 unk_0C;
+};
+
+struct Entity64Data {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity65Data {
@@ -473,17 +492,31 @@ struct Entity6AData {
     /* 0x0F */ s8 unk_0F;
 };
 
+struct Entity6CData {
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
 struct Entity6DData {
     /* 0x00 */ s32 unk_00;
+};
+
+struct Entity6EData {
+    /* 0x00 */ u8 pad_00[0x4];
+    /* 0x04 */ u8 *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity70Data {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ u16 unk_08;
     /* 0x0A */ u8 pad_0A[0x2];
-    /* 0x0C */ void *unk_0C;
+    /* 0x0C */ u8 *unk_0C;
 };
 
 struct Entity72Data {
@@ -504,11 +537,11 @@ struct Entity73Data {
 };
 
 struct Entity74Data {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x08 */ u8 *unk_08;
+    /* 0x0C */ u8 *unk_0C;
 };
 
 struct Entity77Data {
@@ -525,17 +558,41 @@ struct Entity78Data {
     /* 0x0C */ s32 unk_0C;
 };
 
+struct Entity7AData {
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity7BData {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
 struct Entity7CData {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ s8 unk_04;
+    /* 0x05 */ u8 pad_05[0x2];
+    /* 0x07 */ s8 unk_07;
+    /* 0x08 */ u8 pad_08[0xC];
+    /* 0x14 */ u16 unk_14;
+    /* 0x16 */ u8 pad_16[0x12];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ u8 pad_30[0x10];
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ s32 unk_44;
 };
 
 struct Entity7DData {
     /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ s16 unk_0A;
+    /* 0x04 */ u8 *unk_04;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ u16 unk_0A;
 };
 
 struct Entity7FData {
@@ -562,13 +619,16 @@ struct Entity85Data {
 };
 
 struct Entity86Data {
-    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity87Data {
     /* 0x00 */ u8 pad_00[0x8];
     /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
 };
 
 struct Entity88Data {
@@ -580,6 +640,13 @@ struct Entity8BData {
     /* 0x00 */ u8 *unk_00;
     /* 0x04 */ void *unk_04;
     /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+};
+
+struct Entity8CData {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ u8 *unk_08;
     /* 0x0C */ s32 unk_0C;
 };
 
@@ -607,7 +674,9 @@ struct EntityA1Data {
 };
 
 struct EntityA3Data {
-    /* 0x00 */ u8 pad_00[0x8];
+    /* 0x00 */ u8 pad_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ u8 pad_04[0x4];
     /* 0x08 */ u8 *unk_08;
 };
 
@@ -635,20 +704,24 @@ struct G_02031440 {
 };
 
 struct G_020316C0 {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ u8 pad_00[0x2];
+    /* 0x02 */ u16 unk_02;
     /* 0x04 */ u8 unk_04;
     /* 0x05 */ u8 pad_05[0x2];
     /* 0x07 */ u8 unk_07;
-    /* 0x08 */ u16 unk_08;
+    /* 0x08 */ s8 unk_08;
+    /* 0x09 */ u8 pad_09[0x1];
     /* 0x0A */ u16 unk_0A;
     /* 0x0C */ u16 unk_0C;
     /* 0x0E */ u16 unk_0E;
     /* 0x10 */ u16 unk_10;
     /* 0x12 */ u16 unk_12;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u8 pad_1A[0x2];
+    /* 0x14 */ s8 unk_14;
+    /* 0x15 */ u8 pad_15[0x1];
+    /* 0x16 */ s8 unk_16;
+    /* 0x17 */ u8 pad_17[0x1];
+    /* 0x18 */ s16 unk_18;
+    /* 0x1A */ u16 unk_1A;
     /* 0x1C */ u16 unk_1C;
     /* 0x1E */ u16 unk_1E;
     /* 0x20 */ u8 pad_20[0x4];
@@ -703,15 +776,16 @@ struct G_03003670 {
     /* 0xC0 */ void *unk_C0;
     /* 0xC4 */ u8 pad_C4[0x4];
     /* 0xC8 */ u8 *unk_C8;
-    /* 0xCC */ s8 unk_CC;
-    /* 0xCD */ s8 unk_CD;
-    /* 0xCE */ u8 pad_CE[0x2];
-    /* 0xD0 */ s8 unk_D0;
-    /* 0xD1 */ s8 unk_D1;
-    /* 0xD2 */ s8 unk_D2;
+    /* 0xCC */ u8 unk_CC;
+    /* 0xCD */ u8 unk_CD;
+    /* 0xCE */ u8 unk_CE;
+    /* 0xCF */ u8 pad_CF[0x1];
+    /* 0xD0 */ u8 unk_D0;
+    /* 0xD1 */ u8 unk_D1;
+    /* 0xD2 */ u8 unk_D2;
     /* 0xD3 */ u8 unk_D3;
     /* 0xD4 */ u8 unk_D4;
-    /* 0xD5 */ u8 pad_D5[0x1];
+    /* 0xD5 */ u8 unk_D5;
     /* 0xD6 */ s8 unk_D6;
     /* 0xD7 */ s8 unk_D7;
     /* 0xD8 */ s16 unk_D8;
@@ -723,12 +797,13 @@ struct G_03003670 {
     /* 0xF5 */ s8 unk_F5;
     /* 0xF6 */ u8 pad_F6[0x3];
     /* 0xF9 */ s8 unk_F9;
-    /* 0xFA */ u8 unk_FA;
+    /* 0xFA */ s8 unk_FA;
     /* 0xFB */ u8 unk_FB;
-    /* 0xFC */ u8 pad_FC[0x7];
+    /* 0xFC */ u16 unk_FC;
+    /* 0xFE */ u8 pad_FE[0x5];
     /* 0x103 */ u8 unk_103;
     /* 0x104 */ u8 unk_104;
-    /* 0x105 */ s8 unk_105;
+    /* 0x105 */ u8 unk_105;
     /* 0x106 */ s8 unk_106;
     /* 0x107 */ s8 unk_107;
     /* 0x108 */ u32 unk_108;
@@ -752,7 +827,8 @@ struct G_03003670 {
     /* 0x15C */ u8 pad_15C[0x4];
     /* 0x160 */ s32 unk_160;
     /* 0x164 */ s32 unk_164;
-    /* 0x168 */ u8 pad_168[0x3];
+    /* 0x168 */ u8 pad_168[0x2];
+    /* 0x16A */ u8 unk_16A;
     /* 0x16B */ u8 unk_16B;
     /* 0x16C */ s32 unk_16C;
     /* 0x170 */ u8 pad_170[0x18];
@@ -785,11 +861,12 @@ struct G_03005F60 {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk_01;
     /* 0x02 */ s8 unk_02;
-    /* 0x03 */ u8 pad_03[0x2];
+    /* 0x03 */ s8 unk_03;
+    /* 0x04 */ u8 pad_04[0x1];
     /* 0x05 */ s8 unk_05;
     /* 0x06 */ u8 pad_06[0x4];
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u16 unk_0C;
+    /* 0x0A */ volatile u16 unk_0A;
+    /* 0x0C */ volatile u16 unk_0C;
     /* 0x0E */ u8 pad_0E[0x2];
     /* 0x10 */ s16 unk_10;
     /* 0x12 */ s16 unk_12;
@@ -844,12 +921,271 @@ struct S11EA0_011EA0 { s16 t; u16 f; u16 g; u8 a:4; u8 b:4; };
 struct F6_02F6BC { u8 a[180]; s16 *pc; u8 b[48]; s32 n; void *l[4]; };
 struct V2_02FE3C { s32 x, y; };
 struct FE_02FE3C { struct V2_02FE3C a; u16 p; u16 f; s16 d, e; s32 g; s32 h; };
+typedef struct { s32 x, y; u8 p8[0xB8]; s16 fC0; u8 pC2[0x10]; s8 fD2; u8 pD3[3]; u8 fD6, fD7; u8 pD8[5]; u8 fDD, fDE; } Bg_0329B8;
+typedef struct { s32 x, y; u8 p[0xC8]; s16 fD0; } Loc_0330B0;
+typedef struct { u8 p0[0x198]; s32 f198; u8 p19C[8]; u16 f1A4, f1A6; } Bg_03359C;
+typedef struct { u8 p0[0x310]; s16 f310, f312, f314, f316, f318, f31A, f31C, f31E; s32 f320; } Rm_033C3C;
+typedef struct { u8 p0[0xFC]; s32 fFC; u8 p100[0x210]; u16 f310, f312, f314, f316, f318, f31A; } Rm_033DF4;
+typedef struct { volatile u16 f0, f2, f4; } Ky_033DF4;
+typedef struct { u8 p0[4]; s32 f4; s16 f8; } An0_0344E8;
+typedef struct { u8 p0[6]; s16 f6; u8 p8[4]; s32 fC; } Hd_0344E8;
+typedef struct { Hd_0344E8 *f0; u8 *f4; u8 *f8; s8 fC, fD, fE, fF, f10; u8 p11[3]; u16 f14; } Spr_0344E8;
+typedef struct { u8 p0[8]; u8 f8; u8 p9[7]; } Pa_034B2C;
+typedef struct { u8 p0[3]; s8 f3; s32 f4; } Fr_034B2C;
+typedef struct { u8 *f0; u8 p4[4]; Fr_034B2C *f8; u8 pC[10]; u8 f16, f17; } Spr_034B2C;
+typedef struct { u8 p0[2]; s16 f2; } An_034D20;
+typedef struct { u8 p0[2]; s8 f2; } Fr_034D20;
+typedef struct { u8 p0[4]; An_034D20 *f4; Fr_034D20 *f8; s8 fC, fD; u8 pE[6]; u16 f14; } Spr_034D20;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_0362F4;
+typedef struct Ent_0362F4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0362F4 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0362F4;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0362F4;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0362F4;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0362F4 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_0362F4 *pl; u8 p138[8]; Key_0362F4 k[4]; u8 p160[0x36]; u8 f196; } Game_0362F4;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_036404;
+typedef struct Ent_036404 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_036404 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_036404;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_036404;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_036404;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_036404 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_036404 *pl; u8 p138[8]; Key_036404 k[4]; u8 p160[0x36]; u8 f196; } Game_036404;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_0364FC;
+typedef struct Ent_0364FC { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0364FC *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0364FC;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0364FC;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0364FC;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0364FC *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_0364FC *pl; u8 p138[8]; Key_0364FC k[4]; u8 p160[0x36]; u8 f196; } Game_0364FC;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_036574;
+typedef struct Ent_036574 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_036574 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_036574;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_036574;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_036574;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_036574 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_036574 *pl; u8 p138[8]; Key_036574 k[4]; u8 p160[0x36]; u8 f196; } Game_036574;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_036640;
+typedef struct Ent_036640 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_036640 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_036640;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_036640;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_036640;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_036640 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_036640 *pl; u8 p138[8]; Key_036640 k[4]; u8 p160[0x36]; u8 f196; } Game_036640;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_03673C;
+typedef struct Ent_03673C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03673C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03673C;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_03673C;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03673C;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03673C *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[4]; u8 f104; u8 p105[0x19]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03673C *pl; u8 p138[8]; Key_03673C k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03673C;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_036808;
+typedef struct Ent_036808 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_036808 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_036808;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_036808;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_036808;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_036808 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[4]; u8 f104; u8 p105[0x19]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_036808 *pl; u8 p138[8]; Key_036808 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_036808;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_0368D4;
+typedef struct Ent_0368D4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0368D4 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0368D4;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_0368D4;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0368D4;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0368D4 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[4]; u8 f104; u8 p105[0x19]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_0368D4 *pl; u8 p138[8]; Key_0368D4 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_0368D4;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03727C;
+typedef struct Ent_03727C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03727C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03727C;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03727C;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03727C;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03727C *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03727C *pl; u8 p138[8]; Key_03727C k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03727C;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_0373F0;
+typedef struct Ent_0373F0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0373F0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0373F0;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0373F0;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0373F0;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0373F0 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_0373F0 *pl; u8 p138[8]; Key_0373F0 k[4]; u8 p160[0x36]; u8 f196; } Game_0373F0;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_0374AC;
+typedef struct Ent_0374AC { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0374AC *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0374AC;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_037B00;
+typedef struct Ent_037B00 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_037B00 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_037B00;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_038008;
+typedef struct Ent_038008 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_038008 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_038008;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_038008;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_038008;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_038008 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[4]; u8 f104; u8 p105[0x19]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_038008 *pl; u8 p138[8]; Key_038008 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_038008;
+typedef struct { s32 x, y, z; } V3_038008;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_038148;
+typedef struct Ent_038148 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_038148 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_038148;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_0385E4;
+typedef struct Ent_0385E4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0385E4 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0385E4;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0385E4;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0385E4;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0385E4 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x22]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_0385E4 *pl; u8 p138[8]; Key_0385E4 k[4]; u8 p160[0x36]; u8 f196; } Game_0385E4;
+typedef struct { s32 x, y, z; } V3_0385E4;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_0387B4;
+typedef struct Ent_0387B4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0387B4 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0387B4;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_0387B4;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0387B4;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0387B4 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[4]; u8 f104; u8 p105[0x19]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_0387B4 *pl; u8 p138[8]; Key_0387B4 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_0387B4;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_039050;
+typedef struct Ent_039050 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039050 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039050;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_039050;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_039050;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039050 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_039050 *pl; u8 p138[8]; Key_039050 k[4]; u8 p160[0x36]; u8 f196; } Game_039050;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_039524;
+typedef struct Ent_039524 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039524 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039524;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_039524;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_039524;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039524 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_039524 *pl; u8 p138[8]; Key_039524 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_039524;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_039944;
+typedef struct Ent_039944 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039944 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039944;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_039B18;
+typedef struct Ent_039B18 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039B18 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039B18;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_039B18;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_039B18;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039B18 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_039B18 *pl; u8 p138[8]; Key_039B18 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_039B18;
+typedef struct { u8 p0[2]; s8 f2; u8 p3[0x1B]; s16 f1E; } Rc_039B18;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03ABC0;
+typedef struct Ent_03ABC0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03ABC0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03ABC0;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_03ABC0;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03ABC0;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03ABC0 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03ABC0 *pl; u8 p138[8]; Key_03ABC0 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03ABC0;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03ACD0;
+typedef struct Ent_03ACD0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03ACD0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03ACD0;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03AD98;
+typedef struct Ent_03AD98 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03AD98 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03AD98;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_03AD98;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03AD98;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03AD98 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03AD98 *pl; u8 p138[8]; Key_03AD98 k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03AD98;
+typedef struct { u8 p0[10]; volatile u16 fA; } Sy_03AD98;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03B65C;
+typedef struct Ent_03B65C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03B65C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03B65C;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_03B65C;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03B65C;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03B65C *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03B65C *pl; u8 p138[8]; Key_03B65C k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03B65C;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03C1B8;
+typedef struct Ent_03C1B8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03C1B8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03C1B8;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03C1B8;
+typedef struct { u16 f0; s16 f2, f4, f6; u8 f8, f9, fA, fB; u8 pC[4]; } MapObj_03C1B8;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03C1B8;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03C1B8 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03C1B8 *pl; u8 p138[8]; Key_03C1B8 k[3]; s32 f158; u8 p15C[0x3A]; u8 f196; } Game_03C1B8;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_03C330;
+typedef struct Ent_03C330 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03C330 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03C330;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03C330;
+typedef struct { u16 f0; s16 f2, f4, f6, f8; u8 fA, fB; u8 pC[4]; } MapObj_03C330;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03C330;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03C330 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_03C330 *pl; u8 p138[8]; Key_03C330 k[4]; u8 p160[0x36]; u8 f196; } Game_03C330;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03C5E4;
+typedef struct Ent_03C5E4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03C5E4 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03C5E4;
+typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03C5E4;
+typedef struct { u16 f0; s16 f2, f4, f6; u8 f8, f9, fA, fB; u8 pC[4]; } MapObj_03C5E4;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03C5E4;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03C5E4 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x22]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03C5E4 *pl; u8 p138[8]; Key_03C5E4 k[4]; u8 p160[0x36]; u8 f196; } Game_03C5E4;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03C834;
+typedef struct Ent_03C834 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03C834 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03C834;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03C8FC;
+typedef struct Ent_03C8FC { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03C8FC *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03C8FC;
+typedef struct { s32 x, y, z; } V3_03C8FC;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03CB30;
+typedef struct Ent_03CB30 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03CB30 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03CB30;
+typedef struct { s32 x, y, z; } V3_03CB30;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_03CCB0;
+typedef struct Ent_03CCB0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03CCB0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03CCB0;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_03CD28;
+typedef struct Ent_03CD28 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03CD28 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03CD28;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_03D06C;
+typedef struct Ent_03D06C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D06C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D06C;
+typedef struct { s32 x, y, z; } V3_03D06C;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; } St_03D23C;
+typedef struct Ent_03D23C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D23C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D23C;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_03D23C;
+typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03D23C;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03D23C *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03D23C *pl; u8 p138[8]; Key_03D23C k[3]; s32 f158; u8 p15C[0x10]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_03D23C;
+typedef struct { s32 x, y, z; } V3_03D23C;
+typedef struct { u8 p0[0x20]; s32 f20, f24; } St2_03D23C;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; u8 p28[4]; s32 flags; } St_03D548;
+typedef struct Ent_03D548 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D548 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D548;
+typedef struct { s32 x, y, z; } V3_03D548;
+typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_03D690;
+typedef struct Ent_03D690 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D690 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D690;
+typedef struct { s32 x, y, z; } V3_03D690;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03D768;
+typedef struct Ent_03D768 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D768 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D768;
+typedef struct { s32 x, y, z; } V3_03D768;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03D944;
+typedef struct Ent_03D944 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03D944 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03D944;
+typedef struct { s32 x, y, z; } V3_03D944;
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03DE74;
+typedef struct Ent_03DE74 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03DE74 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03DE74;
+typedef struct { s16 a[6]; } Sl_03DE74;
+typedef struct { u8 p0[0x38]; s32 f38; u8 p3C[4]; Sl_03DE74 s[2]; } Eq_03DE74;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04AA60;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04AA60 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04AA60;
 struct E_04B11C { u8 f[2]; u8 st; u8 g[0x41]; s32 n; };
 struct E_04B158 { u8 f[2]; u8 st; u8 g[0x41]; s32 n; };
 struct E_04B2C4 { u8 f[2]; u8 st; u8 g[0x41]; s32 n; };
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04B5B4;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04B5B4 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04B5B4;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C420;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; s8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C420 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C420;
+typedef struct { u8 a[252]; u16 mask; u8 b[66]; struct { volatile u16 a, b, c, d; } k[4]; } GG_04C420;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C6B0;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C6B0 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C6B0;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C728;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C728 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C728;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C7A0;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C7A0 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C7A0;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C818;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C818 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C818;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C890;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C890 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C890;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04C9E8;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04C9E8 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04C9E8;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04CBC4;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; s8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04CBC4 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04CBC4;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04CC9C;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04CC9C *s; void (*cb)(); s32 f40; s32 d[4]; } E_04CC9C;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04CDCC;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04CDCC *s; void (*cb)(); s32 f40; s32 d[4]; } E_04CDCC;
+typedef struct { s32 x, y, z; } V3_04CDCC;
 struct E_04D328 { u8 f[3]; u8 st; u8 g[0x40]; s32 n, o, p; };
 struct E_04D3CC { u8 f[3]; u8 st; u8 g[0x40]; s32 n; };
 struct E_04D4F0 { u8 f[3]; u8 st; u8 g[0x40]; s32 n, o, p; };
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04DC98;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; s8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04DC98 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04DC98;
+typedef struct { s32 x, y, z; } V3_04DC98;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04DD50;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04DD50 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04DD50;
+typedef struct { s32 x, y, z; } V3_04DD50;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04DDDC;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04DDDC *s; void (*cb)(); s32 f40; s32 d[4]; } E_04DDDC;
+typedef struct { s32 x, y, z; } V3_04DDDC;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04E124;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; s8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04E124 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04E124;
+typedef struct { s32 x, y, z; } V3_04E124;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_04E1C8;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_04E1C8 *s; void (*cb)(); s32 f40; s32 d[4]; } E_04E1C8;
+typedef struct { s32 x, y, z; } V3_04E1C8;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_050D8C;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_050D8C *s; void (*cb)(); s32 f40; s32 d[4]; } E_050D8C;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_050E04;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_050E04 *s; void (*cb)(); s32 f40; s32 d[4]; } E_050E04;
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_051058;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_051058 *s; void (*cb)(); s32 f40; s32 d[4]; } E_051058;
+typedef struct { s32 x, y, z; } V3_05113C;
+typedef struct { s32 a, b; u8 *p; s32 c; s16 w, h; } MS_05113C;
 struct T_052684 { u8 a[72]; };
+typedef struct { s32 x, y, z; } V3_0532FC;
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_056594;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; u16 xC; u16 xE; s16 x10; u16 x12; T_056594 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E[8]; s16 x43E; } G_056594;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; } P_056594;
+typedef struct { u16 u[5]; u16 cur; u16 n; u16 pad; u16 a[10]; u16 cur2; u16 n2; u16 b[10]; u16 c[2]; } ST_056594;
+typedef struct { u16 cur; u16 dn; u16 d[30]; u16 n; u16 g; u16 ids[32]; u8 q[32]; u8 e[8]; ST_056594 t[3]; u16 x364; u16 x366; } SV_056594;
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_057A3C;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; u16 xC; u16 xE; s16 x10; u16 x12; T_057A3C t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286[5]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E[8]; s16 x43E; } G_057A3C;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; } P_057A3C;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_057A3C;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_057A3C;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_057A3C;
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_057B4C;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; u16 xC; u16 xE; s16 x10; u16 x12; T_057B4C t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286[5]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E[8]; s16 x43E; } G_057B4C;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; } P_057B4C;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_057B4C;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_057B4C;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_057B4C;
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_0609EC;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; u16 xC; u16 xE; s16 x10; u16 x12; T_0609EC t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286[5]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; } G_0609EC;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; } P_0609EC;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_0609EC;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_0609EC;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_0609EC;
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_060A58;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; u16 xC; u16 xE; s16 x10; u16 x12; T_060A58 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286[5]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; } G_060A58;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; } P_060A58;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_060A58;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_060A58;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_060A58;
 
 #endif

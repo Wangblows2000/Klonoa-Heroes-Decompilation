@@ -14,7 +14,52 @@ void sub_0800311C(s32 arg0, u8 *arg1, s32 arg2)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_80", sub_0800314C);
+void *sub_0800314C(u8 *a)
+{
+  s32 f;
+  u8 *p;
+  if (sub_08006ED4(M2C_FIELD(a, s32 *, 0), M2C_FIELD(a, s32 *, 8)) || ((p = (u8 *) sub_08024648(128, 0)) == 0))
+  {
+    return 0;
+  }
+  M2C_FIELD(p, void **, 0x40) = sub_0800311C;
+  sub_08034CB0(M2C_FIELD(p, s32 *, 0x34), 128);
+  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
+  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 2);
+  sub_080410D0(p, 8, 8);
+  M2C_FIELD(p, s32 *, 4) = M2C_FIELD(a, s32 *, 0);
+  M2C_FIELD(p, s32 *, 8) = M2C_FIELD(a, s32 *, 4);
+  M2C_FIELD(p, s32 *, 12) = M2C_FIELD(a, s32 *, 8);
+  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
+  sub_080345E4(M2C_FIELD(p, u8 **, 0x34));
+  f = M2C_FIELD(p, s32 *, 0x30);
+  f &= 0xFF7FFFFF;
+  f |= 0x100000;
+  f |= 0x20000;
+  f |= 0x80000000;
+  M2C_FIELD(p, s32 *, 0x30) = f;
+  if (((sub_08054DF8() % 3) == 0) && (gUnk_020316C0.unk_18 <= 5))
+  {
+    M2C_FIELD(p, s32 *, 0x44) = 120;
+    p[2] = 2;
+    gUnk_020316C0.unk_18++;
+  }
+  else
+  {
+    M2C_FIELD(p, s32 *, 0x44) = 240;
+    {
+      s32 k = 1;
+      p[2] = k;
+      M2C_FIELD(M2C_FIELD(p, u8 **, 0x38), s16 *, 0) = k;
+    }
+  }
+  M2C_FIELD(p, s32 *, 80) = 600;
+  if (sub_08025044())
+  {
+    sub_08024164(p, 120);
+  }
+  return p;
+}
 
 void Entity80_State1(struct Entity *self)
 {
@@ -205,7 +250,7 @@ void Entity80_State11(struct Entity *self)
     {
       self->velX = (self->velY = (self->velZ = 0));
       ((u8 *) self)[2] = 12;
-      gUnk_020316C0.unk_18--;
+      M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 0x18)--;
       ENTITY_DATA(self, Entity80Data)->unk_00 = 120;
       M2C_FIELD(self, u32 *, 0x30) |= 0x100000;
       M2C_FIELD(self, u32 *, 0x30) |= 0x20000;

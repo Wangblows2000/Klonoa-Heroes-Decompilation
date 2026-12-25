@@ -32,4 +32,30 @@ void *sub_0800A444(struct Entity *self)
   return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_6e", Entity6E_Update);
+void Entity6E_Update(struct Entity *a)
+{
+  u8 *g = (u8 *) (&gUnk_020316C0);
+  u8 *h = sub_08006538(gUnk_08267940, 0);
+  if (ENTITY_DATA(a, Entity6EData)->unk_0C != (-1))
+  {
+    ENTITY_DATA(a, Entity6EData)->unk_0C = sub_080078CC(h, 0xC000, ENTITY_DATA(a, Entity6EData)->unk_0C, 0x400);
+    if (ENTITY_DATA(a, Entity6EData)->unk_0C == (-1))
+    {
+      sub_080550D8(0x4000000, sub_080550FC(0x4000000) | 0x400);
+    }
+  }
+  sub_08007954(h, 10, 0);
+  M2C_FIELD(g, s32 *, 4) = (M2C_FIELD(g, s32 *, 4) + 1) & 3;
+  if (ENTITY_DATA(a, Entity6EData)->unk_08)
+  {
+    sub_0800A7D0();
+    sub_08052FE0(a);
+  }
+  else
+  {
+    if (M2C_FIELD(ENTITY_DATA(a, Entity6EData)->unk_04, u8 *, 0x4B) == 3)
+    {
+      ENTITY_DATA(a, Entity6EData)->unk_08 = 1;
+    }
+  }
+}

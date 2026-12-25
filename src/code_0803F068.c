@@ -1,6 +1,27 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/code_0803F068", sub_0803F068);
+struct E31_03F068 { s16 a0, a2, a4, a6; u8 p8[12]; s16 a14, a16, a18; u8 p1a[0x22]; s32 a3c; u8 p40[0x28]; s16 a68; u8 p6a[2]; };
+extern struct E31_03F068 gUnk_03003100_03F068[] __asm__("gUnk_03003100");
+
+void sub_0803F068(void)
+{
+  s32 old = sub_08058DAC();
+  s32 i;
+  for (i = 0; i <= 2; i++)
+  {
+    sub_08058DA0(i);
+    gUnk_03003100_03F068[i].a14 = sub_08058E1C(i);
+    gUnk_03003100_03F068[i].a0 = (gUnk_03003100_03F068[i].a2 = sub_08059E30());
+    gUnk_03003100_03F068[i].a4 = 0;
+    gUnk_03003100_03F068[i].a6 = sub_0803FB80(i, gUnk_03003100_03F068[i].a14);
+    gUnk_03003100_03F068[i].a18 = sub_0803FE2C(gUnk_03003100_03F068[i].a14, i);
+    gUnk_03003100_03F068[i].a16 = 0;
+    gUnk_03003100_03F068[i].a68 = 0;
+    gUnk_03003100_03F068[i].a3c = 0;
+  }
+
+  sub_08058DA0(old);
+}
 
 void sub_0803F0E8(void)
 {
@@ -461,4 +482,48 @@ s32 sub_0803F894(void)
   return M2C_FIELD(M2C_FIELD(M2C_FIELD(gUnk_03003670.unk_134, void **, 0x38), void **, 0x20), s16 *, 4) - 0xC8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803F068", sub_0803F8B0);
+s32 sub_0803F8B0(u8 *arg0, s32 arg1)
+{
+  u8 *s;
+  s32 h;
+  s32 n;
+  if (M2C_FIELD(arg0, s32 *, 0x30) & 0x4000000)
+  {
+    s = M2C_FIELD(M2C_FIELD(gUnk_03003670.unk_134, u8 **, 0x38), u8 **, 0x20);
+  }
+  else
+  {
+    if (M2C_FIELD(arg0, s32 *, 0x30) & 0x8000000)
+    {
+      s = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), u8 **, 0x20);
+    }
+    else
+    {
+      return 0;
+    }
+  }
+  if ((!sub_08053424(s[0x11], 1)) && (!sub_08053424(s[0x11], 2)))
+  {
+    return 0;
+  }
+  h = M2C_FIELD(s, s16 *, 4);
+  n = h + arg1;
+  if ((n >= 200) && (h < 200))
+  {
+    sub_08039178(6);
+    sub_0803823C(120, 5, -2);
+    sub_0803DB80(gUnk_03003670.unk_158, 15);
+    sub_08040F70((s[0x11] << 4) + 18);
+    sub_08038C3C();
+    m4aSongNumStart(0x254);
+  }
+  if (n > M2C_FIELD(s, s16 *, 6))
+  {
+    M2C_FIELD(s, s16 *, 4) = M2C_FIELD(s, s16 *, 6);
+  }
+  else
+  {
+    M2C_FIELD(s, s16 *, 4) = n;
+  }
+  return n;
+}

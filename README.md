@@ -7,15 +7,15 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-25 15:03:12Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-25 15:19:37Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
-| Entities | `█████████░░░░░░░░░░░` 48.99% | 61,024 / 124,560 | 915 / 1,167 | 252 |
-| Engine | `██████░░░░░░░░░░░░░░` 31.03% | 89,188 / 287,340 | 1,799 / 2,420 | 621 |
+| Entities | `████████████████░░░░` 82.62% | 102,912 / 124,560 | 1,095 / 1,167 | 72 |
+| Engine | `█████████░░░░░░░░░░░` 49.55% | 142,388 / 287,340 | 2,096 / 2,420 | 324 |
 | SDK (sound, EEPROM, BIOS, startup) | `████████████████████` 100.00% | 10,268 / 10,268 | 158 / 158 | 0 |
 | C runtime (libgcc, libc) | `████████████████████` 100.00% | 3,660 / 3,660 | 108 / 108 | 0 |
-| **Total** | `███████░░░░░░░░░░░░░` 38.54% | 164,140 / 425,828 | 2,980 / 3,853 | 873 |
+| **Total** | `████████████░░░░░░░░` 60.87% | 259,228 / 425,828 | 3,457 / 3,853 | 396 |
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**
@@ -35,6 +35,8 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 3. Run `make -j4`. It builds the ROM and checks its SHA-1.
 4. Run `make report` for matching statistics (also written to `docs/progress.md` and the table above).
 
+5. Optional: `make extract` writes graphics, animations, maps, text, tables and sound to `assets/` (needs Pillow). `make check-assets` parses every asset container, rebuilds it and compares it with the ROM. Formats: [docs/formats.md](docs/formats.md).
+
 ## Layout
 
 | Path | Contents |
@@ -44,6 +46,7 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 | `asm/nonmatchings/` | Functions with no matching C yet, spliced in with `INCLUDE_ASM` |
 | `data/` | Read-only and initialised data with symbols |
 | `include/` | Types, prototypes and variables |
+| `tools/assets/` | Asset extraction and round-trip check |
 | `docs/` | Progress and technical notes |
 
 Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet.

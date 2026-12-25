@@ -1,0 +1,4618 @@
+[
+ {
+  "name": "fill_08252CC8",
+  "start": "0x252CC8",
+  "end": "0x259E00",
+  "type": "fill",
+  "fill_byte": 0
+ },
+ {
+  "name": "gCharacterGrowthTable",
+  "start": "0x259E00",
+  "end": "0x25A2A0",
+  "type": "table",
+  "evidence": "HG header; read by sub_0803FE2C (experience) and sub_0803FE5C (stats)",
+  "symbols": [
+   {
+    "existing": "gUnk_08259E00",
+    "expression": "gCharacterGrowthTable"
+   }
+  ]
+ },
+ {
+  "name": "fill_0825A2A0",
+  "start": "0x25A2A0",
+  "end": "0x25A2B0",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gEnemyStatTable",
+  "start": "0x25A2B0",
+  "end": "0x25C840",
+  "type": "table",
+  "evidence": "TD header, 200 * 0x30; read by sub_0804E2B4, sub_0804E308 (HP to entity stats)",
+  "symbols": [
+   {
+    "existing": "gUnk_0825A2B0",
+    "expression": "gEnemyStatTable"
+   },
+   {
+    "existing": "gUnk_0825C810",
+    "expression": "gEnemyStatTable + 0x2560"
+   }
+  ]
+ },
+ {
+  "name": "fill_0825C840",
+  "start": "0x25C840",
+  "end": "0x25C880",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gItemsPack",
+  "start": "0x25C880",
+  "end": "0x267940",
+  "type": "pack_offsets",
+  "evidence": "offset archive; item names decode with the font table",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x25C880",
+    "end": "0x25C89C",
+    "type": "archive_header"
+   },
+   {
+    "name": "0_weapons",
+    "start": "0x25C89C",
+    "end": "0x25FF78",
+    "type": "items"
+   },
+   {
+    "name": "1_armor",
+    "start": "0x25FF78",
+    "end": "0x2617DC",
+    "type": "items"
+   },
+   {
+    "name": "2_accessories",
+    "start": "0x2617DC",
+    "end": "0x2667E0",
+    "type": "items"
+   },
+   {
+    "name": "3_consumables",
+    "start": "0x2667E0",
+    "end": "0x266B10",
+    "type": "items"
+   },
+   {
+    "name": "4_key_items",
+    "start": "0x266B10",
+    "end": "0x267084",
+    "type": "items"
+   },
+   {
+    "name": "5_item_lists",
+    "start": "0x267084",
+    "end": "0x267940",
+    "type": "archive_offsets"
+   }
+  ],
+  "symbols": [
+   {
+    "existing": "gUnk_0825C880",
+    "expression": "gItemsPack",
+    "meaning": "file count"
+   },
+   {
+    "existing": "gUnk_0825C884",
+    "expression": "gItemsPack + 0x4",
+    "meaning": "offset of file 0"
+   },
+   {
+    "existing": "gUnk_0825C888",
+    "expression": "gItemsPack + 0x8",
+    "meaning": "offset of file 1"
+   },
+   {
+    "existing": "gUnk_0825C88C",
+    "expression": "gItemsPack + 0xC",
+    "meaning": "offset of file 2"
+   },
+   {
+    "existing": "gUnk_0825C890",
+    "expression": "gItemsPack + 0x10",
+    "meaning": "offset of file 3"
+   },
+   {
+    "existing": "gUnk_0825C894",
+    "expression": "gItemsPack + 0x14",
+    "meaning": "offset of file 4"
+   },
+   {
+    "existing": "gUnk_0825C898",
+    "expression": "gItemsPack + 0x18",
+    "meaning": "offset of file 5"
+   },
+   {
+    "existing": "gUnk_0825C8B0",
+    "expression": "gItemsPack + 0x30"
+   }
+  ]
+ },
+ {
+  "name": "gMenuPack",
+  "start": "0x267940",
+  "end": "0x28FD00",
+  "type": "pack_PF",
+  "evidence": "Pf archive with bestiary, tutorials, cutscene viewer",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x267940",
+    "end": "0x2679A4",
+    "type": "archive_header"
+   },
+   {
+    "name": "0",
+    "start": "0x2679A4",
+    "end": "0x2686C4",
+    "type": "graphics"
+   },
+   {
+    "name": "1",
+    "start": "0x2686C4",
+    "end": "0x271008",
+    "type": "archive_PF"
+   },
+   {
+    "name": "2",
+    "start": "0x271008",
+    "end": "0x2735B4",
+    "type": "archive_PF"
+   },
+   {
+    "name": "3_bestiary_ui",
+    "start": "0x2735B4",
+    "end": "0x2745D8",
+    "type": "archive_PF"
+   },
+   {
+    "name": "4_bestiary",
+    "start": "0x2745D8",
+    "end": "0x28A4D0",
+    "type": "archive_PF",
+    "compressed": true
+   },
+   {
+    "name": "5",
+    "start": "0x28A4D0",
+    "end": "0x28A508",
+    "type": "text"
+   },
+   {
+    "name": "6",
+    "start": "0x28A508",
+    "end": "0x28A5C8",
+    "type": "graphics"
+   },
+   {
+    "name": "7",
+    "start": "0x28A5C8",
+    "end": "0x28B020",
+    "type": "graphics",
+    "compressed": true
+   },
+   {
+    "name": "8_tutorials",
+    "start": "0x28B020",
+    "end": "0x28DA48",
+    "type": "archive_PF"
+   },
+   {
+    "name": "9_mamett_house",
+    "start": "0x28DA48",
+    "end": "0x28E440",
+    "type": "archive_PF",
+    "compressed": true
+   },
+   {
+    "name": "10_momett_house",
+    "start": "0x28E440",
+    "end": "0x28EED0",
+    "type": "archive_PF",
+    "compressed": true
+   },
+   {
+    "name": "11_cutscene_viewer",
+    "start": "0x28EED0",
+    "end": "0x28FD00",
+    "type": "archive_PF",
+    "compressed": true
+   }
+  ],
+  "symbols": [
+   {
+    "existing": "gUnk_08267940",
+    "expression": "gMenuPack"
+   }
+  ]
+ },
+ {
+  "name": "fill_0828FD00",
+  "start": "0x28FD00",
+  "end": "0x28FD20",
+  "type": "padding",
+  "fill_byte": 0,
+  "symbols": [
+   {
+    "existing": "gUnk_0828FD14",
+    "expression": "fill_0828FD00 + 0x14"
+   }
+  ]
+ },
+ {
+  "name": "gUIPack",
+  "start": "0x28FD20",
+  "end": "0x2F9864",
+  "type": "pack_offsets",
+  "evidence": "offset archive with fonts, icons, shop and save windows",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x28FD20",
+    "end": "0x28FE5C",
+    "type": "archive_header"
+   },
+   {
+    "name": "0",
+    "start": "0x28FE5C",
+    "end": "0x29114C",
+    "type": "graphics"
+   },
+   {
+    "name": "1",
+    "start": "0x29114C",
+    "end": "0x29201C",
+    "type": "graphics"
+   },
+   {
+    "name": "2",
+    "start": "0x29201C",
+    "end": "0x292C2C",
+    "type": "graphics"
+   },
+   {
+    "name": "3",
+    "start": "0x292C2C",
+    "end": "0x2936FC",
+    "type": "graphics"
+   },
+   {
+    "name": "4",
+    "start": "0x2936FC",
+    "end": "0x29450C",
+    "type": "graphics"
+   },
+   {
+    "name": "5",
+    "start": "0x29450C",
+    "end": "0x2948EC",
+    "type": "graphics"
+   },
+   {
+    "name": "6",
+    "start": "0x2948EC",
+    "end": "0x294CCC",
+    "type": "graphics"
+   },
+   {
+    "name": "7",
+    "start": "0x294CCC",
+    "end": "0x2950AC",
+    "type": "graphics"
+   },
+   {
+    "name": "8",
+    "start": "0x2950AC",
+    "end": "0x29548C",
+    "type": "graphics"
+   },
+   {
+    "name": "9",
+    "start": "0x29548C",
+    "end": "0x29586C",
+    "type": "graphics"
+   },
+   {
+    "name": "10",
+    "start": "0x29586C",
+    "end": "0x295C4C",
+    "type": "graphics"
+   },
+   {
+    "name": "11",
+    "start": "0x295C4C",
+    "end": "0x29602C",
+    "type": "graphics"
+   },
+   {
+    "name": "12",
+    "start": "0x29602C",
+    "end": "0x29640C",
+    "type": "graphics"
+   },
+   {
+    "name": "13",
+    "start": "0x29640C",
+    "end": "0x2964EC",
+    "type": "graphics"
+   },
+   {
+    "name": "14",
+    "start": "0x2964EC",
+    "end": "0x29666C",
+    "type": "graphics"
+   },
+   {
+    "name": "15_font_0",
+    "start": "0x29666C",
+    "end": "0x29C72C",
+    "type": "graphics"
+   },
+   {
+    "name": "16_font_1",
+    "start": "0x29C72C",
+    "end": "0x29E7EC",
+    "type": "graphics"
+   },
+   {
+    "name": "17_font_2",
+    "start": "0x29E7EC",
+    "end": "0x2A482C",
+    "type": "graphics"
+   },
+   {
+    "name": "18_character_art",
+    "start": "0x2A482C",
+    "end": "0x2C7690",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "19_character_names",
+    "start": "0x2C7690",
+    "end": "0x2C8054",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "20",
+    "start": "0x2C8054",
+    "end": "0x2C8414",
+    "type": "graphics"
+   },
+   {
+    "name": "21",
+    "start": "0x2C8414",
+    "end": "0x2C87B4",
+    "type": "graphics"
+   },
+   {
+    "name": "22_digits",
+    "start": "0x2C87B4",
+    "end": "0x2C8BC0",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "23",
+    "start": "0x2C8BC0",
+    "end": "0x2C8DE0",
+    "type": "graphics"
+   },
+   {
+    "name": "24_weapon_art",
+    "start": "0x2C8DE0",
+    "end": "0x2D2960",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "25_armor_art",
+    "start": "0x2D2960",
+    "end": "0x2D4878",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "26_weapon_icons",
+    "start": "0x2D4878",
+    "end": "0x2D5410",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "27_armor_icons",
+    "start": "0x2D5410",
+    "end": "0x2D5678",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "28_accessory_icons",
+    "start": "0x2D5678",
+    "end": "0x2D6FC0",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "29_consumable_icons",
+    "start": "0x2D6FC0",
+    "end": "0x2D7520",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "30_key_item_icons",
+    "start": "0x2D7520",
+    "end": "0x2D7B44",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "31",
+    "start": "0x2D7B44",
+    "end": "0x2D7C04",
+    "type": "graphics"
+   },
+   {
+    "name": "32",
+    "start": "0x2D7C04",
+    "end": "0x2D7DA4",
+    "type": "graphics"
+   },
+   {
+    "name": "33",
+    "start": "0x2D7DA4",
+    "end": "0x2D7EC4",
+    "type": "graphics"
+   },
+   {
+    "name": "34",
+    "start": "0x2D7EC4",
+    "end": "0x2D8064",
+    "type": "graphics"
+   },
+   {
+    "name": "35",
+    "start": "0x2D8064",
+    "end": "0x2D8184",
+    "type": "graphics"
+   },
+   {
+    "name": "36",
+    "start": "0x2D8184",
+    "end": "0x2D82A4",
+    "type": "graphics"
+   },
+   {
+    "name": "37",
+    "start": "0x2D82A4",
+    "end": "0x2D83C4",
+    "type": "graphics"
+   },
+   {
+    "name": "38",
+    "start": "0x2D83C4",
+    "end": "0x2D86A4",
+    "type": "graphics"
+   },
+   {
+    "name": "39",
+    "start": "0x2D86A4",
+    "end": "0x2D8804",
+    "type": "graphics"
+   },
+   {
+    "name": "40",
+    "start": "0x2D8804",
+    "end": "0x2D8964",
+    "type": "graphics"
+   },
+   {
+    "name": "41",
+    "start": "0x2D8964",
+    "end": "0x2D8AC4",
+    "type": "graphics"
+   },
+   {
+    "name": "42",
+    "start": "0x2D8AC4",
+    "end": "0x2D8B28",
+    "type": "text"
+   },
+   {
+    "name": "43",
+    "start": "0x2D8B28",
+    "end": "0x2D8E58",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "44",
+    "start": "0x2D8E58",
+    "end": "0x2D9188",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "45",
+    "start": "0x2D9188",
+    "end": "0x2D94B8",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "46",
+    "start": "0x2D94B8",
+    "end": "0x2D97E8",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "47",
+    "start": "0x2D97E8",
+    "end": "0x2D9B18",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "48",
+    "start": "0x2D9B18",
+    "end": "0x2D9CB8",
+    "type": "graphics"
+   },
+   {
+    "name": "49",
+    "start": "0x2D9CB8",
+    "end": "0x2D9E58",
+    "type": "graphics"
+   },
+   {
+    "name": "50",
+    "start": "0x2D9E58",
+    "end": "0x2D9FF8",
+    "type": "graphics"
+   },
+   {
+    "name": "51",
+    "start": "0x2D9FF8",
+    "end": "0x2DA198",
+    "type": "graphics"
+   },
+   {
+    "name": "52",
+    "start": "0x2DA198",
+    "end": "0x2DA438",
+    "type": "graphics"
+   },
+   {
+    "name": "53",
+    "start": "0x2DA438",
+    "end": "0x2DA6D8",
+    "type": "graphics"
+   },
+   {
+    "name": "54",
+    "start": "0x2DA6D8",
+    "end": "0x2DA978",
+    "type": "graphics"
+   },
+   {
+    "name": "55",
+    "start": "0x2DA978",
+    "end": "0x2DAC18",
+    "type": "graphics"
+   },
+   {
+    "name": "56",
+    "start": "0x2DAC18",
+    "end": "0x2DAEB8",
+    "type": "graphics"
+   },
+   {
+    "name": "57",
+    "start": "0x2DAEB8",
+    "end": "0x2DB158",
+    "type": "graphics"
+   },
+   {
+    "name": "58",
+    "start": "0x2DB158",
+    "end": "0x2DBE78",
+    "type": "graphics"
+   },
+   {
+    "name": "59",
+    "start": "0x2DBE78",
+    "end": "0x2DBF58",
+    "type": "graphics"
+   },
+   {
+    "name": "60",
+    "start": "0x2DBF58",
+    "end": "0x2DC098",
+    "type": "graphics"
+   },
+   {
+    "name": "61",
+    "start": "0x2DC098",
+    "end": "0x2DC178",
+    "type": "graphics"
+   },
+   {
+    "name": "62",
+    "start": "0x2DC178",
+    "end": "0x2DC2B8",
+    "type": "graphics"
+   },
+   {
+    "name": "63",
+    "start": "0x2DC2B8",
+    "end": "0x2DC2C8",
+    "type": "text"
+   },
+   {
+    "name": "64",
+    "start": "0x2DC2C8",
+    "end": "0x2DC2F4",
+    "type": "text"
+   },
+   {
+    "name": "65",
+    "start": "0x2DC2F4",
+    "end": "0x2DC338",
+    "type": "text"
+   },
+   {
+    "name": "66",
+    "start": "0x2DC338",
+    "end": "0x2DC380",
+    "type": "text"
+   },
+   {
+    "name": "67",
+    "start": "0x2DC380",
+    "end": "0x2DC3C4",
+    "type": "text"
+   },
+   {
+    "name": "68",
+    "start": "0x2DC3C4",
+    "end": "0x2DC3E0",
+    "type": "text"
+   },
+   {
+    "name": "69",
+    "start": "0x2DC3E0",
+    "end": "0x2DC424",
+    "type": "text"
+   },
+   {
+    "name": "70",
+    "start": "0x2DC424",
+    "end": "0x2DC448",
+    "type": "text"
+   },
+   {
+    "name": "71",
+    "start": "0x2DC448",
+    "end": "0x2DC45C",
+    "type": "text"
+   },
+   {
+    "name": "72",
+    "start": "0x2DC45C",
+    "end": "0x2DC470",
+    "type": "text"
+   },
+   {
+    "name": "73_level_up",
+    "start": "0x2DC470",
+    "end": "0x2DC800",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "74_hero_medals",
+    "start": "0x2DC800",
+    "end": "0x2DD358",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "75_status_names",
+    "start": "0x2DD358",
+    "end": "0x2DD5A8",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "76",
+    "start": "0x2DD5A8",
+    "end": "0x2F6074",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "77_save_ui",
+    "start": "0x2F6074",
+    "end": "0x2F9864",
+    "type": "archive_offsets"
+   }
+  ],
+  "symbols": [
+   {
+    "existing": "gUnk_0828FD20",
+    "expression": "gUIPack",
+    "meaning": "file count"
+   },
+   {
+    "existing": "gUnk_0828FD24",
+    "expression": "gUIPack + 0x4",
+    "meaning": "offset of file 0"
+   },
+   {
+    "existing": "gUnk_0828FD28",
+    "expression": "gUIPack + 0x8",
+    "meaning": "offset of file 1"
+   },
+   {
+    "existing": "gUnk_0828FD2C",
+    "expression": "gUIPack + 0xC",
+    "meaning": "offset of file 2"
+   },
+   {
+    "existing": "gUnk_0828FD30",
+    "expression": "gUIPack + 0x10",
+    "meaning": "offset of file 3"
+   },
+   {
+    "existing": "gUnk_0828FD34",
+    "expression": "gUIPack + 0x14",
+    "meaning": "offset of file 4"
+   },
+   {
+    "existing": "gUnk_0828FD38",
+    "expression": "gUIPack + 0x18",
+    "meaning": "offset of file 5"
+   },
+   {
+    "existing": "gUnk_0828FD3C",
+    "expression": "gUIPack + 0x1C",
+    "meaning": "offset of file 6"
+   },
+   {
+    "existing": "gUnk_0828FD40",
+    "expression": "gUIPack + 0x20",
+    "meaning": "offset of file 7"
+   },
+   {
+    "existing": "gUnk_0828FD44",
+    "expression": "gUIPack + 0x24",
+    "meaning": "offset of file 8"
+   },
+   {
+    "existing": "gUnk_0828FD48",
+    "expression": "gUIPack + 0x28",
+    "meaning": "offset of file 9"
+   },
+   {
+    "existing": "gUnk_0828FD4C",
+    "expression": "gUIPack + 0x2C",
+    "meaning": "offset of file 10"
+   },
+   {
+    "existing": "gUnk_0828FD50",
+    "expression": "gUIPack + 0x30",
+    "meaning": "offset of file 11"
+   },
+   {
+    "existing": "gUnk_0828FD54",
+    "expression": "gUIPack + 0x34",
+    "meaning": "offset of file 12"
+   },
+   {
+    "existing": "gUnk_0828FD58",
+    "expression": "gUIPack + 0x38",
+    "meaning": "offset of file 13"
+   },
+   {
+    "existing": "gUnk_0828FD5C",
+    "expression": "gUIPack + 0x3C",
+    "meaning": "offset of file 14"
+   },
+   {
+    "existing": "gUnk_0828FD60",
+    "expression": "gUIPack + 0x40",
+    "meaning": "offset of file 15"
+   },
+   {
+    "existing": "gUnk_0828FD64",
+    "expression": "gUIPack + 0x44",
+    "meaning": "offset of file 16"
+   },
+   {
+    "existing": "gUnk_0828FD68",
+    "expression": "gUIPack + 0x48",
+    "meaning": "offset of file 17"
+   },
+   {
+    "existing": "gUnk_0828FD6C",
+    "expression": "gUIPack + 0x4C",
+    "meaning": "offset of file 18"
+   },
+   {
+    "existing": "gUnk_0828FD70",
+    "expression": "gUIPack + 0x50",
+    "meaning": "offset of file 19"
+   },
+   {
+    "existing": "gUnk_0828FD74",
+    "expression": "gUIPack + 0x54",
+    "meaning": "offset of file 20"
+   },
+   {
+    "existing": "gUnk_0828FD78",
+    "expression": "gUIPack + 0x58",
+    "meaning": "offset of file 21"
+   },
+   {
+    "existing": "gUnk_0828FD7C",
+    "expression": "gUIPack + 0x5C",
+    "meaning": "offset of file 22"
+   },
+   {
+    "existing": "gUnk_0828FD80",
+    "expression": "gUIPack + 0x60",
+    "meaning": "offset of file 23"
+   },
+   {
+    "existing": "gUnk_0828FD84",
+    "expression": "gUIPack + 0x64",
+    "meaning": "offset of file 24"
+   },
+   {
+    "existing": "gUnk_0828FD88",
+    "expression": "gUIPack + 0x68",
+    "meaning": "offset of file 25"
+   },
+   {
+    "existing": "gUnk_0828FD8C",
+    "expression": "gUIPack + 0x6C",
+    "meaning": "offset of file 26"
+   },
+   {
+    "existing": "gUnk_0828FD90",
+    "expression": "gUIPack + 0x70",
+    "meaning": "offset of file 27"
+   },
+   {
+    "existing": "gUnk_0828FD94",
+    "expression": "gUIPack + 0x74",
+    "meaning": "offset of file 28"
+   },
+   {
+    "existing": "gUnk_0828FD98",
+    "expression": "gUIPack + 0x78",
+    "meaning": "offset of file 29"
+   },
+   {
+    "existing": "gUnk_0828FD9C",
+    "expression": "gUIPack + 0x7C",
+    "meaning": "offset of file 30"
+   },
+   {
+    "existing": "gUnk_0828FDA0",
+    "expression": "gUIPack + 0x80",
+    "meaning": "offset of file 31"
+   },
+   {
+    "existing": "gUnk_0828FDA4",
+    "expression": "gUIPack + 0x84",
+    "meaning": "offset of file 32"
+   },
+   {
+    "existing": "gUnk_0828FDA8",
+    "expression": "gUIPack + 0x88",
+    "meaning": "offset of file 33"
+   },
+   {
+    "existing": "gUnk_0828FDAC",
+    "expression": "gUIPack + 0x8C",
+    "meaning": "offset of file 34"
+   },
+   {
+    "existing": "gUnk_0828FDB0",
+    "expression": "gUIPack + 0x90",
+    "meaning": "offset of file 35"
+   },
+   {
+    "existing": "gUnk_0828FDB4",
+    "expression": "gUIPack + 0x94",
+    "meaning": "offset of file 36"
+   },
+   {
+    "existing": "gUnk_0828FDB8",
+    "expression": "gUIPack + 0x98",
+    "meaning": "offset of file 37"
+   },
+   {
+    "existing": "gUnk_0828FDBC",
+    "expression": "gUIPack + 0x9C",
+    "meaning": "offset of file 38"
+   },
+   {
+    "existing": "gUnk_0828FDC0",
+    "expression": "gUIPack + 0xA0",
+    "meaning": "offset of file 39"
+   },
+   {
+    "existing": "gUnk_0828FDC4",
+    "expression": "gUIPack + 0xA4",
+    "meaning": "offset of file 40"
+   },
+   {
+    "existing": "gUnk_0828FDD0",
+    "expression": "gUIPack + 0xB0",
+    "meaning": "offset of file 43"
+   },
+   {
+    "existing": "gUnk_0828FDD4",
+    "expression": "gUIPack + 0xB4",
+    "meaning": "offset of file 44"
+   },
+   {
+    "existing": "gUnk_0828FDD8",
+    "expression": "gUIPack + 0xB8",
+    "meaning": "offset of file 45"
+   },
+   {
+    "existing": "gUnk_0828FDDC",
+    "expression": "gUIPack + 0xBC",
+    "meaning": "offset of file 46"
+   },
+   {
+    "existing": "gUnk_0828FDE0",
+    "expression": "gUIPack + 0xC0",
+    "meaning": "offset of file 47"
+   },
+   {
+    "existing": "gUnk_0828FDE4",
+    "expression": "gUIPack + 0xC4",
+    "meaning": "offset of file 48"
+   },
+   {
+    "existing": "gUnk_0828FDE8",
+    "expression": "gUIPack + 0xC8",
+    "meaning": "offset of file 49"
+   },
+   {
+    "existing": "gUnk_0828FDEC",
+    "expression": "gUIPack + 0xCC",
+    "meaning": "offset of file 50"
+   },
+   {
+    "existing": "gUnk_0828FDF0",
+    "expression": "gUIPack + 0xD0",
+    "meaning": "offset of file 51"
+   },
+   {
+    "existing": "gUnk_0828FDF4",
+    "expression": "gUIPack + 0xD4",
+    "meaning": "offset of file 52"
+   },
+   {
+    "existing": "gUnk_0828FDF8",
+    "expression": "gUIPack + 0xD8",
+    "meaning": "offset of file 53"
+   },
+   {
+    "existing": "gUnk_0828FDFC",
+    "expression": "gUIPack + 0xDC",
+    "meaning": "offset of file 54"
+   },
+   {
+    "existing": "gUnk_0828FE00",
+    "expression": "gUIPack + 0xE0",
+    "meaning": "offset of file 55"
+   },
+   {
+    "existing": "gUnk_0828FE04",
+    "expression": "gUIPack + 0xE4",
+    "meaning": "offset of file 56"
+   },
+   {
+    "existing": "gUnk_0828FE08",
+    "expression": "gUIPack + 0xE8",
+    "meaning": "offset of file 57"
+   },
+   {
+    "existing": "gUnk_0828FE0C",
+    "expression": "gUIPack + 0xEC",
+    "meaning": "offset of file 58"
+   },
+   {
+    "existing": "gUnk_0828FE10",
+    "expression": "gUIPack + 0xF0",
+    "meaning": "offset of file 59"
+   },
+   {
+    "existing": "gUnk_0828FE14",
+    "expression": "gUIPack + 0xF4",
+    "meaning": "offset of file 60"
+   },
+   {
+    "existing": "gUnk_0828FE18",
+    "expression": "gUIPack + 0xF8",
+    "meaning": "offset of file 61"
+   },
+   {
+    "existing": "gUnk_0828FE1C",
+    "expression": "gUIPack + 0xFC",
+    "meaning": "offset of file 62"
+   },
+   {
+    "existing": "gUnk_0828FE20",
+    "expression": "gUIPack + 0x100",
+    "meaning": "offset of file 63"
+   },
+   {
+    "existing": "gUnk_0828FE24",
+    "expression": "gUIPack + 0x104",
+    "meaning": "offset of file 64"
+   },
+   {
+    "existing": "gUnk_0828FE28",
+    "expression": "gUIPack + 0x108",
+    "meaning": "offset of file 65"
+   },
+   {
+    "existing": "gUnk_0828FE2C",
+    "expression": "gUIPack + 0x10C",
+    "meaning": "offset of file 66"
+   },
+   {
+    "existing": "gUnk_0828FE30",
+    "expression": "gUIPack + 0x110",
+    "meaning": "offset of file 67"
+   },
+   {
+    "existing": "gUnk_0828FE34",
+    "expression": "gUIPack + 0x114",
+    "meaning": "offset of file 68"
+   },
+   {
+    "existing": "gUnk_0828FE38",
+    "expression": "gUIPack + 0x118",
+    "meaning": "offset of file 69"
+   },
+   {
+    "existing": "gUnk_0828FE3C",
+    "expression": "gUIPack + 0x11C",
+    "meaning": "offset of file 70"
+   },
+   {
+    "existing": "gUnk_0828FE40",
+    "expression": "gUIPack + 0x120",
+    "meaning": "offset of file 71"
+   },
+   {
+    "existing": "gUnk_0828FE44",
+    "expression": "gUIPack + 0x124",
+    "meaning": "offset of file 72"
+   },
+   {
+    "existing": "gUnk_0828FE48",
+    "expression": "gUIPack + 0x128",
+    "meaning": "offset of file 73"
+   },
+   {
+    "existing": "gUnk_0828FE4C",
+    "expression": "gUIPack + 0x12C",
+    "meaning": "offset of file 74"
+   },
+   {
+    "existing": "gUnk_0828FE50",
+    "expression": "gUIPack + 0x130",
+    "meaning": "offset of file 75"
+   },
+   {
+    "existing": "gUnk_0828FE54",
+    "expression": "gUIPack + 0x134",
+    "meaning": "offset of file 76"
+   },
+   {
+    "existing": "gUnk_0828FE58",
+    "expression": "gUIPack + 0x138",
+    "meaning": "offset of file 77"
+   }
+  ]
+ },
+ {
+  "name": "fill_082F9864",
+  "start": "0x2F9864",
+  "end": "0x2F9870",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gWorldMapPack",
+  "start": "0x2F9870",
+  "end": "0x399EFC",
+  "type": "pack_WMAP",
+  "evidence": "tag table searched by sub_08027D24",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x2F9870",
+    "end": "0x2FA0D0",
+    "type": "archive_header"
+   },
+   {
+    "name": "BG0B_0",
+    "start": "0x2FA0D0",
+    "end": "0x3012C0",
+    "type": "worldmap_overlay"
+   },
+   {
+    "name": "BG0P_15",
+    "start": "0x3012C0",
+    "end": "0x3012E0",
+    "type": "palette"
+   },
+   {
+    "name": "BG0P_14",
+    "start": "0x3012E0",
+    "end": "0x301300",
+    "type": "palette"
+   },
+   {
+    "name": "BG0P_13",
+    "start": "0x301300",
+    "end": "0x301320",
+    "type": "palette"
+   },
+   {
+    "name": "BG0P_12",
+    "start": "0x301320",
+    "end": "0x301340",
+    "type": "palette"
+   },
+   {
+    "name": "BG0P_11",
+    "start": "0x301340",
+    "end": "0x301360",
+    "type": "palette"
+   },
+   {
+    "name": "BG0W_0",
+    "start": "0x301360",
+    "end": "0x301560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_1",
+    "start": "0x301560",
+    "end": "0x301760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_2",
+    "start": "0x301760",
+    "end": "0x301960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_3",
+    "start": "0x301960",
+    "end": "0x301B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_4",
+    "start": "0x301B60",
+    "end": "0x301D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_5",
+    "start": "0x301D60",
+    "end": "0x301F60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_6",
+    "start": "0x301F60",
+    "end": "0x302160",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_7",
+    "start": "0x302160",
+    "end": "0x302360",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_8",
+    "start": "0x302360",
+    "end": "0x302560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_9",
+    "start": "0x302560",
+    "end": "0x302760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_120",
+    "start": "0x302760",
+    "end": "0x302960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_121",
+    "start": "0x302960",
+    "end": "0x302B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0W_122",
+    "start": "0x302B60",
+    "end": "0x302D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_0",
+    "start": "0x302D60",
+    "end": "0x302F60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_1",
+    "start": "0x302F60",
+    "end": "0x303160",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_2",
+    "start": "0x303160",
+    "end": "0x303360",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_3",
+    "start": "0x303360",
+    "end": "0x303560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_4",
+    "start": "0x303560",
+    "end": "0x303760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_5",
+    "start": "0x303760",
+    "end": "0x303960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_6",
+    "start": "0x303960",
+    "end": "0x303B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_9",
+    "start": "0x303B60",
+    "end": "0x303D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_11",
+    "start": "0x303D60",
+    "end": "0x303F60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_12",
+    "start": "0x303F60",
+    "end": "0x304160",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_13",
+    "start": "0x304160",
+    "end": "0x304360",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_21",
+    "start": "0x304360",
+    "end": "0x304560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_22",
+    "start": "0x304560",
+    "end": "0x304760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_31",
+    "start": "0x304760",
+    "end": "0x304960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_32",
+    "start": "0x304960",
+    "end": "0x304B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_41",
+    "start": "0x304B60",
+    "end": "0x304D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_42",
+    "start": "0x304D60",
+    "end": "0x304F60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_51",
+    "start": "0x304F60",
+    "end": "0x305160",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_61",
+    "start": "0x305160",
+    "end": "0x305360",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_62",
+    "start": "0x305360",
+    "end": "0x305560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_71",
+    "start": "0x305560",
+    "end": "0x305760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_72",
+    "start": "0x305760",
+    "end": "0x305960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_91",
+    "start": "0x305960",
+    "end": "0x305B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_92",
+    "start": "0x305B60",
+    "end": "0x305D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_93",
+    "start": "0x305D60",
+    "end": "0x305F60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_94",
+    "start": "0x305F60",
+    "end": "0x306160",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_95",
+    "start": "0x306160",
+    "end": "0x306360",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_96",
+    "start": "0x306360",
+    "end": "0x306560",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_97",
+    "start": "0x306560",
+    "end": "0x306760",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_98",
+    "start": "0x306760",
+    "end": "0x306960",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_120",
+    "start": "0x306960",
+    "end": "0x306B60",
+    "type": "tiles4"
+   },
+   {
+    "name": "BG0V_121",
+    "start": "0x306B60",
+    "end": "0x306D60",
+    "type": "tiles4"
+   },
+   {
+    "name": "T2S4_0",
+    "start": "0x306D60",
+    "end": "0x307260",
+    "type": "worldmap_table"
+   },
+   {
+    "name": "T2S4_8",
+    "start": "0x307260",
+    "end": "0x307330",
+    "type": "worldmap_table"
+   },
+   {
+    "name": "T2VA_1",
+    "start": "0x307330",
+    "end": "0x3078B0",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_2",
+    "start": "0x3078B0",
+    "end": "0x307DB0",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_3",
+    "start": "0x307DB0",
+    "end": "0x308200",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_4",
+    "start": "0x308200",
+    "end": "0x308700",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_5",
+    "start": "0x308700",
+    "end": "0x308A80",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_6",
+    "start": "0x308A80",
+    "end": "0x308E50",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "T2VA_7",
+    "start": "0x308E50",
+    "end": "0x3092A0",
+    "type": "worldmap_nodes"
+   },
+   {
+    "name": "OBJ4_0",
+    "start": "0x3092A0",
+    "end": "0x3092F0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_1",
+    "start": "0x3092F0",
+    "end": "0x309720",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_2",
+    "start": "0x309720",
+    "end": "0x309850",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_3",
+    "start": "0x309850",
+    "end": "0x309C80",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_4",
+    "start": "0x309C80",
+    "end": "0x30A0B0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_5",
+    "start": "0x30A0B0",
+    "end": "0x30A4E0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_6",
+    "start": "0x30A4E0",
+    "end": "0x30A910",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_7",
+    "start": "0x30A910",
+    "end": "0x30AD40",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_8",
+    "start": "0x30AD40",
+    "end": "0x30AF70",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_10",
+    "start": "0x30AF70",
+    "end": "0x30B0A0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_11",
+    "start": "0x30B0A0",
+    "end": "0x30B1D0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_12",
+    "start": "0x30B1D0",
+    "end": "0x30B300",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_13",
+    "start": "0x30B300",
+    "end": "0x30B430",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_15",
+    "start": "0x30B430",
+    "end": "0x30B660",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_16",
+    "start": "0x30B660",
+    "end": "0x30B890",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_17",
+    "start": "0x30B890",
+    "end": "0x30BAC0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_18",
+    "start": "0x30BAC0",
+    "end": "0x30BCF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_20",
+    "start": "0x30BCF0",
+    "end": "0x30C520",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_21",
+    "start": "0x30C520",
+    "end": "0x30CD50",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_22",
+    "start": "0x30CD50",
+    "end": "0x30D580",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_23",
+    "start": "0x30D580",
+    "end": "0x30DDB0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_25",
+    "start": "0x30DDB0",
+    "end": "0x30DFE0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_28",
+    "start": "0x30DFE0",
+    "end": "0x30E090",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_29",
+    "start": "0x30E090",
+    "end": "0x30E2C0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_40",
+    "start": "0x30E2C0",
+    "end": "0x30EAF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_41",
+    "start": "0x30EAF0",
+    "end": "0x30ED20",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_45",
+    "start": "0x30ED20",
+    "end": "0x30F150",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_46",
+    "start": "0x30F150",
+    "end": "0x30F580",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_47",
+    "start": "0x30F580",
+    "end": "0x30F6B0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_50",
+    "start": "0x30F6B0",
+    "end": "0x30F8E0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_51",
+    "start": "0x30F8E0",
+    "end": "0x30FB10",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_52",
+    "start": "0x30FB10",
+    "end": "0x30FD40",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_53",
+    "start": "0x30FD40",
+    "end": "0x30FDF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_54",
+    "start": "0x30FDF0",
+    "end": "0x310020",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_55",
+    "start": "0x310020",
+    "end": "0x310250",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_56",
+    "start": "0x310250",
+    "end": "0x310300",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_58",
+    "start": "0x310300",
+    "end": "0x310530",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_59",
+    "start": "0x310530",
+    "end": "0x310760",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_60",
+    "start": "0x310760",
+    "end": "0x310990",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_61",
+    "start": "0x310990",
+    "end": "0x310BC0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_62",
+    "start": "0x310BC0",
+    "end": "0x310CF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_63",
+    "start": "0x310CF0",
+    "end": "0x310F20",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_69",
+    "start": "0x310F20",
+    "end": "0x311350",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_70",
+    "start": "0x311350",
+    "end": "0x311580",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_71",
+    "start": "0x311580",
+    "end": "0x3117B0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_72",
+    "start": "0x3117B0",
+    "end": "0x3119E0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_73",
+    "start": "0x3119E0",
+    "end": "0x311C10",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_74",
+    "start": "0x311C10",
+    "end": "0x311CC0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_75",
+    "start": "0x311CC0",
+    "end": "0x311EF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_80",
+    "start": "0x311EF0",
+    "end": "0x312320",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_81",
+    "start": "0x312320",
+    "end": "0x3123D0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_82",
+    "start": "0x3123D0",
+    "end": "0x312500",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_83",
+    "start": "0x312500",
+    "end": "0x3125B0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_90",
+    "start": "0x3125B0",
+    "end": "0x312DE0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_91",
+    "start": "0x312DE0",
+    "end": "0x313610",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_92",
+    "start": "0x313610",
+    "end": "0x313840",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_95",
+    "start": "0x313840",
+    "end": "0x313A70",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_99",
+    "start": "0x313A70",
+    "end": "0x313CA0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_127",
+    "start": "0x313CA0",
+    "end": "0x313CF0",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_100",
+    "start": "0x313CF0",
+    "end": "0x314520",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJ4_101",
+    "start": "0x314520",
+    "end": "0x314D50",
+    "type": "worldmap_sprite"
+   },
+   {
+    "name": "OBJP_0",
+    "start": "0x314D50",
+    "end": "0x315350",
+    "type": "palette"
+   },
+   {
+    "name": "TEST_1",
+    "start": "0x315350",
+    "end": "0x317670",
+    "type": "graphics"
+   },
+   {
+    "name": "WMAP_1",
+    "start": "0x317670",
+    "end": "0x31C790",
+    "type": "graphics"
+   },
+   {
+    "name": "WMAP_2",
+    "start": "0x31C790",
+    "end": "0x3210B0",
+    "type": "graphics"
+   },
+   {
+    "name": "WMAP_3",
+    "start": "0x3210B0",
+    "end": "0x326110",
+    "type": "graphics"
+   },
+   {
+    "name": "VMAP_1",
+    "start": "0x326110",
+    "end": "0x337140",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_2",
+    "start": "0x337140",
+    "end": "0x34A030",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_3",
+    "start": "0x34A030",
+    "end": "0x359EC0",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_4",
+    "start": "0x359EC0",
+    "end": "0x36A000",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_5",
+    "start": "0x36A000",
+    "end": "0x378D30",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_6",
+    "start": "0x378D30",
+    "end": "0x387CA0",
+    "type": "worldmap_area",
+    "compressed": true
+   },
+   {
+    "name": "VMAP_7",
+    "start": "0x387CA0",
+    "end": "0x399EFC",
+    "type": "worldmap_area",
+    "compressed": true
+   }
+  ],
+  "symbols": [
+   {
+    "existing": "gUnk_082F9870",
+    "expression": "gWorldMapPack"
+   }
+  ]
+ },
+ {
+  "name": "fill_08399EFC",
+  "start": "0x399EFC",
+  "end": "0x399F10",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gEnemyAnimationsPack",
+  "start": "0x399F10",
+  "end": "0x73D34C",
+  "type": "pack_TP",
+  "evidence": "TP archive of AN files, index = byte 8 of the enemy type table 0x08068720",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x399F10",
+    "end": "0x39A1C8",
+    "type": "archive_header"
+   },
+   {
+    "name": "1",
+    "start": "0x39A1C8",
+    "end": "0x39FAE8",
+    "type": "animation"
+   },
+   {
+    "name": "3",
+    "start": "0x39FAE8",
+    "end": "0x3A87DC",
+    "type": "animation"
+   },
+   {
+    "name": "6",
+    "start": "0x3A87DC",
+    "end": "0x3B2244",
+    "type": "animation"
+   },
+   {
+    "name": "9",
+    "start": "0x3B2244",
+    "end": "0x3B8198",
+    "type": "animation"
+   },
+   {
+    "name": "10",
+    "start": "0x3B8198",
+    "end": "0x3BE3B8",
+    "type": "animation"
+   },
+   {
+    "name": "11",
+    "start": "0x3BE3B8",
+    "end": "0x3C6F30",
+    "type": "animation"
+   },
+   {
+    "name": "13",
+    "start": "0x3C6F30",
+    "end": "0x3D434C",
+    "type": "animation"
+   },
+   {
+    "name": "15",
+    "start": "0x3D434C",
+    "end": "0x3D7B50",
+    "type": "animation"
+   },
+   {
+    "name": "17",
+    "start": "0x3D7B50",
+    "end": "0x3E6614",
+    "type": "animation"
+   },
+   {
+    "name": "20",
+    "start": "0x3E6614",
+    "end": "0x3EDE74",
+    "type": "animation"
+   },
+   {
+    "name": "24",
+    "start": "0x3EDE74",
+    "end": "0x3F2AC4",
+    "type": "animation"
+   },
+   {
+    "name": "25",
+    "start": "0x3F2AC4",
+    "end": "0x3F868C",
+    "type": "animation"
+   },
+   {
+    "name": "28",
+    "start": "0x3F868C",
+    "end": "0x3FB980",
+    "type": "animation"
+   },
+   {
+    "name": "31",
+    "start": "0x3FB980",
+    "end": "0x3FEDEC",
+    "type": "animation"
+   },
+   {
+    "name": "33",
+    "start": "0x3FEDEC",
+    "end": "0x4026DC",
+    "type": "animation"
+   },
+   {
+    "name": "35",
+    "start": "0x4026DC",
+    "end": "0x408B84",
+    "type": "animation"
+   },
+   {
+    "name": "38",
+    "start": "0x408B84",
+    "end": "0x421968",
+    "type": "animation"
+   },
+   {
+    "name": "39",
+    "start": "0x421968",
+    "end": "0x45024C",
+    "type": "animation"
+   },
+   {
+    "name": "42",
+    "start": "0x45024C",
+    "end": "0x47F068",
+    "type": "animation"
+   },
+   {
+    "name": "45",
+    "start": "0x47F068",
+    "end": "0x49B8E8",
+    "type": "animation"
+   },
+   {
+    "name": "48",
+    "start": "0x49B8E8",
+    "end": "0x4AB544",
+    "type": "animation"
+   },
+   {
+    "name": "49",
+    "start": "0x4AB544",
+    "end": "0x4B1094",
+    "type": "animation"
+   },
+   {
+    "name": "51",
+    "start": "0x4B1094",
+    "end": "0x4C1B40",
+    "type": "animation"
+   },
+   {
+    "name": "53",
+    "start": "0x4C1B40",
+    "end": "0x4D5C7C",
+    "type": "animation"
+   },
+   {
+    "name": "54",
+    "start": "0x4D5C7C",
+    "end": "0x4DD330",
+    "type": "animation"
+   },
+   {
+    "name": "55",
+    "start": "0x4DD330",
+    "end": "0x4E3334",
+    "type": "animation"
+   },
+   {
+    "name": "57",
+    "start": "0x4E3334",
+    "end": "0x5186F4",
+    "type": "animation"
+   },
+   {
+    "name": "58",
+    "start": "0x5186F4",
+    "end": "0x53956C",
+    "type": "animation"
+   },
+   {
+    "name": "59",
+    "start": "0x53956C",
+    "end": "0x53CA34",
+    "type": "animation"
+   },
+   {
+    "name": "60",
+    "start": "0x53CA34",
+    "end": "0x57DB94",
+    "type": "animation"
+   },
+   {
+    "name": "61",
+    "start": "0x57DB94",
+    "end": "0x585DB0",
+    "type": "animation"
+   },
+   {
+    "name": "62",
+    "start": "0x585DB0",
+    "end": "0x5C19DC",
+    "type": "animation"
+   },
+   {
+    "name": "63",
+    "start": "0x5C19DC",
+    "end": "0x5FBF20",
+    "type": "animation"
+   },
+   {
+    "name": "70",
+    "start": "0x5FBF20",
+    "end": "0x60126C",
+    "type": "animation"
+   },
+   {
+    "name": "80",
+    "start": "0x60126C",
+    "end": "0x601334",
+    "type": "animation"
+   },
+   {
+    "name": "86",
+    "start": "0x601334",
+    "end": "0x6030F0",
+    "type": "animation"
+   },
+   {
+    "name": "90",
+    "start": "0x6030F0",
+    "end": "0x614144",
+    "type": "animation"
+   },
+   {
+    "name": "95",
+    "start": "0x614144",
+    "end": "0x615FA4",
+    "type": "animation"
+   },
+   {
+    "name": "98",
+    "start": "0x615FA4",
+    "end": "0x6427EC",
+    "type": "animation"
+   },
+   {
+    "name": "100",
+    "start": "0x6427EC",
+    "end": "0x644270",
+    "type": "animation"
+   },
+   {
+    "name": "107",
+    "start": "0x644270",
+    "end": "0x651984",
+    "type": "animation"
+   },
+   {
+    "name": "108",
+    "start": "0x651984",
+    "end": "0x653134",
+    "type": "animation"
+   },
+   {
+    "name": "109",
+    "start": "0x653134",
+    "end": "0x6568B0",
+    "type": "animation"
+   },
+   {
+    "name": "111",
+    "start": "0x6568B0",
+    "end": "0x657224",
+    "type": "animation"
+   },
+   {
+    "name": "112",
+    "start": "0x657224",
+    "end": "0x65BB0C",
+    "type": "animation"
+   },
+   {
+    "name": "118",
+    "start": "0x65BB0C",
+    "end": "0x6EA474",
+    "type": "animation"
+   },
+   {
+    "name": "119",
+    "start": "0x6EA474",
+    "end": "0x6F4D4C",
+    "type": "animation"
+   },
+   {
+    "name": "120",
+    "start": "0x6F4D4C",
+    "end": "0x6FF624",
+    "type": "animation"
+   },
+   {
+    "name": "121",
+    "start": "0x6FF624",
+    "end": "0x7037AC",
+    "type": "animation"
+   },
+   {
+    "name": "122",
+    "start": "0x7037AC",
+    "end": "0x704B24",
+    "type": "animation"
+   },
+   {
+    "name": "124",
+    "start": "0x704B24",
+    "end": "0x715DCC",
+    "type": "animation"
+   },
+   {
+    "name": "125",
+    "start": "0x715DCC",
+    "end": "0x71A4CC",
+    "type": "animation"
+   },
+   {
+    "name": "126",
+    "start": "0x71A4CC",
+    "end": "0x71EB68",
+    "type": "animation"
+   },
+   {
+    "name": "127",
+    "start": "0x71EB68",
+    "end": "0x71F548",
+    "type": "animation"
+   },
+   {
+    "name": "128",
+    "start": "0x71F548",
+    "end": "0x721190",
+    "type": "animation"
+   },
+   {
+    "name": "129",
+    "start": "0x721190",
+    "end": "0x735C4C",
+    "type": "animation"
+   },
+   {
+    "name": "138",
+    "start": "0x735C4C",
+    "end": "0x73749C",
+    "type": "animation"
+   },
+   {
+    "name": "139",
+    "start": "0x73749C",
+    "end": "0x737BCC",
+    "type": "animation"
+   },
+   {
+    "name": "140",
+    "start": "0x737BCC",
+    "end": "0x73AE44",
+    "type": "animation"
+   },
+   {
+    "name": "143",
+    "start": "0x73AE44",
+    "end": "0x73D34C",
+    "type": "animation"
+   }
+  ]
+ },
+ {
+  "name": "fill_0873D34C",
+  "start": "0x73D34C",
+  "end": "0x73D350",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gStoryPack",
+  "start": "0x73D350",
+  "end": "0x8FDA68",
+  "type": "pack_offsets",
+  "evidence": "offset archive with cutscene scripts, portraits, backgrounds",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x73D350",
+    "end": "0x73D3A4",
+    "type": "archive_header"
+   },
+   {
+    "name": "0_backgrounds",
+    "start": "0x73D3A4",
+    "end": "0x7D9D38",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "1_vignettes",
+    "start": "0x7D9D38",
+    "end": "0x7F7F00",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "2_portraits",
+    "start": "0x7F7F00",
+    "end": "0x8569C4",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "3_cutscenes",
+    "start": "0x8569C4",
+    "end": "0x89F0FC",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "4_speaker_names",
+    "start": "0x89F0FC",
+    "end": "0x8A2C7C",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "5_text_box",
+    "start": "0x8A2C7C",
+    "end": "0x8A398C",
+    "type": "graphics"
+   },
+   {
+    "name": "6_place_names",
+    "start": "0x8A398C",
+    "end": "0x8AA918",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "7_fullscreen_vignettes",
+    "start": "0x8AA918",
+    "end": "0x8D3484",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "8_text_prompt",
+    "start": "0x8D3484",
+    "end": "0x8D34E4",
+    "type": "graphics"
+   },
+   {
+    "name": "9_portraits_2",
+    "start": "0x8D34E4",
+    "end": "0x8E566C",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "10_cutscenes_2",
+    "start": "0x8E566C",
+    "end": "0x8F4580",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "11_world_names",
+    "start": "0x8F4580",
+    "end": "0x8F4D4C",
+    "type": "cutscene"
+   },
+   {
+    "name": "12",
+    "start": "0x8F4D4C",
+    "end": "0x8F52D4",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "13",
+    "start": "0x8F52D4",
+    "end": "0x8F5A60",
+    "type": "archive_offsets"
+   },
+   {
+    "name": "14_cutscenes_3",
+    "start": "0x8F5A60",
+    "end": "0x8FDA68",
+    "type": "archive_offsets"
+   }
+  ],
+  "symbols": [
+   {
+    "existing": "gUnk_0873D350",
+    "expression": "gStoryPack",
+    "meaning": "file count"
+   }
+  ]
+ },
+ {
+  "name": "fill_088FDA68",
+  "start": "0x8FDA68",
+  "end": "0x8FDA70",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gGameplayPack",
+  "start": "0x8FDA70",
+  "end": "0xB30FCC",
+  "type": "pack_TP",
+  "evidence": "TP archive with player sprites, HUD, title screen",
+  "files": [
+   {
+    "name": "header",
+    "start": "0x8FDA70",
+    "end": "0x8FDB48",
+    "type": "archive_header"
+   },
+   {
+    "name": "1_klonoa",
+    "start": "0x8FDB48",
+    "end": "0x967468",
+    "type": "animation"
+   },
+   {
+    "name": "2_guntz",
+    "start": "0x967468",
+    "end": "0x98D50C",
+    "type": "animation"
+   },
+   {
+    "name": "3_pango",
+    "start": "0x98D50C",
+    "end": "0x9A6944",
+    "type": "animation"
+   },
+   {
+    "name": "4",
+    "start": "0x9A6944",
+    "end": "0x9A7004",
+    "type": "graphics"
+   },
+   {
+    "name": "5",
+    "start": "0x9A7004",
+    "end": "0x9A71FC",
+    "type": "graphics"
+   },
+   {
+    "name": "6",
+    "start": "0x9A71FC",
+    "end": "0x9A7EDC",
+    "type": "graphics"
+   },
+   {
+    "name": "7",
+    "start": "0x9A7EDC",
+    "end": "0x9A819C",
+    "type": "graphics"
+   },
+   {
+    "name": "8",
+    "start": "0x9A819C",
+    "end": "0x9A8804",
+    "type": "animation"
+   },
+   {
+    "name": "9_doors",
+    "start": "0x9A8804",
+    "end": "0x9B75A8",
+    "type": "animation"
+   },
+   {
+    "name": "10",
+    "start": "0x9B75A8",
+    "end": "0x9B7D68",
+    "type": "graphics"
+   },
+   {
+    "name": "11",
+    "start": "0x9B7D68",
+    "end": "0x9B7F28",
+    "type": "graphics"
+   },
+   {
+    "name": "12_pause_menu",
+    "start": "0x9B7F28",
+    "end": "0x9BDEA4",
+    "type": "archive_TP"
+   },
+   {
+    "name": "13",
+    "start": "0x9BDEA4",
+    "end": "0x9BDF24",
+    "type": "graphics"
+   },
+   {
+    "name": "14",
+    "start": "0x9BDF24",
+    "end": "0x9BEF50",
+    "type": "animation"
+   },
+   {
+    "name": "15_hud",
+    "start": "0x9BEF50",
+    "end": "0x9CB7E0",
+    "type": "archive_TP"
+   },
+   {
+    "name": "16",
+    "start": "0x9CB7E0",
+    "end": "0x9CC0A0",
+    "type": "graphics"
+   },
+   {
+    "name": "17",
+    "start": "0x9CC0A0",
+    "end": "0x9CC140",
+    "type": "graphics"
+   },
+   {
+    "name": "18",
+    "start": "0x9CC140",
+    "end": "0x9FD93C",
+    "type": "animation"
+   },
+   {
+    "name": "19",
+    "start": "0x9FD93C",
+    "end": "0xA0CA10",
+    "type": "animation"
+   },
+   {
+    "name": "20",
+    "start": "0xA0CA10",
+    "end": "0xA1438C",
+    "type": "animation"
+   },
+   {
+    "name": "21_shop_backgrounds",
+    "start": "0xA1438C",
+    "end": "0xA25594",
+    "type": "archive_TP"
+   },
+   {
+    "name": "22",
+    "start": "0xA25594",
+    "end": "0xA256D4",
+    "type": "graphics"
+   },
+   {
+    "name": "23",
+    "start": "0xA256D4",
+    "end": "0xA27F94",
+    "type": "text_table"
+   },
+   {
+    "name": "24_start_menu",
+    "start": "0xA27F94",
+    "end": "0xA3D7E4",
+    "type": "archive_TP"
+   },
+   {
+    "name": "25_transition_klonoa",
+    "start": "0xA3D7E4",
+    "end": "0xA6D3E8",
+    "type": "archive_TP"
+   },
+   {
+    "name": "26",
+    "start": "0xA6D3E8",
+    "end": "0xA8504C",
+    "type": "archive_TP"
+   },
+   {
+    "name": "27",
+    "start": "0xA8504C",
+    "end": "0xA8528C",
+    "type": "graphics"
+   },
+   {
+    "name": "28",
+    "start": "0xA8528C",
+    "end": "0xA85354",
+    "type": "graphics"
+   },
+   {
+    "name": "29",
+    "start": "0xA85354",
+    "end": "0xA87930",
+    "type": "animation"
+   },
+   {
+    "name": "30",
+    "start": "0xA87930",
+    "end": "0xA87AB0",
+    "type": "graphics"
+   },
+   {
+    "name": "31",
+    "start": "0xA87AB0",
+    "end": "0xA87D90",
+    "type": "graphics"
+   },
+   {
+    "name": "32",
+    "start": "0xA87D90",
+    "end": "0xA87E58",
+    "type": "graphics"
+   },
+   {
+    "name": "33",
+    "start": "0xA87E58",
+    "end": "0xA87F20",
+    "type": "graphics"
+   },
+   {
+    "name": "34",
+    "start": "0xA87F20",
+    "end": "0xA88160",
+    "type": "graphics"
+   },
+   {
+    "name": "35_level_titles",
+    "start": "0xA88160",
+    "end": "0xA9C8E4",
+    "type": "archive_TP"
+   },
+   {
+    "name": "36",
+    "start": "0xA9C8E4",
+    "end": "0xAB7390",
+    "type": "animation"
+   },
+   {
+    "name": "37",
+    "start": "0xAB7390",
+    "end": "0xAB7410",
+    "type": "graphics"
+   },
+   {
+    "name": "38",
+    "start": "0xAB7410",
+    "end": "0xABF60C",
+    "type": "animation"
+   },
+   {
+    "name": "39",
+    "start": "0xABF60C",
+    "end": "0xABF8DC",
+    "type": "animation"
+   },
+   {
+    "name": "40",
+    "start": "0xABF8DC",
+    "end": "0xAE5D80",
+    "type": "animation"
+   },
+   {
+    "name": "41",
+    "start": "0xAE5D80",
+    "end": "0xAE7220",
+    "type": "archive_TP"
+   },
+   {
+    "name": "42",
+    "start": "0xAE7220",
+    "end": "0xAEA084",
+    "type": "animation"
+   },
+   {
+    "name": "43_level_portraits",
+    "start": "0xAEA084",
+    "end": "0xB02D58",
+    "type": "archive_TP"
+   },
+   {
+    "name": "44",
+    "start": "0xB02D58",
+    "end": "0xB033B0",
+    "type": "animation"
+   },
+   {
+    "name": "45_music_player",
+    "start": "0xB033B0",
+    "end": "0xB07B54",
+    "type": "archive_TP"
+   },
+   {
+    "name": "46",
+    "start": "0xB07B54",
+    "end": "0xB1C910",
+    "type": "animation"
+   },
+   {
+    "name": "47",
+    "start": "0xB1C910",
+    "end": "0xB1DC9C",
+    "type": "animation"
+   },
+   {
+    "name": "48",
+    "start": "0xB1DC9C",
+    "end": "0xB24C34",
+    "type": "animation"
+   },
+   {
+    "name": "49",
+    "start": "0xB24C34",
+    "end": "0xB30FCC",
+    "type": "animation"
+   }
+  ]
+ },
+ {
+  "name": "fill_08B30FCC",
+  "start": "0xB30FCC",
+  "end": "0xB30FD0",
+  "type": "padding",
+  "fill_byte": 0
+ },
+ {
+  "name": "gMapsPack",
+  "start": "0xB30FD0",
+  "end": "0xFD543C",
+  "type": "pack_KW",
+  "evidence": "KW archive of KM maps, followed by the shared tile sets",
+  "files": [
+   {
+    "name": "header",
+    "start": "0xB30FD0",
+    "end": "0xB31D50",
+    "type": "archive_header"
+   },
+   {
+    "name": "map_01_01_01",
+    "start": "0xB31D50",
+    "end": "0xB363BC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_02_01",
+    "start": "0xB363BC",
+    "end": "0xB3BAC0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_02_02",
+    "start": "0xB3BAC0",
+    "end": "0xB43254",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_02_03",
+    "start": "0xB43254",
+    "end": "0xB48A04",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_03_01",
+    "start": "0xB48A04",
+    "end": "0xB5058C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_03_02",
+    "start": "0xB5058C",
+    "end": "0xB58398",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_03_03",
+    "start": "0xB58398",
+    "end": "0xB612F0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_03_04",
+    "start": "0xB612F0",
+    "end": "0xB6584C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_04_01",
+    "start": "0xB6584C",
+    "end": "0xB6A57C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_04_02",
+    "start": "0xB6A57C",
+    "end": "0xB706F4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_04_03",
+    "start": "0xB706F4",
+    "end": "0xB753BC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_04_04",
+    "start": "0xB753BC",
+    "end": "0xB7B94C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_04_05",
+    "start": "0xB7B94C",
+    "end": "0xB7F068",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_01",
+    "start": "0xB7F068",
+    "end": "0xB82448",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_02",
+    "start": "0xB82448",
+    "end": "0xB85DF0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_03",
+    "start": "0xB85DF0",
+    "end": "0xB892AC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_04",
+    "start": "0xB892AC",
+    "end": "0xB8CC24",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_05",
+    "start": "0xB8CC24",
+    "end": "0xB90D8C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_05_06",
+    "start": "0xB90D8C",
+    "end": "0xB93E40",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_06_01",
+    "start": "0xB93E40",
+    "end": "0xB9BC60",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_06_02",
+    "start": "0xB9BC60",
+    "end": "0xBA3D2C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_06_03",
+    "start": "0xBA3D2C",
+    "end": "0xBAB774",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_06_04",
+    "start": "0xBAB774",
+    "end": "0xBB54A0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_01_06_05",
+    "start": "0xBB54A0",
+    "end": "0xBB8BD8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_01_01",
+    "start": "0xBB8BD8",
+    "end": "0xBBDED4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_01_02",
+    "start": "0xBBDED4",
+    "end": "0xBC605C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_01_03",
+    "start": "0xBC605C",
+    "end": "0xBCC454",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_01_04",
+    "start": "0xBCC454",
+    "end": "0xBD2C1C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_02_01",
+    "start": "0xBD2C1C",
+    "end": "0xBD8998",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_02_02",
+    "start": "0xBD8998",
+    "end": "0xBDFEF0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_02_03",
+    "start": "0xBDFEF0",
+    "end": "0xBE6AD8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_02_04",
+    "start": "0xBE6AD8",
+    "end": "0xBEE03C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_02_05",
+    "start": "0xBEE03C",
+    "end": "0xBF5404",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_03_01",
+    "start": "0xBF5404",
+    "end": "0xBFA13C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_03_02",
+    "start": "0xBFA13C",
+    "end": "0xC00B94",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_03_03",
+    "start": "0xC00B94",
+    "end": "0xC05DE8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_03_04",
+    "start": "0xC05DE8",
+    "end": "0xC0BFEC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_03_05",
+    "start": "0xC0BFEC",
+    "end": "0xC10CDC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_01",
+    "start": "0xC10CDC",
+    "end": "0xC173C0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_02",
+    "start": "0xC173C0",
+    "end": "0xC1E10C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_03",
+    "start": "0xC1E10C",
+    "end": "0xC244E0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_04",
+    "start": "0xC244E0",
+    "end": "0xC2B948",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_05",
+    "start": "0xC2B948",
+    "end": "0xC33560",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_02_04_06",
+    "start": "0xC33560",
+    "end": "0xC36704",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_01_01",
+    "start": "0xC36704",
+    "end": "0xC3AC20",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_01_02",
+    "start": "0xC3AC20",
+    "end": "0xC3E1E4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_01_03",
+    "start": "0xC3E1E4",
+    "end": "0xC429D4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_01_04",
+    "start": "0xC429D4",
+    "end": "0xC47324",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_01_05",
+    "start": "0xC47324",
+    "end": "0xC4B71C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_02_01",
+    "start": "0xC4B71C",
+    "end": "0xC4ED28",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_02_02",
+    "start": "0xC4ED28",
+    "end": "0xC52C00",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_02_03",
+    "start": "0xC52C00",
+    "end": "0xC56F24",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_02_04",
+    "start": "0xC56F24",
+    "end": "0xC5B6A8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_02_05",
+    "start": "0xC5B6A8",
+    "end": "0xC60FD8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_01",
+    "start": "0xC60FD8",
+    "end": "0xC6564C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_02",
+    "start": "0xC6564C",
+    "end": "0xC69C64",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_03",
+    "start": "0xC69C64",
+    "end": "0xC6EBD0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_04",
+    "start": "0xC6EBD0",
+    "end": "0xC73E28",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_05",
+    "start": "0xC73E28",
+    "end": "0xC784D8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_03_06",
+    "start": "0xC784D8",
+    "end": "0xC7DF18",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_01",
+    "start": "0xC7DF18",
+    "end": "0xC84CB4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_02",
+    "start": "0xC84CB4",
+    "end": "0xC88B4C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_03",
+    "start": "0xC88B4C",
+    "end": "0xC8DD20",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_04",
+    "start": "0xC8DD20",
+    "end": "0xC8F080",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_05",
+    "start": "0xC8F080",
+    "end": "0xC90068",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_04_06",
+    "start": "0xC90068",
+    "end": "0xC91A10",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_01",
+    "start": "0xC91A10",
+    "end": "0xC97160",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_02",
+    "start": "0xC97160",
+    "end": "0xC9CE54",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_03",
+    "start": "0xC9CE54",
+    "end": "0xCA273C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_04",
+    "start": "0xCA273C",
+    "end": "0xCA7AE4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_05",
+    "start": "0xCA7AE4",
+    "end": "0xCACF90",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_06",
+    "start": "0xCACF90",
+    "end": "0xCB1BCC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_05_07",
+    "start": "0xCB1BCC",
+    "end": "0xCB5704",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_07_01",
+    "start": "0xCB5704",
+    "end": "0xCB5B78",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_07_02",
+    "start": "0xCB5B78",
+    "end": "0xCB60B4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_03_07_03",
+    "start": "0xCB60B4",
+    "end": "0xCB650C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_01",
+    "start": "0xCB650C",
+    "end": "0xCB828C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_02",
+    "start": "0xCB828C",
+    "end": "0xCBA024",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_03",
+    "start": "0xCBA024",
+    "end": "0xCBBF54",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_04",
+    "start": "0xCBBF54",
+    "end": "0xCBDC50",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_05",
+    "start": "0xCBDC50",
+    "end": "0xCC0160",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_06",
+    "start": "0xCC0160",
+    "end": "0xCC2680",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_07",
+    "start": "0xCC2680",
+    "end": "0xCC4C64",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_01_08",
+    "start": "0xCC4C64",
+    "end": "0xCC71D0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_02_01",
+    "start": "0xCC71D0",
+    "end": "0xCCC78C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_02_02",
+    "start": "0xCCC78C",
+    "end": "0xCD07DC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_02_03",
+    "start": "0xCD07DC",
+    "end": "0xCD55E4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_02_04",
+    "start": "0xCD55E4",
+    "end": "0xCDA1AC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_02_05",
+    "start": "0xCDA1AC",
+    "end": "0xCDECDC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_01",
+    "start": "0xCDECDC",
+    "end": "0xCE24BC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_02",
+    "start": "0xCE24BC",
+    "end": "0xCE5568",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_03",
+    "start": "0xCE5568",
+    "end": "0xCE93F4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_04",
+    "start": "0xCE93F4",
+    "end": "0xCEE694",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_05",
+    "start": "0xCEE694",
+    "end": "0xCF23EC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_03_06",
+    "start": "0xCF23EC",
+    "end": "0xCF715C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_01",
+    "start": "0xCF715C",
+    "end": "0xCFA884",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_02",
+    "start": "0xCFA884",
+    "end": "0xCFDF4C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_03",
+    "start": "0xCFDF4C",
+    "end": "0xD01668",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_04",
+    "start": "0xD01668",
+    "end": "0xD04C08",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_05",
+    "start": "0xD04C08",
+    "end": "0xD08820",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_06",
+    "start": "0xD08820",
+    "end": "0xD0E2CC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_04_04_07",
+    "start": "0xD0E2CC",
+    "end": "0xD0F9CC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_01_01",
+    "start": "0xD0F9CC",
+    "end": "0xD14E64",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_01_02",
+    "start": "0xD14E64",
+    "end": "0xD1AB6C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_01_03",
+    "start": "0xD1AB6C",
+    "end": "0xD204D4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_01_04",
+    "start": "0xD204D4",
+    "end": "0xD25640",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_01_05",
+    "start": "0xD25640",
+    "end": "0xD2B518",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_01",
+    "start": "0xD2B518",
+    "end": "0xD2FB94",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_02",
+    "start": "0xD2FB94",
+    "end": "0xD349DC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_03",
+    "start": "0xD349DC",
+    "end": "0xD3A35C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_04",
+    "start": "0xD3A35C",
+    "end": "0xD3FA40",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_05",
+    "start": "0xD3FA40",
+    "end": "0xD447B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_02_06",
+    "start": "0xD447B8",
+    "end": "0xD49F70",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_01",
+    "start": "0xD49F70",
+    "end": "0xD4EEBC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_02",
+    "start": "0xD4EEBC",
+    "end": "0xD53BA4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_03",
+    "start": "0xD53BA4",
+    "end": "0xD59C6C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_04",
+    "start": "0xD59C6C",
+    "end": "0xD5FDEC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_05",
+    "start": "0xD5FDEC",
+    "end": "0xD66E64",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_03_06",
+    "start": "0xD66E64",
+    "end": "0xD6D21C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_01",
+    "start": "0xD6D21C",
+    "end": "0xD729E4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_02",
+    "start": "0xD729E4",
+    "end": "0xD78594",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_03",
+    "start": "0xD78594",
+    "end": "0xD7D688",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_04",
+    "start": "0xD7D688",
+    "end": "0xD82394",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_05",
+    "start": "0xD82394",
+    "end": "0xD87298",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_06",
+    "start": "0xD87298",
+    "end": "0xD8FC54",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_05_04_07",
+    "start": "0xD8FC54",
+    "end": "0xD94D9C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_01",
+    "start": "0xD94D9C",
+    "end": "0xD9935C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_02",
+    "start": "0xD9935C",
+    "end": "0xD9F350",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_03",
+    "start": "0xD9F350",
+    "end": "0xDA3700",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_04",
+    "start": "0xDA3700",
+    "end": "0xDA7680",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_05",
+    "start": "0xDA7680",
+    "end": "0xDAC9B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_01_06",
+    "start": "0xDAC9B8",
+    "end": "0xDB218C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_01",
+    "start": "0xDB218C",
+    "end": "0xDB6668",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_02",
+    "start": "0xDB6668",
+    "end": "0xDBB568",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_03",
+    "start": "0xDBB568",
+    "end": "0xDC05C8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_04",
+    "start": "0xDC05C8",
+    "end": "0xDC4AF4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_05",
+    "start": "0xDC4AF4",
+    "end": "0xDCA1B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_02_06",
+    "start": "0xDCA1B8",
+    "end": "0xDCF178",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_01",
+    "start": "0xDCF178",
+    "end": "0xDD384C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_02",
+    "start": "0xDD384C",
+    "end": "0xDD9858",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_03",
+    "start": "0xDD9858",
+    "end": "0xDE0C80",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_04",
+    "start": "0xDE0C80",
+    "end": "0xDE8224",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_05",
+    "start": "0xDE8224",
+    "end": "0xDEDDC8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_06",
+    "start": "0xDEDDC8",
+    "end": "0xDF411C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_07",
+    "start": "0xDF411C",
+    "end": "0xDFD0B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_06_03_08",
+    "start": "0xDFD0B8",
+    "end": "0xE0120C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_01",
+    "start": "0xE0120C",
+    "end": "0xE06358",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_02",
+    "start": "0xE06358",
+    "end": "0xE0ACB0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_03",
+    "start": "0xE0ACB0",
+    "end": "0xE0FB18",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_04",
+    "start": "0xE0FB18",
+    "end": "0xE145E8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_05",
+    "start": "0xE145E8",
+    "end": "0xE19858",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_06",
+    "start": "0xE19858",
+    "end": "0xE1DD70",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_01_07",
+    "start": "0xE1DD70",
+    "end": "0xE22AC8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_01",
+    "start": "0xE22AC8",
+    "end": "0xE27E3C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_02",
+    "start": "0xE27E3C",
+    "end": "0xE2CF88",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_03",
+    "start": "0xE2CF88",
+    "end": "0xE32B00",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_04",
+    "start": "0xE32B00",
+    "end": "0xE38818",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_05",
+    "start": "0xE38818",
+    "end": "0xE3A89C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_06",
+    "start": "0xE3A89C",
+    "end": "0xE3C52C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_02_07",
+    "start": "0xE3C52C",
+    "end": "0xE3DED8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_01",
+    "start": "0xE3DED8",
+    "end": "0xE41BD4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_02",
+    "start": "0xE41BD4",
+    "end": "0xE46D1C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_03",
+    "start": "0xE46D1C",
+    "end": "0xE4B9B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_04",
+    "start": "0xE4B9B8",
+    "end": "0xE517FC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_05",
+    "start": "0xE517FC",
+    "end": "0xE557B0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_06",
+    "start": "0xE557B0",
+    "end": "0xE5AE84",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_07",
+    "start": "0xE5AE84",
+    "end": "0xE6130C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_08",
+    "start": "0xE6130C",
+    "end": "0xE67E5C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_09",
+    "start": "0xE67E5C",
+    "end": "0xE6C8D4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_07_03_10",
+    "start": "0xE6C8D4",
+    "end": "0xE6E010",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_08_01_01",
+    "start": "0xE6E010",
+    "end": "0xE73DD8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_08_01_02",
+    "start": "0xE73DD8",
+    "end": "0xE75F7C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_08_01_03",
+    "start": "0xE75F7C",
+    "end": "0xE7D0C0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_01_01",
+    "start": "0xE7D0C0",
+    "end": "0xE83D1C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_02_01",
+    "start": "0xE83D1C",
+    "end": "0xE8964C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_03_01",
+    "start": "0xE8964C",
+    "end": "0xE8D174",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_04_01",
+    "start": "0xE8D174",
+    "end": "0xE910B0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_05_01",
+    "start": "0xE910B0",
+    "end": "0xE961D4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_06_01",
+    "start": "0xE961D4",
+    "end": "0xE9D2A4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_07_01",
+    "start": "0xE9D2A4",
+    "end": "0xE9F5E4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_08_01",
+    "start": "0xE9F5E4",
+    "end": "0xEA535C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_08_02",
+    "start": "0xEA535C",
+    "end": "0xEA74FC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_10_08_03",
+    "start": "0xEA74FC",
+    "end": "0xEAE644",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_11_01_01",
+    "start": "0xEAE644",
+    "end": "0xEB2CFC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_11_01_02",
+    "start": "0xEB2CFC",
+    "end": "0xEBA570",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_11_01_03",
+    "start": "0xEBA570",
+    "end": "0xEC0A94",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_11_01_04",
+    "start": "0xEC0A94",
+    "end": "0xEC83F8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_12_01_01",
+    "start": "0xEC83F8",
+    "end": "0xECEE94",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_12_01_02",
+    "start": "0xECEE94",
+    "end": "0xED3B28",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_12_01_03",
+    "start": "0xED3B28",
+    "end": "0xED9F7C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_12_01_04",
+    "start": "0xED9F7C",
+    "end": "0xEE14C4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_13_01_01",
+    "start": "0xEE14C4",
+    "end": "0xEE2CCC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_13_01_02",
+    "start": "0xEE2CCC",
+    "end": "0xEE41E8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_13_01_03",
+    "start": "0xEE41E8",
+    "end": "0xEE5FEC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_13_01_04",
+    "start": "0xEE5FEC",
+    "end": "0xEE7E48",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_13_01_05",
+    "start": "0xEE7E48",
+    "end": "0xEE9A7C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_14_01_01",
+    "start": "0xEE9A7C",
+    "end": "0xEED2C8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_14_01_02",
+    "start": "0xEED2C8",
+    "end": "0xEF0968",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_14_01_03",
+    "start": "0xEF0968",
+    "end": "0xEF3EDC",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_14_01_04",
+    "start": "0xEF3EDC",
+    "end": "0xEFC2B8",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_15_01_01",
+    "start": "0xEFC2B8",
+    "end": "0xF01FA4",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_15_01_02",
+    "start": "0xF01FA4",
+    "end": "0xF08344",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_15_01_03",
+    "start": "0xF08344",
+    "end": "0xF0DB88",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_15_01_04",
+    "start": "0xF0DB88",
+    "end": "0xF13764",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_16_01_01",
+    "start": "0xF13764",
+    "end": "0xF17B70",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_16_01_02",
+    "start": "0xF17B70",
+    "end": "0xF1BAF0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_16_01_03",
+    "start": "0xF1BAF0",
+    "end": "0xF2129C",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_16_01_04",
+    "start": "0xF2129C",
+    "end": "0xF26250",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_17_01_01",
+    "start": "0xF26250",
+    "end": "0xF2B064",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_17_01_02",
+    "start": "0xF2B064",
+    "end": "0xF30078",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_17_01_03",
+    "start": "0xF30078",
+    "end": "0xF36B64",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "map_17_01_04",
+    "start": "0xF36B64",
+    "end": "0xF3B5C0",
+    "type": "map",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_000020",
+    "start": "0xF3B5C0",
+    "end": "0xF40EC0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_005920",
+    "start": "0xF40EC0",
+    "end": "0xF43AEC",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_00854C",
+    "start": "0xF43AEC",
+    "end": "0xF44F7C",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0099DC",
+    "start": "0xF44F7C",
+    "end": "0xF47574",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_00BFD4",
+    "start": "0xF47574",
+    "end": "0xF49CB8",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_00E718",
+    "start": "0xF49CB8",
+    "end": "0xF4C518",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_010F78",
+    "start": "0xF4C518",
+    "end": "0xF4E930",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_013390",
+    "start": "0xF4E930",
+    "end": "0xF51EA8",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_016908",
+    "start": "0xF51EA8",
+    "end": "0xF55FD4",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_01AA34",
+    "start": "0xF55FD4",
+    "end": "0xF5A838",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_01F298",
+    "start": "0xF5A838",
+    "end": "0xF5E818",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_023278",
+    "start": "0xF5E818",
+    "end": "0xF622B0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_026D10",
+    "start": "0xF622B0",
+    "end": "0xF667AC",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_02B20C",
+    "start": "0xF667AC",
+    "end": "0xF6BC84",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0306E4",
+    "start": "0xF6BC84",
+    "end": "0xF6E3D4",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_032E34",
+    "start": "0xF6E3D4",
+    "end": "0xF71234",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_035C94",
+    "start": "0xF71234",
+    "end": "0xF73E5C",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0388BC",
+    "start": "0xF73E5C",
+    "end": "0xF76F04",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_03B964",
+    "start": "0xF76F04",
+    "end": "0xF78E40",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_03D8A0",
+    "start": "0xF78E40",
+    "end": "0xF7C4A0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_040F00",
+    "start": "0xF7C4A0",
+    "end": "0xF7FEC8",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_044928",
+    "start": "0xF7FEC8",
+    "end": "0xF8190C",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_04636C",
+    "start": "0xF8190C",
+    "end": "0xF848D8",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_049338",
+    "start": "0xF848D8",
+    "end": "0xF88144",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_04CBA4",
+    "start": "0xF88144",
+    "end": "0xF8B098",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_04FAF8",
+    "start": "0xF8B098",
+    "end": "0xF8EB74",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0535D4",
+    "start": "0xF8EB74",
+    "end": "0xF91364",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_055DC4",
+    "start": "0xF91364",
+    "end": "0xF960E0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_05AB40",
+    "start": "0xF960E0",
+    "end": "0xF992CC",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_05DD2C",
+    "start": "0xF992CC",
+    "end": "0xF9D798",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0621F8",
+    "start": "0xF9D798",
+    "end": "0xFA1388",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_065DE8",
+    "start": "0xFA1388",
+    "end": "0xFA13A0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_065E00",
+    "start": "0xFA13A0",
+    "end": "0xFA5804",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_06A264",
+    "start": "0xFA5804",
+    "end": "0xFAA274",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_06ECD4",
+    "start": "0xFAA274",
+    "end": "0xFAEB54",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0735B4",
+    "start": "0xFAEB54",
+    "end": "0xFB3708",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_078168",
+    "start": "0xFB3708",
+    "end": "0xFB81D0",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_07CC30",
+    "start": "0xFB81D0",
+    "end": "0xFBCE38",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_081898",
+    "start": "0xFBCE38",
+    "end": "0xFBFDB4",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_084814",
+    "start": "0xFBFDB4",
+    "end": "0xFC3754",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0881B4",
+    "start": "0xFC3754",
+    "end": "0xFC6054",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_08AAB4",
+    "start": "0xFC6054",
+    "end": "0xFC9B78",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_08E5D8",
+    "start": "0xFC9B78",
+    "end": "0xFCCE00",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_091860",
+    "start": "0xFCCE00",
+    "end": "0xFCF29C",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_093CFC",
+    "start": "0xFCF29C",
+    "end": "0xFD267C",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_0970DC",
+    "start": "0xFD267C",
+    "end": "0xFD3510",
+    "type": "tiles4",
+    "compressed": true
+   },
+   {
+    "name": "shared_tileset_097F70",
+    "start": "0xFD3510",
+    "end": "0xFD543C",
+    "type": "tiles4",
+    "compressed": true
+   }
+  ]
+ },
+ {
+  "name": "fill_08FD543C",
+  "start": "0xFD543C",
+  "end": "0x1000000",
+  "type": "fill",
+  "fill_byte": 0
+ }
+]

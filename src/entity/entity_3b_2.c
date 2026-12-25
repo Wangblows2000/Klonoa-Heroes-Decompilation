@@ -28,7 +28,84 @@ void Entity3B_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3b_2", Entity3B_State1);
+void Entity3B_State1(struct Entity *self, struct Entity3BData *data)
+{
+  data->unk_02 &= 0xFCFF;
+  if (sub_08024E94(self) <= 8)
+  {
+    if (data->unk_02 & 0x10)
+    {
+      self->state = 5;
+    }
+    else
+    {
+      if (sub_08024E94(self) <= 7)
+      {
+        self->direction = sub_08024E94(self);
+      }
+      else
+      {
+        data->unk_04 = sub_080066B8((s32) self);
+        self->state = 2;
+        data->unk_00 = 2;
+      }
+    }
+    return;
+  }
+  if (data->unk_02 & 0x10)
+  {
+    self->state = 5;
+    self->velX = 0;
+    self->velY = 0;
+    self->velZ = 0;
+    return;
+  }
+  if (data->unk_02 & 1)
+  {
+    if (sub_08054DF8() & 1)
+    {
+      data->unk_04 = (((u8) self->direction) + 2) & 6;
+    }
+    else
+    {
+      data->unk_04 = (((u8) self->direction) - 2) & 6;
+    }
+  }
+  else
+  {
+    if (data->unk_02 & 2)
+    {
+      data->unk_04 = sub_080242C8(self);
+      data->unk_02 |= 0x100;
+    }
+    else
+    {
+      if (data->unk_02 & 8)
+      {
+        data->unk_04 = sub_080242C8(self);
+        data->unk_02 |= 0x200;
+      }
+      else
+      {
+        data->unk_04 = sub_08054DF8() & 6;
+      }
+    }
+  }
+  data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+  if (data->unk_04 != self->direction)
+  {
+    sub_080347BC((s32) self->sprite, self->direction, 2);
+    self->state = 2;
+    data->unk_00 = 2;
+    self->velX = 0;
+    self->velY = 0;
+    self->velZ = 0;
+  }
+  else
+  {
+    self->state = 3;
+  }
+}
 
 void Entity3B_State2(struct Entity *self, struct Entity3BData *data)
 {
@@ -69,9 +146,78 @@ void Entity3B_State3(struct Entity *self, struct Entity3BData *data)
   ((u8 *) self)[2] = 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3b_2", Entity3B_State4);
+void Entity3B_State4(struct Entity *self, struct Entity3BData *data)
+{
+  data->unk_00 -= 1;
+  if (data->unk_00 <= 0)
+  {
+    self->state = 1;
+  }
+  else
+  {
+    if (data->unk_02 & 0x10)
+    {
+      self->state = 5;
+      self->velX = 0;
+      self->velY = 0;
+      self->velZ = 0;
+    }
+    else
+    {
+      if (data->unk_02 & 1)
+      {
+        if (sub_080511E0((s32) (((u8 *) self) + 4), self->direction) != 0)
+        {
+          self->state = 1;
+        }
+      }
+      else
+      {
+        if (data->unk_02 & 2)
+        {
+          if (!(data->unk_02 & 0x100))
+          {
+            self->state = 1;
+          }
+        }
+        else
+        {
+          if (data->unk_02 & 8)
+          {
+            if (!(data->unk_02 & 0x100))
+            {
+              if (!(data->unk_02 & 0x200))
+              {
+                self->state = 1;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3b_2", Entity3B_State5);
+void Entity3B_State5(struct Entity *self, struct Entity3BData *data)
+{
+  s32 pos[3];
+  u8 *t = M2C_FIELD(self->stats, u8 **, 0x20);
+  s32 n = sub_08024E28(60);
+  self->velX = ((M2C_FIELD(t, s16 *, 4) << 8) - self->posX) / n;
+  self->velZ = (((M2C_FIELD(t, s16 *, 6) + 2) << 8) - self->posZ) / n;
+  n /= 2;
+  self->velY = 0x4000 / n;
+  self->accelY = (-self->velY) / n;
+  sub_080347BC((s32) self->sprite, self->direction, 2);
+  data->unk_00 = 4;
+  data->unk_02 |= 0x400;
+  self->state = 6;
+  pos[0] = M2C_FIELD(t, s16 *, 4) << 8;
+  pos[1] = M2C_FIELD(t, s8 *, 3) << 8;
+  pos[2] = M2C_FIELD(t, s16 *, 6) << 8;
+  data->unk_08 = sub_08000A88((u8 *) pos);
+  self->flags |= 0x80000000;
+}
 
 void Entity3B_State6(struct Entity *self, struct Entity3BData *data)
 {

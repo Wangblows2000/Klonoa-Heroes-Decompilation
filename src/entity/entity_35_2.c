@@ -1,6 +1,82 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_35_2", Entity35_State1);
+void Entity35_State1(struct Entity *self)
+{
+  ENTITY_DATA(self, Entity35Data)->unk_08 &= ~0x10;
+  ENTITY_DATA(self, Entity35Data)->unk_08 &= ~0x100;
+  if (sub_08024E94(self) <= 8)
+  {
+    if (sub_08024E94(self) <= 7)
+    {
+      self->direction = sub_08024E94(self) & 6;
+      ENTITY_DATA(self, Entity35Data)->unk_04 = sub_080066E8((s32) self);
+      if ((ENTITY_DATA(self, Entity35Data)->unk_08 & 4) && (self->direction == ENTITY_DATA(self, Entity35Data)->unk_04))
+      {
+        self->state = 5;
+      }
+    }
+    else
+    {
+      ENTITY_DATA(self, Entity35Data)->unk_04 = sub_080066E8((s32) self);
+      if (ENTITY_DATA(self, Entity35Data)->unk_08 & 4)
+      {
+        self->state = 5;
+      }
+      else
+      {
+        self->state = 2;
+        ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+      }
+    }
+    return;
+  }
+  if (ENTITY_DATA(self, Entity35Data)->unk_08 & 1)
+  {
+    if (sub_08054DF8() & 1)
+    {
+      ENTITY_DATA(self, Entity35Data)->unk_04 = (self->direction + 2) & 6;
+    }
+    else
+    {
+      ENTITY_DATA(self, Entity35Data)->unk_04 = (self->direction - 2) & 6;
+    }
+  }
+  else
+  {
+    if (ENTITY_DATA(self, Entity35Data)->unk_08 & 2)
+    {
+      ENTITY_DATA(self, Entity35Data)->unk_04 = sub_080242C8(self);
+      ENTITY_DATA(self, Entity35Data)->unk_08 |= 0x10;
+    }
+    else
+    {
+      if (ENTITY_DATA(self, Entity35Data)->unk_08 & 4)
+      {
+        ENTITY_DATA(self, Entity35Data)->unk_04 = sub_080066E8((s32) self);
+        self->state = 5;
+        return;
+      }
+      else
+      {
+        ENTITY_DATA(self, Entity35Data)->unk_04 = sub_08054DF8() & 6;
+      }
+    }
+  }
+  ENTITY_DATA(self, Entity35Data)->unk_04 = sub_080243C0(self->direction, ENTITY_DATA(self, Entity35Data)->unk_04, (s32) (((u8 *) self) + 4));
+  if (ENTITY_DATA(self, Entity35Data)->unk_04 != self->direction)
+  {
+    sub_080347BC((s32) self->sprite, self->direction, 3);
+    self->state = 2;
+    ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+    self->velX = 0;
+    self->velY = 0;
+    self->velZ = 0;
+  }
+  else
+  {
+    self->state = 3;
+  }
+}
 
 void Entity35_State2(struct Entity *self)
 {
@@ -195,7 +271,40 @@ void Entity35_State8(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_35_2", Entity35_State9);
+void Entity35_State9(struct Entity *self)
+{
+  s32 temp_r0;
+  s32 temp_r6;
+  temp_r6 = ENTITY_DATA(self, Entity35Data)->unk_04;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
+  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  if (temp_r0 == 0x28)
+  {
+    sub_0803F5A4(temp_r6, 0);
+    sub_0803F5EC((void *) temp_r6);
+    sub_0803F6D8((void *) temp_r6);
+  }
+  if (ENTITY_DATA(self, Entity35Data)->unk_00 == 0x27)
+  {
+    sub_0804779C((void *) temp_r6, (s32) self->direction, 3, 1);
+    m4aSongNumStart(0xC0);
+    self->flags = (s32) (self->flags & 0x7FFFFFFF);
+  }
+  if (sub_08034824(self->sprite) != 0)
+  {
+    sub_080345E4(self->sprite);
+  }
+  if (((s32) ENTITY_DATA(self, Entity35Data)->unk_00) <= 0)
+  {
+    sub_080345F0(self->sprite);
+    sub_080347BC((s32) self->sprite, (s32) self->direction, 3);
+    ENTITY_DATA(self, Entity35Data)->unk_08 = ENTITY_DATA(self, Entity35Data)->unk_08 & (-0x101);
+    ENTITY_DATA(self, Entity35Data)->unk_08 &= -0x21;
+    ENTITY_DATA(self, Entity35Data)->unk_04 = (s32) self->direction;
+    self->state = 1;
+    sub_08024608(sub_080245B4(temp_r6), 0, 0);
+  }
+}
 
 void Entity35_State10(struct Entity *self)
 {

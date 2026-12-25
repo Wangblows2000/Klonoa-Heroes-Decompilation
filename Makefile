@@ -58,3 +58,10 @@ clean:
 asm/nonmatchings/%.s: ;
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
+
+.PHONY: extract check-assets
+extract:
+	python3 tools/assets/extract.py --rom baserom.gba --out assets
+
+check-assets:
+	python3 tools/assets/roundtrip.py --rom baserom.gba

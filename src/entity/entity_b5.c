@@ -28,7 +28,7 @@ void sub_08024FF0(struct Entity *self, s32 arg1)
 
 s32 sub_08025044(void)
 {
-  if (gUnk_03003670.unk_CC == 0xA)
+  if (((s8) gUnk_03003670.unk_CC) == 0xA)
   {
     return 1;
   }

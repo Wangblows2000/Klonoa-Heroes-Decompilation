@@ -27,13 +27,13 @@ s32 sub_08007C84(u8 *arg0, u8 *arg1)
 
 }
 
-s32 sub_08007CD8(u8 *arg0, u8 *arg1)
+s32 sub_08007CD8(struct Entity *self, struct Entity11Data *data)
 {
   u8 *temp_r0;
-  if (!(8 & M2C_FIELD(arg1, u16 *, 2)))
+  if (!(8 & data->unk_02))
   {
-    temp_r0 = sub_08006590(arg0, 0x40);
-    if ((((temp_r0 != 0) && (sub_0802451C(arg0, temp_r0 + 4) == 0)) && (sub_080245E8(sub_080245B4((s32) temp_r0), 0) == 0)) && ((((u32) ((M2C_FIELD(arg0, s32 *, 4) - M2C_FIELD(temp_r0, s32 *, 4)) + 0x7FF)) <= 0xFFEU) || (((u32) ((M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(temp_r0, s32 *, 0xC)) + 0x7FF)) <= 0xFFEU)))
+    temp_r0 = sub_08006590(self, 0x40);
+    if ((((temp_r0 != 0) && (sub_0802451C(self, temp_r0 + 4) == 0)) && (sub_080245E8(sub_080245B4((s32) temp_r0), 0) == 0)) && ((((u32) ((self->posX - M2C_FIELD(temp_r0, s32 *, 4)) + 0x7FF)) <= 0xFFEU) || (((u32) ((self->posZ - M2C_FIELD(temp_r0, s32 *, 0xC)) + 0x7FF)) <= 0xFFEU)))
     {
       return 1;
     }

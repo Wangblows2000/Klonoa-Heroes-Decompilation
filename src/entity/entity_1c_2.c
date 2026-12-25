@@ -4,9 +4,44 @@ void Entity1C_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", sub_0801FE04);
+extern s32 gUnk_08068460_01FE04[][2] __asm__("gUnk_08068460");
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", sub_0801FE64);
+void sub_0801FE04(s32 arg0, s32 *arg1, s32 arg2)
+{
+  arg0 >>= 1;
+  arg1[0] = gUnk_08068460_01FE04[arg0][0] / arg2;
+  arg1[2] = gUnk_08068460_01FE04[arg0][1] / arg2;
+  arg1[0] = (gUnk_03003080 * arg1[0]) / 0x100;
+  arg1[2] = (gUnk_03003080 * arg1[2]) / 0x100;
+}
+
+extern s32 gUnk_08068460_01FE64[][2] __asm__("gUnk_08068460");
+
+void sub_0801FE64(struct Entity *self, s32 arg1)
+{
+  s32 d = self->direction >> 1;
+  u8 *t = sub_08006590(self, 0x38);
+  if (t != 0)
+  {
+    if (d & 1)
+    {
+      self->velX = (M2C_FIELD(t, s32 *, 4) - self->posX) / arg1;
+      self->velZ = 0;
+    }
+    else
+    {
+      self->velX = 0;
+      self->velZ = (M2C_FIELD(t, s32 *, 0xC) - self->posZ) / arg1;
+    }
+  }
+  else
+  {
+    self->velX = gUnk_08068460_01FE64[d][0] / arg1;
+    self->velZ = gUnk_08068460_01FE64[d][1] / arg1;
+  }
+  self->velX = (self->velX * gUnk_03003080) / 0x100;
+  self->velZ = (self->velZ * gUnk_03003080) / 0x100;
+}
 
 void Entity1C_State1(struct Entity *self, struct Entity1CData *data)
 {
