@@ -165,7 +165,20 @@ void sub_08039A38(u8 *arg0)
   gUnk_08251788_039A38[arg0[2]](arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039A50);
+void sub_08039A50(Rh_039A50 *a)
+{
+    Rc_039A50 *o;
+    u32 i;
+    o = (Rc_039A50 *)((u8 *)a + a->fC);
+    for (i = 0; i < a->f2; i++) {
+        if (o->f2 == (*(Game_039A50 *) &gUnk_03003670).f196 && (o->f1E >= 0 || (u16)o->f1E == 0x8182)) {
+            if (o->f1E == 0 || (u16)o->f1E == 0x8182)
+                o->f1E = 0;
+            sub_08027C60(o);
+        }
+        o++;
+    }
+}
 
 void sub_08039ABC(u8 *arg0)
 {
@@ -326,16 +339,138 @@ void sub_08039D0C(u8 *arg0)
   gUnk_082517B0_039D0C[arg0[1]](arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039D24);
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; s32 f40, f44; } St_039D24;
+typedef struct Ent_039D24 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039D24 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039D24;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_039D24;
+typedef struct { u8 p0[0x10]; s16 f10; volatile s16 f12; u8 p14[2]; u16 n; s32 f18; s32 off; } Map_039D24;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039D24 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_039D24 *pl; u8 p138[8]; Key_039D24 k[3]; s32 f158; u8 p15C[0xC]; u8 f168, f169, p16A[2]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_039D24;
+typedef struct { s32 x, y, z; } V3_039D24;
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039DB0);
+void sub_08039D24(void)
+{
+    Ent_039D24 *q = (*(Game_039D24 *) &gUnk_03003670).pl;
+    V3_039D24 v;
+    s32 a, s, t;
+    a = sub_08054DF8() & 0xFF;
+    s = ((sub_08054DF8() & 15) + 16) << 8;
+    v.x = q->x + (s * gUnk_0806A82C[(a & 0xFF) + 64] >> 11);
+    v.y = q->y;
+    v.z = q->z + (s * gUnk_0806A82C[a & 0xFF] >> 11);
+    t = (((*(Game_039D24 *) &gUnk_03003670).f16C & 31) << 4) + 128;
+    if (t > 512)
+        t = 512;
+    sub_08007B04(&v, t);
+}
+
+void sub_08039DB0(Ent_039DB0 *p, s32 k)
+{
+    switch (k) {
+    default:
+    case 1:
+        sub_080347BC(p->spr, p->dir, 0);
+        break;
+    case 2:
+        if (((*(Game_039DB0 *) &gUnk_03003670).fCC == 2 && ((*(Game_039DB0 *) &gUnk_03003670).fCD == 3 || (*(Game_039DB0 *) &gUnk_03003670).fCD == 4))) {
+            p->dir += 2;
+            p->f4C = 1;
+            p->x += 0x1000;
+            p->z -= 0x1000;
+        } else if ((*(Game_039DB0 *) &gUnk_03003670).fCC == 10 && (*(Game_039DB0 *) &gUnk_03003670).fCD == 2) {
+            p->dir += 2;
+            p->f4C = 1;
+            p->x += 0x1000;
+            p->z -= 0x1000;
+        } else if ((*(Game_039DB0 *) &gUnk_03003670).fCC == 12) {
+            p->dir += 2;
+            p->f4C = 1;
+            p->x += 0x1000;
+            p->z -= 0x1000;
+        }
+        sub_080347BC(p->spr, p->dir, 1);
+        break;
+    case 3:
+        sub_080347BC(p->spr, p->dir, 2);
+        break;
+    case 4:
+        p->f4C = 1;
+        p->x += 0x1000;
+        p->z -= 0x1000;
+        sub_080347BC(p->spr, p->dir, 3);
+        break;
+    case 5:
+        if ((*(Game_039DB0 *) &gUnk_03003670).fCC == 15) {
+            if ((*(Game_039DB0 *) &gUnk_03003670).fCE > 2)
+                p->dir += 2;
+        } else if ((*(Game_039DB0 *) &gUnk_03003670).fCC == 10) {
+            p->dir += 2;
+        } else if (!((*(Game_039DB0 *) &gUnk_03003670).fCD & 1)) {
+            p->dir += 2;
+        }
+        sub_080347BC(p->spr, p->dir, 4);
+        break;
+    case 6:
+        p->f4C = 1;
+        p->x += 0x1000;
+        p->z -= 0x1000;
+        sub_080347BC(p->spr, p->dir, 5);
+        break;
+    case 7:
+        sub_080347BC(p->spr, p->dir, 6);
+        break;
+    }
+}
 
 void sub_08039F58(u8 *arg0)
 {
   sub_080350BC(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, (s32) M2C_FIELD(arg0, s8 *, 0x2F));
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_08039F70);
+void sub_08039F70(MapObj_039F70 *o, s32 x, s32 y, s32 z, s32 e)
+{
+    Ent_039F70 *q;
+    void *s;
+    s32 a, b, c, v;
+    Ent_039F70 *p = (Ent_039F70 *)sub_08053034();
+    if (p == 0)
+        return;
+    s = sub_08034460();
+    if (s == 0)
+        return;
+    a = o->f8;
+    b = o->f9;
+    c = o->fA;
+    sub_08052FE0(p);
+    p->f0 = 14;
+    p->f1 = 1;
+    p->cb = sub_08039F58;
+    p->f2 = 0;
+    p->f3 = e;
+    p->spr = s;
+    p->x = x << 8;
+    p->y = y << 8;
+    p->z = z << 8;
+    p->f4C = 0;
+    p->f50 = a;
+    p->dir = b;
+    p->f48 = p->dir;
+    p->f2D = c;
+    v = (s32)sub_080343D0(38);
+    sub_08034CF0(p->spr, v);
+    if ((*(Game_039F70 *) &gUnk_03003670).fCC <= 9)
+        sub_08039DB0(p, (*(Game_039F70 *) &gUnk_03003670).fCC);
+    else if ((*(Game_039F70 *) &gUnk_03003670).fCC > 10)
+        sub_08039DB0(p, (*(Game_039F70 *) &gUnk_03003670).fCC - 10);
+    else
+        sub_08039DB0(p, (*(Game_039F70 *) &gUnk_03003670).fCD);
+    sub_0803489C(p->spr, 6);
+    q = (*(Game_039F70 *) &gUnk_03003670).pl;
+    p->f44 = 0x2800;
+    if (p->f4C == 1)
+        p->f44 |= 0x1400;
+    if (q->st->flags & 0x1000)
+        p->f44 = p->f44 * 3 / 2;
+    p->flags |= 0x100000;
+}
 
 void sub_0803A08C(u8 *arg0)
 {
@@ -357,7 +492,33 @@ void sub_0803A08C(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A0FC);
+void sub_0803A0FC(Ent_03A0FC *p)
+{
+    Ent_03A0FC *q = (*(Game_03A0FC *) &gUnk_03003670).pl;
+    s32 dx = q->x - p->x;
+    s32 d, dz = q->z - p->z;
+    if (dx < 0)
+        dx = -dx;
+    if (dz < 0)
+        dz = -dz;
+    d = dx + dz;
+    if (d < p->f44 && ((*(Sy_03A0FC *) &gUnk_03005F60).fA & 3)) {
+        switch (p->f48) {
+        case 0:
+            if ((*(Game_03A0FC *) &gUnk_03003670).f168 != 0) {
+                (*(Game_03A0FC *) &gUnk_03003670).f168--;
+                p->f2++;
+            }
+            break;
+        case 1:
+            if ((*(Game_03A0FC *) &gUnk_03003670).f169 != 0) {
+                (*(Game_03A0FC *) &gUnk_03003670).f169--;
+                p->f2++;
+            }
+            break;
+        }
+    }
+}
 
 void sub_0803A170(u8 *arg0)
 {
@@ -465,7 +626,59 @@ void sub_0803A2F4(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A320);
+void sub_0803A320(Ent_03A320 *p)
+{
+    s32 k;
+    if ((*(Game_03A320 *) &gUnk_03003670).fCC == 10)
+        k = (*(Game_03A320 *) &gUnk_03003670).fCD;
+    else
+        k = (*(Game_03A320 *) &gUnk_03003670).fCC;
+    switch (k) {
+    default:
+    case 1:
+        sub_080347BC(p->spr, p->dir, 0);
+        break;
+    case 2:
+        if ((*(Game_03A320 *) &gUnk_03003670).fCC == 10)
+            p->dir += 2;
+        else if ((*(Game_03A320 *) &gUnk_03003670).fCD == 3 || (*(Game_03A320 *) &gUnk_03003670).fCD == 4)
+            p->dir += 2;
+        sub_080347BC(p->spr, p->dir, 1);
+        break;
+    case 12:
+        p->dir += 2;
+        sub_080347BC(p->spr, p->dir, 1);
+        break;
+    case 3:
+    case 13:
+        sub_080347BC(p->spr, p->dir, 2);
+        break;
+    case 4:
+    case 14:
+        sub_080347BC(p->spr, p->dir, 3);
+        break;
+    case 5:
+        if ((*(Game_03A320 *) &gUnk_03003670).fCC == 10)
+            p->dir += 2;
+        else if (!((*(Game_03A320 *) &gUnk_03003670).fCD & 1))
+            p->dir += 2;
+        sub_080347BC(p->spr, p->dir, 4);
+        break;
+    case 15:
+        if ((*(Game_03A320 *) &gUnk_03003670).fCE > 2)
+            p->dir += 2;
+        sub_080347BC(p->spr, p->dir, 4);
+        break;
+    case 6:
+    case 16:
+        sub_080347BC(p->spr, p->dir, 5);
+        break;
+    case 7:
+    case 17:
+        sub_080347BC(p->spr, p->dir, 6);
+        break;
+    }
+}
 
 s32 sub_0803A498(s32 arg0)
 {
@@ -480,15 +693,331 @@ s32 sub_0803A498(s32 arg0)
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A4C8);
+void sub_0803A4C8(Ent_03A4C8 *a, MapObj_03A4C8 *o, s32 b, s32 c)
+{
+  Ent_03A4C8 *q = (*(Game_03A4C8 *) &gUnk_03003670).pl;
+  void *s;
+  s32 v;
+  s16 r;
+  Ent_03A4C8 *p = (Ent_03A4C8 *) sub_08053034();
+  if (p == 0)
+  {
+    return;
+  }
+  if (0 == (s = sub_08034460()))
+  {
+    return;
+  }
+  sub_08052FE0(p);
+  p->f0 = 14;
+  p->f1 = 3;
+  p->cb = sub_0803A2F4;
+  p->f2 = 0;
+  p->f3 = b;
+  p->f2C = c;
+  p->flags |= 1;
+  p->spr = s;
+  p->st = (St_03A4C8 *) sub_0803A498(p);
+  if (sub_080511E0(&a->x, 8) != 0)
+  {
+    p->x = q->x;
+    p->y = q->y + 0x2000;
+    p->z = q->z;
+  }
+  else
+  {
+    p->x = a->x;
+    p->y = a->y;
+    p->z = a->z;
+  }
+  r = 0xFF & sub_08054DF8();
+  p->vx = (gUnk_0806A82C[r + 64] * 16) >> 8;
+  p->vy = 0x100;
+  p->vz = (gUnk_0806A82C[r] * 16) >> 8;
+  p->ax = 0;
+  p->ay = -16;
+  p->az = 0;
+  p->f50 = o->f9;
+  p->dir = 0;
+  switch (p->f50)
+  {
+    case 0:
+      p->f44 = ((o->fA & 15) << 4) | (o->fB & 15);
+      p->f48 = (((o->pC[0] & 15) << 8) | ((o->pC[1] & 15) << 4)) | (o->pC[2] & 15);
+      v = (s32) sub_080343D0(39);
+      sub_08034CF0(p->spr, v);
+      sub_080347BC(p->spr, p->dir, 0);
+      sub_080346A0(p->spr, 3);
+      break;
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A68C);
+    case 1:
+      p->f44 = (((o->pC[0] * 1000) + (o->pC[1] * 100)) + (o->pC[2] * 10)) + o->pC[3];
+      v = (s32) sub_080343D0(39);
+      sub_08034CF0(p->spr, v);
+      sub_080347BC(p->spr, p->dir, 0);
+      sub_080346A0(p->spr, 3);
+      break;
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A7E4);
+    case 2:
+      p->dir = 4;
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803A910);
+    case 3:
+      if (p->dir == 0)
+    {
+      p->dir = 5;
+    }
+      v = (s32) sub_080343D0(38);
+      sub_08034CF0(p->spr, v);
+      sub_0803A320(p);
+      sub_080346A0(p->spr, 3);
+      sub_0803489C(p->spr, 6);
+      break;
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_0803AA50);
+  }
+
+  p->flags |= 0x100000;
+}
+
+void sub_0803A68C(V3_03A68C *a, s32 b)
+{
+  s32 v1;
+  u16 v0;
+  u8 buf[8];
+  Ent_03A68C *q = (*(Game_03A68C *) &gUnk_03003670).pl;
+  void *s;
+  s32 v;
+  s16 r;
+  Ent_03A68C *p = sub_08053034();
+  if (p == 0)
+  {
+    return;
+  }
+  if ((s = sub_08034460()) == 0)
+  {
+    return;
+  }
+  sub_08052FE0(p);
+  p->f0 = 14;
+  p->f1 = 3;
+  p->cb = sub_0803A2F4;
+  p->f2 = 0;
+  p->f3 = 255;
+  p->spr = s;
+  v1 = sub_0803A498(p);
+  p->st = v1;
+  if (sub_080511E0(a, 8) != 0)
+  {
+    p->x = q->x;
+    p->y = q->y + 0x2000;
+    p->z = q->z;
+  }
+  else
+  {
+    p->x = a->x;
+    p->y = a->y;
+    p->z = a->z;
+  }
+  r = 0xFF & sub_08054DF8();
+  p->vx = (gUnk_0806A82C[r + 64] * 16) >> 8;
+  p->vy = 0x100;
+  p->vz = (gUnk_0806A82C[r] * 16) >> 8;
+  p->ax = 0;
+  p->ay = -16;
+  p->az = 0;
+  v0 = 8;
+  sub_0804E2C8(b, buf);
+  p->f44 = ((buf[0] & 15) << 4) | (buf[1] & 15);
+  p->f48 = (((buf[2] & 15) << v0) | (((s32) (buf[3] & 15)) << 4)) | (buf[4] & 15);
+  v = sub_080343D0(39);
+  sub_08034CF0(p->spr, v);
+  sub_080347BC(p->spr, p->dir, 0);
+  sub_080346A0(p->spr, 3);
+  v = sub_080343D0(40);
+  sub_08034CF0(p->st, v);
+  sub_080347BC(p->st, 0, 14);
+  p->flags |= 0x100000;
+}
+
+void sub_0803A7E4(V3_03A7E4 *a, s32 b, s32 c)
+{
+    Ent_03A7E4 *q = (*(Game_03A7E4 *) &gUnk_03003670).pl;
+    Ent_03A7E4 *p;
+    void *s;
+    s32 k = 3, v;
+    if (b == 1)
+        k = 2;
+    switch (k) {
+    case 2:
+        if (sub_08053824(5, c, 5, 0) == 1)
+            return;
+        break;
+    case 3:
+        if (sub_08053824(5, c, 6, 0) == 1)
+            return;
+        break;
+    }
+    p = (Ent_03A7E4 *)sub_08053034();
+    if (p == 0)
+        return;
+    s = sub_08034460();
+    if (s == 0)
+        return;
+    sub_08052FE0(p);
+    p->f0 = 14;
+    p->f1 = 3;
+    p->cb = sub_0803A2F4;
+    p->f2 = 0;
+    p->f3 = c;
+    p->flags |= 2;
+    p->spr = s;
+    p->st = (St_03A7E4 *)sub_0803A498(p);
+    if (sub_080511E0(a, 8) != 0) {
+        p->x = q->x;
+        p->y = q->y + 0x2000;
+        p->z = q->z;
+    } else {
+        p->x = a->x;
+        p->y = a->y;
+        p->z = a->z;
+    }
+    p->f4C = p->y;
+    p->vy = 0x100;
+    p->ay = -16;
+    p->dir = 0;
+    p->f50 = k;
+    switch (p->f50) {
+    case 2:
+        p->dir = 4;
+    case 3:
+        if (p->dir == 0)
+            p->dir = 5;
+        v = (s32)sub_080343D0(38);
+        sub_08034CF0(p->spr, v);
+        sub_0803A320(p);
+        sub_080346A0(p->spr, 3);
+        sub_0803489C(p->spr, 6);
+        break;
+    }
+    p->flags |= 0x100000;
+}
+
+void sub_0803A910(MapObj_03A910 *o, s32 b)
+{
+    Ent_03A910 *p;
+    void *s;
+    s32 v;
+    if (o->f8 == 0)
+        return;
+    p = (Ent_03A910 *)sub_08053034();
+    if (p == 0)
+        return;
+    s = sub_08034460();
+    if (s == 0)
+        return;
+    sub_08052FE0(p);
+    p->f0 = 14;
+    p->f1 = 3;
+    p->cb = sub_0803A2F4;
+    p->f2 = 2;
+    if (o->f8 == 4)
+        p->f3 = 255;
+    else
+        p->f3 = b;
+    p->flags |= 4;
+    p->spr = s;
+    p->st = (St_03A910 *)sub_0803A498(p);
+    p->x = o->f2 << 8;
+    p->y = o->f4 << 8;
+    p->z = o->f6 << 8;
+    p->dir = 0;
+    switch (o->f8) {
+    case 1:
+    case 4:
+        p->f50 = 0;
+        p->f44 = ((o->f9 & 15) << 4) | (o->fA & 15);
+        p->f48 = ((o->fB & 15) << 8) | ((o->pC[0] & 15) << 4) | (o->pC[1] & 15);
+        v = (s32)sub_080343D0(39);
+        sub_08034CF0(p->spr, v);
+        sub_080347BC(p->spr, p->dir, 0);
+        sub_080346A0(p->spr, 3);
+        break;
+    case 2:
+        p->f50 = 2;
+        p->dir = 4;
+    case 3:
+        if (p->dir == 0) {
+            p->dir = 5;
+            p->f50 = 3;
+        }
+        p->vy = 48;
+        p->ay = -1;
+        v = (s32)sub_080343D0(38);
+        sub_08034CF0(p->spr, v);
+        sub_0803A320(p);
+        sub_080346A0(p->spr, 3);
+        sub_0803489C(p->spr, 6);
+        break;
+    }
+    p->flags |= 0x100000;
+}
+
+void sub_0803AA50(MapObj_03AA50 *o, s32 b)
+{
+    Ent_03AA50 *p;
+    void *s;
+    s32 v;
+    p = (Ent_03AA50 *)sub_08053034();
+    if (p == 0)
+        return;
+    s = sub_08034460();
+    if (s == 0)
+        return;
+    sub_08052FE0(p);
+    p->f0 = 14;
+    p->f1 = 3;
+    p->cb = sub_0803A2F4;
+    p->f2 = 2;
+    p->f3 = b;
+    p->spr = s;
+    p->st = (St_03AA50 *)sub_0803A498(p);
+    p->x = o->f2 << 8;
+    p->y = o->f4 << 8;
+    p->z = o->f6 << 8;
+    p->f50 = o->f8;
+    p->dir = 0;
+    switch (p->f50) {
+    case 0:
+    case 4:
+        p->f44 = ((o->f9 & 15) << 4) | (o->fA & 15);
+        p->f48 = ((o->fB & 15) << 8) | ((o->pC[0] & 15) << 4) | (o->pC[1] & 15);
+        v = (s32)sub_080343D0(39);
+        sub_08034CF0(p->spr, v);
+        sub_080347BC(p->spr, p->dir, 0);
+        sub_080346A0(p->spr, 3);
+        break;
+    case 1:
+        p->f44 = o->fB * 10000 + o->pC[0] * 1000 + o->pC[1] * 100 + o->pC[2] * 10 + o->pC[3];
+        v = (s32)sub_080343D0(39);
+        sub_08034CF0(p->spr, v);
+        sub_080347BC(p->spr, p->dir, 0);
+        sub_080346A0(p->spr, 3);
+        break;
+    case 2:
+        p->dir = 4;
+    case 3:
+        if (p->dir == 0)
+            p->dir = 5;
+        p->vy = 48;
+        p->ay = -1;
+        v = (s32)sub_080343D0(38);
+        sub_08034CF0(p->spr, v);
+        sub_0803A320(p);
+        sub_080346A0(p->spr, 3);
+        sub_0803489C(p->spr, 6);
+        break;
+    }
+    p->flags |= 0x100000;
+}
 
 s32 sub_0803ABC0(Ent_03ABC0 *p)
 {

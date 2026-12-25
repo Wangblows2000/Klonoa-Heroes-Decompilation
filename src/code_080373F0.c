@@ -189,7 +189,128 @@ void sub_08037B00(Ent_037B00 *p, s32 b, s8 c)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08037B84);
+void sub_08037B84(Ent_037B84 *p)
+{
+  s32 n = 10;
+  s32 m = 1;
+  u8 d;
+  s8 w;
+  s32 a;
+  u16 v;
+  switch (p->f44)
+  {
+    case 0:
+      m = 3;
+      n = 11;
+      break;
+
+    case 1:
+      m = 4;
+      n = 4;
+      break;
+
+    case 2:
+      n = 12;
+      break;
+
+  }
+
+  if ((*(Sy_037B84 *) &gUnk_03005F60).fA & 1)
+  {
+    p->f44++;
+    if (p->f44 > 1)
+    {
+      p->f44 = 0;
+    }
+    p->f48 = 0;
+    p->f4C = 1;
+  }
+  if ((*(Sy_037B84 *) &gUnk_03005F60).fA & 0x200)
+  {
+    p->f4C = 1;
+    p->f48++;
+    if (p->f48 == m)
+    {
+      p->f48 = 0;
+    }
+  }
+  else
+  {
+    if ((*(Sy_037B84 *) &gUnk_03005F60).fA & 0x100)
+    {
+      sub_08037AD0();
+    }
+  }
+  v = (*(Sy_037B84 *) &gUnk_03005F60).fC & 0x40;
+  if (v != 0)
+  {
+    p->f4C--;
+    if (p->f4C < 0)
+    {
+      p->f4C = n - 1;
+    }
+  }
+  else
+  {
+    if ((*(Sy_037B84 *) &gUnk_03005F60).fC & 0x80)
+    {
+      p->f4C++;
+      if (p->f4C == n)
+      {
+        p->f4C = 0;
+      }
+    }
+  }
+  d = 0;
+  if ((*(Sy_037B84 *) &gUnk_03005F60).fC & 0x10)
+  {
+    d = 1;
+  }
+  else
+  {
+    if ((*(Sy_037B84 *) &gUnk_03005F60).fC & 0x20)
+    {
+      d = -1;
+    }
+  }
+  switch (p->f44)
+  {
+    case 0:
+      switch (p->f48)
+    {
+      case 0:
+        sub_0804EA00(gUnk_080694C4, 116, 20);
+        break;
+
+      case 1:
+        sub_0804EA00(gUnk_080694CC, 116, 20);
+        break;
+
+      case 2:
+        sub_0804EA00(gUnk_080694D4, 116, 20);
+        break;
+
+    }
+
+      a = n;
+      w = (s8) d;
+      ((void (*)(void *, s32, s32)) sub_080376DC)(p, a, w);
+      break;
+
+    case 1:
+      sub_0804EA00(gUnk_080694DC, 76, 20);
+      a = n;
+      w = (s8) d;
+      ((void (*)(void *, s32, s32)) sub_08037B00)(p, a, w);
+      if ((*(Sy_037B84 *) &gUnk_03005F60).fA & 0x100)
+    {
+      sub_080375E0();
+    }
+      break;
+
+  }
+
+}
 
 extern void (*const gUnk_082516D4_037CEC[])(void *arg0) __asm__("gUnk_082516D4");
 

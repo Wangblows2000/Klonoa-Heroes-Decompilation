@@ -288,7 +288,20 @@ void sub_0803B9AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   sub_0803B964(arg0, arg1 + 8, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803AC6C", sub_0803BA14);
+void sub_0803BA14(Ent_03BA14 *p)
+{
+    s32 k, n;
+    if (p->f2D == 1 && p->f48 != 0)
+        k = 1 << ((3600 - p->f48) % 60 / 5);
+    else
+        k = 0;
+    n = p->f48 % 60 * 10 / 6;
+    sub_0803B9AC(p->f4C, 104, 144, k & 3);
+    sub_0803B9AC(p->f48 / 60, 128, 144, (k >> 2) & 3);
+    sub_0803B9AC(n, 152, 144, (k >> 4) & 3);
+    sub_0803B964(10, 120, 144);
+    sub_0803B964(11, 144, 144);
+}
 
 void sub_0803BAA8(u8 *arg0)
 {

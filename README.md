@@ -7,15 +7,15 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-25 15:19:37Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-25 15:31:56Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
-| Entities | `████████████████░░░░` 82.62% | 102,912 / 124,560 | 1,095 / 1,167 | 72 |
-| Engine | `█████████░░░░░░░░░░░` 49.55% | 142,388 / 287,340 | 2,096 / 2,420 | 324 |
+| Entities | `█████████████████░░░` 87.30% | 108,748 / 124,560 | 1,115 / 1,167 | 52 |
+| Engine | `███████████░░░░░░░░░` 58.46% | 167,996 / 287,340 | 2,177 / 2,420 | 243 |
 | SDK (sound, EEPROM, BIOS, startup) | `████████████████████` 100.00% | 10,268 / 10,268 | 158 / 158 | 0 |
 | C runtime (libgcc, libc) | `████████████████████` 100.00% | 3,660 / 3,660 | 108 / 108 | 0 |
-| **Total** | `████████████░░░░░░░░` 60.87% | 259,228 / 425,828 | 3,457 / 3,853 | 396 |
+| **Total** | `█████████████░░░░░░░` 68.26% | 290,672 / 425,828 | 3,558 / 3,853 | 295 |
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**

@@ -4,7 +4,123 @@ void Entity27_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_27_2", Entity27_State1);
+void Entity27_State1(struct Entity *self, struct Entity27Data *data)
+{
+  u8 *v0;
+  s32 v;
+  s32 d;
+  data->unk_02 &= 0xFEEF;
+  if (sub_08024E94(self) <= 8)
+  {
+    switch (sub_08054DF8() % 10)
+    {
+      default:
+        if (sub_08024E94(self) <= 7)
+      {
+        data->unk_04 = sub_08024E94(self);
+      }
+      else
+      {
+        data->unk_04 = sub_080066B8((s32) self);
+      }
+        if (self->direction == data->unk_04)
+      {
+        data->unk_00 = 120;
+        self->state = 17;
+      }
+      else
+      {
+        data->unk_00 = 20;
+        self->state = 2;
+      }
+        self->substate = 1;
+        if (M2C_FIELD(self->sprite, s8 *, 0x10) != 4)
+      {
+        sub_080347BC((s32) self->sprite, self->direction, 4);
+      }
+        break;
+
+      case 8U:
+        data->unk_04 = 0;
+        self->state = 2;
+        self->substate = 5;
+        break;
+
+      case 9:
+        data->unk_04 = 0;
+        self->state = 2;
+        self->substate = 7;
+        break;
+
+    }
+
+    return;
+  }
+  if (data->unk_02 & 1)
+  {
+    d = data->unk_04;
+    v = ((sub_08054DF8() & 1) ? (d - 2) : (d + 2)) & 6;
+    data->unk_04 = v;
+    data->unk_02 |= 0x10;
+    self->substate = 3;
+  }
+  else
+  {
+    if (data->unk_02 & 2)
+    {
+      data->unk_04 = sub_080242C8(self);
+      M2C_FIELD(data, s16 *, 2) |= 0x10;
+      self->substate = 3;
+    }
+    else
+    {
+      if (0x40 & data->unk_02)
+      {
+        self->state = 9;
+        return;
+      }
+      else
+      {
+        switch (sub_08054DF8() % 4)
+        {
+          case 0:
+
+          default:
+            data->unk_04 = sub_08054DF8() & 6;
+            self->substate = 3;
+            break;
+
+          case 2:
+            data->unk_04 = 0;
+            self->substate = 5;
+            break;
+
+          case 3:
+            data->unk_04 = 0;
+            self->substate = 7;
+            break;
+
+        }
+
+      }
+    }
+  }
+  data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+  if (data->unk_04 != self->direction)
+  {
+    self->velZ = 0;
+    self->velY = 0;
+    self->velX = 0;
+    sub_080347BC((s32) self->sprite, self->direction, 4);
+    data->unk_00 = 20;
+    self->state = 2;
+  }
+  else
+  {
+    data->unk_00 = 0;
+    self->state = 2;
+  }
+}
 
 void Entity27_State2(struct Entity *self, struct Entity27Data *data)
 {
@@ -35,7 +151,41 @@ void Entity27_State3(struct Entity *self, struct Entity27Data *data)
   sub_080347BC((s32) self->sprite, (s32) self->direction, 5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_27_2", Entity27_State4);
+void Entity27_State4(struct Entity *self, struct Entity27Data *data)
+{
+  M2C_FIELD(data, s16 *, 0) -= 1;
+  if (((s16) data->unk_00) <= 0)
+  {
+    self->state = 1;
+  }
+  else
+  {
+    if (data->unk_02 & 1)
+    {
+      self->state = 1;
+    }
+    else
+    {
+      if (data->unk_02 & 2)
+      {
+        if (!(data->unk_02 & 0x10))
+        {
+          self->state = 1;
+        }
+      }
+      else
+      {
+        if (data->unk_02 & 0x40)
+        {
+          if (!(data->unk_02 & 0x10))
+          {
+            self->state = 9;
+          }
+        }
+      }
+    }
+  }
+}
 
 void Entity27_State5(struct Entity *self, struct Entity27Data *data)
 {
@@ -242,4 +392,122 @@ void Entity27_State18(struct Entity *self)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_27_2", Entity27_Update);
+void Entity27_Update(struct Entity *self)
+{
+  s32 v[3];
+  s32 z[3];
+  s32 tmp;
+  s32 f;
+  s32 k;
+  u8 *r;
+  u8 *q = ((u8 *) self) + 0x44;
+  u8 *t = self->stats;
+  if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+  {
+    f = 0;
+    if ((M2C_FIELD(q, u16 *, 2) & 0x420) == 0x400)
+    {
+      f = 1;
+    }
+    r = sub_08024218(self, f, &tmp);
+    if (r != 0)
+    {
+      if (!(M2C_FIELD(q, u16 *, 2) & 0x20))
+      {
+        if (M2C_FIELD(q, u16 *, 2) & 0x400)
+        {
+          s32 dmg = (M2C_FIELD(q, s16 *, 0xA) * 2) + 180;
+          sub_0804779C(r, tmp, dmg, 180);
+        }
+        else
+        {
+          sub_0804779C(r, tmp, 1, 2);
+        }
+      }
+      if (sub_08024E94(self) > 8)
+      {
+        sub_08024D98((s32) self, (tmp + 4) & 7, 2, 1);
+      }
+      M2C_FIELD(q, u16 *, 2) |= 0x20;
+    }
+    else
+    {
+      M2C_FIELD(q, u16 *, 2) &= 0xFFDF;
+    }
+  }
+  gUnk_08250598[self->state](self, q);
+  if (self->active == 0)
+  {
+    return;
+  }
+  v[0] = self->velX + self->accelX;
+  v[1] = self->velY + self->accelY;
+  v[2] = self->velZ + self->accelZ;
+  tmp = sub_08007A34((u8 *) v);
+  sub_08027B50(tmp, z, 16, 1);
+  z[0] += self->posX + v[0];
+  z[2] += self->posZ + v[2];
+  k = sub_08006E9C(z[0], z[2]);
+  if (k == 0)
+  {
+    self->posX += v[0];
+    self->posY += v[1];
+    self->posZ += v[2];
+    M2C_FIELD(q, u16 *, 2) &= 0xFFFE;
+  }
+  else
+  {
+    M2C_FIELD(q, u16 *, 2) |= 1;
+    if (M2C_FIELD(q, u16 *, 2) & 0x400)
+    {
+      z[0] >>= 8;
+      z[1] >>= 8;
+      z[2] >>= 8;
+      M2C_FIELD(q, s16 *, 4) = (u8) sub_08006ACC((s32) z, M2C_FIELD(q, s16 *, 4), k);
+      m4aSongNumStart(200);
+    }
+  }
+  sub_08024DB8((s32) (((u8 *) self) + 0x1C), 0x20);
+  self->posY += self->velY + self->accelY;
+  self->velY -= sub_08024E10(24);
+  if (self->posY < 0)
+  {
+    self->posY = 0;
+    self->velY = 0;
+  }
+  if (sub_080244D4(self, (u16) (M2C_FIELD(q, u16 *, 2) & 2)) != 0)
+  {
+    M2C_FIELD(q, u16 *, 2) |= 2;
+  }
+  else
+  {
+    M2C_FIELD(q, u16 *, 2) &= 0xFFFD;
+  }
+  if (sub_08024AB0(self) != 0)
+  {
+    M2C_FIELD(q, u16 *, 2) |= 0x40;
+  }
+  else
+  {
+    M2C_FIELD(q, u16 *, 2) &= 0xFFBF;
+  }
+  if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+  {
+    if (M2C_FIELD(t, s16 *, 0x2C) > 0)
+    {
+      M2C_FIELD(t, s16 *, 0x2C) -= 1;
+    }
+    if (M2C_FIELD(t, s16 *, 0) <= 0)
+    {
+      M2C_FIELD(t, s16 *, 0x2C) = 0;
+      M2C_FIELD(q, u16 *, 2) |= 0x8000;
+      self->state = 18;
+    }
+    M2C_FIELD(q, u16 *, 8) = M2C_FIELD(t, u16 *, 0);
+    if (self->flags & 0x80000)
+    {
+      M2C_FIELD(q, u16 *, 2) |= 0x8000;
+      sub_080009A0(self);
+    }
+  }
+}

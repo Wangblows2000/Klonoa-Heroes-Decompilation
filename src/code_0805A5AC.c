@@ -61,9 +61,9 @@ s32 sub_0805A5E4(s32 arg0, s32 arg1)
   s32 f;
   s32 c = ((G *) ((u8 *) (&gUnk_030069D0)))->cur;
   T *t = &((G *) ((u8 *) (&gUnk_030069D0)))->t[c];
-  I *p = ((I *) (gUnk_0825C884 + ((s32) (&gUnk_0825C884)))) + t->a[t->cur];
-  E *a = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
-  E *b = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
+  I *p = ((I *) ((*((s32 *) (&gUnk_0825C884))) + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + t->a[t->cur];
+  E *a = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
+  E *b = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
   if (t->u[2] < p->h[13])
   {
     f = 0;
@@ -131,9 +131,9 @@ s32 sub_0805A674(s32 arg0, s32 arg1)
   s32 f;
   s32 c = ((G *) ((u8 *) (&gUnk_030069D0)))->cur;
   T *t = &((G *) ((u8 *) (&gUnk_030069D0)))->t[c];
-  I *p = ((I *) (gUnk_0825C884 + ((s32) (&gUnk_0825C884)))) + t->a[t->cur];
-  E *a = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
-  E *b = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
+  I *p = ((I *) ((*((s32 *) (&gUnk_0825C884))) + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + t->a[t->cur];
+  E *a = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
+  E *b = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
   if (t->u[3] < p->h[14])
   {
     f = 0;
@@ -201,9 +201,9 @@ s32 sub_0805A704(s32 arg0, s32 arg1)
   s32 f;
   s32 c = ((G *) ((u8 *) (&gUnk_030069D0)))->cur;
   T *t = &((G *) ((u8 *) (&gUnk_030069D0)))->t[c];
-  I *p = ((I *) (gUnk_0825C888 + ((s32) (&gUnk_0825C884)))) + t->b[t->cur2];
-  E *a = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
-  E *b = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
+  I *p = ((I *) (gUnk_0825C888 + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + t->b[t->cur2];
+  E *a = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
+  E *b = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
   if (t->u[4] < p->h[13])
   {
     f = 0;
@@ -271,9 +271,9 @@ s32 sub_0805A7A0(s32 arg0, s32 arg1)
   s32 f;
   s32 c = ((G *) ((u8 *) (&gUnk_030069D0)))->cur;
   T *t = &((G *) ((u8 *) (&gUnk_030069D0)))->t[c];
-  I *p = ((I *) (gUnk_0825C888 + ((s32) (&gUnk_0825C884)))) + t->b[t->cur2];
-  E *a = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
-  E *b = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
+  I *p = ((I *) (gUnk_0825C888 + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + t->b[t->cur2];
+  E *a = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
+  E *b = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
   if (t->u[5] < p->h[14])
   {
     f = 0;
@@ -334,8 +334,8 @@ s32 sub_0805A83C(s32 arg0, s32 arg1)
   s32 v;
   s32 c = ((G *) ((u8 *) (&gUnk_030069D0)))->cur;
   T *t = &((G *) ((u8 *) (&gUnk_030069D0)))->t[c];
-  E *p = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
-  E *q = ((E *) (gUnk_0825C88C + ((s32) (&gUnk_0825C884)))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
+  E *p = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg0];
+  E *q = ((E *) (gUnk_0825C88C + ((s32) (&(*((s32 *) (&gUnk_0825C884))))))) + ((G *) ((u8 *) (&gUnk_030069D0)))->d[arg1];
   v = (((s16 (*)(s32, s32)) sub_0803EF68)(c, t->u[0]) + p->h[18]) + q->h[18];
   if (v < 0)
   {
@@ -348,7 +348,33 @@ s32 sub_0805A83C(s32 arg0, s32 arg1)
   return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805A8BC);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_05A8BC;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_05A8BC t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E[5]; u32 x438; u16 x43C; s16 x43E; } G_05A8BC;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[5]; s16 x196; } P_05A8BC;
+typedef volatile u32 vu32_05A8BC;
+
+void sub_0805A8BC(void)
+{
+  u8 *p;
+  sub_080550D8(0x04000000, 0x1360);
+  sub_080550D8(0x04000008, 0x704);
+  sub_080550D8(0x0400000A, 0x605);
+  { vu32_05A8BC tmp = 0; CpuSet((void *)&tmp, (void *)(0x06003800), 0x05000000 | (0x200)); }; { vu32_05A8BC tmp = 0; CpuSet((void *)&tmp, (void *)(0x06003000), 0x05000000 | (0x200)); }; { vu32_05A8BC tmp = 0; CpuSet((void *)&tmp, (void *)(0x06004000), 0x05000000 | (8)); };
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[5]);
+  sub_080564CC(p, 14, 0, 0); sub_080564CC(p, 15, 1, 0); sub_0804E594(p, 0x4020, 1); sub_0804E760(p, 1, 14, 6, 0, 0);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[8]); sub_0804E594(p, 0x7340, 1);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[9]); sub_0804E594(p, 0x7700, 1);
+  sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[37]), 10, 3, 1);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[33]); sub_080564CC(p, 6, 0, 1); sub_080564F4(p, 0x14240);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[34]); sub_080564F4(p, 0x14340);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[35]); sub_080564CC(p, 7, 0, 1); sub_080564F4(p, 0x14440);
+  p = ((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[36]); sub_080564F4(p, 0x14540);
+  sub_08055E50(); sub_08057020();
+  sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[16]), 0, 0, 0); sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[16]), 1, 1, 0);
+  sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[21]), 3, 0, 0); sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[21]), 4, 1, 0);
+  sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[22]), 6, 0, 0); sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[22]), 7, 1, 0); sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[22]), 8, 2, 0); sub_080564CC(((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[22]), 2, 7, 0);
+  (*(G_05A8BC *) &gUnk_030069D0).x8 = 0; (*(G_05A8BC *) &gUnk_030069D0).x284 = 0; (*(G_05A8BC *) &gUnk_030069D0).x23E[34] = 0; (*(G_05A8BC *) &gUnk_030069D0).x = 5;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805AAC4);
 
@@ -433,7 +459,40 @@ void sub_0805BF50(void)
   gUnk_030069D0.unk_10 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805BFB0);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_05BFB0;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_05BFB0 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E; u16 x430; u16 x432; u16 x434; u32 x438; u16 x43C; s16 x43E; } G_05BFB0;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[3]; s16 x192[2]; s16 x196; } P_05BFB0;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_05BFB0;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_05BFB0;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_05BFB0;
+typedef struct { u16 r0[4]; volatile u16 held; volatile u16 press; volatile u16 rep; } K_05BFB0;
+
+void sub_0805BFB0(void)
+{
+  u16 *p; s32 n; s32 m; u16 a, b, c; s32 d;
+  p = (u16 *)((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[65]);
+  n = sub_0805712C(15, 2, (u16 *)(p), (s32)((u8 *) &gUnk_020316C0), 1, 0x216, 16) + 1; p += n;
+  sub_0805712C(16, 4, (u16 *)(p), (s32)((u8 *) &gUnk_020316C0), 1, 0x236, 16);
+  if ((*(K_05BFB0 *) &gUnk_03005F60).rep & 0x40) { if ((*(G_05BFB0 *) &gUnk_030069D0).x8 <= 0) (*(G_05BFB0 *) &gUnk_030069D0).x8 = 0; else { (*(G_05BFB0 *) &gUnk_030069D0).x8--; m4aSongNumStart(0x78); } }
+  else if ((*(K_05BFB0 *) &gUnk_03005F60).rep & 0x80) { if ((*(G_05BFB0 *) &gUnk_030069D0).x8 > 3) (*(G_05BFB0 *) &gUnk_030069D0).x8 = 4; else { (*(G_05BFB0 *) &gUnk_030069D0).x8++; m4aSongNumStart(0x78); } }
+  m = 1 << (*(G_05BFB0 *) &gUnk_030069D0).x8;
+  sub_0805B934(0x80, 0x40, 0x1FA, m & 1);
+  sub_0805B934(0x80, 0x50, 0x20E, m & 2);
+  sub_0805B934(0x80, 0x60, 0x222, m & 4);
+  sub_0805B934(0x80, 0x70, 0x236, m & 8);
+  sub_0805B934(0x80, 0x80, 0x24A, m & 16);
+  gUnk_03002F94 += 2;
+  if ((*(K_05BFB0 *) &gUnk_03005F60).press & 1) {
+    m4aSongNumStart(0x79);
+    switch ((*(G_05BFB0 *) &gUnk_030069D0).x8) { case 0: (*(G_05BFB0 *) &gUnk_030069D0).x10 = 2; break; case 1: (*(G_05BFB0 *) &gUnk_030069D0).x10 = 5; break; case 2: (*(G_05BFB0 *) &gUnk_030069D0).x10 = 8; break; case 3: (*(G_05BFB0 *) &gUnk_030069D0).x10 = 11; break; case 4: (*(G_05BFB0 *) &gUnk_030069D0).x10 = 16; break; }
+  } else if ((*(K_05BFB0 *) &gUnk_03005F60).press & 2) {
+    m4aSongNumStart(0x26F);
+    sub_0805578C();
+    if ((*(G_05BFB0 *) &gUnk_030069D0).x428 & 0x80) (*(G_05BFB0 *) &gUnk_030069D0).x = 8;
+    else if ((*(G_05BFB0 *) &gUnk_030069D0).x428 & 8) { ((void (*)(s32, u16 *, u16 *, u16 *, s32 *)) sub_0803EF94)((*(G_05BFB0 *) &gUnk_030069D0).cur, &a, &b, &c, &d); (*(G_05BFB0 *) &gUnk_030069D0).x43C = c; (*(G_05BFB0 *) &gUnk_030069D0).x438 = d; (*(G_05BFB0 *) &gUnk_030069D0).x = 0; (*(G_05BFB0 *) &gUnk_030069D0).x8 = 0; }
+    else sub_0804F228();
+  }
+}
 
 void sub_0805C1D8(void)
 {
@@ -443,7 +502,39 @@ void sub_0805C1D8(void)
   gUnk_030069D0.unk_284 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805C218);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_05C218;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_05C218 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E; u16 x430; u16 x432; u16 x434; u32 x438; u16 x43C; s16 x43E; } G_05C218;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[3]; s16 x192[2]; s16 x196; } P_05C218;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_05C218;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_05C218;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_05C218;
+typedef struct { u16 r0[4]; volatile u16 held; volatile u16 press; volatile u16 rep; } K_05C218;
+
+void sub_0805C218(void)
+{
+  s32 i, n, k, k2; T_05C218 *t; u16 *p;
+  t = &(*(G_05C218 *) &gUnk_030069D0).t[(*(G_05C218 *) &gUnk_030069D0).cur];
+  n = 0;
+  for (i = 0; i < t->n; i++) if (i != t->cur) (*(G_05C218 *) &gUnk_030069D0).list[n++] = i;
+  (*(G_05C218 *) &gUnk_030069D0).cnt = n;
+  sub_0805A04C((*(G_05C218 *) &gUnk_030069D0).list, 0, (*(G_05C218 *) &gUnk_030069D0).cnt - 1, (*(G_05C218 *) &gUnk_030069D0).cur);
+  if ((*(G_05C218 *) &gUnk_030069D0).cnt <= 0) { if ((*(K_05C218 *) &gUnk_03005F60).press & 1) { m4aSongNumStart(0x7C); return; } }
+  else { sub_0805B9E8((*(G_05C218 *) &gUnk_030069D0).cnt); sub_0805BB30((*(G_05C218 *) &gUnk_030069D0).cnt); }
+  k = (*(G_05C218 *) &gUnk_030069D0).cnt - (*(G_05C218 *) &gUnk_030069D0).x284; n = 5; if (k < 5) n = k;
+  for (i = 0; i < n; i++) {
+    sub_0805712C(17, 8 + i * 2, (u16 *)(((I_05C218 *)(((s32 *)0x0825C884)[0] + 0x0825C884) + t->a[(*(G_05C218 *) &gUnk_030069D0).list[i + (*(G_05C218 *) &gUnk_030069D0).x284]])->h), (s32)((u8 *) &gUnk_020316C0), 1, i * 16 + 0x276, 17);
+    sub_080559E8((*(G_05C218 *) &gUnk_030069D0).cur, 0x4DC0 + i * 128, (*(G_05C218 *) &gUnk_030069D0).list[i + (*(G_05C218 *) &gUnk_030069D0).x284], gUnk_08252984[i]);
+    sub_08052A88((0x4DC0 + i * 128) >> 5, gUnk_08252984[i], 112, 64 + i * 16, 0x40000000, 0);
+  }
+  p = (u16 *)((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[66]);
+  k2 = sub_0805712C(13, 1, (u16 *)(p), (s32)((u8 *) &gUnk_020316C0), 1, 0x216, 16); k2++;
+  k2 += sub_0805712C(15, 3, (u16 *)(p + k2), (s32)((u8 *) &gUnk_020316C0), 1, 0x236, 16); k2++;
+  sub_080574A4(t->n, 25, 3, (s32)((u8 *) &gUnk_020316C0), 0x419);
+  sub_0805712C(15, 5, (u16 *)(p + k2), (s32)((u8 *) &gUnk_020316C0), 1, 0x256, 16);
+  sub_080574A4(10, 25, 5, (s32)((u8 *) &gUnk_020316C0), 0x419);
+  if ((*(K_05C218 *) &gUnk_03005F60).press & 1) { (*(G_05C218 *) &gUnk_030069D0).x10 = 4; (*(G_05C218 *) &gUnk_030069D0).x12 = 0; m4aSongNumStart(0x79); }
+  else if ((*(K_05C218 *) &gUnk_03005F60).press & 2) { (*(G_05C218 *) &gUnk_030069D0).x10 = 0; m4aSongNumStart(0x26F); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805C478);
 
@@ -455,7 +546,39 @@ void sub_0805C7B8(void)
   gUnk_030069D0.unk_284 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805C7F8);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_05C7F8;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_05C7F8 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E; u16 x430; u16 x432; u16 x434; u32 x438; u16 x43C; s16 x43E; } G_05C7F8;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[3]; s16 x192[2]; s16 x196; } P_05C7F8;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_05C7F8;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_05C7F8;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_05C7F8;
+typedef struct { u16 r0[4]; volatile u16 held; volatile u16 press; volatile u16 rep; } K_05C7F8;
+
+void sub_0805C7F8(void)
+{
+  s32 i, n, k, k2; T_05C7F8 *t; u16 *p;
+  t = &(*(G_05C7F8 *) &gUnk_030069D0).t[(*(G_05C7F8 *) &gUnk_030069D0).cur];
+  n = 0;
+  for (i = 0; i < t->n2; i++) if (i != t->cur2) (*(G_05C7F8 *) &gUnk_030069D0).list[n++] = i;
+  (*(G_05C7F8 *) &gUnk_030069D0).cnt = n;
+  sub_0805A264((*(G_05C7F8 *) &gUnk_030069D0).list, 0, (*(G_05C7F8 *) &gUnk_030069D0).cnt - 1, (*(G_05C7F8 *) &gUnk_030069D0).cur);
+  if ((*(G_05C7F8 *) &gUnk_030069D0).cnt <= 0) { if ((*(K_05C7F8 *) &gUnk_03005F60).press & 1) { m4aSongNumStart(0x7C); return; } }
+  else { sub_0805B9E8((*(G_05C7F8 *) &gUnk_030069D0).cnt); sub_0805BB30((*(G_05C7F8 *) &gUnk_030069D0).cnt); }
+  k = (*(G_05C7F8 *) &gUnk_030069D0).cnt - (*(G_05C7F8 *) &gUnk_030069D0).x284; n = 5; if (k < 5) n = k;
+  for (i = 0; i < n; i++) {
+    sub_0805712C(17, 8 + i * 2, (u16 *)(((I_05C7F8 *)(((s32 *)0x0825C884)[1] + 0x0825C884) + t->b[(*(G_05C7F8 *) &gUnk_030069D0).list[i + (*(G_05C7F8 *) &gUnk_030069D0).x284]])->h), (s32)((u8 *) &gUnk_020316C0), 1, i * 16 + 0x296, 17);
+    sub_08055A54((*(G_05C7F8 *) &gUnk_030069D0).cur, 0x4DC0 + i * 128, (*(G_05C7F8 *) &gUnk_030069D0).list[i + (*(G_05C7F8 *) &gUnk_030069D0).x284], gUnk_08252984[i]);
+    sub_08052A88((0x4DC0 + i * 128) >> 5, gUnk_08252984[i], 112, 64 + i * 16, 0x40000000, 0);
+  }
+  p = (u16 *)((u8 *)0x0828FD20 + ((s32 *)0x0828FD20)[67]);
+  k2 = sub_0805712C(13, 1, (u16 *)(p), (s32)((u8 *) &gUnk_020316C0), 1, 0x216, 16); k2++;
+  k2 += sub_0805712C(15, 3, (u16 *)(p + k2), (s32)((u8 *) &gUnk_020316C0), 1, 0x236, 16); k2++;
+  sub_080574A4(t->n2, 25, 3, (s32)((u8 *) &gUnk_020316C0), 0x419);
+  sub_0805712C(15, 5, (u16 *)(p + k2), (s32)((u8 *) &gUnk_020316C0), 1, 0x256, 16);
+  sub_080574A4(10, 25, 5, (s32)((u8 *) &gUnk_020316C0), 0x419);
+  if ((*(K_05C7F8 *) &gUnk_03005F60).press & 1) { (*(G_05C7F8 *) &gUnk_030069D0).x10 = 7; (*(G_05C7F8 *) &gUnk_030069D0).x12 = 0; m4aSongNumStart(0x79); }
+  else if ((*(K_05C7F8 *) &gUnk_03005F60).press & 2) { (*(G_05C7F8 *) &gUnk_030069D0).x10 = 0; m4aSongNumStart(0x26F); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805CA68);
 
@@ -495,7 +618,38 @@ void sub_0805E120(void)
   gUnk_030069D0.unk_284 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805E160);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_05E160;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_05E160 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E; u16 x430; u16 x432; u16 x434; u32 x438; u16 x43C; s16 x43E; } G_05E160;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[3]; s16 x192[2]; s16 x196; } P_05E160;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_05E160;
+typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_05E160;
+typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_05E160;
+typedef struct { u16 r0[4]; volatile u16 held; volatile u16 press; volatile u16 rep; } K_05E160;
+
+void sub_0805E160(void)
+{
+  s32 i, n, k; s32 v; O_05E160 *w;
+  n = 0;
+  for (i = 0; i < (*(G_05E160 *) &gUnk_030069D0).n; i++) { (*(G_05E160 *) &gUnk_030069D0).list[n] = i; n++; }
+  (*(G_05E160 *) &gUnk_030069D0).cnt = n;
+  if ((*(G_05E160 *) &gUnk_030069D0).cnt <= 0) { if ((*(K_05E160 *) &gUnk_03005F60).press & 1) { m4aSongNumStart(0x7C); return; } }
+  else { sub_0805B9E8((*(G_05E160 *) &gUnk_030069D0).cnt); sub_0805BB30((*(G_05E160 *) &gUnk_030069D0).cnt); }
+  k = (*(G_05E160 *) &gUnk_030069D0).cnt - (*(G_05E160 *) &gUnk_030069D0).x284; n = 5; if (k < 5) n = k;
+  for (i = 0; i < n; i++) {
+    w = ((O_05E160 *)(((s32 *)0x0825C884)[4] + 0x0825C884) + (*(G_05E160 *) &gUnk_030069D0).ids[(*(G_05E160 *) &gUnk_030069D0).list[i + (*(G_05E160 *) &gUnk_030069D0).x284]]);
+    sub_0805712C(17, 8 + i * 2, (u16 *)(w->h), (s32)((u8 *) &gUnk_020316C0), 1, i * 16 + 0x276, 17);
+    v = (*(G_05E160 *) &gUnk_030069D0).q[(*(G_05E160 *) &gUnk_030069D0).list[i + (*(G_05E160 *) &gUnk_030069D0).x284]] + (*(G_05E160 *) &gUnk_030069D0).r[(*(G_05E160 *) &gUnk_030069D0).list[i + (*(G_05E160 *) &gUnk_030069D0).x284]];
+    if (v > 1) sub_080574A4(v, 20, 8 + i * 2, (s32)((u8 *) &gUnk_020316C0), 25);
+    sub_08055900(0x4DC0 + i * 128, (*(G_05E160 *) &gUnk_030069D0).list[i + (*(G_05E160 *) &gUnk_030069D0).x284], gUnk_08252984[i]);
+    sub_08052A88((0x4DC0 + i * 128) >> 5, gUnk_08252984[i], 112, 64 + i * 16, 0x40000000, 0);
+  }
+  if ((*(G_05E160 *) &gUnk_030069D0).cnt > 0) {
+    w = ((O_05E160 *)(((s32 *)0x0825C884)[4] + 0x0825C884) + (*(G_05E160 *) &gUnk_030069D0).ids[(*(G_05E160 *) &gUnk_030069D0).list[(*(G_05E160 *) &gUnk_030069D0).xA + (*(G_05E160 *) &gUnk_030069D0).x284]]);
+    sub_0805712C(13, 2, (u16 *)((u8 *)w + 28), (s32)((u8 *) &gUnk_020316C0), 1, 0x216, 17);
+    sub_0805712C(13, 4, (u16 *)((u8 *)w + 68), (s32)((u8 *) &gUnk_020316C0), 1, 0x236, 17);
+  }
+  if ((*(K_05E160 *) &gUnk_03005F60).press & 2) { (*(G_05E160 *) &gUnk_030069D0).x10 = 0; m4aSongNumStart(0x26F); }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_0805E3B4);
 
@@ -629,7 +783,41 @@ INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_080601D4);
 
 INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_08060344);
 
-INCLUDE_ASM("asm/nonmatchings/code_0805A5AC", sub_080605E4);
+typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_0605E4;
+typedef struct { s32 x; s32 cur; s16 x8; s16 xA; s16 xC; u16 xE; s16 x10; u16 x12; T_0605E4 t[3]; u16 dn; u16 d[30]; u16 x23E[35]; s16 x284; s16 x286; u32 bits[2]; u16 n; u16 ids[64]; s8 q[64]; s8 r[64]; s8 e[8]; s8 f[8]; u16 g; u16 list[64]; s16 cnt; u16 p426; u16 x428; u16 x42A; u16 x42C; u16 x42E[5]; u32 x438; u16 x43C; s16 x43E; } G_0605E4;
+typedef struct { u16 a[64]; u16 kind[64]; s32 x100; u16 ids[64]; s32 n; s32 mode; u16 x18C[5]; s16 x196; } P_0605E4;
+typedef struct { u16 r0[4]; volatile u16 held; volatile u16 press; volatile u16 rep; } K_0605E4;
+
+void sub_080605E4(void)
+{
+  s32 r, a, b;
+  r = 0;
+  sub_0805644C((s32)((u8 *) &gUnk_020316C0));
+  if (!((*(K_0605E4 *) &gUnk_03005F60).held & 1)) {
+    if ((*(K_0605E4 *) &gUnk_03005F60).press & 0x10) {
+      if ((*(G_0605E4 *) &gUnk_030069D0).x12) { (*(G_0605E4 *) &gUnk_030069D0).x12 = 0; m4aSongNumStart(0x78); }
+    } else if ((*(K_0605E4 *) &gUnk_03005F60).press & 0x20) {
+      if ((*(G_0605E4 *) &gUnk_030069D0).x12 == 0) { (*(G_0605E4 *) &gUnk_030069D0).x12 = 1; m4aSongNumStart(0x78); }
+    }
+  }
+  if ((*(G_0605E4 *) &gUnk_030069D0).x12 == 0) {
+    a = 4; b = 5;
+    if ((*(K_0605E4 *) &gUnk_03005F60).press & 1) { m4aSongNumStart(0x26F); if ((*(G_0605E4 *) &gUnk_030069D0).x10 == 0) r = 2; else { (*(G_0605E4 *) &gUnk_030069D0).x10 = 0; (*(G_0605E4 *) &gUnk_030069D0).x12 = 0; } }
+  } else {
+    a = 5; b = 4;
+    if ((*(K_0605E4 *) &gUnk_03005F60).press & 1) { m4aSongNumStart(0x79); if ((*(G_0605E4 *) &gUnk_030069D0).x10 == 0) { (*(G_0605E4 *) &gUnk_030069D0).x10++; (*(G_0605E4 *) &gUnk_030069D0).x12 = 0; } else { sub_08056C5C(); r = 1; } }
+  }
+  sub_0805646C(9, 10, 6, 2, 0x316, a);
+  sub_0805646C(15, 10, 6, 2, 0x322, b);
+  if ((*(G_0605E4 *) &gUnk_030069D0).x10 == 0) sub_0805646C(6, 7, 18, 2, 0x22E, 2); else sub_0805646C(11, 7, 10, 2, 0x1E6, 2);
+  sub_08056438((s32)((u8 *) &gUnk_020316C0), 7);
+  if ((*(K_0605E4 *) &gUnk_03005F60).press & 2) { m4aSongNumStart(0x26F); if ((*(G_0605E4 *) &gUnk_030069D0).x10 == 0) r = 2; else { (*(G_0605E4 *) &gUnk_030069D0).x10 = 0; (*(G_0605E4 *) &gUnk_030069D0).x12 = 0; } }
+  if (r) {
+    sub_08056938();
+    if (r == 2) { m4aMPlayFadeIn(gUnk_0203FB60, 3); sub_0804F228(); }
+    else { m4aSongNumStart(0x79); (*(G_0605E4 *) &gUnk_030069D0).x = 13; }
+  }
+}
 
 void sub_080607A0(void)
 {

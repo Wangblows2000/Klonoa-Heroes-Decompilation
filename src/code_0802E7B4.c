@@ -1,6 +1,83 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/code_0802E7B4", sub_0802E7B4);
+u32 sub_0802E7B4(T7_02E7B4 *a, s32 arg1, s32 arg2, s32 arg3)
+{
+  s32 x = arg2;
+  s32 y = arg3;
+  s16 nl = 0;
+  u32 cnt = 0;
+  s16 done = 0;
+  s32 i;
+  s32 k = 0;
+  u16 *p = a->p;
+  s32 pal;
+  u32 tile;
+  if (a->b59 == 0) { pal = 14; tile = 0x218; }
+  else { pal = 9; tile = 0x18; }
+  for (i = 0; i < a->n; i++) {
+    u16 v = *p;
+    s32 r = v & 0x8000;
+    u16 c = v;
+    if (r == 0) {
+      if (nl) {
+        if (!(a->fl & 0x80000) && a->b58 != 0) x += 40;
+        nl = 0;
+      }
+      if (c != 0xA0) {
+        sub_08052A88(tile, pal, x, y, 0x8000, 0);
+        cnt++;
+      }
+      x += 8;
+      tile += 2;
+      if (tile > 0x3FF) break;
+      p++;
+    } else {
+      switch (*(volatile u16 *)p) {
+      case 0xFFF3:
+        p += 2;
+        if (*p == 0xFFF0) p += 2;
+        break;
+      case 0xFFF4: case 0xFFF5: case 0xFFF9: case 0xFFFA:
+        p += 2;
+        break;
+      case 0xFFFD:
+        x = arg2;
+        y += 16;
+        nl = nl + 1;
+        p++;
+        break;
+      case 0xFFF8:
+        p++;
+        if (*p != 0) x += *p;
+        else x += 40;
+        p++;
+        break;
+      case 0xFFFC:
+        p++;
+        if (a->b59 == 0) sub_08052A88(k * 8 + 0x200, 13, x, y, 0x80004000, 0);
+        else sub_08052A88(k * 8, 8, x, y, 0x80004000, 0);
+        k++;
+        cnt++;
+        x += 32;
+        if (a->b59 == 0) sub_08052A88(0x2F2, pal, x, y, 0x8000, 0);
+        else sub_08052A88(0xC2, pal, x, y, 0x8000, 0);
+        cnt++;
+        x += 8;
+        nl = 0;
+        p++;
+        break;
+      case 0xFFFF:
+        done = done + 1;
+        break;
+      default:
+        p++;
+        break;
+      }
+      if (done) break;
+    }
+  }
+  return cnt;
+}
 
 s32 sub_0802E9BC(u8 *arg0)
 {
@@ -329,7 +406,67 @@ void sub_0802ED84(u8 *arg0)
   M2C_FIELD(arg0, s16 *, 0) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0802E7B4", sub_0802ED98);
+s32 sub_0802ED98(Tx_02ED98 *a)
+{
+  s32 r;
+  a->n++;
+  r = 0;
+  if (!(*a->p & 0x8000)) {
+    sub_0802E588((u8 *)a, *a->p);
+    a->p++;
+    if (a->fl & 0x202000) r = 1;
+    else if (!(a->fl & 0x80000)) m4aSongNumStart(0x320);
+  } else {
+    switch (*a->p) {
+    case 0xFFFF: sub_0802ED4C((u8 *)a, 16); break;
+    case 0xFFF7: sub_0802ED4C((u8 *)a, 4); break;
+    case 0xFFF6: sub_0802ED4C((u8 *)a, 128); break;
+    case 0xFFFE: sub_0802ED84((u8 *)a); break;
+    case 0xFFF9: a->p += 2; r++; break;
+    case 0xFFFC:
+      a->p++;
+      if (a->h46 < 3) {
+        a->h44 |= 1 << a->h46;
+        a->ids[a->h46] = *a->p;
+        a->h46++;
+      }
+      a->p++;
+      a->b58 = 1;
+      if (a->fl & 0x202000) r++;
+      break;
+    case 0xFFF8: a->p += 2; r++; break;
+    case 0xFFF5:
+      a->p++;
+      if (a->fl & 0x202000) r++;
+      else a->h0 += *a->p;
+    case 0xFFFA:
+      a->p++;
+      break;
+    case 0xFFF4:
+      a->h0 = a->p[1];
+      a->h2 = a->p[1];
+      a->p += 2;
+      r++;
+      break;
+    case 0xFFF2:
+      a->h0 = 5;
+      a->h2 = 5;
+      a->p++;
+      r++;
+      break;
+    case 0xFFF3:
+      a->p += 2;
+      if (*a->p == 0xFFF0) a->p += 2;
+      r++;
+      break;
+    case 0xFFF1: case 0xFFFB: case 0xFFFD:
+      a->p++;
+      r++;
+      break;
+    }
+  }
+  return r;
+}
 
 void sub_0802EF30(u8 *arg0)
 {

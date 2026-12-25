@@ -46,7 +46,34 @@ s32 sub_08056594(SV_056594 *s)
   return sizeof(SV_056594);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_0805671C);
+s32 sub_0805671C(SV_05671C *s)
+{
+  s32 i, j; T_05671C *t; ST_05671C *o; u16 *sd, *sn, *sids, *sg; u8 *sq, *se;
+  for (i = 0; i < 3; i++) { (*(G_05671C *) &gUnk_030069D0).t[i].bits = 0; (*(G_05671C *) &gUnk_030069D0).t[i].bits2 = 0; }
+  (*(G_05671C *) &gUnk_030069D0).bits[0] = 0; (*(G_05671C *) &gUnk_030069D0).bits[1] = 0;
+  sd = s->d; sn = &s->n; sids = s->ids; sq = s->q; se = s->e; sg = &s->g;
+  for (i = 0; i < 7; i++) (*(G_05671C *) &gUnk_030069D0).f[i] = 0;
+  for (i = 0; i < 64; i++) (*(G_05671C *) &gUnk_030069D0).r[i] = 0;
+  (*(G_05671C *) &gUnk_030069D0).x42A = 0; (*(G_05671C *) &gUnk_030069D0).x438 = 0; (*(G_05671C *) &gUnk_030069D0).x43C = 0; (*(G_05671C *) &gUnk_030069D0).x43E = 0;
+  (*(G_05671C *) &gUnk_030069D0).cur = s->cur;
+  (*(G_05671C *) &gUnk_030069D0).dn = s->dn;
+  (*(G_05671C *) &gUnk_030069D0).d[0] = 0;
+  for (i = 0; i < 30; i++) (*(G_05671C *) &gUnk_030069D0).d[i + 1] = sd[i];
+  (*(G_05671C *) &gUnk_030069D0).n = *sn;
+  for (i = 0; i < 32; i++) { (*(G_05671C *) &gUnk_030069D0).ids[i] = s->ids[i]; (*(G_05671C *) &gUnk_030069D0).q[i] = s->q[i]; }
+  for (i = 0; i < 8; i++) (*(G_05671C *) &gUnk_030069D0).e[i] = s->e[i];
+  (*(G_05671C *) &gUnk_030069D0).g = s->g;
+  for (i = 0; i < 3; i++) {
+    o = &s->t[i]; t = &(*(G_05671C *) &gUnk_030069D0).t[i];
+    t->u[2] = o->u[0]; t->u[3] = o->u[1]; t->u[4] = o->u[2]; t->u[5] = o->u[3]; t->u[6] = o->u[4];
+    t->cur = o->cur; t->n = o->n;
+    for (j = 0; j < 10; j++) t->a[j] = o->a[j];
+    t->cur2 = o->cur2; t->n2 = o->n2;
+    for (j = 0; j < 10; j++) t->b[j] = o->b[j];
+    t->c[0] = o->c[0]; t->c[1] = o->c[1];
+  }
+  return sizeof(SV_05671C);
+}
 
 void sub_080568F0(u16 *arg0)
 {
@@ -261,7 +288,83 @@ void sub_08056CB8(void)
   m4aSoundVSyncOn();
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_08056DC8);
+u16 sub_08056DC8(void)
+{
+  u32 v[2];
+  s32 n;
+  s32 slot;
+  u16 i;
+  u16 *p;
+  u32 max;
+  m4aMPlayAllStop();
+  m4aSoundVSyncOff();
+  sub_080568F0((u16 *) ((u8 *) (&gUnk_020316C0)));
+  p = (u16 *) ((u8 *) (&gUnk_020316C0));
+  for (i = 0; i < 2; i++)
+  {
+    for (n = 0; (n < 16) && ((u16 (*)(u16, u16 *)) EEPROMRead)(i + 1, p); n++)
+    {
+      ;
+    }
+
+    v[i] = *((u32 *) p);
+  }
+
+  max = 0;
+  for (i = 0; i < 2; i++)
+  {
+    if (v[i] > max)
+    {
+      max = v[i];
+    }
+  }
+
+  if (max == (-1))
+  {
+    for (i = 0; i < 2; i++)
+    {
+      if (0 == v[i])
+      {
+        max = 0;
+      }
+    }
+
+  }
+  slot = DivRem(max, 2);
+  retry:
+  p = (u16 *) ((u8 *) (&gUnk_020316C0));
+
+  for (i = 0; i < 0x196; i++)
+  {
+    if (((u16 (*)(u16, u16 *)) EEPROMRead)((i + 4) + (slot * 0x196), p))
+    {
+      goto err;
+    }
+    p += 4;
+  }
+
+  goto ok;
+  err:
+  n++;
+
+  if (n < 16)
+  {
+    goto retry;
+  }
+  exit(0);
+  ok:
+  p = (u16 *) ((u8 *) (&gUnk_020316C0));
+
+  n = sub_08054804(p);
+  p += n >> 1;
+  n = sub_08028260((u8 *) p);
+  p += n >> 1;
+  n = sub_0805671C(p);
+  p += n >> 1;
+  i = ((u16 (*)(u8 *, u8 *)) sub_08056554)((u8 *) (&gUnk_020316C0), (u8 *) p);
+  m4aSoundVSyncOn();
+  return i;
+}
 
 void sub_08056EF8(s32 arg0, s32 arg1)
 {
@@ -411,7 +514,92 @@ void sub_08057300(s32 v, s32 x, s32 y, s32 map, u16 f)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08056554", sub_080574A4);
+s32 sub_080574A4(s32 v, s32 x, s32 y, s32 map, u16 f)
+{
+  s16 d[8];
+  s32 i;
+  s32 pal;
+  s32 n;
+  pal = f & 15;
+  if (f & 0x20)
+  {
+    *((((u16 *) map) + x) + (y << 5)) = (pal << 12) | 0x126;
+    return 1;
+  }
+  if (f & 0x40)
+  {
+    *((((u16 *) map) + x) + (y << 5)) = (pal << 12) | 0x127;
+    return 1;
+  }
+  if (f & 0x80)
+  {
+    *((((u16 *) map) + x) + (y << 5)) = (pal << 12) | 0x128;
+    return 1;
+  }
+  if (f & 0x100)
+  {
+    *((((u16 *) map) + x) + (y << 5)) = (pal << 12) | 0x129;
+    return 1;
+  }
+  if (v < 0)
+  {
+    v = -v;
+  }
+  for (i = 0; i < 8; i++)
+  {
+    d[7 - i] = DivRem(v, 10);
+    v = Div(v, 10);
+  }
+
+  if (f & 0x400)
+  {
+    for (i = 0; i < 7; i++)
+    {
+      if (d[i] > 0)
+      {
+        break;
+      }
+    }
+
+  }
+  else
+  {
+    for (i = 0; i < 7; i++)
+    {
+      if (d[i] > 0)
+      {
+        break;
+      }
+      x++;
+    }
+
+  }
+  n = 0;
+  if (f & 16)
+  {
+    for (; i < 8; i++)
+    {
+      v = d[i];
+      *((((u16 *) map) + x) + (y << 5)) = ((v * 2) + 0x12E) | (pal << 12);
+      *((((u16 *) map) + x) + ((y + 1) << 5)) = ((v * 2) + 0x12F) | (pal << 12);
+      n++;
+      x++;
+    }
+
+  }
+  else
+  {
+    for (; i < 8; i++)
+    {
+      v = d[i];
+      *((((u16 *) map) + x) + (y << 5)) = (v + 0x11C) | (pal << 12);
+      n++;
+      x++;
+    }
+
+  }
+  return n;
+}
 
 void sub_0805765C(s32 arg0, s32 arg1, s32 arg2)
 {

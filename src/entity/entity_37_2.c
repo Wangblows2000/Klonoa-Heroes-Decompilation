@@ -18,7 +18,29 @@ u8 *sub_080147EC(struct Entity *self)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_37_2", sub_08014850);
+void *sub_08014850(struct Entity *self)
+{
+  s16 v0;
+  s32 v1;
+  u8 *p;
+  s32 n;
+  u32 r;
+  v0 = sub_08024E9C(self);
+  r = 0x80000U | ((u16) v0);
+  n = 0;
+  while (0 != (p = sub_08050D8C(self, 4 + ((u8 *) self), &r, 5, &n)))
+  {
+    if (1 >= ((u8) (v1 = M2C_FIELD(p, volatile u8 *, 1) - 1)))
+    {
+      if (!(M2C_FIELD(p, s32 *, 0x30) & 1U))
+      {
+        return p;
+      }
+    }
+  }
+
+  return 0;
+}
 
 s32 sub_080148A8(struct Entity *self, struct Entity37Data *data)
 {

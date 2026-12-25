@@ -41,7 +41,38 @@ void sub_080385E4(V3_0385E4 *a, s32 b, s32 c, s32 d, s32 e)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080385CC", sub_080386BC);
+void sub_080386BC(Ent_0386BC *p)
+{
+    Ent_0386BC *q = (*(Game_0386BC *) &gUnk_03003670).pl;
+    s32 dx, dz;
+    q->vx = 0;
+    q->vy = 0;
+    q->vz = 0;
+    q->ax = 0;
+    q->ay = 0;
+    q->az = 0;
+    p->vx = p->x;
+    p->vy = p->y;
+    p->vz = p->z;
+    dx = p->x - p->ax;
+    dz = p->z - p->az;
+    if (dx < 0)
+        dx = -dx;
+    if (dz < 0)
+        dz = -dz;
+    if (dx + dz <= 0xFFFF)
+        p->f4C = 1;
+    else
+        p->f4C = 0;
+    p->f44 = 45;
+    if (p->f50 != 0 && p->f50 != (*(Game_0386BC *) &gUnk_03003670).f196) {
+        (*(Game_0386BC *) &gUnk_03003670).f196 = p->f50;
+        sub_08035F44((*(Game_0386BC *) &gUnk_03003670).fC8);
+    }
+    (*(Game_0386BC *) &gUnk_03003670).f198 = p;
+    m4aSongNumStart(109);
+    p->f2++;
+}
 
 void sub_08038754(u8 *arg0)
 {
@@ -206,7 +237,7 @@ void sub_08038C3C(void)
 
 void sub_08038C88(u8 *arg0)
 {
-  sub_08054F94(0xD6, (s32) sub_0804E9EC(M2C_FIELD(arg0, void **, 0x44), (s32) (((u32) (((u32) ((u32) gUnk_03003670.unk_16C)) >> 1)) % ((u32) M2C_FIELD(arg0, u32 *, 0x4C))), 6));
+  sub_08054F94(0xD6, (s32) sub_0804E9EC(M2C_FIELD(arg0, void **, 0x44), (s32) (((u32) (((u32) gUnk_03003670.unk_16C) >> 1)) % ((u32) M2C_FIELD(arg0, u32 *, 0x4C))), 6));
   if (sub_0803F894() < 0)
   {
     M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
@@ -344,7 +375,71 @@ void sub_08039138(u8 *arg0)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080385CC", sub_08039178);
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; s32 f40, f44; } St_039178;
+typedef struct Ent_039178 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039178 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039178;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_039178;
+typedef struct { u8 p0[0x10]; s16 f10; volatile s16 f12; u8 p14[2]; u16 n; s32 f18; s32 off; } Map_039178;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039178 *map; u8 pC4[4]; void *fC8; s8 fCC, fCD, fCE; u8 pCF[3]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_039178 *pl; u8 p138[8]; Key_039178 k[3]; s32 f158; u8 p15C[0xC]; u8 f168, f169, p16A[2]; u32 f16C; u8 p170[0x26]; u8 f196, f197; void *f198; } Game_039178;
+
+void sub_08039178(u32 k)
+{
+    Ent_039178 *p, *q;
+    void *s;
+    s32 v;
+    p = (Ent_039178 *)sub_08053034();
+    if (p == 0)
+        return;
+    s = sub_08034460();
+    if (s == 0)
+        return;
+    sub_08052FE0(p);
+    p->f0 = 2;
+    p->f1 = 9;
+    p->cb = sub_08039120;
+    p->f2 = 0;
+    p->spr = s;
+    q = (*(Game_039178 *) &gUnk_03003670).pl;
+    p->x = q->x;
+    p->y = q->y;
+    p->z = q->z;
+    v = (s32)sub_080343D0(40);
+    sub_08034CF0(p->spr, v);
+    p->f44 = k;
+    switch (k) {
+    default:
+    case 0:
+        p->y += 0x2000;
+        sub_080347BC(p->spr, p->dir, 13);
+        p->f50 = 200;
+        break;
+    case 1:
+        sub_080347BC(p->spr, p->dir, 15);
+        p->f50 = -1;
+        break;
+    case 2:
+        sub_080347BC(p->spr, p->dir, 16);
+        p->f50 = -1;
+        break;
+    case 3:
+        sub_080347BC(p->spr, p->dir, 17);
+        p->f50 = -1;
+        break;
+    case 4:
+        sub_080347BC(p->spr, p->dir, 19);
+        p->f50 = 40;
+        break;
+    case 5:
+        sub_080347BC(p->spr, p->dir, 18);
+        p->f50 = -1;
+        break;
+    case 6:
+        sub_080347BC(p->spr, p->dir, 6);
+        p->f50 = -3;
+        break;
+    }
+    sub_08039138(p);
+    p->flags |= 0x100000;
+}
 
 void sub_080392CC(u8 *arg0)
 {

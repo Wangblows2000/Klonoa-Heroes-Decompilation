@@ -227,4 +227,101 @@ void Entity57_State1_Sub11(struct Entity *self)
   sub_08052FE0((s32) self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_57", Entity57_State1);
+typedef struct { u8 pad[6]; u8 a:4; u8 b:4; } NibB_012874;
+
+void Entity57_State1(u8 *arg0) {
+  s32 pos[3];
+  s32 tmp;
+  s32 i;
+  s32 k;
+  u8 *r;
+  u8 *q = arg0 + 0x44;
+  u8 *b = M2C_FIELD(q, u8 **, 4) + 0x44;
+  u8 *t = M2C_FIELD(arg0, u8 **, 0x38);
+  if (M2C_FIELD(b, u16 *, 2) & 0x8000)
+    M2C_FIELD(q, u16 *, 2) |= 0x4000;
+  if ((M2C_FIELD(q, u16 *, 2) & 0xC100) == 0x100)
+  {
+    r = sub_08024218(arg0, (M2C_FIELD(q, u16 *, 2) & 0x20) == 0, &tmp);
+    if (r != 0)
+    {
+      if (!(M2C_FIELD(q, u16 *, 2) & 0x20))
+      {
+        for (i = 0; i < 8; i++)
+          sub_08013BB4((s32 *) (r + 4), 0);
+      }
+      M2C_FIELD(q, u16 *, 2) |= 0x20;
+    }
+    else
+      M2C_FIELD(q, u16 *, 2) &= 0xFFDF;
+  }
+  if (M2C_FIELD(q, u16 *, 2) & 0x100)
+  {
+    pos[0] = M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0x10);
+    pos[1] = M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s32 *, 0x14);
+    pos[2] = M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD(arg0, s32 *, 0x18);
+    if (sub_08006ED4(pos[0], pos[2]) <= 1)
+    {
+      M2C_FIELD(arg0, s32 *, 4) = pos[0];
+      M2C_FIELD(arg0, s32 *, 8) = pos[1];
+      M2C_FIELD(arg0, s32 *, 0xC) = pos[2];
+    }
+  }
+  else
+    sub_08007624(arg0 + 4, arg0 + 0x10);
+  if (M2C_FIELD(arg0, u8 *, 1) == 0x57 || M2C_FIELD(arg0, u8 *, 1) == 0x9B)
+    k = ((NibB_012874 *) b)->b;
+  else
+    k = ((NibB_012874 *) b)->a;
+  if (M2C_FIELD(q, u8 *, 0xC) != k)
+  {
+    M2C_FIELD(q, u8 *, 0xC) = k;
+    switch (k)
+    {
+      case 0: default:
+        M2C_FIELD(arg0, u8 *, 3) = 11;
+        M2C_FIELD(q, u16 *, 2) &= 0xFEFF;
+        break;
+      case 1:
+        if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+          M2C_FIELD(arg0, u8 *, 3) = 4;
+        M2C_FIELD(q, u16 *, 2) &= 0xFEFF;
+        break;
+      case 2:
+        if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+          M2C_FIELD(arg0, u8 *, 3) = 2;
+        M2C_FIELD(q, u16 *, 2) &= 0xFEFF;
+        break;
+      case 3:
+        if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+          M2C_FIELD(arg0, u8 *, 3) = 5;
+        break;
+      case 4:
+        break;
+      case 5:
+        M2C_FIELD(arg0, u8 *, 2) = 2;
+        M2C_FIELD(arg0, u8 *, 3) = 1;
+        if (M2C_FIELD(q, u16 *, 2) & 0x8000)
+        {
+          M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 4);
+          M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 8);
+          M2C_FIELD(arg0, s32 *, 0xC) = M2C_FIELD(M2C_FIELD(q, u8 **, 4), s32 *, 0xC);
+        }
+        return;
+    }
+  }
+  gUnk_08250790[M2C_FIELD(arg0, u8 *, 3)](arg0, q);
+  if (M2C_FIELD(arg0, u8 *, 0) == 0)
+    return;
+  if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+  {
+    if (M2C_FIELD(t, s16 *, 0) <= 0)
+    {
+      M2C_FIELD(t, s16 *, 0x2C) = 0;
+      M2C_FIELD(arg0, u8 *, 3) = 9;
+      M2C_FIELD(q, u16 *, 2) |= 0x8000;
+    }
+    if (M2C_FIELD(t, s16 *, 0x2C) > 0)
+      M2C_FIELD(t, s16 *, 0x2C) -= 1;
+  }
+}

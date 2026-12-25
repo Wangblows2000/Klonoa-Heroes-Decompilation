@@ -74,7 +74,21 @@ void sub_080410D0(struct Entity *self, s32 arg1, s32 arg2)
   M2C_FIELD(self, s16 *, 0x2A) = (s16) arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08040FC4", sub_080410D8);
+s32 sub_080410D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+  s32 v0;
+  s32 new_var;
+  s32 x = (arg0 * 10) / arg1;
+  if (x > 9)
+  {
+    x = 9;
+  }
+  x *= 2;
+  arg4--;
+  x = (new_var = ((20 * arg4) + 0x3B0) + x);
+  v0 = 0x4000;
+  sub_08052A88(new_var, 7, arg2, arg3, v0, 1);
+}
 
 void sub_08041124(void)
 {

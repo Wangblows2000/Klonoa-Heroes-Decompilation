@@ -146,7 +146,35 @@ void sub_08031E90(u8 *arg0, s32 arg1)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08031ED4);
+void sub_08031ED4(u8 *a)
+{
+  u8 *arg0 = a;
+  u16 v;
+  s32 m;
+  sub_0802CC54(arg0, 4, 0);
+  sub_0802CC54(arg0, 8, 0);
+  sub_0802CC54(arg0, 5, 0);
+  sub_0802CC54(arg0, 9, 0);
+  sub_0802CC54(arg0, 6, 0);
+  sub_0802CC54(arg0, 10, 0);
+  sub_0802CC54(arg0, 7, 0);
+  sub_0802CC54(arg0, 11, 0);
+  sub_0802CC54(arg0, 12, m = 0x3F00);
+  sub_0802CC54(arg0, 13, 0);
+  v = ((s32 (*)(s32)) sub_080550FC)(0x04000000);
+  v &= 0xE0FF;
+  v |= 0x1900;
+  sub_0802CC54(arg0, 0, v);
+  sub_0802CC54(arg0, 1, 0x3F3F);
+  do
+  {
+    m &= ((s32 (*)(s32)) sub_080550FC)(0x0400004A);
+  }
+  while (0);
+  m |= 0x3E;
+  sub_0802CC54(arg0, 2, m);
+  sub_0802CC80((u32 *) arg0);
+}
 
 void sub_08031F94(u8 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -377,7 +405,57 @@ s32 sub_080326B0(u8 *arg0)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_080326E0);
+void sub_080326E0(Ob_0326E0 *a, Ow_0326E0 *b, s32 c)
+{
+    s32 xy[2];
+    s32 g;
+    s32 k, m, r, h, sx, sy, z;
+    u32 fl;
+    if (a->fB0 & 4) {
+        a->fB0 &= ~4;
+        if (a->fBE <= 99) {
+            a->fD4 = sub_0802E034(b->f190, a->fBE, a->fC0, a->fD3, c);
+        } else {
+            if (a->fBE == 110) {
+                k = 7;
+                m = 3;
+            } else {
+                k = b->f318 ? b->f318 : 1;
+                m = a->fBE - 100;
+            }
+            a->fD4 = sub_0802E10C(b->f190, k, m, a->fD3, c);
+        }
+        b->f190++;
+    }
+    if (a->fD4 < 0)
+        return;
+    if (sub_080326B0(a) == 0) {
+        if (sub_08032438(a, xy) == 0)
+            return;
+        fl = (a->fD6 << 28) | 0xC0000000;
+        if (a->fD7 != 0)
+            fl |= 0x400;
+        sub_08052A88(a->fD4, a->fD3, xy[0], xy[1], fl, a->fD2);
+    } else {
+        h = sub_08032580(a, xy, &g);
+        if (h == 0)
+            return;
+        sx = a->f40;
+        sy = a->f44;
+        if (a->fD6 != 0) {
+            fl = a->fD6 << 28;
+            if (fl & 0x10000000)
+                sx = -sx;
+            if (fl & 0x20000000)
+                sy = -sy;
+        }
+        fl = 0xC0000000;
+        if (a->fD7 != 0)
+            fl |= 0x400;
+        z = sub_08052CCC(sx, sy, g);
+        sub_08052B58(a->fD4, a->fD3, xy[0], xy[1], fl, a->fD2, z, h);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_0803286C);
 

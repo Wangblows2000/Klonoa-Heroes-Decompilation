@@ -63,13 +63,78 @@ void Entity1C_State1(struct Entity *self, struct Entity1CData *data)
     data->unk_08 = 0;
     data->unk_09 = 0;
     data->unk_0A = 0;
-    data->unk_02 &= ~0x20;
+    M2C_FIELD(data, s16 *, 2) &= ~0x20;
   }
 }
 
 INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", Entity1C_State3);
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", Entity1C_State2);
+void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
+{
+  s32 i;
+  s32 d;
+  u8 *p;
+  u8 *t = M2C_FIELD(self->stats, u8 **, 0x20);
+  if (data->unk_02 & 0x10)
+  {
+    p = sub_08006590(self, M2C_FIELD(t, s32 *, 0x10));
+  }
+  else
+  {
+    p = sub_08006590(self, M2C_FIELD(t, s32 *, 0xC));
+  }
+  if ((p != 0) && (sub_0802451C(self, p + 4) == 0))
+  {
+    data->unk_02 |= 0x10;
+  }
+  else
+  {
+    M2C_FIELD(data, s16 *, 0x2) &= ~0x10;
+  }
+  if (data->unk_02 & 2)
+  {
+    data->unk_04 = sub_080242C8(self);
+  }
+  else
+  {
+    if (data->unk_02 & 0x10)
+    {
+      data->unk_04 = sub_080066E8((s32) self);
+      if (sub_080511E0((s32) (((u8 *) self) + 4), data->unk_04) != 0)
+      {
+        data->unk_02 |= 1;
+      }
+    }
+    else
+    {
+      data->unk_04 = sub_08054DF8() & 6;
+    }
+  }
+  if ((((data->unk_02 & 1) || (((s16) data->unk_02) & 2)) || (sub_08006590(self, 0x38) == 0)) || (!(data->unk_02 & 0x10)))
+  {
+    d = (sub_08054DF8() & 1) ? (2) : (-2);
+    for (i = 0; i < 4; i++)
+    {
+      if (!((data->unk_08 >> (data->unk_04 >> 1)) & 1))
+      {
+        break;
+      }
+      data->unk_04 = (data->unk_04 + d) & 6;
+    }
+
+    if (i == 4)
+    {
+      data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32 *) (((u8 *) self) + 4));
+    }
+    M2C_FIELD(data, s16 *, 0x2) &= ~0x40;
+  }
+  else
+  {
+    data->unk_02 |= 0x40;
+  }
+  self->state = 4;
+  data->unk_00 = 4;
+}
 
 void Entity1C_State4(struct Entity *self, struct Entity1CData *data)
 {
@@ -93,7 +158,7 @@ void Entity1C_State5(struct Entity *self, struct Entity1CData *data)
   if ((--data->unk_00) <= 0)
   {
     self->state = 6;
-    if (((u16) data->unk_02) & 0x40)
+    if (data->unk_02 & 0x40)
     {
       sub_0801FE64(self, data->unk_0C);
     }

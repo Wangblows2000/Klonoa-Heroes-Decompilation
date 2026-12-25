@@ -50,7 +50,32 @@ void Entity23_State3(u8 *arg0, struct Entity23Data *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_23_2", Entity23_State4);
+void Entity23_State4(struct Entity *self, struct Entity23Data *data)
+{
+  u8 *t = self->stats;
+  M2C_FIELD(t, s16 *, 0x2C) = 0;
+  if (!(data->unk_02 & 0x100))
+  {
+    if (sub_08006590(self, sub_08024E9C(self)) == 0)
+    {
+      return;
+    }
+    self->state = 11;
+  }
+  else
+  {
+    if (sub_08006590(self, sub_08024E9C(self) * 2) == 0)
+    {
+      return;
+    }
+    self->state = 5;
+  }
+  data->unk_02 &= 0xFF7F;
+  M2C_FIELD(t, u16 *, 0) = data->unk_06;
+  self->flags &= 0xFFEFFFFF;
+  self->flags &= 0xFFFDFFFF;
+  self->flags &= 0x7FFFFFFF;
+}
 
 void Entity23_State5(struct Entity *self, struct Entity23Data *data)
 {

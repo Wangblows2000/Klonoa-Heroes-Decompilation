@@ -49,7 +49,7 @@ s32 sub_0804EA44(void)
 
 s8 sub_0804EA64(void)
 {
-  return (s8) ((u8) gUnk_03003670.unk_120);
+  return (s8) gUnk_03003670.unk_120;
 }
 
 void sub_0804EA78(s32 arg0, s32 arg1, s32 arg2, s32 arg3)

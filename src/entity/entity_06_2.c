@@ -108,7 +108,41 @@ void Entity06_State3(struct Entity *self, struct Entity06Data *data)
   sub_080347BC((s32) self->sprite, (s32) self->direction, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_06_2", Entity06_State4);
+void Entity06_State4(struct Entity *self, struct Entity06Data *data)
+{
+  data->unk_00 -= 1;
+  if (data->unk_00 <= 0)
+  {
+    self->state = 1;
+  }
+  else
+  {
+    if (data->unk_02 & 1)
+    {
+      self->state = 1;
+    }
+    else
+    {
+      if (data->unk_02 & 2)
+      {
+        if (!(data->unk_02 & 0x10))
+        {
+          self->state = 1;
+        }
+      }
+      else
+      {
+        if (data->unk_02 & 0x40)
+        {
+          if (!(data->unk_02 & 0x10))
+          {
+            self->state = 5;
+          }
+        }
+      }
+    }
+  }
+}
 
 void Entity06_State5(struct Entity *self, struct Entity06Data *data)
 {

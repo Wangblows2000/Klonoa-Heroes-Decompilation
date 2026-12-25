@@ -14,7 +14,36 @@ s32 sub_080250F8(s32 arg0)
   return 0x7FFF & M2C_FIELD((v1 * 2) + v0, u16 *, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025110);
+void sub_08025110(u32 arg0)
+{
+  u32 v0;
+  u8 *temp_r2_2;
+  u8 *temp_r4;
+  u16 temp_r5;
+  v0 = arg0;
+  if (v0 > 0xA9U)
+  {
+    return;
+  }
+  if ((((u8 *) (&gUnk_02031440)) && ((u8 *) (&gUnk_02031440))) && ((u8 *) (&gUnk_02031440)))
+  {
+  }
+  temp_r4 = (v0 * 2) + ((u8 *) (&gUnk_02031440));
+  temp_r5 = M2C_FIELD(temp_r4, s16 *, 0);
+  if (((s32) M2C_FIELD(temp_r4, s16 *, 0)) <= 0x270E)
+  {
+    M2C_FIELD(temp_r4, s16 *, 0) = temp_r5 + 1;
+  }
+  else
+  {
+    M2C_FIELD(temp_r4, s16 *, 0) = 0x270F;
+  }
+  if (temp_r5 == 0)
+  {
+    temp_r2_2 = (v0 * 2) + ((u8 *) (&gUnk_02031440));
+    M2C_FIELD(temp_r2_2, s16 *, 0) |= -0x8000;
+  }
+}
 
 void sub_08025158(s32 arg0)
 {

@@ -462,7 +462,20 @@ void Entity3E_State24(struct Entity *self)
   sub_08052FE0((s32) self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3e_2", sub_080122F8);
+void sub_080122F8(struct Entity *self, u8 *arg1)
+{
+  s32 v[3];
+  s32 dx;
+  s32 dz;
+  u8 *r = sub_08006590(self, 0xB504);
+  if (r != 0)
+  {
+    self->direction = sub_08053200(((u8 *) self) + 4, r + 4, v);
+    dx = M2C_FIELD(r, s32 *, 4) - self->posX;
+    dz = M2C_FIELD(r, s32 *, 0xC) - self->posZ;
+    M2C_FIELD(arg1, u8 *, 5) = ArcTan2(dx >> 8, dz >> 8) >> 8;
+  }
+}
 
 void Entity3E_Update(struct Entity *self)
 {

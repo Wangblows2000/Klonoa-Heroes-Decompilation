@@ -235,7 +235,75 @@ s32 sub_08053BD4(void)
   return ((((s8) gUnk_030019B8) << 0x18) | (((s8) gUnk_030019B9) << 0x10)) | gUnk_030019BA;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080533A0", sub_08053C00);
+s32 sub_08053C00(s32 a, s32 b)
+{
+  u32 k;
+  u32 v;
+  s32 m = 255;
+  k = (a << 24) | ((m & b) << 16);
+  v = sub_08053BD4();
+  switch (v & 0xFFFF0000)
+  {
+    case 0x3010000:
+
+    case 0x3020000:
+      if (k == 0x3010000)
+    {
+      if (v & 1)
+      {
+        return 0;
+      }
+      return -1;
+    }
+      if (k == 0x3020000)
+    {
+      if (v & 2)
+      {
+        return 0;
+      }
+      return -1;
+    }
+      break;
+
+    case 0x5010000:
+
+    case 0x5020000:
+
+    case 0x5030000:
+      if (k == 0x5010000)
+    {
+      if (v & 1)
+      {
+        return 0;
+      }
+      return -1;
+    }
+      if (k == 0x5020000)
+    {
+      if (v & 2)
+      {
+        return 0;
+      }
+      return -1;
+    }
+      if (k == 0x5030000)
+    {
+      if (v & 4)
+      {
+        return 0;
+      }
+      return -1;
+    }
+      break;
+
+  }
+
+  if (k < (v & 0xFFFF0000))
+  {
+    return 0;
+  }
+  return -1;
+}
 
 void sub_08053CD8(void)
 {

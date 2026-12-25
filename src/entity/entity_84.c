@@ -28,4 +28,71 @@ void *sub_0801D25C(s32 arg0, void *arg1)
   return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_84", Entity84_Update);
+void Entity84_Update(struct Entity *self)
+{
+  s32 n;
+  u8 *p = ENTITY_DATA(self, Entity84Data)->unk_00;
+  u8 *q = ENTITY_DATA(self, Entity84Data)->unk_04;
+  switch (ENTITY_DATA(self, Entity84Data)->unk_0C)
+  {
+    case 0:
+      self->posX += (M2C_FIELD(p, s32 *, 0x4) - self->posX) >> 4;
+      self->posZ += (M2C_FIELD(p, s32 *, 0xC) - self->posZ) >> 4;
+      break;
+
+    case 1:
+      ENTITY_DATA(self, Entity84Data)->unk_08 = 0x1E;
+      ENTITY_DATA(self, Entity84Data)->unk_0C = 2;
+
+    case 2:
+      if (ENTITY_DATA(self, Entity84Data)->unk_08 > 0)
+    {
+      ENTITY_DATA(self, Entity84Data)->unk_08 -= 1;
+      if (ENTITY_DATA(self, Entity84Data)->unk_08 & 1)
+      {
+        self->posX = M2C_FIELD(p, s32 *, 0x4);
+        self->posZ = M2C_FIELD(p, s32 *, 0xC) + ((ENTITY_DATA(self, Entity84Data)->unk_08 / 10) << 8);
+      }
+      else
+      {
+        self->posX = M2C_FIELD(p, s32 *, 0x4);
+        self->posZ = M2C_FIELD(p, s32 *, 0xC) - ((ENTITY_DATA(self, Entity84Data)->unk_08 / 10) << 8);
+      }
+    }
+    else
+    {
+      ENTITY_DATA(self, Entity84Data)->unk_08 = 0;
+      ENTITY_DATA(self, Entity84Data)->unk_0C = 0;
+    }
+      break;
+
+    case 3:
+      ENTITY_DATA(self, Entity84Data)->unk_08 = 0x1E;
+      ENTITY_DATA(self, Entity84Data)->unk_0C = 4;
+
+    case 4:
+    {
+      s32 a;
+      s32 b;
+      s32 c;
+      a = ((M2C_FIELD(q, s32 *, 0x4) - self->posX) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08)) / 30;
+      b = ((M2C_FIELD(q, s32 *, 0x8) - self->posY) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08)) / 30;
+      c = ((M2C_FIELD(q, s32 *, 0xC) - self->posZ) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08)) / 30;
+      self->posX += a;
+      self->posY += b;
+      self->posZ += c;
+      if ((--ENTITY_DATA(self, Entity84Data)->unk_08) < 0)
+      {
+        ENTITY_DATA(self, Entity84Data)->unk_0C = -1;
+      }
+      break;
+    }
+
+    default:
+      gUnk_03003670.unk_198 = q;
+      sub_08052FE0((s32) self);
+      break;
+
+  }
+
+}

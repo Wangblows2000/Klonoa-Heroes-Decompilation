@@ -1,6 +1,31 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_080523F4);
+void sub_080523F4(BGS_0523F4 *a)
+{
+  s32 i, n = 0;
+  s32 p, q;
+  volatile u32 *d;
+  { s32 k; for (k = 0; k < 4; k++) if (a[k].on == 0) n++; }
+  if (n == 4) return;
+  p = 0x4000010;
+  q = 0x4000012;
+  if (M2C_FIELD(((u8 *) &gUnk_03003670), u8 *, 0x11C) == 1) {
+    for (i = 0; i < 4; i++, a++, p += 4, q += 4) {
+      if (a->x4) {
+        sub_080550D8(p, a->h20);
+        sub_080550D8(q, a->h22);
+        if (a->x15 && gUnk_03003820[i]) {
+          d = (volatile u32 *)0x40000D4;
+          d[0] = gUnk_03003820[i];
+          d[1] = (a->x14 << 11) + 0x6000000;
+          d[2] = 0x84000180;
+          d[2];
+        }
+      }
+    }
+    M2C_FIELD(((u8 *) &gUnk_03003670), u8 *, 0x11C) = 0;
+  }
+}
 
 struct S_0524AC { u8 a, b, c, d; u8 e[12]; };
 
@@ -49,7 +74,51 @@ s32 sub_08052504(s32 a, s32 b, s32 c, s32 *d)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_0805254C);
+void sub_0805254C(void)
+{
+  s32 n = 0;
+  u8 *base = *((u8 **) (&gUnk_082528DC));
+  s32 fl;
+  s32 off;
+  u8 *p;
+  void *r;
+  void *q;
+  volatile u32 *d;
+  off = sub_08052504((s8) gUnk_03003670.unk_D0, (s8) gUnk_03003670.unk_D1, (s8) gUnk_03003670.unk_D2, &fl);
+  if (off)
+  {
+    if (((s8) gUnk_03003670.unk_CC) == 0)
+    {
+      n = 1;
+    }
+    gUnk_03003670.unk_CC = gUnk_03003670.unk_D0;
+    gUnk_03003670.unk_CD = gUnk_03003670.unk_D1;
+    gUnk_03003670.unk_CE = gUnk_03003670.unk_D2;
+    gUnk_03003670.unk_CF = gUnk_03003670.unk_D3;
+    gUnk_03003670.unk_D4 = 0;
+    if (fl == 0)
+    {
+      d = (volatile u32 *) 0x40000D4;
+      d[0] = (u32) (base + off);
+      d[1] = (u32) gUnk_02000000;
+      d[2] = 0x84008000;
+      d[2];
+      p = gUnk_02000000;
+    }
+    else
+    {
+      sub_0804E428((u32 *) (base + off), (s32) gUnk_02000000);
+      p = gUnk_02000000;
+    }
+    r = sub_080518DC((u8 *) (&gUnk_0300367C), p);
+    gUnk_0300367C.unk_BC = r;
+    q = sub_08051A18(p);
+    gUnk_0300367C.unk_B4 = q;
+    sub_0803BE60(q, n);
+    sub_08035ED0(r);
+    sub_0803BFD0((s32) q);
+  }
+}
 
 void sub_08052644(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -365,7 +434,37 @@ u16 sub_08052C70(u16 a, u16 b, u16 c, u16 d)
   return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_08052CCC);
+struct T_052CCC { u16 a[3]; u16 v; };
+extern struct T_052CCC gUnk_03005680_052CCC[] __asm__("gUnk_03005680");
+
+s32 sub_08052CCC(s32 x, s32 y, s32 a)
+{
+  u32 n = gUnk_03005F18;
+  u32 i;
+  s32 c;
+  s32 s;
+  s32 m;
+  if (n == 0)
+  {
+    return 0;
+  }
+  if (x == 0)
+  {
+    x = 1;
+  }
+  if (y == 0)
+  {
+    y = 1;
+  }
+  m = 255;
+  i = n * 4;
+  gUnk_03005680_052CCC[i].v = (c = gUnk_0806A82C[(m &= a) + 64] << 4) / x;
+  gUnk_03005680_052CCC[i + 1].v = (s = gUnk_0806A82C[m] << 4) / x;
+  gUnk_03005680_052CCC[i + 2].v = -(s / y);
+  gUnk_03005680_052CCC[i + 3].v = c / y;
+  gUnk_03005F18--;
+  return n;
+}
 
 struct D_052DA4 { u32 s, d, c; };
 
@@ -625,7 +724,16 @@ s32 sub_080531D0(s32 arg0, s32 arg1)
   return var_r1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_08053200);
+s32 sub_08053200(V3_053200 *a, V3_053200 *b, V3_053200 *o)
+{
+  s32 dx = b->x - a->x;
+  s32 dz = b->z - a->z;
+  s32 r;
+  o->x = 0; o->y = 0; o->z = 0;
+  if (dx < 0) { if (dz < 0) { dx = -dx; dz = -dz; if (dx > dz) { if (dx > dz * 2) { r = 2; o->x = -256; } else { r = 3; o->x = -181; o->z = -181; } } else { if (dz > dx * 2) { r = 4; o->z = -256; } else { r = 3; o->x = -181; o->z = -181; } } } else { dx = -dx; if (dx > dz) { if (dx > dz * 2) { r = 2; o->x = -256; } else { r = 1; o->x = -181; o->z = 181; } } else { if (dz > dx * 2) { r = 0; o->z = 256; } else { r = 1; o->x = -181; o->z = 181; } } } }
+  else { if (dz < 0) { dz = -dz; if (dx > dz) { if (dx > dz * 2) { r = 6; o->x = 256; } else { r = 5; o->x = 181; o->z = -181; } } else { if (dz > dx * 2) { r = 4; o->z = -256; } else { r = 5; o->x = 181; o->z = -181; } } } else {  if (dx > dz) { if (dx > dz * 2) { r = 6; o->x = 256; } else { r = 7; o->x = 181; o->z = 181; } } else { if (dz > dx * 2) { r = 0; o->z = 256; } else { r = 7; o->x = 181; o->z = 181; } } } }
+  return r;
+}
 
 s32 sub_080532FC(V3_0532FC *a, V3_0532FC *b, V3_0532FC *o)
 {

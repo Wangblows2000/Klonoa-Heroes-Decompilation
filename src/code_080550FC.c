@@ -73,7 +73,7 @@ s32 sub_080551CC(u16 a)
 {
   s32 k;
   T_0551CC *t;
-  IT_0551CC *p = (IT_0551CC *)(gUnk_0825C884 + (s32)&gUnk_0825C884) + a;
+  IT_0551CC *p = (IT_0551CC *)((*(s32 *) &gUnk_0825C884) + (s32)&(*(s32 *) &gUnk_0825C884)) + a;
   switch (p->b0) {
   case 75: k = 0; break;
   case 71: k = 1; break;
@@ -186,7 +186,7 @@ s32 sub_08055440(u16 a)
 {
   s32 k;
   T_055440 *t;
-  IT_055440 *p = (IT_055440 *)(gUnk_0825C884 + (s32)&gUnk_0825C884) + a;
+  IT_055440 *p = (IT_055440 *)((*(s32 *) &gUnk_0825C884) + (s32)&(*(s32 *) &gUnk_0825C884)) + a;
   switch (p->b0) {
   case 75: k = 0; break;
   case 71: k = 1; break;
@@ -344,7 +344,7 @@ void sub_080559E8(s32 a, s32 b, s32 c, s32 d)
   IT_0559E8 *q;
   u8 *p = (u8 *)(gUnk_0828FD8C + (s32)(&gUnk_0828FD8C - 27));
   p += ((s32 *)p)[a + 1];
-  q = (IT_0559E8 *)(gUnk_0825C884 + (s32)&gUnk_0825C884) + t->a[c];
+  q = (IT_0559E8 *)((*(s32 *) &gUnk_0825C884) + (s32)&(*(s32 *) &gUnk_0825C884)) + t->a[c];
   p += ((s32 *)p)[q->b2 + 1];
   ((s32 (*)(void *, s32, s32, s32)) sub_0804E97C)(p, d, 1, 1);
   ((void (*)(void *, s32)) sub_080564F4)(p, b + 0x10000);

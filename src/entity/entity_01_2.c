@@ -211,7 +211,53 @@ void Entity01_State8(struct Entity *self, struct Entity01Data *data)
   self->state = 9;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_01_2", Entity01_State9);
+void Entity01_State9(struct Entity *self, struct Entity01Data *data)
+{
+  u32 v0;
+  if (self->direction == data->unk_04)
+  {
+    if (sub_08024E94(self) > 8)
+    {
+      if (((self->type == 2) || (self->type == 0x40)) || (self->type == 0xA4))
+      {
+        sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+        self->state = 0xC;
+        return;
+      }
+      if (((u32) ((u8) (self->type - 9))) <= 1U)
+      {
+        if (data)
+        {
+          sub_080347BC((s32) self->sprite, (s32) self->direction, (s32) M2C_FIELD(data->unk_08, u8 *, 2));
+          self->state = 0xB;
+          return;
+        }
+        else
+        {
+          sub_080347BC((s32) self->sprite, (s32) self->direction, (s32) M2C_FIELD(data->unk_08, u8 *, 2));
+          self->state = 0xB;
+          return;
+        }
+      }
+      sub_080347BC((s32) self->sprite, (s32) self->direction, (s32) M2C_FIELD(data->unk_08, u8 *, 2));
+      goto block_9;
+    }
+    block_9:
+    data->unk_00 = 4U;
+
+    self->state = 0xA;
+  }
+  else
+  {
+    data->unk_00 = data->unk_00 - 1;
+    if (((s32) data->unk_00) <= 0)
+    {
+      data->unk_00 = 0x10U;
+      v0 = data->unk_04;
+      self->direction = (s8) sub_08006784((s32) v0, (s32) self->direction);
+    }
+  }
+}
 
 void Entity01_State10(struct Entity *self, struct Entity01Data *data)
 {

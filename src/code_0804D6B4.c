@@ -1,6 +1,30 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804D6B4);
+extern void (*const gUnk_082525D8_04D6B4[])(void *a) __asm__("gUnk_082525D8");
+void sub_0804D6B4(E_04D6B4 *a)
+{
+  sub_0803F9F8((u8 *)a);
+  sub_08040A34(a, 11, 12);
+  if (!(a->s->fl & 0x80)) gUnk_082525D8_04D6B4[a->st](a);
+  sub_08040350((s32)a);
+  if (sub_0805125C(a, &a->x, &a->vx)) {
+    if (a->s->fl & 0x1000) {
+      a->vx = -a->vx;
+      a->vz = -a->vz;
+      a->ax = -a->ax;
+      a->az = -a->az;
+      m4aSongNumStart(0x232);
+    } else {
+      a->vx = 0;
+      a->vz = 0;
+      a->ax = 0;
+      a->az = 0;
+    }
+  }
+  sub_08040380((u8 *)a);
+  if (!(a->s->fl & 0x8000)) sub_0803C6C4(M2C_FIELD(((u8 *) &gUnk_03003670), void **, 192), &a->x);
+  if (a->st != 5) sub_0804CF18((s32)a);
+}
 
 void sub_0804D770(void)
 {
@@ -241,7 +265,26 @@ s16 sub_0804E348(s32 arg0)
   return M2C_FIELD(v0 + v2, s16 *, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E360);
+extern s32 gUnk_0825A2B0_04E360[] __asm__("gUnk_0825A2B0");
+void sub_0804E360(E_04E360 *a, void *b, s32 c)
+{
+  LT_04E360 *p = (LT_04E360 *)(gUnk_0825A2B0_04E360[2] + (s32)gUnk_0825A2B0_04E360);
+  u8 *q;
+  s32 i, t;
+  s16 r;
+  p += c;
+  q = M2C_FIELD(a->s, u8 **, 32);
+  sub_0803C1B8((s32)a, q);
+  if ((u8)(q[24] - 1) <= 1) {
+    t = sub_08036008(q);
+    if (t >= 0) sub_0803A7E4(b, M2C_FIELD(q, s8 *, 24), t);
+  }
+  r = sub_08054DF8() % 10000;
+  if (r < 0) r = -r;
+  if (r < p->rate) sub_0803A68C(b, c);
+  for (i = 0; i < 5; i++) if (p->a[i]) sub_08045738(b, 0, i, p->a[i]);
+  for (i = 0; i < 5; i++) if (p->b[i]) sub_08045738(b, 1, i, p->b[i]);
+}
 
 s32 sub_0804E420(u8 *arg0)
 {

@@ -438,4 +438,111 @@ void Entity26_State18(struct Entity *self)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_26", Entity26_Update);
+void Entity26_Update(struct Entity *self)
+{
+  s32 v[3];
+  s32 z[3];
+  s32 tmp;
+  s32 old;
+  s32 k;
+  u8 *r;
+  struct Stats *t;
+  if (!(ENTITY_DATA(self, Entity26Data)->unk_08 & 0x8000))
+  {
+    r = sub_08024218(self, 0, &tmp);
+    if (r != 0)
+    {
+      if (ENTITY_DATA(self, Entity26Data)->unk_08 & 0x20)
+      {
+        old = self->direction;
+        self->direction = tmp;
+        sub_080241B8(self, 10);
+        if (sub_08024218(self, 1, 0) != 0)
+        {
+          s32 dmg = (ENTITY_DATA(self, Entity26Data)->unk_0C * 2) + 180;
+          sub_0804779C(r, tmp, dmg, 180);
+        }
+        self->direction = old;
+      }
+      else
+      {
+        sub_0804779C(r, tmp, 1, 1);
+      }
+      if (sub_08024E94(self) > 8)
+      {
+        if (ENTITY_DATA(self, Entity26Data)->unk_08 & 0x20)
+        {
+          ENTITY_DATA(self, Entity26Data)->unk_08 &= ~0x20;
+          self->state = 1;
+        }
+        sub_08024D98((s32) self, (tmp + 4) & 7, 1, 2);
+      }
+    }
+  }
+  gUnk_082504AC[self->state](self);
+  if (self->active == 0)
+  {
+    return;
+  }
+  v[0] = self->velX + self->accelX;
+  v[1] = self->velY + self->accelY;
+  v[2] = self->velZ + self->accelZ;
+  tmp = sub_08007A34((u8 *) v);
+  sub_08027B50(tmp, z, 16, 1);
+  z[0] += self->posX + v[0];
+  z[2] += self->posZ + v[2];
+  k = sub_08006E9C(z[0], z[2]);
+  if (k == 0)
+  {
+    self->posX += v[0];
+    self->posY += v[1];
+    self->posZ += v[2];
+    ENTITY_DATA(self, Entity26Data)->unk_08 &= ~1;
+  }
+  else
+  {
+    ENTITY_DATA(self, Entity26Data)->unk_08 |= 1;
+  }
+  if (!(ENTITY_DATA(self, Entity26Data)->unk_08 & 0x20))
+  {
+    sub_08024DB8((s32) (((u8 *) self) + 0x1C), 0x20);
+  }
+  else
+  {
+    if (ENTITY_DATA(self, Entity26Data)->unk_08 & 1)
+    {
+      z[0] >>= 8;
+      z[1] >>= 8;
+      z[2] >>= 8;
+      ENTITY_DATA(self, Entity26Data)->unk_04 = (u8) sub_08006ACC((s32) z, ENTITY_DATA(self, Entity26Data)->unk_04, k);
+      m4aSongNumStart(200);
+    }
+  }
+  if (sub_080244D4(self, ENTITY_DATA(self, Entity26Data)->unk_08 & 2) != 0)
+  {
+    ENTITY_DATA(self, Entity26Data)->unk_08 |= 2;
+  }
+  else
+  {
+    ENTITY_DATA(self, Entity26Data)->unk_08 &= ~2;
+  }
+  if (!(ENTITY_DATA(self, Entity26Data)->unk_08 & 0x8000))
+  {
+    t = self->stats;
+    if (t->unk_2C != 0)
+    {
+      t->unk_2C -= 1;
+    }
+    if (t->unk_00 <= 0)
+    {
+      t->unk_2C = 0;
+      ENTITY_DATA(self, Entity26Data)->unk_08 |= 0x8000;
+      self->state = 18;
+    }
+    if (self->flags & 0x80000)
+    {
+      ENTITY_DATA(self, Entity26Data)->unk_08 |= 0x8000;
+      sub_080009A0(self);
+    }
+  }
+}

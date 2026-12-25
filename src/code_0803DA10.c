@@ -11,7 +11,7 @@ void sub_0803DA2C(u8 *arg0)
   u8 *temp_r5;
   temp_r5 = M2C_FIELD(arg0, void **, 0x38);
   M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x44) - 1);
-  if (((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (gUnk_03003670.unk_16C & 7)) && (sub_0804E0D0(arg0, (s32) M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0))
+  if (((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gUnk_03003670.unk_16C) & 7)) && (sub_0804E0D0(arg0, (s32) M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0))
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }

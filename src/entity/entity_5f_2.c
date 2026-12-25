@@ -3,6 +3,7 @@
 void Entity5F_State1(struct Entity *self)
 {
   s32 temp_r0;
+  s32 temp_r1;
   u8 *var_r2;
   u8 *var_r5;
   ENTITY_DATA(self, Entity5FData)->unk_08 = (s32) (ENTITY_DATA(self, Entity5FData)->unk_08 & (~0x10));
@@ -18,7 +19,8 @@ void Entity5F_State1(struct Entity *self)
     }
     return;
   }
-  if (ENTITY_DATA(self, Entity5FData)->unk_08 & 1)
+  temp_r1 = ENTITY_DATA(self, Entity5FData)->unk_08;
+  if (temp_r1 & 1)
   {
     if (sub_08054DF8() & 1)
     {
@@ -38,14 +40,14 @@ void Entity5F_State1(struct Entity *self)
   }
   else
   {
-    if (2 & ENTITY_DATA(self, Entity5FData)->unk_08)
+    if (2 & temp_r1)
     {
       ENTITY_DATA(self, Entity5FData)->unk_04 = sub_080242C8(self);
       ENTITY_DATA(self, Entity5FData)->unk_08 = (s32) (ENTITY_DATA(self, Entity5FData)->unk_08 | 0x10);
     }
     else
     {
-      if (ENTITY_DATA(self, Entity5FData)->unk_08 & 4)
+      if (temp_r1 & 4)
       {
         ENTITY_DATA(self, Entity5FData)->unk_04 = sub_080066E8((s32) self);
       }
@@ -56,7 +58,7 @@ void Entity5F_State1(struct Entity *self)
     }
     var_r5 = ((u8 *) self) + 0x2F;
   }
-  temp_r0 = sub_080243C0((s32) M2C_FIELD(var_r5, s8 *, 0), ENTITY_DATA(self, Entity5FData)->unk_04, (s32) (((u8 *) self) + 4));
+  temp_r0 = ((s32 (*)(s32, s32, s32)) sub_080243C0)((s32) M2C_FIELD(var_r5, s8 *, 0), ENTITY_DATA(self, Entity5FData)->unk_04, (s32) (((u8 *) self) + 4));
   ENTITY_DATA(self, Entity5FData)->unk_04 = temp_r0;
   if (temp_r0 != M2C_FIELD(var_r5, s8 *, 0))
   {

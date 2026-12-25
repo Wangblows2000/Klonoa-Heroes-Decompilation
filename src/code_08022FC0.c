@@ -478,7 +478,7 @@ void sub_0802404C(void)
 void sub_08024060(void)
 {
   u32 temp_r0;
-  temp_r0 = gUnk_03003070.unk_0C + (gUnk_03003670.unk_16C - gUnk_03003070.unk_08);
+  temp_r0 = gUnk_03003070.unk_0C + (((s32) gUnk_03003670.unk_16C) - gUnk_03003070.unk_08);
   gUnk_03003070.unk_0C = temp_r0;
   if (temp_r0 > 0x57E3FU)
   {
@@ -809,7 +809,30 @@ s32 sub_0802451C(struct Entity *self, u8 *arg1)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08022FC0", sub_0802455C);
+s32 sub_0802455C(u8 *arg0, s32 arg1, s32 arg2, s32 (*arg3)(void *))
+{
+  s32 z = 0;
+  s32 r = 0;
+  s32 f = ((u16) arg2) | 0x200000;
+  void *p;
+  do
+  {
+    loop:
+    p = sub_08050D8C((s32) arg0, &M2C_FIELD(arg0, s32 *, 4), (s32) (&f), arg1, (s32) (&z));
+
+    if (p != 0)
+    {
+      if ((arg3 == 0) || (arg3(p) == 0))
+      {
+        return 1;
+      }
+      r = 1;
+      goto loop;
+    }
+  }
+  while (0);
+  return r;
+}
 
 s32 sub_080245B4(s32 arg0)
 {

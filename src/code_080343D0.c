@@ -102,7 +102,29 @@ s32 sub_080344E8(Spr_0344E8 *p, s32 a, u32 b, s32 c)
     p->f8 = q;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080343D0", sub_08034568);
+s32 sub_08034568(Sprite_034568 *p, s32 a, u32 b)
+{
+    SprHd_034568 *h;
+    u8 *t, *q;
+    Anim_034568 *n;
+    p->f14 &= 0xFFDF;
+    h = p->f0;
+    p->fE = a & 7;
+    if (b < h->f6)
+        p->f10 = b;
+    else
+        p->f10 = 0;
+    t = (u8 *)h + h->fC;
+    q = (u8 *)h + ((s32 *)t)[p->f10];
+    t = q + 16;
+    q = q + ((Anim_034568 *)q)->f4;
+    n = (Anim_034568 *)(q + ((s32 *)t)[p->fE]);
+    p->f4 = n;
+    if (p->fC >= n->f2)
+        p->fC = 0;
+    t = (u8 *)n + n->f4;
+    p->f8 = (Frame_034568 *)((u8 *)n + ((s32 *)t)[p->fC]);
+}
 
 void sub_080345E4(struct Sprite *arg0)
 {

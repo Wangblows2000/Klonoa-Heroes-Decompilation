@@ -40,7 +40,51 @@ void sub_08043634(u8 *arg0)
   sub_08052A88(M2C_FIELD(arg0, s32 *, 0x50) + ((((s32) M2C_FIELD(arg0, s32 *, 0x4C)) >> 2) & 3), (s32) ((s8) M2C_FIELD(arg0, u8 *, 0x2D)), ((s32) M2C_FIELD(arg0, s32 *, 4)) >> 8, ((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080435A4", sub_0804366C);
+void sub_0804366C(s32 arg0)
+{
+  s32 temp_r0_3;
+  s32 temp_r2;
+  u8 *new_var2;
+  s32 temp_r4;
+  short new_var;
+  u8 *temp_r0;
+  temp_r0 = sub_08053034();
+  if (temp_r0 != 0)
+  {
+    sub_08052FE0((s32) temp_r0);
+    M2C_FIELD(temp_r0, u8 *, 0) = 0xF;
+    M2C_FIELD(temp_r0, s8 *, 1) = 4;
+    M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08043634;
+    M2C_FIELD(temp_r0, s8 *, 2) = 0;
+    M2C_FIELD(temp_r0, s32 *, 0x4C) = (s32) (3 & sub_08054DF8());
+    M2C_FIELD(temp_r0, s32 *, 0x50) = 0x118;
+    M2C_FIELD(temp_r0, s8 *, 0x2D) = sub_08054DF8() & 0xF;
+    if (M2C_FIELD(temp_r0, s8 *, 0x2D) == 0xF)
+    {
+      M2C_FIELD(temp_r0, s8 *, 0x2D) = 0;
+    }
+    M2C_FIELD(temp_r0, s32 *, 4) = 0x7500;
+    new_var = 0x1E;
+    M2C_FIELD(temp_r0, s32 *, 8) = 0x5D00;
+    temp_r4 = sub_08054DF8() & 0x1FF;
+    temp_r0_3 = (sub_08054DF8() & 0x1FF) + 0x80;
+    new_var2 = (u8 *) (&gUnk_0806A82C);
+    temp_r2 = 0xFF & temp_r4;
+    M2C_FIELD(temp_r0, s32 *, 0x10) = (s32) (((s32) (M2C_FIELD(((temp_r2 + 0x40) << 1) + new_var2, s16 *, 0) * temp_r0_3)) >> 0xB);
+    M2C_FIELD(temp_r0, s32 *, 0x14) = (s32) (((s32) (temp_r0_3 * (*((s16 *) (((s8 *) ((temp_r2 * 2) + ((u8 *) (&gUnk_0806A82C)))) - (-0)))))) >> 0xB);
+    if (arg0 == 0)
+    {
+      M2C_FIELD(temp_r0, s32 *, 0x44) = (s32) ((0x1F & sub_08054DF8()) + 0x32);
+      M2C_FIELD(temp_r0, s32 *, 0x1C) = (s32) (0 - (M2C_FIELD(temp_r0, s32 *, 0x10) / 0x20));
+      M2C_FIELD(temp_r0, s32 *, 0x20) = (s32) (0 - (M2C_FIELD(temp_r0, s32 *, 0x14) / 0x20));
+    }
+    else
+    {
+      M2C_FIELD(temp_r0, s32 *, 0x44) = new_var;
+    }
+    M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100000);
+  }
+}
 
 void sub_08043744(u8 *arg0)
 {

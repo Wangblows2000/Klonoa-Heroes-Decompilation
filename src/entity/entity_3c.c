@@ -1,6 +1,23 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3c", sub_0801E27C);
+void sub_0801E27C(void *arg0)
+{
+  s16 new_var;
+  u16 v[4];
+  new_var = M2C_FIELD(arg0, s16 *, 0x4E);
+  if (new_var != 0)
+  {
+    s32 c;
+    sub_08006BDC(new_var, v);
+    c = ((s32 (*)(u16, u16, u16, u16)) sub_08052C70)(v[0], v[1], v[2], v[3]);
+    sub_08034868(M2C_FIELD(arg0, s32 *, 0x34), c, 1);
+    sub_080357C8(M2C_FIELD(arg0, void **, 0x34), ((u8 *) arg0) + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+  }
+  else
+  {
+    sub_080350BC(M2C_FIELD(arg0, void **, 0x34), ((u8 *) arg0) + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+  }
+}
 
 void *sub_0801E2E0(struct Entity *self, s32 arg1)
 {

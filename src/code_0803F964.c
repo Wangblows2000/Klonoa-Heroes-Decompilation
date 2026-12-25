@@ -665,7 +665,7 @@ void sub_08040C50(u8 *arg0)
   u8 *s = M2C_FIELD(arg0, u8 **, 0x38);
   if (((M2C_FIELD(s, s32 *, 0x2C) & 0xE0000000) && (M2C_FIELD(s, s16 *, 0) != 0)) && (!(M2C_FIELD(s, s32 *, 0x2C) & 0x100)))
   {
-    if ((M2C_FIELD(s, s32 *, 0x2C) & 0x80000000) && ((((u32) gUnk_03003670.unk_16C) % 60) == 0))
+    if ((M2C_FIELD(s, s32 *, 0x2C) & 0x80000000) && ((gUnk_03003670.unk_16C % 60) == 0))
     {
       sub_0803F76C(arg0, -1);
       M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) |= 0x4000;
@@ -758,7 +758,7 @@ void sub_08040D34(u8 *arg0)
   {
     if (M2C_FIELD(temp_r6, s16 *, 0) != 0)
     {
-      var_r0 = (gUnk_03003670.unk_16C * 2) & 0x3F;
+      var_r0 = (((s32) gUnk_03003670.unk_16C) * 2) & 0x3F;
       if (var_r0 > 0x1FU)
       {
         var_r0 = (u32) ((u8) (0x3F - var_r0));
@@ -768,7 +768,7 @@ void sub_08040D34(u8 *arg0)
       {
         ((void *(*)(s32, s32, s32)) sub_0803823C)(0, 4, -1);
       }
-      if (!(gUnk_03003670.unk_16C & 0x3F))
+      if (!(((s32) gUnk_03003670.unk_16C) & 0x3F))
       {
         m4aSongNumStart(0x260);
       }
