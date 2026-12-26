@@ -1,5 +1,6 @@
 #include "global.h"
 
+extern u32 gLayerTilemapDma_0523F4[] __asm__("gLayerTilemapDma");
 void Map_FlushScroll(BGS_0523F4 *a)
 {
   s32 i, n = 0;
@@ -14,9 +15,9 @@ void Map_FlushScroll(BGS_0523F4 *a)
       if (a->x4) {
         IoRegs_Set(p, a->h20);
         IoRegs_Set(q, a->h22);
-        if (a->x15 && gLayerTilemapDma[i]) {
+        if (a->x15 && gLayerTilemapDma_0523F4[i]) {
           d = (volatile u32 *)0x40000D4;
-          d[0] = gLayerTilemapDma[i];
+          d[0] = gLayerTilemapDma_0523F4[i];
           d[1] = (a->x14 << 11) + 0x6000000;
           d[2] = 0x84000180;
           d[2];

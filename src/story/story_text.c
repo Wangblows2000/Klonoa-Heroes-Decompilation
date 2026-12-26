@@ -651,7 +651,16 @@ u16 PaletteFade_GetMode(u8 *arg0)
   return M2C_FIELD(arg0, u16 *, 0x2A);
 }
 
-INCLUDE_ASM("asm/nonmatchings/story/story_text", LerpColorChannel);
+u16 LerpColorChannel(s32 a, s32 b, s32 c, s32 d)
+{
+  b -= a;
+  if (b == 0)
+  {
+    return a;
+  }
+  b = a + ((b * c) / d);
+  return b & 0x1F;
+}
 
 void PaletteFade_ApplyScale(u8 *arg0, u16 arg1)
 {

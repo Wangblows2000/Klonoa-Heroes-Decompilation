@@ -502,7 +502,37 @@ void Menu_LoadDigitTiles(void)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/result_save", Menu_PutGlyphTile);
+void Menu_PutGlyphTile(s32 x, s32 y, u16 c, s32 bg, u16 f)
+{
+  void *q;
+  c += 0x1E6;
+  if (f & 1)
+  {
+    c += 0x180;
+    {
+      s32 d = bg << 11;
+      s32 e = x * 2;
+      e += 0x06000000;
+      d += e;
+      q = (void *) (d + (y << 6));
+      CpuSet(&c, (void *) q, 1);
+    }
+  }
+  else
+  {
+    s32 d;
+    s32 e;
+    d = bg << 11;
+    e = x * 2;
+    e += 0x06000000;
+    d += e;
+    q = (void *) (d + (y << 6));
+    CpuSet(&c, (void *) q, 1);
+    c += 0x20;
+    q = (void *) (d + ((y + 1) << 6));
+    CpuSet(&c, (void *) q, 1);
+  }
+}
 
 s32 Menu_DrawText(s32 x, s32 y, u16 *str, s32 map, s32 bg, s32 tile, u16 f)
 {

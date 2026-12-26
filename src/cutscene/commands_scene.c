@@ -9,7 +9,31 @@ s32 CutsceneCmd_AlphaFadeOut(u8 *arg0, u8 *arg1)
   return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/commands_scene", CutsceneCmd_SetWinInLayers);
+s32 CutsceneCmd_SetWinInLayers(u8 *arg0, s32 arg1)
+{
+  u16 a;
+  u16 v;
+  *((u16 **) (&gCutsceneCmdU16)) = M2C_FIELD(arg0, u16 **, 0xB4);
+  a = Story_ConvertLayerMask((*((u16 **) (&gCutsceneCmdU16)))[1]);
+  a &= 0x3F;
+  a |= 0x20;
+  v = LcdShadow_GetReg(arg1 + 0x334, 1);
+  if ((*(*((u16 **) (&gCutsceneCmdU16)))) != 0x143)
+  {
+    a |= v & 0x3F00;
+  }
+  else
+  {
+    a <<= 8;
+    a |= v & 0x3F;
+  }
+  if (v != a)
+  {
+    LcdShadow_SetReg(((u8 *) arg1) + 0x334, 1, a);
+  }
+  M2C_FIELD(arg0, u8 **, 0xB4) += 4;
+  return 1;
+}
 
 s32 CutsceneCmd_SetWinOutLayers(void *arg0, s32 arg1)
 {

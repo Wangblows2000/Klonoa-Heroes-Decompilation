@@ -349,7 +349,32 @@ void TextMenu_Update(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/scene_select", TextMenu_DrawCursor);
+void TextMenu_DrawCursor(Rm_033F3C *p, Ent_033F3C *q)
+{
+    s32 t, x, y;
+    switch (p->f310) {
+    case 0:
+    case 3:
+    case 4:
+        break;
+    default:
+        t = (q->ay >> 2) & 15;
+        if (t > 7)
+            t = 16 - t;
+        t >>= 1;
+        x = t + 17;
+        if (t > 2)
+            t = 2;
+        else if (t > 1)
+            t = 1;
+        else
+            t = 0;
+        y = p->f31A * 16 + 110;
+        t = y - t;
+        Oam_AddPriority(0x2C0, 12, x, t, 0, 0);
+        break;
+    }
+}
 
 s32 SceneSelect_GetExtraData(void)
 {
@@ -372,7 +397,29 @@ void SceneSelect_ResetAll(void)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/scene_select", SceneViewed_Access);
+s32 SceneViewed_Access(s32 arg0, u32 arg1, u32 arg2, s32 arg3)
+{
+  if ((((arg0 < 1) || (arg0 > 17)) || (arg1 > 7)) || (arg2 > 7))
+  {
+    return -1;
+  }
+  if ((arg0 >= 9) && (arg0 <= 10))
+  {
+    return -1;
+  }
+  if (arg3 == 0)
+  {
+    if (((s32 (*)(s32)) CutsceneFlags_CheckSeen)(arg0) >= 0)
+    {
+      return 1;
+    }
+  }
+  else
+  {
+    ((s32 (*)(s32)) CutsceneFlags_SetSeen)(arg0);
+  }
+  return 0;
+}
 
 s32 SceneViewed_IsSet(s32 arg0, s32 arg1, s32 arg2)
 {

@@ -650,11 +650,11 @@ s32 Bg_LoadGraphic(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u
     a = arg7 + ((arg3 << 6) + (arg2 * 2));
     if (M2C_FIELD(arg1, u8 *, 0x6) == 4)
     {
-      ((s32 (*)(void *, s32, s32, s32)) Ct_DrawMapToBuffer)(arg1, arg6 >> 5, arg4, a);
+      Ct_DrawMapToBuffer(arg1, arg6 >> 5, arg4, a);
     }
     else
     {
-      ((s32 (*)(void *, s32, s32, s32)) Ct_DrawMapToBuffer)(arg1, arg6 >> 6, arg4, a);
+      Ct_DrawMapToBuffer(arg1, arg6 >> 6, arg4, a);
     }
   }
   if (arg8 != 0)
@@ -704,7 +704,7 @@ s32 Bg_LoadGraphicQueued(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u32 a
   if (arg7 != 0)
   {
     a = (arg7 + (arg3 << 6)) + (arg2 * 2);
-    ((s32 (*)(void *, s32, s32, s32)) Ct_DrawMapToBuffer)(arg1, arg6 >> 5, arg4, a);
+    Ct_DrawMapToBuffer(arg1, arg6 >> 5, arg4, a);
   }
   if (arg8 != 0)
   {
@@ -823,7 +823,56 @@ s32 ScrollArrow_LoadGraphics(s32 arg0, s32 arg1)
   return 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/bestiary_text", ScrollArrow_Draw);
+void ScrollArrow_Draw(s16 x, s16 y, s16 dir, s16 t, s16 pri, u16 tile, s16 pal)
+{
+  u16 a;
+  u16 b;
+  s32 d;
+  s16 c;
+  switch (dir)
+  {
+    case 0:
+
+    default:
+      x -= 8;
+      a = y + (((t % 24) / 8) - 4);
+      a = (a & 0xFF) | 0x4000;
+      b = (((u16) x) & 0x1FF) | 0x2000;
+      d = (pal << 12) | (pri << 10);
+      c = d | (tile & 0x3FF);
+      break;
+
+    case 1:
+      b = x - (((t % 24) / 8) + 8);
+      a = y - 4;
+      a = (a & 0xFF) | 0x8000;
+      b = (b & 0x1FF) | 0x1000;
+      d = (pal << 12) | (pri << 10);
+      c = d | (tile & 0x3FF);
+      break;
+
+    case 2:
+      x -= 8;
+      a = y - (((t % 24) / 8) + 4);
+      a = (a & 0xFF) | 0x4000;
+      b = ((u16) x) & 0x1FF;
+      d = (pal << 12) | (pri << 10);
+      c = d | (tile & 0x3FF);
+      break;
+
+    case 3:
+      b = x + (((t % 24) / 8) - 8);
+      a = y - 4;
+      a = (a & 0xFF) | 0x8000;
+      b = b & 0x1FF;
+      d = (pal << 12) | (pri << 10);
+      c = d | (tile & 0x3FF);
+      break;
+
+  }
+
+  Oam_AddRaw(a, b, c);
+}
 
 void Bestiary_QueueTextMap(u8 *arg0)
 {

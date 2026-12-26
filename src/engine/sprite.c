@@ -350,7 +350,40 @@ void SpritePart_PaletteFixed(u8 *arg0, u8 *arg1)
   M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD(arg1, u8 *, 9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/engine/sprite", SpritePart_PaletteAllocated);
+void SpritePart_PaletteAllocated(Spr_034900 *p, Pa_034900 *o)
+{
+  s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->f17);
+  s32 t = (o->f8 >> 4) + p->f16;
+  s32 i;
+  if (p->f11 == 0U)
+  {
+    i = 0;
+    while (i < 8)
+    {
+      gSpritePaletteMap[i] |= 0xFF;
+      i++;
+    }
+
+    p->fF = m;
+  gSpritePaletteMap[p->f11] = t;
+  p->f11++;
+  }
+  else
+  {
+    for (i = 0; (i < 8) && (gSpritePaletteMap[i] != 0xFF); i++)
+    {
+      if (gSpritePaletteMap[i] == t)
+      {
+p->fF = m + i;
+        return;
+      }
+    }
+
+    p->fF = p->f11 + m;
+  gSpritePaletteMap[p->f11] = t;
+  p->f11++;
+  }
+}
 
 void SpritePart_PaletteMinus10(u8 *arg0, u8 *arg1)
 {
@@ -427,7 +460,29 @@ void Sprite_AllocPalettes(u8 *arg0, s32 arg1)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/engine/sprite", Sprite_AllocPalettesMin);
+void Sprite_AllocPalettesMin(Sprite_034A94 *p, s32 b, u32 c)
+{
+    u8 *s, *q;
+    u32 n;
+    s32 i, t;
+    Part_034A94 *o;
+    if (p->f17 == 0)
+        p->f17 = b;
+    s = 0;
+    n = 0;
+    o = (Part_034A94 *)((u8 *)p->f8 + p->f8->f4);
+    for (i = 0; i < p->f8->f3; i++, o++) {
+        if ((o->f8 & 15) == 1) {
+            t = ((o->f8 >> 4) & 15) + p->f16;
+            q = (u8 *)p->f0 + p->f0->f8;
+            q += t * 32;
+            s = q;
+            EnemyPalette_Load(p->f17, s, n);
+            n++;
+        }
+    }
+if (n != 0 && n < c) { i = n; do { EnemyPalette_Load(p->f17, s, n); n++; i++; } while (i < c); }
+}
 
 void Sprite_ReloadPalettes(Spr_034B2C *p, s32 b)
 {

@@ -278,7 +278,56 @@ void Motion2D_Integrate(u8 *arg0)
   M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + temp_r2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/story/story_player", Ease_Evaluate);
+void Ease_Evaluate(Tw_02D1E0 *arg0, V2_02D1E0 *arg1, V2_02D1E0 *arg2, s32 arg3)
+{
+  V2_02D1E0 r;
+  s32 v;
+  s32 k;
+  s32 n;
+  if (arg0->a == 0)
+  {
+    M2C_FIELD(&r, s32 *, 0) = arg2->x * arg3;
+    M2C_FIELD(&r, s32 *, 4) = arg2->y * arg3;
+    M2C_FIELD(&r, s32 *, 0) /= arg0->t;
+    M2C_FIELD(&r, s32 *, 4) /= arg0->t;
+    M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
+    M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+  }
+  else
+  {
+    if (arg0->a > 0)
+    {
+      n = arg0->v + ((arg0->a * arg3) / arg0->t);
+      k = n * n - (arg0->v * arg0->v);
+      M2C_FIELD(&r, s32 *, 0) = arg2->x * k;
+      M2C_FIELD(&r, s32 *, 4) = arg2->y * k;
+      M2C_FIELD(&r, s32 *, 0) /= arg0->d;
+      M2C_FIELD(&r, s32 *, 4) /= arg0->d;
+      M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
+      M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+    }
+    else
+    {
+      n = arg0->v + ((arg0->a * arg3) / arg0->t);
+      n = n * (-n);
+      k = n + (arg0->v * arg0->v);
+      M2C_FIELD(&r, s32 *, 0) = arg2->x * k;
+      M2C_FIELD(&r, s32 *, 4) = arg2->y * k;
+      M2C_FIELD(&r, s32 *, 0) /= -arg0->d;
+      M2C_FIELD(&r, s32 *, 4) /= -arg0->d;
+      M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
+      M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+    }
+  }
+  if (arg0->f & 1)
+  {
+    arg1->x = M2C_FIELD(&r, s32 *, 0);
+  }
+  if (arg0->f & 2)
+  {
+    arg1->y = M2C_FIELD(&r, s32 *, 4);
+  }
+}
 
 void Motion2D_Update(u8 *arg0)
 {
@@ -397,7 +446,7 @@ void Story_LoadWindowGraphic(u16 arg0, u8 arg1)
     }
     else
     {
-      ((s32 (*)(void *, s32, s32, s32, s32, s32)) Ct_DrawMapToScreenblock)(temp_r0, 0x38, (s32) arg1, 0x1C, 0, 0);
+      Ct_DrawMapToScreenblock(temp_r0, 0x38, (s32) arg1, 0x1C, 0, 0);
       ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r0, (s32) arg1, 0, 1);
     }
   }
@@ -589,7 +638,38 @@ void Graphic_CopyMap(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/story/story_player", Graphic_CopyTiles8bpp);
+void Graphic_CopyTiles8bpp(s32 arg0, u8 *arg1, s32 arg2)
+{
+  u32 n;
+  u32 i;
+  u8 *s;
+  u8 *d;
+  u8 k;
+  if (((s32 (*)(s32)) Ct_GetBpp)(arg0) == 8)
+  {
+    n = Ct_GetTileSize((u8 *) arg0);
+    if (n != 0)
+    {
+      s = Ct_GetTiles((u8 *) arg0);
+      if (arg2 == 0)
+      {
+        CpuSet(s, arg1, ((n / 4) & 0x1FFFFF) | 0x4000000);
+      }
+      else
+      {
+        k = arg2 & 0xF;
+        k <<= 4;
+        for (i = 0; i < n; i++)
+        {
+          *arg1 = k + (*s);
+          arg1++;
+          s++;
+        }
+
+      }
+    }
+  }
+}
 
 void Bg_CopyToVram(s32 arg0, s32 arg1, u32 arg2, s32 arg3)
 {

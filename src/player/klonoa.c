@@ -165,7 +165,7 @@ s32 TownBg_Load(void *arg0, s32 x, s32 y, s32 bg, s32 bg2, s32 a5, s32 a6, s32 a
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(p, a5, 0, 1);
   v = (a6 * 0x4000) + (a7 * 32);
   ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(p, v, 1);
-  ((s32 (*)(void *, s32, s32, s32)) Ct_DrawMapToBuffer)(p, a7, a5, buf);
+  Ct_DrawMapToBuffer(p, a7, a5, buf);
   dst = ((bg * 0x800) + (x * 2)) + (y * 64);
   w = ((s32 (*)(u8 *)) Ct_GetWidth)(p) / 8;
   h = ((s32 (*)(u8 *)) Ct_GetHeight)(p) / 8;
@@ -182,7 +182,7 @@ s32 TownBg_Load(void *arg0, s32 x, s32 y, s32 bg, s32 bg2, s32 a5, s32 a6, s32 a
   p = ((void *(*)(void *, s32)) TpArchive_GetFile)(f, m);
   v = (a6 * 0x4000) + ((a7 + n) * 32);
   ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(p, v, 1);
-  ((s32 (*)(void *, s32, s32, s32)) Ct_DrawMapToBuffer)(p, a7 + n, a5, buf);
+  Ct_DrawMapToBuffer(p, a7 + n, a5, buf);
   dst = ((bg2 * 0x800) + (x * 2)) + (y * 64);
   src = buf;
   for (i = 0; i < h; i++)

@@ -934,9 +934,11 @@ s32 Ct_CopyMap(u8 *a, void *b, s32 c)
   return M2C_FIELD(a, s32 *, 24);
 }
 
-s32 Ct_DrawMapToScreenblock(P5Map_04E760 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+typedef struct { u16 f0; s16 w, h; u8 p6[0x12]; s32 f18; s32 off; } P5Map_04E760;
+
+s32 Ct_DrawMapToScreenblock(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-  P5Map_04E760 *m = arg0;
+  P5Map_04E760 * m = arg0;
   u16 *s;
   u16 *d;
   s32 w;
@@ -972,9 +974,11 @@ s32 Ct_DrawMapToScreenblock(P5Map_04E760 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
   return m->f18;
 }
 
-s32 Ct_DrawMapToVram(P5Map_04E824 *arg0, s32 arg1, s32 arg2, s32 arg3)
+typedef struct { u16 f0; s16 w, h; u8 p6[0x12]; s32 f18; s32 off; } P5Map_04E824;
+
+s32 Ct_DrawMapToVram(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  P5Map_04E824 *m = arg0;
+  P5Map_04E824 * m = arg0;
   u16 *s;
   u16 *d;
   s32 h;
@@ -1004,9 +1008,11 @@ s32 Ct_DrawMapToVram(P5Map_04E824 *arg0, s32 arg1, s32 arg2, s32 arg3)
   return m->f18;
 }
 
-s32 Ct_DrawMapToBuffer(P5Map_04E8D4 *arg0, s32 arg1, s32 arg2, s32 arg3)
+typedef struct { u16 f0; s16 w, h; u8 p6[0x12]; s32 f18; s32 off; } P5Map_04E8D4;
+
+s32 Ct_DrawMapToBuffer(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  P5Map_04E8D4 *m = arg0;
+  P5Map_04E8D4 * m = arg0;
   u16 *s;
   u16 *d;
   s32 h;

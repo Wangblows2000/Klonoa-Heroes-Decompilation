@@ -209,7 +209,7 @@ void Graphic_ShowOnBg(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     temp_r4 = ((void *(*)(void *)) Ct_GetTiles)((void *) arg0);
     ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) temp_r4, ((s32 (*)(void *)) Ct_GetTileSize)((void *) arg0), arg1);
   }
-  ((s32 (*)(void *, s32, s32, s32, s32, s32)) Ct_DrawMapToScreenblock)((void *) arg0, arg2, arg4, arg3, 0, 0);
+  Ct_DrawMapToScreenblock((void *) arg0, arg2, arg4, arg3, 0, 0);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg0, arg4, 0, 1);
 }
 
@@ -227,12 +227,38 @@ void Graphic_LoadObj(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg0, arg2, 1, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/story/story_files", StorySprite_GetFile);
+void *StorySprite_GetFile(s32 arg0, s32 arg1)
+{
+  void *p;
+  void *q;
+  void *r;
+  p = StoryArchive_GetFile((u32 *) gUnk_0873D350, 2);
+  if (p == 0)
+  {
+    return 0;
+  }
+  q = StoryArchive_GetFile(p, arg0);
+  if (q == 0)
+  {
+    return 0;
+  }
+  r = StoryArchive_GetFile(q, arg1);
+  if (r != 0)
+  {
+    return r;
+  }
+  r = StoryArchive_GetFile(q, 0);
+  if (r != 0)
+  {
+    return r;
+  }
+  return 0;
+}
 
 u32 StorySprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u32 v;
-  u8 *p = (u8 *) StorySprite_GetFile(arg1, arg2);
+  u8 *p = (u8 *) ((s32 (*)(s32, s32)) StorySprite_GetFile)(arg1, arg2);
   if (p == 0)
   {
     return -1;

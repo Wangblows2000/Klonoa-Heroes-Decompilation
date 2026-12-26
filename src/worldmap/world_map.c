@@ -2904,7 +2904,12 @@ void LcdShadow_LoadBgMap(s32 arg0, s32 arg1, u32 arg2, u8 arg3, s32 arg4, s32 ar
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/worldmap/world_map", AlignUp);
+s32 AlignUp(s32 a, s32 b)
+{
+  s32 m = b - 1;
+  a = a - (a & m);
+  return a + b;
+}
 
 void Story_SetScript(s32 arg0)
 {

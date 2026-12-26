@@ -695,7 +695,73 @@ void Title_StateFadeOut(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/inn_title", Title_StateExecuteSelection);
+struct G3_043144 { u8 a0, a1, p2[0xCA]; s8 cc, cd, ce, cf, d0, d1, d2, d3, pd4[0x31]; s8 a105; };
+
+void Title_StateExecuteSelection(u8 *arg0)
+{
+  s8 v;
+  s32 m = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x24);
+  if ((!(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x34) & 2)) && (m == 1))
+  {
+    m = 2;
+  }
+  switch (m)
+  {
+    case 0:
+
+    default:
+      Progress_InitNewGame();
+      Menu_InitNewGame();
+      WorldMapSave_Reset();
+      Characters_InitForNewGame();
+      (*((struct G3_043144 *) (&gGameState))).d0 = 1;
+      (*((struct G3_043144 *) (&gGameState))).d1 = 1;
+      (*((struct G3_043144 *) (&gGameState))).d2 = 1;
+      (*((struct G3_043144 *) (&gGameState))).a105 = 0;
+      v = 1;
+      (*((struct G3_043144 *) (&gGameState))).cc = v;
+      (*((struct G3_043144 *) (&gGameState))).cd = v;
+      (*((struct G3_043144 *) (&gGameState))).ce = v;
+      Game_ReturnToWorldMap();
+      break;
+
+    case 1:
+      if (!((s32 (*)(void)) Save_Load)())
+    {
+      Game_OpenMenuSubmode7();
+      return;
+    }
+      v = (*((struct G3_043144 *) (&gGameState))).d0;
+      if (v == 0)
+    {
+      Game_ReturnToWorldMap();
+    }
+    else
+    {
+      if ((*((struct G3_043144 *) (&gGameState))).d0 == 20)
+      {
+        (*((struct G3_043144 *) (&gGameState))).d0 = 10;
+        (*((struct G3_043144 *) (&gGameState))).cc = 10;
+        Game_GotoMode13();
+      }
+      else
+      {
+        Game_EnterMap((*((struct G3_043144 *) (&gGameState))).d0, (*((struct G3_043144 *) (&gGameState))).d1, (*((struct G3_043144 *) (&gGameState))).d2, (*((struct G3_043144 *) (&gGameState))).d3, 0);
+        m4aSongNumStart(21);
+      }
+    }
+      break;
+
+    case 2:
+      (*((struct G3_043144 *) (&gGameState))).a0 = 20;
+      (*((struct G3_043144 *) (&gGameState))).a1 = 0;
+      m4aSongNumStart(21);
+      break;
+
+  }
+
+  arg0[2]++;
+}
 
 void Title_StateDone(void)
 {

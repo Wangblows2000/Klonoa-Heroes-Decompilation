@@ -43,7 +43,7 @@ void Hud_Init(void)
   u8 *p;
   s32 t;
   p = GameplayPack_GetFile(16);
-  ((s32 (*)(void *, s32, s32, s32, s32, s32)) Ct_DrawMapToScreenblock)(p, 0x40, 0xF, 7, 0x16, 0);
+  Ct_DrawMapToScreenblock(p, 0x40, 0xF, 7, 0x16, 0);
   p = (u8 *) ((s32 (*)(s32)) Hud_LoadFrame)((s8) gGameState.unk_105);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, 12, 0, 1);
   t = ((s32 (*)(s32 a)) Inventory_GetItemCount)(gGameState.unk_16A);
@@ -671,18 +671,32 @@ s32 TileCollision_BlockByFlags(u8 *arg0)
   return 0;
 }
 
-s32 TileCollision_DamageFloor(E_050FD0 *a, s32 b, s32 c, s32 d, s32 e)
+typedef struct { s16 h0; s16 h2; void *p4; u8 b8[28]; u8 b24[8]; s32 fl; u8 b30[12]; u16 h3C; u16 h3E; s32 x40; s32 x44; s32 x48; s32 x4C; } ST_050FD0;
+typedef struct { u8 active; u8 type; u8 st; u8 sub; s32 x, y, z; s32 vx, vy, vz; s32 ax, ay, az; s32 f28; s8 pl; u8 f2D; u8 f2E; s8 dir; u32 fl; void *spr; ST_050FD0 *s; void (*cb)(); s32 f40; s32 d[4]; } E_050FD0;
+
+s32 TileCollision_DamageFloor(void *arg0, s32 b, s32 c, s32 d, s32 e)
 {
+  E_050FD0 * a = arg0;
   s32 t;
-  if (a && e && (a->fl & 0x8000000) && a->y <= 0 && !(a->s->fl & 0x100)) {
+  if ((((a && e) && (a->fl & 0x8000000)) && (a->y <= 0)) && (!(a->s->fl & 0x100)))
+  {
     a->s->fl |= 0x200;
     t = ((s32 (*)(void *a, s32 b)) Player_AccessFloorDamageTimer)(a, -1);
-    if (t == 0) {
+    if (t == 0)
+    {
       s32 v;
       ((s32 (*)(void *a, s32 b)) Player_AccessFloorDamageTimer)(a, 60);
-      t = ((s32 (*)(void *a)) Player_GetMaxHp)(a); v = t / 20; t = Accessory_ApplyEffect(a, 6, 0, v); Player_LoseHp(a, t);
+      t = ((s32 (*)(void *a)) Player_GetMaxHp)(a);
+      v = t / 20;
+      t = Accessory_ApplyEffect(a, 6, 0, v);
+      Player_LoseHp(a, t);
       m4aSongNumStart(112);
-    } else { t--; ((s32 (*)(void *a, s32 b)) Player_AccessFloorDamageTimer)(a, t); }
+    }
+    else
+    {
+      t--;
+      ((s32 (*)(void *a, s32 b)) Player_AccessFloorDamageTimer)(a, t);
+    }
   }
   return 0;
 }
@@ -1270,4 +1284,100 @@ void BgScroll_WaveBlend(s32 arg0, s32 arg1, s16 arg2, s16 arg3)
   BgScroll_Wave_0521DC(arg0, arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/stage", Map_UpdateScroll);
+typedef struct { void *p0; u8 *p4, *p8; s32 xC; s16 w, h; u8 b14; s8 b15, b16, b17; s16 h18, h1A; s32 x1C; u16 x, y; } BG_052250;
+struct G5_052250 { u8 p0[0xE4]; u16 fE4, fE6; u8 pE8[0x34]; u8 f11C, f11D; u8 p11E[0xE]; s16 f12C, f12E; u8 p130[0x5C]; s32 f18C; };
+extern struct G5_052250 gGameState_052250 __asm__("gGameState");
+extern void (*const gBgScrollFuncs_052250[])(BG_052250 *b, s32 i, s16 x, s16 y) __asm__("gBgScrollFuncs");
+
+s32 Map_UpdateScroll(void *arg0, s16 x, s16 y)
+{
+  BG_052250 * b = arg0;
+  u8 *dst;
+  s32 cx;
+  s32 cy;
+  u32 i;
+  u32 j;
+  gGameState_052250.f18C++;
+  cx = gGameState_052250.fE4;
+  cy = gGameState_052250.fE6;
+  x = (s16) x;
+  y = (s16) y;
+  x = (u16) (x + gGameState_052250.f12C);
+  y = (u16) (y + gGameState_052250.f12E);
+  if (gGameState_052250.f11D == 0)
+  {
+    return (((s16) x) << 16) | ((s16) y);
+  }
+  for (j = 0; j < 4; j++)
+  {
+    gLayerTilemapDma[j] = 0;
+  }
+
+  dst = gUnk_0202D040;
+  for (i = 0; i < 4; i++, b++)
+  {
+    if (b->p4 != 0)
+    {
+      gBgScrollFuncs_052250[b->b16](b, i, x, y);
+      if (b->b15)
+      {
+        s16 tx;
+        s16 ty;
+        s32 a;
+        s32 c;
+        s32 w;
+        u8 *src;
+        if (((s16) x) < 0)
+        {
+          tx = 0;
+        }
+        else
+        {
+          if (((s16) x) > (b->w - cx))
+          {
+            tx = b->w - cx;
+          }
+          else
+          {
+            tx = x;
+          }
+        }
+        if (((s16) y) < 0)
+        {
+          ty = 0;
+        }
+        else
+        {
+          if (((s16) y) > (b->h - cy))
+          {
+            ty = b->h - cy;
+          }
+          else
+          {
+            ty = y;
+          }
+        }
+        a = tx;
+        c = ty;
+        gLayerTilemapDma[i] = dst;
+        w = b->xC;
+        src = b->p4;
+        src += ((a >> 3) + ((c >> 3) * w)) * 2;
+        for (j = 0; j < 24; j++)
+        {
+          volatile u32 *d = (volatile u32 *) 0x40000D4;
+          d[0] = (u32) src;
+          d[1] = (u32) dst;
+          d[2] = 0x80000020;
+          d[2];
+          src += w * 2;
+          dst += 64;
+        }
+
+      }
+    }
+  }
+
+  gGameState_052250.f11C = 1;
+  return (x << 16) | ((s16) y);
+}

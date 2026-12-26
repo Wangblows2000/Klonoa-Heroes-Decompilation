@@ -459,9 +459,107 @@ s32 CutsceneSprite_GetScreenPos(s32 *arg0, s32 *arg1)
   return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/cutscene", Cutscene_RotateOffset);
+void Cutscene_RotateOffset(s32 *ox, s32 *oy, s32 x, s32 y, s32 w, s32 h, s32 sc, s32 an, u8 f)
+{
+  s32 v1;
+  s32 dx;
+  s32 dy;
+  s32 s;
+  s32 c;
+  s32 b;
+  s32 a;
+  s32 t;
+  s = 256;
+  if (f & 3)
+  {
+    dx = (w * sc) / s;
+    if (f & 2)
+    {
+      dx = -dx;
+    }
+  }
+  else
+  {
+    dx = 0;
+  }
+  if (f & 12)
+  {
+    v1 = (h * sc) / s;
+    if (f & 8)
+    {
+      v1 = -v1;
+    }
+  }
+  else
+  {
+    v1 = 0;
+  }
+  if (an == 0)
+  {
+    s = 0;
+    c = 0x1000;
+  }
+  else
+  {
+    s = gSineTable[an & 0xFF];
+    c = gSineTable[(an & 0xFF) + 64];
+  }
+  a = (c * dx) - (s * v1);
+  b = (s * dx) + (c * v1);
+  s = a;
+  a >>= 12;
+  if (s & 0x800)
+  {
+    a++;
+  }
+  s = b;
+  b >>= 12;
+  if (s & 0x800)
+  {
+    b++;
+  }
+  *ox = (x + a) - dx;
+  *oy = (y + b) - v1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/cutscene", CutsceneSprite_GetAffineScreenPos);
+s32 CutsceneSprite_GetAffineScreenPos(Bg_032580 *a, s32 *b, u32 *c)
+{
+    s32 n, x, y, m, r, h; V2_032580 *z; s32 w; 
+    u32 s, t;
+    s32 *p; Bg_032580 *q; s32 k; do { if (a) p = (s32 *)a; else p = (s32 *)a; k = 0x80; } while (0);
+    n = p[0]; x = n >> 8; if (n & k) x++;
+    y = p[1] >> 8; if (p[1] & k) y++;
+    do { s = p[32]; if (s != 0) { r = s >> 8; if (s & k) r++; s = r & 0xFF; } } while (0);
+    *c = s;
+    p = (s32 *)&a->sz; m = p[1]; z = (V2_032580 *)p; w = a->sz.x; if (w >= m) m = w;
+    r = 0;
+    if (m > 256 || (s != 0 && m > 179))
+        r = 1;
+    h = m / 8;
+    if (s != 0)
+        h = h * 14142 / 10000;
+    if (y + h <= 0 || y - h > 159 || x + h <= 0 || x - h > 239)
+        return 0;
+    if (a->fDC != 0)
+        Cutscene_RotateOffset(&x, &y, x, y, w, z->y, 32, s, a->fDC);
+    if (r != 0) {
+        x -= 64;
+        y -= 64;
+        r = 3;
+    } else {
+        x -= 32;
+        y -= 32;
+        r = 1;
+    }
+    if (y < 0)
+        y += 256;
+    if (x < 0)
+        x += 512;
+    b[0] = x;
+    b[1] = y;
+    p = 0;
+    return r;
+}
 
 s32 CutsceneSprite_NeedsAffine(u8 *arg0)
 {
@@ -530,7 +628,48 @@ void CutsceneSprite_DrawPortrait(Ob_0326E0 *a, Ow_0326E0 *b, s32 c)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/cutscene", CutsceneSprite_DrawText);
+s32 CutsceneSprite_DrawText(Ob_03286C *a, Ow_03286C *b, u32 c)
+{
+  s32 v1;
+  s32 v0;
+  s32 n = 0;
+  s32 x;
+  s32 y;
+  u16 t;
+  if (a->fB0 & 8)
+  {
+    a->fB0 &= ~8;
+    if (a->fE0 != 0)
+    {
+      a->fD4 = StoryText_BufferString(b->f194, a->fE0, a->fD8, a->fD3);
+      n = 1;
+    }
+    else
+    {
+      if (b->f320 != 0)
+      {
+        a->fE0 = StoryArchive_GetFile(b->f320, a->fC0);
+        if (5 == a->fBC)
+        {
+t = SceneViewed_GetStageMask(b->f318, b->f31E); if (((t >> a->fC0) & 1) == 0)
+          {
+            a->fE0 = &b->f324;
+          }
+        }
+        if (a->fE0 != 0)
+        {
+          a->fD4 = StoryText_BufferString(b->f194, a->fE0, a->fD8, a->fD3);
+          n++;
+        }
+      }
+    }
+  }
+  if ((0 <= a->fD4) && (a->fE0 != 0))
+  {
+x = FixedToIntRound(a->x); y = FixedToIntRound(a->y);t = a->fD7 != 0; StoryText_DrawString(a->fE0, a->fD4, x, y, a->fD3, a->fD2, t);
+  }
+  return n;
+}
 
 void CutsceneSprite_DrawPicture(Bg_0329B8 *p)
 {
@@ -576,7 +715,101 @@ s32 EaseQuadratic(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/cutscene", Cutscene_UpdateWindowRegs);
+void Cutscene_UpdateWindowRegs(Bg_032AB8 *a, s32 b, s32 c, s32 *d, s32 *e, u16 f, u16 g, u16 h)
+{
+  u16 v;
+  u16 x1;
+  u16 x0;
+  u16 y1;
+  u16 wx;
+  u16 wy;
+  s32 t;
+  if (a->f2D8 & f)
+  {
+    a->f2D8 &= ~f;
+    v = LcdShadow_GetReg(b, 0);
+    if (g & a->f2D8)
+    {
+      if (!(v & h))
+      {
+        v |= h;
+        LcdShadow_SetReg(b, 0, v);
+      }
+    }
+    else
+    {
+      if (v & h)
+      {
+        v &= ~h;
+        LcdShadow_SetReg(b, 0, v);
+      }
+    }
+  }
+  t = d[0] >> 8;
+  if (t < 0)
+  {
+    t = 0;
+  }
+  else
+  {
+    if (t > 240)
+    {
+      t = 240;
+    }
+  }
+  x0 = t;
+  t = e[0] >> 8;
+  if (t < 0)
+  {
+    t = 0;
+  }
+  else
+  {
+    if (t > 240)
+    {
+      t = 240;
+    }
+  }
+  x1 = t;
+  wx = (x0 << 8) | x1;
+  t = d[1] >> 8;
+  if (t < 0)
+  {
+    t = 0;
+  }
+  else
+  {
+    if (t > 160)
+    {
+      t = 160;
+    }
+  }
+  x0 = t;
+  t = e[1] >> 8;
+  if (t < 0)
+  {
+    t = 0;
+  }
+  else
+  {
+    if (t > 160)
+    {
+      t = 160;
+    }
+  }
+  y1 = t;
+  wy = y1 | (x0 << 8);
+  if (c == 0)
+  {
+    LcdShadow_SetReg(b, 17, wx);
+    LcdShadow_SetReg(b, 16, wy);
+  }
+  else
+  {
+    LcdShadow_SetReg(b, 15, wx);
+    LcdShadow_SetReg(b, 3, wy);
+  }
+}
 
 s32 Cutscene_GetBrightnessTargets(u8 *arg0)
 {
@@ -759,7 +992,110 @@ void Cutscene_UpdateBg0ColorMode(u8 *arg0, u8 *arg1)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cutscene/cutscene", Cutscene_Draw);
+void Cutscene_Draw(Big_033168 *arg0, s32 arg1, s32 arg2) {
+    s32 n;
+    s32 sum;
+    s32 i;
+    Slot_033168 *s;
+    Tk_033168 *tk; Slot_033168 *s0; u8 *p0; Slot_033168 *s2;
+    Srt_033168 *p;
+
+    if (arg0->fE4 & 2) {
+        arg0->fE4 &= ~2;
+        StoryBg_Load(arg0->f108, (void *)arg2, arg0->f2E4, arg0->f2E8, arg0->f2F0, (s32)&arg0->f300, (s32)&arg0->f304, (s32)&arg0->f2F4, arg0->f30C);
+        StoryObj_Load(arg0->f1A8, arg2, arg0->f308);
+    } else if (arg0->fE4 & 4) {
+        arg0->fE4 &= ~4;
+        StoryBg_QueueParts12(arg0->f108, arg0->f2E4, arg0->f300, arg0->f304);
+    } else if (arg0->fE4 & 0x10) {
+        switch (arg0->f2DA) {
+        case 0:
+            StoryBg_DecompressPart0(arg0->f108, arg0->f2F0, (u8 *)&arg0->f2F4);
+            break;
+        case 1:
+            sum = arg0->f2F0 + arg0->f2F4;
+            StoryBg_DecompressParts12(arg0->f108, (u8 *)sum, (u8 *)&arg0->f300, (u8 *)&arg0->f304, (s32)&arg0->f2F4);
+            break;
+        case 2:
+            StoryBg_UploadPart0(arg0->f108, arg0->f2E4, arg0->f2F0);
+            break;
+        case 3:
+            sum = arg0->f2F0 + arg0->f2F4;
+            StoryBg_UploadParts12(arg0->f108, arg0->f2E4, sum, (u8 *)&arg0->f2F4);
+            break;
+        case 4:
+            StoryBg_BuildMap(arg0->f108, arg0->f2E8, arg0->f2F0, (u8 *)&arg0->f2F4, arg0->f30C);
+            Cutscene_UpdateBg0ColorMode((u8 *)arg0, (u8 *)arg0->f2F0);
+            StoryObj_Load(arg0->f1A8, arg2, arg0->f308);
+            if (arg0->f1AC != 6) arg0->f1AD = 1;
+            break;
+        }
+        arg0->f2DA++;
+        if (arg0->f2DA == 5) {
+            arg0->f2DA = 0;
+            arg0->fE4 &= ~0x10;
+        }
+    } else if (arg0->fE4 & 0x100) {
+        switch (arg0->f2DA) {
+        case 0:
+            StoryPicture2_Load(arg0->f108, arg0->f2F0);
+            break;
+        case 2:
+            StoryPicture2_QueueSlice(arg0->f108, arg0->f2E4, 0, 2, arg0->f2F0);
+            break;
+        case 3:
+            StoryPicture2_QueueSlice(arg0->f108, arg0->f2E4, 1, 2, arg0->f2F0);
+            break;
+        case 4:
+            StoryPicture2_ShowMap(arg0->f108, arg0->f2E8, arg0->f2F0);
+            Cutscene_UpdateBg0ColorMode((u8 *)arg0, (u8 *)arg0->f2F0);
+            break;
+        }
+        arg0->f2DA++;
+        if (arg0->f2DA == 1) arg0->f2DA = 2;
+        if (arg0->f2DA == 5) {
+            arg0->f2DA = 0;
+            arg0->fE4 &= ~0x100;
+            if (arg0->f108 != 11) arg0->fE4 |= 0x400;
+        }
+    }
+    s0 = arg0->f100;
+    if (s0 != 0) {
+        n = 0;
+        arg0->f10C = 0;
+        p = arg0->f110;
+        for (i = 0, s = s0; i < 16; i++, s++) {
+            u32 f = s->fB0; tk = &s->t; if (f != 0 && !(f & 2)) { 
+                switch (s->t.fD0) {
+                case 5: case 6: case 7: case 8:
+                    { s32 *c = &arg0->f10C; p->key = tk->fD2; p->s = s; (*c)++; p++; }
+                    break;
+                case 1: case 2: case 3: case 4:
+                    CutsceneContext_UpdateBgScroll((u8 *)s, (s32)arg0->f334);
+                    break;
+                }
+                n++;
+                if (n >= arg0->fFC) break;
+            }
+        }
+        n = 0;
+        if (arg0->f10C != 0) {
+            qsort(arg0->f110, arg0->f10C, 8, Cutscene_CompareFirstWord);
+            p = arg0->f110;
+            for (i = 0; i < arg0->f10C; i++, p++) {
+                s = p->s; if (s->t.fD0 == 6) {
+                    CutsceneSprite_DrawPortrait((u8 *)s, (u8 *)arg0, arg2);
+                } else if (s->t.fD0 == 7) {
+                    n += CutsceneSprite_DrawText(s, arg0, arg2);
+                } else if (s->t.fD0 == 8) {
+                    ((void (*)(u8 *a, u8 *b, s32 c)) CutsceneSprite_DrawPicture)((u8 *)s, (u8 *)arg0, arg2);
+                } 
+            }
+            if (n != 0) StoryText_FlushGlyphsIfPending(arg0->f194);
+        }
+        Cutscene_UpdateLcdRegs(arg0);
+    }
+}
 
 void Cutscene_DrawBanner(Bg_03359C *p)
 {

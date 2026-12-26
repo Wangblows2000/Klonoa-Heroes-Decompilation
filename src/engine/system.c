@@ -278,7 +278,20 @@ void Keys_SetRepeat(s32 arg0, s32 arg1)
   gInput.unk_12 = (s16) arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/engine/system", Keys_Update);
+typedef struct { u8 p[8]; volatile u16 cur, new, x0C, rel; u16 delay; volatile u16 cnt; u16 rate; u16 x16; u16 hold[16]; } KS_054B24;
+
+void Keys_Update(void)
+{
+  u16 k, old, delay, cnt, rate, i; u16 *p;
+  k = *(volatile u16 *)0x4000130 ^ 0x3FF;
+  old = (*(KS_054B24 *) &gInput).cur; (*(KS_054B24 *) &gInput).new; delay = (*(KS_054B24 *) &gInput).delay; cnt = (*(KS_054B24 *) &gInput).cnt++; rate = (*(KS_054B24 *) &gInput).rate;
+  p = (*(KS_054B24 *) &gInput).hold;
+  (*(KS_054B24 *) &gInput).cur = k; (*(KS_054B24 *) &gInput).new = k & ~old; (*(KS_054B24 *) &gInput).rel = old & ~k; (*(KS_054B24 *) &gInput).x0C = (*(KS_054B24 *) &gInput).new;
+  for (i = 0; i < 16; i++, k >>= 1, p++) {
+    *p = (k & 1) ? *p + 1 : 0;
+    if (cnt % rate == 0 && *p > delay) (*(KS_054B24 *) &gInput).x0C |= 1 << i;
+  }
+}
 
 void Intr_DummyCallback(void)
 {

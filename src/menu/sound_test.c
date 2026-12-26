@@ -1332,12 +1332,12 @@ void Logo_LoadGraphics(void)
   BytePair_Decompress(((void *(*)(void *, s32)) TpArchive_GetFile)(temp_r0, 0x1F), (s32) gDecompressionBuffer);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(gDecompressionBuffer, 0xE, 0, 1);
   ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(gDecompressionBuffer, 0x2000, 1);
-  ((s32 (*)(void *, s32, s32, s32, s32, s32)) Ct_DrawMapToScreenblock)(gDecompressionBuffer, 0x100, 0xE, 0x1E, 0, 0);
+  Ct_DrawMapToScreenblock(gDecompressionBuffer, 0x100, 0xE, 0x1E, 0, 0);
   IoRegs_Set(0x04000008, 0x1E01U);
   BytePair_Decompress(((void *(*)(void *, s32)) TpArchive_GetFile)(temp_r0, 0x20), (s32) gDecompressionBuffer);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(gDecompressionBuffer, 0xF, 0, 1);
   ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(gDecompressionBuffer, 0x4000, 1);
-  ((s32 (*)(void *, s32, s32, s32, s32, s32)) Ct_DrawMapToScreenblock)(gDecompressionBuffer, 0x200, 0xF, 0x1F, 0, 0);
+  Ct_DrawMapToScreenblock(gDecompressionBuffer, 0x200, 0xF, 0x1F, 0, 0);
   IoRegs_Set(0x0400000A, 0x1F01U);
   IoRegs_Set(0x04000010, 0U);
   IoRegs_Set(0x04000012, 0U);

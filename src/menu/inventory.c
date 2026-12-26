@@ -527,7 +527,42 @@ void Menu_DrawAccessoryBonuses(MRo_055AC4 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/inventory", Menu_DrawGauge);
+void Menu_DrawGauge(s32 arg0, s32 arg1, u16 *arg2, s32 arg3, s32 arg4, u16 arg5)
+{
+  u16 t;
+  s32 i;
+  u16 *d;
+  t = (arg5 & 0x20) >> 4;
+  arg5 &= 0xF;
+  if (arg3 == arg4)
+  {
+    Ct_LoadOnePalette(((u8 *) 0x0828FD20) + (*((s32 *) 0x0828FD80)), arg5, (t * 2) + gUnk_0825293A[gUnk_03002F88 >> 5], 0);
+  }
+  else
+  {
+    Ct_LoadOnePalette(((u8 *) 0x0828FD20) + (*((s32 *) 0x0828FD80)), arg5, t * 2, 0);
+  }
+  if ((++gUnk_03002F88) > 0xA0)
+  {
+    gUnk_03002F88 = 0;
+  }
+  d = (arg2 + arg0) + (arg1 * 32);
+  for (i = 0; i < arg3; i++)
+  {
+    u16 v;
+    if (i < arg4)
+    {
+      v = (t + 0x142) | (arg5 << 12);
+    }
+    else
+    {
+      v = (t + 0x143) | (arg5 << 12);
+    }
+    d[i] = v;
+    d[i + 32] = v + 4;
+  }
+
+}
 
 typedef struct { u8 p0[14]; s16 fE; u8 p10[2]; u16 f12[73]; } MnRow_055E50;
 typedef struct { u32 f0; s32 f4; u8 p8[12]; MnRow_055E50 rows[1]; } Mn_055E50;
@@ -636,7 +671,7 @@ void Menu_Reset(void)
 {
   Ct_LoadObjTiles(gUnk_0828FDB4 + ((u8 *) (&gUiPack)), 0x3840, 1);
   Ct_LoadObjTiles(gUnk_0828FDB8 + ((u8 *) (&gUiPack)), 0x3880, 1);
-  gUnk_03002F88 = 0;
+  *((s16 *) (&gUnk_03002F88)) = 0;
   gMenu.unk_08 = 0;
   gMenu.unk_282 = 0;
   gMenu.unk_284 = 0;
