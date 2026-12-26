@@ -200,7 +200,32 @@ s32 sub_0804530C(void *arg0, s32 x, s32 y, s32 bg, s32 bg2, s32 a5, s32 a6, s32 
   return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08044E54", sub_08045478);
+s32 sub_08045478(void *arg0, s32 x, s32 y, s32 bg, s32 bg2, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 buf)
+{
+  s32 n;
+  s32 m;
+  s32 j;
+  s32 k;
+  u8 *f;
+  u8 *p;
+  s32 v;
+  k = M2C_FIELD(arg0, u8 *, 1);
+  n = 0;
+  f = sub_080343D0(21);
+  k -= 49;
+  j = (k * 3) + 1;
+  m = j + 1;
+  p = sub_08034400(f, j);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(p, a5, 0, 1);
+  v = (a6 * 0x4000) + (a7 * 32);
+  sub_0804E594(p, v, 1);
+  n += ((s32 (*)(u8 *)) sub_0804E55C)(p);
+  p = sub_08034400(f, m);
+  v = (a6 * 0x4000) + ((a7 + n) * 32);
+  sub_0804E594(p, v, 1);
+  n += ((s32 (*)(u8 *)) sub_0804E55C)(p);
+  return n;
+}
 
 s32 sub_080454F0(void *arg0, s32 x, s32 y, s32 bg, s32 bg2, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 buf)
 {
@@ -740,7 +765,73 @@ void sub_08045E6C(u8 *arg0)
   sub_0803DF48((s32) arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08044E54", sub_08045EF8);
+void *sub_08045EF8(s32 x, s32 y, s32 z, s32 a3, s32 dir)
+{
+  struct GX
+  {
+    u8 a[0x134];
+    u8 *p[4];
+  };
+  u8 *p;
+  u8 *s;
+  volatile u32 tmp;
+  s32 v;
+  p = sub_08053034();
+  if (p)
+  {
+    sub_08052FE0((s32) p);
+    M2C_FIELD(p, s8 *, 0) = 1;
+    M2C_FIELD(p, s8 *, 1) = 1;
+    M2C_FIELD(p, void (**)(u8 *), 0x3C) = sub_08040BCC;
+    M2C_FIELD(p, s8 *, 2) = 2;
+    M2C_FIELD(p, s8 *, 3) = 0;
+    M2C_FIELD(p, s32 *, 4) = x << 8;
+    M2C_FIELD(p, s32 *, 8) = y << 8;
+    M2C_FIELD(p, s32 *, 12) = z << 8;
+    M2C_FIELD(p, s8 *, 0x2E) = 0;
+    M2C_FIELD(p, s8 *, 0x2F) = dir;
+    M2C_FIELD(p, u8 **, 0x38) = sub_08052684();
+    M2C_FIELD(p, u8 **, 0x34) = sub_08034460();
+    tmp = 0;
+    {
+      volatile u32 *d = (volatile u32 *) 0x040000D4;
+      d[0] = (u32) (&tmp);
+      s = M2C_FIELD(p, u8 **, 0x38);
+      d[1] = (u32) s;
+      d[2] = 0x85000012;
+      d[2];
+    }
+    M2C_FIELD(p, s8 *, 0x2C) = a3;
+    M2C_FIELD(s, s8 *, 0x25) = a3;
+    M2C_FIELD(s, s8 *, 0x27) = 0;
+    M2C_FIELD(s, s16 *, 40) = 0;
+    sub_08040790(p, s[0x25], M2C_FIELD(s, s8 *, 0x27));
+    sub_080406E4(p, M2C_FIELD(s, s8 *, 0x27));
+    v = ((s32 (*)(u8 *)) sub_08040618)(p);
+    s[0x3E] = v;
+    sub_08040624(p, (v * 36) + ((s32) gUnk_08251C58), 0, ((s32) gUnk_08251C58) + 0x264);
+    sub_080407C0(p, s[0x25], M2C_FIELD(s, s8 *, 0x27));
+    sub_080410D0(p, 8, 16);
+    sub_08034CE4(M2C_FIELD(p, s32 *, 0x34), p[1]);
+    sub_080346A0(M2C_FIELD(p, u8 **, 0x34), 3);
+    M2C_FIELD(p, s32 *, 0x30) |= 0x8000000;
+    sub_0803DE74(p);
+    sub_0803E60C(p, 18, 8, 16);
+    if (gUnk_03003670.unk_158 != M2C_FIELD(s, s8 *, 0x27))
+    {
+      sub_08052FE0((s32) p);
+      p = 0;
+    }
+    else
+    {
+      ((struct GX *) ((u8 *) (&gUnk_03003670)))->p[s[0x25]] = p;
+      sub_08038348(1);
+      gUnk_03003670.unk_198 = p;
+      sub_0803DF48(p);
+    }
+  }
+  return p;
+}
 
 void sub_08046064(s32 arg0)
 {

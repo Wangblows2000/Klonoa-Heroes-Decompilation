@@ -62,7 +62,48 @@ void sub_08015040(s32 arg0)
   sub_080550D8(0x04000050, 0xFFU);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08014F8C", sub_08015070);
+typedef struct { u8 pad[0x18]; u16 a[8][32]; u16 b[8][32]; u8 c[0x20]; u8 d[0x20]; } SX_015070;
+
+s32 sub_08015070(u8 *arg0) {
+s32 j;
+u32 v;
+s32 o;
+s32 i;
+s32 n = 1;
+u8 *p;
+u16 *m;
+p = (u8 *) sub_0802DFF0(39, 0);
+v = sub_0804E594(p, 0x4020, 1) + 0x20;
+for (i = 0;
+i < 8;
+i++) for (j = 7;
+j >= 0;
+j--) {
+((SX_015070 *) arg0)->a[0][j + i * 32] = n | 0x400;
+n++;
+} {
+volatile u32 *d = (volatile u32 *) 0x040000D4;
+d[0] = (u32) sub_0804E58C(p);
+d[1] = (u32) (arg0 + 0x418);
+d[2] = 0x84000008;
+d[2];
+} p = (u8 *) sub_0802DFF0(39, 1);
+v = v + sub_0804E594(p, v + 0x4000, 1);
+for (i = 0;
+i < 8;
+i++) for (j = 7;
+j >= 0;
+j--) {
+((SX_015070 *) arg0)->b[0][i * 32 + j] = n | 0x400;
+n++;
+} {
+volatile u32 *d = (volatile u32 *) 0x040000D4;
+d[0] = (u32) sub_0804E58C(p);
+d[1] = (u32) (arg0 + 0x438);
+d[2] = 0x84000008;
+d[2];
+} return (s32) v;
+}
 
 void sub_08015158(s32 arg0, s32 arg1)
 {

@@ -209,7 +209,7 @@ void sub_0802DF48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     temp_r4 = ((void *(*)(void *)) sub_0804E57C)((void *) arg0);
     ((u16 (*)(s32, s32, s32)) sub_08052E50)((s32) temp_r4, ((s32 (*)(void *)) sub_0804E56C)((void *) arg0), arg1);
   }
-  sub_0804E760((void *) arg0, arg2, arg4, arg3, 0, 0);
+  ((s32 (*)(void *, s32, s32, s32, s32, s32)) sub_0804E760)((void *) arg0, arg2, arg4, arg3, 0, 0);
   ((s32 (*)(void *, s32, s32, s32)) sub_0804E97C)((void *) arg0, arg4, 0, 1);
 }
 

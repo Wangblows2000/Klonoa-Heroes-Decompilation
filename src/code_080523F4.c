@@ -177,7 +177,41 @@ void *sub_080526B4(struct Stats *a)
   return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_080526EC);
+struct T_0526EC { u32 a, b; };
+struct D_0526EC { u32 s, d, c; };
+
+void sub_080526EC(void)
+{
+  s32 i;
+  s32 z;
+  volatile struct D_0526EC *d;
+  struct T_0526EC *p;
+  u16 *a = (u16 *) ((u8 *) (&gUnk_03005A80));
+  u16 *b = (u16 *) ((u8 *) (&gUnk_03005F18));
+  s32 *c = &gUnk_03005A84;
+  void *e = &gUnk_03005A90;
+  {
+    u32 y = 0x200;
+    u32 x = 0;
+    p = (struct T_0526EC *) (&gUnk_03005680);
+    for (i = 127; i >= 0; i--)
+    {
+      p->a = y;
+      p->b = x;
+      p++;
+    }
+
+  }
+  *a = 0;
+  *b = 28;
+  *c = 0;
+  z = 0;
+  d = (volatile struct D_0526EC *) 0x40000D4;
+  d->s = (u32) (&z);
+  d->d = (u32) e;
+  d->c = 0x85000121;
+  d->c;
+}
 
 void sub_08052750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
@@ -529,7 +563,59 @@ u16 sub_08052E50(s32 a, s32 b, s32 c)
   return gUnk_03005274;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080523F4", sub_08052EB0);
+typedef struct { u32 s, n, d; } DQ_052EB0;
+typedef struct { u32 s; s16 t; } TC_052EB0;
+extern DQ_052EB0 gUnk_0202FC40_052EB0[] __asm__("gUnk_0202FC40");
+extern u32 gUnk_03005270_052EB0 __asm__("gUnk_03005270");
+extern TC_052EB0 gUnk_03005280_052EB0[] __asm__("gUnk_03005280");
+extern u32 gUnk_03005F14_052EB0 __asm__("gUnk_03005F14");
+
+s32 sub_08052EB0(u32 a, u32 b)
+{
+  s32 i;
+  u32 e;
+  u16 t;
+  u32 n;
+  TC_052EB0 * p;
+  p = gUnk_03005280_052EB0;
+  if (gUnk_03005A88 != 0)
+  {
+    for (i = 0; i < gUnk_03005A88; i++, p++)
+    {
+      if (p->s == a)
+      {
+        return p->t;
+      }
+    }
+
+  }
+  e = (b >> 5) + gUnk_03005270_052EB0;
+  if (e > 0x393)
+  {
+    return -1;
+  }
+  t = gUnk_03005270_052EB0;
+  n = gUnk_03005274;
+  if (gUnk_03005274 > 0x1FF)
+  {
+    return 0;
+  }
+  {
+    DQ_052EB0 * q = gUnk_0202FC40_052EB0;
+    u32 m = gUnk_03005274;
+    q[m].s = a;
+  }
+  gUnk_0202FC40_052EB0[gUnk_03005274].n = b;
+  gUnk_0202FC40_052EB0[gUnk_03005274].d = gUnk_03005F14_052EB0;
+  gUnk_03005274++;
+  gUnk_03005F14_052EB0 += b;
+  p = &gUnk_03005280_052EB0[gUnk_03005A88];
+  p->s = a;
+  p->t = t;
+  gUnk_03005A88++;
+  gUnk_03005270_052EB0 = e;
+  return t;
+}
 
 struct D_052F94 { u32 s, d, c; };
 struct Q_052F94 { u32 s, n, d; };

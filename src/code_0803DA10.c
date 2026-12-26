@@ -259,7 +259,47 @@ s32 sub_0803DFB8(s32 arg0, s32 arg1, s32 arg2)
   return var_r2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803DA10", sub_0803DFE8);
+typedef struct { s16 a[6]; } Sl_03DFE8;
+typedef struct { u8 p0[0x16]; u16 f16; u8 p18[0x28]; Sl_03DFE8 s[2]; u8 p58[0x12]; u16 f6A; } Pc_03DFE8;
+
+s32 sub_0803DFE8(s32 *arg0)
+{
+  s32 f = 0;
+  s32 i;
+  s32 *new_var;
+  s32 j;
+  Pc_03DFE8 *p;
+  for (i = 0; i < 3; i++)
+  {
+    new_var = &gUnk_030037C8;
+    if ((sub_080533DC(i) == 0) || ((*new_var) == i))
+    {
+      continue;
+    }
+    p = &((Pc_03DFE8 *) &gUnk_03003100)[i];
+    if ((p->s[0].a[5] < 0) && (p->s[1].a[5] < 0))
+    {
+      continue;
+    }
+    for (j = 0; j < 2; j++)
+    {
+      if ((p->s[j].a[5] == 1) && (p->s[j].a[0] == 5))
+      {
+        *arg0 = sub_0803DFB8(p, 4, *arg0);
+        p->f16 += *arg0;
+        p->f6A += *arg0;
+        f = 1;
+        sub_0803FD58(p);
+      }
+    }
+
+  }
+
+  if (f == 1)
+  {
+    *arg0 = 0;
+  }
+}
 
 void sub_0803E0AC(void)
 {

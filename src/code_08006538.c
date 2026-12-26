@@ -816,7 +816,72 @@ s32 sub_08007298(void *a, void *b) {
     return m[sub_080067F0(nx >> 8, nz >> 8)];
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_08007624);
+typedef struct { s32 x, y, z; } V3_007624;
+
+s32 sub_08007624(void *p, void *v) {
+    V3_007624 t;
+    s32 c, r;
+    t.x = ((V3_007624 *) p)->x + ((V3_007624 *) v)->x;
+    t.y = ((V3_007624 *) p)->y + ((V3_007624 *) v)->y;
+    t.z = ((V3_007624 *) p)->z + ((V3_007624 *) v)->z;
+    c = sub_08006F0C((s32) p, (s32) v);
+    if (c == 0) goto done;
+    if (c == 1) {
+l1:
+        t.x = ((V3_007624 *) p)->x;
+        t.z = ((V3_007624 *) p)->z + ((V3_007624 *) v)->z;
+        if (sub_08006E9C(t.x, t.z) == 0) goto done;
+        t.x = ((V3_007624 *) p)->x + ((V3_007624 *) v)->x;
+        t.z = ((V3_007624 *) p)->z;
+        r = sub_08006E9C(t.x, t.z);
+        if (r) return r;
+    } else if (c == 2) {
+        s32 h, k;
+        k = ((V3_007624 *) v)->x + ((V3_007624 *) v)->z;
+        if (k <= 0) goto l1;
+        k++;
+        h = k / 2;
+        t.x = ((V3_007624 *) p)->x + (((V3_007624 *) v)->x - h);
+        t.z = ((V3_007624 *) p)->z + (((V3_007624 *) v)->z - h);
+        r = sub_08006E9C(t.x, t.z);
+        if (r) return r;
+    } else if (c == 3) {
+        s32 h, k;
+        k = ((V3_007624 *) v)->z - ((V3_007624 *) v)->x;
+        if (k <= 0) goto l1;
+        k++;
+        h = k / 2;
+        t.x = ((V3_007624 *) p)->x + (((V3_007624 *) v)->x + h);
+        t.z = ((V3_007624 *) p)->z + (((V3_007624 *) v)->z - h);
+        r = sub_08006E9C(t.x, t.z);
+        if (r) return r;
+    } else if (c == 4) {
+        s32 h, k;
+        k = ((V3_007624 *) v)->x - ((V3_007624 *) v)->z;
+        if (k <= 0) goto l1;
+        k++;
+        h = k / 2;
+        t.x = ((V3_007624 *) p)->x + (((V3_007624 *) v)->x - h);
+        t.z = ((V3_007624 *) p)->z + (((V3_007624 *) v)->z + h);
+        r = sub_08006E9C(t.x, t.z);
+        if (r) return r;
+    } else {
+        s32 h, k;
+        k = -((V3_007624 *) v)->x - ((V3_007624 *) v)->z;
+        if (k <= 0) goto l1;
+        k++;
+        h = k / 2;
+        t.x = ((V3_007624 *) p)->x + (((V3_007624 *) v)->x + h);
+        t.z = ((V3_007624 *) p)->z + (((V3_007624 *) v)->z + h);
+        r = sub_08006E9C(t.x, t.z);
+        if (r) return r;
+    }
+done:
+    ((V3_007624 *) p)->x = t.x;
+    ((V3_007624 *) p)->y = t.y;
+    ((V3_007624 *) p)->z = t.z;
+    return c;
+}
 
 u8 sub_08007718(s32 *arg0, s32 *arg1, u8 arg2)
 {

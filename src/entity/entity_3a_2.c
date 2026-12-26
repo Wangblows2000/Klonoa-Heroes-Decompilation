@@ -1337,7 +1337,29 @@ void Entity3A_State3_Sub18(struct Entity *self, struct Entity3AData *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3a_2", Entity3A_State3_Sub19);
+typedef struct { s32 x, y, z; } V3_01B544;
+typedef struct Ent_s01B544 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; s16 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01B544;
+typedef struct P_s01B544 { u16 f0; u16 f2; s16 f4, f6; s8 f8, f9, fA, fB; s16 fC, fE; Ent_01B544 *f10, *f14, *f18, *f1C, *f20; } P_01B544;
+extern s8 gUnk_080683C0_01B544[][2] __asm__("gUnk_080683C0");
+
+void Entity3A_State3_Sub19(void *e, void *p) {
+    V3_01B544 v;
+    if (sub_08034824(((Ent_01B544 *) e)->spr) && --((P_01B544 *) p)->f6 <= 0) {
+        ((P_01B544 *) p)->f6 = 60;
+        sub_080347BC((s32) ((Ent_01B544 *) e)->spr, ((Ent_01B544 *) e)->dir, 0);
+        sub_08064B94(0x102);
+        ((Ent_01B544 *) e)->f3++;
+    }
+    ((P_01B544 *) p)->f0++;
+    if (((P_01B544 *) p)->f0 % 4 == 0) {
+        sub_08027B50(((Ent_01B544 *) e)->dir, &v, 8, 1);
+        v.x += ((Ent_01B544 *) e)->x + (gUnk_080683C0_01B544[((Ent_01B544 *) e)->dir][0] << 8);
+        v.y += 0x800;
+        v.z += ((Ent_01B544 *) e)->z + (gUnk_080683C0_01B544[((Ent_01B544 *) e)->dir][1] << 8);
+        if (((P_01B544 *) p)->f2 & 0x20) sub_0801CC4C((s32) &v, ((Ent_01B544 *) e)->dir);
+        else sub_0801CD28((s32) &v, ((Ent_01B544 *) e)->dir);
+    }
+}
 
 void Entity3A_State3_Sub20(struct Entity *self, struct Entity3AData *data)
 {

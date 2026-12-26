@@ -449,7 +449,108 @@ void sub_08027478(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 4) = (u8) (M2C_FIELD(arg0, u8 *, 4) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08026C10", sub_080274F0);
+void sub_080274F0(Mn_0274F0 *a)
+{
+  if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x100)
+  {
+    if ((++a->hA) >= a->h10)
+    {
+      a->hA = 0;
+    }
+  }
+  else
+  {
+    if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x200)
+    {
+      if ((--a->hA) < 0)
+      {
+        a->hA = a->h10 - 1;
+      }
+    }
+  }
+  if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x40)
+  {
+    if (a->hC > 2)
+    {
+      a->hC -= 3;
+    }
+  }
+  else
+  {
+    if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x80)
+    {
+      if (a->hC <= 2)
+      {
+        a->hC += 3;
+      }
+    }
+    else
+    {
+      if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x20)
+      {
+        if ((a->hC != 0) && (a->hC != 3))
+        {
+          a->hC--;
+        }
+      }
+      else
+      {
+        if (((struct { u8 pad[0xC]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 0x10)
+        {
+          if ((a->hC != 2) && (a->hC != 5))
+          {
+            a->hC++;
+          }
+        }
+      }
+    }
+  }
+  a->h8 = (a->hA * 6) + a->hC;
+  if (a->h8 >= a->hE)
+  {
+    a->h8 = a->hE - 1;
+  }
+  a->hA = a->h8 / 6;
+  a->hC = a->h8 % 6;
+  if (((struct { u8 pad[0xA]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 1)
+  {
+    if (sub_080250F8(*((s32 *) sub_08006538(sub_08006538(a->p64, a->h8), 0))) != 0)
+    {
+      a->b4 = 10;
+      m4aSongNumStart(121);
+    }
+  }
+  else
+  {
+    if (((struct { u8 pad[0xA]; volatile u16 f; } *) (((u8 *) &gUnk_03005F60)))->f & 10)
+    {
+      a->b7 = 0;
+      a->h1E = 2;
+      a->b4 = 15;
+      m4aSongNumStart(0x26F);
+    }
+  }
+  if (a->h12 != a->hA)
+  {
+    a->b4 = 7;
+    m4aSongNumStart(129);
+  }
+  else
+  {
+    if (a->h14 != a->h8)
+    {
+      sub_08026C10((s32) (((u8 *) a) + 0x180));
+      sub_080267F4((u8 *) a, a->h8, 0);
+      sub_080262C0((u8 *) a);
+      sub_080262F8((u8 *) a);
+      m4aSongNumStart(120);
+    }
+  }
+  a->h12 = a->hA;
+  a->h14 = a->h8;
+  sub_08026400((s32) a, a->hA, a->hC);
+  sub_080272EC((u8 *) a);
+}
 
 void sub_080276A0(s32 arg0)
 {

@@ -37,7 +37,169 @@ void sub_0804D774(u8 *arg0)
   gUnk_082526C0_04D774[arg0[1]](arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804D78C);
+struct SCfg_04D78C { s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C; };
+struct SDA_04D78C { s16 f0, f2; u8 p4[0x10]; s16 f14, f16, f18, f1A; u8 p1C[0x10]; s32 f2C; s8 f30; };
+
+s32 sub_0804D78C(u8 *arg0, u8 *arg1, s32 arg2)
+{
+  struct SDA_04D78C *t1;
+  struct SDA_04D78C *p;
+  struct SDA_04D78C *t;
+  s32 kind;
+  s16 a;
+  s16 atk;
+  s16 mag;
+  s16 def;
+  s16 hit;
+  s16 mul;
+  s16 dmg;
+  u16 n;
+  s32 ret;
+  s32 r;
+  s32 r2;
+  s32 q;
+  dmg = 0;
+  t1 = M2C_FIELD(arg1, struct SDA_04D78C **, 0x38);
+  p = M2C_FIELD(arg0, struct SDA_04D78C **, 0x38);
+  t = t1;
+  kind = arg2;
+  M2C_FIELD(t, s16 *, 0x2C) = 0xB4;
+  a = p->f2 / 10;
+  if (M2C_FIELD(arg0, struct SDA_04D78C **, 0x38)->f2C & 0x40000000)
+  {
+    atk = (p->f14 * 75) / 100;
+    mag = (p->f16 * 75) / 100;
+    def = (p->f1A * 75) / 100;
+  }
+  else
+  {
+    atk = p->f14;
+    mag = p->f16;
+    def = p->f1A;
+  }
+  if (kind == 1)
+  {
+    atk = sub_0803DBD4(arg0, 7, 0, atk);
+  }
+  else
+  {
+    if (kind == 2)
+    {
+      atk = sub_0803DBD4(arg0, 8, 0, atk);
+    }
+    else
+    {
+      if (kind == 3)
+      {
+        mag = sub_0803DBD4(arg0, 9, 0, mag);
+      }
+    }
+  }
+  hit = 0x80 - (((((t->f1A * (*((struct SCfg_04D78C *) (&gUnk_030030C0))).f0) / 10) - def) * (*((struct SCfg_04D78C *) (&gUnk_030030C0))).f4) / 10);
+  if (hit <= 12)
+  {
+    hit = 13;
+  }
+  if (p->f0 < a)
+  {
+    hit *= 2;
+  }
+  r = sub_08054DF8() & 0x7F;
+  if ((kind != 3) && (r > hit))
+  {
+    return 0;
+  }
+  hit = ((((def * (*((struct SCfg_04D78C *) (&gUnk_030030C0))).f8) / 10) - t->f1A) * (*((struct SCfg_04D78C *) (&gUnk_030030C0))).fC) / 10;
+  if (hit <= 0)
+  {
+    hit = 1;
+  }
+  if (p->f0 < a)
+  {
+    hit *= 2;
+  }
+  if ((((u16) sub_08054DF8()) & 0x7F) > hit)
+  {
+    mul = 1;
+    ret = 1;
+  }
+  else
+  {
+    mul = (*((struct SCfg_04D78C *) (&gUnk_030030C0))).f10 / 10;
+    ret = 3;
+  }
+  if ((*((struct SCfg_04D78C *) (&gUnk_030030C0))).f14 <= 1)
+  {
+    if (kind == 1)
+    {
+      dmg = (atk * mul) - t->f18;
+    }
+    else
+    {
+      if (kind == 2)
+      {
+        dmg = (mag * mul) - t->f18;
+      }
+    }
+    if (dmg < 0)
+    {
+      dmg = 0;
+    }
+    if (kind == t1->f30)
+    {
+      dmg /= 4;
+    }
+  }
+  else
+  {
+    if (kind == 3)
+    {
+      dmg = (mag * 15) / 10;
+      dmg -= t->f18;
+      if (M2C_FIELD(arg1, s32 *, 0x30) & 0x100)
+      {
+        dmg /= 2;
+      }
+    }
+    else
+    {
+      if (t1->f30 == 3)
+      {
+        dmg = 0;
+      }
+      else
+      {
+        dmg = atk;
+        if ((kind != t1->f30) && (t1->f30 != 0))
+        {
+          dmg /= 4;
+        }
+        dmg -= t->f18;
+        dmg *= mul;
+      }
+    }
+    if (dmg < 0)
+    {
+      dmg = 0;
+    }
+  }
+  t->f0 -= dmg;
+  if (t->f0 <= 0)
+  {
+    t->f0 = 0;
+    n = (kind == 3) ? (5) : (20);
+  }
+  else
+  {
+    n = (kind == 3) ? (1) : (5);
+  }
+  sub_0803F8B0(arg0, (s16) sub_0803DBD4(arg0, 3, 0, (s16) n));
+  if (dmg == 0)
+  {
+    ret |= 4;
+  }
+  return ret;
+}
 
 struct SCfg_04DA80 { s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C; };
 struct SDA_04DA80 { s16 f0, f2; u8 p4[0x10]; s16 f14, f16, f18, f1A; u8 p1C[0x10]; s32 f2C; s8 f30; };
@@ -511,7 +673,92 @@ s32 sub_0804E424(u8 *arg0)
   return M2C_FIELD(arg0, s32 *, 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E428);
+s32 sub_0804E428(u32 *arg0, s32 arg1)
+{
+  u8 L[256];
+  u8 R[256];
+  u8 S[32];
+  s32 c;
+  s32 cnt;
+  s32 j;
+  s32 size;
+  u32 n = *arg0;
+  u8 *in = (u8 *) arg0;
+  u8 *out = (u8 *) arg1;
+  u32 i = 8;
+  s32 o = 0;
+  if (i < n)
+  {
+    do
+    {
+      cnt = in[i++];
+      {
+        u8 *p;
+        for (j = 255, p = &L[255]; j >= 0; j--)
+        {
+          *(p--) = j;
+        }
+
+      }
+      for (c = 0;;)
+      {
+        if (cnt > 127)
+        {
+          c += cnt - 127;
+          cnt = 0;
+        }
+        if (c == 256)
+        {
+          break;
+        }
+        for (j = 0; j <= cnt; j++, c++)
+        {
+          L[c] = in[i++];
+          if (c != L[c])
+          {
+            R[c] = in[i++];
+          }
+        }
+
+        if (c == 256)
+        {
+          break;
+        }
+        cnt = in[i++];
+      }
+
+      size = in[i++] << 8;
+      size += in[i++];
+      for (j = 0;;)
+      {
+        if (j)
+        {
+          c = S[--j];
+        }
+        else
+        {
+          if (!(size--))
+          {
+            break;
+          }
+          c = in[i++];
+        }
+        if (c == L[c])
+        {
+          out[o++] = c;
+        }
+        else
+        {
+          S[j++] = R[c];
+          S[j++] = L[c];
+        }
+      }
+
+    }
+    while (i < n);
+  }
+  return o;
+}
 
 s16 sub_0804E54C(u8 *arg0)
 {
@@ -687,7 +934,43 @@ s32 sub_0804E710(u8 *a, void *b, s32 c)
   return M2C_FIELD(a, s32 *, 24);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804D6B4", sub_0804E760);
+s32 sub_0804E760(P5Map_04E760 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+  P5Map_04E760 *m = arg0;
+  u16 *s;
+  u16 *d;
+  s32 w;
+  s32 h;
+  s32 i;
+  s32 j;
+  s32 base;
+  s32 t;
+  int new_var;
+  s32 ret;
+  s = (u16 *) (((u8 *) m) + m->off);
+  arg4 &= 0x1F;
+  arg5 &= 0x1F;
+  w = m->w / 8;
+  h = m->h / 8;
+  arg3 &= 0x1F;
+  t = arg3 << 11;
+  arg4 = (arg4 * 2) + 0x06000000;
+  base = (t + arg4) + (arg5 << 6);
+  i = 0;
+  ret = m->f18;
+  for (; i < h; i++)
+  {
+    d = (u16 *) (base + (i * 64));
+    for (j = 0; j < w; j++, s++, d++)
+    {
+      new_var = (((((*s) & 0x3FF) + arg1) & 0x3FF) | (((((*s) >> 12) + arg2) & 0xF) << 12)) | ((*s) & 0xC00);
+      *d = new_var;
+    }
+
+  }
+
+  return m->f18;
+}
 
 s32 sub_0804E824(P5Map_04E824 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {

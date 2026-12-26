@@ -539,20 +539,20 @@ s32 sub_0803F894(void)
   return M2C_FIELD(M2C_FIELD(M2C_FIELD(gUnk_03003670.unk_134, void **, 0x38), void **, 0x20), s16 *, 4) - 0xC8;
 }
 
-s32 sub_0803F8B0(u8 *arg0, s32 arg1)
+s32 sub_0803F8B0(struct Entity *self, s32 arg1)
 {
   u8 *s;
   s32 h;
   s32 n;
-  if (M2C_FIELD(arg0, s32 *, 0x30) & 0x4000000)
+  if (self->flags & 0x4000000)
   {
     s = M2C_FIELD(M2C_FIELD(gUnk_03003670.unk_134, u8 **, 0x38), u8 **, 0x20);
   }
   else
   {
-    if (M2C_FIELD(arg0, s32 *, 0x30) & 0x8000000)
+    if (self->flags & 0x8000000)
     {
-      s = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), u8 **, 0x20);
+      s = M2C_FIELD(self->stats, u8 **, 0x20);
     }
     else
     {

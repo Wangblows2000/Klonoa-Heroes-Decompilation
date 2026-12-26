@@ -111,9 +111,120 @@ void sub_080426A8(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08042530", sub_08042714);
+void sub_08042714(s32 arg0)
+{
+  s32 a;
+  s32 b;
+  s32 r;
+  s32 v;
+  s32 x;
+  s32 y;
+  u8 *p;
+  u8 *q;
+  u8 *new_var;
+  u8 *n2;
+  u32 n;
+  s8 *c = ((s8 *) arg0) + 0x2F;
+  a = (*c) - 1;
+  b = (*(--c)) - 1;
+  x = a * 48;
+  y = b * 16;
+  p = y + (x + gUnk_08069DA4);
+  q = (new_var = x + (8 + gUnk_08069DA4));
+  q += y;
+  if (M2C_FIELD((u8 *) (&gUnk_03005F60), u16 *, 10) & 1)
+  {
+    m4aSongNumStart(121);
+    n = sub_08054DF8() % 1000;
+    if (n < 500)
+    {
+      if (n < 50)
+      {
+        r = sub_08055668(q);
+        M2C_FIELD(arg0, u8 **, 0x48) = sub_08059518(q);
+      }
+      else
+      {
+        r = sub_08055668(p);
+        M2C_FIELD(arg0, u8 **, 0x48) = sub_08059518(p);
+      }
+      if (r == 1)
+      {
+        m4aSongNumStart(94);
+        M2C_FIELD(arg0, u8 *, 2) = 8;
+      }
+      else
+      {
+        M2C_FIELD(arg0, u8 *, 2) = 21;
+      }
+    }
+    else
+    {
+      M2C_FIELD(arg0, u8 *, 2) = 21;
+    }
+  }
+}
 
-INCLUDE_ASM("asm/nonmatchings/code_08042530", sub_080427A8);
+void sub_080427A8(void *arg0)
+{
+  s32 v;
+  s32 i;
+  s32 a;
+  s32 b;
+  s32 c;
+  sub_08041DBC();
+  sub_08042090(gUnk_03003670.unk_160, 0, 2);
+  i = M2C_FIELD(arg0, s8 *, 0x2F) - 1;
+  a = (i * 3) + 69;
+  b = (i * 3) + 70;
+  c = (i * 3) + 71;
+  switch (i)
+  {
+    case 1:
+      v = sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      sub_08042068(c, 1);
+      break;
+
+    default:
+
+    case 0:
+      sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), 0, 1), 1);
+      break;
+
+    case 2:
+      sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), 0, 1), 1);
+      break;
+
+    case 3:
+      v = sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      sub_08042068(c, 1);
+      break;
+
+    case 4:
+      v = sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      sub_08042068(c, 1);
+      break;
+
+    case 5:
+      sub_08042078(a, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), 0, 0), 0);
+      sub_08042068(b, 1);
+      break;
+
+    case 6:
+      v = sub_08042068(a, 0);
+      sub_08042078(b, sub_08042084(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      sub_08042068(c, 1);
+      break;
+
+  }
+
+  M2C_FIELD(arg0, u8 *, 2)++;
+}
 
 void sub_080428DC(u8 *arg0)
 {
