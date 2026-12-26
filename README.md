@@ -7,7 +7,7 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-26 23:46:38Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-26 23:52:23Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
@@ -24,7 +24,7 @@ _Verified progress, updated 2026-12-26 23:46:38Z. Regenerate with `make report`.
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**
 - Functions with an evidence-based name: 3,634 / 3,655 (99.4%)
-- "Matched" means compiled from source and identical to the original. The rest is linked in as disassembly.
+- "Matched" means compiled from source and identical to the original. Assembly that was hand-written in the original (startup, BIOS wrappers, sound mixer) is counted under SDK.
 
 <!-- dashboard:end -->
 
@@ -38,7 +38,6 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 2. Build agbcc, then run its `./install.sh <path to this repo>`. It installs to `tools/agbcc`.
 3. Run `make -j4`. It builds the ROM and checks its SHA-1.
 4. Run `make report` for matching statistics (also written to `docs/progress.md` and the table above).
-
 5. Optional: `make extract` writes graphics, animations, maps, text, tables and sound to `assets/` (needs Pillow). `make check-assets` parses every asset container, rebuilds it and compares it with the ROM. Formats: [docs/formats.md](docs/formats.md).
 
 ## Layout
@@ -46,11 +45,10 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 | Path | Contents |
 |---|---|
 | `src/` | C source by subsystem: `entity`, `object`, `effect`, `player`, `menu`, `story`, `cutscene`, `worldmap`, `engine`, `game`, `lib`. Link order is in `ld_script.ld` |
-| `asm/` | Startup code, BIOS call wrappers, hand-written assembly |
-| `asm/nonmatchings/` | Functions with no matching C yet, spliced in with `INCLUDE_ASM` |
+| `asm/` | Cartridge header, startup code, BIOS call wrappers and the hand-written sound mixer, which were assembly in the original too |
 | `data/` | Read-only and initialised data with symbols |
 | `include/` | Types, prototypes and variables |
 | `tools/assets/` | Asset extraction and round-trip check |
-| `docs/` | Progress, symbol evidence, asset formats, verification |
+| `docs/` | Progress, matching notes, symbol evidence, asset formats, verification |
 
 Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet. `docs/symbols.md` gives the evidence for each recovered name. File boundaries are inferred, so some files hold more than their name says.

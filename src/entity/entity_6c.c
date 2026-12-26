@@ -55,7 +55,7 @@ u8 *Entity6C_SpawnForParent(u8 *arg0, s32 arg1, s32 arg2)
 {
   u8 *p;
   u8 *s;
-  if (p)
+  if (arg0)
   {
     p = Entity_Alloc();
   }

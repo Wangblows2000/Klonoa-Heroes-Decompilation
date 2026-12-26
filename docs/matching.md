@@ -1,0 +1,36 @@
+# Matching notes
+
+Every game function is compiled from C and is byte-identical to the original. No function is spliced in as disassembly.
+
+## Compilers
+
+| Code | Compiler and flags |
+|---|---|
+| Game | `agbcc -mthumb-interwork -O2 -fhex-asm` |
+| `src/lib/m4a.c` | `old_agbcc`, same flags |
+| `src/lib/agb_eeprom.c` | `agbcc -O1 -fprologue-bugfix` |
+| libgcc, libc | archives built with agbcc |
+
+## Assembly that remains
+
+- `asm/`: cartridge header, startup and interrupt dispatcher, BIOS call wrappers, sound mixer. These were assembly in the original.
+- Two `swi 0x2` in `GameModeStage_Init` and one `swi 0x2A` in `m4a.c`, which the original has inline.
+- `__asm__("name")` after a declaration is not code. It gives a second C type to an existing symbol.
+
+## Matches with artificial source
+
+The bytes match, but the source is unlikely to be what the developers wrote:
+
+- `Character_GetExpForLevel`: tests a variable that is never set, with two identical arms, to reproduce a register that is saved but never used. The comment above it gives plain equivalent code.
+- `Entity6C_SpawnForParent`, `SpritePart_ApplyPalette`, `CutsceneSprite_GetAffineScreenPos`: conditions whose arms are identical.
+- `FormatDecimalAscii`, `Text_FormatNumber`: `i++; j = i; i--;` instead of `j = i + 1`.
+- `StoryBg_Load`, `Bg_QueueCopyTilemapRect`, `Tilemap_CopyRect`, `Entity37_FindTarget`: odd temporaries, parameter types or a volatile read.
+
+Others may exist: many matches came from automated search and agents, and were checked by bytes, not by style.
+
+## Limits
+
+- `M2C_FIELD(ptr, type *, offset)` marks a field access whose structure is not worked out yet. Local typedefs with a hex suffix describe the same objects separately in different functions and should be merged into `include/structs.h`.
+- Read-only data and assets are included from `baserom.gba` as binary ranges with symbols. `tools/assets/` parses and rebuilds the containers, but the build does not use the extracted files.
+- The save file layout is not documented.
+- File names and boundaries are inferred.

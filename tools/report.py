@@ -93,7 +93,7 @@ def readme(path, rows, identical, data_ok):
     out += ['', '- ROM SHA-1: **%s**' % ('OK, byte-identical' if identical else 'MISMATCH'),
             '- Data and layout after the code: **%s**' % ('OK' if data_ok else 'MISMATCH'),
             '- Functions with an evidence-based name: %s / %s (%.1f%%)' % (format(named, ','), format(len(game), ','), 100 * named / len(game)),
-            '- "Matched" means compiled from source and identical to the original. The rest is linked in as disassembly.']
+            '- "Matched" means compiled from source and identical to the original. Assembly that was hand-written in the original (startup, BIOS wrappers, sound mixer) is counted under SDK.']
     t = open(path).read()
     i, j = t.index('<!-- dashboard:start -->') + len('<!-- dashboard:start -->'), t.index('<!-- dashboard:end -->')
     open(path, 'w').write(t[:i] + '\n\n' + '\n'.join(out) + '\n\n' + t[j:])
