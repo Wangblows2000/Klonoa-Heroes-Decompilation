@@ -92,7 +92,76 @@ s32 TopicMenu_LoadBackground(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return Bg_LoadGraphic(Archive_GetFile(gMenuPack, 7), arg4, 0, 0, arg3, arg0, arg1, (arg2 << 0xB) + 0x06000000, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/topic_menu", TopicMenu_BuildCursorFrame);
+void TopicMenu_BuildCursorFrame(u8 *arg0)
+{
+  s32 i;
+  s32 j;
+  s32 w;
+  s32 m;
+  s32 n;
+  s32 k;
+  u8 *a;
+  u8 *b;
+  u16 *s;
+  u16 *d;
+  volatile u32 *r;
+  s32 c = M2C_FIELD(arg0, s8 *, 0x11);
+  m = 0;
+  for (i = 0; i < c; i++)
+  {
+    k = Text_GetLineLength(Archive_GetFile(Archive_GetFile(M2C_FIELD(arg0, u8 **, 0x4), i), 0));
+    if (k > m)
+    {
+      m = k;
+    }
+  }
+
+  M2C_FIELD(arg0, s8 *, 0x10) = m;
+  a = Archive_GetFile(M2C_FIELD(arg0, u8 **, 0x0), 3);
+  b = arg0 + 0x1060;
+  r = (volatile u32 *) 0x040000D4;
+  {
+    volatile u32 *r_ = (volatile u32 *) 0x040000D4;
+    r_[0] = (u32) a;
+    r_[1] = (u32) b;
+    r_[2] = 0x84000008;
+    r_[2];
+  }
+  ;
+  {
+    volatile u32 *r_ = (volatile u32 *) 0x040000D4;
+    r_[0] = (u32) (a + M2C_FIELD(a, s32 *, 0x8));
+    r_[1] = (u32) (b + M2C_FIELD(b, s32 *, 0x8));
+    r_[2] = (M2C_FIELD(a, u8 *, 0x7) << 3) | 0x84000000;
+    r_[2];
+  }
+  ;
+  {
+    volatile u32 *r_ = (volatile u32 *) 0x040000D4;
+    r_[0] = (u32) (a + M2C_FIELD(a, s32 *, 0x14));
+    r_[1] = (u32) (b + M2C_FIELD(b, s32 *, 0x14));
+    r_[2] = (M2C_FIELD(a, s32 *, 0x10) / 4) | 0x84000000;
+    r_[2];
+  }
+  ;
+  w = 2 + m;
+  n = M2C_FIELD(a, s16 *, 0x2) / 8;
+  M2C_FIELD(b, s16 *, 0x2) = w * 8;
+  M2C_FIELD(b, s16 *, 0x4) = 0x10;
+  M2C_FIELD(b, s32 *, 0x18) = M2C_FIELD(b, s16 *, 0x2) << 5;
+  s = (u16 *) (a + M2C_FIELD(a, s32 *, 0x1C));
+  d = (u16 *) (b + M2C_FIELD(b, s32 *, 0x1C));
+  d[0] = s[0];
+  d[w] = s[n];
+  for (j = 0; j < m; j++)
+  {
+    d[j + 1] = s[1];
+    d[(w + j) + 1] = s[n + 1];
+  }
+
+  d[w - 1] = s[n - 1];
+  d[(w * 2) - 1] = s[(n * 2) - 1];
+}
 
 static inline s32 tst_0232B8(u8 *b, s32 i) { s32 k = i >> 3; s32 s = i & 7; return b[k] >> s & 1; }
 

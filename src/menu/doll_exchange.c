@@ -476,17 +476,17 @@ void DollExchange_StateReceivedMessage(u8 *arg0)
   u8 *d = arg0 + 0x19C4;
   if (M2C_FIELD(arg0, s8 *, 0x458) < 10)
   {
-    ((void (*)(s32, s32, u16 *)) Text_FormatNumber)(M2C_FIELD(arg0, s8 *, 0x458), 1, buf);
+    Text_FormatNumber(M2C_FIELD(arg0, s8 *, 0x458), 1, buf);
   }
   else
   {
     if (M2C_FIELD(arg0, s8 *, 0x458) < 100)
     {
-      ((void (*)(s32, s32, u16 *)) Text_FormatNumber)(M2C_FIELD(arg0, s8 *, 0x458), 2, buf);
+      Text_FormatNumber(M2C_FIELD(arg0, s8 *, 0x458), 2, buf);
     }
     else
     {
-      ((void (*)(s32, s32, u16 *)) Text_FormatNumber)(M2C_FIELD(arg0, s8 *, 0x458), 3, buf);
+      Text_FormatNumber(M2C_FIELD(arg0, s8 *, 0x458), 3, buf);
     }
   }
   Text_ReplaceChar(Archive_GetFile(M2C_FIELD(arg0, void **, 4), 3), M2C_FIELD(arg0, u16 *, 0x460), buf, (u16 *) d);

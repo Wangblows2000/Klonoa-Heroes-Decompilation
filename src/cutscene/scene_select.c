@@ -349,16 +349,19 @@ void TextMenu_Update(u8 *arg0)
   }
 }
 
-void TextMenu_DrawCursor(Rm_033F3C *p, Ent_033F3C *q)
-{
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; s32 f40, f44; } St_033F3C;
+typedef struct Ent_s033F3C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_033F3C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_033F3C;
+typedef struct { u8 p0[0xFC]; s32 fFC; u8 p100[0x210]; u16 f310, f312, f314, f316, f318, f31A; } Rm_033F3C;
+
+void TextMenu_DrawCursor(void *p, void *q) {
     s32 t, x, y;
-    switch (p->f310) {
+    switch (((Rm_033F3C *)p)->f310) {
     case 0:
     case 3:
     case 4:
         break;
     default:
-        t = (q->ay >> 2) & 15;
+        t = (((Ent_033F3C *)q)->ay >> 2) & 15;
         if (t > 7)
             t = 16 - t;
         t >>= 1;
@@ -369,7 +372,7 @@ void TextMenu_DrawCursor(Rm_033F3C *p, Ent_033F3C *q)
             t = 1;
         else
             t = 0;
-        y = p->f31A * 16 + 110;
+        y = ((Rm_033F3C *)p)->f31A * 16 + 110;
         t = y - t;
         Oam_AddPriority(0x2C0, 12, x, t, 0, 0);
         break;

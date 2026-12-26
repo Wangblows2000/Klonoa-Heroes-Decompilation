@@ -417,7 +417,20 @@ s32 ReturnZero_08037D1C(void)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/effect/debug_menu_effects", EffectSpread_Update);
+void EffectSpread_Update(Ent_037D20 *p)
+{
+    s32 d, x, z, t, k, m; s32 u, w;
+    if (p->f44 > 26) p->f2++; p->f44++;
+    d = p->f4C >> 8; p->f4C += p->f48; p->f48 -= 32;
+    x = (p->x >> 8) - 8; z = (p->z >> 8) - 8;
+    u = x - (*(struct D6_037D20 *) &gInput).x62; w = z - (*(struct D6_037D20 *) &gInput).x64; t = (p->f44 & 28) + 0x280; Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
+    if (p->f50 != 0) {
+        u = (x + d) - (*(struct D6_037D20 *) &gInput).x62; w = (z + d) - (*(struct D6_037D20 *) &gInput).x64; Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
+        u = (x - d) - (*(struct D6_037D20 *) &gInput).x62; w = (z - d) - (*(struct D6_037D20 *) &gInput).x64; Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
+        u = (x - d) - (*(struct D6_037D20 *) &gInput).x62; w = (z + d) - (*(struct D6_037D20 *) &gInput).x64; Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
+        u = (x + d) - (*(struct D6_037D20 *) &gInput).x62; w = (z - d) - (*(struct D6_037D20 *) &gInput).x64; Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
+    }
+}
 
 void EffectSpread_Free(s32 arg0)
 {

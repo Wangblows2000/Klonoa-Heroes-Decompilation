@@ -7,19 +7,19 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-26 23:32:02Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-26 23:46:38Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
 | Enemies, bosses and spawned entities | `████████████████████` 100.00% | 124,560 / 124,560 | 1,167 / 1,167 | 0 |
-| Objects and effects | `███████████████████░` 98.49% | 19,844 / 20,148 | 179 / 180 | 1 |
-| Player characters | `███████████████████░` 99.92% | 64,604 / 64,652 | 705 / 706 | 1 |
-| Menus | `███████████████████░` 99.35% | 111,552 / 112,280 | 640 / 643 | 3 |
+| Objects and effects | `████████████████████` 100.00% | 20,148 / 20,148 | 180 / 180 | 0 |
+| Player characters | `████████████████████` 100.00% | 64,652 / 64,652 | 706 / 706 | 0 |
+| Menus | `████████████████████` 100.00% | 112,280 / 112,280 | 643 / 643 | 0 |
 | Story, cutscenes and world map | `████████████████████` 100.00% | 50,800 / 50,800 | 443 / 443 | 0 |
-| Engine and game flow | `███████████████████░` 98.73% | 38,960 / 39,460 | 446 / 448 | 2 |
+| Engine and game flow | `████████████████████` 100.00% | 39,460 / 39,460 | 448 / 448 | 0 |
 | SDK (sound, EEPROM, BIOS, startup) | `████████████████████` 100.00% | 10,268 / 10,268 | 158 / 158 | 0 |
 | C runtime (libgcc, libc) | `████████████████████` 100.00% | 3,660 / 3,660 | 108 / 108 | 0 |
-| **Total** | `███████████████████░` 99.62% | 424,248 / 425,828 | 3,846 / 3,853 | 7 |
+| **Total** | `████████████████████` 100.00% | 425,828 / 425,828 | 3,853 / 3,853 | 0 |
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**

@@ -522,16 +522,18 @@ void Cutscene_RotateOffset(s32 *ox, s32 *oy, s32 x, s32 y, s32 w, s32 h, s32 sc,
   *oy = (y + b) - v1;
 }
 
-s32 CutsceneSprite_GetAffineScreenPos(Bg_032580 *a, s32 *b, u32 *c)
-{
+typedef struct { s32 x, y; } V2_032580;
+typedef struct { s32 x, y; u8 p8[0x38]; V2_032580 sz; u8 p48[0x38]; u32 f80; u8 p84[0x58]; u8 fDC; } Bg_032580;
+
+s32 CutsceneSprite_GetAffineScreenPos(void *a, s32 *b, u32 *c) {
     s32 n, x, y, m, r, h; V2_032580 *z; s32 w; 
     u32 s, t;
-    s32 *p; Bg_032580 *q; s32 k; do { if (a) p = (s32 *)a; else p = (s32 *)a; k = 0x80; } while (0);
+    s32 *p; Bg_032580 *q; s32 k; do { if (((Bg_032580 *)a)) p = (s32 *)((Bg_032580 *)a); else p = (s32 *)((Bg_032580 *)a); k = 0x80; } while (0);
     n = p[0]; x = n >> 8; if (n & k) x++;
     y = p[1] >> 8; if (p[1] & k) y++;
     do { s = p[32]; if (s != 0) { r = s >> 8; if (s & k) r++; s = r & 0xFF; } } while (0);
     *c = s;
-    p = (s32 *)&a->sz; m = p[1]; z = (V2_032580 *)p; w = a->sz.x; if (w >= m) m = w;
+    p = (s32 *)&((Bg_032580 *)a)->sz; m = p[1]; z = (V2_032580 *)p; w = ((Bg_032580 *)a)->sz.x; if (w >= m) m = w;
     r = 0;
     if (m > 256 || (s != 0 && m > 179))
         r = 1;
@@ -540,8 +542,8 @@ s32 CutsceneSprite_GetAffineScreenPos(Bg_032580 *a, s32 *b, u32 *c)
         h = h * 14142 / 10000;
     if (y + h <= 0 || y - h > 159 || x + h <= 0 || x - h > 239)
         return 0;
-    if (a->fDC != 0)
-        Cutscene_RotateOffset(&x, &y, x, y, w, z->y, 32, s, a->fDC);
+    if (((Bg_032580 *)a)->fDC != 0)
+        Cutscene_RotateOffset(&x, &y, x, y, w, z->y, 32, s, ((Bg_032580 *)a)->fDC);
     if (r != 0) {
         x -= 64;
         y -= 64;
@@ -628,45 +630,47 @@ void CutsceneSprite_DrawPortrait(Ob_0326E0 *a, Ow_0326E0 *b, s32 c)
     }
 }
 
-s32 CutsceneSprite_DrawText(Ob_03286C *a, Ow_03286C *b, u32 c)
-{
+typedef struct { s32 x, y; u8 p8[0x38]; s32 f40, f44; u8 p48[0x68]; s32 fB0; u8 pB4[8]; s16 fBC, fBE, fC0; u8 pC2[0x10]; s8 fD2, fD3; s16 fD4; u8 fD6, fD7; s32 fD8; s32 fDC; void *fE0; } Ob_03286C;
+typedef struct { u8 p0[0x190]; s32 f190, f194; u8 p198[0x180]; u16 f318, f31A, f31C, f31E; s32 f320; void *f324; } Ow_03286C;
+
+s32 CutsceneSprite_DrawText(void *a, void *b, u32 c) {
   s32 v1;
   s32 v0;
   s32 n = 0;
   s32 x;
   s32 y;
   u16 t;
-  if (a->fB0 & 8)
+  if (((Ob_03286C *)a)->fB0 & 8)
   {
-    a->fB0 &= ~8;
-    if (a->fE0 != 0)
+    ((Ob_03286C *)a)->fB0 &= ~8;
+    if (((Ob_03286C *)a)->fE0 != 0)
     {
-      a->fD4 = StoryText_BufferString(b->f194, a->fE0, a->fD8, a->fD3);
+      ((Ob_03286C *)a)->fD4 = StoryText_BufferString(((Ow_03286C *)b)->f194, ((Ob_03286C *)a)->fE0, ((Ob_03286C *)a)->fD8, ((Ob_03286C *)a)->fD3);
       n = 1;
     }
     else
     {
-      if (b->f320 != 0)
+      if (((Ow_03286C *)b)->f320 != 0)
       {
-        a->fE0 = StoryArchive_GetFile(b->f320, a->fC0);
-        if (5 == a->fBC)
+        ((Ob_03286C *)a)->fE0 = StoryArchive_GetFile(((Ow_03286C *)b)->f320, ((Ob_03286C *)a)->fC0);
+        if (5 == ((Ob_03286C *)a)->fBC)
         {
-t = SceneViewed_GetStageMask(b->f318, b->f31E); if (((t >> a->fC0) & 1) == 0)
+t = SceneViewed_GetStageMask(((Ow_03286C *)b)->f318, ((Ow_03286C *)b)->f31E); if (((t >> ((Ob_03286C *)a)->fC0) & 1) == 0)
           {
-            a->fE0 = &b->f324;
+            ((Ob_03286C *)a)->fE0 = &((Ow_03286C *)b)->f324;
           }
         }
-        if (a->fE0 != 0)
+        if (((Ob_03286C *)a)->fE0 != 0)
         {
-          a->fD4 = StoryText_BufferString(b->f194, a->fE0, a->fD8, a->fD3);
+          ((Ob_03286C *)a)->fD4 = StoryText_BufferString(((Ow_03286C *)b)->f194, ((Ob_03286C *)a)->fE0, ((Ob_03286C *)a)->fD8, ((Ob_03286C *)a)->fD3);
           n++;
         }
       }
     }
   }
-  if ((0 <= a->fD4) && (a->fE0 != 0))
+  if ((0 <= ((Ob_03286C *)a)->fD4) && (((Ob_03286C *)a)->fE0 != 0))
   {
-x = FixedToIntRound(a->x); y = FixedToIntRound(a->y);t = a->fD7 != 0; StoryText_DrawString(a->fE0, a->fD4, x, y, a->fD3, a->fD2, t);
+x = FixedToIntRound(((Ob_03286C *)a)->x); y = FixedToIntRound(((Ob_03286C *)a)->y);t = ((Ob_03286C *)a)->fD7 != 0; StoryText_DrawString(((Ob_03286C *)a)->fE0, ((Ob_03286C *)a)->fD4, x, y, ((Ob_03286C *)a)->fD3, ((Ob_03286C *)a)->fD2, t);
   }
   return n;
 }
@@ -715,8 +719,9 @@ s32 EaseQuadratic(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return temp_r0;
 }
 
-void Cutscene_UpdateWindowRegs(Bg_032AB8 *a, s32 b, s32 c, s32 *d, s32 *e, u16 f, u16 g, u16 h)
-{
+typedef struct { u8 p0[0x2D8]; u16 f2D8; } Bg_032AB8;
+
+void Cutscene_UpdateWindowRegs(void *a, s32 b, s32 c, s32 *d, s32 *e, u16 f, u16 g, u16 h) {
   u16 v;
   u16 x1;
   u16 x0;
@@ -724,11 +729,11 @@ void Cutscene_UpdateWindowRegs(Bg_032AB8 *a, s32 b, s32 c, s32 *d, s32 *e, u16 f
   u16 wx;
   u16 wy;
   s32 t;
-  if (a->f2D8 & f)
+  if (((Bg_032AB8 *)a)->f2D8 & f)
   {
-    a->f2D8 &= ~f;
+    ((Bg_032AB8 *)a)->f2D8 &= ~f;
     v = LcdShadow_GetReg(b, 0);
-    if (g & a->f2D8)
+    if (g & ((Bg_032AB8 *)a)->f2D8)
     {
       if (!(v & h))
       {
@@ -992,7 +997,12 @@ void Cutscene_UpdateBg0ColorMode(u8 *arg0, u8 *arg1)
   }
 }
 
-void Cutscene_Draw(Big_033168 *arg0, s32 arg1, s32 arg2) {
+typedef struct { s16 fD0; s8 fD2; u8 pD3[0x11]; } Tk_033168;
+typedef struct { u8 p[0xB0]; s32 fB0; u8 pB4[0x1C]; Tk_033168 t; } Slot_033168;
+typedef struct { s32 key; Slot_033168 *s; } Srt_033168;
+typedef struct { u8 p[0xE4]; s32 fE4; s32 fE8; u8 *fEC[4]; s32 fFC; Slot_033168 *f100; s32 f104; s32 f108; s32 f10C; Srt_033168 f110[16]; u8 p190[4]; u8 *f194; s32 f198; u16 f19C, f19E, f1A0, f1A2, f1A4, f1A6, f1A8, f1AA; u8 f1AC, f1AD; u8 p1AE[0xA]; u8 f1B8[4][8]; u8 f1D8[4][0x40]; u16 f2D8, f2DA, f2DC, f2DE, f2E0, f2E2; s32 f2E4, f2E8, f2EC, f2F0, f2F4, f2F8, f2FC, f300, f304, f308, f30C; u8 p310[0x24]; u8 f334[0x68]; u8 f39C[32][0x34]; } Big_033168;
+
+void Cutscene_Draw(void *arg0, s32 arg1, s32 arg2) {
     s32 n;
     s32 sum;
     s32 i;
@@ -1000,100 +1010,100 @@ void Cutscene_Draw(Big_033168 *arg0, s32 arg1, s32 arg2) {
     Tk_033168 *tk; Slot_033168 *s0; u8 *p0; Slot_033168 *s2;
     Srt_033168 *p;
 
-    if (arg0->fE4 & 2) {
-        arg0->fE4 &= ~2;
-        StoryBg_Load(arg0->f108, (void *)arg2, arg0->f2E4, arg0->f2E8, arg0->f2F0, (s32)&arg0->f300, (s32)&arg0->f304, (s32)&arg0->f2F4, arg0->f30C);
-        StoryObj_Load(arg0->f1A8, arg2, arg0->f308);
-    } else if (arg0->fE4 & 4) {
-        arg0->fE4 &= ~4;
-        StoryBg_QueueParts12(arg0->f108, arg0->f2E4, arg0->f300, arg0->f304);
-    } else if (arg0->fE4 & 0x10) {
-        switch (arg0->f2DA) {
+    if (((Big_033168 *)arg0)->fE4 & 2) {
+        ((Big_033168 *)arg0)->fE4 &= ~2;
+        StoryBg_Load(((Big_033168 *)arg0)->f108, (void *)arg2, ((Big_033168 *)arg0)->f2E4, ((Big_033168 *)arg0)->f2E8, ((Big_033168 *)arg0)->f2F0, (s32)&((Big_033168 *)arg0)->f300, (s32)&((Big_033168 *)arg0)->f304, (s32)&((Big_033168 *)arg0)->f2F4, ((Big_033168 *)arg0)->f30C);
+        StoryObj_Load(((Big_033168 *)arg0)->f1A8, arg2, ((Big_033168 *)arg0)->f308);
+    } else if (((Big_033168 *)arg0)->fE4 & 4) {
+        ((Big_033168 *)arg0)->fE4 &= ~4;
+        StoryBg_QueueParts12(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E4, ((Big_033168 *)arg0)->f300, ((Big_033168 *)arg0)->f304);
+    } else if (((Big_033168 *)arg0)->fE4 & 0x10) {
+        switch (((Big_033168 *)arg0)->f2DA) {
         case 0:
-            StoryBg_DecompressPart0(arg0->f108, arg0->f2F0, (u8 *)&arg0->f2F4);
+            StoryBg_DecompressPart0(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2F0, (u8 *)&((Big_033168 *)arg0)->f2F4);
             break;
         case 1:
-            sum = arg0->f2F0 + arg0->f2F4;
-            StoryBg_DecompressParts12(arg0->f108, (u8 *)sum, (u8 *)&arg0->f300, (u8 *)&arg0->f304, (s32)&arg0->f2F4);
+            sum = ((Big_033168 *)arg0)->f2F0 + ((Big_033168 *)arg0)->f2F4;
+            StoryBg_DecompressParts12(((Big_033168 *)arg0)->f108, (u8 *)sum, (u8 *)&((Big_033168 *)arg0)->f300, (u8 *)&((Big_033168 *)arg0)->f304, (s32)&((Big_033168 *)arg0)->f2F4);
             break;
         case 2:
-            StoryBg_UploadPart0(arg0->f108, arg0->f2E4, arg0->f2F0);
+            StoryBg_UploadPart0(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E4, ((Big_033168 *)arg0)->f2F0);
             break;
         case 3:
-            sum = arg0->f2F0 + arg0->f2F4;
-            StoryBg_UploadParts12(arg0->f108, arg0->f2E4, sum, (u8 *)&arg0->f2F4);
+            sum = ((Big_033168 *)arg0)->f2F0 + ((Big_033168 *)arg0)->f2F4;
+            StoryBg_UploadParts12(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E4, sum, (u8 *)&((Big_033168 *)arg0)->f2F4);
             break;
         case 4:
-            StoryBg_BuildMap(arg0->f108, arg0->f2E8, arg0->f2F0, (u8 *)&arg0->f2F4, arg0->f30C);
-            Cutscene_UpdateBg0ColorMode((u8 *)arg0, (u8 *)arg0->f2F0);
-            StoryObj_Load(arg0->f1A8, arg2, arg0->f308);
-            if (arg0->f1AC != 6) arg0->f1AD = 1;
+            StoryBg_BuildMap(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E8, ((Big_033168 *)arg0)->f2F0, (u8 *)&((Big_033168 *)arg0)->f2F4, ((Big_033168 *)arg0)->f30C);
+            Cutscene_UpdateBg0ColorMode((u8 *)((Big_033168 *)arg0), (u8 *)((Big_033168 *)arg0)->f2F0);
+            StoryObj_Load(((Big_033168 *)arg0)->f1A8, arg2, ((Big_033168 *)arg0)->f308);
+            if (((Big_033168 *)arg0)->f1AC != 6) ((Big_033168 *)arg0)->f1AD = 1;
             break;
         }
-        arg0->f2DA++;
-        if (arg0->f2DA == 5) {
-            arg0->f2DA = 0;
-            arg0->fE4 &= ~0x10;
+        ((Big_033168 *)arg0)->f2DA++;
+        if (((Big_033168 *)arg0)->f2DA == 5) {
+            ((Big_033168 *)arg0)->f2DA = 0;
+            ((Big_033168 *)arg0)->fE4 &= ~0x10;
         }
-    } else if (arg0->fE4 & 0x100) {
-        switch (arg0->f2DA) {
+    } else if (((Big_033168 *)arg0)->fE4 & 0x100) {
+        switch (((Big_033168 *)arg0)->f2DA) {
         case 0:
-            StoryPicture2_Load(arg0->f108, arg0->f2F0);
+            StoryPicture2_Load(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2F0);
             break;
         case 2:
-            StoryPicture2_QueueSlice(arg0->f108, arg0->f2E4, 0, 2, arg0->f2F0);
+            StoryPicture2_QueueSlice(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E4, 0, 2, ((Big_033168 *)arg0)->f2F0);
             break;
         case 3:
-            StoryPicture2_QueueSlice(arg0->f108, arg0->f2E4, 1, 2, arg0->f2F0);
+            StoryPicture2_QueueSlice(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E4, 1, 2, ((Big_033168 *)arg0)->f2F0);
             break;
         case 4:
-            StoryPicture2_ShowMap(arg0->f108, arg0->f2E8, arg0->f2F0);
-            Cutscene_UpdateBg0ColorMode((u8 *)arg0, (u8 *)arg0->f2F0);
+            StoryPicture2_ShowMap(((Big_033168 *)arg0)->f108, ((Big_033168 *)arg0)->f2E8, ((Big_033168 *)arg0)->f2F0);
+            Cutscene_UpdateBg0ColorMode((u8 *)((Big_033168 *)arg0), (u8 *)((Big_033168 *)arg0)->f2F0);
             break;
         }
-        arg0->f2DA++;
-        if (arg0->f2DA == 1) arg0->f2DA = 2;
-        if (arg0->f2DA == 5) {
-            arg0->f2DA = 0;
-            arg0->fE4 &= ~0x100;
-            if (arg0->f108 != 11) arg0->fE4 |= 0x400;
+        ((Big_033168 *)arg0)->f2DA++;
+        if (((Big_033168 *)arg0)->f2DA == 1) ((Big_033168 *)arg0)->f2DA = 2;
+        if (((Big_033168 *)arg0)->f2DA == 5) {
+            ((Big_033168 *)arg0)->f2DA = 0;
+            ((Big_033168 *)arg0)->fE4 &= ~0x100;
+            if (((Big_033168 *)arg0)->f108 != 11) ((Big_033168 *)arg0)->fE4 |= 0x400;
         }
     }
-    s0 = arg0->f100;
+    s0 = ((Big_033168 *)arg0)->f100;
     if (s0 != 0) {
         n = 0;
-        arg0->f10C = 0;
-        p = arg0->f110;
+        ((Big_033168 *)arg0)->f10C = 0;
+        p = ((Big_033168 *)arg0)->f110;
         for (i = 0, s = s0; i < 16; i++, s++) {
             u32 f = s->fB0; tk = &s->t; if (f != 0 && !(f & 2)) { 
                 switch (s->t.fD0) {
                 case 5: case 6: case 7: case 8:
-                    { s32 *c = &arg0->f10C; p->key = tk->fD2; p->s = s; (*c)++; p++; }
+                    { s32 *c = &((Big_033168 *)arg0)->f10C; p->key = tk->fD2; p->s = s; (*c)++; p++; }
                     break;
                 case 1: case 2: case 3: case 4:
-                    CutsceneContext_UpdateBgScroll((u8 *)s, (s32)arg0->f334);
+                    CutsceneContext_UpdateBgScroll((u8 *)s, (s32)((Big_033168 *)arg0)->f334);
                     break;
                 }
                 n++;
-                if (n >= arg0->fFC) break;
+                if (n >= ((Big_033168 *)arg0)->fFC) break;
             }
         }
         n = 0;
-        if (arg0->f10C != 0) {
-            qsort(arg0->f110, arg0->f10C, 8, Cutscene_CompareFirstWord);
-            p = arg0->f110;
-            for (i = 0; i < arg0->f10C; i++, p++) {
+        if (((Big_033168 *)arg0)->f10C != 0) {
+            qsort(((Big_033168 *)arg0)->f110, ((Big_033168 *)arg0)->f10C, 8, Cutscene_CompareFirstWord);
+            p = ((Big_033168 *)arg0)->f110;
+            for (i = 0; i < ((Big_033168 *)arg0)->f10C; i++, p++) {
                 s = p->s; if (s->t.fD0 == 6) {
-                    CutsceneSprite_DrawPortrait((u8 *)s, (u8 *)arg0, arg2);
+                    CutsceneSprite_DrawPortrait((u8 *)s, (u8 *)((Big_033168 *)arg0), arg2);
                 } else if (s->t.fD0 == 7) {
-                    n += CutsceneSprite_DrawText(s, arg0, arg2);
+                    n += CutsceneSprite_DrawText(s, ((Big_033168 *)arg0), arg2);
                 } else if (s->t.fD0 == 8) {
-                    ((void (*)(u8 *a, u8 *b, s32 c)) CutsceneSprite_DrawPicture)((u8 *)s, (u8 *)arg0, arg2);
+                    ((void (*)(u8 *a, u8 *b, s32 c)) CutsceneSprite_DrawPicture)((u8 *)s, (u8 *)((Big_033168 *)arg0), arg2);
                 } 
             }
-            if (n != 0) StoryText_FlushGlyphsIfPending(arg0->f194);
+            if (n != 0) StoryText_FlushGlyphsIfPending(((Big_033168 *)arg0)->f194);
         }
-        Cutscene_UpdateLcdRegs(arg0);
+        Cutscene_UpdateLcdRegs(((Big_033168 *)arg0));
     }
 }
 

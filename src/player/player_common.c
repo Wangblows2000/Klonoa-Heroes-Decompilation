@@ -302,7 +302,33 @@ void Character_CheckLevelUp(T_03FD58 *t)
     Party_SetActiveMember(old);
 }
 
-INCLUDE_ASM("asm/nonmatchings/player/player_common", Character_GetExpForLevel);
+/* FAKEMATCH: the original saves r4 without using it. Testing `unused`, which is never set, reproduces
+ * that; both arms are identical, so the result does not depend on it. Equivalent plain code:
+ *     if (level >= 60) return -1;
+ *     return ((s16 *)((u8 *)h + h->f1C + h->f8 * character))[level];
+ */
+typedef struct { s32 f0, f4, f8; s16 fC, fE; s32 f10, f14; s16 f18,f1A; s32 f1C; } Hd_03FE2C;
+
+s16 Character_GetExpForLevel(s32 a, s32 b)
+{
+    Hd_03FE2C *h = &(*(Hd_03FE2C *) &gCharacterGrowthTable);
+    s32 r;
+    s32 unused;
+    s32 o;
+    s32 m;
+    s32 *q;
+    s16 *p;
+    if (a < 60) {
+        if (unused) {
+            q = &h->f8; o = h->f1C; m = o; p = (s16 *)((m + (u8 *)h) + *q * b); m = a; r = p[m];
+        } else {
+            q = &h->f8; o = h->f1C; m = o; p = (s16 *)((m + (u8 *)h) + *q * b); m = a; r = p[m];
+        }
+    } else {
+        r = -1;
+    }
+    return r;
+}
 
 s32 Character_GetGrowthStat(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {

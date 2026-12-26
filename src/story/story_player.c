@@ -278,54 +278,56 @@ void Motion2D_Integrate(u8 *arg0)
   M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + temp_r2);
 }
 
-void Ease_Evaluate(Tw_02D1E0 *arg0, V2_02D1E0 *arg1, V2_02D1E0 *arg2, s32 arg3)
-{
+typedef struct { s32 x, y; } V2_02D1E0;
+typedef struct { V2_02D1E0 o; s16 h8; u16 f; s16 a; s16 v; s32 t; s32 d; } Tw_02D1E0;
+
+void Ease_Evaluate(void *arg0, void *arg1, void *arg2, s32 arg3) {
   V2_02D1E0 r;
   s32 v;
   s32 k;
   s32 n;
-  if (arg0->a == 0)
+  if (((Tw_02D1E0 *)arg0)->a == 0)
   {
-    M2C_FIELD(&r, s32 *, 0) = arg2->x * arg3;
-    M2C_FIELD(&r, s32 *, 4) = arg2->y * arg3;
-    M2C_FIELD(&r, s32 *, 0) /= arg0->t;
-    M2C_FIELD(&r, s32 *, 4) /= arg0->t;
-    M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
-    M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+    M2C_FIELD(&r, s32 *, 0) = ((V2_02D1E0 *)arg2)->x * arg3;
+    M2C_FIELD(&r, s32 *, 4) = ((V2_02D1E0 *)arg2)->y * arg3;
+    M2C_FIELD(&r, s32 *, 0) /= ((Tw_02D1E0 *)arg0)->t;
+    M2C_FIELD(&r, s32 *, 4) /= ((Tw_02D1E0 *)arg0)->t;
+    M2C_FIELD(&r, s32 *, 0) += ((Tw_02D1E0 *)arg0)->o.x;
+    M2C_FIELD(&r, s32 *, 4) += ((Tw_02D1E0 *)arg0)->o.y;
   }
   else
   {
-    if (arg0->a > 0)
+    if (((Tw_02D1E0 *)arg0)->a > 0)
     {
-      n = arg0->v + ((arg0->a * arg3) / arg0->t);
-      k = n * n - (arg0->v * arg0->v);
-      M2C_FIELD(&r, s32 *, 0) = arg2->x * k;
-      M2C_FIELD(&r, s32 *, 4) = arg2->y * k;
-      M2C_FIELD(&r, s32 *, 0) /= arg0->d;
-      M2C_FIELD(&r, s32 *, 4) /= arg0->d;
-      M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
-      M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+      n = ((Tw_02D1E0 *)arg0)->v + ((((Tw_02D1E0 *)arg0)->a * arg3) / ((Tw_02D1E0 *)arg0)->t);
+      k = n * n - (((Tw_02D1E0 *)arg0)->v * ((Tw_02D1E0 *)arg0)->v);
+      M2C_FIELD(&r, s32 *, 0) = ((V2_02D1E0 *)arg2)->x * k;
+      M2C_FIELD(&r, s32 *, 4) = ((V2_02D1E0 *)arg2)->y * k;
+      M2C_FIELD(&r, s32 *, 0) /= ((Tw_02D1E0 *)arg0)->d;
+      M2C_FIELD(&r, s32 *, 4) /= ((Tw_02D1E0 *)arg0)->d;
+      M2C_FIELD(&r, s32 *, 0) += ((Tw_02D1E0 *)arg0)->o.x;
+      M2C_FIELD(&r, s32 *, 4) += ((Tw_02D1E0 *)arg0)->o.y;
     }
     else
     {
-      n = arg0->v + ((arg0->a * arg3) / arg0->t);
+      n = ((Tw_02D1E0 *)arg0)->v + ((((Tw_02D1E0 *)arg0)->a * arg3) / ((Tw_02D1E0 *)arg0)->t);
       n = n * (-n);
-      k = n + (arg0->v * arg0->v);
-      M2C_FIELD(&r, s32 *, 0) = arg2->x * k;
-      M2C_FIELD(&r, s32 *, 4) = arg2->y * k;
-      M2C_FIELD(&r, s32 *, 0) /= -arg0->d;
-      M2C_FIELD(&r, s32 *, 4) /= -arg0->d;
-      M2C_FIELD(&r, s32 *, 0) += arg0->o.x;
-      M2C_FIELD(&r, s32 *, 4) += arg0->o.y;
+      k = n + (((Tw_02D1E0 *)arg0)->v * ((Tw_02D1E0 *)arg0)->v);
+      M2C_FIELD(&r, s32 *, 0) = ((V2_02D1E0 *)arg2)->x * k;
+      M2C_FIELD(&r, s32 *, 4) = ((V2_02D1E0 *)arg2)->y * k;
+      M2C_FIELD(&r, s32 *, 0) /= -((Tw_02D1E0 *)arg0)->d;
+      M2C_FIELD(&r, s32 *, 4) /= -((Tw_02D1E0 *)arg0)->d;
+      M2C_FIELD(&r, s32 *, 0) += ((Tw_02D1E0 *)arg0)->o.x;
+      M2C_FIELD(&r, s32 *, 4) += ((Tw_02D1E0 *)arg0)->o.y;
     }
   }
-  if (arg0->f & 1)
+  if (((Tw_02D1E0 *)arg0)->f & 1)
   {
-    arg1->x = M2C_FIELD(&r, s32 *, 0);
+    ((V2_02D1E0 *)arg1)->x = M2C_FIELD(&r, s32 *, 0);
   }
-  if (arg0->f & 2)
+  if (((Tw_02D1E0 *)arg0)->f & 2)
   {
-    arg1->y = M2C_FIELD(&r, s32 *, 4);
+    ((V2_02D1E0 *)arg1)->y = M2C_FIELD(&r, s32 *, 4);
   }
 }
 

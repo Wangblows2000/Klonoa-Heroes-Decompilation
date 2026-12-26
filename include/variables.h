@@ -199,7 +199,7 @@ extern u8 gEntity1CJumpOffsets[];
 extern u8 gEntityAttackTable[];
 extern u8 gDirectionSearchOrder8[];
 extern u8 gDirectionSearchOrder4[];
-extern u8 gPowersOfTen[];
+extern s32 gPowersOfTen[];
 extern u8 gBestiaryPicturePositions[];
 extern u8 gBestiaryUnknownText[];
 extern u8 gBestiaryRankText1[];

@@ -428,7 +428,51 @@ s32 Text_CopyLine(u16 *s, u16 *d, s32 lim)
   return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/bestiary_text", Text_FormatNumber);
+void Text_FormatNumber(s32 arg0, s32 arg1, u16 *arg2)
+{
+  s32 i;
+  s32 j;
+  s32 d;
+  s32 f;
+  u16 *t;
+  if (arg1 > 8)
+  {
+    arg1 = 8;
+  }
+  arg0 %= gPowersOfTen[arg1];
+  f = 0;
+  t = Archive_GetFile(gMenuPack, 5);
+  if (arg0 <= 0)
+  {
+    for (i = 0; i < (arg1 - 1); i++)
+    {
+      arg2[i] = t[10];
+    }
+
+    arg2[i] = t[0];
+    arg2[i + 1] = 0xFFFF;
+    return;
+  }
+  for (i = 0; i < arg1; i = j)
+  {
+    d = arg0 / gPowersOfTen[arg1 - (j = i + 1)];
+    if ((d != 0) || (f != 0))
+    {
+      arg2[i] = t[d];
+      f = 1;
+    }
+    else
+    {
+      arg2[i] = t[10];
+    }
+    i++;
+    j = i;
+    i--;
+    arg0 %= gPowersOfTen[arg1 - j];
+  }
+
+  arg2[i] = 0xFFFF;
+}
 
 u16 Text_GetSymbol0(void)
 {
@@ -465,7 +509,51 @@ u16 Text_GetSymbol17(void)
   return M2C_FIELD(Archive_GetFile(gMenuPack, 5), u16 *, 0x22);
 }
 
-INCLUDE_ASM("asm/nonmatchings/menu/bestiary_text", FormatDecimalAscii);
+void FormatDecimalAscii(s32 arg0, s32 arg1, u8 *arg2)
+{
+  s32 i;
+  s32 j;
+  s32 d;
+  s32 f;
+  if (arg1 > 8)
+  {
+    arg1 = 8;
+  }
+  arg0 %= gPowersOfTen[arg1];
+  f = 0;
+  if (arg0 <= 0)
+  {
+    for (i = 0; i < (arg1 - 1); i++)
+    {
+      arg2[i] = 0x20;
+    }
+
+    arg2[i] = 0x30;
+    arg2[i + 1] = 0;
+    return;
+  }
+  for (i = 0; i < arg1;)
+  {
+    j = i + 1;
+    d = arg0 / gPowersOfTen[arg1 - j];
+    if ((d != 0) || (f != 0))
+    {
+      arg2[i] = d + 0x30;
+      f = 1;
+    }
+    else
+    {
+      arg2[i] = 0x20;
+    }
+    i++;
+    j = i;
+    i--;
+    arg0 %= gPowersOfTen[arg1 - j];
+    i = j;
+  }
+
+  arg2[i] = 0;
+}
 
 void Text_ReplaceChar(u16 *arg0, u16 arg1, u16 *arg2, u16 *arg3)
 {

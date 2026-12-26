@@ -192,7 +192,63 @@ void Stage_SelectTitleForMap(void)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/game/stage", GameModeStage_Init);
+/* The two `swi 0x2` (Halt) instructions are inline in the original, not calls to a BIOS wrapper. */
+struct G5_050548 { u8 f0, f1; u8 p2[10]; s32 pos[3]; u8 p18[0xB5]; s8 fCD; u8 pCE[0x28]; u16 fF6; u8 pF8[0xB]; u8 f103, f104, f105, f106, f107; u32 f108; u8 p10C[0x4C]; s32 f158; u8 p15C[8]; s32 f164; u8 f168, f169, f16A, f16B; s32 f16C; u8 p170[0x24]; u8 f194, f195; u8 p196[6]; s32 f19C; };
+struct D6_050548 { u8 p[0x62]; s16 x62, x64; };
+
+void GameModeStage_Init(void)
+{
+  BossKill_ClearPending();
+  (*((struct G5_050548 *) (&gGameState))).f164 = 0;
+  (*((struct G5_050548 *) (&gGameState))).f16B = 0;
+  (*((struct G5_050548 *) (&gGameState))).f168 = 0;
+  (*((struct G5_050548 *) (&gGameState))).f169 = 0;
+  Shadow_EnableBlend();
+  (*((struct G5_050548 *) (&gGameState))).f104 = 0;
+  (*((struct G5_050548 *) (&gGameState))).f103 = 0;
+  (*((struct G5_050548 *) (&gGameState))).f106 = 0;
+  (*((struct G5_050548 *) (&gGameState))).f19C = 0;
+  (*((struct G5_050548 *) (&gGameState))).f158 = Party_GetActiveMember();
+  Game_ResetGraphics();
+  (*((struct G5_050548 *) (&gGameState))).fF6 = 0x5F60;
+  Camera_InitView((u8 *) (&(*((struct G5_050548 *) (&gGameState)))));
+  EnemyPalette_Reset();
+  (*((struct G5_050548 *) (&gGameState))).f194 = 12;
+  (*((struct G5_050548 *) (&gGameState))).f195 = 8;
+  Stage_LoadCommonObjGraphics((s8) (*((struct G5_050548 *) (&gGameState))).fCD);
+  Hud_Init();
+  Map_Load();
+  PaletteAnim_SpawnForStage();
+  *((volatile u16 *) 0x4000208) = 0;
+  Intr_SetVBlankCallback((s32) Game_VBlankCallback);
+  *((volatile u16 *) 0x4000208) = 1;
+  SpeechText_LoadGraphics();
+  IoRegs_Set(0x4000008, 0x704);
+  IoRegs_Set(0x4000050, 0x3F42);
+  IoRegs_Set(0x4000052, 0x80C);
+  IoRegs_Set(0x4000042, 176);
+  IoRegs_Set(0x4000046, 160);
+  IoRegs_Set(0x4000048, 0x1F3F);
+  IoRegs_Set(0x400004A, 1);
+  *((volatile u16 *) 0x4000200) = 0x2003;
+  IoRegs_Set(0x4000004, 24);
+  Party_SetActiveMember((*((struct G5_050548 *) (&gGameState))).f158);
+  (*((struct G5_050548 *) (&gGameState))).f16C = 0;
+  (*((struct G5_050548 *) (&gGameState))).f1++;
+  asm("swi 0x2");
+  Camera_CenterOnTarget();
+  Map_UpdateScroll(((u8 *) (&(*((struct G5_050548 *) (&gGameState))))) + 12, (*((struct D6_050548 *) (&gInput))).x62, (*((struct D6_050548 *) (&gInput))).x64);
+  if ((*((struct G5_050548 *) (&gGameState))).f108 != 0)
+  {
+    Sound_FadeInPlayers((*((struct G5_050548 *) (&gGameState))).f108, 3);
+  }
+  DelayedVoice_Spawn();
+  asm("swi 0x2");
+  IoRegs_Set(0x4000000, (*((struct G5_050548 *) (&gGameState))).fF6);
+  Stage_SelectTitleForMap();
+  Sound_PlayStageBgm();
+  PauseMenu_Create();
+}
 
 void Stage_CheckMapChangeRequest(void)
 {

@@ -350,12 +350,14 @@ void SpritePart_PaletteFixed(u8 *arg0, u8 *arg1)
   M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD(arg1, u8 *, 9);
 }
 
-void SpritePart_PaletteAllocated(Spr_034900 *p, Pa_034900 *o)
-{
-  s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->f17);
-  s32 t = (o->f8 >> 4) + p->f16;
+typedef struct { u8 p0[8]; u8 f8; u8 p9[7]; } Pa_034900;
+typedef struct { u8 p0[0xF]; u8 fF; u8 p10; u8 f11; u8 p12[4]; u8 f16, f17; } Spr_034900;
+
+void SpritePart_PaletteAllocated(void *p, void *o) {
+  s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(((Spr_034900 *)p)->f17);
+  s32 t = (((Pa_034900 *)o)->f8 >> 4) + ((Spr_034900 *)p)->f16;
   s32 i;
-  if (p->f11 == 0U)
+  if (((Spr_034900 *)p)->f11 == 0U)
   {
     i = 0;
     while (i < 8)
@@ -364,9 +366,9 @@ void SpritePart_PaletteAllocated(Spr_034900 *p, Pa_034900 *o)
       i++;
     }
 
-    p->fF = m;
-  gSpritePaletteMap[p->f11] = t;
-  p->f11++;
+    ((Spr_034900 *)p)->fF = m;
+  gSpritePaletteMap[((Spr_034900 *)p)->f11] = t;
+  ((Spr_034900 *)p)->f11++;
   }
   else
   {
@@ -374,14 +376,14 @@ void SpritePart_PaletteAllocated(Spr_034900 *p, Pa_034900 *o)
     {
       if (gSpritePaletteMap[i] == t)
       {
-p->fF = m + i;
+((Spr_034900 *)p)->fF = m + i;
         return;
       }
     }
 
-    p->fF = p->f11 + m;
-  gSpritePaletteMap[p->f11] = t;
-  p->f11++;
+    ((Spr_034900 *)p)->fF = ((Spr_034900 *)p)->f11 + m;
+  gSpritePaletteMap[((Spr_034900 *)p)->f11] = t;
+  ((Spr_034900 *)p)->f11++;
   }
 }
 
@@ -425,7 +427,30 @@ void SpritePart_PaletteLoad(u8 *arg0, u8 *arg1)
   Palette_LoadSlot(v, 1, (u16 *) ((p + M2C_FIELD(p, s32 *, 8)) + (n * 32)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/engine/sprite", SpritePart_ApplyPalette);
+void SpritePart_ApplyPalette(u8 *arg0, u8 *arg1)
+{
+  s32 t;
+  s32 v;
+  u8 *q;
+  v = (s32) arg1;
+  if (arg0)
+  {
+    t = v;
+  }
+  else
+  {
+    t = v;
+  }
+  if (arg1[8] & 0x80)
+  {
+    SpritePart_PaletteLoad(arg0, arg1);
+  }
+  else
+  {
+    gUnk_08251390[arg1[8] & 0xF](arg0, arg1);
+    v = t;
+  }
+}
 
 void Sprite_AllocPalettes(u8 *arg0, s32 arg1)
 {
@@ -460,28 +485,33 @@ void Sprite_AllocPalettes(u8 *arg0, s32 arg1)
 
 }
 
-void Sprite_AllocPalettesMin(Sprite_034A94 *p, s32 b, u32 c)
-{
+typedef struct { s8 f0, f1; u16 f2, f4, f6; u8 f8, f9; u16 fA; s32 fC; } Part_034A94;
+typedef struct { u8 p0[2]; s16 f2; s32 f4; } Anim_034A94;
+typedef struct { u8 p0[3]; s8 f3; s32 f4; } Frame_034A94;
+typedef struct { u8 p0[6]; s16 f6; s32 f8, fC, f10; } SprHd_034A94;
+typedef struct { SprHd_034A94 *f0; Anim_034A94 *f4; Frame_034A94 *f8; s8 fC, fD, fE, fF, f10; u8 f11, p12[2]; u16 f14; u8 f16, f17; s8 f18; } Sprite_034A94;
+
+void Sprite_AllocPalettesMin(void *p, s32 b, u32 c) {
     u8 *s, *q;
     u32 n;
     s32 i, t;
     Part_034A94 *o;
-    if (p->f17 == 0)
-        p->f17 = b;
+    if (((Sprite_034A94 *)p)->f17 == 0)
+        ((Sprite_034A94 *)p)->f17 = b;
     s = 0;
     n = 0;
-    o = (Part_034A94 *)((u8 *)p->f8 + p->f8->f4);
-    for (i = 0; i < p->f8->f3; i++, o++) {
+    o = (Part_034A94 *)((u8 *)((Sprite_034A94 *)p)->f8 + ((Sprite_034A94 *)p)->f8->f4);
+    for (i = 0; i < ((Sprite_034A94 *)p)->f8->f3; i++, o++) {
         if ((o->f8 & 15) == 1) {
-            t = ((o->f8 >> 4) & 15) + p->f16;
-            q = (u8 *)p->f0 + p->f0->f8;
+            t = ((o->f8 >> 4) & 15) + ((Sprite_034A94 *)p)->f16;
+            q = (u8 *)((Sprite_034A94 *)p)->f0 + ((Sprite_034A94 *)p)->f0->f8;
             q += t * 32;
             s = q;
-            EnemyPalette_Load(p->f17, s, n);
+            EnemyPalette_Load(((Sprite_034A94 *)p)->f17, s, n);
             n++;
         }
     }
-if (n != 0 && n < c) { i = n; do { EnemyPalette_Load(p->f17, s, n); n++; i++; } while (i < c); }
+if (n != 0 && n < c) { i = n; do { EnemyPalette_Load(((Sprite_034A94 *)p)->f17, s, n); n++; i++; } while (i < c); }
 }
 
 void Sprite_ReloadPalettes(Spr_034B2C *p, s32 b)
