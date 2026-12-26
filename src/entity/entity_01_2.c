@@ -198,7 +198,17 @@ void Entity01_State6(struct Entity *self, struct Entity01Data *data)
   self->state = var_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_01_2", Entity01_State7);
+typedef struct St_s019388 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_019388;
+typedef struct Ent_s019388 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s019388 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_019388;
+typedef struct P_s019388 { s16 f0; u16 f2; s16 f4, f6; s8 f8, f9, fA, fB; s16 fC, fE; Ent_019388 *f10, *f14, *f18, *f1C, *f20; } P_019388;
+
+void Entity01_State7(void *e, void *p) {
+    if (--((P_019388 *) p)->f0 <= 0) ((Ent_019388 *) e)->f2 = 1;
+    else if (((P_019388 *) p)->f2 & 1) ((Ent_019388 *) e)->f2 = 4;
+    else if (((P_019388 *) p)->f2 & 2) {
+        if ((((P_019388 *) p)->f2 & 0x10) == 0) ((Ent_019388 *) e)->f2 = 4;
+    } else if (sub_08019084((u8 *) e, (s32) p)) ((Ent_019388 *) e)->f2 = 8;
+}
 
 void Entity01_State8(struct Entity *self, struct Entity01Data *data)
 {
@@ -393,7 +403,7 @@ void Entity01_State14(struct Entity *self, struct Entity01Data *data)
 {
   struct Sprite *temp_r1;
   temp_r1 = self->sprite;
-  if ((M2C_FIELD(temp_r1, s8 *, 0xC) == 7) && (((s32) data->unk_00) > 0x18))
+  if ((((s8) temp_r1->unk_0C) == 7) && (((s32) data->unk_00) > 0x18))
   {
     sub_080345E4(temp_r1);
   }
@@ -429,4 +439,55 @@ void Entity01_State16(struct Entity *self, struct Entity01Data *data)
   sub_08052FE0((s32) self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_01_2", Entity01_Update);
+typedef struct { s32 x, y, z; } V3_0197A0;
+typedef struct St_s0197A0 { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_0197A0;
+typedef struct Ent_s0197A0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0197A0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0197A0;
+typedef struct Pb_s0197A0 { s16 f0; u16 f2; s16 f4, f6; u8 f8, f9; } Pb_0197A0;
+
+void Entity01_Update(void *e) {
+    V3_0197A0 v, w;
+    s32 d;
+    void *t;
+    St_0197A0 *st;
+    Pb_0197A0 *p = (Pb_0197A0 *) &((Ent_0197A0 *) e)->f44;
+    if ((p->f2 & 0x8000) == 0) {
+        t = sub_08024218(e, 0, &d);
+        if (t) {
+            sub_0804779C(t, d, 2, 1);
+            if (sub_08024E94((u8 *) e) > 8) sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+        }
+    }
+    gUnk_08250AAC[((Ent_0197A0 *) e)->f2]((u8 *) e, (u8 *) p);
+    if (((Ent_0197A0 *) e)->f0 == 0) return;
+    v.x = ((Ent_0197A0 *) e)->vx + ((Ent_0197A0 *) e)->ax;
+    v.y = ((Ent_0197A0 *) e)->vy + ((Ent_0197A0 *) e)->ay;
+    v.z = ((Ent_0197A0 *) e)->vz + ((Ent_0197A0 *) e)->az;
+    w.x = 0;
+    w.y = 0;
+    w.z = 0;
+    d = sub_08053200((u8 *) &w, (u8 *) &v, (u8 *) &w);
+    if (sub_080511E0((s32) &((Ent_0197A0 *) e)->x, d) == 0) {
+        ((Ent_0197A0 *) e)->x += v.x;
+        ((Ent_0197A0 *) e)->y += v.y;
+        ((Ent_0197A0 *) e)->z += v.z;
+        p->f2 &= 0xFFFE;
+    } else {
+        p->f2 |= 1;
+    }
+    sub_08024DB8((s32) &((Ent_0197A0 *) e)->ax, 0x20);
+    if (((s32 (*)(u8 *, u16)) sub_080244D4)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
+    else p->f2 &= 0xFFFD;
+    if ((p->f2 & 0x8000) == 0) {
+        st = ((Ent_0197A0 *) e)->st;
+        if (st->f2C) st->f2C--;
+        if (st->f0 <= 0) {
+            ((Ent_0197A0 *) e)->f2 = 16;
+            st->f2C = 0;
+            p->f2 |= 0x8000;
+        }
+        if (((Ent_0197A0 *) e)->flags & 0x80000) {
+            p->f2 |= 0x8000;
+            sub_080009A0((u8 *) e);
+        }
+    }
+}

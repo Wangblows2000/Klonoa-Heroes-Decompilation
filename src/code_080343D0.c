@@ -31,8 +31,8 @@ void sub_08034410(void)
   d[1] = (u32) gUnk_02035EC0;
   d[2] = 0x850001F8;
   d[2];
-  *((u16 *) (&gUnk_030000C2)) = 0;
-  *((u16 *) (&gUnk_030000C0)) = 0;
+  gUnk_030000C2 = 0;
+  gUnk_030000C0 = 0;
 }
 
 void *sub_08034460(void)
@@ -204,7 +204,7 @@ void sub_080346BC(struct Sprite *arg0)
 }
 
 typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_0346C8;
-typedef struct Ent_0346C8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0346C8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0346C8;
+typedef struct Ent_s0346C8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0346C8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0346C8;
 typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0346C8;
 typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0346C8;
 typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0346C8 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_0346C8 *pl; u8 p138[8]; Key_0346C8 k[3]; s32 f158; u8 p15C[0x3A]; u8 f196; } Game_0346C8;
@@ -276,7 +276,7 @@ void sub_0803480C(u8 *arg0, s32 arg1)
 
 s32 sub_08034824(struct Sprite *arg0)
 {
-  if ((0x80 & arg0->unk_14) && (M2C_FIELD(arg0, s8 *, 0xD) == (((s8) M2C_FIELD(arg0->unk_08, u8 *, 2)) - 1)))
+  if ((0x80 & arg0->unk_14) && (arg0->unk_0D == (((s8) M2C_FIELD(arg0->unk_08, u8 *, 2)) - 1)))
   {
     return 1;
   }
@@ -294,14 +294,14 @@ s32 sub_08034850(u8 *arg0)
 
 s32 sub_08034868(s32 arg0, s32 arg1, s32 arg2)
 {
-  gUnk_030000C0 = arg1 << 9;
+  *((s16 *) (&gUnk_030000C0)) = arg1 << 9;
   if (arg2)
   {
-    gUnk_030000C2 = 0x300;
+    *((s16 *) (&gUnk_030000C2)) = 0x300;
   }
   else
   {
-    gUnk_030000C2 = 0x100;
+    *((s16 *) (&gUnk_030000C2)) = 0x100;
   }
 }
 

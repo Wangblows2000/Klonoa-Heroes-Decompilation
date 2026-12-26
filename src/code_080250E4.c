@@ -138,16 +138,174 @@ s32 sub_080251E8(void)
   return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025240);
+void sub_08025240(void)
+{
+  u8 *temp_r0;
+  u8 *t;
+  temp_r0 = ((s32 *) 0x0828FD20)[16] + ((u8 *) 0x0828FD20);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(temp_r0, 1, 0, 1);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(temp_r0, 1, 1, 1);
+  t = gUnk_08267940;
+  temp_r0 = sub_08006538(sub_08006538(t, 3), 0xA);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(temp_r0, 2, 0, 1);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)(temp_r0, 2, 1, 1);
+  sub_080252D8(0, 0, sub_08006538(t, 5), 0, 4, 0x7400, 0);
+}
 
 void sub_080252C0(u8 *arg0, s32 arg1, s32 arg2)
 {
   sub_08052E50((s32) ((arg0 + M2C_FIELD(arg0, s32 *, 0x14)) + (arg2 << 5)), 0x20, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_080252D8);
+s32 sub_080252D8(s32 arg0, s32 arg1, u16 *arg2, u8 *arg3, s32 arg4, s32 arg5, u16 arg6)
+{
+  s32 n, pal, x0;
+  s32 dst;
+  u16 *s;
+  u8 *font;
+  s32 off;
+  u16 t, c;
+  x0 = arg0;
+  dst = (arg4 << 14) + arg5;
+  pal = arg6 & 15;
+  s = arg2;
+  n = 0;
+  if (!(arg6 & 0x200))
+  {
+    if (!(arg6 & 0x10))
+      font = (u8 *) 0x0828FD20 + ((s32 *) 0x0828FD20)[17];
+    else
+      font = (u8 *) 0x0828FD20 + ((s32 *) 0x0828FD20)[16];
+  }
+  else
+    font = (u8 *) 0x0828FD20 + ((s32 *) 0x0828FD20)[18];
+  if (!(arg6 & 0x10))
+  {
+    while (*s != 0xFFFF)
+    {
+      if (*s == 0xFFFD)
+      {
+        arg1++;
+        arg0 = x0;
+      }
+      else
+      {
+        if (arg0 > 29)
+        {
+          arg1++;
+          arg0 = x0;
+        }
+        sub_08056508(font, dst, *s);
+        t = (dst - (arg4 << 14)) >> 5;
+        if (arg3)
+          *(u16 *) (arg1 * 64 + (s32) (arg3 + arg0 * 2)) = t | pal << 12;
+        dst += 32;
+        n += 32;
+        arg0++;
+      }
+      s++;
+    }
+  }
+  else
+  {
+    while (1)
+    {
+      if (*s != 0xFFFF)
+        ;
+      else
+        break;
+      if (*s == 0xFFFD)
+      {
+        arg1 += 2;
+        arg0 = x0;
+      }
+      else
+      {
+        if (arg0 > 28)
+        {
+          arg1 += 2;
+          arg0 = x0;
+        }
+        c = *s; t = (c & 31) + (c >> 5) * 64;
+        sub_08056508(font, dst, t);
+        t = (dst - (arg4 << 14)) >> 5;
+        if (arg3)
+          *(u16 *) (arg1 * 64 + (s32) (arg3 + arg0 * 2)) = t | pal << 12;
+        dst += 32;
+        n += 32;
+        c = *s; t = (c & 31) + (c >> 5) * 64;
+        sub_08056508(font, dst, t + 32);
+        t = (dst - (arg4 << 14)) >> 5;
+        if (arg3)
+          *(u16 *) (((arg1 + 1) << 6) + (s32) (arg3 + arg0 * 2)) = t | pal << 12;
+        dst += 32;
+        n += 32;
+        arg0++;
+      }
+      s++;
+    }
+  }
+  return n;
+}
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025470);
+s32 sub_08025470(s32 arg0, s32 arg1, u16 *arg2, u8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8)
+{
+  s32 n;
+  u8 *font;
+  s32 x0, dst;
+  u16 *s;
+  u16 t, c;
+  x0 = arg0;
+  dst = (arg4 << 14) + arg5;
+  arg6 &= 15;
+  s = arg2;
+  n = 0;
+  font = ((s32 *) 0x0828FD20)[16] + (u8 *) 0x0828FD20;
+  while (*s != 0xFFFF && arg7 != 0)
+  {
+    if (*s == 0xFFFD)
+      arg7--;
+    s++;
+  }
+  while (1)
+  {
+    if (*s != 0xFFFF && arg8 != 0)
+        ;
+      else
+        break;
+    if (*s == 0xFFFD)
+    {
+      arg1 += 2;
+      arg0 = x0;
+      arg8--;
+    }
+    else
+    {
+      if (arg0 > 29)
+      {
+        arg1 += 2;
+        arg0 = x0;
+      }
+      c = *s; t = (c & 31) + (c >> 5) * 64;
+      sub_08056508(font, dst, t);
+      t = (dst - (arg4 << 14)) >> 5;
+      if (arg3)
+        *(u16 *) (arg1 * 64 + (s32) (arg3 + arg0 * 2)) = t | arg6 << 12;
+      dst += 32;
+      n += 32;
+      c = *s; t = (c & 31) + (c >> 5) * 64;
+      sub_08056508(font, dst, t + 32);
+      t = (dst - (arg4 << 14)) >> 5;
+      if (arg3)
+        *(u16 *) (((arg1 + 1) << 6) + (s32) (arg3 + arg0 * 2)) = t | arg6 << 12;
+      dst += 32;
+      n += 32;
+      arg0++;
+    }
+    s++;
+  }
+  return n;
+}
 
 s32 sub_080255B4(u8 *arg0)
 {
@@ -245,7 +403,30 @@ s32 sub_08025760(u16 *arg0)
   return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025790);
+s32 sub_08025790(u16 *s, u16 *d, s32 lim)
+{
+  s32 n = 0;
+  while (((*s) != 0xFFFF) && (n < lim))
+  {
+    if ((*s) == 0xFFFD)
+    {
+      n++;
+    }
+    s++;
+  }
+
+  n = 0;
+  while (((*s) != 0xFFFF) && ((*s) != 0xFFFD))
+  {
+    *d = *s;
+    s++;
+    d++;
+    n++;
+  }
+
+  *((s16 *) d) = -1;
+  return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_080257F4);
 
@@ -356,7 +537,53 @@ s32 sub_08025A84(u32 arg0)
   return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025AEC);
+s32 sub_08025AEC(s32 arg0)
+{
+  switch (arg0)
+  {
+    case 57:
+
+    case 58:
+
+    case 60:
+
+    case 62:
+
+    case 63:
+
+    case 117:
+
+    case 118:
+
+    case 124:
+
+    case 154:
+
+    case 160:
+      if (sub_080250F8(arg0) < 2)
+    {
+      return 2 - sub_080250F8(arg0);
+    }
+      break;
+
+    case 61:
+      if (sub_080250F8(arg0) < 3)
+    {
+      return 3 - sub_080250F8(arg0);
+    }
+      break;
+
+    default:
+      if (sub_080250F8(arg0) < 50)
+    {
+      return 50 - sub_080250F8(arg0);
+    }
+      break;
+
+  }
+
+  return 0;
+}
 
 void sub_08025CF8(u32 arg0, u32 arg1)
 {
@@ -423,11 +650,11 @@ s32 sub_08025D6C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32
     a = arg7 + ((arg3 << 6) + (arg2 * 2));
     if (M2C_FIELD(arg1, u8 *, 0x6) == 4)
     {
-      sub_0804E8D4(arg1, arg6 >> 5, arg4, a);
+      ((s32 (*)(void *, s32, s32, s32)) sub_0804E8D4)(arg1, arg6 >> 5, arg4, a);
     }
     else
     {
-      sub_0804E8D4(arg1, arg6 >> 6, arg4, a);
+      ((s32 (*)(void *, s32, s32, s32)) sub_0804E8D4)(arg1, arg6 >> 6, arg4, a);
     }
   }
   if (arg8 != 0)
@@ -477,7 +704,7 @@ s32 sub_08025E48(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32
   if (arg7 != 0)
   {
     a = (arg7 + (arg3 << 6)) + (arg2 * 2);
-    sub_0804E8D4(arg1, arg6 >> 5, arg4, a);
+    ((s32 (*)(void *, s32, s32, s32)) sub_0804E8D4)(arg1, arg6 >> 5, arg4, a);
   }
   if (arg8 != 0)
   {
@@ -533,7 +760,37 @@ void sub_08025F14(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08025FA8);
+void sub_08025FA8(s32 arg0, s32 arg1, s32 arg2)
+{
+  arg1 = (-arg1) & 0x1FFF;
+  arg2 = (-arg2) & 0x1FFF;
+  switch (arg0)
+  {
+    case 0:
+
+    default:
+      sub_080550D8(0x04000010, arg1);
+      sub_080550D8(0x04000012, arg2);
+      break;
+
+    case 1:
+      sub_080550D8(0x04000014, arg1);
+      sub_080550D8(0x04000016, arg2);
+      break;
+
+    case 2:
+      sub_080550D8(0x04000018, arg1);
+      sub_080550D8(0x0400001A, arg2);
+      break;
+
+    case 3:
+      sub_080550D8(0x0400001C, arg1);
+      sub_080550D8(0x0400001E, arg2);
+      break;
+
+  }
+
+}
 
 typedef struct { u8 a[6][2]; } T12_026040;
 
@@ -681,6 +938,255 @@ void sub_08026460(void **arg0)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_08026490);
+void sub_08026490(struct V3x_026490 *a, struct V3x_026490 *b, s32 id)
+{
+  a->x = 0;
+  a->z = 0;
+  b->x = 0;
+  b->z = 0;
+  switch (id)
+  {
+    case 96:
+      a->x = -0x200;
+      a->z = 0x200;
+      break;
 
-INCLUDE_ASM("asm/nonmatchings/code_080250E4", sub_080267F4);
+    case 97:
+      a->x = 0;
+      a->z = 0x200;
+      break;
+
+    case 52:
+      a->x = 0x100;
+      a->z = 0;
+      break;
+
+    case 122:
+      a->x = -0x100;
+      a->z = 0x800;
+      break;
+
+    case 70:
+      a->x = 0x200;
+      a->z = 0xD00;
+      b->z = 0x400;
+      break;
+
+    case 60:
+      a->x = 0x500;
+      a->z = -0x100;
+
+    case 17:
+
+    case 18:
+
+    case 19:
+
+    case 45:
+
+    case 46:
+
+    case 47:
+      b->z = -0x800;
+      break;
+
+    case 38:
+
+    case 39:
+
+    case 40:
+
+    case 41:
+
+    case 42:
+
+    case 43:
+
+    case 44:
+
+    case 48:
+
+    case 62:
+
+    case 74:
+
+    case 75:
+
+    case 124:
+      b->z = -0x1000;
+      break;
+
+    case 154:
+      b->x = -0x500;
+      b->z = -0x900;
+      break;
+
+    case 63:
+      a->x = -0x100;
+      a->z = 0x1100;
+      b->z = 0x800;
+      break;
+
+    case 57:
+      b->z = -0xE00;
+      break;
+
+    case 160:
+      a->x = -0x200;
+      a->z = 0;
+      b->x = -0x1200;
+      break;
+
+    case 58:
+      a->x = 0x100;
+      a->z = 0x1200;
+      b->z = 0x600;
+      break;
+
+    case 117:
+      a->x = 0x200;
+      a->z = 0x500;
+
+    case 61:
+      b->z = -0x600;
+      break;
+
+    case 118:
+      a->x = 0x100;
+      a->z = 0x1400;
+      break;
+
+  }
+
+}
+
+void sub_080267F4(M7F4_0267F4 *p, s32 arg1, s32 arg2)
+{
+  u16 buf[8];
+  s32 id, cost, n, x;
+  u16 *str;
+  u8 *kind;
+  s16 *cur;
+  id = *(s32 *) sub_08006538(sub_08006538(p->f64, arg1), 0);
+  cost = *(s32 *) sub_08006538(sub_08006538(p->f64, arg1), 1);
+  str = sub_08006538(sub_08006538(p->f64, arg1), 2);
+  kind = sub_08006538(sub_08006538(p->f64, arg1), 4);
+  if (arg2 == 0)
+    sub_08054EB4();
+  if (sub_080250F8(id))
+  {
+    if (arg2 == 0)
+    {
+      u8 k, d;
+      p->f72 = id;
+      k = id;
+      d = sub_08027D0C(k);
+      if (d != 31)
+      {
+        if (id == 60)
+        {
+          sub_08034BF8((u8 *) p->f54, 0, 60);
+          sub_08034C6C((u8 *) p->f54, (u8) sub_08027CA8(60), 5);
+          sub_080347BC((s32) p->f54, 0, d);
+        }
+        else
+        {
+          sub_08034BF8((u8 *) p->f54, (u8) sub_08027CC0(k), id);
+          sub_08034C6C((u8 *) p->f54, (u8) sub_08027CA8(k), 5);
+          sub_080347BC((s32) p->f54, 0, d);
+        }
+      }
+      else
+      {
+        sub_08026460((void **) p->f1204);
+        switch (id)
+        {
+          case 51:
+            sub_0800C314(p->f1204);
+            p->f1200 = sub_0800C3B0;
+            break;
+          case 52:
+            sub_0800C358(p->f1204);
+            p->f1200 = sub_0800C3B0;
+            break;
+          case 124:
+            sub_080044C4(p->f1204);
+            p->f1200 = sub_080045DC;
+            break;
+          case 128:
+            sub_08004708(p->f1204);
+            p->f1200 = sub_080048C8;
+            break;
+          case 62:
+            sub_08013CCC(p->f1204);
+            p->f1200 = sub_08013D58;
+            break;
+          case 154:
+            sub_08013E88(p->f1204);
+            p->f1200 = sub_08013F70;
+            break;
+          case 63:
+            sub_080116E4(p->f1204);
+            p->f1200 = sub_08011760;
+            break;
+          case 117:
+            sub_0801D898(p->f1204);
+            p->f1200 = sub_0801D8E8;
+            break;
+          default:
+            p->f1200 = 0;
+            break;
+        }
+        p->f72 = 0;
+      }
+      ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) sub_08026490)(&p->v30, &p->v3C, id);
+      p->v30.x -= 0x200;
+      p->v30.z -= 0x200;
+    }
+    n = sub_080252D8(1, 0, str, p->f180, 3, p->fB4, 0x12);
+    p->fB4 += n;
+    if (cost)
+    {
+      n /= 64;
+      p->fB4 += sub_080255EC(n + 2, 0, 0x12, (s32) p->f180, 3, p->fB4, 0x12);
+      p->fB4 += sub_080255EC(n + 3, 0, 0x13, (s32) p->f180, 3, p->fB4, 0x12);
+      sub_080257F4(cost, 1, (s32) buf);
+      p->fB4 += sub_080252D8(n + 4, 0, buf, p->f180, 3, p->fB4, 0x12);
+    }
+  }
+  else
+  {
+    p->f72 = 91;
+    sub_08034BF8((u8 *) p->f54, 0, 91);
+    sub_08034C20((u8 *) p->f54, (s32) sub_08006538(p->f60, 9));
+    p->f54->f13 = 91;
+    p->f54->f17 = 91;
+    sub_080344E8((u8 *) p->f54, 0, 0, 0);
+    sub_08034A28((u8 *) p->f54, p->f54->f17);
+    n = sub_080252D8(1, 0, p->f68, p->f180, 3, p->fB4, 0x12);
+    p->fB4 += n;
+    ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) sub_08026490)(&p->v30, &p->v3C, 0);
+    p->v30.x -= 0x200;
+    p->v30.z -= 0x200;
+  }
+  sub_080257F4(arg1 + 1, 2, (s32) buf);
+  p->fB4 += sub_080252D8(23, 0, buf, p->f180, 3, p->fB4, 0x12);
+  p->fB4 += sub_080255EC(25, 0, 11, (s32) p->f180, 3, p->fB4, 0x12);
+  sub_080257F4(p->fE, 2, (s32) buf);
+  p->fB4 += sub_080252D8(26, 0, buf, p->f180, 3, p->fB4, 0x12);
+  if (arg2 == 0)
+  {
+    s32 a = p->f58->f10;
+    s32 b = p->f58->fC;
+    s32 c = p->f58->fD;
+    sub_08034CB0((s32) p->f58, 0x8F);
+    sub_080347BC((s32) p->f58, 0, 1);
+    p->f58->f10 = a;
+    p->f58->fC = b;
+    p->f58->fD = c;
+  }
+  if (sub_08025AEC(id) == 0)
+    p->f1A = sub_080255B4(kind);
+  else
+    p->f1A = 1;
+}

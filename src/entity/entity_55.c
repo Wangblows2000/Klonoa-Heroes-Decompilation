@@ -47,4 +47,60 @@ void *sub_0801F234(struct Entity *self, s32 *arg1, s32 arg2)
   return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_55", Entity55_Update);
+typedef struct { s32 x, y, z; } V3_01F35C;
+typedef struct St_s01F35C { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_01F35C;
+typedef struct Ent_s01F35C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s01F35C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01F35C;
+typedef struct Hd_s01F35C { u32 h; s32 x, y, z; u8 p10[0x28]; s16 *st; u8 p3C[8]; u16 f44, f46; s8 f48, f49; } Hd_01F35C;
+
+void Entity55_Update(void *e) {
+    V3_01F35C v;
+    Hd_01F35C *o;
+    s8 *q;
+    s32 k, m;
+    St_01F35C *st = ((Ent_01F35C *) e)->st;
+    if (sub_08024218(e, (((Ent_01F35C *) e)->f4C & 1) == 0, 0)) {
+        ((Ent_01F35C *) e)->f4C |= 1;
+        st->f0 -= st->f2 >> 1;
+        if (st->f0 < 0) st->f0 = 0;
+    } else {
+        ((Ent_01F35C *) e)->f4C &= ~1;
+    }
+    ((Ent_01F35C *) e)->x += ((Ent_01F35C *) e)->vx;
+    ((Ent_01F35C *) e)->y += ((Ent_01F35C *) e)->vy;
+    ((Ent_01F35C *) e)->z += ((Ent_01F35C *) e)->vz;
+    sub_08007840(&((Ent_01F35C *) e)->vx, 0x200, 3);
+    if ((((Ent_01F35C *) e)->f4C & 0x100) == 0 && st->f0 <= st->f2 >> 1) {
+        if (st->f30 == 1) sub_080347BC((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 5);
+        else sub_080347BC((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 7);
+        sub_080410D0((u8 *) e, 8, 8);
+        sub_080241B8((u8 *) e, 7);
+        ((Ent_01F35C *) e)->f4C |= 0x100;
+    }
+    o = (Hd_01F35C *) ((Ent_01F35C *) e)->f50;
+    if ((o->h & 0xFFFF) != 0x3C03 || *o->st <= 0) goto zero;
+    q = (s8 *) &o->f44;
+    switch (q[5]) {
+    default:
+    case 0:
+zero:
+        st->f0 = 0;
+        break;
+    case 1:
+        break;
+    case 2:
+        k = ((Ent_01F35C *) e)->f48;
+        m = k & 0xFFFF;
+        k >>= 16;
+        sub_08027B50(q[4], &v, m, k);
+        ((Ent_01F35C *) e)->vx += v.x;
+        ((Ent_01F35C *) e)->vy += v.y;
+        ((Ent_01F35C *) e)->vz += v.z;
+        break;
+    }
+    if (--((Ent_01F35C *) e)->f44 <= 0) st->f0 = 0;
+    if (st->f0 <= 0) {
+        sub_080526B4(((Ent_01F35C *) e)->st);
+        sub_080344B0((u32) ((Ent_01F35C *) e)->spr);
+        sub_08052FE0((s32) e);
+    }
+}

@@ -144,4 +144,89 @@ void Entity5F_State5(struct Entity *self)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_5f_2", Entity5F_Update);
+extern void (*const gUnk_08250E38_021FC0[])(void *arg0) __asm__("gUnk_08250E38");
+void Entity5F_Update(struct E1FC0_021FC0 *e)
+{
+  s32 v[3];
+  s32 o[3];
+  s32 d;
+  u8 *q;
+  q = sub_08024218(e, ((e->f4C >> 3) & 1) == 0, &d);
+  if (q)
+  {
+    sub_0804779C(q, d, 1, 1);
+    if (sub_08024E94((u8 *) e) > 8)
+    {
+      sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+    }
+    e->f4C |= 8;
+  }
+  else
+  {
+    e->f4C &= ~8;
+  }
+  gUnk_08250E38_021FC0[e->f2](e);
+  if (e->f0)
+  {
+    v[0] = e->vel.x + e->acc.x;
+    v[1] = e->vel.y + e->acc.y;
+    v[2] = e->vel.z + e->acc.z;
+    o[0] = 0;
+    o[1] = 0;
+    o[2] = 0;
+    d = sub_08053200((u8 *) o, (u8 *) v, (u8 *) o);
+    if (!sub_080511E0((s32) (&e->pos), d))
+    {
+      e->pos.x += v[0];
+      e->pos.y += v[1];
+      e->pos.z += v[2];
+      e->f4C &= ~1;
+    }
+    else
+    {
+      e->f4C |= 1;
+    }
+    sub_08024DB8((s32) (&e->acc), 0x20);
+    if (!(e->f4C & 4))
+    {
+      if (sub_08024AB0((u8 *) e))
+      {
+        e->f4C |= 4;
+      }
+    }
+    else
+    {
+      if (!sub_08024AE0((u8 *) e))
+      {
+        e->f4C &= ~4;
+      }
+    }
+    if (sub_080244D4((u8 *) e, e->f4C & 2))
+    {
+      e->f4C |= 2;
+    }
+    else
+    {
+      e->f4C &= ~2;
+    }
+    if (!(e->f4C & 0x8000))
+    {
+      struct S38x_021FC0 *s = e->f38;
+      if (s->f2C != 0)
+      {
+        s->f2C--;
+      }
+      if (s->f0 <= 0)
+      {
+        s->f2C = 0;
+        e->f4C |= 0x8000;
+        e->f2 = 5;
+      }
+      if (e->f30 & 0x80000)
+      {
+        e->f4C |= 0x8000;
+        sub_080009A0((u8 *) e);
+      }
+    }
+  }
+}

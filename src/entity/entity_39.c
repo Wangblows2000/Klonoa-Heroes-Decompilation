@@ -1,6 +1,25 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_39", sub_08008DC0);
+typedef struct St_s008DC0 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_008DC0;
+typedef struct Ent_s008DC0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s008DC0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_008DC0;
+typedef struct Sc_s008DC0 { u8 p[98]; s16 x, y; } Sc_008DC0;
+
+void sub_08008DC0(void *e) {
+    s32 x, y;
+    y = (((Ent_008DC0 *) e)->z >> 8) - (((Ent_008DC0 *) e)->y >> 8) - (*(Sc_008DC0 *) &gUnk_03005F60).y;
+    if ((u8) (((Ent_008DC0 *) e)->dir - 3) <= 2 && y < -20) {
+        x = (((Ent_008DC0 *) e)->x >> 8) - (*(Sc_008DC0 *) &gUnk_03005F60).x;
+        y = (((Ent_008DC0 *) e)->z >> 8) - (*(Sc_008DC0 *) &gUnk_03005F60).y;
+        ((void (*)(u8 *, s32, s16, s16)) sub_08035080)(((Ent_008DC0 *) e)->spr, ((Ent_008DC0 *) e)->dir, x, y);
+    } else if (y < -48) {
+        x = (((Ent_008DC0 *) e)->x >> 8) - (*(Sc_008DC0 *) &gUnk_03005F60).x;
+        y = (((Ent_008DC0 *) e)->z >> 8) - (*(Sc_008DC0 *) &gUnk_03005F60).y;
+        ((void (*)(u8 *, s32, s16, s16)) sub_08035080)(((Ent_008DC0 *) e)->spr, ((Ent_008DC0 *) e)->dir, x, y);
+    } else {
+        sub_08034B2C(((Ent_008DC0 *) e)->spr, ((u8 *) ((Ent_008DC0 *) e)->spr)[19]);
+        sub_08035278(((Ent_008DC0 *) e)->spr, &((Ent_008DC0 *) e)->x, ((Ent_008DC0 *) e)->dir, 48);
+    }
+}
 
 void sub_08008E74(s32 arg0, s32 arg1)
 {

@@ -28,7 +28,7 @@ void sub_08039780(u8 *arg0)
 }
 
 typedef struct { u8 p0[4]; void *f4; u8 p8[0x24]; s32 flags; } St_039798;
-typedef struct Ent_039798 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039798 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039798;
+typedef struct Ent_s039798 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039798 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039798;
 typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_039798;
 typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_039798;
 typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039798 *map; u8 pC4[0x2E]; u8 fF2; u8 pF3[9]; u16 mFC, mFE; u8 p100[0x23]; u8 f123; u8 p124[0xC]; void *ents; Ent_039798 *pl; u8 p138[8]; Key_039798 k[4]; u8 p160[0x36]; u8 f196; } Game_039798;
@@ -113,7 +113,30 @@ void sub_08039854(u8 *arg0)
   M2C_FIELD(var_r1, s8 *, 0) = var_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803972C", sub_080398B4);
+static inline s32 F7_0398B4(u8 s) { s32 n = 2; if (s != 2) { n = 3; if (s != 3) { n = 4; if (s != 4) { n = 5; if (s != 5) n = 2; } } } return n; }
+
+static inline s32 F8_0398B4(s32 s) { s32 n = 2; if (s == 2) return n; n = 3; if (s == 3) return n; n = 4; if (s == 4) return n; n = 5; if (s == 5) return n; return 2; }
+
+void sub_080398B4(Ent_0398B4 *p)
+{
+    s32 n, s;
+    if ((*(Game_0398B4 *) &gUnk_03003670).f103 == 3) {
+        (*(Game_0398B4 *) &gUnk_03003670).f11D = 0;
+        s = (*(Game_0398B4 *) &gUnk_03003670).fD5;
+        switch (s) {
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            if ((*(Game_0398B4 *) &gUnk_03003670).fD2 == 0) n = 1; else n = F7_0398B4(s);
+e:
+            if (sub_080534FC((*(Game_0398B4 *) &gUnk_03003670).fCC, (*(Game_0398B4 *) &gUnk_03003670).fCD, n) <= 0)
+                sub_0804ED88(0x800007F7, 2);
+        }
+        p->f2++;
+    }
+}
 
 void sub_08039944(Ent_039944 *p)
 {
@@ -340,7 +363,7 @@ void sub_08039D0C(u8 *arg0)
 }
 
 typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; s32 f40, f44; } St_039D24;
-typedef struct Ent_039D24 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039D24 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039D24;
+typedef struct Ent_s039D24 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_039D24 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_039D24;
 typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_039D24;
 typedef struct { u8 p0[0x10]; s16 f10; volatile s16 f12; u8 p14[2]; u16 n; s32 f18; s32 off; } Map_039D24;
 typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_039D24 *map; u8 pC4[8]; s8 fCC, fCD; u8 pCE[4]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_039D24 *pl; u8 p138[8]; Key_039D24 k[3]; s32 f158; u8 p15C[0xC]; u8 f168, f169, p16A[2]; u32 f16C; u8 p170[0x26]; u8 f196; } Game_039D24;

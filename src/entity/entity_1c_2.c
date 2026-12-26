@@ -67,7 +67,42 @@ void Entity1C_State1(struct Entity *self, struct Entity1CData *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", Entity1C_State3);
+typedef struct { s32 x, y, z; } V3_01FF40;
+typedef struct St_s01FF40 { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_01FF40;
+typedef struct Ent_s01FF40 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s01FF40 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01FF40;
+typedef struct Pb_s01FF40 { s16 f0; u16 f2; s16 f4, f6; u8 f8, f9; } Pb_01FF40;
+
+void Entity1C_State3(void *e, void *p) {
+    V3_01FF40 v;
+    s32 x, z, dx, dz, i;
+    if ((((Pb_01FF40 *) p)->f2 & 0x20) == 0) {
+        x = (((Ent_01FF40 *) e)->x >> 8) & -32;
+        z = (((Ent_01FF40 *) e)->z >> 8) & -32;
+        switch (((Pb_01FF40 *) p)->f9) {
+        default:
+        case 0: dx = 0; dz = 32; break;
+        case 1: dx = -32; dz = 0; break;
+        case 2: dx = 0; dz = -32; break;
+        case 3: dx = 32; dz = 0; break;
+        }
+        ((Pb_01FF40 *) p)->f8 &= ~(1 << ((Pb_01FF40 *) p)->f9);
+        for (i = 0; i < 56; i += 32) {
+            x += dx;
+            z += dz;
+            if (sub_080067F0(x, z)) {
+                ((Pb_01FF40 *) p)->f8 |= 1 << ((Pb_01FF40 *) p)->f9;
+                break;
+            }
+        }
+        v.x = x << 8;
+        v.y = 0;
+        v.z = z << 8;
+        if (sub_0802451C((u8 *) e, (u8 *) &v)) ((Pb_01FF40 *) p)->f8 |= 1 << ((Pb_01FF40 *) p)->f9;
+        ((Pb_01FF40 *) p)->f9++;
+        if (((Pb_01FF40 *) p)->f9 > 3) ((Pb_01FF40 *) p)->f2 |= 0x20;
+    }
+    if (--((Pb_01FF40 *) p)->f0 <= 0 && (((Pb_01FF40 *) p)->f2 & 0x20)) ((Ent_01FF40 *) e)->f2 = 2;
+}
 
 void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
 {
@@ -203,4 +238,68 @@ void Entity1C_State8(struct Entity *self)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_1c_2", Entity1C_Update);
+typedef struct { s32 x, y, z; } V3_0202A8;
+typedef struct St_s0202A8 { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_0202A8;
+typedef struct Ent_s0202A8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0202A8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0202A8;
+typedef struct Pd_s0202A8 { s16 f0, f2; s32 f4; union { s32 f8; s8 b[4]; } u; s16 fC; } Pd_0202A8;
+
+void Entity1C_Update(void *e) {
+    V3_0202A8 v, w;
+    s32 d, vy, a;
+    void *t;
+    St_0202A8 *st;
+    Pd_0202A8 *p = (Pd_0202A8 *) &((Ent_0202A8 *) e)->f44;
+    if (p->f2 & 8) t = sub_08024218(e, 0, &d);
+    else t = sub_08024218(e, 1, &d);
+    if (t) {
+        if (sub_08024E94((u8 *) e) > 8) {
+            sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+            ((Ent_0202A8 *) e)->vx = ((Ent_0202A8 *) e)->vz = 0;
+            p->u.b[0] = 0;
+            p->u.b[1] = 0;
+        }
+        p->f2 |= 8;
+    } else {
+        p->f2 &= ~8;
+    }
+    gUnk_08250DB0[((Ent_0202A8 *) e)->f2](e, p);
+    if (((Ent_0202A8 *) e)->f0 == 0) return;
+    v.x = ((Ent_0202A8 *) e)->vx + ((Ent_0202A8 *) e)->ax;
+    v.y = 0;
+    v.z = ((Ent_0202A8 *) e)->vz + ((Ent_0202A8 *) e)->az;
+    w.x = 0;
+    w.y = 0;
+    w.z = 0;
+    d = sub_08053200((u8 *) &w, (u8 *) &v, (u8 *) &w);
+    if (sub_080511E0((s32) &((Ent_0202A8 *) e)->x, d) == 0) {
+        ((Ent_0202A8 *) e)->x += v.x;
+        ((Ent_0202A8 *) e)->y += v.y;
+        ((Ent_0202A8 *) e)->z += v.z;
+        p->f2 &= ~1;
+    } else {
+        p->f2 |= 1;
+    }
+    ((Ent_0202A8 *) e)->y += ((Ent_0202A8 *) e)->vy + ((Ent_0202A8 *) e)->ay;
+    a = (p->fC << 8) / gUnk_03003080 / 2;
+    ((Ent_0202A8 *) e)->vy -= 0x4000 / a / a;
+    if (((Ent_0202A8 *) e)->y < 0) {
+        ((Ent_0202A8 *) e)->y = 0;
+        ((Ent_0202A8 *) e)->vy = 0;
+    }
+    sub_08024DB8((s32) &((Ent_0202A8 *) e)->ax, 0x20);
+    if (((s32 (*)(u8 *, s16)) sub_080244D4)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
+    else p->f2 &= ~2;
+    if ((p->f2 & 0x8000) == 0) {
+        st = ((Ent_0202A8 *) e)->st;
+        if (st->f2C) st->f2C--;
+        if (st->f0 <= 0) {
+            st->f2C = 0;
+            p->f2 |= 0x8000;
+            ((Ent_0202A8 *) e)->f2 = 8;
+        }
+        if (((Ent_0202A8 *) e)->flags & 0x80000) {
+            p->f2 |= 0x8000;
+            sub_080009A0((u8 *) e);
+        }
+    }
+}

@@ -1,6 +1,35 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_03", sub_08022974);
+void sub_08022974(s32 arg0, struct E974_022974 *e, s32 arg2, s32 arg3, s32 arg4)
+{
+  struct P974_022974 *p = &e->f44;
+  u16 *s = e->f38;
+  if (((arg4 != 3) && (arg3 >= 0)) && (((arg2 == ((e->dir + 3) & 7)) || (arg2 == ((e->dir + 4) & 7))) || (arg2 == ((e->dir + 5) & 7))))
+  {
+    *s = p->f8;
+    do
+    {
+      p->f6 = 8;
+    }
+    while (0);
+    m4aSongNumStart(0xAB);
+  }
+  else
+  {
+    if (1)
+    {
+      p->f6 = 16;
+    }
+  }
+  if (sub_08024E94((u8 *) e) > 8)
+  {
+    sub_08024D98((s32) e, arg2, 2, 1);
+  }
+  else
+  {
+    p->f6 = 0;
+  }
+}
 
 s32 sub_080229E4(struct Entity *self, s32 arg1)
 {

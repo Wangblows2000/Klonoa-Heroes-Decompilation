@@ -586,7 +586,30 @@ void Entity3C_State18(struct Entity *self, struct Entity3CData *data)
   m4aSongNumStart(0xD0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_3c", sub_0801ECC4);
+typedef struct { s32 x, y, z; } V3_01ECC4;
+typedef struct Ent_s01ECC4 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; s16 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01ECC4;
+typedef struct P_s01ECC4 { s16 f0; u16 f2; s16 f4, f6; s8 f8, f9, fA, fB; s16 fC, fE; Ent_01ECC4 *f10, *f14, *f18, *f1C, *f20; } P_01ECC4;
+
+void sub_0801ECC4(void *e, void *p) {
+    V3_01ECC4 v;
+    Ent_01ECC4 *t;
+    s32 a, x, z;
+    if (((P_01ECC4 *) p)->fE) {
+        ((P_01ECC4 *) p)->fE--;
+        return;
+    }
+    t = sub_08006590((u8 *) e, 0x400);
+    if (t) {
+        x = ((Ent_01ECC4 *) e)->x - t->x;
+        z = ((Ent_01ECC4 *) e)->z - t->z;
+        a = ArcTan2(x << 8 >> 16, z << 8 >> 16) / 256;
+        a &= 0xFF;
+        v.x = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * ((P_01ECC4 *) p)->fC / 100;
+        v.y = 0;
+        v.z = (gUnk_0806A82C[a & 0xFF] >> 4) * ((P_01ECC4 *) p)->fC / 100;
+        sub_0803F6B0((u8 *) t, (u8 *) &v);
+    }
+}
 
 void Entity3C_State19(struct Entity *self, struct Entity3CData *data)
 {

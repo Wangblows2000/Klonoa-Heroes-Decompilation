@@ -485,4 +485,88 @@ void Entity7C_State10(struct Entity *a)
   d[2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_7c", Entity7C_Update);
+typedef struct { s32 x, y, z; } V3_0023A0;
+typedef struct St_s0023A0 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_0023A0;
+typedef struct Ent_s0023A0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0023A0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0023A0;
+typedef struct Gp_s0023A0 { u16 f0, f2; u8 f4; s8 f5, f6; u8 f7; s32 f8, fC, f10; u16 f14, f16; u8 p18[4]; s32 n; Ent_0023A0 *list[8]; } Gp_0023A0;
+
+void Entity7C_Update(void *e) {
+    V3_0023A0 v, w, u;
+    s32 d;
+    void *t;
+    Ent_0023A0 *o;
+    Gp_0023A0 *p = (Gp_0023A0 *) ((u8 *) &gUnk_020316C0);
+    if ((p->f2 & 0x8000) == 0) {
+        t = sub_08024218(e, ((p->f2 >> 2) & 1) == 0, &d);
+        if (t) {
+            sub_0804779C(t, d, 2, 1);
+            sub_08024D84((s32) e, (d + 4) & 7, 2, 1);
+            p->f2 |= 4;
+        } else {
+            p->f2 &= 0xFFFB;
+        }
+    }
+    gUnk_08250084[((Ent_0023A0 *) e)->f2]((u8 *) e, (u8 *) p);
+    if (((Ent_0023A0 *) e)->f0 == 0) return;
+    if (p->f2 & 0x10) {
+        o = p->list[p->n - 1];
+        ((Ent_0023A0 *) e)->vx = o->vx / 4;
+        ((Ent_0023A0 *) e)->vz = o->vz / 4;
+        sub_08007840(&((Ent_0023A0 *) e)->vx, 0x80, 2);
+    }
+    v.x = ((Ent_0023A0 *) e)->vx + ((Ent_0023A0 *) e)->ax;
+    v.y = ((Ent_0023A0 *) e)->vy + ((Ent_0023A0 *) e)->ay;
+    v.z = ((Ent_0023A0 *) e)->vz + ((Ent_0023A0 *) e)->az;
+    w.x = w.y = w.z = 0;
+    d = sub_08053200((u8 *) &w, (u8 *) &v, (u8 *) &w);
+    w.x = (w.x << 4) + ((Ent_0023A0 *) e)->x;
+    w.y = (w.y << 4) + ((Ent_0023A0 *) e)->y;
+    w.z = (w.z << 4) + ((Ent_0023A0 *) e)->z;
+    if (sub_080511E0((s32) &w, d) == 0) {
+        ((Ent_0023A0 *) e)->x += v.x;
+        ((Ent_0023A0 *) e)->z += v.z;
+    }
+    sub_08007840(&((Ent_0023A0 *) e)->ax, 0x800, 0x20);
+    sub_08001D40((u8 *) e);
+    if (p->f5) {
+        sub_08001D74((u8 *) e, p->f6);
+        p->f5 = 0;
+    }
+    if (p->f6 == 1) {
+        if (((Ent_0023A0 *) e)->vx == 0 && ((Ent_0023A0 *) e)->vz == 0) sub_08001D74((u8 *) e, 0);
+    } else if (p->f6 == 0) {
+        if (((Ent_0023A0 *) e)->vx != 0 || ((Ent_0023A0 *) e)->vz != 0) sub_08001D74((u8 *) e, 1);
+    }
+    if (p->f8 + 0x1000 < ((Ent_0023A0 *) e)->x || p->f8 - 0x1000 > ((Ent_0023A0 *) e)->x || p->f10 + 0x1000 < ((Ent_0023A0 *) e)->z || p->f10 - 0x1000 > ((Ent_0023A0 *) e)->z) {
+        u.x = ((Ent_0023A0 *) e)->x;
+        u.y = ((Ent_0023A0 *) e)->y;
+        u.z = ((Ent_0023A0 *) e)->z;
+        switch (d) {
+        case 0:
+            if (p->f16 & 1) u.x += 0x800;
+            else u.x -= 0x800;
+            break;
+        case 2:
+            if (p->f16 & 1) u.z += 0x800;
+            else u.z -= 0x800;
+            break;
+        case 4:
+            if (p->f16 & 1) u.x -= 0x800;
+            else u.x += 0x800;
+            break;
+        case 6:
+            if (p->f16 & 1) u.z -= 0x800;
+            else u.z += 0x800;
+            break;
+        }
+        sub_0800314C((u8 *) &u);
+        p->f8 = ((Ent_0023A0 *) e)->x;
+        p->f10 = ((Ent_0023A0 *) e)->z;
+        p->f16++;
+    }
+    if ((p->f2 & 0x8000) == 0 && ((Ent_0023A0 *) e)->st->f0 <= 0) {
+        p->f2 |= 0x8000;
+        ((Ent_0023A0 *) e)->f2 = 8;
+        sub_08024060();
+    }
+}

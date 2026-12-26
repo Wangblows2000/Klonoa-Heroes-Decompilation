@@ -1,6 +1,34 @@
 #include "global.h"
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_88", sub_080040E8);
+typedef struct St_s0040E8 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_0040E8;
+typedef struct Ent_s0040E8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0040E8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0040E8;
+
+void sub_080040E8(void *e, s32 spr) {
+    u16 m[4];
+    if (((Ent_0040E8 *) e)->f2) {
+        Ent_0040E8 *o = (Ent_0040E8 *) ((Ent_0040E8 *) e)->f44;
+        Ent_0040E8 *t = (Ent_0040E8 *) ((Ent_0040E8 *) e)->f48;
+        s32 a = ((Ent_0040E8 *) e)->f50;
+        if (a == -1) {
+            if (t) {
+                s32 y, x;
+                y = (o->z - o->y) - (t->z - t->y);
+                x = o->x - t->x;
+                a = ArcTan2(x << 8 >> 16, y << 8 >> 16) >> 8;
+            } else {
+                s32 y, x;
+                y = (o->z - o->y) - (((Ent_0040E8 *) e)->z - ((Ent_0040E8 *) e)->y);
+                x = o->x - ((Ent_0040E8 *) e)->x;
+                a = ArcTan2(x << 8 >> 16, y << 8 >> 16) >> 8;
+            }
+        }
+        a -= 0x40;
+        a &= 0xFF;
+        ((void (*)(s32, u16 *)) sub_08006BDC)(a, m);
+        sub_08034868(spr, ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) sub_08052C70)(m[0], m[1], m[2], m[3]), 0);
+        sub_080357C8((void *) spr, &((Ent_0040E8 *) e)->x, 0);
+    }
+}
 
 s32 sub_08004180(u8 *arg0, u8 *arg1, u8 arg2)
 {
@@ -28,7 +56,65 @@ s32 sub_08004180(u8 *arg0, u8 *arg1, u8 arg2)
   return (s32) arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_88", sub_080041B8);
+typedef struct { s32 x, y, z; } V3_0041B8;
+typedef struct St_s0041B8 { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_0041B8;
+typedef struct Ent_s0041B8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0041B8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0041B8;
+typedef struct Gs_s0041B8 { u8 p0[7]; u8 f7; u8 p8[0x18]; Ent_0041B8 *f20; u8 p24[0x1C]; Ent_0041B8 *f40, *f44; s32 f48; } Gs_0041B8;
+
+void sub_080041B8(void *e) {
+    V3_0041B8 v, w;
+    Ent_0041B8 *o, *t, *c;
+    if (((Ent_0041B8 *) e)->f2 == 0) return;
+    o = (Ent_0041B8 *) ((Ent_0041B8 *) e)->f44;
+    t = (Ent_0041B8 *) ((Ent_0041B8 *) e)->f48;
+    if (t == 0 && ((Ent_0041B8 *) e)->f4C < 0) {
+        ((Ent_0041B8 *) e)->f2 = 0;
+        return;
+    }
+    v.x = o->x - ((Ent_0041B8 *) e)->x;
+    v.y = o->y - ((Ent_0041B8 *) e)->y;
+    v.z = o->z - ((Ent_0041B8 *) e)->z;
+    if (v.y > 0x100) ((Ent_0041B8 *) e)->y = o->y - 0x100;
+    else if (v.y < -0x100) ((Ent_0041B8 *) e)->y = o->y + 0x100;
+    if (sub_080077F4((s32 *) &v, 0x700) > 0x700) {
+        ((Ent_0041B8 *) e)->x = o->x - v.x;
+        ((Ent_0041B8 *) e)->z = o->z - v.z;
+        ((Ent_0041B8 *) e)->f50 = -1;
+    }
+    if (t) return;
+    c = ((Gs_0041B8 *) ((u8 *) &gUnk_020316C0))->f20;
+    if (((Gs_0041B8 *) ((u8 *) &gUnk_020316C0))->f7 & 4) w.x = c->x - 0xE00;
+    else w.x = c->x + 0xE00;
+    w.y = c->y + 0x1200;
+    w.z = c->z;
+    v.x = w.x - ((Ent_0041B8 *) e)->x;
+    v.y = w.y - ((Ent_0041B8 *) e)->y;
+    v.z = w.z - ((Ent_0041B8 *) e)->z;
+    if (v.y > 0x100) ((Ent_0041B8 *) e)->y = w.y - 0x100;
+    else if (v.y < -0x100) ((Ent_0041B8 *) e)->y = w.y + 0x100;
+    if (sub_080077F4((s32 *) &v, 0x380) > 0x380) {
+        ((Ent_0041B8 *) e)->x = w.x - v.x;
+        ((Ent_0041B8 *) e)->z = w.z - v.z;
+    }
+    for (o = (Ent_0041B8 *) ((Ent_0041B8 *) e)->f44;; o = (Ent_0041B8 *) o->f44) {
+        t = (Ent_0041B8 *) o->f48;
+        v.x = t->x - o->x;
+        v.y = t->y - o->y;
+        v.z = t->z - o->z;
+        if (v.y > 0x100) o->y = t->y - 0x100;
+        else if (v.y < -0x100) o->y = t->y + 0x100;
+        if (sub_080077F4((s32 *) &v, 0x700) > 0x700) {
+            o->x = t->x - v.x;
+            o->z = t->z - v.z;
+        }
+        if (o == ((Gs_0041B8 *) ((u8 *) &gUnk_020316C0))->f40 || o == ((Gs_0041B8 *) ((u8 *) &gUnk_020316C0))->f44) break;
+    }
+    if (((Gs_0041B8 *) ((u8 *) &gUnk_020316C0))->f48 & 1) {
+        o = (Ent_0041B8 *) ((Ent_0041B8 *) e)->f44;
+        o->f48 = 0;
+        ((Ent_0041B8 *) e)->f4C = -1;
+    }
+}
 
 void *sub_0800436C(u8 *arg0, s32 arg1)
 {

@@ -150,7 +150,93 @@ void sub_080376A0(s8 *arg0, s8 arg1, s8 arg2)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_080376DC);
+void sub_080376DC(Ent_0376DC *e, s32 b, u8 d)
+{
+    s32 k = e->f48;
+    S_0376DC *s = &((S_0376DC *) &gUnk_03003090)[k];
+    s32 v0, v1, v2, v3;
+    switch (e->f4C) {
+    case 0:
+        {s8 w = d; s->f8 = w + s->f8; if (w != 0) {
+            s->f9 = s->f8;
+            s->f0 = 0;
+            s->f1 = 0;
+            s->f2 = 0;
+            s->f3 = 0;
+        } }
+        if (s->f8 <= 0)
+            { s->f8 = 1; s->f9 = 1; }
+        else if (s->f8 > 100)
+            { s->f8 = 100; s->f9 = 100; }
+        break;
+    case 2: sub_08037650(&s->f0, &s->f9, s->f4, (s8)d); break;
+    case 3: sub_08037650(&s->f1, &s->f9, s->f5, (s8)d); break;
+    case 4: sub_08037650(&s->f2, &s->f9, s->f6, (s8)d); break;
+    case 5: sub_08037650(&s->f3, &s->f9, s->f7, (s8)d); break;
+    case 6: sub_080376A0(&s->f4, 15, (s8)d); break;
+    case 7: sub_080376A0(&s->f5, 15, (s8)d); break;
+    case 8: sub_080376A0(&s->f6, 15, (s8)d); break;
+    case 9: sub_080376A0(&s->f7, 15, (s8)d); break;
+    case 10: sub_080376A0(&s->f10, 17, (s8)d); break;
+    }
+    sub_0804EA00(gUnk_0806914C, 35, gUnk_082516D0[0] + e->f4C * 10);
+    sub_0804EA00(gUnk_08069150, 50, gUnk_082516D0[0]);
+    sub_0804EA10(s->f8, 140, gUnk_082516D0[0]);
+    sub_0804EA00(gUnk_08069154, 50, gUnk_082516D0[0] + 10);
+    sub_0804EA10(s->f9, 140, gUnk_082516D0[0] + 10);
+    sub_0804EA00(gUnk_08069158, 50, gUnk_082516D0[0] + 20);
+    sub_0804EA10(s->f0, 140, gUnk_082516D0[0] + 20);
+    sub_0804EA00(gUnk_0806915C, 50, gUnk_082516D0[0] + 30);
+    sub_0804EA10(s->f1, 140, gUnk_082516D0[0] + 30);
+    sub_0804EA00(gUnk_08069164, 50, gUnk_082516D0[0] + 40);
+    sub_0804EA10(s->f2, 140, gUnk_082516D0[0] + 40);
+    sub_0804EA00(gUnk_08069168, 50, gUnk_082516D0[0] + 50);
+    sub_0804EA10(s->f3, 140, gUnk_082516D0[0] + 50);
+    sub_0804EA00(gUnk_0806916C, 50, gUnk_082516D0[0] + 60);
+    sub_0804EA10(s->f4, 140, gUnk_082516D0[0] + 60);
+    sub_0804EA00(gUnk_08069174, 50, gUnk_082516D0[0] + 70);
+    sub_0804EA10(s->f5, 140, gUnk_082516D0[0] + 70);
+    sub_0804EA00(gUnk_08069180, 50, gUnk_082516D0[0] + 80);
+    sub_0804EA10(s->f6, 140, gUnk_082516D0[0] + 80);
+    sub_0804EA00(gUnk_08069188, 50, gUnk_082516D0[0] + 90);
+    sub_0804EA10(s->f7, 140, gUnk_082516D0[0] + 90);
+    sub_0804EA00(gUnk_08069190, 50, gUnk_082516D0[0] + 100);
+    if (k == 0) {
+        u8 t[18][16];
+        memcpy(t, gUnk_0806919B, 288);
+        sub_0804EA00(t[s->f10], 140, gUnk_082516D0[0] + 100);
+    } else if (k == 1) {
+        u8 t[16][16];
+        memcpy(t, gUnk_080692BB, 256);
+        sub_0804EA00(t[s->f10], 140, gUnk_082516D0[0] + 100);
+    } else if (k == 2) {
+        u8 t[16][16];
+        memcpy(t, gUnk_080693BB, 256);
+        sub_0804EA00(t[s->f10], 140, gUnk_082516D0[0] + 100);
+    } else {
+        sub_0804EA10(s->f10, 140, gUnk_082516D0[0] + 100);
+    }
+    if (s->f0 != s->f4)
+        v0 = sub_0803FE5C(s->f0, k, 0, 0);
+    else
+        v0 = sub_0803FE5C(s->f0, k, 0, 1);
+    if (s->f1 != s->f5)
+        v1 = sub_0803FE5C(s->f1, k, 1, 0);
+    else
+        v1 = sub_0803FE5C(s->f1, k, 1, 1);
+    if (s->f2 != s->f6)
+        v2 = sub_0803FE5C(s->f2, k, 2, 0);
+    else
+        v2 = sub_0803FE5C(s->f2, k, 2, 1);
+    if (s->f3 != s->f7)
+        v3 = sub_0803FE5C(s->f3, k, 3, 0);
+    else
+        v3 = sub_0803FE5C(s->f3, k, 3, 1);
+    sub_0804EA10(v0, 170, gUnk_082516D0[0] + 20);
+    sub_0804EA10(v1, 170, gUnk_082516D0[0] + 30);
+    sub_0804EA10(v2, 170, gUnk_082516D0[0] + 40);
+    sub_0804EA10(v3, 170, gUnk_082516D0[0] + 50);
+}
 
 void sub_08037AD0(void)
 {
@@ -349,7 +435,77 @@ void sub_08037E74(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080373F0", sub_08037E78);
+typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; u8 f3E; s32 f40, f44; } St_037E78;
+typedef struct Ent_s037E78 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_037E78 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_037E78;
+typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_037E78;
+typedef struct { u8 p0[0x10]; s16 f10; volatile s16 f12; u8 p14[2]; u16 n; s32 f18; s32 off; } Map_037E78;
+typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_037E78 *map; u8 pC4[4]; void *fC8; s8 fCC, fCD, fCE, fCF; u8 pD0[2]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_037E78 *pl; u8 p138[8]; Key_037E78 k[3]; s32 f158; u8 p15C[0xC]; u8 f168, f169, p16A[2]; u32 f16C; u8 p170[0x26]; u8 f196, f197; void *f198; } Game_037E78;
+typedef struct { s32 x, y, z; } V3_037E78;
+
+void sub_08037E78(void *p, u32 k)
+{
+    V3_037E78 v, u;
+    s32 a[8];
+    s32 i, e, g, st;
+    if ((s8)(*(Game_037E78 *) &gUnk_03003670).f104 == 2)
+        return;
+    { s32 j; for (j = 0; j < 8; j++) a[j] = 255; } 
+    switch (k) {
+    default:
+    case 0:
+        a[0] = 0;
+        a[1] = 4;
+        a[2] = 12;
+        e = 1;
+        break;
+    case 1:
+        a[0] = 1;
+        a[1] = 9;
+        a[2] = 12;
+        e = 0;
+        break;
+    case 2:
+        a[0] = 3;
+        a[1] = 7;
+        a[2] = 8;
+        e = 1;
+        break;
+    case 3:
+        a[0] = 10;
+        a[1] = 4;
+        a[2] = 12;
+        e = 0;
+        break;
+    case 4:
+        a[0] = 4;
+        a[1] = 5;
+        a[2] = 2;
+        a[3] = 6;
+        e = 0;
+        break;
+    case 5:
+        a[0] = 1;
+        a[1] = 12;
+        a[2] = 11;
+        e = 1;
+        break;
+    }
+    g = (sub_08054DF8() & 127) + 64;
+    if (g > 32 && g < 128)
+        st = -16;
+    else
+        st = 16;
+    for (i = 0; i < 8 && a[i] != 255; i++) {
+        v.x = gUnk_0806A82C[(g & 0xFF) + 64] * 5 >> 4;
+        v.y = 640;
+        v.z = gUnk_0806A82C[g & 0xFF] * 5 >> 4;
+        u.x = -(v.x / 16);
+        u.y = -40;
+        u.z = -(v.z / 16);
+        sub_08038008(p, &v, &u, a[i], e, 30, 0, i);
+        g += st;
+    }
+}
 
 void sub_08037FF0(u8 *arg0)
 {
@@ -485,7 +641,7 @@ void sub_08038220(s32 arg0)
 }
 
 typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_03823C;
-typedef struct Ent_03823C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03823C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03823C;
+typedef struct Ent_s03823C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_03823C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_03823C;
 typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_03823C;
 typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_03823C;
 typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_03823C *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_03823C *pl; u8 p138[8]; Key_03823C k[3]; s32 f158; u8 p15C[0x3A]; u8 f196; } Game_03823C;

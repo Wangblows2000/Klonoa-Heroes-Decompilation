@@ -16,7 +16,30 @@ void *sub_0801CD28(s32 arg0, s32 arg1)
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_83", sub_0801CD78);
+typedef struct { s32 x, y, z; } V3_01CD78;
+typedef struct Ent_s01CD78 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; s16 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01CD78;
+
+void sub_0801CD78(s32 arg0, void *e, s32 dir) {
+    V3_01CD78 v;
+    s32 d;
+    u16 *o = (u16 *) ((Ent_01CD78 *) e)->f48;
+    if (*o == 0x7603) {
+        d = sub_08053200((u8 *) &((Ent_01CD78 *) e)->x, (u8 *) (o + 2), (u8 *) &v);
+        if (dir == d || dir == ((d + 1) & 7) || dir == ((d - 1) & 7)) {
+            d = sub_08006C50((u8 *) &((Ent_01CD78 *) e)->x, (u8 *) (o + 2));
+            ((Ent_01CD78 *) e)->vx = (gUnk_0806A82C[(d + 0x40) & 0xFF] >> 4) * 4;
+            ((Ent_01CD78 *) e)->vy = 0x180;
+            ((Ent_01CD78 *) e)->vz = (gUnk_0806A82C[d & 0xFF] >> 4) * 4;
+            ((Ent_01CD78 *) e)->f4C |= 0x10000;
+            sub_080345F0(((Ent_01CD78 *) e)->spr);
+            return;
+        }
+    }
+    ((Ent_01CD78 *) e)->f4C |= 0x10000;
+    sub_08027B50(dir, &((Ent_01CD78 *) e)->vx, 4, 1);
+    ((Ent_01CD78 *) e)->vy = 0x180;
+    sub_080345F0(((Ent_01CD78 *) e)->spr);
+}
 
 void *sub_0801CE2C(u8 *arg0, struct Entity *arg1)
 {
@@ -142,4 +165,88 @@ s32 sub_0801CFC4(u8 *arg0, u8 *arg1)
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_83", Entity83_Update);
+typedef struct { s32 x, y, z; } V3_01D028;
+typedef struct St_s01D028 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_01D028;
+typedef struct Ent_s01D028 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s01D028 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_01D028;
+
+void Entity83_Update(void *e) {
+    V3_01D028 v, u, w;
+    s32 d, r, n;
+    void *t;
+    Ent_01D028 *o = (Ent_01D028 *) ((Ent_01D028 *) e)->f48;
+    if (*(u16 *) o != 0x7603) {
+        Entity83_State5((u8 *) e);
+        return;
+    }
+    t = sub_08024218(e, (((u32) ((Ent_01D028 *) e)->f4C >> 3) & 1) == 0, &d);
+    if (t) {
+        sub_0804779C(t, d, 2, 1);
+        sub_08024D84((s32) e, (d + 4) & 7, 1, 1);
+        ((Ent_01D028 *) e)->f50 = 16;
+        ((Ent_01D028 *) e)->f4C |= 8;
+    } else {
+        ((Ent_01D028 *) e)->f4C &= ~8;
+    }
+    gUnk_08250CA4[((Ent_01D028 *) e)->f2]((u8 *) e);
+    if (((Ent_01D028 *) e)->f0 == 0) return;
+    w.x = ((Ent_01D028 *) e)->vx + ((Ent_01D028 *) e)->ax;
+    w.z = ((Ent_01D028 *) e)->vz + ((Ent_01D028 *) e)->az;
+    d = sub_08007A34((u8 *) &w);
+    sub_08027B50(d, &v, 16, 1);
+    v.x += ((Ent_01D028 *) e)->x + w.x;
+    v.z += ((Ent_01D028 *) e)->z + w.z;
+    r = sub_08006E9C(v.x, v.z);
+    if (r == 0) {
+        ((Ent_01D028 *) e)->x += w.x;
+        ((Ent_01D028 *) e)->z += w.z;
+        ((Ent_01D028 *) e)->f4C &= ~1;
+    } else {
+        ((Ent_01D028 *) e)->f4C |= 1;
+        if (((Ent_01D028 *) e)->f4C & 0x10000) {
+            v.x >>= 8;
+            v.z >>= 8;
+            d = ((u8 (*)(s32, s32, u32)) sub_08006ACC)((s32) &v, d, r);
+            n = Sqrt(((Ent_01D028 *) e)->vx * ((Ent_01D028 *) e)->vx + ((Ent_01D028 *) e)->vz * ((Ent_01D028 *) e)->vz);
+            sub_08027B50(d, &u, n, 0x100);
+            ((Ent_01D028 *) e)->vx = u.x;
+            ((Ent_01D028 *) e)->vz = u.z;
+            sub_08024B10((u8 *) e, 0x100);
+        }
+    }
+    ((Ent_01D028 *) e)->y += ((Ent_01D028 *) e)->vy;
+    ((Ent_01D028 *) e)->vy -= 0x10;
+    if (((Ent_01D028 *) e)->y <= 0) {
+        ((Ent_01D028 *) e)->y = 0;
+        if (((Ent_01D028 *) e)->f4C & 0x10000) ((Ent_01D028 *) e)->vy = -(((Ent_01D028 *) e)->vy / 2);
+        else ((Ent_01D028 *) e)->vy = -(((Ent_01D028 *) e)->vy / 8);
+        ((Ent_01D028 *) e)->vx >>= 1;
+        ((Ent_01D028 *) e)->vz >>= 1;
+        if (((Ent_01D028 *) e)->vy <= 31) {
+            ((Ent_01D028 *) e)->vx = ((Ent_01D028 *) e)->vy = ((Ent_01D028 *) e)->vz = 0;
+            ((Ent_01D028 *) e)->f4C &= 0xFFFEFFFF;
+            sub_080345E4(((Ent_01D028 *) e)->spr);
+        } else {
+            sub_08024B10((u8 *) e, 0xFF);
+        }
+    }
+    if (((Ent_01D028 *) e)->f50 > 0) {
+        if (((Ent_01D028 *) e)->f50 <= 15) {
+            ((Ent_01D028 *) e)->ax -= ((Ent_01D028 *) e)->ax >> 4;
+            ((Ent_01D028 *) e)->ay -= ((Ent_01D028 *) e)->ay >> 4;
+            ((Ent_01D028 *) e)->az -= ((Ent_01D028 *) e)->az >> 4;
+        }
+        ((Ent_01D028 *) e)->f50--;
+    } else {
+        ((Ent_01D028 *) e)->ax = 0;
+        ((Ent_01D028 *) e)->ay = 0;
+        ((Ent_01D028 *) e)->az = 0;
+    }
+    if ((((Ent_01D028 *) e)->f4C & 0x10000) && sub_0801CFC4((u8 *) e, (u8 *) o)) {
+        sub_08007B04((u8 *) &((Ent_01D028 *) e)->x, 0x100);
+        ((Ent_01D028 *) e)->f2 = 5;
+    }
+    if (((Ent_01D028 *) e)->f2 > 2 && ((Ent_01D028 *) e)->f44 <= 59) {
+        if (((Ent_01D028 *) e)->f44 & 2) ((Ent_01D028 *) e)->cb = sub_08024A98;
+        else ((Ent_01D028 *) e)->cb = 0;
+    }
+}

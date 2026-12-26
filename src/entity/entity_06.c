@@ -66,7 +66,27 @@ void sub_08013CCC(u8 *arg0)
   M2C_FIELD(arg0, s32 *, 0x88) = 0xC8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_06", sub_08013D58);
+extern const s16 gUnk_0806A82C_013D58[] __asm__("gUnk_0806A82C");
+
+void sub_08013D58(u8 *arg0, s32 *arg1)
+{
+  s32 pos[3];
+  sub_08034B2C(M2C_FIELD(arg0, u8 **, 0), 0x3E);
+  pos[0] = M2C_FIELD(arg0, s32 *, 0x20) + arg1[0];
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x24) + arg1[1];
+  pos[2] = M2C_FIELD(arg0, s32 *, 0x28) + arg1[2];
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 0), pos, 0);
+  pos[0] = (M2C_FIELD(arg0, s32 *, 0x2C) + arg1[0]) + (((gUnk_0806A82C_013D58[(M2C_FIELD(arg0, s32 *, 0x84) + 0x40) & 0xFF] >> 4) * (gUnk_0806A82C_013D58[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4)) >> 6);
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x30) + arg1[1];
+  pos[2] = (M2C_FIELD(arg0, s32 *, 0x34) + arg1[2]) + (((gUnk_0806A82C_013D58[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gUnk_0806A82C_013D58[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4)) >> 6);
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 4), pos, 0);
+  pos[0] = (M2C_FIELD(arg0, s32 *, 0x38) + arg1[0]) + (((gUnk_0806A82C_013D58[(M2C_FIELD(arg0, s32 *, 0x84) + 0x40) & 0xFF] >> 4) * (gUnk_0806A82C_013D58[(M2C_FIELD(arg0, s32 *, 0x88) + 0x40) & 0xFF] >> 4)) >> 6);
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x3C) + arg1[1];
+  pos[2] = (M2C_FIELD(arg0, s32 *, 0x40) + arg1[2]) + (((gUnk_0806A82C_013D58[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gUnk_0806A82C_013D58[(M2C_FIELD(arg0, s32 *, 0x88) + 0x40) & 0xFF] >> 4)) >> 6);
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 8), pos, 0);
+  M2C_FIELD(arg0, s32 *, 0x84) += 1;
+  M2C_FIELD(arg0, s32 *, 0x88) += 2;
+}
 
 void sub_08013E88(u8 *arg0)
 {
@@ -103,7 +123,36 @@ void sub_08013E88(u8 *arg0)
   M2C_FIELD(arg0, s32 *, 0x88) = 0xC8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_06", sub_08013F70);
+typedef struct { u8 *p[8]; struct { s32 x, y, z; } v[8]; } S13F70_013F70;
+extern const s16 gUnk_0806A82C_013F70[] __asm__("gUnk_0806A82C");
+
+void sub_08013F70(u8 *arg0, s32 *arg1) {
+  s32 pos[3];
+  s32 i;
+  sub_08034B2C(M2C_FIELD(arg0, u8 **, 0), 0x3E);
+  pos[0] = M2C_FIELD(arg0, s32 *, 0x20) + arg1[0];
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x24) + arg1[1];
+  pos[2] = M2C_FIELD(arg0, s32 *, 0x28) + arg1[2];
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 0), pos, 0);
+  pos[0] = M2C_FIELD(arg0, s32 *, 0x2C) + arg1[0] + ((gUnk_0806A82C_013F70[(M2C_FIELD(arg0, s32 *, 0x84) + 0x40) & 0xFF] >> 4) * (gUnk_0806A82C_013F70[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4) >> 6);
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x30) + arg1[1];
+  pos[2] = M2C_FIELD(arg0, s32 *, 0x34) + arg1[2] + ((gUnk_0806A82C_013F70[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gUnk_0806A82C_013F70[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4) >> 6);
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 4), pos, 0);
+  pos[0] = M2C_FIELD(arg0, s32 *, 0x38) + arg1[0] + ((gUnk_0806A82C_013F70[(M2C_FIELD(arg0, s32 *, 0x84) + 0x40) & 0xFF] >> 4) * (gUnk_0806A82C_013F70[(M2C_FIELD(arg0, s32 *, 0x88) + 0x40) & 0xFF] >> 4) >> 6);
+  pos[1] = M2C_FIELD(arg0, s32 *, 0x3C) + arg1[1];
+  pos[2] = M2C_FIELD(arg0, s32 *, 0x40) + arg1[2] + ((gUnk_0806A82C_013F70[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gUnk_0806A82C_013F70[(M2C_FIELD(arg0, s32 *, 0x88) + 0x40) & 0xFF] >> 4) >> 6);
+  sub_080350BC(M2C_FIELD(arg0, u8 **, 8), pos, 0);
+  M2C_FIELD(arg0, s32 *, 0x84) += 1;
+  M2C_FIELD(arg0, s32 *, 0x88) += 2;
+  sub_08034B2C(M2C_FIELD(arg0, u8 **, 0xC), 0x59);
+  for (i = 3; i < 4; i++)
+  {
+    pos[0] = ((S13F70_013F70 *) arg0)->v[i].x + arg1[0];
+    pos[1] = ((S13F70_013F70 *) arg0)->v[i].y + arg1[1];
+    pos[2] = ((S13F70_013F70 *) arg0)->v[i].z + arg1[2];
+    sub_080350BC(((S13F70_013F70 *) arg0)->p[i], pos, 0);
+  }
+}
 
 void sub_080140F4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
 {

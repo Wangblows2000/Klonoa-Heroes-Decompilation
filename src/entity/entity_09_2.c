@@ -103,4 +103,61 @@ void Entity09_State19(struct Entity *self, struct Entity09Data *data)
   sub_08052FE0(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_09_2", Entity09_Update);
+typedef struct { s32 x, y, z; } V3_00059C;
+typedef struct St_s00059C { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_00059C;
+typedef struct Ent_s00059C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s00059C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_00059C;
+typedef struct Pb_s00059C { s16 f0; u16 f2; s16 f4, f6; u8 f8, f9; } Pb_00059C;
+typedef struct Sw_s00059C { u8 p[0x20]; s16 *f20; } Sw_00059C;
+
+void Entity09_Update(void *e) {
+    V3_00059C v, w;
+    s32 d;
+    void *t;
+    St_00059C *st;
+    s16 *q;
+    u16 k;
+    Pb_00059C *p = (Pb_00059C *) &((Ent_00059C *) e)->f44;
+    t = sub_08024218(e, 0, &d);
+    if (t) {
+        sub_0804779C(t, d, 1, 2);
+        sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+    }
+    gUnk_0824FF84[((Ent_00059C *) e)->f2]((u8 *) e, (u8 *) p);
+    if (((Ent_00059C *) e)->f0 == 0) return;
+    v.x = ((Ent_00059C *) e)->vx + ((Ent_00059C *) e)->ax;
+    v.y = ((Ent_00059C *) e)->vy + ((Ent_00059C *) e)->ay;
+    v.z = ((Ent_00059C *) e)->vz + ((Ent_00059C *) e)->az;
+    w.x = 0;
+    w.y = 0;
+    w.z = 0;
+    d = sub_08053200((u8 *) &w, (u8 *) &v, (u8 *) &w);
+    if (sub_080511E0((s32) &((Ent_00059C *) e)->x, d) == 0) {
+        ((Ent_00059C *) e)->x += v.x;
+        ((Ent_00059C *) e)->y += v.y;
+        ((Ent_00059C *) e)->z += v.z;
+        p->f2 &= 0xFFFE;
+    } else {
+        p->f2 |= 1;
+    }
+    sub_08024DB8((s32) &((Ent_00059C *) e)->ax, 0x20);
+    if (((s32 (*)(u8 *, u16)) sub_080244D4)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
+    else p->f2 &= 0xFFFD;
+    k = p->f2 & 0x8000;
+    if (k == 0) {
+        st = ((Ent_00059C *) e)->st;
+        if (st->f2C) st->f2C--;
+        if (st->f0 <= 0) {
+            q = ((Sw_00059C *) ((Ent_00059C *) e)->st)->f20;
+            if (((Ent_00059C *) e)->f1 == 10) q[0] = 9;
+            else q[0] = 1;
+            q[15] = k;
+            st->f2C = 0;
+            p->f2 |= 0x8000;
+            ((Ent_00059C *) e)->f2 = 16;
+        }
+        if ((((Ent_00059C *) e)->flags & 0x80000) && (p->f2 & 0x8000) == 0) {
+            sub_080009A0((u8 *) e);
+            p->f2 |= 0x8000;
+        }
+    }
+}

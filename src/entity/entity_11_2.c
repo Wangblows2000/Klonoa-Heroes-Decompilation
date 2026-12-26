@@ -366,4 +366,92 @@ void Entity11_State13(struct Entity *self, struct Entity11Data *data)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_11_2", Entity11_Update);
+typedef struct { s32 x, y, z; } V3_0084E0;
+typedef struct St_s0084E0 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_0084E0;
+typedef struct Ent_s0084E0 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0084E0 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0084E0;
+typedef struct Pf2_s0084E0 { s16 f0; u16 f2; s32 f4; s16 f8; s16 fA; Ent_0084E0 *fC; } Pf2_0084E0;
+
+void Entity11_Update(void *e) {
+    V3_0084E0 v, w;
+    s32 d;
+    void *t;
+    St_0084E0 *st;
+    Pf2_0084E0 *p = (Pf2_0084E0 *) &((Ent_0084E0 *) e)->f44;
+    gUnk_0825024C[((Ent_0084E0 *) e)->f2]((u8 *) e, (u8 *) p);
+    if (((Ent_0084E0 *) e)->f0 == 0) return;
+    st = ((Ent_0084E0 *) e)->st;
+    if ((p->f2 & 0x8020) == 0) {
+        t = sub_08024218(e, 0, &d);
+        if (t) {
+            if ((p->f2 & 0x10) == 0) {
+                sub_0804779C(t, d, 1, 2);
+                if (sub_08024E94((u8 *) e) > 8) sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+            } else if ((p->f2 & 8) == 0) {
+                if (sub_080245E8(sub_080245B4((s32) t), 0) == 0) {
+                    sub_08024608(sub_080245B4((s32) t), 0, 1);
+                    ((Ent_0084E0 *) e)->f2 = 10;
+                    p->fC = t;
+                    m4aSongNumStart(0xB5);
+                }
+            }
+        }
+    }
+    v.x = ((Ent_0084E0 *) e)->vx + ((Ent_0084E0 *) e)->ax;
+    v.y = ((Ent_0084E0 *) e)->vy + ((Ent_0084E0 *) e)->ay;
+    v.z = ((Ent_0084E0 *) e)->vz + ((Ent_0084E0 *) e)->az;
+    d = sub_08007A34((u8 *) &v);
+    sub_08027B50(d, &w, 16, 1);
+    w.x += ((Ent_0084E0 *) e)->x;
+    w.y += ((Ent_0084E0 *) e)->y;
+    w.z += ((Ent_0084E0 *) e)->z;
+    if (sub_08006AF8((u8 *) &w, d) == 0) {
+        if (p->f2 & 0x20) {
+            if (sub_080511E0((s32) &w, d) == 0) {
+                ((Ent_0084E0 *) e)->x += v.x;
+                ((Ent_0084E0 *) e)->z += v.z;
+                p->f2 &= 0xFFFE;
+            } else {
+                p->f2 |= 1;
+            }
+        } else {
+            if (sub_08006ED4(w.x, w.z) <= 1) {
+                ((Ent_0084E0 *) e)->x += v.x;
+                ((Ent_0084E0 *) e)->z += v.z;
+                p->f2 &= 0xFFFE;
+            } else {
+                p->f2 |= 1;
+            }
+        }
+    } else {
+        p->f2 |= 1;
+    }
+    ((Ent_0084E0 *) e)->y += v.y;
+    if (((Ent_0084E0 *) e)->y <= 0x7FF) ((Ent_0084E0 *) e)->y = 0x800;
+    if (((Ent_0084E0 *) e)->y > 0x2000) ((Ent_0084E0 *) e)->y = 0x2000;
+    sub_08024DB8((s32) &((Ent_0084E0 *) e)->ax, 0x20);
+    if (((s32 (*)(u8 *, u16)) sub_080244D4)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
+    else p->f2 &= 0xFFFD;
+    if (p->f2 & 8) {
+        if (p->fA > 0) p->fA--;
+        else p->f2 &= 0xFFF7;
+    } else {
+        if (sub_08007C84((u8 *) e, (u8 *) p)) p->f2 |= 4;
+        else p->f2 &= 0xFFFB;
+    }
+    if ((p->f2 & 0x8000) == 0) {
+        if (st->f2C) st->f2C--;
+        if (st->f0 <= 0) {
+            st->f2C = 0;
+            ((Ent_0084E0 *) e)->f2 = 13;
+            p->f2 |= 0x8000;
+        }
+        if (((Ent_0084E0 *) e)->flags & 0x80000) {
+            if (p->f2 & 0x20) {
+                t = p->fC;
+                sub_08024608(sub_080245B4((s32) t), 0, 0);
+            }
+            sub_080009A0((u8 *) e);
+            p->f2 |= 0x8000;
+        }
+    }
+}

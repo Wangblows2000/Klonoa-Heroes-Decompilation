@@ -739,6 +739,8 @@ void Entity3F_State3_Sub9(struct Entity *self, struct Entity3FData *data)
   m4aSongNumStart(0xDC);
 }
 
+extern const s16 gUnk_0806A82C_0100A0[] __asm__("gUnk_0806A82C");
+
 void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
 {
   s32 pos[3];
@@ -761,8 +763,8 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
     {
       for (a = 0; a < 0x100; a += 0x20)
       {
-        vel[0] = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 2;
-        vel[2] = (gUnk_0806A82C[a & 0xFF] >> 4) * 2;
+        vel[0] = (gUnk_0806A82C_0100A0[(a + 0x40) & 0xFF] >> 4) * 2;
+        vel[2] = (gUnk_0806A82C_0100A0[a & 0xFF] >> 4) * 2;
         vel[1] = 0;
         pos[0] = self->posX;
         pos[1] = self->posY + 0x700;
@@ -1168,6 +1170,8 @@ void Entity3F_State4_Sub6(struct Entity *self, struct Entity3FData *data)
   }
 }
 
+extern const s16 gUnk_0806A82C_010904[] __asm__("gUnk_0806A82C");
+
 void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FData *data)
 {
   s32 pos[3];
@@ -1214,17 +1218,17 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FData *data)
   {
     t = M2C_FIELD(data->unk_08, u8 **, 0x38);
     a = data->unk_06 + M2C_FIELD(q, u8 *, 4);
-    r = ((gUnk_0806A82C[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) * 16) + 0x3000;
-    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
-    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gUnk_0806A82C[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
+    r = ((gUnk_0806A82C_010904[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) * 16) + 0x3000;
+    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gUnk_0806A82C_010904[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
+    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gUnk_0806A82C_010904[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
     sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
     self->direction = sub_08053200(((u8 *) self) + 4, t + 0x34, pos);
     data->unk_00 -= 1;
     if (data->unk_00 == 0)
     {
       a += 0x80;
-      vel[0] = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 3;
-      vel[2] = (gUnk_0806A82C[a & 0xFF] >> 4) * 3;
+      vel[0] = (gUnk_0806A82C_010904[(a + 0x40) & 0xFF] >> 4) * 3;
+      vel[2] = (gUnk_0806A82C_010904[a & 0xFF] >> 4) * 3;
       vel[1] = 0;
       pos[0] = self->posX;
       pos[1] = self->posY + 0x700;

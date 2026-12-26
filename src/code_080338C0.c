@@ -106,7 +106,95 @@ u8 sub_080339CC(void)
   return *((u8 *) (&gUnk_03000054));
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080338C0", sub_080339D8);
+void sub_080339D8(Sel_0339D8 *arg0) {
+    KeyA_0339D8 *k = &(*(KeyA_0339D8 *) &gUnk_03005F68);
+    s32 area = gUnk_03000054 >> 16;
+    s32 stage = (gUnk_03000054 >> 8) & 0xFF;
+    s32 n;
+    s32 cnt;
+    s32 st;
+
+    if (k->f4 & 0x40) {
+        if (arg0->f31A == 0) {
+            arg0->f31A = arg0->f31C - 1;
+        } else {
+            arg0->f31A--;
+        }
+        m4aSongNumStart(0x78);
+    } else if (k->f4 & 0x80) {
+        if (++arg0->f31A >= arg0->f31C) {
+            arg0->f31A = 0;
+        }
+        m4aSongNumStart(0x78);
+    } else if (k->f2 & 1) {
+        n = sub_08034038(area, stage);
+        n >>= arg0->f31A;
+        n &= 1;
+        if (n) {
+            gUnk_03000054 = (area << 16) | (stage << 8) | arg0->f31A;
+            arg0->f310 = 4;
+            arg0->f32C = 0x3F;
+            m4aSongNumStart(0x79);
+        }
+        return;
+    } else if (k->f2 & 2) {
+        arg0->f310 = 2;
+        m4aSongNumStart(0x26F);
+        return;
+    }
+    n = -1;
+    st = 5;
+    if (k->f4 & 0x10) {
+        if (stage != 0) {
+            n = stage - 1;
+            st = 6;
+        }
+    } else if (k->f4 & 0x20) {
+        if (stage < sub_0802E24C(area) - 1) {
+            n = stage + 1;
+        }
+    }
+    if (n >= 0) {
+        cnt = sub_0802E27C(area, n);
+        if (cnt != 0 && sub_08034038(area, n) != 0) {
+            gUnk_03000054 = (area << 16) | (n << 8);
+            arg0->f310 = st;
+            arg0->f31A = 0;
+            arg0->f31C = cnt;
+            arg0->f312 = cnt;
+            arg0->f320 = sub_0802E49C(area, n);
+            arg0->f31E = n;
+            m4aSongNumStart(0x320);
+            return;
+        }
+    }
+    n = -1;
+    st = 7;
+    if (k->f4 & 0x100) {
+        if (area > 1) {
+            n = area - 1;
+            st = 8;
+        }
+    } else if (k->f4 & 0x200) {
+        if (area <= 6) {
+            n = area + 1;
+        }
+    }
+    if (n >= 0) {
+        cnt = sub_0802E27C(n, 0);
+        if (cnt != 0 && sub_08034038(n, 0) != 0) {
+            gUnk_03000054 = n << 16;
+            arg0->f310 = st;
+            arg0->f31A = 0;
+            arg0->f31C = cnt;
+            arg0->f312 = cnt;
+            arg0->f320 = sub_0802E49C(n, 0);
+            sub_0802CE90(n);
+            arg0->f31E = 0;
+            m4aSongNumStart(0x320);
+        }
+    }
+}
 
 void sub_08033C3C(Rm_033C3C *p)
 {

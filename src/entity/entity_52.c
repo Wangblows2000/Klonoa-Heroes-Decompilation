@@ -57,4 +57,79 @@ void *sub_08022644(u8 *arg0, u16 arg1, u16 arg2)
   return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_52", Entity52_Update);
+static inline s32 half_022750(s32 a) { return a / 2; }
+
+static inline s32 mul5_022750(s32 a) { return a * 5; }
+
+static inline void kill_022750(struct E750_022750 *e)
+{
+  sub_080526B4(e->f38);
+  sub_080344B0((u32) e->f34);
+  sub_08052FE0((s32) e);
+}
+
+void Entity52_Update(struct E750_022750 *e)
+{
+  struct P750_022750 *p = (struct P750_022750 *) &e->f44;
+  s32 v;
+  if (p->f4 <= 0)
+  {
+    if (sub_08024218(e, 1, 0))
+      p->f4 = 20;
+  }
+  else
+    p->f4--;
+  if (p->f0 <= p->f2 && p->t && (u32) (p->t->pos.x - e->pos.x + 0x7FF) <= 0xFFE && (u32) (p->t->pos.z - e->pos.z + 0x7FF) <= 0xFFE)
+  {
+    p->t->f4C = 0;
+    do { kill_022750(e);
+    return; } while (0);
+  }
+  if ((p->f0 <= 0 || --p->f0 <= 0) && p->t == 0 && sub_08006AF8((u8 *) &e->pos, 0))
+  {
+    kill_022750(e);
+    return;
+  }
+  if (p->f0 <= p->f2)
+  {
+    if (p->t)
+      p->f6 = ArcTan2((p->t->pos.x - e->pos.x) >> 8, (p->t->pos.z - e->pos.z) >> 8) >> 8;
+    { s32 t = (gUnk_0806A82C[(p->f6 + 0x40) & 0xFF] >> 4); v = t * 4; v += t; } v += (u32) v >> 31; v >>= 1;
+    e->vel.x = v * (p->f2 - p->f0) / p->f2;
+    { s32 t = (gUnk_0806A82C[p->f6 & 0xFF] >> 4); v = t * 4; v += t; } v += (u32) v >> 31; v >>= 1;
+    e->vel.z = v * (p->f2 - p->f0) / p->f2;
+    sub_08024DE0((u8 *) &e->vel);
+  }
+  else
+  {
+    { s32 t = (gUnk_0806A82C[(p->fC + 0x40) & 0xFF] >> 4); v = t * 4; v += t; } v += (u32) v >> 31; v >>= 1;
+    e->vel.x = v * (p->f0 - p->f2) / p->f2;
+    { s32 t = (gUnk_0806A82C[p->fC & 0xFF] >> 4); v = t * 4; v += t; } v += (u32) v >> 31; v >>= 1;
+    e->vel.z = v * (p->f0 - p->f2) / p->f2;
+    sub_08024DE0((u8 *) &e->vel);
+  }
+  if ((p->f0 > p->f2 || p->t == 0) && sub_08006ED4(e->pos.x, e->pos.z) > 1)
+  {
+    p->f0 = p->f2;
+    if (p->t == 0)
+    {
+      kill_022750(e);
+      return;
+    }
+  }
+  else
+  {
+    e->pos.x += e->vel.x;
+    e->pos.y += e->vel.y;
+    e->pos.z += e->vel.z;
+  }
+  if (e->f38[0] <= 0)
+  {
+    if (p->t)
+      p->t->f4C = 0;
+    kill_022750(e);
+    return;
+  }
+  if (e->f30 & 0x80000)
+    kill_022750(e);
+}

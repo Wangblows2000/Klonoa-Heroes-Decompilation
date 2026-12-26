@@ -1,5 +1,7 @@
 #include "global.h"
 
+extern const s16 gUnk_0806A82C_013870[] __asm__("gUnk_0806A82C");
+
 void *sub_08013870(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
   s32 pos[3];
@@ -37,8 +39,8 @@ void *sub_08013870(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
   if (arg2 != 0)
   {
     M2C_FIELD(p, s32 *, 0x4C) = arg4;
-    M2C_FIELD(p, s32 *, 0x10) = ((gUnk_0806A82C[(arg3 + 0x40) & 0xFF] >> 4) * 3) >> 1;
-    M2C_FIELD(p, s32 *, 0x18) = ((gUnk_0806A82C[arg3 & 0xFF] >> 4) * 3) >> 1;
+    M2C_FIELD(p, s32 *, 0x10) = ((gUnk_0806A82C_013870[(arg3 + 0x40) & 0xFF] >> 4) * 3) >> 1;
+    M2C_FIELD(p, s32 *, 0x18) = ((gUnk_0806A82C_013870[arg3 & 0xFF] >> 4) * 3) >> 1;
     y = arg0[1];
     y -= 0x300;
     M2C_FIELD(p, s32 *, 0x14) = (arg1[1] - y) / 20;
@@ -64,6 +66,8 @@ void *sub_08013870(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
   }
   return p;
 }
+
+extern const s16 gUnk_0806A82C_013A10[] __asm__("gUnk_0806A82C");
 
 void Entity5A_Update(struct Entity *self)
 {
@@ -122,8 +126,8 @@ void Entity5A_Update(struct Entity *self)
   {
     if (ENTITY_DATA(self, Entity5AData)->unk_00 <= 0)
     {
-      self->velX = ((gUnk_0806A82C[(ENTITY_DATA(self, Entity5AData)->unk_08 + 0x40) & 0xFF] >> 4) * 3) >> 1;
-      self->velZ = ((gUnk_0806A82C[ENTITY_DATA(self, Entity5AData)->unk_08 & 0xFF] >> 4) * 3) >> 1;
+      self->velX = ((gUnk_0806A82C_013A10[(ENTITY_DATA(self, Entity5AData)->unk_08 + 0x40) & 0xFF] >> 4) * 3) >> 1;
+      self->velZ = ((gUnk_0806A82C_013A10[ENTITY_DATA(self, Entity5AData)->unk_08 & 0xFF] >> 4) * 3) >> 1;
       self->velY = 0;
       self->posY = 0x301;
       self->substate = 0;

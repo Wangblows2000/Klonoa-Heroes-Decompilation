@@ -622,9 +622,199 @@ s32 sub_08006ED4(s32 arg0, s32 arg1)
   return ((s32 (*)()) M2C_FIELD((((u32) (sub_080067F0(arg0 >> 8, arg1 >> 8) << 0x18)) >> 0x16) + ((u8 *) sp0), s32 (**)(s32, s32), 0))(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_08006F0C);
+typedef struct { s32 x, y, z; } V3_006F0C;
 
-INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_08007298);
+s32 sub_08006F0C(void *a, void *b) {
+    u8 t[16][4];
+    u8 m[16];
+    s32 x, z, nx, nz, k, c;
+    memcpy(t, gUnk_08068284, 64);
+    memcpy(m, gUnk_080682C4, 16);
+    x = ((V3_006F0C *) a)->x & 0x1FFF;
+    z = ((V3_006F0C *) a)->z & 0x1FFF;
+    nx = x + ((V3_006F0C *) b)->x;
+    nz = z + ((V3_006F0C *) b)->z;
+    if (nx < 0) {
+        if (nz < 0) k = 3;
+        else if (nz > 0x1FFF) k = 1;
+        else k = 2;
+    } else if (nx > 0x1FFF) {
+        if (nz < 0) k = 5;
+        else if (nz > 0x1FFF) k = 7;
+        else k = 6;
+    } else {
+        if (nz < 0) k = 4;
+        else if (nz > 0x1FFF) k = 0;
+        else k = 8;
+    }
+    c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, ((V3_006F0C *) a)->z >> 8)];
+    switch (k) {
+    case 0:
+        if (t[c][0]) return c;
+        c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) + 32)];
+        if (t[c][2]) return c;
+        break;
+    case 1:
+        if (t[c][0] || t[c][1]) return c;
+        if (x + z > 0x1FFF) {
+            c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) + 32)];
+            if (t[c][2] || t[c][1]) return c;
+        } else {
+            c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) - 32, ((V3_006F0C *) a)->z >> 8)];
+            if (t[c][3] || t[c][0]) return c;
+        }
+        break;
+    case 2:
+        if (t[c][1]) return c;
+        c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) - 32, ((V3_006F0C *) a)->z >> 8)];
+        if (t[c][3]) return c;
+        break;
+    case 3:
+        if (t[c][1] || t[c][2]) return c;
+        if (x - z <= 0) {
+            c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) - 32, ((V3_006F0C *) a)->z >> 8)];
+            if (t[c][3] || t[c][2]) return c;
+        } else {
+            c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) - 32)];
+            if (t[c][0] || t[c][1]) return c;
+        }
+        break;
+    case 4:
+        if (t[c][2]) return c;
+        c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) - 32)];
+        if (t[c][0]) return c;
+        break;
+    case 5:
+        if (t[c][2] || t[c][3]) return c;
+        if (x + z <= 0x2000) {
+            c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) - 32)];
+            if (t[c][0] || t[c][3]) return c;
+        } else {
+            c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) + 32, ((V3_006F0C *) a)->z >> 8)];
+            if (t[c][1] || t[c][2]) return c;
+        }
+        break;
+    case 6:
+        if (t[c][3]) return c;
+        c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) + 32, ((V3_006F0C *) a)->z >> 8)];
+        if (t[c][1]) return c;
+        break;
+    case 7:
+        if (t[c][3] || t[c][1]) return c;
+        if (x - z >= 0) {
+            c = m[sub_080067F0((((V3_006F0C *) a)->x >> 8) + 32, ((V3_006F0C *) a)->z >> 8)];
+            if (t[c][1] || t[c][0]) return c;
+        } else {
+            c = m[sub_080067F0(((V3_006F0C *) a)->x >> 8, (((V3_006F0C *) a)->z >> 8) + 32)];
+            if (t[c][2] || t[c][3]) return c;
+        }
+        break;
+    default:
+    case 8:
+        if (x == 0 && z == 0) return 2;
+        break;
+    }
+    nx = ((V3_006F0C *) a)->x + ((V3_006F0C *) b)->x;
+    nz = ((V3_006F0C *) a)->z + ((V3_006F0C *) b)->z;
+    return m[sub_080067F0(nx >> 8, nz >> 8)];
+}
+
+typedef struct { s32 x, y, z; } V3_007298;
+
+s32 sub_08007298(void *a, void *b) {
+    u8 t[16][4];
+    u8 m[16];
+    s32 x, z, nx, nz, k, c;
+    memcpy(t, gUnk_080682D4, 64);
+    memcpy(m, gUnk_08068314, 16);
+    x = ((V3_007298 *) a)->x & 0x1FFF;
+    z = ((V3_007298 *) a)->z & 0x1FFF;
+    nx = x + ((V3_007298 *) b)->x;
+    nz = z + ((V3_007298 *) b)->z;
+    if (nx < 0) {
+        if (nz < 0) k = 3;
+        else if (nz > 0x1FFF) k = 1;
+        else k = 2;
+    } else if (nx > 0x1FFF) {
+        if (nz < 0) k = 5;
+        else if (nz > 0x1FFF) k = 7;
+        else k = 6;
+    } else {
+        if (nz < 0) k = 4;
+        else if (nz > 0x1FFF) k = 0;
+        else k = 8;
+    }
+    c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, ((V3_007298 *) a)->z >> 8)];
+    switch (k) {
+    case 0:
+        if (t[c][0]) return c;
+        c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) + 32)];
+        if (t[c][2]) return c;
+        break;
+    case 1:
+        if (t[c][0] || t[c][1]) return c;
+        if (x + z > 0x1FFF) {
+            c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) + 32)];
+            if (t[c][2] || t[c][1]) return c;
+        } else {
+            c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) - 32, ((V3_007298 *) a)->z >> 8)];
+            if (t[c][3] || t[c][0]) return c;
+        }
+        break;
+    case 2:
+        if (t[c][1]) return c;
+        c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) - 32, ((V3_007298 *) a)->z >> 8)];
+        if (t[c][3]) return c;
+        break;
+    case 3:
+        if (t[c][1] || t[c][2]) return c;
+        if (x - z <= 0) {
+            c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) - 32, ((V3_007298 *) a)->z >> 8)];
+            if (t[c][3] || t[c][2]) return c;
+        } else {
+            c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) - 32)];
+            if (t[c][0] || t[c][1]) return c;
+        }
+        break;
+    case 4:
+        if (t[c][2]) return c;
+        c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) - 32)];
+        if (t[c][0]) return c;
+        break;
+    case 5:
+        if (t[c][2] || t[c][3]) return c;
+        if (x + z <= 0x2000) {
+            c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) - 32)];
+            if (t[c][0] || t[c][3]) return c;
+        } else {
+            c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) + 32, ((V3_007298 *) a)->z >> 8)];
+            if (t[c][1] || t[c][2]) return c;
+        }
+        break;
+    case 6:
+        if (t[c][3]) return c;
+        c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) + 32, ((V3_007298 *) a)->z >> 8)];
+        if (t[c][1]) return c;
+        break;
+    case 7:
+        if (t[c][3] || t[c][1]) return c;
+        if (x - z >= 0) {
+            c = m[sub_080067F0((((V3_007298 *) a)->x >> 8) + 32, ((V3_007298 *) a)->z >> 8)];
+            if (t[c][1] || t[c][0]) return c;
+        } else {
+            c = m[sub_080067F0(((V3_007298 *) a)->x >> 8, (((V3_007298 *) a)->z >> 8) + 32)];
+            if (t[c][2] || t[c][3]) return c;
+        }
+        break;
+    default:
+    case 8:
+        if (x == 0 && z == 0) return 2;
+        break;
+    }
+    nx = ((V3_007298 *) a)->x + ((V3_007298 *) b)->x;
+    nz = ((V3_007298 *) a)->z + ((V3_007298 *) b)->z;
+    return m[sub_080067F0(nx >> 8, nz >> 8)];
+}
 
 INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_08007624);
 
@@ -791,9 +981,65 @@ s32 sub_08007840(s32 *v, s32 lim, s32 dec)
   return d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_080078CC);
+s32 sub_080078CC(u8 *a, s32 b, s32 c, s32 d)
+{
+  s32 s;
+  s32 e;
+  s32 n;
+  s32 r;
+  if (c == (-1))
+  {
+    r = -1;
+  }
+  else
+  {
+    n = b + c;
+    s = ((s32) (a + M2C_FIELD(a, s32 *, 0x14))) + c;
+    e = c + d;
+    if (M2C_FIELD(a, s32 *, 0x10) <= e)
+    {
+      d = M2C_FIELD(a, s32 *, 0x10) - c;
+      sub_08052E50(s, d, n);
+      r = -1;
+    }
+    else
+    {
+      sub_08052E50(s, d, n);
+      r = e;
+    }
+  }
+  return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/code_08006538", sub_08007910);
+s32 sub_08007910(u8 *a, s32 b, s32 c, s32 d)
+{
+  s32 s;
+  s32 e;
+  s32 n;
+  s32 r;
+  if (c == (-1))
+  {
+    r = -1;
+  }
+  else
+  {
+    n = b + c;
+    s = ((s32) (a + M2C_FIELD(a, s32 *, 0x1C))) + c;
+    e = c + d;
+    if (M2C_FIELD(a, s32 *, 0x18) <= e)
+    {
+      d = M2C_FIELD(a, s32 *, 0x18) - c;
+      sub_08052E50(s, d, n);
+      r = -1;
+    }
+    else
+    {
+      sub_08052E50(s, d, n);
+      r = e;
+    }
+  }
+  return r;
+}
 
 void sub_08007954(u8 *arg0, s32 arg1, s32 arg2)
 {

@@ -8,7 +8,7 @@ void sub_0801C8A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   }
 }
 
-void *sub_0801C8BC(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3)
+void *sub_0801C8BC(struct Entity *self, u8 *arg1, u8 *arg2, s32 arg3)
 {
   s32 temp_r0;
   temp_r0 = sub_08024648(0x7A, 0);
@@ -20,7 +20,7 @@ void *sub_0801C8BC(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3)
   sub_080346B0(M2C_FIELD(temp_r0, void **, 0x34));
   sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 1);
   sub_080410D0((void *) temp_r0, 8, 0x10);
-  M2C_FIELD(temp_r0, s32 *, 0x44) = arg0;
+  M2C_FIELD(temp_r0, s32 *, 0x44) = self;
   M2C_FIELD(temp_r0, s32 *, 0x48) = arg3;
   M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 4);

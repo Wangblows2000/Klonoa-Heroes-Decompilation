@@ -17,7 +17,37 @@ void sub_08020468(s32 arg0)
   sub_080550D8(0x04000050, 0xFFU);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08020468", sub_0802049C);
+void sub_0802049C(u16 *map, s32 tile, s32 pal, s32 x, s32 y, s32 w, s32 h)
+{
+  s32 i;
+  s32 j;
+  map[(y * 32) + x] = (pal << 12) | tile;
+  for (i = x + 1; i < ((x + w) - 1); i++)
+  {
+    map[(y * 32) + i] = (tile + 1) | (pal << 12);
+  }
+
+  map[((y * 32) + (x + w)) - 1] = (pal << 12) | (tile + 2);
+  for (j = y + 1; j < ((y + h) - 1); j++)
+  {
+    map[(j * 32) + x] = (pal << 12) | (tile + 3);
+    for (i = x + 1; i < ((x + w) - 1); i++)
+    {
+      map[(j * 32) + i] = (pal << 12) | (tile + 4);
+    }
+
+    map[((j * 32) + (x + w)) - 1] = (pal << 12) | (tile + 5);
+  }
+
+  map[(((y + h) * 32) + x) - 32] = (pal << 12) | (tile + 6);
+  map[(((y + h) * 32) + x) - 31] = (pal << 12) | (tile + 9);
+  for (i = x + 2; i < ((x + w) - 1); i++)
+  {
+    map[(((y + h) - 1) * 32) + i] = (pal << 12) | (tile + 7);
+  }
+
+  map[(((y + h) * 32) + (x + w)) - 33] = (pal << 12) | (tile + 8);
+}
 
 s32 sub_08020614(u8 *arg0, u32 arg1)
 {
@@ -26,12 +56,67 @@ s32 sub_08020614(u8 *arg0, u32 arg1)
   M2C_FIELD(arg0, s16 *, 0x20) = 9;
   temp_r0 = ((void *(*)(void *, s32)) sub_08006538)(M2C_FIELD(arg0, void **, 0), 0);
   temp_r9 = ((s32 (*)(void *, s32, s32)) sub_0804E594)(temp_r0, arg1 + 0x8000, 1);
-  sub_0802049C(0x0600B800, (s32) (arg1 >> 5), 3, 0, 0, M2C_FIELD(arg0, s16 *, 0x20) + 5, 0xC);
+  ((void (*)(s32, s32, s32, s32, s32, s32, s32)) sub_0802049C)(0x0600B800, (s32) (arg1 >> 5), 3, 0, 0, M2C_FIELD(arg0, s16 *, 0x20) + 5, 0xC);
   ((s32 (*)(void *, s32, s32, s32)) sub_0804E97C)(temp_r0, 3, 0, 1);
   return temp_r9;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08020468", sub_08020680);
+s32 sub_08020680(struct M_020680 *arg0)
+{
+  u32 i;
+  u32 n;
+  u32 j;
+  s32 k;
+  s32 m;
+  s32 y;
+  u32 *p = sub_08006538(arg0->f0, 3);
+  n = *(p++);
+  arg0->f4 = p;
+  for (i = 0; i < n; i++)
+  {
+    u32 t = arg0->f4[i];
+    u32 b = 0xFF;
+    y = t >> 24;
+    if (sub_080534FC(y, (t >> 16) & b, t & 0xFFFF) >= 0)
+    {
+      if (y <= 8)
+      {
+        arg0->b[y - 1][arg0->n[y - 1]] = i;
+        arg0->n[y - 1]++;
+      }
+      else
+      {
+        arg0->c[arg0->n[8]] = i;
+        arg0->n[8]++;
+      }
+    }
+  }
+
+  k = 0;
+  for (i = 0; i <= 8; i++)
+  {
+    if (arg0->n[i] != 0)
+    {
+      arg0->a[k++] = i;
+    }
+  }
+
+  arg0->f24 = k;
+  for (m = 0, i = 0; i < n; i++)
+  {
+    s32 w = sub_08025760(sub_08006538(arg0->f8, i));
+    if (m < w)
+    {
+      m = w;
+    }
+  }
+
+  k = 0;
+  arg0->f22 = m;
+  j = sub_0804E594(sub_08006538(arg0->f0, 0), j = 0x4020, 1);
+  sub_0802049C(0x06007800, 1, 3, 0, k, arg0->f22 + 5, 0x14);
+  return j;
+}
 
 void sub_0802079C(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -172,7 +257,56 @@ void sub_08020B5C(void)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08020468", sub_08020B60);
+typedef struct Mn_s020B60 { u8 *f0; u8 p4[4]; void *f8; u8 pC[8]; u8 f14, f15; s8 f16; u8 f17, f18, f19, f1A, f1B; s8 f1C, f1D, f1E, f1F; u8 p20[2]; s16 f22; u8 p24[2]; u16 f26; s16 f28[0x30C]; u16 f640[14]; s32 f65C; u8 p660[0x800]; u8 fE60[4]; } Mn_020B60;
+typedef struct Vp_s020B60 { s32 a, b; } Vp_020B60;
+
+void sub_08020B60(void *g) {
+    s32 n, v;
+    u8 *q;
+    ((Mn_020B60 *) g)->f0 = gUnk_02000000;
+    sub_0804E428(sub_08006538(gUnk_08267940, 11), (s32) ((Mn_020B60 *) g)->f0);
+    ((Mn_020B60 *) g)->f8 = sub_08006538(((Mn_020B60 *) g)->f0, 4);
+    sub_0802D638(1);
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d)) sub_0804E97C)((void *) (*(s32 *) 0x0828FD60 + 0x0828FD20), 9, 0, 0);
+    q = ((Mn_020B60 *) g)->fE60;
+    sub_08023144(3, 0x20, 0x1F, 0, (s32) q);
+    n = 0x20;
+    n += sub_08025D6C(sub_08006538(((Mn_020B60 *) g)->f0, 1), q, 0, 12, 1, 2, n, 0x600B800, 0);
+    n += sub_08025D6C(sub_08006538(((Mn_020B60 *) g)->f0, 2), q, 18, 13, 2, 2, n, 0x600B800, 0);
+    sub_08020614((u8 *) g, n);
+    sub_08020680(g);
+    sub_080260FC(0xC4, 11);
+    ((Mn_020B60 *) g)->f18 = 0;
+    ((Mn_020B60 *) g)->f19 = 0;
+    sub_08054F94(0, 0x3FBE);
+    sub_08020A6C();
+    sub_08025F14(0, 0, 0xA0, 0, 0xF0);
+    sub_08025F14(1, 0, 0xA0, 0, 0xF0);
+    sub_080550D8(0x4000048, 0x3F3F);
+    sub_080550D8(0x400004A, 0x3F3C);
+    if (((Mn_020B60 *) g)->f16) {
+        v = (*(Vp_020B60 *) &gUnk_03003070).b;
+        ((Mn_020B60 *) g)->f1D = v >> 24;
+        ((Mn_020B60 *) g)->f1C = v >> 16;
+        ((Mn_020B60 *) g)->f1F = v >> 8;
+        ((Mn_020B60 *) g)->f1E = v;
+        ((Mn_020B60 *) g)->f26 = ((Mn_020B60 *) g)->f640[((Mn_020B60 *) g)->f28[((Mn_020B60 *) g)->f1C]];
+        sub_0802088C((u8 *) g);
+        ((Mn_020B60 *) g)->f1A = ((Mn_020B60 *) g)->f1E;
+        ((Mn_020B60 *) g)->f65C = (0xE8 - (((Mn_020B60 *) g)->f22 + 5) * 8) << 8;
+        sub_0802079C(((Mn_020B60 *) g)->f65C >> 8, 0, (((Mn_020B60 *) g)->f22 + 5) * 8);
+        ((Mn_020B60 *) g)->f14 = 3;
+        m4aSongNumStart(18);
+    } else {
+        ((Mn_020B60 *) g)->f65C = 0xF000;
+        sub_0802079C(0xF0, 0, (((Mn_020B60 *) g)->f22 + 5) * 8);
+        ((Mn_020B60 *) g)->f14 = 2;
+    }
+    ((Mn_020B60 *) g)->f15 = 0x20;
+    ((void (*)(void)) sub_08020468)();
+    sub_080550D8(0x4000000, 0x5F60);
+    ((Mn_020B60 *) g)->f17 = 0;
+}
 
 void sub_08020D48(u8 *arg0)
 {
@@ -260,7 +394,63 @@ void sub_08020DA0(u8 *arg0)
   sub_08020AB4(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08020468", sub_08020E5C);
+void sub_08020E5C(struct M5C_020E5C *p)
+{
+  s32 old = p->f1C;
+  s32 c;
+  if ((*((struct K5C_020E5C *) (&gUnk_03005F60))).kC & 0x40)
+  {
+    p->f1C--;
+  }
+  else
+  {
+    if ((*((struct K5C_020E5C *) (&gUnk_03005F60))).kC & 0x80)
+    {
+      p->f1C++;
+    }
+  }
+  if (p->f1C >= p->f24)
+  {
+    p->f1C = p->f24 - 1;
+  }
+  if (p->f1C < 0)
+  {
+    p->f1C = 0;
+  }
+  if (old != p->f1C)
+  {
+    m4aSongNumStart(0x78);
+  }
+  c = p->f1C;
+  if (c >= (p->f1D + 4))
+  {
+    p->f1D = p->f1C - 3;
+  }
+  if (p->f1C < p->f1D)
+  {
+    p->f1D = p->f1C;
+  }
+  if ((*((struct K5C_020E5C *) (&gUnk_03005F60))).kA & 1)
+  {
+    p->f26 = p->f640[p->f28[c]][0];
+    p->f1E = 0;
+    p->f1F = 0;
+    sub_0802088C((u8 *) p);
+    p->f1A = p->f1E;
+    p->f14 = 6;
+    m4aSongNumStart(0x79);
+  }
+  else
+  {
+    if ((*((struct K5C_020E5C *) (&gUnk_03005F60))).kA & 2)
+    {
+      p->f14 = 4;
+      m4aSongNumStart(0x26F);
+    }
+  }
+  sub_08020AD8((u8 *) p);
+  sub_08020970((u8 *) p);
+}
 
 void sub_08020F4C(u8 *arg0)
 {

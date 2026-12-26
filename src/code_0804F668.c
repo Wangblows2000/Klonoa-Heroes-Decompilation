@@ -37,7 +37,18 @@ void sub_0804F668(void)
   sub_0804EA78(0, 0, 0, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804F668", sub_0804F79C);
+void sub_0804F79C(GF_04F79C *a)
+{
+    s32 i;
+    
+    a->fDC = 88;
+    a->fDE = 80;
+    a->fE8 = 0;
+    a->fEA = 0;
+    a->fE4 = 176;
+    a->fE6 = 160;
+    for (i = 0; i < 3; i++) a->e[i].a = 0;
+}
 
 void sub_0804F7DC(u8 *g)
 {

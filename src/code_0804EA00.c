@@ -84,7 +84,215 @@ s32 sub_0804EAD0(s32 arg0, s32 arg1)
   return temp_r0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804EAE8);
+struct G4EA_04EAE8 { u8 p[0xD0]; volatile s8 fD0, fD1, fD2; u8 pD3[0x34]; s8 f107; u8 p108[0x17]; u8 f11F; };
+
+void sub_0804EAE8(void)
+{
+  s32 k;
+  if ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f11F == 0)
+  {
+    return;
+  }
+  k = ((((u8) (*((struct G4EA_04EAE8 *) (&gUnk_03003670))).fD0) << 16) | (((u8) (*((struct G4EA_04EAE8 *) (&gUnk_03003670))).fD1) << 8)) | ((u8) (*((struct G4EA_04EAE8 *) (&gUnk_03003670))).fD2);
+  switch ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).fD0)
+  {
+    case 1:
+
+    case 9:
+
+    case 11:
+
+    default:
+      if (k == 0x10304)
+    {
+      m4aSongNumStart(0x194);
+    }
+    else
+    {
+      if (k == 0x10405)
+      {
+        m4aSongNumStart(0x199);
+      }
+      else
+      {
+        if (k == 0x10605)
+        {
+          m4aSongNumStart(10);
+        }
+        else
+        {
+          if ((k & 0xFFFF00) == 0x10600)
+          {
+            if ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f107 == 0)
+            {
+              m4aSongNumStart(0x199);
+            }
+          }
+          else
+          {
+            m4aSongNumStart(1);
+          }
+        }
+      }
+    }
+      break;
+
+    case 2:
+
+    case 12:
+      if (k == 0x20406)
+    {
+      m4aSongNumStart(10);
+    }
+    else
+    {
+      m4aSongNumStart(2);
+    }
+      break;
+
+    case 3:
+
+    case 13:
+      if (k == 0x30507)
+    {
+      m4aSongNumStart(10);
+    }
+    else
+    {
+      if (k == 0x30404)
+      {
+        if (sub_0804EE44(3) < 0)
+        {
+          m4aSongNumStart(3);
+        }
+      }
+      else
+      {
+        m4aSongNumStart(3);
+      }
+    }
+      break;
+
+    case 4:
+
+    case 14:
+      if (k == 0x40407)
+    {
+      m4aSongNumStart(13);
+    }
+    else
+    {
+      m4aSongNumStart(4);
+    }
+      break;
+
+    case 5:
+
+    case 15:
+      if (k == 0x50407)
+    {
+      m4aSongNumStart(13);
+    }
+    else
+    {
+      if (k == 0x50406)
+      {
+        if ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f107 == 0)
+        {
+          if (sub_0804EE44(400) < 0)
+          {
+            m4aSongNumStart(400);
+          }
+        }
+      }
+      else
+      {
+        if (((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f11F != 0xFF) || ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f107 == 1))
+        {
+          m4aSongNumStart(5);
+        }
+      }
+    }
+      break;
+
+    case 6:
+
+    case 16:
+      if (k == 0x60308)
+    {
+      m4aSongNumStart(13);
+    }
+    else
+    {
+      if ((k & 0xFFFF00) == 0x60200)
+      {
+        m4aSongNumStart(8);
+      }
+      else
+      {
+        m4aSongNumStart(6);
+      }
+    }
+      break;
+
+    case 7:
+
+    case 17:
+      if (k == 0x7030A)
+    {
+      m4aSongNumStart(13);
+    }
+    else
+    {
+      if (((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f11F != 0xFF) || ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f107 == 1))
+      {
+        m4aSongNumStart(7);
+      }
+    }
+      break;
+
+    case 8:
+      m4aSongNumStart(11);
+      break;
+
+    case 10:
+      switch ((s8) (*((struct G4EA_04EAE8 *) (&gUnk_03003670))).fD1)
+    {
+      case 1:
+
+      case 2:
+
+      case 3:
+
+      default:
+        m4aSongNumStart(10);
+        break;
+
+      case 4:
+
+      case 5:
+
+      case 6:
+
+      case 7:
+        m4aSongNumStart(13);
+        break;
+
+      case 8:
+        m4aSongNumStart(11);
+        break;
+
+    }
+
+      break;
+
+  }
+
+  if ((*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f11F == 0xFF)
+  {
+    (*((struct G4EA_04EAE8 *) (&gUnk_03003670))).f11F = 0;
+  }
+}
 
 void sub_0804ED88(u32 a, s32 b)
 {
@@ -415,7 +623,143 @@ void sub_0804F360(void)
   sub_0804EE18(0x2A4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0804EA00", sub_0804F394);
+struct G4F3_04F394 { u8 f0, f1; u8 p[0xCE]; u8 fD0, fD1; u8 pD2[4]; u8 fD6; u8 pD7[0x30]; u8 f107; };
+
+s32 sub_0804F394(u8 *arg0)
+{
+  u8 b[8];
+  s32 a;
+  s32 n;
+  s32 m;
+  b[0] = arg0[0];
+  b[1] = arg0[1];
+  b[2] = arg0[2];
+  b[3] = arg0[3];
+  b[4] = 0;
+  switch (b[0])
+  {
+    case 'A':
+
+    case 'W':
+      sub_0804F178(b);
+      break;
+
+    case 'T':
+      a = b[1] - '0';
+      sub_0804F2A0(a, b[2] - '0', 0);
+      break;
+
+    case 'H':
+      sub_0804F2D0(b);
+      break;
+
+    case 'V':
+      a = b[1] - '0';
+      m = b[2] - '0';
+      return sub_0804EF40(a, m, 0);
+
+    case 'Z':
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD6 = 1;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f0 = 11;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f1 = 0;
+      break;
+
+    case 'B':
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD6 = 1;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f0 = 12;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f1 = 0;
+      break;
+
+    case 'C':
+      sub_0804F070();
+      break;
+
+    case 'S':
+      sub_0804F090();
+      break;
+
+    case 'M':
+      if (b[1] == '2')
+    {
+      sub_0804F010();
+    }
+    else
+    {
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD6 = 1;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f0 = 14;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f1 = 0;
+    }
+      break;
+
+    case 'P':
+      a = b[1] - '0';
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD0 = a;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD1 = 0;
+      n = b[2] - '0';
+      if (sub_0802E1B8((s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD0, (s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD1, n) == 0)
+    {
+      return -1;
+    }
+      if (sub_080534FC((s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD0, (s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD1, n) > 0)
+    {
+      return -1;
+    }
+      sub_0804F330(10, n, 1);
+      if ((a == 1) && (n == 1))
+    {
+      sub_080543C8();
+    }
+    else
+    {
+      if ((a == 3) && (n == 0))
+      {
+        sub_0805441C();
+      }
+      else
+      {
+        if ((a == 3) && (n == 1))
+        {
+          sub_080543DC();
+        }
+        else
+        {
+          if ((a == 5) && (n == 0))
+          {
+            sub_0805442C();
+          }
+          else
+          {
+            if ((a == 7) && (n == 1))
+            {
+              sub_080543FC();
+            }
+          }
+        }
+      }
+    }
+      break;
+
+    case 'R':
+      a = b[1] - '0';
+      m = b[2] - '0';
+      n = b[3] - '0';
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD0 = a;
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD1 = m;
+      if (sub_080534FC((s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD0, (s8) (*((struct G4F3_04F394 *) (&gUnk_03003670))).fD1, n) < 0)
+    {
+      return -1;
+    }
+      (*((struct G4F3_04F394 *) (&gUnk_03003670))).f107 = 2;
+      sub_0804F330(10, n, 22);
+      break;
+
+    default:
+      return -1;
+
+  }
+
+  return 0;
+}
 
 void sub_0804F5CC(void)
 {

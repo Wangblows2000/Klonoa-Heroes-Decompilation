@@ -220,4 +220,79 @@ void Entity36_State9(struct Entity *self, struct Entity36Data *data)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_36_2", Entity36_Update);
+extern void (*const gUnk_08250E50_0224F4[])(void *arg0, void *arg1) __asm__("gUnk_08250E50");
+void Entity36_Update(struct E24F4_0224F4 *e)
+{
+  s32 v[3];
+  s32 o[3];
+  s32 d;
+  struct P24F4_0224F4 *p = &e->p;
+  u8 *q = sub_08024218(e, 0, &d);
+  if (q)
+  {
+    sub_0804779C(q, d, 1, 2);
+    if (p->f5 > 8)
+    {
+      sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+    }
+  }
+  gUnk_08250E50_0224F4[e->f2](e, p);
+  if (e->f0)
+  {
+    v[0] = e->vel.x + e->acc.x;
+    v[1] = e->vel.y + e->acc.y;
+    v[2] = e->vel.z;
+    v[2] = v[2] + e->acc.z;
+    o[0] = 0;
+    o[1] = 0;
+    o[2] = 0;
+    d = sub_08053200((u8 *) o, (u8 *) v, (u8 *) o);
+    if (!sub_080511E0((s32) (&e->pos), d))
+    {
+      e->pos.x += v[0];
+      e->pos.y += v[1];
+      e->pos.z += v[2];
+      p->f2 &= ~1;
+    }
+    else
+    {
+      p->f2 |= 1;
+    }
+    sub_08024DB8((s32) (&e->acc), 0x20);
+    if (sub_080244D4((u8 *) e, (s16) (p->f2 & 2)))
+    {
+      p->f2 |= 2;
+    }
+    else
+    {
+      p->f2 &= ~2;
+    }
+    if (!(p->f2 & 0x8000))
+    {
+      struct S38x_0224F4 *s = e->f38;
+      if (s->f2C != 0)
+      {
+        do
+        {
+          s->f2C--;
+        }
+        while (0);
+      }
+      if (s->f0 <= 0)
+      {
+        s->f2C = 0;
+        p->f2 |= 0x8000;
+        e->f2 = 9;
+      }
+      if (e->f30 & 0x80000)
+      {
+        if (p->f8)
+        {
+          M2C_FIELD(p->f8, s32 *, 0x4C) = 0;
+        }
+        p->f2 |= 0x8000;
+        sub_080009A0((u8 *) e);
+      }
+    }
+  }
+}

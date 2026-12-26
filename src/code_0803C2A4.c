@@ -192,7 +192,29 @@ s32 sub_0803C5E4(MapObj_03C5E4 *arg0)
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803C2A4", sub_0803C6C4);
+extern void (*const gUnk_0825189C_03C6C4[])(void *arg0, void *arg1, s32 arg2, s32 arg3) __asm__("gUnk_0825189C");
+s32 sub_0803C6C4(Map_03C6C4 *m, V3_03C6C4 *b)
+{
+    u8 *t;
+    MapObj_03C6C4 *o, *q; s32 i;
+    s16 w, h;
+    s32 x, z;
+    V3_03C6C4 v;
+    if (m == 0)
+        return 0;
+    t = (u8 *)m + m->f18;
+    o = (MapObj_03C6C4 *)((u8 *)m + m->off);
+    w = m->f10 / 32;
+    h = m->f12 / 32;
+    v.x = b->x >> 8;
+    v.y = b->y >> 8;
+    v.z = b->z >> 8;
+    x = b->x >> 13;
+    z = b->z >> 13;
+    q = &o[t[w * z + x]];
+    gUnk_0825189C_03C6C4[q->f0](q, &v, x << 5, z << 5);
+    return q->f0;
+}
 
 void sub_0803C738(s32 arg0, u8 *arg1, u8 *arg2)
 {
@@ -751,7 +773,45 @@ void sub_0803D384(u8 *arg0)
   M2C_FIELD(arg0, u8 *, 3) = (u8) (M2C_FIELD(arg0, u8 *, 3) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_0803C2A4", sub_0803D38C);
+void sub_0803D38C(Ent_03D38C *p)
+{
+  int new_var; s32 q;
+  V3_03D38C v;
+  T16_03D38C t = (*(T16_03D38C *) &gUnk_080696D8);
+  Ent_03D38C *o = (Ent_03D38C *) p->f50;
+  St2_03D38C *st = (St2_03D38C *) p->st;
+  s32 r;
+  s32 n;
+  s32 a;
+  s32 k;
+  s32 c;
+  s32 s;
+  if ((p->f4C != 0) && ((st->f2C & 7) == ((*(Game_03D38C *) &gUnk_03003670).f16C & 7)))
+  {
+    if (sub_0804E0D0(p, p->f2D, 0xC00000, 0) != 0)
+    {
+      st->f0 = 0;
+    }
+  }
+  sub_0803C738(p, o, &v);
+  q = p->f48 << 4; r = gUnk_0806A82C[q & 0xFF] * 2 / t.a[p->f44 >> 1];
+  n = p->f44 * ((V3_03D38C *) &gUnk_08069678)[0].z;
+  a = (0x100 - (p->dir << 5)) & 0xFF;
+  c = gUnk_0806A82C[a + 64];
+  new_var = c * r;
+  s = gUnk_0806A82C[a];
+  p->x = st->f20 + ((new_var + (n * s)) >> 12);
+  p->z = st->f24 + (((-(r * s)) + (n * c)) >> 12);
+  if ((p->f44 > 19) || (st->f0 == 0))
+  {
+    p->f3++;
+  }
+  p->f44++;
+  if (sub_08034824(p->spr) != 0)
+  {
+    sub_080345E4(p->spr);
+  }
+}
 
 void sub_0803D4AC(u8 *arg0)
 {

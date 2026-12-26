@@ -37,7 +37,74 @@ s32 sub_080544F8(s32 a, s32 b, u32 c, void *d)
   return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_0805454C);
+typedef struct { u16 f0, f2, f4, f6; s32 f8; u8 fC; u8 pD[3]; } SvRec_05454C;
+typedef struct { u16 f0; s16 f2, f4; u8 f6, f7; u16 f8; u8 fA, fB; s32 fC; u8 f10, f11, f12, f13, f14, f15, f16, f17; s32 f18, f1C; SvRec_05454C r[3]; s32 ofs[4]; } Sv_05454C;
+struct G548_05454C { u8 p[0xCC]; u8 fCC; u8 pCD[3]; u8 fD0, fD1, fD2, fD3; u8 pD4[0x25]; u8 fF9, fFA; u8 pFB; u16 fFC, fFE; u8 p100[5]; u8 f105; u8 p106[0x1A]; u8 f120; u8 p121[0x37]; s32 f158; s32 f15C; s32 f160; };
+
+s32 sub_0805454C(s32 arg0)
+{
+    Sv_05454C s;
+    s32 n;
+    s.f0 = 16;
+    s.f2 = 0x60;
+    s.f4 = 0xAC0;
+    s.f6 = gUnk_030019B8;
+    s.f7 = gUnk_030019B9;
+    s.f8 = gUnk_030019BA;
+    s.fA = gUnk_030019BC;
+    if ((s8)(*(struct G548_05454C *) &gUnk_03003670).fD0 == 0) sub_08053CEC();
+    s.fB = gUnk_030019BD;
+    s.fC = (*(struct G548_05454C *) &gUnk_03003670).f160;
+    s.f10 = (*(struct G548_05454C *) &gUnk_03003670).f105;
+    s.f11 = ((*(struct G548_05454C *) &gUnk_03003670).fFA & 0xF) << 4 | ((*(struct G548_05454C *) &gUnk_03003670).fF9 & 0xF);
+    if ((s8)(*(struct G548_05454C *) &gUnk_03003670).fCC == 10 && (s8)(*(struct G548_05454C *) &gUnk_03003670).f120 == 3) s.f14 = 20;
+    else s.f14 = (*(struct G548_05454C *) &gUnk_03003670).fD0;
+    s.f15 = (*(struct G548_05454C *) &gUnk_03003670).fD1;
+    s.f16 = (*(struct G548_05454C *) &gUnk_03003670).fD2;
+    s.f17 = (*(struct G548_05454C *) &gUnk_03003670).fD3;
+    s.f13 = (*(struct G548_05454C *) &gUnk_03003670).f158;
+    s.f18 = 0;
+    s.f1C = 0;
+    sub_0803ED08(0, &s.r[0].f0, &s.r[0].f2, &s.r[0].f4, &s.r[0].f6, &s.r[0].f8);
+    sub_0803ED08(1, &s.r[1].f0, &s.r[1].f2, &s.r[1].f4, &s.r[1].f6, &s.r[1].f8);
+    sub_0803ED08(2, &s.r[2].f0, &s.r[2].f2, &s.r[2].f4, &s.r[2].f6, &s.r[2].f8);
+    s.r[0].fC = gUnk_030019BE[0];
+    s.r[1].fC = gUnk_030019BE[1];
+    s.r[2].fC = gUnk_030019BE[2];
+    s.f12 = sub_08054DF8() & 3;
+    n = s.f2 / 4;
+    switch (s.f12) {
+    case 0:
+    default:
+        s.f12 = 0;
+        n = sub_080544F8(arg0, n, 0, &s);
+        n = sub_080544F8(arg0, n, 1, &s);
+        n = sub_080544F8(arg0, n, 2, &s);
+        n = sub_080544F8(arg0, n, 3, &s);
+        break;
+    case 1:
+        n = sub_080544F8(arg0, n, 1, &s);
+        n = sub_080544F8(arg0, n, 2, &s);
+        n = sub_080544F8(arg0, n, 3, &s);
+        n = sub_080544F8(arg0, n, 0, &s);
+        break;
+    case 2:
+        n = sub_080544F8(arg0, n, 2, &s);
+        n = sub_080544F8(arg0, n, 3, &s);
+        n = sub_080544F8(arg0, n, 0, &s);
+        n = sub_080544F8(arg0, n, 1, &s);
+        break;
+    case 3:
+        n = sub_080544F8(arg0, n, 3, &s);
+        n = sub_080544F8(arg0, n, 0, &s);
+        n = sub_080544F8(arg0, n, 1, &s);
+        n = sub_080544F8(arg0, n, 2, &s);
+        break;
+    }
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080544D0)(arg0, 0, &s, s.f2);
+    n *= 4;
+    if (n == s.f2 + s.f4) return n; return 0;
+}
 
 s32 sub_080547DC(s32 *a, s32 b, s32 *c, u32 d)
 {
@@ -51,7 +118,61 @@ s32 sub_080547DC(s32 *a, s32 b, s32 *c, u32 d)
   return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08054804);
+typedef struct { s16 f0, f2, f4, f6; s32 f8; u8 fC; u8 pD[3]; } SvRec_054804;
+typedef struct { u16 f0; s16 f2, f4; u8 f6, f7; u16 f8; u8 fA, fB; s32 fC; u8 f10, f11, f12, f13, f14, f15, f16, f17; u8 p18[8]; SvRec_054804 r[3]; s32 ofs[4]; } Sv_054804;
+struct G548_054804 { u8 p[0xCC]; u8 fCC; u8 pCD[3]; u8 fD0, fD1, fD2, fD3; u8 pD4[0x25]; u8 fF9, fFA; u8 pFB; u16 fFC, fFE; u8 p100[5]; u8 f105; u8 p106[0x52]; s32 f158; s32 f15C; s32 f160; };
+
+s32 sub_08054804(s32 arg0)
+{
+    Sv_054804 s;
+    u32 n, k; s32 n2; u8 *q; struct G548_054804 *g;
+
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080547DC)(arg0, 0, &s, 0x60);
+    if (s.f0 != 0x10) return 0;
+
+    k = 0x800;
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080547DC)(arg0, s.ofs[0], gUnk_020356C0, k);
+    n = k; n += 0x60;
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080547DC)(arg0, s.ofs[1], gUnk_02031640, 0x80);
+    n += 0x80;
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080547DC)(arg0, s.ofs[2], gUnk_0202D000, 0x40);
+    n += 0x40;
+    k = 0x200;
+    ((s32 (*)(s32 a, s32 b, void *c, u32 d)) sub_080547DC)(arg0, s.ofs[3], ((u8 *) &gUnk_02031440), k);
+    n += k;
+    if (n != s.f2 + s.f4) return 0;
+    gUnk_030019B8 = s.f6;
+    gUnk_030019B9 = s.f7;
+    gUnk_030019BA = s.f8;
+    gUnk_030019BC = s.fA;
+    gUnk_030019BD = s.fB;
+    gUnk_030019BE[0] = s.r[0].fC;
+    gUnk_030019BE[1] = s.r[1].fC;
+    gUnk_030019BE[2] = s.r[2].fC;
+    (*(struct G548_054804 *) &gUnk_03003670).f160 = s.fC;
+    (*(struct G548_054804 *) &gUnk_03003670).f105 = s.f10;
+    (*(struct G548_054804 *) &gUnk_03003670).fF9 = n2 = s.f11 & 0xF;
+    (*(struct G548_054804 *) &gUnk_03003670).fFA = s.f11 >> 4;
+    if ((*(struct G548_054804 *) &gUnk_03003670).fF9 == 0) {
+        (*(struct G548_054804 *) &gUnk_03003670).fFC = 0x200;
+        (*(struct G548_054804 *) &gUnk_03003670).fFE = 0x100;
+    } else {
+        (*(struct G548_054804 *) &gUnk_03003670).fFC = 0x100;
+        (*(struct G548_054804 *) &gUnk_03003670).fFE = 0x200;
+    }
+    (*(struct G548_054804 *) &gUnk_03003670).fD0 = s.f14;
+    (*(struct G548_054804 *) &gUnk_03003670).fD1 = s.f15;
+    (*(struct G548_054804 *) &gUnk_03003670).fD2 = s.f16;
+    (*(struct G548_054804 *) &gUnk_03003670).fD3 = s.f17;
+    (*(struct G548_054804 *) &gUnk_03003670).fCC = s.f14;
+    (*(struct G548_054804 *) &gUnk_03003670).f158 = s.f13;
+    sub_08053D08();
+    ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) sub_0803F150)(0, s.r[0].f0, s.r[0].f2, s.r[0].f4, s.r[0].f6, s.r[0].f8);
+    ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) sub_0803F150)(1, s.r[1].f0, s.r[1].f2, s.r[1].f4, s.r[1].f6, s.r[1].f8);
+    ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) sub_0803F150)(2, s.r[2].f0, s.r[2].f2, s.r[2].f4, s.r[2].f6, s.r[2].f8);
+    sub_0803F0E8();
+    return n;
+}
 
 struct S_0549DC { u8 f[8]; volatile u16 a, b; };
 
@@ -315,7 +436,54 @@ s32 sub_08054E28(void)
   return gUnk_030019C8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080544F8", sub_08054E34);
+extern u8 gUnk_08250EC8_054E34[][8] __asm__("gUnk_08250EC8");
+
+void sub_08054E34(s32 a, s32 b)
+{
+  s32 i;
+  s32 j;
+  s32 f;
+  s32 c;
+  for (i = 0; gUnk_08250EC8_054E34[i][0] != 0; i++)
+  {
+    f = 0;
+    j = 0;
+    do
+    {
+      c = gUnk_08250EC8_054E34[i][j];
+      if (c == a)
+      {
+        f = 1;
+      }
+      j++;
+      if (f == 1)
+      {
+        break;
+      }
+      if (c == 0)
+      {
+        break;
+      }
+    }
+    while (1);
+    if (f == 1)
+    {
+      found:
+      for (j = 0; (c = gUnk_08250EC8_054E34[i][j]) != 0; j++)
+      {
+        gUnk_030019D0[c] = gUnk_03001A84;
+      }
+
+
+      return;
+    }
+  }
+
+  if (b == 0)
+  {
+    gUnk_030019D0[a] = gUnk_03001A84;
+  }
+}
 
 struct D_054EB4 { u32 s, d, c; };
 

@@ -4,7 +4,85 @@ void Entity2A_State0(struct Entity *None)
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_2a_2", Entity2A_State1);
+typedef struct St_s00C714 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_00C714;
+typedef struct Ent_s00C714 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s00C714 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_00C714;
+typedef struct Pt_s00C714 { s16 f0; u16 f2; s16 f4; } Pt_00C714;
+
+void Entity2A_State1(void *e, void *p) {
+    s32 n, m;
+    ((Pt_00C714 *) p)->f2 &= 0xFEEF;
+    if (sub_08024E94((u8 *) e) <= 8) {
+        switch (sub_08054DF8() % 10) {
+        default:
+            if (sub_08024E94((u8 *) e) <= 7) ((Pt_00C714 *) p)->f4 = sub_08024E94((u8 *) e);
+            else ((Pt_00C714 *) p)->f4 = sub_080066B8((s32) e);
+            if (((Ent_00C714 *) e)->dir == ((Pt_00C714 *) p)->f4) {
+                ((Pt_00C714 *) p)->f0 = 120;
+                ((Ent_00C714 *) e)->f2 = 17;
+                ((Ent_00C714 *) e)->f3 = 1;
+            } else {
+                ((Pt_00C714 *) p)->f0 = 20;
+                ((Ent_00C714 *) e)->f2 = 2;
+                ((Ent_00C714 *) e)->f3 = 1;
+            }
+            if (((s8 *) ((Ent_00C714 *) e)->spr)[16] != 5) sub_080347BC((s32) ((Ent_00C714 *) e)->spr, ((Ent_00C714 *) e)->dir, 5);
+            break;
+        case 8:
+            ((Pt_00C714 *) p)->f4 = 0;
+            ((Ent_00C714 *) e)->f2 = 2;
+            ((Ent_00C714 *) e)->f3 = 5;
+            break;
+        case 9:
+            ((Pt_00C714 *) p)->f4 = 0;
+            ((Ent_00C714 *) e)->f2 = 2;
+            ((Ent_00C714 *) e)->f3 = 7;
+            break;
+        }
+        return;
+    }
+    if (((Pt_00C714 *) p)->f2 & 1) {
+        n = ((Pt_00C714 *) p)->f4;
+        m = sub_08054DF8() & 1;
+        if (m) m = n - 2;
+        else m = n + 2;
+        ((Pt_00C714 *) p)->f4 = m & 6;
+        { s32 q = ((Pt_00C714 *) p)->f2; m = 0x10; m |= q; ((Pt_00C714 *) p)->f2 = m; }
+        ((Ent_00C714 *) e)->f3 = 3;
+    } else if (((Pt_00C714 *) p)->f2 & 2) {
+        ((Pt_00C714 *) p)->f4 = sub_080242C8(e);
+        ((Pt_00C714 *) p)->f2 |= 0x10;
+        ((Ent_00C714 *) e)->f3 = 3;
+    } else if (((Pt_00C714 *) p)->f2 & 0x40) {
+        ((Ent_00C714 *) e)->f2 = 9;
+        return;
+    } else {
+        switch (sub_08054DF8() % 4) {
+        default:
+        case 0:
+            ((Pt_00C714 *) p)->f4 = sub_08054DF8() & 6;
+            ((Ent_00C714 *) e)->f3 = 3;
+            break;
+        case 2:
+            ((Pt_00C714 *) p)->f4 = 0;
+            ((Ent_00C714 *) e)->f3 = 5;
+            break;
+        case 3:
+            ((Pt_00C714 *) p)->f4 = 0;
+            ((Ent_00C714 *) e)->f3 = 7;
+            break;
+        }
+    }
+    ((Pt_00C714 *) p)->f4 = sub_080243C0(((Ent_00C714 *) e)->dir, ((Pt_00C714 *) p)->f4, &((Ent_00C714 *) e)->x);
+    if (((Pt_00C714 *) p)->f4 != ((Ent_00C714 *) e)->dir) {
+        ((Ent_00C714 *) e)->vx = ((Ent_00C714 *) e)->vy = ((Ent_00C714 *) e)->vz = 0;
+        sub_080347BC((s32) ((Ent_00C714 *) e)->spr, ((Ent_00C714 *) e)->dir, 5);
+        ((Pt_00C714 *) p)->f0 = 20;
+        ((Ent_00C714 *) e)->f2 = 2;
+    } else {
+        ((Pt_00C714 *) p)->f0 = 0;
+        ((Ent_00C714 *) e)->f2 = 2;
+    }
+}
 
 void Entity2A_State2(struct Entity *self, struct Entity2AData *data)
 {

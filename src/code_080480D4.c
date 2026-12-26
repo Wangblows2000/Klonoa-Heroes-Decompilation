@@ -209,7 +209,24 @@ void sub_08048518(u8 *arg0)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080480D4", sub_08048574);
+void sub_08048574(void *arg0)
+{
+  s32 v[3];
+  u8 *q = M2C_FIELD(arg0, u8 **, 0x50);
+  M2C_FIELD(arg0, s32 *, 0x10) = 0;
+  M2C_FIELD(arg0, s32 *, 0x14) = 0;
+  M2C_FIELD(arg0, s32 *, 0x18) = 0;
+  M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+  M2C_FIELD(arg0, s32 *, 0x20) = 0;
+  M2C_FIELD(arg0, s32 *, 0x24) = 0;
+  M2C_FIELD(arg0, s32 *, 0x44) = 16;
+  M2C_FIELD(arg0, s32 *, 0x48) = 0;
+  sub_08048190((s32) arg0, q, v);
+  M2C_FIELD(arg0, s32 *, 0x10) = ((v[0] - M2C_FIELD(arg0, s32 *, 4)) * M2C_FIELD(arg0, s32 *, 0x48)) / M2C_FIELD(arg0, s32 *, 0x44);
+  M2C_FIELD(arg0, s32 *, 0x18) = ((v[2] - M2C_FIELD(arg0, s32 *, 12)) * M2C_FIELD(arg0, s32 *, 0x48)) / M2C_FIELD(arg0, s32 *, 0x44);
+  M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+  M2C_FIELD(arg0, u8 *, 3)++;
+}
 
 void sub_080485D4(u8 *arg0)
 {
@@ -711,7 +728,24 @@ void sub_08049010(s32 arg0)
   sub_08048220((void *) arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_080480D4", sub_08049040);
+void sub_08049040(void *arg0)
+{
+  s32 v[3];
+  u8 *q = M2C_FIELD(arg0, u8 **, 0x50);
+  M2C_FIELD(arg0, s32 *, 0x10) = 0;
+  M2C_FIELD(arg0, s32 *, 0x14) = 0;
+  M2C_FIELD(arg0, s32 *, 0x18) = 0;
+  M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+  M2C_FIELD(arg0, s32 *, 0x20) = 0;
+  M2C_FIELD(arg0, s32 *, 0x24) = 0;
+  M2C_FIELD(arg0, s32 *, 0x44) = 16;
+  M2C_FIELD(arg0, s32 *, 0x48) = 0;
+  sub_08048190((s32) arg0, q, v);
+  M2C_FIELD(arg0, s32 *, 0x10) = ((v[0] - M2C_FIELD(arg0, s32 *, 4)) * M2C_FIELD(arg0, s32 *, 0x48)) / M2C_FIELD(arg0, s32 *, 0x44);
+  M2C_FIELD(arg0, s32 *, 0x18) = ((v[2] - M2C_FIELD(arg0, s32 *, 12)) * M2C_FIELD(arg0, s32 *, 0x48)) / M2C_FIELD(arg0, s32 *, 0x44);
+  M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+  M2C_FIELD(arg0, u8 *, 3)++;
+}
 
 void sub_080490A0(u8 *arg0)
 {

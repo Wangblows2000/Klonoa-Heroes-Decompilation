@@ -120,7 +120,52 @@ void Entity86_State2(struct Entity *self)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_86", Entity86_State3);
+typedef struct St_s003904 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_003904;
+typedef struct Ent_s003904 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s003904 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_003904;
+typedef struct E54_s003904 { u8 p[0x48]; struct E54_s003904 *f48; u8 p4C[8]; } E54_003904;
+typedef struct Gu_s003904 { u8 p[0x48]; s32 f48; E54_003904 l[8]; } Gu_003904;
+
+void Entity86_State3(void *e) {
+    s32 a, i;
+    void *t;
+    E54_003904 *q;
+    Gu_003904 *g;
+    Ent_003904 *o = (Ent_003904 *) ((Ent_003904 *) e)->f44;
+    a = sub_08006718((s32) e);
+    if (((Ent_003904 *) e)->f1 == 0x86) {
+        ((Ent_003904 *) e)->x = o->x - 0x1000;
+        ((Ent_003904 *) e)->y = o->y + 0x1200;
+        if (a > 224) a = 32;
+        else if (a > 128) a = 128;
+        else if (a <= 31) a = 32;
+        if (a <= 79) ((Ent_003904 *) e)->dir = 0;
+        else if (a > 112) ((Ent_003904 *) e)->dir = 2;
+        else ((Ent_003904 *) e)->dir = 1;
+    } else {
+        ((Ent_003904 *) e)->x = o->x + 0x1000;
+        ((Ent_003904 *) e)->y = o->y + 0x1200;
+        if (a > 160) a = 0;
+        else if (a > 96) a = 96;
+        if (a <= 15) ((Ent_003904 *) e)->dir = 6;
+        else if (a > 48) ((Ent_003904 *) e)->dir = 0;
+        else ((Ent_003904 *) e)->dir = 7;
+    }
+    ((Ent_003904 *) e)->vx = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 4;
+    ((Ent_003904 *) e)->vy = -0x100;
+    ((Ent_003904 *) e)->vz = (gUnk_0806A82C[a & 0xFF] >> 4) * 4;
+    g = &(*(Gu_003904 *) &gUnk_020316C0);
+    g->f48 = 0;
+    o = e;
+    for (i = 0; i < 8; i++) {
+        q = &(*(Gu_003904 *) &gUnk_020316C0).l[i];
+        o = ((void * (*)(void *, void *, u8)) sub_08004180)(q, o, a);
+        if (i != 7) q->f48 = &((*(Gu_003904 *) &gUnk_020316C0).l + 1)[i];
+    }
+    ((Ent_003904 *) e)->f48 = (s32) (*(Gu_003904 *) &gUnk_020316C0).l;
+    ((Ent_003904 *) e)->f4C = 30;
+    ((Ent_003904 *) e)->f2 = 4;
+    m4aSongNumStart(0xD3);
+}
 
 void Entity86_State4(struct Entity *self)
 {

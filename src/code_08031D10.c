@@ -334,7 +334,80 @@ void sub_0803217C(s32 arg0, s32 arg1)
   sub_0802D36C(arg0 + 0x80);
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_080321A4);
+void sub_080321A4(Big_0321A4 *arg0) {
+    s32 i;
+    s32 n;
+    Slot_0321A4 *s;
+    u8 *p;
+
+    if (M2C_FIELD(arg0->f194, s32 *, 0x18) & 0x80) {
+        arg0->fE4 |= 0x40000;
+    } else {
+        arg0->fE4 &= ~0x40000;
+    }
+    sub_08032068(arg0->f1D8[0]);
+    sub_08032068(arg0->f1D8[1]);
+    sub_08032068(arg0->f1D8[2]);
+    sub_08032068(arg0->f1D8[3]);
+    arg0->fE4 |= 1;
+    arg0->f104 = 0;
+    sub_08032104((u8 *)arg0, (s32)arg0);
+    sub_0803217C((s32)arg0, (s32)arg0);
+    arg0->fE4 ^= 1;
+    if (arg0->f100 != 0) {
+        n = 0;
+        for (i = 0, s = arg0->f100; i < 16; i++, s++) {
+            if (s->fB0 != 0) {
+                arg0->f104 = i;
+                sub_08032104((u8 *)s, (s32)arg0);
+                n++;
+                if (n >= arg0->fFC) break;
+            }
+        }
+        n = 0;
+        for (i = 0, s = arg0->f100; i < 16; i++, s++) {
+            if (s->fB0 != 0) {
+                arg0->f104 = i;
+                sub_0803217C((s32)s, (s32)arg0);
+                n++;
+                if (n >= arg0->fFC) break;
+            }
+        }
+    }
+    if (arg0->f198 != 0) {
+        if (arg0->f198 & 3) {
+            if (arg0->f19C < arg0->f19E) arg0->f19C++;
+        }
+        if (arg0->f198 & 0x18) {
+            if (arg0->f1A0 < arg0->f1A2) arg0->f1A0++;
+        }
+        if (arg0->f198 & 0x20) sub_080338D0(arg0->f1B8[0]);
+        if (arg0->f198 & 0x40) sub_080338D0(arg0->f1B8[1]);
+        if (arg0->f198 & 0x80) sub_080338D0(arg0->f1B8[2]);
+        if (arg0->f198 & 0x1000) sub_080338D0(arg0->f1B8[3]);
+        if (arg0->f198 & 0x600) {
+            if (arg0->f1A4 < arg0->f1A6) arg0->f1A4++;
+        }
+    }
+    sub_0802D2E4(arg0->f1D8[0]);
+    sub_0802D2E4(arg0->f1D8[1]);
+    sub_0802D2E4(arg0->f1D8[2]);
+    sub_0802D2E4(arg0->f1D8[3]);
+    p = arg0->f39C[0];
+    for (i = 0; i < 32; i++, p += 0x34) {
+        if (((s32 (*)(u8 *)) sub_0802F1B0)(p) != 0) {
+            sub_0802F3AC(p);
+        }
+    }
+    if (arg0->fE4 & 8) {
+        sub_0802EBD4(arg0->f194);
+        arg0->fE4 ^= 8;
+    }
+    while (arg0->fE8 != 0) {
+        arg0->fE8--;
+        sub_08031D20((u8 *)arg0, arg0->fEC[arg0->fE8]);
+    }
+}
 
 s32 sub_08032420(u8 *arg0, u8 *arg1)
 {
@@ -521,7 +594,136 @@ s32 sub_08032BD8(u8 *arg0)
   return var_r1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/code_08031D10", sub_08032C04);
+void sub_08032C04(Big_032C04 *arg0) {
+    u8 *p = arg0->f334;
+    u8 *q;
+    u16 fl;
+    u16 v;
+    u16 a;
+    u8 *o;
+
+    if (arg0->f198 & 1) {
+        if (arg0->f198 & 4) {
+            arg0->f198 &= ~4;
+            v = sub_0802CC6C((s32)p, 0);
+            if (!(v & 0x2000)) {
+                v |= 0x2000;
+                sub_0802CC54(p, 0, v);
+            }
+        }
+        if (arg0->f19C >= arg0->f19E) {
+            v = 0x2078;
+        } else {
+            a = arg0->f19C * 32 / arg0->f19E;
+            v = arg0->f19C * 40 / arg0->f19E;
+            v = (a << 8) | (0xA0 - v);
+        }
+        sub_0802CC54(p, 16, v);
+    } else if (arg0->f198 & 2) {
+        if (arg0->f19C >= arg0->f19E) {
+            arg0->f198 &= ~6;
+            arg0->f19E = 0;
+            arg0->f19C = 0;
+            sub_0802CC54(p, 16, 0xA0);
+            v = sub_0802CC6C((s32)p, 0);
+            v &= 0xDFFF;
+            sub_0802CC54(p, 0, v);
+        } else {
+            u16 d = arg0->f19E - arg0->f19C;
+            a = d * 32 / arg0->f19E;
+            v = d * 40 / arg0->f19E;
+            v = (a << 8) | (0xA0 - v);
+            sub_0802CC54(p, 16, v);
+        }
+    }
+    if (arg0->f198 & 0x18) {
+        if (arg0->f198 & 8) {
+            a = arg0->f1A0;
+        } else {
+            a = arg0->f1A2 - arg0->f1A0;
+        }
+        v = sub_08032A9C(a, -64, arg0->f1A2 * arg0->f1A2, arg0->f1A2, 64);
+        sub_0802CC54(p, 11, v);
+    }
+    fl = 0;
+    if (arg0->f198 & 0x20) {
+        q = arg0->f1B8[0];
+        fl |= 3;
+        if (sub_08033948(q)) {
+            sub_08033938(q);
+            v = sub_08032BD8((u8 *)arg0);
+            if (!(arg0->f198 & 0x2000)) {
+                v |= 0xC0;
+            } else {
+                v |= 0x80;
+            }
+            sub_0802CC54(p, 12, v);
+        }
+        v = sub_080338F4((u16 *)q, 16);
+        sub_0802CC54(p, 13, v);
+        if (sub_08033960(q)) {
+            if (sub_08033974(q)) sub_0802CC54(p, 12, 0x3F00);
+            arg0->f198 &= ~0x2020;
+            sub_0803382C((s32)q);
+        }
+    }
+    if (arg0->f198 & 0x4000) {
+        arg0->f198 &= ~0x4000;
+        v = sub_0802CC6C((s32)p, 12);
+        v &= 0xC0C0;
+        v |= sub_08032BD8((u8 *)arg0);
+        sub_0802CC54(p, 12, v);
+    }
+    if ((arg0->f198 & 0x40) && !(fl & 5)) {
+        q = arg0->f1B8[1];
+        fl |= 5;
+        if (sub_08033948(q)) {
+            sub_08033938(q);
+            sub_0802CC54(p, 12, (arg0->f2DC | 0x3F40) & 0xFFDF);
+        }
+        v = sub_080338F4((u16 *)q, 16);
+        v = (v << 8) | (16 - v);
+        sub_0802CC54(p, 14, v);
+        if (sub_08033960(q)) {
+            sub_0802CC54(p, 12, 0x3F00);
+            if (sub_0803398C(q)) {
+                v = (arg0->f2DC << 8) & 0xF00;
+                v = sub_0802CC6C((s32)p, 0) & ~v;
+                sub_0802CC54(p, 0, v);
+            }
+            arg0->f198 &= ~0x40;
+            sub_0803382C((s32)q);
+        }
+    }
+    if ((arg0->f198 & 0x1000) && !(fl & 4)) {
+        q = arg0->f1B8[3];
+        if (sub_08033948(q)) sub_08033938(q);
+        v = sub_080338F4((u16 *)q, 16);
+        v = (v << 8) | (16 - v);
+        sub_0802CC54(p, 14, v);
+        if (sub_08033960(q)) {
+            arg0->f198 &= ~0x1000;
+            sub_0803382C((s32)q);
+        }
+    }
+    if (arg0->f198 & 0x100) if (!(arg0->f198 & 0x40)) {
+        arg0->f198 &= ~0x100;
+        v = ((16 - arg0->f2E0) << 8) | arg0->f2E0;
+        sub_0802CC54(p, 14, v);
+    }
+    if (arg0->f2D8 & 0x202) {
+        sub_08032AB8(arg0, (s32)p, 1, arg0->f1D8[2], (s32)arg0->f1D8[3], 0x200, 2, 0x4000);
+    }
+    if (arg0->f2D8 & 0x101) {
+        sub_08032AB8(arg0, (s32)p, 0, arg0->f1D8[0], (s32)arg0->f1D8[1], 0x100, 1, 0x2000);
+    }
+    sub_0802CC80((u32 *)p);
+    for (a = 0, o = arg0->f39C[0]; a < 32; a++, o += 0x34) {
+        if (((s32 (*)(u8 *)) sub_0802F1B0)(o) != 0) {
+            sub_0802F52C(o);
+        }
+    }
+}
 
 void sub_080330B0(Loc_0330B0 *arg0, s32 arg1)
 {

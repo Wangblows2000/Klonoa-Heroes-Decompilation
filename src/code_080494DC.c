@@ -248,7 +248,27 @@ s32 sub_08049AC4(s32 arg0)
 
 INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_08049AF8);
 
-INCLUDE_ASM("asm/nonmatchings/code_080494DC", sub_08049C00);
+void sub_08049C00(void *arg0, u32 arg1)
+{
+  struct 
+  {
+    u32 a : 16;
+    u32 b : 16;
+  } s;
+  s32 n = 0;
+  u8 *q = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), u8 **, 4);
+  u8 *r;
+  s.a = M2C_FIELD(q, u16 *, 12);
+  s.b = M2C_FIELD(q, u16 *, 14);
+  while ((r = sub_08050E04(arg0, ((u8 *) arg0) + 4, (u8 *) (&s), M2C_FIELD(arg0, u8 *, 0), M2C_FIELD(arg0, u8 *, 1), &n)) != 0)
+  {
+    if ((M2C_FIELD(r, s32 *, 8) <= 0) && (r[3] < arg1))
+    {
+      r[3] = arg1;
+    }
+  }
+
+}
 
 void sub_08049C64(u8 *arg0, s32 arg1)
 {

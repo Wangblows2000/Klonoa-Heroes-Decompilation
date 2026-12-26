@@ -138,7 +138,34 @@ void Entity6A_State0(struct Entity *self, struct Entity6AData *data)
   }
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_6a", Entity6A_State1);
+void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
+{
+  s32 temp_r0;
+  s32 var_r1;
+  temp_r0 = sub_08007910(sub_08006538(data->unk_04, (s32) data->unk_0D), 0x2000, data->unk_08, 0x100);
+  data->unk_08 = temp_r0;
+  if (temp_r0 == (-1))
+  {
+    sub_08007954(sub_08006538(data->unk_04, (s32) data->unk_0D), 0xA, 0);
+    sub_0801F970(((struct { u8 pad[14]; s8 : 4; s8 f : 4; } *) (data))->f);
+    sub_080550D8(0x04000052, 0x1000U);
+    sub_080550D8(0x04000000, (u16) (sub_080550FC(0x04000000) | 0x2400));
+    var_r1 = 0;
+    if (!(0xF0 & data->unk_0E))
+    {
+      var_r1 = 1;
+    }
+    ((struct { u8 pad[14]; u8 : 4; u8 f : 4; } *) (data))->f = var_r1;
+    data->unk_0D = ((u8) data->unk_0D) + 1;
+    if (((s32) data->unk_0D) >= 0)
+    {
+      data->unk_0D = 0;
+    }
+    data->unk_08 = 0;
+    data->unk_0F = 0;
+    self->state = (u8) (self->state + 1);
+  }
+}
 
 void sub_0801FB5C(struct Entity *self, struct Entity6AData *data)
 {

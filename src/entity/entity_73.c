@@ -16,7 +16,65 @@ void sub_0800B1C0(s32 arg0)
   sub_080550D8(0x04000000, (0x9FFF & sub_080550FC(0x04000000)) | 0x2000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_73", sub_0800B254);
+typedef struct Gy_s00B254 { u8 p[228]; s16 w, h; } Gy_00B254;
+extern Gy_00B254 gUnk_03003670_00B254 __asm__("gUnk_03003670");
+extern s16 gUnk_082503D0_00B254[][2] __asm__("gUnk_082503D0");
+
+void sub_0800B254(s32 i, s32 x, s32 y)
+{
+  s32 x0;
+  s32 x1;
+  s32 y0;
+  s32 y1;
+  sub_080550D8(0x4000018, (gUnk_082503D0_00B254[i][0] - x) & 0x1FF);
+  sub_080550D8(0x400001A, (gUnk_082503D0_00B254[i][1] - y) & 0x1FF);
+  {
+    s32 k;
+    x0 = x - gUnk_082503D0_00B254[i][0];
+    if (x0 < 0)
+    {
+      x0 = 0;
+    }
+    if (x0 > gUnk_03003670_00B254.w)
+    {
+      x0 = gUnk_03003670_00B254.w;
+    }
+    k = x + 0x100;
+    x1 = k - gUnk_082503D0_00B254[i][0];
+    if (x1 < 0)
+    {
+      x1 = 0;
+    }
+    if (x1 > gUnk_03003670_00B254.w)
+    {
+      x1 = gUnk_03003670_00B254.w;
+    }
+  }
+  {
+    s32 k;
+    y0 = y - gUnk_082503D0_00B254[i][1];
+    if (y0 < 0)
+    {
+      y0 = 0;
+    }
+    if (y0 > gUnk_03003670_00B254.h)
+    {
+      y0 = gUnk_03003670_00B254.h;
+    }
+    k = y + 0x100;
+    y1 = k - gUnk_082503D0_00B254[i][1];
+    if (y1 < 0)
+    {
+      y1 = 0;
+    }
+    if (y1 > gUnk_03003670_00B254.h)
+    {
+      y1 = gUnk_03003670_00B254.h;
+    }
+  }
+  sub_080550D8(0x4000040, ((x0 & 0xFF) << 8) | (x1 & 0xFF));
+  sub_080550D8(0x4000044, ((y0 & 0xFF) << 8) | (y1 & 0xFF));
+}
 
 void sub_0800B338(u8 *arg0)
 {

@@ -108,4 +108,70 @@ void Entity19_State4(struct Entity *self)
   sub_08024E68(self);
 }
 
-INCLUDE_ASM("asm/nonmatchings/entity/entity_19_2", Entity19_Update);
+extern void (*const gUnk_08250E24_021BF4[])(void *arg0) __asm__("gUnk_08250E24");
+void Entity19_Update(struct E1BF4_021BF4 *e)
+{
+  s32 v[3];
+  s32 o[3];
+  s32 d;
+  if (!(e->f4C & 0x8000))
+  {
+    if (sub_08024218(e, ((e->f4C >> 3) & 1) == 0, &d))
+    {
+      if (sub_08024E94((u8 *) e) > 8)
+      {
+        sub_08024D98((s32) e, (d + 4) & 7, 3, 1);
+        e->dir = d;
+        e->f50 = 0x10;
+        e->f44 = 0x14;
+      }
+      e->f4C |= 8;
+    }
+    else
+    {
+      e->f4C &= ~8;
+    }
+  }
+  gUnk_08250E24_021BF4[e->f2](e);
+  if (e->f0)
+  {
+    v[0] = e->vel.x + e->acc.x;
+    v[1] = e->vel.y + e->acc.y;
+    v[2] = e->vel.z + e->acc.z;
+    o[0] = 0;
+    o[1] = 0;
+    o[2] = 0;
+    d = sub_08053200((u8 *) o, (u8 *) v, (u8 *) o);
+    if (!sub_080511E0((s32) (&e->pos), d))
+    {
+      e->pos.x += v[0];
+      e->pos.y += v[1];
+      e->pos.z += v[2];
+      e->f4C &= ~1;
+    }
+    else
+    {
+      e->f4C |= 1;
+    }
+    sub_08024DB8((s32) (&e->acc), 0x20);
+    if (!(e->f4C & 0x8000))
+    {
+      struct S38x_021BF4 *s = e->f38;
+      if (s->f2C != 0)
+      {
+        s->f2C--;
+      }
+      if (s->f0 <= 0)
+      {
+        s->f2C = 0;
+        e->f4C |= 0x8000;
+        e->f2 = 4;
+      }
+      if (e->f30 & 0x80000)
+      {
+        e->f4C |= 0x8000;
+        sub_080009A0((u8 *) e);
+      }
+    }
+  }
+}
