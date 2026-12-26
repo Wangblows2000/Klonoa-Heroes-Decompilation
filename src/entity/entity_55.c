@@ -1,48 +1,48 @@
 #include "global.h"
 
-void *sub_0801F234(struct Entity *self, s32 *arg1, s32 arg2)
+void *Entity55_Spawn(struct Entity *self, s32 *arg1, s32 arg2)
 {
   s32 r;
   s16 *q;
-  u8 *p = (u8 *) sub_08024648(0x55, 0);
+  u8 *p = (u8 *) Entity_CreateEnemy(0x55, 0);
   if (p == 0)
   {
     return 0;
   }
-  M2C_FIELD(p, void (**)(u8 *), 0x3C) = sub_08024A98;
-  M2C_FIELD(p, void (**)(void), 0x40) = sub_08024D80;
-  sub_080410D0(p, 0x10, 0x10);
-  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
+  M2C_FIELD(p, void (**)(u8 *), 0x3C) = Entity_DrawSprite2;
+  M2C_FIELD(p, void (**)(void), 0x40) = Entity_OnHitNone;
+  Entity_SetHitboxSize(p, 0x10, 0x10);
+  Sprite_ClearShadow(M2C_FIELD(p, u8 **, 0x34));
   M2C_FIELD(p, s32 *, 0x4) = arg1[0];
   M2C_FIELD(p, s32 *, 0x8) = arg1[1];
   M2C_FIELD(p, s32 *, 0xC) = arg1[2];
   M2C_FIELD(p, s8 *, 0x2F) = 0;
   M2C_FIELD(p, s32 *, 0x44) = 0x708;
-  M2C_FIELD(p, s32 *, 0x48) = (((sub_08054DF8() % 40) + 0x50) * 2) | 0x07D00000;
+  M2C_FIELD(p, s32 *, 0x48) = (((Random_Next() % 40) + 0x50) * 2) | 0x07D00000;
   M2C_FIELD(p, s32 *, 0x4C) = 0;
   M2C_FIELD(p, s32 *, 0x50) = self;
-  r = (sub_08054DF8() % 150) + 0xC8;
-  M2C_FIELD(p, s32 *, 0x10) = ((gUnk_0806A82C[(arg2 + 0x40) & 0xFF] >> 4) * r) / 0x100;
+  r = (Random_Next() % 150) + 0xC8;
+  M2C_FIELD(p, s32 *, 0x10) = ((gSineTable[(arg2 + 0x40) & 0xFF] >> 4) * r) / 0x100;
   M2C_FIELD(p, s32 *, 0x14) = 0;
-  M2C_FIELD(p, s32 *, 0x18) = ((gUnk_0806A82C[arg2 & 0xFF] >> 4) * r) / 0x100;
-  if (sub_08054DF8() & 1)
+  M2C_FIELD(p, s32 *, 0x18) = ((gSineTable[arg2 & 0xFF] >> 4) * r) / 0x100;
+  if (Random_Next() & 1)
   {
-    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 4);
+    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 4);
     M2C_FIELD(M2C_FIELD(p, u8 **, 0x38), s8 *, 0x30) = 1;
   }
   else
   {
-    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
+    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
     M2C_FIELD(M2C_FIELD(p, u8 **, 0x38), s8 *, 0x30) = 2;
   }
   q = M2C_FIELD(p, s16 **, 0x38);
-  if (!(sub_08054DF8() & 3))
+  if (!(Random_Next() & 3))
   {
     *q >>= 1;
   }
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164(p, 0x78);
+    Entity_ScaleStatsPercent(p, 0x78);
   }
   return p;
 }
@@ -58,7 +58,7 @@ void Entity55_Update(void *e) {
     s8 *q;
     s32 k, m;
     St_01F35C *st = ((Ent_01F35C *) e)->st;
-    if (sub_08024218(e, (((Ent_01F35C *) e)->f4C & 1) == 0, 0)) {
+    if (Entity_CheckPlayerContact(e, (((Ent_01F35C *) e)->f4C & 1) == 0, 0)) {
         ((Ent_01F35C *) e)->f4C |= 1;
         st->f0 -= st->f2 >> 1;
         if (st->f0 < 0) st->f0 = 0;
@@ -68,12 +68,12 @@ void Entity55_Update(void *e) {
     ((Ent_01F35C *) e)->x += ((Ent_01F35C *) e)->vx;
     ((Ent_01F35C *) e)->y += ((Ent_01F35C *) e)->vy;
     ((Ent_01F35C *) e)->z += ((Ent_01F35C *) e)->vz;
-    sub_08007840(&((Ent_01F35C *) e)->vx, 0x200, 3);
+    VecXZ_ClampAndDecelerate(&((Ent_01F35C *) e)->vx, 0x200, 3);
     if ((((Ent_01F35C *) e)->f4C & 0x100) == 0 && st->f0 <= st->f2 >> 1) {
-        if (st->f30 == 1) sub_080347BC((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 5);
-        else sub_080347BC((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 7);
-        sub_080410D0((u8 *) e, 8, 8);
-        sub_080241B8((u8 *) e, 7);
+        if (st->f30 == 1) Sprite_SetAnim((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 5);
+        else Sprite_SetAnim((s32) ((Ent_01F35C *) e)->spr, ((Ent_01F35C *) e)->dir, 7);
+        Entity_SetHitboxSize((u8 *) e, 8, 8);
+        Entity_SetAttackRecord((u8 *) e, 7);
         ((Ent_01F35C *) e)->f4C |= 0x100;
     }
     o = (Hd_01F35C *) ((Ent_01F35C *) e)->f50;
@@ -91,7 +91,7 @@ zero:
         k = ((Ent_01F35C *) e)->f48;
         m = k & 0xFFFF;
         k >>= 16;
-        sub_08027B50(q[4], &v, m, k);
+        Vec3_FromDirection(q[4], &v, m, k);
         ((Ent_01F35C *) e)->vx += v.x;
         ((Ent_01F35C *) e)->vy += v.y;
         ((Ent_01F35C *) e)->vz += v.z;
@@ -99,8 +99,8 @@ zero:
     }
     if (--((Ent_01F35C *) e)->f44 <= 0) st->f0 = 0;
     if (st->f0 <= 0) {
-        sub_080526B4(((Ent_01F35C *) e)->st);
-        sub_080344B0((u32) ((Ent_01F35C *) e)->spr);
-        sub_08052FE0((s32) e);
+        StatsPool_Free(((Ent_01F35C *) e)->st);
+        Sprite_Free((u32) ((Ent_01F35C *) e)->spr);
+        Entity_Clear((s32) e);
     }
 }

@@ -2,12 +2,12 @@
 
 void *Entity5B_Spawn(struct Entity *self)
 {
-  u8 *e = sub_08053034();
+  u8 *e = Entity_Alloc();
   u8 *s;
   void *r;
   if (e != 0)
   {
-    sub_08052FE0((s32) e);
+    Entity_Clear((s32) e);
     s = M2C_FIELD(e, u8 **, 0x38);
     e[0] = 3;
     e[1] = 91;
@@ -32,6 +32,6 @@ void Entity5B_Update(struct Entity *self)
 {
   if (self->flags & 0x80000)
   {
-    sub_08052FE0((s32) self);
+    Entity_Clear((s32) self);
   }
 }

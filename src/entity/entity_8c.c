@@ -1,42 +1,42 @@
 #include "global.h"
 
-void sub_08024D80(void)
+void Entity_OnHitNone(void)
 {
 }
 
-void sub_08024D84(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
+void Entity_SetKnockback(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
 {
-  sub_08027B50(arg1, ((u8 *) self) + 0x1C, arg2, arg3);
+  Vec3_FromDirection(arg1, ((u8 *) self) + 0x1C, arg2, arg3);
 }
 
-void sub_08024D98(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
+void Entity_SetKnockbackScaled(struct Entity *self, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 v2;
   s32 v1;
   s32 v0;
-  v0 = gUnk_03003080 * arg2;
+  v0 = gTimeScale * arg2;
   v1 = 8;
   v2 = arg3 << v1;
-  sub_08027B50(arg1, ((u8 *) self) + 0x1CU, v0, v2);
+  Vec3_FromDirection(arg1, ((u8 *) self) + 0x1CU, v0, v2);
 }
 
-void sub_08024DB8(s32 arg0, s32 arg1)
+void Vec3_DecayByTimeScale(s32 arg0, s32 arg1)
 {
-  arg1 = (arg1 * gUnk_03003060) / 0x100;
-  sub_08007840((void *) arg0, 0x800, arg1);
+  arg1 = (arg1 * gTimeScaleFriction) / 0x100;
+  VecXZ_ClampAndDecelerate((void *) arg0, 0x800, arg1);
 }
 
-void sub_08024DE0(u8 *arg0)
+void Vec3_ScaleXZByTimeScale(u8 *arg0)
 {
   s32 var_r0;
   s32 var_r0_2;
-  var_r0 = M2C_FIELD(arg0, s32 *, 0) * gUnk_03003080;
+  var_r0 = M2C_FIELD(arg0, s32 *, 0) * gTimeScale;
   if (var_r0 < 0)
   {
     var_r0 += 0xFF;
   }
   M2C_FIELD(arg0, s32 *, 0) = (s32) (var_r0 >> 8);
-  var_r0_2 = M2C_FIELD(arg0, s32 *, 8) * gUnk_03003080;
+  var_r0_2 = M2C_FIELD(arg0, s32 *, 8) * gTimeScale;
   if (var_r0_2 < 0)
   {
     var_r0_2 += 0xFF;
@@ -44,10 +44,10 @@ void sub_08024DE0(u8 *arg0)
   M2C_FIELD(arg0, s32 *, 8) = (s32) (var_r0_2 >> 8);
 }
 
-s32 sub_08024E10(s32 arg0)
+s32 ScaleByTimeScale(s32 arg0)
 {
   s32 var_r0;
-  var_r0 = arg0 * gUnk_03003080;
+  var_r0 = arg0 * gTimeScale;
   if (var_r0 < 0)
   {
     var_r0 += 0xFF;
@@ -55,12 +55,12 @@ s32 sub_08024E10(s32 arg0)
   return var_r0 >> 8;
 }
 
-s32 sub_08024E28(s32 arg0)
+s32 ScaleDurationByTimeScale(s32 arg0)
 {
-  return ((s32) (arg0 << 8)) / ((s32) gUnk_03003080);
+  return ((s32) (arg0 << 8)) / ((s32) gTimeScale);
 }
 
-void sub_08024E3C(struct Entity *self)
+void Entity_StoreHpToPlacement(struct Entity *self)
 {
   struct Stats *temp_r0;
   u8 *temp_r4;
@@ -71,54 +71,54 @@ void sub_08024E3C(struct Entity *self)
     M2C_FIELD(temp_r4, u16 *, 0x1E) = (u16) ((u16) temp_r0->unk_00);
     return;
   }
-  sub_08025158((s32) self->type);
+  KillCount_AddEnemy((s32) self->type);
   M2C_FIELD(temp_r4, u16 *, 0x1E) = 0xFFFFU;
 }
 
-void sub_08024E68(struct Entity *self)
+void Entity_Destroy(struct Entity *self)
 {
   struct Sprite *temp_r0;
   if (((s32) self->stats) != 0)
   {
-    sub_08024E3C(self);
-    sub_080526B4((s32) self->stats);
+    Entity_StoreHpToPlacement(self);
+    StatsPool_Free((s32) self->stats);
   }
   temp_r0 = (u32) self->sprite;
   if (temp_r0 != 0)
   {
-    sub_080344B0(temp_r0);
+    Sprite_Free(temp_r0);
   }
-  sub_08052FE0((s32) self);
+  Entity_Clear((s32) self);
 }
 
-s32 sub_08024E94(struct Entity *self)
+s32 Entity_GetHomeRange(struct Entity *self)
 {
   return M2C_FIELD(M2C_FIELD(self->stats, void **, 0x20), s32 *, 8);
 }
 
-s32 sub_08024E9C(struct Entity *self)
+s32 Entity_GetRange1(struct Entity *self)
 {
   return M2C_FIELD(M2C_FIELD(self->stats, void **, 0x20), s32 *, 0xC);
 }
 
-s32 sub_08024EA4(struct Entity *self)
+s32 Entity_GetRange2(struct Entity *self)
 {
   return M2C_FIELD(M2C_FIELD(self->stats, void **, 0x20), s32 *, 0x10);
 }
 
-void *sub_08024EAC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, struct Entity *arg6, s32 arg7)
+void *Entity8C_Spawn(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, struct Entity *arg6, s32 arg7)
 {
   u8 *temp_r0;
-  temp_r0 = sub_08024934(arg2, arg3);
+  temp_r0 = Entity_CreateEffectAnim(arg2, arg3);
   if (temp_r0 == 0)
   {
     return 0;
   }
   M2C_FIELD(temp_r0, s8 *, 1) = 0x8C;
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
-  M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08024D80;
-  sub_080346BC(M2C_FIELD(temp_r0, void **, 0x34));
-  sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), arg4);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawSprite2;
+  M2C_FIELD(temp_r0, void (**)(), 0x40) = Entity_OnHitNone;
+  Sprite_ClearShadow(M2C_FIELD(temp_r0, void **, 0x34));
+  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), arg4);
   M2C_FIELD(temp_r0, s8 *, 0x2F) = (s8) arg1;
   M2C_FIELD(temp_r0, s32 *, 0x44) = 0;
   M2C_FIELD(temp_r0, s32 *, 0x48) = arg5;
@@ -145,10 +145,10 @@ void Entity8C_Update(struct Entity *self)
   u8 *t;
   if (ENTITY_DATA(self, Entity8CData)->unk_04 == 0)
   {
-    if (sub_08034824(self->sprite) != 0)
+    if (Sprite_IsAnimDone(self->sprite) != 0)
     {
-      sub_080344B0((u32) self->sprite);
-      sub_08052FE0((s32) self);
+      Sprite_Free((u32) self->sprite);
+      Entity_Clear((s32) self);
       return;
     }
   }
@@ -156,7 +156,7 @@ void Entity8C_Update(struct Entity *self)
   {
     if (ENTITY_DATA(self, Entity8CData)->unk_04 > 0)
     {
-      if (sub_08034824(self->sprite) != 0)
+      if (Sprite_IsAnimDone(self->sprite) != 0)
       {
         ENTITY_DATA(self, Entity8CData)->unk_04 -= 1;
       }
@@ -164,8 +164,8 @@ void Entity8C_Update(struct Entity *self)
   }
   if ((ENTITY_DATA(self, Entity8CData)->unk_00 != 0) || ((ENTITY_DATA(self, Entity8CData)->unk_0C >= 0) && ((--ENTITY_DATA(self, Entity8CData)->unk_0C) == 0)))
   {
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
     return;
   }
   t = ENTITY_DATA(self, Entity8CData)->unk_08;

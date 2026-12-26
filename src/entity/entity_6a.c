@@ -1,115 +1,115 @@
 #include "global.h"
 
-void sub_0801F778(void)
+void Entity6A_SaveDisplayRegisters(void)
 {
-  u8 *g = (u8 *) (&gUnk_020316C0);
-  M2C_FIELD(g, u16 *, 4) = sub_080550FC(0x04000000);
-  M2C_FIELD(g, u16 *, 6) = sub_080550FC(0x04000050);
-  M2C_FIELD(g, u16 *, 8) = sub_080550FC(0x04000052);
-  M2C_FIELD(g, u16 *, 0xA) = sub_080550FC(0x0400000C);
-  M2C_FIELD(g, u16 *, 0xC) = sub_080550FC(0x04000040);
-  M2C_FIELD(g, u16 *, 0xE) = sub_080550FC(0x04000044);
-  M2C_FIELD(g, u16 *, 0x10) = sub_080550FC(0x04000018);
-  M2C_FIELD(g, u16 *, 0x12) = sub_080550FC(0x0400001A);
-  M2C_FIELD(g, u16 *, 0x14) = sub_080550FC(0x04000048);
-  M2C_FIELD(g, u16 *, 0x16) = sub_080550FC(0x0400004A);
-  M2C_FIELD(g, s32 *, 0) = sub_0804EAD0(1, 0);
-  sub_080550D8(0x04000000, 0xFDFF & sub_080550FC(0x04000000));
+  u8 *g = (u8 *) (&gSharedWork);
+  M2C_FIELD(g, u16 *, 4) = IoRegs_Get(0x04000000);
+  M2C_FIELD(g, u16 *, 6) = IoRegs_Get(0x04000050);
+  M2C_FIELD(g, u16 *, 8) = IoRegs_Get(0x04000052);
+  M2C_FIELD(g, u16 *, 0xA) = IoRegs_Get(0x0400000C);
+  M2C_FIELD(g, u16 *, 0xC) = IoRegs_Get(0x04000040);
+  M2C_FIELD(g, u16 *, 0xE) = IoRegs_Get(0x04000044);
+  M2C_FIELD(g, u16 *, 0x10) = IoRegs_Get(0x04000018);
+  M2C_FIELD(g, u16 *, 0x12) = IoRegs_Get(0x0400001A);
+  M2C_FIELD(g, u16 *, 0x14) = IoRegs_Get(0x04000048);
+  M2C_FIELD(g, u16 *, 0x16) = IoRegs_Get(0x0400004A);
+  M2C_FIELD(g, s32 *, 0) = Map_ExchangeLayerTilemap(1, 0);
+  IoRegs_Set(0x04000000, 0xFDFF & IoRegs_Get(0x04000000));
 }
 
-void sub_0801F81C(void)
+void Entity6A_RestoreDisplayRegisters(void)
 {
-  sub_0804EAD0(1, M2C_FIELD((u8 *) (&gUnk_020316C0), s32 *, 0));
-  sub_080550D8(0x04000000, M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 4));
-  sub_080550D8(0x04000050, M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 6));
-  sub_080550D8(0x04000052, M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 8));
-  sub_080550D8(0x0400000C, gUnk_020316C0.unk_0A);
-  sub_080550D8(0x04000040, gUnk_020316C0.unk_0C);
-  sub_080550D8(0x04000044, gUnk_020316C0.unk_0E);
-  sub_080550D8(0x04000018, gUnk_020316C0.unk_10);
-  sub_080550D8(0x0400001A, gUnk_020316C0.unk_12);
-  sub_080550D8(0x04000048, M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 0x14));
-  sub_080550D8(0x0400004A, M2C_FIELD((u8 *) (&gUnk_020316C0), u16 *, 0x16));
-  sub_080550D8(0x04000000, 0xFBFF & sub_080550FC(0x04000000));
+  Map_ExchangeLayerTilemap(1, M2C_FIELD((u8 *) (&gSharedWork), s32 *, 0));
+  IoRegs_Set(0x04000000, M2C_FIELD((u8 *) (&gSharedWork), u16 *, 4));
+  IoRegs_Set(0x04000050, M2C_FIELD((u8 *) (&gSharedWork), u16 *, 6));
+  IoRegs_Set(0x04000052, M2C_FIELD((u8 *) (&gSharedWork), u16 *, 8));
+  IoRegs_Set(0x0400000C, gSharedWork.unk_0A);
+  IoRegs_Set(0x04000040, gSharedWork.unk_0C);
+  IoRegs_Set(0x04000044, gSharedWork.unk_0E);
+  IoRegs_Set(0x04000018, gSharedWork.unk_10);
+  IoRegs_Set(0x0400001A, gSharedWork.unk_12);
+  IoRegs_Set(0x04000048, M2C_FIELD((u8 *) (&gSharedWork), u16 *, 0x14));
+  IoRegs_Set(0x0400004A, M2C_FIELD((u8 *) (&gSharedWork), u16 *, 0x16));
+  IoRegs_Set(0x04000000, 0xFBFF & IoRegs_Get(0x04000000));
 }
 
-void sub_0801F8C0(s32 arg0, s32 arg1)
+void Entity6A_UpdateBgPosition(s32 arg0, s32 arg1)
 {
   s32 x1;
   s32 x2;
   s32 y1;
   s32 y2;
-  sub_080550D8(0x04000018, (0x80 - arg0) & 0x1FF);
-  sub_080550D8(0x0400001A, (0x80 - arg1) & 0x1FF);
+  IoRegs_Set(0x04000018, (0x80 - arg0) & 0x1FF);
+  IoRegs_Set(0x0400001A, (0x80 - arg1) & 0x1FF);
   x1 = arg0 - 0x80;
   if (x1 < 0)
   {
     x1 = 0;
   }
-  if (x1 > gUnk_03003670.unk_E4)
+  if (x1 > gGameState.unk_E4)
   {
-    x1 = gUnk_03003670.unk_E4;
+    x1 = gGameState.unk_E4;
   }
   x2 = arg0 + 0x80;
   if (x2 < 0)
   {
     x2 = 0;
   }
-  if (x2 > gUnk_03003670.unk_E4)
+  if (x2 > gGameState.unk_E4)
   {
-    x2 = gUnk_03003670.unk_E4;
+    x2 = gGameState.unk_E4;
   }
   y1 = arg1 - 0x80;
   if (y1 < 0)
   {
     y1 = 0;
   }
-  if (y1 > gUnk_03003670.unk_E6)
+  if (y1 > gGameState.unk_E6)
   {
-    y1 = gUnk_03003670.unk_E6;
+    y1 = gGameState.unk_E6;
   }
   y2 = arg1 + 0x80;
   if (y2 < 0)
   {
     y2 = 0;
   }
-  if (y2 > gUnk_03003670.unk_E6)
+  if (y2 > gGameState.unk_E6)
   {
-    y2 = gUnk_03003670.unk_E6;
+    y2 = gGameState.unk_E6;
   }
-  sub_080550D8(0x04000040, ((x1 & 0xFF) << 8) | (x2 & 0xFF));
-  sub_080550D8(0x04000044, ((y1 & 0xFF) << 8) | (y2 & 0xFF));
+  IoRegs_Set(0x04000040, ((x1 & 0xFF) << 8) | (x2 & 0xFF));
+  IoRegs_Set(0x04000044, ((y1 & 0xFF) << 8) | (y2 & 0xFF));
 }
 
-void sub_0801F970(s32 arg0)
+void Entity6A_SetupBlend(s32 arg0)
 {
-  sub_080550D8(0x0400000C, 0x401U);
-  sub_080550D8(0x04000050, 0x1A44U);
-  sub_080550D8(0x04000048, (0xFF00 & sub_080550FC(0x04000048)) | 0x3F);
-  sub_080550D8(0x0400004A, (0xFF00 & sub_080550FC(0x0400004A)) | 0x1B);
+  IoRegs_Set(0x0400000C, 0x401U);
+  IoRegs_Set(0x04000050, 0x1A44U);
+  IoRegs_Set(0x04000048, (0xFF00 & IoRegs_Get(0x04000048)) | 0x3F);
+  IoRegs_Set(0x0400004A, (0xFF00 & IoRegs_Get(0x0400004A)) | 0x1B);
 }
 
-void *sub_0801F9CC(struct Entity *self)
+void *Entity6A_Spawn(struct Entity *self)
 {
   u8 *q;
   u8 *r;
-  u8 *p = sub_08053034();
+  u8 *p = Entity_Alloc();
   if (p != 0)
   {
-    sub_08052FE0((s32) p);
-    sub_0801F778();
+    Entity_Clear((s32) p);
+    Entity6A_SaveDisplayRegisters();
     M2C_FIELD(p, u8 *, 0x0) = 3;
     M2C_FIELD(p, u8 *, 0x1) = 0x6A;
-    M2C_FIELD(p, void (**)(void), 0x40) = sub_08024D80;
+    M2C_FIELD(p, void (**)(void), 0x40) = Entity_OnHitNone;
     M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
     M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
     M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
-    sub_0801F970(0);
-    sub_080550D8(0x04000052, 0x1000);
-    sub_080550D8(0x04000000, sub_080550FC(0x04000000) & 0x9BFF);
+    Entity6A_SetupBlend(0);
+    IoRegs_Set(0x04000052, 0x1000);
+    IoRegs_Set(0x04000000, IoRegs_Get(0x04000000) & 0x9BFF);
     q = p + 0x44;
     M2C_FIELD(q, s32 *, 0x0) = self;
-    M2C_FIELD(q, void **, 0x4) = sub_08006538(gUnk_08267940, 2);
+    M2C_FIELD(q, void **, 0x4) = Archive_GetFile(gMenuPack, 2);
     M2C_FIELD(q, s32 *, 0x8) = 0;
     M2C_FIELD(q, s8 *, 0xC) = 0;
     M2C_FIELD(q, s8 *, 0xD) = 0;
@@ -128,8 +128,8 @@ void *sub_0801F9CC(struct Entity *self)
 void Entity6A_State0(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
-  sub_080550D8(0x04000000, 0x9BFF & sub_080550FC(0x04000000));
-  temp_r0 = sub_080078CC(sub_08006538(data->unk_04, (s32) data->unk_0D), 0x20, data->unk_08, 0x1000);
+  IoRegs_Set(0x04000000, 0x9BFF & IoRegs_Get(0x04000000));
+  temp_r0 = Graphics_QueueTilesChunk(Archive_GetFile(data->unk_04, (s32) data->unk_0D), 0x20, data->unk_08, 0x1000);
   data->unk_08 = temp_r0;
   if (temp_r0 == (-1))
   {
@@ -142,14 +142,14 @@ void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
   s32 var_r1;
-  temp_r0 = sub_08007910(sub_08006538(data->unk_04, (s32) data->unk_0D), 0x2000, data->unk_08, 0x100);
+  temp_r0 = Graphics_QueueTilemapChunk(Archive_GetFile(data->unk_04, (s32) data->unk_0D), 0x2000, data->unk_08, 0x100);
   data->unk_08 = temp_r0;
   if (temp_r0 == (-1))
   {
-    sub_08007954(sub_08006538(data->unk_04, (s32) data->unk_0D), 0xA, 0);
-    sub_0801F970(((struct { u8 pad[14]; s8 : 4; s8 f : 4; } *) (data))->f);
-    sub_080550D8(0x04000052, 0x1000U);
-    sub_080550D8(0x04000000, (u16) (sub_080550FC(0x04000000) | 0x2400));
+    Graphics_LoadPaletteRotated(Archive_GetFile(data->unk_04, (s32) data->unk_0D), 0xA, 0);
+    Entity6A_SetupBlend(((struct { u8 pad[14]; s8 : 4; s8 f : 4; } *) (data))->f);
+    IoRegs_Set(0x04000052, 0x1000U);
+    IoRegs_Set(0x04000000, (u16) (IoRegs_Get(0x04000000) | 0x2400));
     var_r1 = 0;
     if (!(0xF0 & data->unk_0E))
     {
@@ -167,13 +167,13 @@ void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
   }
 }
 
-void sub_0801FB5C(struct Entity *self, struct Entity6AData *data)
+void Entity6A_AnimateBg(struct Entity *self, struct Entity6AData *data)
 {
   s32 t;
   if ((((u8) data->unk_0C) & 3) == 0)
   {
-    t = (s32) sub_08006538(data->unk_04, data->unk_0D);
-    sub_080079B8(t, 10, 8 - ((s8) ((data->unk_0C / 4) % 8)), 8);
+    t = (s32) Archive_GetFile(data->unk_04, data->unk_0D);
+    Graphics_LoadPaletteCycled(t, 10, 8 - ((s8) ((data->unk_0C / 4) % 8)), 8);
   }
   if (data->unk_0C < 32)
   {
@@ -205,8 +205,8 @@ void Entity6A_State2(struct Entity *self, struct Entity6AData *data)
   {
     self->state += 1;
   }
-  sub_080550D8(0x04000052, (u16) (((0x10 - (((s8) ((u8) data->unk_0F)) / 8)) << 8) | (data->unk_0F / 8)));
-  sub_0801FB5C(self, data);
+  IoRegs_Set(0x04000052, (u16) (((0x10 - (((s8) ((u8) data->unk_0F)) / 8)) << 8) | (data->unk_0F / 8)));
+  Entity6A_AnimateBg(self, data);
 }
 
 void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
@@ -218,8 +218,8 @@ void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
   {
     r = 1;
   }
-  sub_080550D8(0x4000052, 0x808);
-  sub_0801FB5C((s32) self, data);
+  IoRegs_Set(0x4000052, 0x808);
+  Entity6A_AnimateBg((s32) self, data);
   if (r)
   {
     data->unk_0F = 0x40;
@@ -236,14 +236,14 @@ void Entity6A_State4(struct Entity *self, struct Entity6AData *data)
   {
     self->state = self->state + 1;
   }
-  sub_080550D8(0x04000052, (u16) (((0x10 - ((s8) (data->unk_0F / 8))) << 8) | (data->unk_0F / 8)));
-  sub_0801FB5C(self, data);
+  IoRegs_Set(0x04000052, (u16) (((0x10 - ((s8) (data->unk_0F / 8))) << 8) | (data->unk_0F / 8)));
+  Entity6A_AnimateBg(self, data);
 }
 
 void Entity6A_State5(struct Entity *self)
 {
-  sub_0801F81C();
-  sub_08052FE0(self);
+  Entity6A_RestoreDisplayRegisters();
+  Entity_Clear(self);
 }
 
 void Entity6A_Update(struct Entity *self)
@@ -251,10 +251,10 @@ void Entity6A_Update(struct Entity *self)
   struct Entity6AData *v0;
   u8 *temp_r3;
   v0 = ((u8 *) self) + 0x44;
-  gUnk_08250D98[self->state](self, v0);
+  gEntity6AStateTable[self->state](self, v0);
   if (self->active != 0)
   {
     temp_r3 = ENTITY_DATA(self, Entity6AData)->unk_00;
-    sub_0801F8C0((((s32) M2C_FIELD(temp_r3, s32 *, 4)) >> 8) - gUnk_03005F60.unk_62, (((s32) M2C_FIELD(temp_r3, s32 *, 0xC)) >> 8) - gUnk_03005F60.unk_64);
+    Entity6A_UpdateBgPosition((((s32) M2C_FIELD(temp_r3, s32 *, 4)) >> 8) - gInput.unk_62, (((s32) M2C_FIELD(temp_r3, s32 *, 0xC)) >> 8) - gInput.unk_64);
   }
 }

@@ -1,14 +1,14 @@
 #include "global.h"
 
-void *sub_08000A88(u8 *arg0)
+void *Entity8E_Spawn(u8 *arg0)
 {
   u8 *temp_r0;
-  temp_r0 = sub_08024888(0x8E, 0x8B);
+  temp_r0 = Entity_CreateEffect(0x8E, 0x8B);
   if (0 == temp_r0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08000704;
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity8B_DrawScaled;
   M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
   M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 8);
@@ -50,9 +50,9 @@ void Entity8E_State3(struct Entity *self)
   }
 }
 
-extern void (*const gUnk_0824FFF8_000B14[])(u8 *arg0) __asm__("gUnk_0824FFF8");
+extern void (*const gEntity8EStateFuncs_000B14[])(u8 *arg0) __asm__("gEntity8EStateFuncs");
 
 void Entity8E_Update(struct Entity *self)
 {
-  gUnk_0824FFF8_000B14[((u8 *) self)[2]](self);
+  gEntity8EStateFuncs_000B14[((u8 *) self)[2]](self);
 }

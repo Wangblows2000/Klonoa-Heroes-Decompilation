@@ -7,19 +7,23 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-26 23:11:24Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-26 23:17:22Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
-| Entities | `████████████████████` 100.00% | 124,560 / 124,560 | 1,167 / 1,167 | 0 |
-| Engine | `███████████████████░` 97.42% | 279,948 / 287,340 | 2,388 / 2,420 | 32 |
+| Enemies, bosses and spawned entities | `████████████████████` 100.00% | 124,560 / 124,560 | 1,167 / 1,167 | 0 |
+| Objects and effects | `███████████████████░` 98.49% | 19,844 / 20,148 | 179 / 180 | 1 |
+| Player characters | `███████████████████░` 99.92% | 64,604 / 64,652 | 705 / 706 | 1 |
+| Menus | `███████████████████░` 98.43% | 110,524 / 112,280 | 636 / 643 | 7 |
+| Story, cutscenes and world map | `██████████████████░░` 94.08% | 47,796 / 50,800 | 430 / 443 | 13 |
+| Engine and game flow | `███████████████████░` 96.51% | 38,084 / 39,460 | 442 / 448 | 6 |
 | SDK (sound, EEPROM, BIOS, startup) | `████████████████████` 100.00% | 10,268 / 10,268 | 158 / 158 | 0 |
 | C runtime (libgcc, libc) | `████████████████████` 100.00% | 3,660 / 3,660 | 108 / 108 | 0 |
-| **Total** | `███████████████████░` 98.26% | 418,436 / 425,828 | 3,821 / 3,853 | 32 |
+| **Total** | `███████████████████░` 98.47% | 419,340 / 425,828 | 3,825 / 3,853 | 28 |
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**
-- Functions with an evidence-based name: 948 / 3,655 (25.9%)
+- Functions with an evidence-based name: 3,634 / 3,655 (99.4%)
 - "Matched" means compiled from source and identical to the original. The rest is linked in as disassembly.
 
 <!-- dashboard:end -->
@@ -41,12 +45,12 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 
 | Path | Contents |
 |---|---|
-| `src/` | C source in original link order (`ld_script.ld`) |
+| `src/` | C source by subsystem: `entity`, `object`, `effect`, `player`, `menu`, `story`, `cutscene`, `worldmap`, `engine`, `game`, `lib`. Link order is in `ld_script.ld` |
 | `asm/` | Startup code, BIOS call wrappers, hand-written assembly |
 | `asm/nonmatchings/` | Functions with no matching C yet, spliced in with `INCLUDE_ASM` |
 | `data/` | Read-only and initialised data with symbols |
 | `include/` | Types, prototypes and variables |
 | `tools/assets/` | Asset extraction and round-trip check |
-| `docs/` | Progress and technical notes |
+| `docs/` | Progress, symbol evidence, asset formats, verification |
 
-Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet.
+Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet. `docs/symbols.md` gives the evidence for each recovered name. File boundaries are inferred, so some files hold more than their name says.

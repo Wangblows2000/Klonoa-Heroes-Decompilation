@@ -1,33 +1,33 @@
 #include "global.h"
 
-void *sub_08017484(u8 *arg0, s32 arg1)
+void *Entity66_SpawnOnTarget(u8 *arg0, s32 arg1)
 {
   u8 *temp_r0;
   u8 *temp_r0_2;
-  temp_r0 = sub_08024934(0x66, 0xD);
+  temp_r0 = Entity_CreateEffectAnim(0x66, 0xD);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  if (0x10 & sub_08027CF4(M2C_FIELD(arg0, u8 *, 1)))
+  if (0x10 & EntityType_GetFlags(M2C_FIELD(arg0, u8 *, 1)))
   {
-    sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 7);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 7);
   }
   else
   {
-    sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 6);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 6);
   }
   M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
   M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-  temp_r0_2 = sub_0804E2B4(0, arg1);
+  temp_r0_2 = EnemyStats_GetEntry(0, arg1);
   M2C_FIELD(temp_r0, s32 *, 0x44) = (s32) M2C_FIELD(temp_r0_2, s16 *, 0x16);
   M2C_FIELD(temp_r0, void **, 0x48) = arg0;
   M2C_FIELD(temp_r0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_r0_2, s16 *, 0x16);
   M2C_FIELD(temp_r0, s32 *, 0x50) = (s32) M2C_FIELD(temp_r0_2, s16 *, 0x1E);
   M2C_FIELD(temp_r0, s8 *, 2) = 0;
   M2C_FIELD(temp_r0, s8 *, 3) = 1;
-  sub_08024B10(temp_r0, 0xBD);
+  Entity_PlaySoundIfOnScreen(temp_r0, 0xBD);
   return temp_r0;
 }
 
@@ -37,7 +37,7 @@ void Entity66_Update(struct Entity *self)
   u8 temp_r1;
   u8 *temp_r5;
   temp_r5 = ENTITY_DATA(self, Entity66Data)->unk_04;
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     self->substate = 0U;
   }
@@ -58,7 +58,7 @@ void Entity66_Update(struct Entity *self)
     }
     if (ENTITY_DATA(self, Entity66Data)->unk_00 == ENTITY_DATA(self, Entity66Data)->unk_08)
     {
-      sub_080241F0(temp_r5, ENTITY_DATA(self, Entity66Data)->unk_0C);
+      Entity_AddAttack(temp_r5, ENTITY_DATA(self, Entity66Data)->unk_0C);
     }
   }
   else
@@ -69,8 +69,8 @@ void Entity66_Update(struct Entity *self)
   ENTITY_DATA(self, Entity66Data)->unk_00 = temp_r0;
   if (temp_r0 <= 0)
   {
-    sub_08024200(temp_r5);
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    Entity_ReloadStatsKeepHp(temp_r5);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
   }
 }

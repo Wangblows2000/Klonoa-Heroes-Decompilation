@@ -16,9 +16,9 @@ void Entity57_State1_Sub1(struct Entity *self, struct Entity57Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  self->callback = sub_080249C8;
+  self->callback = Entity_DrawWithHpBar;
   self->substate = 2;
-  sub_0804E308(self, self->type);
+  EnemyStats_CopyToEntity(self, self->type);
   v1 = 0x7FFF & data->unk_02;
   v3 = 0xFEFF;
   data->unk_02 = (u16) (v1 & v3);
@@ -27,11 +27,11 @@ void Entity57_State1_Sub1(struct Entity *self, struct Entity57Data *data)
   v0->flags = (-0x100001) & v2;
 }
 
-void sub_08012500(s32 arg0, s32 arg1, s32 arg2)
+void Entity57_OnHit(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 v0;
   v0 = arg1 + 0x44;
-  sub_08024D84(arg1, arg2, 4, 1);
+  Entity_SetKnockback(arg1, arg2, 4, 1);
   M2C_FIELD(v0, s16 *, 0xA) = 0x10;
 }
 
@@ -41,11 +41,11 @@ void Entity57_State1_Sub2(struct Entity *self)
   temp_r0 = self->type;
   if ((temp_r0 == 0x57) || (temp_r0 == 0x9B))
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 9);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 9);
   }
   else
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 6);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 6);
   }
   self->substate = 3;
 }
@@ -67,9 +67,9 @@ void Entity57_State1_Sub3(struct Entity *self, struct Entity57Data *data)
   {
     a -= 0x40;
   }
-  x = M2C_FIELD(data->unk_04, s32 *, 4) + ((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 0x20);
+  x = M2C_FIELD(data->unk_04, s32 *, 4) + ((gSineTable[(a + 0x40) & 0xFF] >> 4) * 0x20);
   y = M2C_FIELD(data->unk_04, s32 *, 8);
-  z = M2C_FIELD(data->unk_04, s32 *, 0xC) + ((gUnk_0806A82C[a & 0xFF] >> 4) * 0x20);
+  z = M2C_FIELD(data->unk_04, s32 *, 0xC) + ((gSineTable[a & 0xFF] >> 4) * 0x20);
   t = self->stats;
   t->unk_34 = x;
   t->unk_38 = y;
@@ -96,27 +96,27 @@ void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
   u8 temp_r0_2;
   u8 *temp_r0;
   struct Stats *temp_r1;
-  temp_r0 = sub_08006590(data->unk_04, 0x80);
+  temp_r0 = Entity_FindTargetablePlayerInRadius(data->unk_04, 0x80);
   if (temp_r0 != 0)
   {
     temp_r1 = self->stats;
     temp_r1->unk_34 = (s32) M2C_FIELD(temp_r0, s32 *, 4);
     temp_r1->unk_38 = (s32) (M2C_FIELD(temp_r0, s32 *, 8) + 0x800);
     temp_r1->unk_3C = (s32) M2C_FIELD(temp_r0, s32 *, 0xC);
-    self->direction = (u8) sub_08053200(((u8 *) self) + 4, temp_r0 + 4, (u8 *) sp10);
+    self->direction = (u8) Vec3_GetDirection8(((u8 *) self) + 4, temp_r0 + 4, (u8 *) sp10);
     data->unk_00 = 0x20;
     self->substate = 6;
     temp_r0_2 = self->type;
     if ((temp_r0_2 == 0x57) || (temp_r0_2 == 0x9B))
     {
       v0 = (u8) self->direction;
-      sub_080347BC((s32) self->sprite, (s32) ((s8) v0), 0xA);
+      Sprite_SetAnim((s32) self->sprite, (s32) ((s8) v0), 0xA);
     }
     else
     {
-      sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 7);
+      Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 7);
     }
-    sub_08024EAC(((u8 *) self) + 4, 0, 0x8C, 0x5A, 2, 0, (s32) self, 0x20);
+    Entity8C_Spawn(((u8 *) self) + 4, 0, 0x8C, 0x5A, 2, 0, (s32) self, 0x20);
     return;
   }
   self->substate = 2;
@@ -126,7 +126,7 @@ void Entity57_State1_Sub6(struct Entity *self, struct Entity57Data *data)
 {
   s32 sp8[1];
   s32 sp0[2];
-  sub_08027B50((((s8) ((u8) self->direction)) + 4) & 7, (u8 *) sp0, (s32) ((s16) data->unk_00), 0x20);
+  Vec3_FromDirection((((s8) ((u8) self->direction)) + 4) & 7, (u8 *) sp0, (s32) ((s16) data->unk_00), 0x20);
   self->velX = ((struct { s32 f; } *) (sp0))->f;
   self->velY = 0x20;
   self->velZ = ((struct { volatile s32 f; } *) (sp8))->f;
@@ -166,7 +166,7 @@ void Entity57_State1_Sub7(struct Entity *self, struct Entity57Data *data)
   }
   if ((((s32) ((s16) data->unk_00)) > 6) && (!(2 & data->unk_00)))
   {
-    sub_08013BB4((s32) (((u8 *) self) + 4), 1);
+    Entity8C_SpawnRandomParticle((s32) (((u8 *) self) + 4), 1);
   }
 }
 
@@ -185,7 +185,7 @@ void Entity57_State1_Sub8(struct Entity *self, struct Entity57Data *data)
 void Entity57_State1_Sub9(u8 *arg0, struct Entity57Data *data)
 {
   M2C_FIELD(arg0, s32 *, 0x10) = (M2C_FIELD(arg0, s32 *, 0x14) = (M2C_FIELD(arg0, s32 *, 0x18) = (M2C_FIELD(arg0, s32 *, 0x1C) = (M2C_FIELD(arg0, s32 *, 0x20) = (M2C_FIELD(arg0, s32 *, 0x24) = 0)))));
-  sub_080347BC(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
   M2C_FIELD(arg0, s32 *, 0x3C) = 0;
   data->unk_00 = data->unk_0F * 60;
   arg0[3] = 0xA;
@@ -211,20 +211,20 @@ void Entity57_State1_Sub10(struct Entity *self, struct Entity57Data *data)
     }
     else
     {
-      self->callback = sub_08024A98;
+      self->callback = Entity_DrawSprite2;
     }
   }
 }
 
 void Entity57_State1_Sub11(struct Entity *self)
 {
-  if ((sub_08025044() == 0) && (((s32) self->flags) >= 0))
+  if ((IsWorld10() == 0) && (((s32) self->flags) >= 0))
   {
-    sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+    Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
 typedef struct { u8 pad[6]; u8 a:4; u8 b:4; } NibB_012874;
@@ -242,13 +242,13 @@ void Entity57_State1(u8 *arg0) {
     M2C_FIELD(q, u16 *, 2) |= 0x4000;
   if ((M2C_FIELD(q, u16 *, 2) & 0xC100) == 0x100)
   {
-    r = sub_08024218(arg0, (M2C_FIELD(q, u16 *, 2) & 0x20) == 0, &tmp);
+    r = Entity_CheckPlayerContact(arg0, (M2C_FIELD(q, u16 *, 2) & 0x20) == 0, &tmp);
     if (r != 0)
     {
       if (!(M2C_FIELD(q, u16 *, 2) & 0x20))
       {
         for (i = 0; i < 8; i++)
-          sub_08013BB4((s32 *) (r + 4), 0);
+          Entity8C_SpawnRandomParticle((s32 *) (r + 4), 0);
       }
       M2C_FIELD(q, u16 *, 2) |= 0x20;
     }
@@ -260,7 +260,7 @@ void Entity57_State1(u8 *arg0) {
     pos[0] = M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0x10);
     pos[1] = M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s32 *, 0x14);
     pos[2] = M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD(arg0, s32 *, 0x18);
-    if (sub_08006ED4(pos[0], pos[2]) <= 1)
+    if (CollisionMap_GetWallTypeAt(pos[0], pos[2]) <= 1)
     {
       M2C_FIELD(arg0, s32 *, 4) = pos[0];
       M2C_FIELD(arg0, s32 *, 8) = pos[1];
@@ -268,7 +268,7 @@ void Entity57_State1(u8 *arg0) {
     }
   }
   else
-    sub_08007624(arg0 + 4, arg0 + 0x10);
+    CollisionMap_MoveAndSlide(arg0 + 4, arg0 + 0x10);
   if (M2C_FIELD(arg0, u8 *, 1) == 0x57 || M2C_FIELD(arg0, u8 *, 1) == 0x9B)
     k = ((NibB_012874 *) b)->b;
   else
@@ -310,7 +310,7 @@ void Entity57_State1(u8 *arg0) {
         return;
     }
   }
-  gUnk_08250790[M2C_FIELD(arg0, u8 *, 3)](arg0, q);
+  gEntity57State1SubFuncs[M2C_FIELD(arg0, u8 *, 3)](arg0, q);
   if (M2C_FIELD(arg0, u8 *, 0) == 0)
     return;
   if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))

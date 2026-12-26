@@ -1,24 +1,24 @@
 #include "global.h"
 
-void *sub_0800B744(u8 *arg0, s32 arg1, s32 arg2)
+void *EntityA1_SpawnTargetShake(u8 *arg0, s32 arg1, s32 arg2)
 {
-  u8 *e = sub_08053034();
+  u8 *e = Entity_Alloc();
   void *r;
   if (e != 0)
   {
-    sub_08052FE0((s32) e);
+    Entity_Clear((s32) e);
     e[0] = 3;
     e[1] = 161;
     M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
-    M2C_FIELD(e, s32 *, 0x44) = M2C_FIELD((u8 *) (&gUnk_03003670), s32 *, 0x198);
+    M2C_FIELD(e, s32 *, 0x44) = M2C_FIELD((u8 *) (&gGameState), s32 *, 0x198);
     M2C_FIELD(e, s32 *, 0x48) = arg1;
     M2C_FIELD(e, s32 *, 0x4C) = arg2;
     M2C_FIELD(e, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(e, s32 *, 8) = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(e, s32 *, 12) = M2C_FIELD(arg0, s32 *, 12);
-    M2C_FIELD((u8 *) (&gUnk_03003670), u8 **, 0x198) = e;
+    M2C_FIELD((u8 *) (&gGameState), u8 **, 0x198) = e;
     r = e;
   }
   else
@@ -55,6 +55,6 @@ void EntityA1_Update(struct Entity *self)
     self->posZ = (s32) (M2C_FIELD(temp_r6, s32 *, 0xC) - (var_r1 << 8));
     return;
   }
-  gUnk_03003670.unk_198 = temp_r6;
-  sub_08052FE0((s32) self);
+  gGameState.unk_198 = temp_r6;
+  Entity_Clear((s32) self);
 }

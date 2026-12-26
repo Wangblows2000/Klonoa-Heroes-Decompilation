@@ -5,48 +5,48 @@ typedef struct Ent_s0198F8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay,
 typedef struct Sc_s0198F8 { u8 p[98]; s16 x, y; } Sc_0198F8;
 typedef struct Gx_s0198F8 { u8 p[230]; s16 h; } Gx_0198F8;
 
-void sub_080198F8(void *e) {
+void Entity3A_DrawForms1And2(void *e) {
     s32 z, x, y;
-    sub_08034B2C(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->f1);
+    Sprite_ReloadPalettes(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->f1);
     z = ((Ent_0198F8 *) e)->z >> 8;
-    y = z - (((Ent_0198F8 *) e)->y >> 8) - (*(Sc_0198F8 *) &gUnk_03005F60).y;
+    y = z - (((Ent_0198F8 *) e)->y >> 8) - (*(Sc_0198F8 *) &gInput).y;
     if (y < -32) {
-        x = (((Ent_0198F8 *) e)->x >> 8) - (*(Sc_0198F8 *) &gUnk_03005F60).x;
-        y = z - (*(Sc_0198F8 *) &gUnk_03005F60).y;
-        ((void (*)(u8 *, s32, s16, s16)) sub_08035080)(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->dir, x, y);
-    } else if (y > (*(Gx_0198F8 *) &gUnk_03003670).h + 64) {
-        x = (((Ent_0198F8 *) e)->x >> 8) - (*(Sc_0198F8 *) &gUnk_03005F60).x;
-        y = z - (*(Sc_0198F8 *) &gUnk_03005F60).y;
-        ((void (*)(u8 *, s32, s16, s16)) sub_08035080)(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->dir, x, y);
-    } else sub_08035278(((Ent_0198F8 *) e)->spr, &((Ent_0198F8 *) e)->x, ((Ent_0198F8 *) e)->dir, 64);
+        x = (((Ent_0198F8 *) e)->x >> 8) - (*(Sc_0198F8 *) &gInput).x;
+        y = z - (*(Sc_0198F8 *) &gInput).y;
+        ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->dir, x, y);
+    } else if (y > (*(Gx_0198F8 *) &gGameState).h + 64) {
+        x = (((Ent_0198F8 *) e)->x >> 8) - (*(Sc_0198F8 *) &gInput).x;
+        y = z - (*(Sc_0198F8 *) &gInput).y;
+        ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(((Ent_0198F8 *) e)->spr, ((Ent_0198F8 *) e)->dir, x, y);
+    } else Sprite_DrawWithMargin(((Ent_0198F8 *) e)->spr, &((Ent_0198F8 *) e)->x, ((Ent_0198F8 *) e)->dir, 64);
 }
 
-void sub_08019988(u8 *arg0)
+void Entity3A_DrawStretched(u8 *arg0)
 {
   u16 m[4];
   s32 s;
-  sub_08034B2C(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, u8 *, 0x1));
+  Sprite_ReloadPalettes(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, u8 *, 0x1));
   if (M2C_FIELD(arg0, s32 *, 0x44) != 0)
   {
-    s16 *t = gUnk_0806A82C;
+    s16 *t = gSineTable;
     s = t[((M2C_FIELD(arg0, s32 *, 0x44) << 8) / 80) & 0xFF] >> 4;
     if (s != 0x100)
     {
-      sub_08006C18(s, 0x100, m);
-      s = ((s32 (*)(u16, u16, u16, u16)) sub_08052C70)(m[0], m[1], m[2], m[3]);
-      sub_08034868(M2C_FIELD(arg0, s32 *, 0x34), s, 0);
-      sub_080357C8(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+      Affine_SetScale(s, 0x100, m);
+      s = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(m[0], m[1], m[2], m[3]);
+      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), s, 0);
+      Sprite_DrawAffine(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
     }
     else
     {
-      sub_080350BC(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+      Sprite_Draw(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
     }
   }
 }
 
-s32 sub_08019A18(u8 *arg0)
+s32 Entity3A_IsForm3OnScreen(u8 *arg0)
 {
-  s32 y = ((M2C_FIELD(arg0, s32 *, 0xC) >> 8) - (M2C_FIELD(arg0, s32 *, 0x8) >> 8)) - gUnk_03005F60.unk_64;
+  s32 y = ((M2C_FIELD(arg0, s32 *, 0xC) >> 8) - (M2C_FIELD(arg0, s32 *, 0x8) >> 8)) - gInput.unk_64;
   switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), s8 *, 0x10))
   {
     case 0:
@@ -75,7 +75,7 @@ s32 sub_08019A18(u8 *arg0)
 
     case 19:
       def:
-    if ((y < (-0x20)) || (y > (gUnk_03003670.unk_E6 + 0x40)))
+    if ((y < (-0x20)) || (y > (gGameState.unk_E6 + 0x40)))
     {
       return 0;
     }
@@ -85,7 +85,7 @@ s32 sub_08019A18(u8 *arg0)
     case 10:
       if ((((u8) M2C_FIELD(arg0, s8 *, 0x2F)) <= 1) || (M2C_FIELD(arg0, s8 *, 0x2F) == 7))
     {
-      if ((y < (-0x34)) || (y > (gUnk_03003670.unk_E6 + 0x40)))
+      if ((y < (-0x34)) || (y > (gGameState.unk_E6 + 0x40)))
       {
         return 0;
       }
@@ -94,7 +94,7 @@ s32 sub_08019A18(u8 *arg0)
     {
       if (((u8) (M2C_FIELD(arg0, s8 *, 0x2F) - 3)) <= 2)
       {
-        if ((y < (-0x10)) || (y > (gUnk_03003670.unk_E6 + 0x48)))
+        if ((y < (-0x10)) || (y > (gGameState.unk_E6 + 0x48)))
         {
           return 0;
         }
@@ -109,7 +109,7 @@ s32 sub_08019A18(u8 *arg0)
     case 1:
 
     case 3:
-      if ((y < (-0x20)) || (y > (gUnk_03003670.unk_E6 + 0x48)))
+      if ((y < (-0x20)) || (y > (gGameState.unk_E6 + 0x48)))
     {
       return 0;
     }
@@ -120,7 +120,7 @@ s32 sub_08019A18(u8 *arg0)
     case 8:
 
     case 9:
-      if ((y < (-0x40)) || (y > (gUnk_03003670.unk_E6 + 0x40)))
+      if ((y < (-0x40)) || (y > (gGameState.unk_E6 + 0x40)))
     {
       return 0;
     }
@@ -131,35 +131,35 @@ s32 sub_08019A18(u8 *arg0)
   return 1;
 }
 
-void sub_08019B24(void *arg0)
+void Entity3A_DrawForm3(void *arg0)
 {
-  if (sub_08019A18(arg0))
+  if (Entity3A_IsForm3OnScreen(arg0))
   {
-    sub_08034B2C(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, u8 *, 1));
-    sub_08035278(M2C_FIELD(arg0, void **, 0x34), ((u8 *) arg0) + 4, M2C_FIELD(arg0, s8 *, 0x2F), 80);
+    Sprite_ReloadPalettes(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, u8 *, 1));
+    Sprite_DrawWithMargin(M2C_FIELD(arg0, void **, 0x34), ((u8 *) arg0) + 4, M2C_FIELD(arg0, s8 *, 0x2F), 80);
   }
   else
   {
-    s32 x = (M2C_FIELD(arg0, s32 *, 4) >> 8) - gUnk_03005F60.unk_62;
-    s32 y = (M2C_FIELD(arg0, s32 *, 12) >> 8) - gUnk_03005F60.unk_64;
-    ((void (*)(void *, s32, s16, s16)) sub_08035080)(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), x, y);
+    s32 x = (M2C_FIELD(arg0, s32 *, 4) >> 8) - gInput.unk_62;
+    s32 y = (M2C_FIELD(arg0, s32 *, 12) >> 8) - gInput.unk_64;
+    ((void (*)(void *, s32, s16, s16)) Sprite_AnimateOffscreen)(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), x, y);
   }
 }
 
-void sub_08019B8C(void)
+void Entity3A_NoHitReaction(void)
 {
 }
 
-s32 sub_08019B90(void)
+s32 Entity3A_ReturnZero(void)
 {
   return 0;
 }
 
 s32 Entity3A_Spawn(struct Entity *self)
 {
-  if (sub_08025064(58))
+  if (Enemy_IsWorld10OrUndefeated(58))
   {
-    u8 *p = (u8 *) sub_08024648(58, self);
+    u8 *p = (u8 *) Entity_CreateEnemy(58, self);
     if (p)
     {
       u32 z;
@@ -167,7 +167,7 @@ s32 Entity3A_Spawn(struct Entity *self)
       p[2] = 1;
       p[3] = 1;
       {
-        void *d = (u8 *) (&gUnk_020316C0);
+        void *d = (u8 *) (&gSharedWork);
         volatile u32 *r;
         z = k;
         r = (volatile u32 *) 0x40000D4;
@@ -176,8 +176,8 @@ s32 Entity3A_Spawn(struct Entity *self)
         r[2] = 0x850000AD;
         r[2];
       }
-      sub_08024034();
-      sub_08023FEC();
+      BossTimer_Reset();
+      BossTimer_Save();
       return (s32) p;
     }
   }

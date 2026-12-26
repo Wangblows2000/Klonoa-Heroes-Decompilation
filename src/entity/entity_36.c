@@ -1,39 +1,39 @@
 #include "global.h"
 
-void sub_08022138(s32 arg0, s32 arg1, s32 arg2)
+void Entity36_OnHit(s32 arg0, s32 arg1, s32 arg2)
 {
-  sub_08024D98(arg1, arg2, 2, 1);
+  Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
 }
 
-void *sub_0802214C(struct Entity *self, s32 arg1)
+void *Entity36_SpawnType(struct Entity *self, s32 arg1)
 {
   s32 temp_r0;
   u8 *temp_r5;
-  temp_r0 = sub_08024648(arg1, self);
+  temp_r0 = Entity_CreateEnemy(arg1, self);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  sub_080410D0((void *) temp_r0, 8, 0x10);
-  sub_080346B0(M2C_FIELD(temp_r0, void **, 0x34));
-  sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 2);
+  Entity_SetHitboxSize((void *) temp_r0, 8, 0x10);
+  Sprite_SetShadowSize3(M2C_FIELD(temp_r0, void **, 0x34));
+  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 2);
   temp_r5 = temp_r0 + 0x44;
   M2C_FIELD(temp_r5, s32 *, 8) = 0;
   M2C_FIELD(temp_r0, s8 *, 0x2F) = 0;
   M2C_FIELD(temp_r0, s8 *, 2) = 1;
-  if (sub_08024E94((void *) temp_r0) <= 8)
+  if (Entity_GetHomeRange((void *) temp_r0) <= 8)
   {
-    M2C_FIELD(temp_r5, s8 *, 5) = (s8) sub_08024E94((void *) temp_r0);
+    M2C_FIELD(temp_r5, s8 *, 5) = (s8) Entity_GetHomeRange((void *) temp_r0);
   }
   else
   {
     M2C_FIELD(temp_r5, s8 *, 5) = 9;
-    M2C_FIELD(temp_r0, void (**)(s32, s32, s32), 0x40) = sub_08022138;
+    M2C_FIELD(temp_r0, void (**)(s32, s32, s32), 0x40) = Entity36_OnHit;
   }
   return (void *) temp_r0;
 }
 
 s32 Entity36_Spawn(struct Entity *self)
 {
-  return (s32) sub_0802214C(self, 0x36);
+  return (s32) Entity36_SpawnType(self, 0x36);
 }

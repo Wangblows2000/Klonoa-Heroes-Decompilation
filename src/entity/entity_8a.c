@@ -24,16 +24,16 @@ void Entity8A_Update(struct Entity *self)
 
   }
 
-  if (sub_08034824(self->sprite))
+  if (Sprite_IsAnimDone(self->sprite))
   {
     if ((s32) self->stats)
     {
-      sub_080526B4((s32) self->stats);
+      StatsPool_Free((s32) self->stats);
     }
     if ((s32) self->sprite)
     {
-      sub_080344B0((u32) self->sprite);
+      Sprite_Free((u32) self->sprite);
     }
-    sub_08052FE0((s32) self);
+    Entity_Clear((s32) self);
   }
 }

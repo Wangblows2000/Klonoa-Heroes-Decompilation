@@ -1,16 +1,16 @@
 #include "global.h"
 
-void *sub_08001A40(u8 *arg0, u8 *arg1)
+void *Entity69_Spawn(u8 *arg0, u8 *arg1)
 {
   s32 v0;
   u8 *temp_r0;
-  temp_r0 = sub_08024888(0x69, 0);
+  temp_r0 = Entity_CreateEffect(0x69, 0);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x56);
-  sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), 0, 1);
+  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x56);
+  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), 0, 1);
   M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
   M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 8);
@@ -28,11 +28,11 @@ void Entity69_Update(struct Entity *self)
 {
   s32 temp_r0;
   s32 temp_r2_2;
-  temp_r0 = sub_08034824(self->sprite);
+  temp_r0 = Sprite_IsAnimDone(self->sprite);
   if (temp_r0 != 0)
   {
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
     return;
   }
   self->posX += self->velX;

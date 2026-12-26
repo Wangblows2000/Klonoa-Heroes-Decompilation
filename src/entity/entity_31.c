@@ -2,5 +2,5 @@
 
 s32 Entity31_Spawn(struct Entity *self)
 {
-  return (s32) sub_080212F8(self, 0x31);
+  return (s32) Entity31_SpawnType(self, 0x31);
 }

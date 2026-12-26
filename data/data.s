@@ -2,16 +2,16 @@
 	.align 2, 0
 
 
-	.global gUnk_0824FF7C
-gUnk_0824FF7C:
+	.global gEntity09Animations
+gEntity09Animations:
 	.incbin "baserom.gba", 0x24FF7C, 0x4
 
-	.global gUnk_0824FF80
-gUnk_0824FF80:
+	.global gEntity0AAnimations
+gEntity0AAnimations:
 	.incbin "baserom.gba", 0x24FF80, 0x4
 
-	.global gUnk_0824FF84
-gUnk_0824FF84:
+	.global gEntity09StateFuncs
+gEntity09StateFuncs:
 	.4byte Entity01_State0
 	.4byte Entity01_State1
 	.4byte Entity01_State2
@@ -33,31 +33,31 @@ gUnk_0824FF84:
 	.4byte Entity09_State18
 	.4byte Entity09_State19
 
-	.global gUnk_0824FFD4
-gUnk_0824FFD4:
+	.global gEntity8BStateFuncs
+gEntity8BStateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity8B_State1
 	.4byte Entity8B_State2
 	.4byte Entity8B_State3
 	.4byte Entity8B_State4
 
-	.global gUnk_0824FFE8
-gUnk_0824FFE8:
+	.global gEntity97StateFuncs
+gEntity97StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity97_State1
 	.4byte Entity97_State2
 	.4byte Entity8B_State4
 
-	.global gUnk_0824FFF8
-gUnk_0824FFF8:
+	.global gEntity8EStateFuncs
+gEntity8EStateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity8E_State1
 	.4byte Entity8E_State2
 	.4byte Entity8E_State3
 	.4byte Entity8B_State4
 
-	.global gUnk_0825000C
-gUnk_0825000C:
+	.global gEntity3DStateFuncs
+gEntity3DStateFuncs:
 	.4byte Entity3D_State0
 	.4byte Entity3D_State1
 	.4byte Entity3D_State2
@@ -85,12 +85,12 @@ gUnk_0825000C:
 	.4byte Entity3D_State24
 	.4byte Entity3D_State25
 
-	.global gUnk_08250074
-gUnk_08250074:
+	.global gEntity7CAnimations
+gEntity7CAnimations:
 	.incbin "baserom.gba", 0x250074, 0x10
 
-	.global gUnk_08250084
-gUnk_08250084:
+	.global gEntity7CStateFuncs
+gEntity7CStateFuncs:
 	.4byte Entity7C_State0
 	.4byte Entity7C_State1
 	.4byte Entity7C_State2
@@ -103,8 +103,8 @@ gUnk_08250084:
 	.4byte Entity7C_State9
 	.4byte Entity7C_State10
 
-	.global gUnk_082500B0
-gUnk_082500B0:
+	.global gEntity7DStateFuncs
+gEntity7DStateFuncs:
 	.4byte Entity7D_State0
 	.4byte Entity7D_State1
 	.4byte Entity7D_State2
@@ -114,8 +114,8 @@ gUnk_082500B0:
 	.4byte Entity7D_State6
 	.4byte Entity7D_State7
 
-	.global gUnk_082500D0
-gUnk_082500D0:
+	.global gEntity80StateFuncs
+gEntity80StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity80_State1
 	.4byte Entity80_State2
@@ -130,12 +130,12 @@ gUnk_082500D0:
 	.4byte Entity80_State11
 	.4byte Entity80_State12
 
-	.global gUnk_08250104
-gUnk_08250104:
+	.global gEntity86Animations
+gEntity86Animations:
 	.incbin "baserom.gba", 0x250104, 0x4
 
-	.global gUnk_08250108
-gUnk_08250108:
+	.global gEntity86StateFuncs
+gEntity86StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity86_State1
 	.4byte Entity86_State2
@@ -148,8 +148,8 @@ gUnk_08250108:
 	.4byte Entity86_State9
 	.4byte Entity86_State10
 
-	.global gUnk_08250134
-gUnk_08250134:
+	.global gEntity87StateFuncs
+gEntity87StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity86_State1
 	.4byte Entity86_State2
@@ -162,15 +162,15 @@ gUnk_08250134:
 	.4byte Entity86_State9
 	.4byte Entity86_State10
 
-	.global gUnk_08250160
-gUnk_08250160:
+	.global gEntity88StateFuncs
+gEntity88StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity88_State1
 	.4byte Entity88_State2
 	.4byte Entity88_State3
 
-	.global gUnk_08250170
-gUnk_08250170:
+	.global gEntity1FStateFuncs
+gEntity1FStateFuncs:
 	.4byte Entity1F_State0
 	.4byte Entity1F_State1
 	.4byte Entity1F_State2
@@ -180,8 +180,8 @@ gUnk_08250170:
 	.4byte Entity1F_State6
 	.4byte Entity1F_State7
 
-	.global gUnk_08250190
-gUnk_08250190:
+	.global gEntity21StateFuncs
+gEntity21StateFuncs:
 	.4byte Entity21_State0
 	.4byte Entity21_State1
 	.4byte Entity21_State2
@@ -192,8 +192,8 @@ gUnk_08250190:
 	.4byte Entity21_State7
 	.4byte Entity21_State8
 
-	.global gUnk_082501B4
-gUnk_082501B4:
+	.global gEntity51StateFuncs
+gEntity51StateFuncs:
 	.4byte Entity51_State0
 	.4byte Entity51_State1
 	.4byte Entity51_State2
@@ -201,8 +201,8 @@ gUnk_082501B4:
 	.4byte Entity51_State4
 	.4byte Entity51_State5
 
-	.global gUnk_082501CC
-gUnk_082501CC:
+	.global gEntity62StateFuncs
+gEntity62StateFuncs:
 	.4byte Entity62_State0
 	.4byte Entity62_State1
 	.4byte Entity62_State2
@@ -220,27 +220,27 @@ gUnk_082501CC:
 	.4byte Entity62_State14
 	.4byte Entity62_State15
 
-	.global gUnk_0825020C
-gUnk_0825020C:
-	.4byte sub_0800688C
-	.4byte sub_08006894
-	.4byte sub_08006A38
-	.4byte sub_08006A64
-	.4byte sub_08006A84
-	.4byte sub_08006AA8
-	.4byte sub_08006894
-	.4byte sub_08006A38
-	.4byte sub_08006A64
-	.4byte sub_08006A84
-	.4byte sub_08006AA8
-	.4byte sub_08006894
-	.4byte sub_08006894
-	.4byte sub_08006894
-	.4byte sub_08006894
-	.4byte sub_08006894
+	.global gWallSlideFuncs
+gWallSlideFuncs:
+	.4byte WallSlide_KeepDirection
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_DiagonalBottomRight
+	.4byte WallSlide_DiagonalBottomLeft
+	.4byte WallSlide_DiagonalTopRight
+	.4byte WallSlide_DiagonalTopLeft
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_DiagonalBottomRight
+	.4byte WallSlide_DiagonalBottomLeft
+	.4byte WallSlide_DiagonalTopRight
+	.4byte WallSlide_DiagonalTopLeft
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_ByNeighborTile
+	.4byte WallSlide_ByNeighborTile
 
-	.global gUnk_0825024C
-gUnk_0825024C:
+	.global gEntity11StateFuncs
+gEntity11StateFuncs:
 	.4byte Entity11_State0
 	.4byte Entity11_State1
 	.4byte Entity11_State2
@@ -256,8 +256,8 @@ gUnk_0825024C:
 	.4byte Entity11_State12
 	.4byte Entity11_State13
 
-	.global gUnk_08250284
-gUnk_08250284:
+	.global gEntity46StateFuncs
+gEntity46StateFuncs:
 	.4byte Entity46_State0
 	.4byte Entity46_State1
 	.4byte Entity46_State2
@@ -265,15 +265,15 @@ gUnk_08250284:
 	.4byte Entity46_State4
 	.4byte Entity46_State5
 
-	.global gUnk_0825029C
-gUnk_0825029C:
+	.global gEntity39State1Funcs
+gEntity39State1Funcs:
 	.4byte Entity39_State0
 	.4byte Entity39_State1_Sub1
 	.4byte Entity39_State1_Sub2
 	.4byte Entity39_State1_Sub3
 
-	.global gUnk_082502AC
-gUnk_082502AC:
+	.global gEntity39State2Funcs
+gEntity39State2Funcs:
 	.4byte Entity39_State0
 	.4byte Entity39_State2_Sub1
 	.4byte Entity39_State2_Sub2
@@ -297,8 +297,8 @@ gUnk_082502AC:
 	.4byte Entity39_State1_Sub2
 	.4byte Entity39_State2_Sub21
 
-	.global gUnk_08250304
-gUnk_08250304:
+	.global gEntity39State3Funcs
+gEntity39State3Funcs:
 	.4byte Entity39_State0
 	.4byte Entity39_State3_Sub1
 	.4byte Entity39_State3_Sub2
@@ -329,32 +329,32 @@ gUnk_08250304:
 	.4byte Entity39_State1_Sub2
 	.4byte Entity39_State3_Sub28
 
-	.global gUnk_08250378
-gUnk_08250378:
+	.global gEntity39State4Funcs
+gEntity39State4Funcs:
 	.4byte Entity39_State0
 	.4byte Entity39_State4_Sub1
 	.4byte Entity39_State4_Sub2
 	.4byte Entity39_State4_Sub3
 	.4byte Entity39_State4_Sub4
 
-	.global gUnk_0825038C
-gUnk_0825038C:
+	.global gEntity39StateFuncs
+gEntity39StateFuncs:
 	.4byte Entity39_State0
 	.4byte Entity39_State1
 	.4byte Entity39_State2
 	.4byte Entity39_State3
 	.4byte Entity39_State4
 
-	.global gUnk_082503A0
-gUnk_082503A0:
+	.global gEntity70StateFuncs
+gEntity70StateFuncs:
 	.4byte Entity70_State0
 	.4byte Entity70_State1
 	.4byte Entity70_State2
 	.4byte Entity70_State3
 	.4byte Entity70_State4
 
-	.global gUnk_082503B4
-gUnk_082503B4:
+	.global gEntity74StateFuncs
+gEntity74StateFuncs:
 	.4byte Entity74_State0
 	.4byte Entity74_State1
 	.4byte Entity74_State2
@@ -363,12 +363,12 @@ gUnk_082503B4:
 	.4byte Entity74_State5
 	.4byte Entity74_State6
 
-	.global gUnk_082503D0
-gUnk_082503D0:
+	.global gEntity73FrameCentres
+gEntity73FrameCentres:
 	.incbin "baserom.gba", 0x2503D0, 0x20
 
-	.global gUnk_082503F0
-gUnk_082503F0:
+	.global gEntity73StateFuncs
+gEntity73StateFuncs:
 	.4byte Entity73_State0
 	.4byte Entity73_State1
 	.4byte Entity73_State2
@@ -385,35 +385,35 @@ gUnk_082503F0:
 	.4byte Entity73_State8
 	.4byte Entity73_State14
 
-	.global gUnk_0825042C
-gUnk_0825042C:
+	.global gEntityA3StateFuncs
+gEntityA3StateFuncs:
 	.4byte EntityA3_State0
 	.4byte EntityA3_State1
 	.4byte EntityA3_State2
 	.4byte EntityA3_State3
 
-	.global gUnk_0825043C
-gUnk_0825043C:
+	.global gEntity6CPartOffsets
+gEntity6CPartOffsets:
 	.incbin "baserom.gba", 0x25043C, 0x8
 
-	.global gUnk_08250444
-gUnk_08250444:
+	.global gEntity33StateFuncs
+gEntity33StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity33_State1
 	.4byte Entity33_State2
 	.4byte Entity33_State3
 	.4byte Entity33_State4
 
-	.global gUnk_08250458
-gUnk_08250458:
+	.global gEntity2DAnimSet
+gEntity2DAnimSet:
 	.incbin "baserom.gba", 0x250458, 0x3
 
-	.global gUnk_0825045B
-gUnk_0825045B:
+	.global gEntity30AnimSet
+gEntity30AnimSet:
 	.incbin "baserom.gba", 0x25045B, 0x5
 
-	.global gUnk_08250460
-gUnk_08250460:
+	.global gEntity2AStateFuncs
+gEntity2AStateFuncs:
 	.4byte Entity2A_State0
 	.4byte Entity2A_State1
 	.4byte Entity2A_State2
@@ -434,8 +434,8 @@ gUnk_08250460:
 	.4byte Entity2A_State17
 	.4byte Entity2A_State18
 
-	.global gUnk_082504AC
-gUnk_082504AC:
+	.global gEntity26StateFuncs
+gEntity26StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity26_State1
 	.4byte Entity26_State2
@@ -456,16 +456,16 @@ gUnk_082504AC:
 	.4byte Entity26_State17
 	.4byte Entity26_State18
 
-	.global gUnk_082504F8
-gUnk_082504F8:
+	.global gEntity14AnimSet
+gEntity14AnimSet:
 	.incbin "baserom.gba", 0x2504F8, 0x4
 
-	.global gUnk_082504FC
-gUnk_082504FC:
+	.global gEntity18AnimSet
+gEntity18AnimSet:
 	.incbin "baserom.gba", 0x2504FC, 0x4
 
-	.global gUnk_08250500
-gUnk_08250500:
+	.global gEntity14StateFuncs
+gEntity14StateFuncs:
 	.4byte Entity14_State0
 	.4byte Entity14_State1
 	.4byte Entity14_State2
@@ -478,16 +478,16 @@ gUnk_08250500:
 	.4byte Entity14_State9
 	.4byte Entity14_State10
 
-	.global gUnk_0825052C
-gUnk_0825052C:
+	.global gEntity2DShotOffsetsA
+gEntity2DShotOffsetsA:
 	.incbin "baserom.gba", 0x25052C, 0x20
 
-	.global gUnk_0825054C
-gUnk_0825054C:
+	.global gEntity2DShotOffsetsB
+gEntity2DShotOffsetsB:
 	.incbin "baserom.gba", 0x25054C, 0x20
 
-	.global gUnk_0825056C
-gUnk_0825056C:
+	.global gEntity2DStateFuncs
+gEntity2DStateFuncs:
 	.4byte Entity14_State0
 	.4byte Entity14_State1
 	.4byte Entity14_State2
@@ -500,8 +500,8 @@ gUnk_0825056C:
 	.4byte Entity14_State9
 	.4byte Entity14_State10
 
-	.global gUnk_08250598
-gUnk_08250598:
+	.global gEntity27StateFuncs
+gEntity27StateFuncs:
 	.4byte Entity27_State0
 	.4byte Entity27_State1
 	.4byte Entity27_State2
@@ -522,15 +522,15 @@ gUnk_08250598:
 	.4byte Entity27_State17
 	.4byte Entity27_State18
 
-	.global gUnk_082505E4
-gUnk_082505E4:
+	.global gEntity3FState1SubFuncs
+gEntity3FState1SubFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State1_Sub1
 	.4byte Entity3F_State1_Sub2
 	.4byte Entity3F_State1_Sub3
 
-	.global gUnk_082505F4
-gUnk_082505F4:
+	.global gEntity3FState2SubFuncs
+gEntity3FState2SubFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State2_Sub1
 	.4byte Entity3F_State2_Sub2
@@ -562,8 +562,8 @@ gUnk_082505F4:
 	.4byte Entity3F_State1_Sub2
 	.4byte Entity3F_State2_Sub29
 
-	.global gUnk_0825066C
-gUnk_0825066C:
+	.global gEntity3FState3SubFuncs
+gEntity3FState3SubFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State3_Sub1
 	.4byte Entity3F_State3_Sub2
@@ -585,8 +585,8 @@ gUnk_0825066C:
 	.4byte Entity3F_State1_Sub2
 	.4byte Entity3F_State2_Sub29
 
-	.global gUnk_082506BC
-gUnk_082506BC:
+	.global gEntity3FState4SubFuncs
+gEntity3FState4SubFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State4_Sub1
 	.4byte Entity3F_State4_Sub2
@@ -606,15 +606,15 @@ gUnk_082506BC:
 	.4byte Entity3F_State1_Sub2
 	.4byte Entity3F_State2_Sub29
 
-	.global gUnk_08250704
-gUnk_08250704:
+	.global gEntity3FState5SubFuncs
+gEntity3FState5SubFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State5_Sub1
 	.4byte Entity3F_State5_Sub2
 	.4byte Entity3F_State5_Sub3
 
-	.global gUnk_08250714
-gUnk_08250714:
+	.global gEntity3FStateFuncs
+gEntity3FStateFuncs:
 	.4byte Entity3F_State0
 	.4byte Entity3F_State1
 	.4byte Entity3F_State2
@@ -622,8 +622,8 @@ gUnk_08250714:
 	.4byte Entity3F_State4
 	.4byte Entity3F_State5
 
-	.global gUnk_0825072C
-gUnk_0825072C:
+	.global gEntity3EStateFuncs
+gEntity3EStateFuncs:
 	.4byte Entity3E_State0
 	.4byte Entity3E_State1
 	.4byte Entity3E_State2
@@ -650,8 +650,8 @@ gUnk_0825072C:
 	.4byte Entity3E_State23
 	.4byte Entity3E_State24
 
-	.global gUnk_08250790
-gUnk_08250790:
+	.global gEntity57State1SubFuncs
+gEntity57State1SubFuncs:
 	.4byte Entity57_State1_Sub0
 	.4byte Entity57_State1_Sub1
 	.4byte Entity57_State1_Sub2
@@ -665,8 +665,8 @@ gUnk_08250790:
 	.4byte Entity57_State1_Sub10
 	.4byte Entity57_State1_Sub11
 
-	.global gUnk_082507C0
-gUnk_082507C0:
+	.global gEntity58State2SubFuncs
+gEntity58State2SubFuncs:
 	.4byte Entity57_State1_Sub0
 	.4byte Entity58_State2_Sub1
 	.4byte Entity58_State2_Sub2
@@ -676,14 +676,14 @@ gUnk_082507C0:
 	.4byte Entity58_State2_Sub6
 	.4byte Entity58_State2_Sub7
 
-	.global gUnk_082507E0
-gUnk_082507E0:
+	.global gEntity58StateFuncs
+gEntity58StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity57_State1
 	.4byte Entity58_State2
 
-	.global gUnk_082507EC
-gUnk_082507EC:
+	.global gEntity57State2SubFuncs
+gEntity57State2SubFuncs:
 	.4byte Entity57_State1_Sub0
 	.4byte Entity57_State2_Sub1
 	.4byte Entity57_State2_Sub2
@@ -695,18 +695,18 @@ gUnk_082507EC:
 	.4byte Entity57_State2_Sub8
 	.4byte Entity57_State2_Sub9
 
-	.global gUnk_08250814
-gUnk_08250814:
+	.global gEntity57StateFuncs
+gEntity57StateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity57_State1
 	.4byte Entity57_State2
 
-	.global gUnk_08250820
-gUnk_08250820:
+	.global gEntity8CParticleAnims
+gEntity8CParticleAnims:
 	.incbin "baserom.gba", 0x250820, 0x8
 
-	.global gUnk_08250828
-gUnk_08250828:
+	.global gEntity06StateFuncs
+gEntity06StateFuncs:
 	.4byte Entity06_State0
 	.4byte Entity06_State1
 	.4byte Entity06_State2
@@ -720,8 +720,8 @@ gUnk_08250828:
 	.4byte Entity06_State10
 	.4byte Entity06_State11
 
-	.global gUnk_08250858
-gUnk_08250858:
+	.global gEntity37StateFuncs
+gEntity37StateFuncs:
 	.4byte Entity37_State0
 	.4byte Entity37_State1
 	.4byte Entity37_State2
@@ -736,42 +736,42 @@ gUnk_08250858:
 gUnk_0825087C:
 	.incbin "baserom.gba", 0x25087C, 0x8
 
-	.global gUnk_08250884
-gUnk_08250884:
+	.global gDollPrizeTable
+gDollPrizeTable:
 	.incbin "baserom.gba", 0x250884, 0x2
 
-	.global gUnk_08250886
-gUnk_08250886:
+	.global gDollPrizeItemIds
+gDollPrizeItemIds:
 	.incbin "baserom.gba", 0x250886, 0x86
 
-	.global gUnk_0825090C
-gUnk_0825090C:
+	.global gDollExchangeMenuStates
+gDollExchangeMenuStates:
 	.incbin "baserom.gba", 0x25090C, 0x4
 
-	.global gUnk_08250910
-gUnk_08250910:
-	.4byte sub_0801538C
-	.4byte sub_08015390
-	.4byte sub_0801558C
-	.4byte sub_080155B0
-	.4byte sub_080155D0
-	.4byte sub_08015610
-	.4byte sub_08015710
-	.4byte sub_0801572C
-	.4byte sub_08015750
-	.4byte sub_08015784
-	.4byte sub_08015798
-	.4byte sub_080157A8
-	.4byte sub_080158C8
-	.4byte sub_08015910
-	.4byte sub_0801596C
-	.4byte sub_080159F8
-	.4byte sub_08015A70
-	.4byte sub_08015B28
-	.4byte sub_08015BD0
+	.global gDollExchangeStateFuncs
+gDollExchangeStateFuncs:
+	.4byte DollExchange_StateNone
+	.4byte DollExchange_StateInit
+	.4byte DollExchange_StateFadeIn
+	.4byte DollExchange_StateWaitB
+	.4byte DollExchange_StateMessage
+	.4byte DollExchange_StateChoice
+	.4byte DollExchange_StateBeginFadeOut
+	.4byte DollExchange_StateFadeOut
+	.4byte DollExchange_StateGreeting
+	.4byte DollExchange_StateOpenMainMenu
+	.4byte DollExchange_StateExplain
+	.4byte DollExchange_StateFarewell
+	.4byte DollExchange_StateAskDolls
+	.4byte DollExchange_StateTransferDolls
+	.4byte DollExchange_StateReceivedMessage
+	.4byte DollExchange_StateCheckPrize
+	.4byte DollExchange_StatePrizeMessage
+	.4byte DollExchange_StateGivePrize
+	.4byte DollExchange_StateReturnDolls
 
-	.global gUnk_0825095C
-gUnk_0825095C:
+	.global gEntity3BStateFuncs
+gEntity3BStateFuncs:
 	.4byte Entity3B_State0
 	.4byte Entity3B_State1
 	.4byte Entity3B_State2
@@ -781,8 +781,8 @@ gUnk_0825095C:
 	.4byte Entity3B_State6
 	.4byte Entity3B_State7
 
-	.global gUnk_0825097C
-gUnk_0825097C:
+	.global gEntity23StateTable
+gEntity23StateTable:
 	.4byte Entity23_State0
 	.4byte Entity23_State1
 	.4byte Entity23_State2
@@ -801,8 +801,8 @@ gUnk_0825097C:
 	.4byte Entity23_State15
 	.4byte Entity23_State16
 
-	.global gUnk_082509C0
-gUnk_082509C0:
+	.global gEntity0DStateTable
+gEntity0DStateTable:
 	.4byte Entity0B_State0
 	.4byte Entity0B_State1
 	.4byte Entity0B_State2
@@ -813,8 +813,8 @@ gUnk_082509C0:
 	.4byte Entity0B_State7
 	.4byte Entity0D_State8
 
-	.global gUnk_082509E4
-gUnk_082509E4:
+	.global gEntity0FStateTable
+gEntity0FStateTable:
 	.4byte Entity0B_State0
 	.4byte Entity0B_State1
 	.4byte Entity0B_State2
@@ -825,8 +825,8 @@ gUnk_082509E4:
 	.4byte Entity0B_State7
 	.4byte Entity0F_State8
 
-	.global gUnk_08250A08
-gUnk_08250A08:
+	.global gEntity0BStateTable
+gEntity0BStateTable:
 	.4byte Entity0B_State0
 	.4byte Entity0B_State1
 	.4byte Entity0B_State2
@@ -837,55 +837,55 @@ gUnk_08250A08:
 	.4byte Entity0B_State7
 	.4byte Entity0B_State8
 
-	.global gUnk_08250A2C
-gUnk_08250A2C:
+	.global gTimeAttackPictureFiles
+gTimeAttackPictureFiles:
 	.incbin "baserom.gba", 0x250A2C, 0x10
 
-	.global gUnk_08250A3C
-gUnk_08250A3C:
+	.global gTimeAttackCourseCounterIds
+gTimeAttackCourseCounterIds:
 	.incbin "baserom.gba", 0x250A3C, 0x8
 
-	.global gUnk_08250A44
-gUnk_08250A44:
+	.global gTimeAttackMapDigits
+gTimeAttackMapDigits:
 	.incbin "baserom.gba", 0x250A44, 0x8
 
-	.global gUnk_08250A4C
-gUnk_08250A4C:
+	.global gTimeAttackRecordOffsets
+gTimeAttackRecordOffsets:
 	.incbin "baserom.gba", 0x250A4C, 0x8
 
-	.global gUnk_08250A54
-gUnk_08250A54:
+	.global gTimeAttackMainChoiceStates
+gTimeAttackMainChoiceStates:
 	.incbin "baserom.gba", 0x250A54, 0x4
 
-	.global gUnk_08250A58
-gUnk_08250A58:
-	.4byte sub_0801847C
-	.4byte sub_08018480
-	.4byte sub_08018704
-	.4byte sub_08018740
-	.4byte sub_080187A4
-	.4byte sub_080187E4
-	.4byte sub_080188EC
-	.4byte sub_08018924
-	.4byte sub_08018934
-	.4byte sub_0801894C
-	.4byte sub_0801895C
-	.4byte sub_08018978
-	.4byte sub_08018988
-	.4byte sub_08018AEC
-	.4byte sub_08018C2C
-	.4byte sub_08018CE0
-	.4byte sub_08018D14
-	.4byte sub_08018D2C
-	.4byte sub_08018D50
-	.4byte sub_08018D6C
+	.global gTimeAttackStateTable
+gTimeAttackStateTable:
+	.4byte TimeAttack_State0
+	.4byte TimeAttack_StateInit
+	.4byte TimeAttack_StateFadeIn
+	.4byte TimeAttack_StateSelectSimple
+	.4byte TimeAttack_StateMessage
+	.4byte TimeAttack_StateChoice
+	.4byte TimeAttack_StateMessageNoWait
+	.4byte TimeAttack_StateShowIntro
+	.4byte TimeAttack_StateStartMainChoice
+	.4byte TimeAttack_StateShowHelp
+	.4byte TimeAttack_StateShowExitMessage
+	.4byte TimeAttack_StateAskCourse
+	.4byte TimeAttack_StateSelectCourse
+	.4byte TimeAttack_StateConfirmCourse
+	.4byte TimeAttack_StateShowResult
+	.4byte TimeAttack_StateCheckFirstClear
+	.4byte TimeAttack_StateGiveReward
+	.4byte TimeAttack_StateReturnToSelect
+	.4byte TimeAttack_StateStartFadeOut
+	.4byte TimeAttack_StateFadeOut
 
-	.global gUnk_08250AA8
-gUnk_08250AA8:
+	.global gEntity01AnimIds
+gEntity01AnimIds:
 	.incbin "baserom.gba", 0x250AA8, 0x4
 
-	.global gUnk_08250AAC
-gUnk_08250AAC:
+	.global gEntity01StateTable
+gEntity01StateTable:
 	.4byte Entity01_State0
 	.4byte Entity01_State1
 	.4byte Entity01_State2
@@ -904,8 +904,8 @@ gUnk_08250AAC:
 	.4byte Entity01_State15
 	.4byte Entity01_State16
 
-	.global gUnk_08250AF0
-gUnk_08250AF0:
+	.global gEntity3AState1SubTable
+gEntity3AState1SubTable:
 	.4byte Entity3A_State0
 	.4byte Entity3A_State1_Sub1
 	.4byte Entity3A_State1_Sub2
@@ -935,12 +935,12 @@ gUnk_08250AF0:
 	.4byte Entity3A_State1_Sub26
 	.4byte Entity3A_State1_Sub27
 
-	.global gUnk_08250B60
-gUnk_08250B60:
+	.global gEntity3AShotOffsets
+gEntity3AShotOffsets:
 	.incbin "baserom.gba", 0x250B60, 0x8
 
-	.global gUnk_08250B68
-gUnk_08250B68:
+	.global gEntity3AState2SubTable
+gEntity3AState2SubTable:
 	.4byte Entity3A_State0
 	.4byte Entity3A_State2_Sub1
 	.4byte Entity3A_State2_Sub2
@@ -961,8 +961,8 @@ gUnk_08250B68:
 	.4byte Entity3A_State2_Sub17
 	.4byte Entity3A_State0
 
-	.global gUnk_08250BB4
-gUnk_08250BB4:
+	.global gEntity3AState3SubTable
+gEntity3AState3SubTable:
 	.4byte Entity3A_State0
 	.4byte Entity3A_State3_Sub1
 	.4byte Entity3A_State3_Sub2
@@ -1010,31 +1010,31 @@ gUnk_08250BB4:
 	.4byte Entity3A_State3_Sub44
 	.4byte Entity3A_State3_Sub45
 
-	.global gUnk_08250C6C
-gUnk_08250C6C:
+	.global gEntity3AStateTable
+gEntity3AStateTable:
 	.4byte Entity3A_State0
 	.4byte Entity3A_State1
 	.4byte Entity3A_State2
 	.4byte Entity3A_State3
 
-	.global gUnk_08250C7C
-gUnk_08250C7C:
+	.global gEntity6DStateTable
+gEntity6DStateTable:
 	.4byte Entity_UpdateNone
 	.4byte Entity6D_State1
 	.4byte Entity6D_State2
 	.4byte Entity6D_State3
 	.4byte Entity6D_State4
 
-	.global gUnk_08250C90
-gUnk_08250C90:
+	.global gEntity7AStateTable
+gEntity7AStateTable:
 	.4byte Entity_UpdateNone
 	.4byte Entity7A_State1
 	.4byte Entity7A_State2
 	.4byte Entity7A_State3
 	.4byte Entity7A_State4
 
-	.global gUnk_08250CA4
-gUnk_08250CA4:
+	.global gEntity83StateTable
+gEntity83StateTable:
 	.4byte Entity_UpdateNone
 	.4byte Entity83_State1
 	.4byte Entity83_State2
@@ -1042,32 +1042,32 @@ gUnk_08250CA4:
 	.4byte Entity83_State4
 	.4byte Entity83_State5
 
-	.global gUnk_08250CBC
-gUnk_08250CBC:
+	.global gEntity89OffsetsAnim16
+gEntity89OffsetsAnim16:
 	.incbin "baserom.gba", 0x250CBC, 0x10
 
-	.global gUnk_08250CCC
-gUnk_08250CCC:
+	.global gEntity89OffsetsAnim11
+gEntity89OffsetsAnim11:
 	.incbin "baserom.gba", 0x250CCC, 0x10
 
-	.global gUnk_08250CDC
-gUnk_08250CDC:
+	.global gEntity89OffsetsDefault
+gEntity89OffsetsDefault:
 	.incbin "baserom.gba", 0x250CDC, 0x10
 
-	.global gUnk_08250CEC
-gUnk_08250CEC:
+	.global gEntity89OffsetsAnim10
+gEntity89OffsetsAnim10:
 	.incbin "baserom.gba", 0x250CEC, 0x10
 
-	.global gUnk_08250CFC
-gUnk_08250CFC:
+	.global gEntity89OffsetAnim8
+gEntity89OffsetAnim8:
 	.incbin "baserom.gba", 0x250CFC, 0x2
 
-	.global gUnk_08250CFE
-gUnk_08250CFE:
+	.global gEntity89OffsetAnim18
+gEntity89OffsetAnim18:
 	.incbin "baserom.gba", 0x250CFE, 0x2
 
-	.global gUnk_08250D00
-gUnk_08250D00:
+	.global gEntity35StateTable
+gEntity35StateTable:
 	.4byte Entity_UpdateNone
 	.4byte Entity35_State1
 	.4byte Entity35_State2
@@ -1081,8 +1081,8 @@ gUnk_08250D00:
 	.4byte Entity35_State10
 	.4byte Entity35_State11
 
-	.global gUnk_08250D30
-gUnk_08250D30:
+	.global gEntity3CStateTable
+gEntity3CStateTable:
 	.4byte Entity3C_State0
 	.4byte Entity3C_State1
 	.4byte Entity3C_State2
@@ -1110,8 +1110,8 @@ gUnk_08250D30:
 	.4byte Entity3C_State24
 	.4byte Entity3C_State25
 
-	.global gUnk_08250D98
-gUnk_08250D98:
+	.global gEntity6AStateTable
+gEntity6AStateTable:
 	.4byte Entity6A_State0
 	.4byte Entity6A_State1
 	.4byte Entity6A_State2
@@ -1119,8 +1119,8 @@ gUnk_08250D98:
 	.4byte Entity6A_State4
 	.4byte Entity6A_State5
 
-	.global gUnk_08250DB0
-gUnk_08250DB0:
+	.global gEntity1CStateTable
+gEntity1CStateTable:
 	.4byte Entity1C_State0
 	.4byte Entity1C_State1
 	.4byte Entity1C_State2
@@ -1131,22 +1131,22 @@ gUnk_08250DB0:
 	.4byte Entity1C_State7
 	.4byte Entity1C_State8
 
-	.global gUnk_08250DD4
-gUnk_08250DD4:
-	.4byte sub_08020B5C
-	.4byte sub_08020B60
-	.4byte sub_08020D48
-	.4byte sub_08020D74
-	.4byte sub_08020DA0
-	.4byte sub_08020E5C
-	.4byte sub_08020F4C
-	.4byte sub_08020FA8
-	.4byte sub_08021064
-	.4byte sub_080210BC
-	.4byte sub_080210EC
+	.global gEventReplayStateTable
+gEventReplayStateTable:
+	.4byte EventReplay_State0
+	.4byte EventReplay_StateInit
+	.4byte EventReplay_StateFadeIn
+	.4byte EventReplay_StateFadeInToEvents
+	.4byte EventReplay_StateMainMenu
+	.4byte EventReplay_StateSelectChapter
+	.4byte EventReplay_StateSlideListIn
+	.4byte EventReplay_StateSelectEvent
+	.4byte EventReplay_StateSlideListOut
+	.4byte EventReplay_StateFadeOutExit
+	.4byte EventReplay_StateFadeOutStart
 
-	.global gUnk_08250E00
-gUnk_08250E00:
+	.global gEntity31StateTable
+gEntity31StateTable:
 	.4byte Entity_UpdateNone
 	.4byte Entity31_State1
 	.4byte Entity31_State2
@@ -1157,16 +1157,16 @@ gUnk_08250E00:
 	.4byte Entity31_State7
 	.4byte Entity31_State8
 
-	.global gUnk_08250E24
-gUnk_08250E24:
+	.global gEntity19States
+gEntity19States:
 	.4byte Entity_UpdateNone
 	.4byte Entity19_State1
 	.4byte Entity19_State2
 	.4byte Entity19_State3
 	.4byte Entity19_State4
 
-	.global gUnk_08250E38
-gUnk_08250E38:
+	.global gEntity5FStates
+gEntity5FStates:
 	.4byte Entity_UpdateNone
 	.4byte Entity5F_State1
 	.4byte Entity5F_State2
@@ -1174,8 +1174,8 @@ gUnk_08250E38:
 	.4byte Entity5F_State4
 	.4byte Entity5F_State5
 
-	.global gUnk_08250E50
-gUnk_08250E50:
+	.global gEntity36States
+gEntity36States:
 	.4byte Entity36_State0
 	.4byte Entity36_State1
 	.4byte Entity36_State2
@@ -1187,8 +1187,8 @@ gUnk_08250E50:
 	.4byte Entity36_State8
 	.4byte Entity36_State9
 
-	.global gUnk_08250E78
-gUnk_08250E78:
+	.global gEntity03States
+gEntity03States:
 	.4byte Entity03_State0
 	.4byte Entity03_State1
 	.4byte Entity03_State2
@@ -1202,1627 +1202,1627 @@ gUnk_08250E78:
 	.4byte Entity03_State10
 	.4byte Entity03_State11
 
-	.global gUnk_08250EA8
-gUnk_08250EA8:
-	.4byte sub_08023904
-	.4byte sub_08023908
-	.4byte sub_08023B28
-	.4byte sub_08023B64
-	.4byte sub_08023C4C
-	.4byte sub_08023CC8
-	.4byte sub_08023D8C
-	.4byte sub_08023E18
+	.global gTopicMenuStates
+gTopicMenuStates:
+	.4byte TopicMenu_StateNone
+	.4byte TopicMenu_StateInit
+	.4byte TopicMenu_StateFadeIn
+	.4byte TopicMenu_StateList
+	.4byte TopicMenu_StateOpenDetail
+	.4byte TopicMenu_StateDetail
+	.4byte TopicMenu_StateCloseDetail
+	.4byte TopicMenu_StateFadeOut
 
-	.global gUnk_08250EC8
-gUnk_08250EC8:
+	.global gEnemyPaletteGroups
+gEnemyPaletteGroups:
 	.incbin "baserom.gba", 0x250EC8, 0x140
 
-	.global gUnk_08251008
-gUnk_08251008:
-	.4byte sub_08027070
-	.4byte sub_08027074
-	.4byte sub_080273E4
-	.4byte sub_08027418
-	.4byte sub_08027444
-	.4byte sub_08027478
-	.4byte sub_080274F0
-	.4byte sub_080276A0
-	.4byte sub_080276B4
-	.4byte sub_080276C8
-	.4byte sub_080276E0
-	.4byte sub_08027778
-	.4byte sub_08027994
-	.4byte sub_080279A8
-	.4byte sub_080279BC
-	.4byte sub_080279D4
-	.4byte sub_080279FC
+	.global gBestiaryStates
+gBestiaryStates:
+	.4byte Bestiary_StateNone
+	.4byte Bestiary_StateInit
+	.4byte Bestiary_StateSetPage
+	.4byte Bestiary_StateLoadPictures
+	.4byte Bestiary_StateLoadText
+	.4byte Bestiary_StateShowGrid
+	.4byte Bestiary_StateGrid
+	.4byte Bestiary_StateGridLoadPictures
+	.4byte Bestiary_StateGridLoadText
+	.4byte Bestiary_StateGridShow
+	.4byte Bestiary_StateOpenDetail
+	.4byte Bestiary_StateDetail
+	.4byte Bestiary_StateDetailLoadPictures
+	.4byte Bestiary_StateDetailLoadText
+	.4byte Bestiary_StateDetailClose
+	.4byte Bestiary_StateGridFadeOut
+	.4byte Bestiary_StateDetailFadeOut
 
 	.global gUnk_0825104C
 gUnk_0825104C:
 	.incbin "baserom.gba", 0x25104C, 0x4
 
-	.global gUnk_08251050
-gUnk_08251050:
+	.global gLcdShadowRegOffsets
+gLcdShadowRegOffsets:
 	.incbin "baserom.gba", 0x251050, 0x24
 
-	.global gUnk_08251074
-gUnk_08251074:
-	.4byte sub_0802EF30
-	.4byte sub_0802EFA0
-	.4byte sub_0802F004
-	.4byte sub_0802F584
-	.4byte sub_0802F5CC
-	.4byte sub_0802F5D0
-	.4byte sub_0802F5E0
-	.4byte sub_0802F600
-	.4byte sub_0802F640
-	.4byte sub_0802F65C
-	.4byte sub_0802F6A0
-	.4byte sub_0802F6BC
-	.4byte sub_0802F708
-	.4byte sub_0802F768
-	.4byte sub_0802F7A0
-	.4byte sub_0802F844
-	.4byte sub_0802F8B8
-	.4byte sub_0802FB1C
-	.4byte sub_0802FB5C
-	.4byte sub_0802FB8C
-	.4byte sub_0802FBFC
-	.4byte sub_0802FD14
-	.4byte sub_0802FD6C
-	.4byte sub_0802FD88
-	.4byte sub_08030148
-	.4byte sub_0803015C
-	.4byte sub_08030170
-	.4byte sub_080301E0
-	.4byte sub_080301F4
-	.4byte sub_0802FC4C
-	.4byte sub_08030208
-	.4byte sub_08030224
-	.4byte sub_08030244
-	.4byte sub_08030264
-	.4byte sub_08030278
-	.4byte sub_0803028C
-	.4byte sub_08030300
-	.4byte sub_08030314
-	.4byte sub_08030328
-	.4byte sub_0803033C
-	.4byte sub_08030378
-	.4byte sub_080303A0
-	.4byte sub_080303B0
-	.4byte sub_080303C0
-	.4byte sub_0802F97C
-	.4byte sub_0802F9F0
-	.4byte sub_0802FA20
-	.4byte sub_0802FA50
-	.4byte sub_0802FAB0
-	.4byte sub_0802FA80
-	.4byte sub_0802FAE0
-	.4byte sub_08030424
-	.4byte sub_08030444
-	.4byte sub_08030464
-	.4byte sub_080304A4
-	.4byte sub_080304CC
-	.4byte sub_08030518
-	.4byte sub_08030564
-	.4byte sub_0803059C
-	.4byte sub_080305E0
-	.4byte sub_0803061C
-	.4byte sub_08030660
-	.4byte sub_080306E8
-	.4byte sub_08030728
-	.4byte sub_08030748
-	.4byte sub_08030794
+	.global gStoryTextStates
+gStoryTextStates:
+	.4byte StoryText_StateTyping
+	.4byte StoryText_StateWaitKey
+	.4byte StoryText_StateClearBox
+	.4byte StoryCmd_StartActor
+	.4byte StoryCmd_Halt
+	.4byte StoryCmd_End
+	.4byte StoryCmd_Wait
+	.4byte StoryCmd_Call
+	.4byte StoryCmd_Return
+	.4byte StoryCmd_SetContextFlag2
+	.4byte StoryCmd_Jump
+	.4byte StoryCmd_ChangeFlags
+	.4byte StoryCmd_JumpIfFlags
+	.4byte StoryCmd_StartText
+	.4byte StoryCmd_WaitText
+	.4byte StoryCmd_FadeInWindow
+	.4byte StoryCmd_FadeOutWindow
+	.4byte StoryCmd_SetDuration
+	.4byte StoryCmd_EndScene
+	.4byte StoryCmd_Loop
+	.4byte StoryCmd_ResetScene
+	.4byte StoryCmd_SetPosition
+	.4byte StoryCmd_SetVelocity
+	.4byte StoryCmd_SetAcceleration
+	.4byte StoryCmd_MoveBy
+	.4byte StoryCmd_MoveTo
+	.4byte StoryCmd_SetPositionFromActor
+	.4byte StoryCmd_MoveByAxis
+	.4byte StoryCmd_MoveToAxis
+	.4byte StoryCmd_SetGraphic
+	.4byte StoryCmd_SetScale
+	.4byte StoryCmd_SetScaleVelocity
+	.4byte StoryCmd_SetScaleAcceleration
+	.4byte StoryCmd_ScaleBy
+	.4byte StoryCmd_ScaleTo
+	.4byte StoryCmd_SetScaleFromActor
+	.4byte StoryCmd_ScaleByAxis
+	.4byte StoryCmd_ScaleToAxis
+	.4byte StoryCmd_SetRotation
+	.4byte StoryCmd_SetRotationVelocity
+	.4byte StoryCmd_SetRotationAcceleration
+	.4byte StoryCmd_RotateBy
+	.4byte StoryCmd_RotateTo
+	.4byte StoryCmd_SetRotationFromActor
+	.4byte StoryCmd_SetWindowVisible
+	.4byte StoryCmd_SetTextSkip
+	.4byte StoryCmd_SetTextFixedPosition
+	.4byte StoryCmd_SetTextY
+	.4byte StoryCmd_SetTextHidden
+	.4byte StoryCmd_SetTextX
+	.4byte StoryCmd_SetTextPalette
+	.4byte StoryCmd_SetDebugC
+	.4byte StoryCmd_ShowAllText
+	.4byte StoryCmd_SetVarA
+	.4byte StoryCmd_SetVarB
+	.4byte StoryCmd_JumpIfVarA
+	.4byte StoryCmd_JumpIfVarB
+	.4byte StoryCmd_SetMainJumpTarget
+	.4byte StoryCmd_JumpMainToTarget
+	.4byte StoryCmd_ChangeEventFlag
+	.4byte StoryCmd_JumpIfEventFlag
+	.4byte StoryCmd_SetActorLayer
+	.4byte StoryCmd_SetActorObj
+	.4byte StoryCmd_SetActorByteD2
+	.4byte StoryCmd_SetActorSlot
+	.4byte StoryCmd_SetVisibleLayers
 	.incbin "baserom.gba", 0x25117C, 0xC
-	.4byte sub_08030768
-	.4byte sub_08030768
-	.4byte sub_08030768
-	.4byte sub_08030768
-	.4byte sub_0803077C
-	.4byte sub_0803077C
-	.4byte sub_0803077C
-	.4byte sub_0803077C
-	.4byte sub_08030788
-	.4byte sub_08030788
-	.4byte sub_08030788
-	.4byte sub_08030788
-	.4byte sub_080307F8
-	.4byte sub_0803084C
-	.4byte sub_080308D8
-	.4byte sub_08030964
-	.4byte sub_080309B8
-	.4byte sub_0803084C
-	.4byte sub_080308D8
-	.4byte sub_08030A08
-	.4byte sub_08030A38
-	.4byte sub_08030A74
-	.4byte sub_08030AB0
-	.4byte sub_08030AE0
-	.4byte sub_08030B1C
-	.4byte sub_08030B58
-	.4byte sub_08030B6C
-	.4byte sub_08030B90
-	.4byte sub_08030BB8
-	.4byte sub_08030BD0
-	.4byte sub_08030BE8
-	.4byte sub_08030BFC
-	.4byte sub_08030C20
-	.4byte sub_08030C48
-	.4byte sub_08030C60
-	.4byte sub_08030C78
-	.4byte sub_08030CC0
-	.4byte sub_08030D04
-	.4byte sub_08030D40
-	.4byte sub_08030D7C
-	.4byte sub_08030DC0
-	.4byte sub_08030DFC
-	.4byte sub_08030E38
-	.4byte sub_08030F40
-	.4byte sub_08030F8C
-	.4byte sub_08030FA0
-	.4byte sub_08030FC4
-	.4byte sub_08030FEC
-	.4byte sub_08031004
-	.4byte sub_0803101C
-	.4byte sub_08031030
-	.4byte sub_08031054
-	.4byte sub_0803107C
-	.4byte sub_08031094
-	.4byte sub_080310AC
-	.4byte sub_080310AC
-	.4byte sub_08031124
-	.4byte sub_08031160
-	.4byte sub_0803119C
-	.4byte sub_0803119C
-	.4byte sub_08030B58
-	.4byte sub_08030B6C
-	.4byte sub_08030B90
-	.4byte sub_08030BB8
-	.4byte sub_08030BD0
-	.4byte sub_08030BE8
-	.4byte sub_08030BFC
-	.4byte sub_08030C20
-	.4byte sub_08030C48
-	.4byte sub_08030C60
-	.4byte sub_080310AC
-	.4byte sub_0803119C
-	.4byte sub_08031220
-	.4byte sub_08030964
-	.4byte sub_080309B8
-	.4byte sub_08030E7C
-	.4byte sub_08030EBC
-	.4byte sub_08030EFC
-	.4byte sub_08030F40
-	.4byte sub_0803127C
-	.4byte sub_0803127C
-	.4byte sub_0803127C
-	.4byte sub_08031370
-	.4byte sub_080313A0
-	.4byte sub_08031424
-	.4byte sub_08031468
-	.4byte sub_080314B8
-	.4byte sub_080314FC
-	.4byte sub_08031520
-	.4byte sub_08031598
-	.4byte sub_080315FC
-	.4byte sub_08031644
-	.4byte sub_0803168C
-	.4byte sub_080316DC
-	.4byte sub_0803170C
-	.4byte sub_08031718
-	.4byte sub_08031724
-	.4byte sub_08031758
-	.4byte sub_08031764
-	.4byte sub_08031770
-	.4byte sub_080317A0
-	.4byte sub_080317C8
-	.4byte sub_080317E8
-	.4byte sub_08031844
-	.4byte sub_080318C4
-	.4byte sub_080318C4
-	.4byte sub_0803191C
-	.4byte sub_080319BC
-	.4byte sub_08031AC4
-	.4byte sub_08031AE4
-	.4byte sub_08031B50
-	.4byte sub_08031B74
-	.4byte sub_08031C78
-	.4byte sub_08031CBC
-	.4byte sub_08031B20
-	.4byte sub_08031BA0
-	.4byte sub_08031BDC
+	.4byte StoryCmd_NoopA
+	.4byte StoryCmd_NoopA
+	.4byte StoryCmd_NoopA
+	.4byte StoryCmd_NoopA
+	.4byte StoryCmd_NoopB
+	.4byte StoryCmd_NoopB
+	.4byte StoryCmd_NoopB
+	.4byte StoryCmd_NoopB
+	.4byte StoryCmd_NoopC
+	.4byte StoryCmd_NoopC
+	.4byte StoryCmd_NoopC
+	.4byte StoryCmd_NoopC
+	.4byte CutsceneCmd_SetSpriteFlip
+	.4byte CutsceneCmd_FadePaletteFromColor
+	.4byte CutsceneCmd_FadePaletteToColor
+	.4byte CutsceneCmd_BrightnessFadeIn
+	.4byte CutsceneCmd_BrightnessFadeOut
+	.4byte CutsceneCmd_FadePaletteFromColor
+	.4byte CutsceneCmd_FadePaletteToColor
+	.4byte CutsceneCmd_SetBlendInTargets
+	.4byte CutsceneCmd_BlendFadeIn
+	.4byte CutsceneCmd_BlendFadeOut
+	.4byte CutsceneCmd_SetFader2Targets
+	.4byte CutsceneCmd_StartFader2FadeIn
+	.4byte CutsceneCmd_StartFader2FadeOut
+	.4byte CutsceneCmd_SetWin0StartPos
+	.4byte CutsceneCmd_SetWin0StartVelocity
+	.4byte CutsceneCmd_SetWin0StartAccel
+	.4byte CutsceneCmd_MoveWin0StartBy
+	.4byte CutsceneCmd_MoveWin0StartTo
+	.4byte CutsceneCmd_SetWin0EndPos
+	.4byte CutsceneCmd_SetWin0EndVelocity
+	.4byte CutsceneCmd_SetWin0EndAccel
+	.4byte CutsceneCmd_MoveWin0EndBy
+	.4byte CutsceneCmd_MoveWin0EndTo
+	.4byte CutsceneCmd_SetSpriteBlend
+	.4byte CutsceneCmd_SetBlendAlpha
+	.4byte CutsceneCmd_BrightnessFadeInFrom
+	.4byte CutsceneCmd_BrightnessFadeOutFrom
+	.4byte CutsceneCmd_PauseBrightnessFade
+	.4byte CutsceneCmd_BlendFadeInFrom
+	.4byte CutsceneCmd_BlendFadeOutFrom
+	.4byte CutsceneCmd_PauseBlendFade
+	.4byte CutsceneCmd_SetBrightnessTargets
+	.4byte CutsceneCmd_SetWin1StartPos
+	.4byte CutsceneCmd_SetWin1StartVelocity
+	.4byte CutsceneCmd_SetWin1StartAccel
+	.4byte CutsceneCmd_MoveWin1StartBy
+	.4byte CutsceneCmd_MoveWin1StartTo
+	.4byte CutsceneCmd_SetWin1EndPos
+	.4byte CutsceneCmd_SetWin1EndVelocity
+	.4byte CutsceneCmd_SetWin1EndAccel
+	.4byte CutsceneCmd_MoveWin1EndBy
+	.4byte CutsceneCmd_MoveWin1EndTo
+	.4byte CutsceneCmd_EnableWindow
+	.4byte CutsceneCmd_EnableWindow
+	.4byte CutsceneCmd_AlphaFadeIn
+	.4byte CutsceneCmd_AlphaFadeOut
+	.4byte CutsceneCmd_SetWinInLayers
+	.4byte CutsceneCmd_SetWinInLayers
+	.4byte CutsceneCmd_SetWin0StartPos
+	.4byte CutsceneCmd_SetWin0StartVelocity
+	.4byte CutsceneCmd_SetWin0StartAccel
+	.4byte CutsceneCmd_MoveWin0StartBy
+	.4byte CutsceneCmd_MoveWin0StartTo
+	.4byte CutsceneCmd_SetWin0EndPos
+	.4byte CutsceneCmd_SetWin0EndVelocity
+	.4byte CutsceneCmd_SetWin0EndAccel
+	.4byte CutsceneCmd_MoveWin0EndBy
+	.4byte CutsceneCmd_MoveWin0EndTo
+	.4byte CutsceneCmd_EnableWindow
+	.4byte CutsceneCmd_SetWinInLayers
+	.4byte CutsceneCmd_SetWinOutLayers
+	.4byte CutsceneCmd_BrightnessFadeIn
+	.4byte CutsceneCmd_BrightnessFadeOut
+	.4byte CutsceneCmd_AlphaFadeInFrom
+	.4byte CutsceneCmd_AlphaFadeOutFrom
+	.4byte CutsceneCmd_PauseAlphaFade
+	.4byte CutsceneCmd_SetBrightnessTargets
+	.4byte CutsceneCmd_StartPaletteEffect
+	.4byte CutsceneCmd_StartPaletteEffect
+	.4byte CutsceneCmd_StartPaletteEffect
+	.4byte CutsceneCmd_LoadBackground
+	.4byte CutsceneCmd_ShowPortrait
+	.4byte CutsceneCmd_LetterboxIn
+	.4byte CutsceneCmd_LetterboxOut
+	.4byte CutsceneCmd_LoadVignette
+	.4byte CutsceneCmd_CopyVignetteTiles
+	.4byte CutsceneCmd_DrawVignetteMap
+	.4byte CutsceneCmd_ShowVignetteLayer
+	.4byte CutsceneCmd_BannerSlideIn
+	.4byte CutsceneCmd_BannerSlideOut
+	.4byte CutsceneCmd_ShowBanner
+	.4byte CutsceneCmd_LoadBackgroundStaged
+	.4byte CutsceneCmd_Nop3_12
+	.4byte CutsceneCmd_Nop3_13
+	.4byte CutsceneCmd_LoadBackgroundMode100
+	.4byte CutsceneCmd_Nop3_15
+	.4byte CutsceneCmd_Nop3_16
+	.4byte CutsceneCmd_SetField1A8
+	.4byte CutsceneCmd_SetSlotPosition
+	.4byte CutsceneCmd_SetSlotPalette
+	.4byte CutsceneCmd_BranchIfSelected
+	.4byte CutsceneCmd_JumpIfNotSelected
+	.4byte CutsceneCmd_ShowText
+	.4byte CutsceneCmd_ShowText
+	.4byte CutsceneCmd_ShowTextFromList
+	.4byte CutsceneCmd_ShowPicture
+	.4byte CutsceneCmd_SetPictureFrame
+	.4byte CutsceneCmd_PlayMusic
+	.4byte CutsceneCmd_PlaySound
+	.4byte CutsceneCmd_StopMusic
+	.4byte CutsceneCmd_PlayLoopSound
+	.4byte CutsceneCmd_StopLoopSound
+	.4byte CutsceneCmd_PlayMusic2
+	.4byte CutsceneCmd_FadeOutMusic
+	.4byte CutsceneCmd_SetMusicVolume
 
-	.global gUnk_0825135C
-gUnk_0825135C:
+	.global gCutsceneCommandTables
+gCutsceneCommandTables:
 	.incbin "baserom.gba", 0x25135C, 0x14
 
-	.global gUnk_08251370
-gUnk_08251370:
-	.4byte sub_080342C4
-	.4byte sub_080342C8
-	.4byte sub_080342EC
-	.4byte sub_08034310
-	.4byte sub_08034314
-	.4byte sub_08034374
+	.global gCutsceneModeFuncs
+gCutsceneModeFuncs:
+	.4byte CutsceneMode_StateNop
+	.4byte CutsceneMode_RunScene
+	.4byte CutsceneMode_RunTextMenu
+	.4byte CutsceneMode_StateNop2
+	.4byte CutsceneMode_RunSceneSelect
+	.4byte CutsceneMode_RunText
 
-	.global gUnk_08251388
-gUnk_08251388:
+	.global gEnemyAnimationsPackPtr
+gEnemyAnimationsPackPtr:
 	.incbin "baserom.gba", 0x251388, 0x4
 
-	.global gUnk_0825138C
-gUnk_0825138C:
+	.global gGameplayPackPtr
+gGameplayPackPtr:
 	.incbin "baserom.gba", 0x25138C, 0x4
 
 	.global gUnk_08251390
 gUnk_08251390:
-	.4byte sub_080348F8
-	.4byte sub_08034900
-	.4byte sub_08034980
-	.4byte sub_08034988
+	.4byte SpritePart_PaletteFixed
+	.4byte SpritePart_PaletteAllocated
+	.4byte SpritePart_PaletteMinus10
+	.4byte SpritePart_PaletteLoad
 
-	.global gUnk_082513A0
-gUnk_082513A0:
+	.global gPangoAttackData
+gPangoAttackData:
 	.incbin "baserom.gba", 0x2513A0, 0x24
 
-	.global gUnk_082513C4
-gUnk_082513C4:
+	.global gPangoPunchAttackData
+gPangoPunchAttackData:
 	.incbin "baserom.gba", 0x2513C4, 0xD8
 
-	.global gUnk_0825149C
-gUnk_0825149C:
+	.global gPangoBomb2ExplosionAttack
+gPangoBomb2ExplosionAttack:
 	.incbin "baserom.gba", 0x25149C, 0x24
 
-	.global gUnk_082514C0
-gUnk_082514C0:
+	.global gPangoBomb3ExplosionAttack
+gPangoBomb3ExplosionAttack:
 	.incbin "baserom.gba", 0x2514C0, 0x24
 
-	.global gUnk_082514E4
-gUnk_082514E4:
+	.global gPangoBomb4ExplosionAttack
+gPangoBomb4ExplosionAttack:
 	.incbin "baserom.gba", 0x2514E4, 0x24
 
-	.global gUnk_08251508
-gUnk_08251508:
+	.global gPangoBomb5ExplosionAttack
+gPangoBomb5ExplosionAttack:
 	.incbin "baserom.gba", 0x251508, 0x48
 
 	.global gUnk_08251550
 gUnk_08251550:
 	.incbin "baserom.gba", 0x251550, 0x24
 
-	.global gUnk_08251574
-gUnk_08251574:
+	.global gPangoSpecial2AttackData
+gPangoSpecial2AttackData:
 	.incbin "baserom.gba", 0x251574, 0x48
 
-	.global gUnk_082515BC
-gUnk_082515BC:
-	.4byte sub_080362DC
-	.4byte sub_080362F4
+	.global gPangoIdleFuncs
+gPangoIdleFuncs:
+	.4byte Pango_IdleInit
+	.4byte Pango_IdleUpdate
 
-	.global gUnk_082515C4
-gUnk_082515C4:
-	.4byte sub_080363A0
-	.4byte sub_08036404
+	.global gPangoWalkFuncs
+gPangoWalkFuncs:
+	.4byte Pango_WalkInit
+	.4byte Pango_WalkUpdate
 
-	.global gUnk_082515CC
-gUnk_082515CC:
-	.4byte sub_080366B8
-	.4byte sub_080364C0
-	.4byte sub_080364FC
-	.4byte sub_08036574
-	.4byte sub_080365EC
-	.4byte sub_08036640
+	.global gPangoAttackStartFuncs
+gPangoAttackStartFuncs:
+	.4byte Pango_AttackStartNone
+	.4byte Pango_AttackStartPunch
+	.4byte Pango_AttackStartNormalBomb
+	.4byte Pango_AttackStartManyBomb
+	.4byte Pango_AttackStartPineapple
+	.4byte Pango_AttackStartBigBomb
 
-	.global gUnk_082515E4
-gUnk_082515E4:
-	.4byte sub_080366E4
-	.4byte sub_08036710
-	.4byte sub_0803673C
-	.4byte sub_080367DC
-	.4byte sub_08036808
-	.4byte sub_080368A8
-	.4byte sub_080368D4
-	.4byte sub_08036974
-	.4byte sub_080369A0
-	.4byte sub_08036A20
-	.4byte sub_08036A44
+	.global gPangoAttackFuncs
+gPangoAttackFuncs:
+	.4byte Pango_AttackInit
+	.4byte Pango_NormalBombInit
+	.4byte Pango_NormalBombUpdate
+	.4byte Pango_ManyBombInit
+	.4byte Pango_ManyBombUpdate
+	.4byte Pango_PineappleInit
+	.4byte Pango_PineappleUpdate
+	.4byte Pango_BigBombInit
+	.4byte Pango_BigBombUpdate
+	.4byte Pango_PunchInit
+	.4byte Pango_PunchUpdate
 
-	.global gUnk_08251610
-gUnk_08251610:
-	.4byte sub_08036B4C
-	.4byte sub_08036B6C
-	.4byte sub_08036BB4
+	.global gPangoKnockbackFuncs
+gPangoKnockbackFuncs:
+	.4byte Pango_KnockbackInit
+	.4byte Pango_KnockbackUpdate
+	.4byte Pango_KnockbackEnd
 
-	.global gUnk_0825161C
-gUnk_0825161C:
-	.4byte sub_08036C20
-	.4byte sub_08036C88
+	.global gPangoDeathFuncs
+gPangoDeathFuncs:
+	.4byte Pango_DeathInit
+	.4byte Pango_DeathUpdate
 
-	.global gUnk_08251624
-gUnk_08251624:
-	.4byte sub_08036D34
-	.4byte sub_08036D4C
-	.4byte sub_08036DAC
-	.4byte sub_08036DB0
+	.global gPangoStatus6Funcs
+gPangoStatus6Funcs:
+	.4byte Pango_Status6Init
+	.4byte Pango_Status6Update
+	.4byte Pango_Status6Nop1
+	.4byte Pango_Status6Nop2
 
-	.global gUnk_08251634
-gUnk_08251634:
-	.4byte sub_08036DD8
-	.4byte sub_08036DF8
-	.4byte sub_08036E04
+	.global gPangoStatus7Funcs
+gPangoStatus7Funcs:
+	.4byte Pango_Status7Init
+	.4byte Pango_Status7Update
+	.4byte Pango_Status7Nop
 
-	.global gUnk_08251640
-gUnk_08251640:
-	.4byte sub_08036E2C
-	.4byte sub_08036E38
-	.4byte sub_08036E3C
+	.global gPangoStatus8Funcs
+gPangoStatus8Funcs:
+	.4byte Pango_Status8Init
+	.4byte Pango_Status8Update
+	.4byte Pango_Status8Nop
 
-	.global gUnk_0825164C
-gUnk_0825164C:
-	.4byte sub_08036E64
-	.4byte sub_08036E70
-	.4byte sub_08036E7C
+	.global gPangoStatus9Funcs
+gPangoStatus9Funcs:
+	.4byte Pango_Status9Init
+	.4byte Pango_Status9End
+	.4byte Pango_Status9Nop
 
-	.global gUnk_08251658
-gUnk_08251658:
-	.4byte sub_08036EDC
-	.4byte sub_08036EFC
-	.4byte sub_08036F08
+	.global gPangoStatus10Funcs
+gPangoStatus10Funcs:
+	.4byte Pango_Status10Init
+	.4byte Pango_Status10Update
+	.4byte Pango_Status10Nop
 
-	.global gUnk_08251664
-gUnk_08251664:
-	.4byte sub_08036F24
-	.4byte sub_08036FC0
-	.4byte sub_0803700C
-	.4byte sub_08037060
-	.4byte sub_0803709C
-	.4byte sub_08037108
-	.4byte sub_0803712C
-	.4byte sub_0803715C
-	.4byte sub_0803717C
+	.global gPangoSpecial1Funcs
+gPangoSpecial1Funcs:
+	.4byte Pango_Special1Init
+	.4byte Pango_Special1Jump
+	.4byte Pango_Special1Apex
+	.4byte Pango_Special1Hover
+	.4byte Pango_Special1ThrowBombs
+	.4byte Pango_Special1StartFall
+	.4byte Pango_Special1Land
+	.4byte Pango_Special1RestoreMusic
+	.4byte Pango_Special1End
 
-	.global gUnk_08251688
-gUnk_08251688:
-	.4byte sub_080371AC
-	.4byte sub_0803722C
-	.4byte sub_0803727C
-	.4byte sub_080373A8
-	.4byte sub_080373C0
+	.global gPangoSpecial2Funcs
+gPangoSpecial2Funcs:
+	.4byte Pango_Special2Init
+	.4byte Pango_Special2Start
+	.4byte Pango_Special2Update
+	.4byte Pango_Special2Recover
+	.4byte Pango_Special2End
 
-	.global gUnk_0825169C
-gUnk_0825169C:
+	.global gPangoStateFuncs
+gPangoStateFuncs:
 	.incbin "baserom.gba", 0x25169C, 0x4
-	.4byte sub_08036BF0
-	.4byte sub_08036368
-	.4byte sub_08036498
-	.4byte sub_08036AA0
-	.4byte sub_08036C94
-	.4byte sub_08036DB4
-	.4byte sub_08036E08
-	.4byte sub_08036E40
-	.4byte sub_08036E80
-	.4byte sub_08036F0C
-	.4byte sub_08037194
-	.4byte sub_080373D8
+	.4byte Pango_Knockback
+	.4byte Pango_Idle
+	.4byte Pango_Walk
+	.4byte Pango_Attack
+	.4byte Pango_Death
+	.4byte Pango_Status6
+	.4byte Pango_Status7
+	.4byte Pango_Status8
+	.4byte Pango_Status9
+	.4byte Pango_Status10
+	.4byte Pango_Special1
+	.4byte Pango_Special2
 
-	.global gUnk_082516D0
-gUnk_082516D0:
+	.global gDebugMenuTop
+gDebugMenuTop:
 	.incbin "baserom.gba", 0x2516D0, 0x4
 
-	.global gUnk_082516D4
-gUnk_082516D4:
+	.global gDebugMenuFuncs
+gDebugMenuFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08037648
-	.4byte sub_08037B84
+	.4byte DebugMenu_Init
+	.4byte DebugMenu_Update
 
-	.global gUnk_082516E0
-gUnk_082516E0:
+	.global gEntity07Funcs
+gEntity07Funcs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08037CEC
+	.4byte DebugMenu_Main
 
-	.global gUnk_082516E8
-gUnk_082516E8:
+	.global gEffectSpreadFuncs
+gEffectSpreadFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08037D20
-	.4byte sub_08037E50
+	.4byte EffectSpread_Update
+	.4byte EffectSpread_Free
 
-	.global gUnk_082516F4
-gUnk_082516F4:
-	.4byte sub_080380D4
-	.4byte sub_080380FC
-	.4byte sub_08038118
+	.global gHitParticleFuncs
+gHitParticleFuncs:
+	.4byte HitParticle_Delay
+	.4byte HitParticle_Life
+	.4byte HitParticle_Destroy
 
-	.global gUnk_08251700
-gUnk_08251700:
-	.4byte sub_08038354
-	.4byte sub_08038380
-	.4byte sub_0803839C
+	.global gPortraitChangeFuncs
+gPortraitChangeFuncs:
+	.4byte PortraitChange_Init
+	.4byte PortraitChange_Wait
+	.4byte PortraitChange_End
 
-	.global gUnk_0825170C
-gUnk_0825170C:
+	.global gDefeatEffectFuncs
+gDefeatEffectFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_080384BC
-	.4byte sub_080384C4
-	.4byte sub_080384E0
+	.4byte DefeatEffect_Init
+	.4byte DefeatEffect_WaitAnim
+	.4byte DefeatEffect_Destroy
 
-	.global gUnk_0825171C
-gUnk_0825171C:
-	.4byte sub_08038544
-	.4byte sub_08038550
-	.4byte sub_080385A8
+	.global gScreenShakeFuncs
+gScreenShakeFuncs:
+	.4byte ScreenShake_Init
+	.4byte ScreenShake_Oscillate
+	.4byte ScreenShake_End
 
-	.global gUnk_08251728
-gUnk_08251728:
-	.4byte sub_080386BC
-	.4byte sub_08038754
-	.4byte sub_080387B4
-	.4byte sub_08038868
-	.4byte sub_0803889C
+	.global gPlayerWarpFuncs
+gPlayerWarpFuncs:
+	.4byte PlayerWarp_Init
+	.4byte PlayerWarp_HidePlayer
+	.4byte PlayerWarp_Travel
+	.4byte PlayerWarp_Arrive
+	.4byte PlayerWarp_End
 
-	.global gUnk_0825173C
-gUnk_0825173C:
-	.4byte sub_08038BEC
-	.4byte sub_08038BF4
-	.4byte sub_08038C30
-	.4byte sub_08038BEC
-	.4byte sub_08038C88
-	.4byte sub_08038CD0
+	.global gPaletteAnimFuncs
+gPaletteAnimFuncs:
+	.4byte PaletteAnim_Init
+	.4byte PaletteAnim_Cycle
+	.4byte PaletteAnim_Free
+	.4byte PaletteAnim_Init
+	.4byte GaugeFlash_Cycle
+	.4byte GaugeFlash_End
 
-	.global gUnk_08251754
-gUnk_08251754:
-	.4byte sub_08039048
-	.4byte sub_080390C8
-	.4byte sub_080390F0
+	.global gCharSwitchFuncs
+gCharSwitchFuncs:
+	.4byte CharSwitch_Init
+	.4byte CharSwitch_WaitAnim
+	.4byte CharSwitch_Destroy
 
-	.global gUnk_08251760
-gUnk_08251760:
-	.4byte sub_080392CC
-	.4byte sub_080392E0
-	.4byte sub_08039318
+	.global gPlayerEffectFuncs
+gPlayerEffectFuncs:
+	.4byte PlayerEffect_Init
+	.4byte PlayerEffect_Run
+	.4byte PlayerEffect_Destroy
 
-	.global gUnk_0825176C
-gUnk_0825176C:
-	.4byte sub_0803944C
-	.4byte sub_08039498
-	.4byte sub_080394BC
-	.4byte sub_080394EC
+	.global gChargeEffectFuncs
+gChargeEffectFuncs:
+	.4byte ChargeEffect_WaitFull
+	.4byte ChargeEffect_WaitSound
+	.4byte ChargeEffect_WaitRelease
+	.4byte ChargeEffect_Destroy
 
-	.global gUnk_0825177C
-gUnk_0825177C:
-	.4byte sub_080396F8
-	.4byte sub_0803972C
-	.4byte sub_0803974C
+	.global gEnemyStopTimerFuncs
+gEnemyStopTimerFuncs:
+	.4byte EnemyStopTimer_Start
+	.4byte EnemyStopTimer_Countdown
+	.4byte EnemyStopTimer_End
 
-	.global gUnk_08251788
-gUnk_08251788:
-	.4byte sub_08039854
-	.4byte sub_080398B4
-	.4byte sub_08039944
-	.4byte sub_080399DC
+	.global gScreenTransitionFuncs
+gScreenTransitionFuncs:
+	.4byte ScreenTransition_Begin
+	.4byte ScreenTransition_WaitDoor
+	.4byte ScreenTransition_Animate
+	.4byte ScreenTransition_End
 
-	.global gUnk_08251798
-gUnk_08251798:
-	.4byte sub_08039B18
-	.4byte sub_08039BB0
+	.global gSectionSpawnerFuncs
+gSectionSpawnerFuncs:
+	.4byte SectionSpawner_SpawnNext
+	.4byte SectionSpawner_Free
 
-	.global gUnk_082517A0
-gUnk_082517A0:
-	.4byte sub_08039C08
-	.4byte sub_08039C54
+	.global gDelayedVoiceFuncs
+gDelayedVoiceFuncs:
+	.4byte DelayedVoice_Wait
+	.4byte DelayedVoice_Nop
 
-	.global gUnk_082517A8
-gUnk_082517A8:
-	.4byte sub_08039CAC
-	.4byte sub_08039CC8
+	.global gDelayedMapExitFuncs
+gDelayedMapExitFuncs:
+	.4byte DelayedMapExit_Wait
+	.4byte DelayedMapExit_End
 
-	.global gUnk_082517B0
-gUnk_082517B0:
+	.global gEntity02Funcs
+gEntity02Funcs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08037E5C
-	.4byte sub_08038148
-	.4byte sub_0803840C
-	.4byte sub_080384F8
-	.4byte sub_080385CC
-	.4byte sub_080388F0
-	.4byte sub_08038D14
-	.4byte sub_08039108
-	.4byte sub_08039330
-	.4byte sub_08039524
-	.4byte sub_08039780
-	.4byte sub_08039A38
-	.4byte sub_08039BBC
-	.4byte sub_08039C58
-	.4byte sub_08039CF4
+	.4byte EffectSpread_Main
+	.4byte HitParticle_Update
+	.4byte PortraitChange_Update
+	.4byte DefeatEffect_Update
+	.4byte ScreenShake_Update
+	.4byte PlayerWarp_Update
+	.4byte PaletteAnim_Update
+	.4byte CharSwitch_Update
+	.4byte PlayerEffect_Main
+	.4byte ChargeEffect_Update
+	.4byte EnemyStopTimer_Update
+	.4byte TransitionEffect_Update
+	.4byte SectionSpawner_Update
+	.4byte DelayedVoice_Update
+	.4byte DelayedMapExit_Update
 
-	.global gUnk_082517F0
-gUnk_082517F0:
-	.4byte sub_0803A08C
-	.4byte sub_0803A0FC
-	.4byte sub_0803A170
+	.global gLockedDoorFuncs
+gLockedDoorFuncs:
+	.4byte LockedDoor_SetCollision
+	.4byte LockedDoor_CheckUnlock
+	.4byte LockedDoor_Open
 
-	.global gUnk_082517FC
-gUnk_082517FC:
-	.4byte sub_0803A284
-	.4byte sub_0803A2D0
+	.global gSectionClearFuncs
+gSectionClearFuncs:
+	.4byte SectionClear_MarkEnemies
+	.4byte SectionClear_Free
 
-	.global gUnk_08251804
-gUnk_08251804:
-	.4byte sub_0803ACB4
-	.4byte sub_0803ACD0
-	.4byte sub_0803AD98
-	.4byte sub_0803AE40
-	.4byte sub_0803B0BC
-	.4byte sub_0803B0D8
+	.global gPickupFuncs
+gPickupFuncs:
+	.4byte Pickup_InitBounce
+	.4byte Pickup_UpdateBounce
+	.4byte Pickup_Wait
+	.4byte Pickup_Collect
+	.4byte Pickup_ShowCollected
+	.4byte Pickup_Destroy
 
-	.global gUnk_0825181C
-gUnk_0825181C:
-	.4byte sub_0803B2D4
-	.4byte sub_0803B2F8
-	.4byte sub_0803B2FC
-	.4byte sub_0803B320
+	.global gItemBoxFuncs
+gItemBoxFuncs:
+	.4byte ItemBox_SetCollision
+	.4byte ItemBox_Idle
+	.4byte ItemBox_Break
+	.4byte ItemBox_Destroy
 
-	.global gUnk_0825182C
-gUnk_0825182C:
-	.4byte sub_0803B654
-	.4byte sub_0803B65C
-	.4byte sub_0803B6E0
-	.4byte sub_0803B8F4
-	.4byte sub_0803B920
-	.4byte sub_0803B934
+	.global gExitDoorFuncs
+gExitDoorFuncs:
+	.4byte ExitDoor_Init
+	.4byte ExitDoor_WaitPlayer
+	.4byte ExitDoor_Open
+	.4byte ExitDoor_OpenWait
+	.4byte ExitDoor_SetOpened
+	.4byte ExitDoor_Destroy
 
-	.global gUnk_08251844
-gUnk_08251844:
-	.4byte sub_0803BB10
-	.4byte sub_0803BB18
-	.4byte sub_0803BBD0
-	.4byte sub_0803BC08
+	.global gTimeLimitFuncs
+gTimeLimitFuncs:
+	.4byte TimeLimit_Init
+	.4byte TimeLimit_Countdown
+	.4byte TimeLimit_Expire
+	.4byte TimeLimit_ExplosionLoop
 
-	.global gUnk_08251854
-gUnk_08251854:
-	.4byte sub_0803BE14
+	.global gMapPropSubFuncs
+gMapPropSubFuncs:
+	.4byte MapProp_Nop
 
-	.global gUnk_08251858
-gUnk_08251858:
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
-	.4byte sub_0803BE18
+	.global gMapPropFuncs
+gMapPropFuncs:
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
+	.4byte MapProp_UpdateSub
 
-	.global gUnk_0825187C
-gUnk_0825187C:
+	.global gEntity0EFuncs
+gEntity0EFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_0803A224
-	.4byte sub_0803A2DC
-	.4byte sub_0803B0F0
-	.4byte sub_0803B370
-	.4byte sub_0803B94C
-	.4byte sub_0803BC2C
-	.4byte sub_0803BE30
+	.4byte LockedDoor_Update
+	.4byte SectionClear_Update
+	.4byte ObjectPickup_Update
+	.4byte ItemBox_Update
+	.4byte ExitDoor_Update
+	.4byte TimeLimit_Update
+	.4byte MapProp_Update
 
-	.global gUnk_0825189C
-gUnk_0825189C:
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2E0
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C330
-	.4byte sub_0803C3DC
-	.4byte sub_0803C2A4
-	.4byte sub_0803C4B0
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C51C
-	.4byte sub_0803C5E4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
-	.4byte sub_0803C2A4
+	.global gMapTriggerFuncs
+gMapTriggerFuncs:
+	.4byte MapTrigger_None
+	.4byte MapTrigger_Exit
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_Warp
+	.4byte MapTrigger_Push
+	.4byte MapTrigger_None
+	.4byte MapTrigger_SetSection
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_HalfCell
+	.4byte MapTrigger_CharacterWarp
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
+	.4byte MapTrigger_None
 
-	.global gUnk_082518E8
-gUnk_082518E8:
-	.4byte sub_0803CA14
-	.4byte sub_0803CA1C
-	.4byte sub_0803CA8C
-	.4byte sub_0803CAE0
-	.4byte sub_0803CA80
+	.global gBulletFuncs
+gBulletFuncs:
+	.4byte Bullet_Init
+	.4byte Bullet_Fly
+	.4byte Bullet_Impact
+	.4byte Bullet_ImpactWait
+	.4byte Bullet_Destroy
 
-	.global gUnk_082518FC
-gUnk_082518FC:
-	.4byte sub_0803CC60
-	.4byte sub_0803CC68
-	.4byte sub_0803CCB0
-	.4byte sub_0803CD28
-	.4byte sub_0803CD90
+	.global gBazookaFuncs
+gBazookaFuncs:
+	.4byte Bazooka_Init
+	.4byte Bazooka_Fly
+	.4byte Bazooka_Explode
+	.4byte Bazooka_ExplodeUpdate
+	.4byte Bazooka_Destroy
 
-	.global gUnk_08251910
-gUnk_08251910:
-	.4byte sub_0803CF80
-	.4byte sub_0803CFD8
-	.4byte sub_0803CFFC
-	.4byte sub_0803D06C
-	.4byte sub_0803D124
-	.4byte sub_0803D180
-	.4byte sub_0803D188
-	.4byte sub_0803D1EC
+	.global gMpodFuncs
+gMpodFuncs:
+	.4byte Mpod_Launch
+	.4byte Mpod_StartHover
+	.4byte Mpod_Hover
+	.4byte Mpod_StartFlight
+	.4byte Mpod_Fly
+	.4byte Mpod_SetImpact
+	.4byte Mpod_Impact
+	.4byte Mpod_ImpactWait
 
-	.global gUnk_08251930
-gUnk_08251930:
-	.4byte sub_0803D384
-	.4byte sub_0803D38C
-	.4byte sub_0803D4AC
+	.global gFlameFuncs
+gFlameFuncs:
+	.4byte Flame_Init
+	.4byte Flame_Fly
+	.4byte Flame_Destroy
 
-	.global gUnk_0825193C
-gUnk_0825193C:
-	.4byte sub_0803D678
-	.4byte sub_0803D690
-	.4byte sub_0803D744
+	.global gLaserFuncs
+gLaserFuncs:
+	.4byte Laser_Init
+	.4byte Laser_Fly
+	.4byte Laser_Destroy
 
-	.global gUnk_08251948
-gUnk_08251948:
-	.4byte sub_0803D838
-	.4byte sub_0803D850
-	.4byte sub_0803D87C
-	.4byte sub_0803D8E8
-	.4byte sub_0803D920
+	.global gScatterBombFuncs
+gScatterBombFuncs:
+	.4byte ScatterBomb_Init
+	.4byte ScatterBomb_Fly
+	.4byte ScatterBomb_Explode
+	.4byte ScatterBomb_ExplodeUpdate
+	.4byte ScatterBomb_Destroy
 
-	.global gUnk_0825195C
-gUnk_0825195C:
-	.4byte sub_0803DA10
-	.4byte sub_0803DA2C
-	.4byte sub_0803DA88
-	.4byte sub_0803DAD8
+	.global gGuntzShot11States
+gGuntzShot11States:
+	.4byte GuntzShot11_Launch
+	.4byte GuntzShot11_HitUntilTimeout
+	.4byte GuntzShot11_StartEndAnim
+	.4byte GuntzShot11_DestroyAfterAnim
 
-	.global gUnk_0825196C
-gUnk_0825196C:
-	.4byte sub_0803DB0C
-	.4byte sub_0803DB0C
-	.4byte sub_0803C8FC
-	.4byte sub_0803CB30
-	.4byte sub_0803CF30
-	.4byte sub_0803D23C
-	.4byte sub_0803D548
-	.4byte sub_0803DB0C
-	.4byte sub_0803D768
-	.4byte sub_0803DB0C
-	.4byte sub_0803DB0C
-	.4byte sub_0803D944
+	.global gGuntzShotSpawners
+gGuntzShotSpawners:
+	.4byte GuntzShot_SpawnNone
+	.4byte GuntzShot_SpawnNone
+	.4byte Bullet_Spawn
+	.4byte Bazooka_Spawn
+	.4byte Mpod_SpawnThree
+	.4byte Flame_Spawn
+	.4byte Laser_Spawn
+	.4byte GuntzShot_SpawnNone
+	.4byte ScatterBomb_Spawn
+	.4byte GuntzShot_SpawnNone
+	.4byte GuntzShot_SpawnNone
+	.4byte PlayerShot_SpawnKind11
 
-	.global gUnk_0825199C
-gUnk_0825199C:
-	.4byte Entity_UpdateNone
-	.4byte Entity_UpdateNone
-	.4byte sub_0803CAFC
-	.4byte sub_0803CD9C
-	.4byte sub_0803D208
-	.4byte sub_0803D4D4
-	.4byte sub_0803D750
-	.4byte Entity_UpdateNone
-	.4byte sub_0803D92C
+	.global gGuntzShotUpdates
+gGuntzShotUpdates:
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
-	.4byte sub_0803DAF4
+	.4byte Bullet_Update
+	.4byte Bazooka_Update
+	.4byte Mpod_Update
+	.4byte Flame_Update
+	.4byte Laser_Update
+	.4byte Entity_UpdateNone
+	.4byte ScatterBomb_Update
+	.4byte Entity_UpdateNone
+	.4byte Entity_UpdateNone
+	.4byte GuntzShot11_Update
 
-	.global gUnk_082519CC
-gUnk_082519CC:
+	.global gCharacterVoiceSongs
+gCharacterVoiceSongs:
 	.incbin "baserom.gba", 0x2519CC, 0x6C
 
-	.global gUnk_08251A38
-gUnk_08251A38:
+	.global gPlayerStateRequestHandlers
+gPlayerStateRequestHandlers:
 	.incbin "baserom.gba", 0x251A38, 0x4
-	.4byte sub_08046184
-	.4byte sub_0804C3D8
-	.4byte sub_08036CAC
+	.4byte Klonoa_EnterIdle
+	.4byte Guntz_EndStatusState
+	.4byte Pango_ExitStatus
 	.incbin "baserom.gba", 0x251A48, 0x4
-	.4byte sub_08047994
-	.4byte sub_0804CFB0
-	.4byte sub_08036CDC
+	.4byte Klonoa_EnterHeld
+	.4byte Guntz_EnterState6
+	.4byte Pango_EnterStatus6
 	.incbin "baserom.gba", 0x251A58, 0x4
-	.4byte sub_08047A84
-	.4byte sub_0804D0A0
-	.4byte sub_08036DCC
+	.4byte Klonoa_EnterPushed
+	.4byte Guntz_EnterState7
+	.4byte Pango_EnterStatus7
 	.incbin "baserom.gba", 0x251A68, 0x4
-	.4byte sub_08047AD8
-	.4byte sub_0804D0F4
-	.4byte sub_08036E20
+	.4byte Klonoa_EnterLocked
+	.4byte Guntz_EnterState8
+	.4byte Pango_EnterStatus8
 	.incbin "baserom.gba", 0x251A78, 0x4
-	.4byte sub_08047B28
-	.4byte sub_0804D12C
-	.4byte sub_08036E58
+	.4byte Klonoa_EnterState9
+	.4byte Guntz_EnterState9
+	.4byte Pango_EnterStatus9
 	.incbin "baserom.gba", 0x251A88, 0x4
-	.4byte sub_08047B7C
-	.4byte sub_0804D16C
-	.4byte sub_08036E98
+	.4byte Klonoa_BeginCarried
+	.4byte Guntz_ApplyStatusFlag100000
+	.4byte Pango_EnterStatus10
 	.incbin "baserom.gba", 0x251A98, 0x4
-	.4byte sub_080477D4
-	.4byte sub_0804CDCC
-	.4byte sub_08036AC4
+	.4byte Klonoa_EnterKnockback
+	.4byte Guntz_StartPendingKnockback
+	.4byte Pango_EnterKnockback
 
-	.global gUnk_08251AA8
-gUnk_08251AA8:
+	.global gPlayerUpdates
+gPlayerUpdates:
 	.4byte Entity_UpdateNone
-	.4byte sub_080480D4
-	.4byte sub_0804D6B4
-	.4byte sub_080373F0
+	.4byte Klonoa_Update
+	.4byte Guntz_Update
+	.4byte Pango_Update
 	.4byte Entity_UpdateNone
-	.4byte sub_08049904
-	.4byte sub_0803DB30
-	.4byte sub_0804AA60
+	.4byte KlonoaAttack_Update
+	.4byte GuntzShot_Update
+	.4byte PangoBomb_Update
 
-	.global gUnk_08251AC8
-gUnk_08251AC8:
+	.global gSpeechTextStates
+gSpeechTextStates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08041014
-	.4byte sub_0804102C
-	.4byte sub_08041044
+	.4byte SpeechText_Open
+	.4byte SpeechText_Wait
+	.4byte SpeechText_Close
 
-	.global gUnk_08251AD8
-gUnk_08251AD8:
+	.global gHudObjectUpdates
+gHudObjectUpdates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08041080
-	.4byte sub_08041BD8
+	.4byte SpeechText_Update
+	.4byte EnemyGauge_Dispatch
 
-	.global gUnk_08251AE4
-gUnk_08251AE4:
+	.global gEnemyGaugeStates
+gEnemyGaugeStates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08041A14
-	.4byte sub_08041B30
-	.4byte sub_08041BCC
+	.4byte EnemyGauge_Init
+	.4byte EnemyGauge_Update
+	.4byte EnemyGauge_Destroy
 
-	.global gUnk_08251AF4
-gUnk_08251AF4:
-	.4byte sub_08042530
-	.4byte sub_08042594
-	.4byte sub_080425FC
-	.4byte sub_08042A6C
-	.4byte sub_08042ABC
-	.4byte sub_080426A8
-	.4byte sub_08042AF8
-	.4byte sub_08042714
-	.4byte sub_080427A8
-	.4byte sub_080428DC
-	.4byte sub_08042900
-	.4byte sub_0804293C
-	.4byte sub_08042960
-	.4byte sub_08042994
-	.4byte sub_08042A6C
-	.4byte sub_08042ABC
-	.4byte sub_080429B4
-	.4byte sub_080429D4
-	.4byte sub_080429FC
-	.4byte sub_08042AF8
-	.4byte sub_08042A50
-	.4byte sub_08042B24
-	.4byte sub_08042B40
+	.global gInnStates
+gInnStates:
+	.4byte Inn_StateWelcome
+	.4byte Inn_StateAskStay
+	.4byte Inn_StateChooseStay
+	.4byte Inn_StateFadeOutStart
+	.4byte Inn_StateFadeOut
+	.4byte Inn_StateRest
+	.4byte Inn_StateFadeIn
+	.4byte Inn_StateRollGift
+	.4byte Inn_StateShowGift
+	.4byte Inn_StateWaitGift
+	.4byte Inn_StateNotEnoughMoney
+	.4byte Inn_StateWaitNotEnoughMoney
+	.4byte Inn_StateHomeWelcome
+	.4byte Inn_StateWaitHomeWelcome
+	.4byte Inn_StateFadeOutStart
+	.4byte Inn_StateFadeOut
+	.4byte Inn_StateGoToRestEvent
+	.4byte Inn_StateHomeMorning
+	.4byte Inn_StateHomeRest
+	.4byte Inn_StateFadeIn
+	.4byte Inn_StateWaitHomeRest
+	.4byte Inn_StateExit
+	.4byte Inn_StateDone
 
-	.global gUnk_08251B50
-gUnk_08251B50:
-	.4byte sub_08042E1C
-	.4byte sub_08042E6C
-	.4byte sub_08042EAC
-	.4byte sub_08042EE8
-	.4byte sub_08042F24
-	.4byte sub_08042F78
-	.4byte sub_08042FE0
-	.4byte sub_08043050
-	.4byte sub_08043070
-	.4byte sub_08043098
-	.4byte sub_080430B4
-	.4byte sub_080430C0
-	.4byte sub_080430EC
-	.4byte sub_08043144
-	.4byte sub_08043244
+	.global gTitleStates
+gTitleStates:
+	.4byte Title_StateShowLayer1
+	.4byte Title_StateBlendIn
+	.4byte Title_StateSetBlend
+	.4byte Title_StateScrollStart
+	.4byte Title_StateScrollToLogo
+	.4byte Title_StateBlendLogo
+	.4byte Title_StateFlash
+	.4byte Title_StateWaitTimer
+	.4byte Title_StateWaitTimeout
+	.4byte Title_StateWaitFade
+	.4byte Title_StateGoToDemo
+	.4byte Title_StateFadeOutStart
+	.4byte Title_StateFadeOut
+	.4byte Title_StateExecuteSelection
+	.4byte Title_StateDone
 
-	.global gUnk_08251B8C
-gUnk_08251B8C:
-	.4byte sub_08043534
-	.4byte sub_0804356C
-	.4byte sub_080435A4
+	.global gPressStartLetterStates
+gPressStartLetterStates:
+	.4byte PressStartLetter_StateWait
+	.4byte PressStartLetter_StateFall
+	.4byte PressStartLetter_Destroy
 
-	.global gUnk_08251B98
-gUnk_08251B98:
-	.4byte sub_08043744
-	.4byte sub_0804374C
-	.4byte sub_0804376C
+	.global gTitleSparkStates
+gTitleSparkStates:
+	.4byte TitleSpark_StateInit
+	.4byte TitleSpark_StateLive
+	.4byte TitleSpark_Destroy
 
-	.global gUnk_08251BA4
-gUnk_08251BA4:
-	.4byte sub_08043EA8
-	.4byte sub_08043F5C
-	.4byte sub_08044494
-	.4byte sub_0804452C
-	.4byte sub_08044844
+	.global gSoundTestStates
+gSoundTestStates:
+	.4byte SoundTest_StateInit
+	.4byte SoundTest_StateMain
+	.4byte SoundTest_StateProgramInit
+	.4byte SoundTest_StateProgram
+	.4byte SoundTest_StateDestroy
 
-	.global gUnk_08251BB8
-gUnk_08251BB8:
-	.4byte sub_080448FC
-	.4byte sub_08044964
-	.4byte sub_0804499C
-	.4byte sub_080449E0
+	.global gScreenTransitionStates
+gScreenTransitionStates:
+	.4byte ScreenTransition_StateInit
+	.4byte ScreenTransition_StateFade
+	.4byte ScreenTransition_StateDisplayOff
+	.4byte ScreenTransition_StateChangeMode
 
-	.global gUnk_08251BC8
-gUnk_08251BC8:
-	.4byte sub_08044C1C
-	.4byte sub_08044C84
-	.4byte sub_08044D10
-	.4byte sub_08044D30
-	.4byte sub_08044DAC
-	.4byte sub_08044DC8
-	.4byte sub_08044C1C
-	.4byte sub_08044C84
-	.4byte sub_08044D10
-	.4byte sub_08044D68
-	.4byte sub_08044DAC
-	.4byte sub_08044E0C
+	.global gLogoStates
+gLogoStates:
+	.4byte Logo_StateFadeInStart
+	.4byte Logo_StateFadeIn
+	.4byte Logo_StateHold
+	.4byte Logo_StateFadeOut
+	.4byte Logo_StateWait
+	.4byte Logo_StateSwitchLayer
+	.4byte Logo_StateFadeInStart
+	.4byte Logo_StateFadeIn
+	.4byte Logo_StateHold
+	.4byte Logo_StateFadeOutLast
+	.4byte Logo_StateWait
+	.4byte Logo_StateGoToTitle
 
-	.global gUnk_08251BF8
-gUnk_08251BF8:
+	.global gScreenObjectUpdates
+gScreenObjectUpdates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08042B44
-	.4byte sub_08043338
-	.4byte sub_080435B0
-	.4byte sub_08043778
-	.4byte sub_0804485C
-	.4byte sub_08044A90
-	.4byte sub_08044A90
-	.4byte sub_08044E18
+	.4byte Inn_Update
+	.4byte Title_Update
+	.4byte PressStartLetter_Update
+	.4byte TitleSpark_Update
+	.4byte SoundTest_Update
+	.4byte ScreenTransition_Update
+	.4byte ScreenTransition_Update
+	.4byte Logo_Update
 
-	.global gUnk_08251C1C
-gUnk_08251C1C:
+	.global gCoinStates
+gCoinStates:
 	.4byte Entity_UpdateNone
-	.4byte sub_080459AC
-	.4byte sub_08045A1C
-	.4byte sub_08045A6C
+	.4byte Coin_StateBounce
+	.4byte Coin_StateHomeToPlayer
+	.4byte Coin_StateDestroy
 
-	.global gUnk_08251C2C
-gUnk_08251C2C:
+	.global gExpOrbStates
+gExpOrbStates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08045CAC
-	.4byte sub_08045D1C
-	.4byte sub_08045D6C
+	.4byte ExpOrb_StateBounce
+	.4byte ExpOrb_StateHomeToPlayer
+	.4byte ExpOrb_StateDestroy
 
-	.global gUnk_08251C3C
-gUnk_08251C3C:
+	.global gPickupUpdates
+gPickupUpdates:
 	.4byte Entity_UpdateNone
-	.4byte sub_08045A84
-	.4byte sub_08045D84
+	.4byte Coin_Update
+	.4byte ExpOrb_Update
 	.incbin "baserom.gba", 0x251C48, 0x10
 
-	.global gUnk_08251C58
-gUnk_08251C58:
+	.global gKlonoaAttacks
+gKlonoaAttacks:
 	.incbin "baserom.gba", 0x251C58, 0x24
 
-	.global gUnk_08251C7C
-gUnk_08251C7C:
+	.global gKlonoaTornadoAttackData
+gKlonoaTornadoAttackData:
 	.incbin "baserom.gba", 0x251C7C, 0x24
 
-	.global gUnk_08251CA0
-gUnk_08251CA0:
+	.global gKlonoaThunderHurricaneData
+gKlonoaThunderHurricaneData:
 	.incbin "baserom.gba", 0x251CA0, 0x90
 
-	.global gUnk_08251D30
-gUnk_08251D30:
+	.global gKlonoaAttack6Data
+gKlonoaAttack6Data:
 	.incbin "baserom.gba", 0x251D30, 0x48
 
-	.global gUnk_08251D78
-gUnk_08251D78:
+	.global gKlonoaAttack8Data
+gKlonoaAttack8Data:
 	.incbin "baserom.gba", 0x251D78, 0x6C
 
-	.global gUnk_08251DE4
-gUnk_08251DE4:
+	.global gKlonoaAttack11Data
+gKlonoaAttack11Data:
 	.incbin "baserom.gba", 0x251DE4, 0x48
 
-	.global gUnk_08251E2C
-gUnk_08251E2C:
+	.global gKlonoaAttack13Data
+gKlonoaAttack13Data:
 	.incbin "baserom.gba", 0x251E2C, 0x48
 
-	.global gUnk_08251E74
-gUnk_08251E74:
+	.global gKlonoaAttack15Data
+gKlonoaAttack15Data:
 	.incbin "baserom.gba", 0x251E74, 0x24
 
-	.global gUnk_08251E98
-gUnk_08251E98:
+	.global gKlonoaAttack16Data
+gKlonoaAttack16Data:
 	.incbin "baserom.gba", 0x251E98, 0x48
 
-	.global gUnk_08251EE0
-gUnk_08251EE0:
-	.4byte sub_080461B4
-	.4byte sub_080461CC
+	.global gKlonoaIdleStates
+gKlonoaIdleStates:
+	.4byte Klonoa_IdleInit
+	.4byte Klonoa_IdleUpdate
 
-	.global gUnk_08251EE8
-gUnk_08251EE8:
-	.4byte sub_08046278
-	.4byte sub_08046310
+	.global gKlonoaWalkStates
+gKlonoaWalkStates:
+	.4byte Klonoa_WalkInit
+	.4byte Klonoa_WalkUpdate
 
-	.global gUnk_08251EF0
-gUnk_08251EF0:
-	.4byte sub_08046950
-	.4byte sub_08046950
-	.4byte sub_08046950
-	.4byte sub_08046950
-	.4byte sub_080468D8
-	.4byte sub_080467E8
-	.4byte sub_08046860
-	.4byte sub_08046780
-	.4byte sub_08046730
-	.4byte sub_08046574
-	.4byte sub_080465EC
-	.4byte sub_080464FC
-	.4byte sub_08046640
-	.4byte sub_080466B8
-	.4byte sub_0804640C
-	.4byte sub_08046484
-	.4byte sub_080463B8
-	.4byte sub_08046950
-	.4byte sub_08046950
+	.global gKlonoaAttackStarters
+gKlonoaAttackStarters:
+	.4byte Klonoa_StartAttackNone
+	.4byte Klonoa_StartAttackNone
+	.4byte Klonoa_StartAttackNone
+	.4byte Klonoa_StartAttackNone
+	.4byte Klonoa_StartAttack4
+	.4byte Klonoa_StartAttack5
+	.4byte Klonoa_StartAttack6
+	.4byte Klonoa_StartAttack7
+	.4byte Klonoa_StartAttack8
+	.4byte Klonoa_StartAttack9
+	.4byte Klonoa_StartAttack10
+	.4byte Klonoa_StartAttack11
+	.4byte Klonoa_StartAttack12
+	.4byte Klonoa_StartAttack13
+	.4byte Klonoa_StartAttack14
+	.4byte Klonoa_StartAttack15
+	.4byte Klonoa_StartAttack16
+	.4byte Klonoa_StartAttackNone
+	.4byte Klonoa_StartAttackNone
 
-	.global gUnk_08251F3C
-gUnk_08251F3C:
-	.4byte sub_08046994
-	.4byte sub_080469FC
-	.4byte sub_08046A40
-	.4byte sub_08046AC8
-	.4byte sub_08046DF4
-	.4byte sub_08046E0C
-	.4byte sub_08046E90
-	.4byte sub_08046F04
-	.4byte sub_08046FAC
-	.4byte sub_08046B58
-	.4byte sub_08046B78
-	.4byte sub_08046C38
-	.4byte sub_08046C3C
-	.4byte sub_08046C64
-	.4byte sub_08046D1C
-	.4byte sub_08046D3C
-	.4byte sub_08046DD0
-	.4byte sub_08047298
-	.4byte sub_080472DC
-	.4byte sub_08047374
-	.4byte sub_080469BC
-	.4byte sub_080469BC
-	.4byte sub_080473F4
-	.4byte sub_08047484
-	.4byte sub_08047050
-	.4byte sub_08047070
-	.4byte sub_0804716C
-	.4byte sub_080471BC
-	.4byte sub_0804723C
-	.4byte sub_08047254
-	.4byte sub_080474EC
-	.4byte sub_08047530
-	.4byte sub_080475D4
-	.4byte sub_08047664
-	.4byte sub_08047694
-	.4byte sub_080476F8
-	.4byte sub_0804771C
+	.global gKlonoaAttackStates
+gKlonoaAttackStates:
+	.4byte Klonoa_AttackInit
+	.4byte Klonoa_Attack4Init
+	.4byte Klonoa_Attack4Combo
+	.4byte Klonoa_Attack4Recover
+	.4byte Klonoa_Attack5Init
+	.4byte Klonoa_Attack5Update
+	.4byte Klonoa_Attack6Init
+	.4byte Klonoa_Attack6Spin
+	.4byte Klonoa_Attack6Slide
+	.4byte Klonoa_Attack7Init
+	.4byte Klonoa_Attack7Swing
+	.4byte Klonoa_Attack7Done
+	.4byte Klonoa_Attack8Init
+	.4byte Klonoa_Attack8Spin
+	.4byte Klonoa_Attack8Rise
+	.4byte Klonoa_Attack8Slam
+	.4byte Klonoa_Attack8Recover
+	.4byte Klonoa_Attack9Init
+	.4byte Klonoa_Attack9Combo
+	.4byte Klonoa_Attack9Recover
+	.4byte Klonoa_Attack10Update
+	.4byte Klonoa_Attack10Update
+	.4byte Klonoa_Attack11Init
+	.4byte Klonoa_Attack11Update
+	.4byte Klonoa_Attack12Init
+	.4byte Klonoa_Attack12Update
+	.4byte Klonoa_Attack13Init
+	.4byte Klonoa_Attack13Spin
+	.4byte Klonoa_Attack13Stop
+	.4byte Klonoa_Attack13End
+	.4byte Klonoa_Attack14Init
+	.4byte Klonoa_Attack14Combo
+	.4byte Klonoa_Attack14Recover
+	.4byte Klonoa_Attack15Init
+	.4byte Klonoa_Attack15Update
+	.4byte Klonoa_Attack16Init
+	.4byte Klonoa_Attack16Update
 
-	.global gUnk_08251FD0
-gUnk_08251FD0:
-	.4byte sub_08047838
-	.4byte sub_08047858
-	.4byte sub_0804789C
+	.global gKlonoaKnockbackStates
+gKlonoaKnockbackStates:
+	.4byte Klonoa_KnockbackInit
+	.4byte Klonoa_KnockbackMove
+	.4byte Klonoa_KnockbackEnd
 
-	.global gUnk_08251FDC
-gUnk_08251FDC:
-	.4byte sub_08047908
-	.4byte sub_08047970
+	.global gKlonoaDeadStates
+gKlonoaDeadStates:
+	.4byte Klonoa_DeadInit
+	.4byte Klonoa_DeadUpdate
 
-	.global gUnk_08251FE4
-gUnk_08251FE4:
-	.4byte sub_080479EC
-	.4byte sub_08047A04
-	.4byte sub_08047A64
-	.4byte sub_08047A68
+	.global gKlonoaHeldStates
+gKlonoaHeldStates:
+	.4byte Klonoa_HeldInit
+	.4byte Klonoa_HeldUpdate
+	.4byte Klonoa_HeldDone1
+	.4byte Klonoa_HeldDone2
 
-	.global gUnk_08251FF4
-gUnk_08251FF4:
-	.4byte sub_08047A90
-	.4byte sub_08047AB0
-	.4byte sub_08047ABC
+	.global gKlonoaPushedStates
+gKlonoaPushedStates:
+	.4byte Klonoa_PushedInit
+	.4byte Klonoa_PushedUpdate
+	.4byte Klonoa_PushedDone
 
-	.global gUnk_08252000
-gUnk_08252000:
-	.4byte sub_08047AE4
-	.4byte sub_08047AF0
-	.4byte sub_08047B0C
+	.global gKlonoaLockedStates
+gKlonoaLockedStates:
+	.4byte Klonoa_LockedInit
+	.4byte Klonoa_LockedUpdate
+	.4byte Klonoa_LockedDone
 
-	.global gUnk_0825200C
-gUnk_0825200C:
-	.4byte sub_08047B34
-	.4byte sub_08047B38
-	.4byte sub_08047B3C
+	.global gKlonoaState9States
+gKlonoaState9States:
+	.4byte Klonoa_State9Init
+	.4byte Klonoa_State9Update
+	.4byte Klonoa_State9End
 
-	.global gUnk_08252018
-gUnk_08252018:
-	.4byte sub_08047BC0
-	.4byte sub_08047BE0
-	.4byte sub_08047BEC
+	.global gKlonoaState10States
+gKlonoaState10States:
+	.4byte Klonoa_State10Init
+	.4byte Klonoa_State10Update
+	.4byte Klonoa_State10Done
 
-	.global gUnk_08252024
-gUnk_08252024:
-	.4byte sub_08047C08
-	.4byte sub_08047CA4
-	.4byte sub_08047CE8
-	.4byte sub_08047D40
-	.4byte sub_08047D94
-	.4byte sub_08047E0C
-	.4byte sub_08047E3C
-	.4byte sub_08047E60
-	.4byte sub_08047E74
+	.global gKlonoaTornadoAttackStates
+gKlonoaTornadoAttackStates:
+	.4byte Klonoa_TornadoAttackInit
+	.4byte Klonoa_TornadoAttackJump
+	.4byte Klonoa_TornadoAttackShout
+	.4byte Klonoa_TornadoAttackLaunch
+	.4byte Klonoa_TornadoAttackHit
+	.4byte Klonoa_TornadoAttackFall
+	.4byte Klonoa_TornadoAttackLand
+	.4byte Klonoa_TornadoAttackUnfreeze
+	.4byte Klonoa_TornadoAttackEnd
 
-	.global gUnk_08252048
-gUnk_08252048:
-	.4byte sub_08047EA4
-	.4byte sub_08047F24
-	.4byte sub_08047F74
-	.4byte sub_0804808C
-	.4byte sub_080480A4
+	.global gKlonoaThunderHurricaneStates
+gKlonoaThunderHurricaneStates:
+	.4byte Klonoa_ThunderHurricaneInit
+	.4byte Klonoa_ThunderHurricaneShout
+	.4byte Klonoa_ThunderHurricaneSpin
+	.4byte Klonoa_ThunderHurricaneRecover
+	.4byte Klonoa_ThunderHurricaneEnd
 
-	.global gUnk_0825205C
-gUnk_0825205C:
+	.global gKlonoaStates
+gKlonoaStates:
 	.incbin "baserom.gba", 0x25205C, 0x4
-	.4byte sub_080478D8
-	.4byte sub_08046240
-	.4byte sub_080463A0
-	.4byte sub_08047778
-	.4byte sub_0804797C
-	.4byte sub_08047A6C
-	.4byte sub_08047AC0
-	.4byte sub_08047B10
-	.4byte sub_08047B64
-	.4byte sub_08047BF0
-	.4byte sub_08047E8C
-	.4byte sub_080480BC
+	.4byte Klonoa_StateKnockback
+	.4byte Klonoa_StateIdle
+	.4byte Klonoa_StateWalk
+	.4byte Klonoa_StateAttack
+	.4byte Klonoa_StateDead
+	.4byte Klonoa_StateHeld
+	.4byte Klonoa_StatePushed
+	.4byte Klonoa_StateLocked
+	.4byte Klonoa_State9
+	.4byte Klonoa_State10
+	.4byte Klonoa_StateTornadoAttack
+	.4byte Klonoa_StateThunderHurricane
 
-	.global gUnk_08252090
-gUnk_08252090:
-	.4byte sub_08048418
-	.4byte sub_0804846C
-	.4byte sub_08048518
-	.4byte sub_08048574
-	.4byte sub_080485D4
-	.4byte sub_08048644
+	.global gKlonoaShot1States
+gKlonoaShot1States:
+	.4byte KlonoaShot1_Hold
+	.4byte KlonoaShot1_Launch
+	.4byte KlonoaShot1_FlyOut
+	.4byte KlonoaShot1_ReturnInit
+	.4byte KlonoaShot1_Return
+	.4byte KlonoaShot1_End
 
-	.global gUnk_082520A8
-gUnk_082520A8:
-	.4byte sub_08048714
-	.4byte sub_08048758
-	.4byte sub_08048774
-	.4byte sub_080487F8
-	.4byte sub_0804884C
-	.4byte sub_08048924
+	.global gKlonoaShot2States
+gKlonoaShot2States:
+	.4byte KlonoaShot2_Hold
+	.4byte KlonoaShot2_CurveInit
+	.4byte KlonoaShot2_Curve
+	.4byte KlonoaShot2_ReturnInit
+	.4byte KlonoaShot2_Return
+	.4byte KlonoaShot2_End
 
-	.global gUnk_082520C0
-gUnk_082520C0:
-	.4byte sub_080489F0
-	.4byte sub_08048A28
-	.4byte sub_08048A58
-	.4byte sub_08048B3C
-	.4byte sub_08048B98
-	.4byte sub_08048C7C
+	.global gKlonoaShot3States
+gKlonoaShot3States:
+	.4byte KlonoaShot3_Hold
+	.4byte KlonoaShot3_OrbitInit
+	.4byte KlonoaShot3_Orbit
+	.4byte KlonoaShot3_ReturnInit
+	.4byte KlonoaShot3_Return
+	.4byte KlonoaShot3_End
 
-	.global gUnk_082520D8
-gUnk_082520D8:
-	.4byte sub_08048D40
-	.4byte sub_08048D9C
-	.4byte sub_08048DDC
-	.4byte sub_08048EC4
-	.4byte sub_08048F20
-	.4byte sub_08049010
-	.4byte sub_08049040
-	.4byte sub_080490A0
-	.4byte sub_08049010
+	.global gKlonoaShot6States
+gKlonoaShot6States:
+	.4byte KlonoaShot6_Hold
+	.4byte KlonoaShot6_HomingInit
+	.4byte KlonoaShot6_Homing
+	.4byte KlonoaShot6_ReturnInit
+	.4byte KlonoaShot6_Return
+	.4byte KlonoaShot6_End
+	.4byte KlonoaShot6_WallReturnInit
+	.4byte KlonoaShot6_WallReturn
+	.4byte KlonoaShot6_End
 
 	.global gUnk_082520FC
 gUnk_082520FC:
-	.4byte sub_080491E4
-	.4byte sub_0804924C
-	.4byte sub_080492F4
-	.4byte sub_08049360
-	.4byte sub_080493C0
-	.4byte sub_08049434
-	.4byte sub_08049464
-	.4byte sub_080494DC
-	.4byte sub_08049434
+	.4byte KlonoaShot4_Hold
+	.4byte KlonoaShot4_Launch
+	.4byte KlonoaShot4_FlyOut
+	.4byte KlonoaShot4_ReturnInit
+	.4byte KlonoaShot4_Return
+	.4byte KlonoaShot4_End
+	.4byte KlonoaShot4_ReleaseInit
+	.4byte KlonoaAttack4_State7
+	.4byte KlonoaShot4_End
 
-	.global gUnk_08252120
-gUnk_08252120:
-	.4byte sub_08049654
-	.4byte sub_0804967C
-	.4byte sub_080496E8
+	.global gKlonoaAttack5Funcs
+gKlonoaAttack5Funcs:
+	.4byte KlonoaAttack5_Init
+	.4byte KlonoaAttack5_SpiralOut
+	.4byte KlonoaAttack5_Destroy
 
-	.global gUnk_0825212C
-gUnk_0825212C:
-	.4byte sub_08049864
-	.4byte sub_08049898
-	.4byte sub_08049898
-	.4byte sub_080498B4
+	.global gKlonoaAttack7Funcs
+gKlonoaAttack7Funcs:
+	.4byte KlonoaAttack7_Init
+	.4byte KlonoaAttack7_WaitAnimEnd
+	.4byte KlonoaAttack7_WaitAnimEnd
+	.4byte KlonoaAttack7_Destroy
 
-	.global gUnk_0825213C
-gUnk_0825213C:
-	.4byte sub_08048414
-	.4byte sub_0804836C
-	.4byte sub_08048698
-	.4byte sub_0804896C
-	.4byte sub_08049128
-	.4byte sub_080495A4
-	.4byte sub_08048CC4
-	.4byte sub_08049778
+	.global gKlonoaAttackSpawnFuncs
+gKlonoaAttackSpawnFuncs:
+	.4byte KlonoaShot_SpawnNone
+	.4byte KlonoaShot1_Spawn
+	.4byte KlonoaShot2_Spawn
+	.4byte KlonoaShot3_Spawn
+	.4byte KlonoaShot4_Spawn
+	.4byte KlonoaAttack5_Spawn
+	.4byte KlonoaShot6_Spawn
+	.4byte KlonoaAttack7_Spawn
 
-	.global gUnk_0825215C
-gUnk_0825215C:
+	.global gKlonoaAttackUpdateFuncs
+gKlonoaAttackUpdateFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08048680
-	.4byte sub_08048954
-	.4byte sub_08048CAC
-	.4byte sub_08049530
-	.4byte sub_080496F4
-	.4byte sub_08049110
-	.4byte sub_080498C0
+	.4byte KlonoaShot1_Update
+	.4byte KlonoaShot2_Update
+	.4byte KlonoaShot3_Update
+	.4byte KlonoaAttack4_Update
+	.4byte KlonoaAttack5_Update
+	.4byte KlonoaShot6_Update
+	.4byte KlonoaAttack7_Update
 
-	.global gUnk_0825217C
-gUnk_0825217C:
-	.4byte sub_08049D98
-	.4byte sub_08049DA0
-	.4byte sub_08049DE4
-	.4byte sub_08049E60
-	.4byte sub_08049EC0
-	.4byte sub_08049F04
+	.global gPangoBomb2Funcs
+gPangoBomb2Funcs:
+	.4byte PangoBomb2_Init
+	.4byte PangoBomb2_Fall
+	.4byte PangoBomb2_WaitFuse
+	.4byte PangoBomb2_Explode
+	.4byte PangoBomb2_Exploding
+	.4byte PangoBomb2_Finish
 
-	.global gUnk_08252194
-gUnk_08252194:
-	.4byte sub_0804A048
-	.4byte sub_0804A050
-	.4byte sub_0804A088
-	.4byte sub_0804A104
-	.4byte sub_0804A15C
-	.4byte sub_0804A1A4
+	.global gPangoBomb3Funcs
+gPangoBomb3Funcs:
+	.4byte PangoBomb3_Init
+	.4byte PangoBomb3_Fall
+	.4byte PangoBomb3_WaitFuse
+	.4byte PangoBomb3_Explode
+	.4byte PangoBomb3_Exploding
+	.4byte PangoBomb3_Finish
 
-	.global gUnk_082521AC
-gUnk_082521AC:
-	.4byte sub_0804A2E8
-	.4byte sub_0804A2F0
-	.4byte sub_0804A328
-	.4byte sub_0804A3A4
-	.4byte sub_0804A3FC
-	.4byte sub_0804A444
+	.global gPangoBomb4Funcs
+gPangoBomb4Funcs:
+	.4byte PangoBomb4_Init
+	.4byte PangoBomb4_Fall
+	.4byte PangoBomb4_WaitFuse
+	.4byte PangoBomb4_Explode
+	.4byte PangoBomb4_Exploding
+	.4byte PangoBomb4_Finish
 
-	.global gUnk_082521C4
-gUnk_082521C4:
-	.4byte sub_0804A588
-	.4byte sub_0804A590
-	.4byte sub_0804A5C8
-	.4byte sub_0804A644
-	.4byte sub_0804A69C
-	.4byte sub_0804A6E4
+	.global gPangoBomb5Funcs
+gPangoBomb5Funcs:
+	.4byte PangoBomb5_Init
+	.4byte PangoBomb5_Fall
+	.4byte PangoBomb5_WaitFuse
+	.4byte PangoBomb5_Explode
+	.4byte PangoBomb5_Exploding
+	.4byte PangoBomb5_Finish
 
-	.global gUnk_082521DC
-gUnk_082521DC:
-	.4byte sub_0804A7D4
-	.4byte sub_0804A7DC
-	.4byte sub_0804A80C
-	.4byte sub_0804A888
-	.4byte sub_0804A8C4
-	.4byte sub_0804A90C
+	.global gPangoBomb12Funcs
+gPangoBomb12Funcs:
+	.4byte PangoBomb12_Init
+	.4byte PangoBomb12_Fall
+	.4byte PangoBomb12_WaitFuse
+	.4byte PangoBomb12_Explode
+	.4byte PangoBomb12_Exploding
+	.4byte PangoBomb12_Finish
 
-	.global gUnk_082521F4
-gUnk_082521F4:
-	.4byte sub_0804A9FC
-	.4byte sub_0804AA18
+	.global gPangoBomb13Funcs
+gPangoBomb13Funcs:
+	.4byte PangoBomb13_WaitAnimEnd
+	.4byte PangoBomb13_Destroy
 
-	.global gUnk_082521FC
-gUnk_082521FC:
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_08049C90
-	.4byte sub_08049F40
-	.4byte sub_0804A1E0
-	.4byte sub_0804A480
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_0804AA3C
-	.4byte sub_0804A720
-	.4byte sub_0804A938
+	.global gPangoBombSpawnFuncs
+gPangoBombSpawnFuncs:
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb2_Spawn
+	.4byte PangoBomb3_Spawn
+	.4byte PangoBomb4_Spawn
+	.4byte PangoBomb5_Spawn
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb_SpawnNone
+	.4byte PangoBomb12_Spawn
+	.4byte PangoBomb13_Spawn
 
-	.global gUnk_08252234
-gUnk_08252234:
-	.4byte Entity_UpdateNone
-	.4byte Entity_UpdateNone
-	.4byte sub_08049F18
-	.4byte sub_0804A1B8
-	.4byte sub_0804A458
-	.4byte sub_0804A6F8
-	.4byte sub_0804A6F8
+	.global gPangoBombUpdateFuncs
+gPangoBombUpdateFuncs:
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
+	.4byte PangoBomb2_Update
+	.4byte PangoBomb3_Update
+	.4byte PangoBomb4_Update
+	.4byte PangoBomb5_Update
+	.4byte PangoBomb5_Update
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
-	.4byte sub_0804A920
-	.4byte sub_0804AA24
-
-	.global gUnk_0825226C
-gUnk_0825226C:
-	.4byte sub_0804B110
-	.4byte sub_0804B11C
-	.4byte sub_0804B158
-	.4byte sub_0804B1C0
-	.4byte sub_0804B238
-	.4byte sub_0804B284
-	.4byte sub_0804B2B8
-	.4byte sub_0804B2C4
-	.4byte sub_0804B284
-	.4byte sub_0804B2E4
-	.4byte sub_0804B30C
-
-	.global gUnk_08252298
-gUnk_08252298:
-	.4byte sub_0804B754
-	.4byte sub_0804B8B8
-	.4byte sub_0804B8C4
-	.4byte sub_0804B960
-	.4byte sub_0804BA58
-	.4byte sub_0804BC18
-	.4byte sub_0804BD08
-	.4byte sub_0804BDD4
-	.4byte sub_0804BF48
-
-	.global gUnk_082522BC
-gUnk_082522BC:
-	.4byte sub_0804BF98
-	.4byte sub_0804BFA4
-	.4byte sub_0804BFC0
-
-	.global gUnk_082522C8
-gUnk_082522C8:
-	.4byte sub_0804C00C
-	.4byte sub_0804C040
-	.4byte sub_0804C070
-
-	.global gUnk_082522D4
-gUnk_082522D4:
 	.4byte Entity_UpdateNone
-	.4byte sub_0804B434
-	.4byte sub_0804BF4C
-	.4byte sub_0804BFF4
-	.4byte sub_0804C0A0
-
-	.global gUnk_082522E8
-gUnk_082522E8:
 	.4byte Entity_UpdateNone
-	.4byte sub_0804C0B8
-	.4byte sub_0804B310
+	.4byte PangoBomb12_Update
+	.4byte PangoBomb13_Update
+
+	.global gStageTitleFuncs
+gStageTitleFuncs:
+	.4byte StageTitle_StartFadeIn
+	.4byte StageTitle_FadeIn
+	.4byte StageTitle_Hold
+	.4byte StageTitle_FadeOut
+	.4byte StageTitle_RestoreBlend
+	.4byte StageTitle_Finish
+	.4byte StageTitle_StartPlain
+	.4byte StageTitle_HoldPlain
+	.4byte StageTitle_Finish
+	.4byte StageTitle_Abort
+	.4byte StageTitle_Idle
+
+	.global gPauseMenuPageFuncs
+gPauseMenuPageFuncs:
+	.4byte PauseMenu_MainInit
+	.4byte PauseMenu_MainRun
+	.4byte PauseMenu_ButtonConfigInit
+	.4byte PauseMenu_ButtonConfigRun
+	.4byte PauseMenu_MessageConfigInit
+	.4byte PauseMenu_MessageConfigRun
+	.4byte PauseMenu_FrameConfigInit
+	.4byte PauseMenu_FrameConfigRun
+	.4byte PauseMenu_PageNone
+
+	.global gPauseMenuCloseFuncs
+gPauseMenuCloseFuncs:
+	.4byte PauseMenu_CloseInit
+	.4byte PauseMenu_CloseWait
+	.4byte PauseMenu_CloseFinish
+
+	.global gPauseMenuFrameStepFuncs
+gPauseMenuFrameStepFuncs:
+	.4byte PauseMenu_FrameStepInit
+	.4byte PauseMenu_FrameStepRun
+	.4byte PauseMenu_FrameStepFinish
+
+	.global gPauseMenuStateFuncs
+gPauseMenuStateFuncs:
+	.4byte Entity_UpdateNone
+	.4byte PauseMenu_WaitForPause
+	.4byte PauseMenu_StateMenu
+	.4byte PauseMenu_StateClose
+	.4byte PauseMenu_StateFrameStep
+
+	.global gEntityCat9UpdateFuncs
+gEntityCat9UpdateFuncs:
+	.4byte Entity_UpdateNone
+	.4byte PauseMenu_Update
+	.4byte StageTitle_Update
 	.incbin "baserom.gba", 0x2522F4, 0x10
 
-	.global gUnk_08252304
-gUnk_08252304:
+	.global gGuntzAttackData
+gGuntzAttackData:
 	.incbin "baserom.gba", 0x252304, 0x24
 
-	.global gUnk_08252328
-gUnk_08252328:
+	.global gGuntzState6Attack
+gGuntzState6Attack:
 	.incbin "baserom.gba", 0x252328, 0xD8
 
-	.global gUnk_08252400
-gUnk_08252400:
+	.global gBazookaExplosionAttackData
+gBazookaExplosionAttackData:
 	.incbin "baserom.gba", 0x252400, 0x24
 
-	.global gUnk_08252424
-gUnk_08252424:
+	.global gGuntzSpecial1Attack
+gGuntzSpecial1Attack:
 	.incbin "baserom.gba", 0x252424, 0x24
 
-	.global gUnk_08252448
-gUnk_08252448:
+	.global gScatterBombExplosionAttackData
+gScatterBombExplosionAttackData:
 	.incbin "baserom.gba", 0x252448, 0x24
 
-	.global gUnk_0825246C
-gUnk_0825246C:
+	.global gGuntzSpecial2Attack
+gGuntzSpecial2Attack:
 	.incbin "baserom.gba", 0x25246C, 0x6C
 
-	.global gUnk_082524D8
-gUnk_082524D8:
-	.4byte sub_0804C408
-	.4byte sub_0804C420
+	.global gGuntzIdleFuncs
+gGuntzIdleFuncs:
+	.4byte Guntz_IdleInit
+	.4byte Guntz_IdleRun
 
-	.global gUnk_082524E0
-gUnk_082524E0:
-	.4byte sub_0804C4FC
-	.4byte sub_0804C590
+	.global gGuntzWalkFuncs
+gGuntzWalkFuncs:
+	.4byte Guntz_WalkInit
+	.4byte Guntz_WalkRun
 
-	.global gUnk_082524E8
-gUnk_082524E8:
-	.4byte sub_0804C908
-	.4byte sub_0804C674
-	.4byte sub_0804C6B0
-	.4byte sub_0804C728
-	.4byte sub_0804C7A0
-	.4byte sub_0804C818
-	.4byte sub_0804C890
-	.4byte sub_0804C908
-	.4byte sub_0804C908
-	.4byte sub_0804C908
+	.global gGuntzBeginAttackFuncs
+gGuntzBeginAttackFuncs:
+	.4byte Guntz_CancelAttack
+	.4byte Guntz_BeginAttackType1
+	.4byte Guntz_BeginAttackType2
+	.4byte Guntz_BeginAttackType3
+	.4byte Guntz_BeginAttackType4
+	.4byte Guntz_BeginAttackType5
+	.4byte Guntz_BeginAttackType6
+	.4byte Guntz_CancelAttack
+	.4byte Guntz_CancelAttack
+	.4byte Guntz_CancelAttack
 
-	.global gUnk_08252510
-gUnk_08252510:
-	.4byte sub_0804C944
-	.4byte sub_0804C9AC
-	.4byte sub_0804C9E8
-	.4byte sub_0804CA60
-	.4byte sub_0804CA98
-	.4byte sub_0804CB04
-	.4byte sub_0804CB3C
-	.4byte sub_0804CBA8
-	.4byte sub_0804CBC4
-	.4byte sub_0804CC64
-	.4byte sub_0804CC9C
-	.4byte sub_0804CD0C
-	.4byte sub_0804CD30
-	.4byte sub_0804C96C
-	.4byte sub_0804C96C
+	.global gGuntzAttackFuncs
+gGuntzAttackFuncs:
+	.4byte Guntz_AttackInit
+	.4byte Guntz_AttackType2Fire
+	.4byte Guntz_AttackType2Recover
+	.4byte Guntz_AttackType3Fire
+	.4byte Guntz_AttackType3Recover
+	.4byte Guntz_AttackType4Fire
+	.4byte Guntz_AttackType4Recover
+	.4byte Guntz_AttackType5Init
+	.4byte Guntz_AttackType5Burst
+	.4byte Guntz_AttackType6Fire
+	.4byte Guntz_AttackType6Recover
+	.4byte Guntz_AttackType1Init
+	.4byte Guntz_AttackType1Strike
+	.4byte Guntz_AttackWaitAnimEnd
+	.4byte Guntz_AttackWaitAnimEnd
 
-	.global gUnk_0825254C
-gUnk_0825254C:
-	.4byte sub_0804CE54
-	.4byte sub_0804CE74
-	.4byte sub_0804CEB8
+	.global gGuntzKnockbackFuncs
+gGuntzKnockbackFuncs:
+	.4byte Guntz_KnockbackInit
+	.4byte Guntz_KnockbackRun
+	.4byte Guntz_KnockbackEnd
 
-	.global gUnk_08252558
-gUnk_08252558:
-	.4byte sub_0804CF24
-	.4byte sub_0804CF8C
+	.global gGuntzDeadFuncs
+gGuntzDeadFuncs:
+	.4byte Guntz_DeadInit
+	.4byte Guntz_DeadRun
 
-	.global gUnk_08252560
-gUnk_08252560:
-	.4byte sub_0804D008
-	.4byte sub_0804D020
+	.global gGuntzState6Funcs
+gGuntzState6Funcs:
+	.4byte Guntz_State6Init
+	.4byte Guntz_State6Run
 	.4byte sub_0804D080
 	.4byte sub_0804D084
 
-	.global gUnk_08252570
-gUnk_08252570:
-	.4byte sub_0804D0AC
-	.4byte sub_0804D0CC
+	.global gGuntzState7Funcs
+gGuntzState7Funcs:
+	.4byte Guntz_State7Init
+	.4byte Guntz_State7Run
 	.4byte sub_0804D0D8
 
-	.global gUnk_0825257C
-gUnk_0825257C:
-	.4byte sub_0804D100
+	.global gGuntzState8Funcs
+gGuntzState8Funcs:
+	.4byte Guntz_State8Init
 	.4byte sub_0804D10C
 	.4byte sub_0804D110
 
-	.global gUnk_08252588
-gUnk_08252588:
-	.4byte sub_0804D138
-	.4byte sub_0804D144
+	.global gGuntzState9Funcs
+gGuntzState9Funcs:
+	.4byte Guntz_State9Init
+	.4byte Guntz_State9Run
 	.4byte sub_0804D150
 
-	.global gUnk_08252594
-gUnk_08252594:
-	.4byte sub_0804D1B0
-	.4byte sub_0804D1D0
+	.global gGuntzState10Funcs
+gGuntzState10Funcs:
+	.4byte Guntz_State10Init
+	.4byte Guntz_State10Run
 	.4byte sub_0804D1DC
 
-	.global gUnk_082525A0
-gUnk_082525A0:
-	.4byte sub_0804D1F8
-	.4byte sub_0804D294
-	.4byte sub_0804D2E0
-	.4byte sub_0804D328
-	.4byte sub_0804D36C
-	.4byte sub_0804D3CC
-	.4byte sub_0804D3F0
-	.4byte sub_0804D420
-	.4byte sub_0804D440
+	.global gGuntzSpecial1Funcs
+gGuntzSpecial1Funcs:
+	.4byte Guntz_Special1Init
+	.4byte Guntz_Special1Jump
+	.4byte Guntz_Special1Hover
+	.4byte Guntz_Special1Ready
+	.4byte Guntz_Special1Fire
+	.4byte Guntz_Special1StartFall
+	.4byte Guntz_Special1Fall
+	.4byte Guntz_Special1RestoreMusic
+	.4byte Guntz_Special1End
 
-	.global gUnk_082525C4
-gUnk_082525C4:
-	.4byte sub_0804D470
-	.4byte sub_0804D4F0
-	.4byte sub_0804D534
-	.4byte sub_0804D66C
-	.4byte sub_0804D684
+	.global gGuntzSpecial2Funcs
+gGuntzSpecial2Funcs:
+	.4byte Guntz_Special2Init
+	.4byte Guntz_Special2Ready
+	.4byte Guntz_Special2Fire
+	.4byte Guntz_Special2Recover
+	.4byte Guntz_Special2End
 
-	.global gUnk_082525D8
-gUnk_082525D8:
+	.global gGuntzStateFuncs
+gGuntzStateFuncs:
 	.incbin "baserom.gba", 0x2525D8, 0x4
-	.4byte sub_0804CEF4
-	.4byte sub_0804C4C4
-	.4byte sub_0804C65C
-	.4byte sub_0804CD8C
-	.4byte sub_0804CF98
-	.4byte sub_0804D088
-	.4byte sub_0804D0DC
-	.4byte sub_0804D114
-	.4byte sub_0804D154
-	.4byte sub_0804D1E0
-	.4byte sub_0804D458
-	.4byte sub_0804D69C
+	.4byte Guntz_StateKnockback
+	.4byte Guntz_StateIdle
+	.4byte Guntz_StateWalk
+	.4byte Guntz_StateAttack
+	.4byte Guntz_StateDead
+	.4byte Guntz_State6
+	.4byte Guntz_State7
+	.4byte Guntz_State8
+	.4byte Guntz_State9
+	.4byte Guntz_State10
+	.4byte Guntz_StateSpecial1
+	.4byte Guntz_StateSpecial2
 	.incbin "baserom.gba", 0x25260C, 0xB4
 
-	.global gUnk_082526C0
-gUnk_082526C0:
+	.global gAttackOriginOffsets
+gAttackOriginOffsets:
 	.incbin "baserom.gba", 0x2526C0, 0x10
 
-	.global gUnk_082526D0
-gUnk_082526D0:
+	.global gSoundPlayers
+gSoundPlayers:
 	.incbin "baserom.gba", 0x2526D0, 0x80
-	.4byte sub_0804F910
-	.4byte sub_0804F914
-	.4byte sub_0804FA98
-	.4byte sub_0804FC18
-	.4byte sub_0804FC80
-	.4byte sub_0804FC9C
-	.4byte sub_0804FAD0
-	.4byte sub_0804FBE0
-	.4byte sub_0804FBFC
-	.4byte sub_080502B4
-	.4byte sub_08050344
-	.4byte sub_08050548
-	.4byte sub_08050724
-	.4byte sub_0805082C
-	.4byte sub_08050A24
-	.4byte sub_08050B0C
-	.4byte sub_08050B80
-	.4byte sub_0804FCB8
-	.4byte sub_0804FCBC
-	.4byte sub_0804FCC0
-	.4byte sub_0804FCC4
-	.4byte sub_0804FD80
-	.4byte sub_0804FDB8
-	.4byte sub_0804FE6C
-	.4byte sub_0804FEBC
-	.4byte sub_0804FED8
-	.4byte sub_0804FEF4
-	.4byte sub_0804FF60
-	.4byte sub_0804FF7C
-	.4byte sub_0804FF98
-	.4byte sub_0804FFD4
-	.4byte sub_0804FFF0
-	.4byte sub_0805000C
-	.4byte sub_08050048
-	.4byte sub_08050064
-	.4byte sub_08050080
-	.4byte sub_080500D8
-	.4byte sub_080500F4
-	.4byte sub_0804FDCC
-	.4byte sub_0804FE3C
-	.4byte sub_0804FE58
-	.4byte sub_0804F918
-	.4byte sub_0804FA98
-	.4byte sub_0804F9D0
-	.4byte sub_0804FA98
-	.4byte sub_0804FA38
-	.4byte sub_0804FA98
-	.4byte sub_0804F974
-	.4byte sub_0804FA98
+	.4byte GameMode0_Init
+	.4byte GameMode0_Main
+	.4byte GameMode_RunEntities
+	.4byte GameModeWorldMap_Init
+	.4byte GameModeWorldMap_Main
+	.4byte GameModeWorldMap_Exit
+	.4byte GameModeMenu_Init
+	.4byte GameModeMenu_Main
+	.4byte GameModeMenu_Exit
+	.4byte GameModeStageIntro_Main
+	.4byte GameModeStageSetup_Main
+	.4byte GameModeStage_Init
+	.4byte GameModeStage_Main
+	.4byte GameModeStageOutro_Main
+	.4byte GameModeStageExit_Main
+	.4byte GameModeStageNext_Init
+	.4byte GameModeStageNext_Exit
+	.4byte GameMode17_Init
+	.4byte GameMode17_Main
+	.4byte GameMode17_Exit
+	.4byte GameModeCutscene_Init
+	.4byte GameModeCutscene_Main
+	.4byte GameModeCutscene_Exit
+	.4byte GameMode11_Init
+	.4byte GameMode11_Main
+	.4byte GameMode11_Exit
+	.4byte GameMode12_Init
+	.4byte GameMode12_Main
+	.4byte GameMode12_Exit
+	.4byte GameMode13_Init
+	.4byte GameMode13_Main
+	.4byte GameMode13_Exit
+	.4byte GameMode14_Init
+	.4byte GameMode14_Main
+	.4byte GameMode14_Exit
+	.4byte GameMode22_Init
+	.4byte GameMode22_Main
+	.4byte GameMode22_Exit
+	.4byte GameModeEventCutscene_Init
+	.4byte GameModeEventCutscene_Main
+	.4byte GameModeEventCutscene_Exit
+	.4byte GameMode18_Init
+	.4byte GameMode_RunEntities
+	.4byte GameMode19_Init
+	.4byte GameMode_RunEntities
+	.4byte GameMode20_Init
+	.4byte GameMode_RunEntities
+	.4byte GameMode21_Init
+	.4byte GameMode_RunEntities
 
-	.global gUnk_08252814
-gUnk_08252814:
+	.global gGameModeFuncs
+gGameModeFuncs:
 	.incbin "baserom.gba", 0x252814, 0x5C
 
-	.global gUnk_08252870
-gUnk_08252870:
-	.4byte sub_08050E84
-	.4byte sub_08050E8C
-	.4byte sub_08050E90
-	.4byte sub_08050EB4
-	.4byte sub_08050ED8
-	.4byte sub_08050EFC
-	.4byte sub_08050F20
-	.4byte sub_08050F24
-	.4byte sub_08050F48
-	.4byte sub_08050F6C
-	.4byte sub_08050F90
-	.4byte sub_08050E84
-	.4byte sub_08050F24
-	.4byte sub_08050F48
-	.4byte sub_08050F6C
-	.4byte sub_08050F90
-	.4byte sub_08050FB4
-	.4byte sub_08050FD0
-	.4byte sub_08050E84
-	.4byte sub_08050E84
-	.4byte sub_08050E84
-	.4byte sub_08050E84
+	.global gTileCollisionFuncs
+gTileCollisionFuncs:
+	.4byte TileCollision_Empty
+	.4byte TileCollision_Solid
+	.4byte TileCollision_SlopeLowerRight
+	.4byte TileCollision_SlopeLowerLeft
+	.4byte TileCollision_SlopeUpperRight
+	.4byte TileCollision_SlopeUpperLeft
+	.4byte TileCollision_Solid2
+	.4byte TileCollision_SlopeLowerRight2
+	.4byte TileCollision_SlopeLowerLeft2
+	.4byte TileCollision_SlopeUpperRight2
+	.4byte TileCollision_SlopeUpperLeft2
+	.4byte TileCollision_Empty
+	.4byte TileCollision_SlopeLowerRight2
+	.4byte TileCollision_SlopeLowerLeft2
+	.4byte TileCollision_SlopeUpperRight2
+	.4byte TileCollision_SlopeUpperLeft2
+	.4byte TileCollision_BlockByFlags
+	.4byte TileCollision_DamageFloor
+	.4byte TileCollision_Empty
+	.4byte TileCollision_Empty
+	.4byte TileCollision_Empty
+	.4byte TileCollision_Empty
 
-	.global gUnk_082528C8
-gUnk_082528C8:
-	.4byte sub_08051B70
-	.4byte sub_08051CF4
-	.4byte sub_08051D40
-	.4byte sub_0805206C
-	.4byte sub_080521DC
+	.global gBgScrollFuncs
+gBgScrollFuncs:
+	.4byte BgScroll_Parallax
+	.4byte BgScroll_FixedBlend
+	.4byte BgScroll_Wave
+	.4byte BgScroll_ParallaxInverted
+	.4byte BgScroll_WaveBlend
 
-	.global gUnk_082528DC
-gUnk_082528DC:
+	.global gMapPack
+gMapPack:
 	.incbin "baserom.gba", 0x2528DC, 0x4
 
-	.global gUnk_082528E0
-gUnk_082528E0:
+	.global gEntityUpdateFuncs
+gEntityUpdateFuncs:
 	.4byte Entity_UpdateNone
-	.4byte sub_08040E9C
-	.4byte sub_08039D0C
-	.4byte sub_08027C28
-	.4byte sub_0804D774
-	.4byte sub_08045E54
-	.4byte sub_080410B8
-	.4byte sub_08037D04
+	.4byte Player_Update
+	.4byte Entity02_Update
+	.4byte Entity_CallUpdate
+	.4byte EntityCat4_Update
+	.4byte Pickup_Update
+	.4byte HudObject_Update
+	.4byte Entity07_Update
 	.4byte Entity_UpdateNone
-	.4byte sub_0804C0D0
-	.4byte Entity_UpdateNone
-	.4byte Entity_UpdateNone
+	.4byte EntityCat9_Update
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
-	.4byte sub_0803BE48
-	.4byte sub_08044E54
+	.4byte Entity_UpdateNone
+	.4byte Entity_UpdateNone
+	.4byte Entity0E_Update
+	.4byte ScreenObject_Update
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
 	.4byte Entity_UpdateNone
 
-	.global gUnk_08252934
-gUnk_08252934:
+	.global gHighlightPaletteCycle
+gHighlightPaletteCycle:
 	.incbin "baserom.gba", 0x252934, 0x6
 
 	.global gUnk_0825293A
 gUnk_0825293A:
 	.incbin "baserom.gba", 0x25293A, 0x6
 
-	.global gUnk_08252940
-gUnk_08252940:
-	.4byte sub_080576F4
-	.4byte sub_080584DC
-	.4byte sub_0805E9FC
-	.4byte sub_0805ECD8
-	.4byte sub_0805A8BC
-	.4byte sub_0805AAC4
-	.4byte sub_0805BC90
-	.4byte sub_0805E3B4
-	.4byte sub_08060FE0
-	.4byte sub_08062C38
-	.4byte sub_0805FEC4
-	.4byte sub_08060344
-	.4byte sub_080605E4
-	.4byte sub_080607A0
-	.4byte sub_080601D4
+	.global gMenuStateFuncs
+gMenuStateFuncs:
+	.4byte ResultMenu_Init
+	.4byte ResultMenu_Main
+	.4byte CustomMenu_Init
+	.4byte CustomMenu_Update
+	.4byte AccessoryMenu_Init
+	.4byte AccessoryMenu_Update
+	.4byte OrganizeMenu_Init
+	.4byte OrganizeMenu_Update
+	.4byte Shop_Init
+	.4byte Shop_Update
+	.4byte SaveMenu_Init
+	.4byte SaveMenu_SaveConfirm
+	.4byte SaveMenu_DeleteConfirm
+	.4byte SaveMenu_ShowResult
+	.4byte SaveMenu_ReturnToTitleConfirm
 
-	.global gUnk_0825297C
-gUnk_0825297C:
+	.global gMenuCursorPaletteCycle
+gMenuCursorPaletteCycle:
 	.incbin "baserom.gba", 0x25297C, 0x8
 
-	.global gUnk_08252984
-gUnk_08252984:
+	.global gOrganizeListIconPalettes
+gOrganizeListIconPalettes:
 	.incbin "baserom.gba", 0x252984, 0x6
 
-	.global gUnk_0825298A
-gUnk_0825298A:
+	.global gOrganizeCursorPaletteCycle
+gOrganizeCursorPaletteCycle:
 	.incbin "baserom.gba", 0x25298A, 0x6
 
-	.global gUnk_08252990
-gUnk_08252990:
-	.4byte sub_0805BF50
-	.4byte sub_0805BFB0
-	.4byte sub_0805C1D8
-	.4byte sub_0805C218
-	.4byte sub_0805C478
-	.4byte sub_0805C7B8
-	.4byte sub_0805C7F8
-	.4byte sub_0805CA68
-	.4byte sub_0805CDAC
-	.4byte sub_0805CDEC
-	.4byte sub_0805D08C
-	.4byte sub_0805D400
-	.4byte sub_0805D440
-	.4byte sub_0805D7D0
-	.4byte sub_0805DABC
-	.4byte sub_0805DDF8
-	.4byte sub_0805E120
-	.4byte sub_0805E160
+	.global gOrganizeMenuHandlers
+gOrganizeMenuHandlers:
+	.4byte OrganizeMenu_CategoryInit
+	.4byte OrganizeMenu_CategoryUpdate
+	.4byte OrganizeMenu_WeaponListInit
+	.4byte OrganizeMenu_WeaponListUpdate
+	.4byte OrganizeMenu_WeaponDiscardConfirm
+	.4byte OrganizeMenu_ArmorListInit
+	.4byte OrganizeMenu_ArmorListUpdate
+	.4byte OrganizeMenu_ArmorDiscardConfirm
+	.4byte OrganizeMenu_AccessoryListInit
+	.4byte OrganizeMenu_AccessoryListUpdate
+	.4byte OrganizeMenu_AccessoryDiscardConfirm
+	.4byte OrganizeMenu_ConsumableListInit
+	.4byte OrganizeMenu_ConsumableListUpdate
+	.4byte OrganizeMenu_ConsumableActionSelect
+	.4byte OrganizeMenu_ConsumableUseConfirm
+	.4byte OrganizeMenu_ConsumableDiscardConfirm
+	.4byte OrganizeMenu_KeyItemListInit
+	.4byte OrganizeMenu_KeyItemListUpdate

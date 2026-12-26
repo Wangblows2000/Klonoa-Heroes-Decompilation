@@ -1,6 +1,6 @@
 #include "global.h"
 
-void *sub_080003FC(struct Entity *self, struct Entity09Data *data)
+void *Entity09_SpawnNextForm(struct Entity *self, struct Entity09Data *data)
 {
   u8 *var_r0;
   var_r0 = M2C_FIELD(self->stats, void **, 0x20);
@@ -10,7 +10,7 @@ void *sub_080003FC(struct Entity *self, struct Entity09Data *data)
   }
   else
   {
-    var_r0 = sub_08018FC0(M2C_FIELD(self->stats, void **, 0x20), 1);
+    var_r0 = Entity01_SpawnType(M2C_FIELD(self->stats, void **, 0x20), 1);
   }
   if (var_r0 == 0)
   {
@@ -28,7 +28,7 @@ void Entity09_State16(struct Entity *self, struct Entity09Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(data->unk_08, u8 *, 0));
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(data->unk_08, u8 *, 0));
   data->unk_00 = 8;
   data->unk_04 = 0;
   self->state = (u8) (self->state + 1);
@@ -49,7 +49,7 @@ void Entity09_State17(struct Entity *self, struct Entity09Data *data)
   if ((temp_r0 << 0x10) == 0)
   {
     data->unk_00 = 8U;
-    self->direction = (s8) sub_08006784((s32) data->unk_04, (s32) self->direction);
+    self->direction = (s8) Direction_StepToward((s32) data->unk_04, (s32) self->direction);
   }
 }
 
@@ -62,15 +62,15 @@ void Entity09_State18(struct Entity *self, struct Entity09Data *data)
   {
     if ((self->type == 0xA) && (!(0x4000 & data->unk_02)))
     {
-      sub_080003FC(self, (s32) data);
+      Entity09_SpawnNextForm(self, (s32) data);
       data->unk_02 = (u16) (0x4000 | data->unk_02);
     }
     self->accelZ = 0;
     self->accelY = 0;
     self->accelX = 0;
     self->direction = 0;
-    sub_080347BC((s32) self->sprite, 0, (s32) M2C_FIELD(data->unk_08, u8 *, 3));
-    sub_08034898((void *) ((s32) self->sprite), 1);
+    Sprite_SetAnim((s32) self->sprite, 0, (s32) M2C_FIELD(data->unk_08, u8 *, 3));
+    Sprite_SetPriorityOffset((void *) ((s32) self->sprite), 1);
     data->unk_00 = 0x3CU;
     self->state = (u8) (self->state + 1);
   }
@@ -83,14 +83,14 @@ void Entity09_State19(struct Entity *self, struct Entity09Data *data)
   data->unk_00 = v0;
   if (((self->type == 9) && (((s16) v0) == 0x14)) && (!(0x4000 & data->unk_02)))
   {
-    sub_080003FC(self, data);
+    Entity09_SpawnNextForm(self, data);
     data->unk_02 = 0x4000 | data->unk_02;
   }
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     if ((s32) self->callback)
     {
-      sub_08024B10(self, 0xB4);
+      Entity_PlaySoundIfOnScreen(self, 0xB4);
     }
     self->callback = 0;
   }
@@ -98,9 +98,9 @@ void Entity09_State19(struct Entity *self, struct Entity09Data *data)
   {
     return;
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0(self->sprite);
-  sub_08052FE0(self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free(self->sprite);
+  Entity_Clear(self);
 }
 
 typedef struct { s32 x, y, z; } V3_00059C;
@@ -117,12 +117,12 @@ void Entity09_Update(void *e) {
     s16 *q;
     u16 k;
     Pb_00059C *p = (Pb_00059C *) &((Ent_00059C *) e)->f44;
-    t = sub_08024218(e, 0, &d);
+    t = Entity_CheckPlayerContact(e, 0, &d);
     if (t) {
-        sub_0804779C(t, d, 1, 2);
-        sub_08024D98((s32) e, (d + 4) & 7, 2, 1);
+        Player_RequestKnockback(t, d, 1, 2);
+        Entity_SetKnockbackScaled((s32) e, (d + 4) & 7, 2, 1);
     }
-    gUnk_0824FF84[((Ent_00059C *) e)->f2]((u8 *) e, (u8 *) p);
+    gEntity09StateFuncs[((Ent_00059C *) e)->f2]((u8 *) e, (u8 *) p);
     if (((Ent_00059C *) e)->f0 == 0) return;
     v.x = ((Ent_00059C *) e)->vx + ((Ent_00059C *) e)->ax;
     v.y = ((Ent_00059C *) e)->vy + ((Ent_00059C *) e)->ay;
@@ -130,8 +130,8 @@ void Entity09_Update(void *e) {
     w.x = 0;
     w.y = 0;
     w.z = 0;
-    d = sub_08053200((u8 *) &w, (u8 *) &v, (u8 *) &w);
-    if (sub_080511E0((s32) &((Ent_00059C *) e)->x, d) == 0) {
+    d = Vec3_GetDirection8((u8 *) &w, (u8 *) &v, (u8 *) &w);
+    if (MapCollision_TestDir((s32) &((Ent_00059C *) e)->x, d) == 0) {
         ((Ent_00059C *) e)->x += v.x;
         ((Ent_00059C *) e)->y += v.y;
         ((Ent_00059C *) e)->z += v.z;
@@ -139,8 +139,8 @@ void Entity09_Update(void *e) {
     } else {
         p->f2 |= 1;
     }
-    sub_08024DB8((s32) &((Ent_00059C *) e)->ax, 0x20);
-    if (((s32 (*)(u8 *, u16)) sub_080244D4)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
+    Vec3_DecayByTimeScale((s32) &((Ent_00059C *) e)->ax, 0x20);
+    if (((s32 (*)(u8 *, u16)) Entity_IsOutsideHomeRange)((u8 *) e, p->f2 & 2)) p->f2 |= 2;
     else p->f2 &= 0xFFFD;
     k = p->f2 & 0x8000;
     if (k == 0) {
@@ -156,7 +156,7 @@ void Entity09_Update(void *e) {
             ((Ent_00059C *) e)->f2 = 16;
         }
         if ((((Ent_00059C *) e)->flags & 0x80000) && (p->f2 & 0x8000) == 0) {
-            sub_080009A0((u8 *) e);
+            Entity97_SpawnOrRemove((u8 *) e);
             p->f2 |= 0x8000;
         }
     }

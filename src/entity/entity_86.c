@@ -1,6 +1,6 @@
 #include "global.h"
 
-void sub_08003710(u8 *arg0)
+void Entity86_DrawGauge(u8 *arg0)
 {
   s32 temp_r3;
   s32 temp_r4;
@@ -8,55 +8,55 @@ void sub_08003710(u8 *arg0)
   temp_r2 = M2C_FIELD(arg0, void **, 0x38);
   if (M2C_FIELD(temp_r2, s16 *, 0x2C) != 0)
   {
-    temp_r4 = (((s32) M2C_FIELD(arg0, s32 *, 4)) >> 8) - gUnk_03005F60.unk_62;
-    if ((temp_r4 > (-0x20)) && (temp_r4 < ((s32) (gUnk_03003670.unk_E4 + 0x20))))
+    temp_r4 = (((s32) M2C_FIELD(arg0, s32 *, 4)) >> 8) - gInput.unk_62;
+    if ((temp_r4 > (-0x20)) && (temp_r4 < ((s32) (gGameState.unk_E4 + 0x20))))
     {
-      temp_r3 = ((((s32) M2C_FIELD(arg0, s32 *, 0xC)) >> 8) - (((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8)) - gUnk_03005F60.unk_64;
-      if ((temp_r3 > (-0x20)) && (temp_r3 < ((s32) (gUnk_03003670.unk_E6 + 0x20))))
+      temp_r3 = ((((s32) M2C_FIELD(arg0, s32 *, 0xC)) >> 8) - (((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8)) - gInput.unk_64;
+      if ((temp_r3 > (-0x20)) && (temp_r3 < ((s32) (gGameState.unk_E6 + 0x20))))
       {
-        sub_080410D8((s32) M2C_FIELD(temp_r2, s16 *, 0), (s32) M2C_FIELD(temp_r2, s16 *, 2), temp_r4, temp_r3 - 0x10, (s32) ((s8) M2C_FIELD(temp_r2, u8 *, 0x30)));
+        Sprite_DrawTenStepGauge((s32) M2C_FIELD(temp_r2, s16 *, 0), (s32) M2C_FIELD(temp_r2, s16 *, 2), temp_r4, temp_r3 - 0x10, (s32) ((s8) M2C_FIELD(temp_r2, u8 *, 0x30)));
       }
     }
   }
 }
 
-void sub_08003798(s32 arg0)
+void Entity86_DrawWithChain(s32 arg0)
 {
   u8 *v1;
   u8 *var_r4;
   u8 *v0;
-  sub_080249C8((void *) arg0);
-  var_r4 = gUnk_0203170C;
+  Entity_DrawWithHpBar((void *) arg0);
+  var_r4 = gChainLinks;
   do
   {
-    v1 = gUnk_0203170C;
+    v1 = gChainLinks;
     v0 = v1 + 0x2A0;
-    sub_080040E8(var_r4, v0);
+    ChainLink_Draw(var_r4, v0);
     var_r4 += 0x54U;
   }
-  while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
+  while (((s32) var_r4) <= ((s32) (gChainLinks + 0x24C)));
 }
 
-void sub_080037C4(void)
+void Entity86_DrawChain(void)
 {
   u8 *v0;
   u8 *var_r4;
-  var_r4 = gUnk_0203170C;
+  var_r4 = gChainLinks;
   do
   {
-    v0 = gUnk_0203170C;
-    sub_080040E8(var_r4, (s32) (v0 + 0x2A0));
+    v0 = gChainLinks;
+    ChainLink_Draw(var_r4, (s32) (v0 + 0x2A0));
     var_r4 += 0x54;
   }
-  while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
+  while (((s32) var_r4) <= ((s32) (gChainLinks + 0x24C)));
 }
 
-void sub_080037EC(s32 arg0, s32 arg1, s32 arg2)
+void Entity86_OnHit(s32 arg0, s32 arg1, s32 arg2)
 {
-  sub_08024D84(arg1, arg2, 4, 1);
+  Entity_SetKnockback(arg1, arg2, 4, 1);
 }
 
-void sub_08003800(struct Entity *self)
+void Entity86_AttachToBody(struct Entity *self)
 {
   u8 *temp_r2;
   temp_r2 = M2C_FIELD(self, void **, 0x44);
@@ -74,12 +74,12 @@ void sub_08003800(struct Entity *self)
 
 void Entity86_State1(struct Entity *self)
 {
-  sub_08003800(self);
+  Entity86_AttachToBody(self);
   if (self->type == 0x86)
   {
-    if (4 & gUnk_020316C0.unk_07)
+    if (4 & gSharedWork.unk_07)
     {
-      self->callback = sub_08003798;
+      self->callback = Entity86_DrawWithChain;
       ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
@@ -87,9 +87,9 @@ void Entity86_State1(struct Entity *self)
   }
   else
   {
-    if (8 & gUnk_020316C0.unk_07)
+    if (8 & gSharedWork.unk_07)
     {
-      self->callback = sub_08003798;
+      self->callback = Entity86_DrawWithChain;
       ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
@@ -100,22 +100,22 @@ void Entity86_State1(struct Entity *self)
 void Entity86_State2(struct Entity *self)
 {
   s32 temp_r0;
-  sub_08003800(self);
+  Entity86_AttachToBody(self);
   temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
   ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
   if (temp_r0 <= 0)
   {
-    M2C_FIELD(self, void (**)(s32, s32, s32), 0x40) = sub_080037EC;
+    M2C_FIELD(self, void (**)(s32, s32, s32), 0x40) = Entity86_OnHit;
     if (self->type == 0x86)
     {
-      sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gUnk_08250104, u8 *, 2));
-      sub_080345E4((void *) ((s32) self->sprite));
+      Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gEntity86Animations, u8 *, 2));
+      Sprite_Stop((void *) ((s32) self->sprite));
     }
     else
     {
-      sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gUnk_08250104, u8 *, 3));
+      Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gEntity86Animations, u8 *, 3));
     }
-    sub_080346A0((void *) ((s32) self->sprite), 2);
+    Sprite_SetShadow((void *) ((s32) self->sprite), 2);
     self->state = 3;
   }
 }
@@ -131,7 +131,7 @@ void Entity86_State3(void *e) {
     E54_003904 *q;
     Gu_003904 *g;
     Ent_003904 *o = (Ent_003904 *) ((Ent_003904 *) e)->f44;
-    a = sub_08006718((s32) e);
+    a = Entity_GetAngleToPlayer((s32) e);
     if (((Ent_003904 *) e)->f1 == 0x86) {
         ((Ent_003904 *) e)->x = o->x - 0x1000;
         ((Ent_003904 *) e)->y = o->y + 0x1200;
@@ -150,18 +150,18 @@ void Entity86_State3(void *e) {
         else if (a > 48) ((Ent_003904 *) e)->dir = 0;
         else ((Ent_003904 *) e)->dir = 7;
     }
-    ((Ent_003904 *) e)->vx = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 4;
+    ((Ent_003904 *) e)->vx = (gSineTable[(a + 0x40) & 0xFF] >> 4) * 4;
     ((Ent_003904 *) e)->vy = -0x100;
-    ((Ent_003904 *) e)->vz = (gUnk_0806A82C[a & 0xFF] >> 4) * 4;
-    g = &(*(Gu_003904 *) &gUnk_020316C0);
+    ((Ent_003904 *) e)->vz = (gSineTable[a & 0xFF] >> 4) * 4;
+    g = &(*(Gu_003904 *) &gSharedWork);
     g->f48 = 0;
     o = e;
     for (i = 0; i < 8; i++) {
-        q = &(*(Gu_003904 *) &gUnk_020316C0).l[i];
-        o = ((void * (*)(void *, void *, u8)) sub_08004180)(q, o, a);
-        if (i != 7) q->f48 = &((*(Gu_003904 *) &gUnk_020316C0).l + 1)[i];
+        q = &(*(Gu_003904 *) &gSharedWork).l[i];
+        o = ((void * (*)(void *, void *, u8)) ChainLink_Init)(q, o, a);
+        if (i != 7) q->f48 = &((*(Gu_003904 *) &gSharedWork).l + 1)[i];
     }
-    ((Ent_003904 *) e)->f48 = (s32) (*(Gu_003904 *) &gUnk_020316C0).l;
+    ((Ent_003904 *) e)->f48 = (s32) (*(Gu_003904 *) &gSharedWork).l;
     ((Ent_003904 *) e)->f4C = 30;
     ((Ent_003904 *) e)->f2 = 4;
     m4aSongNumStart(0xD3);
@@ -188,8 +188,8 @@ void Entity86_State4(struct Entity *self)
     self->velZ = 0;
     if (self->type == 0x86)
     {
-      sub_0800436C(((u8 *) self) + 4, (s32) ((s8) ((u8) self->direction)));
-      sub_080345F0(self->sprite);
+      Entity88_Spawn(((u8 *) self) + 4, (s32) ((s8) ((u8) self->direction)));
+      Sprite_Resume(self->sprite);
       ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
       self->state = 5;
       m4aSongNumStart(0xD4);
@@ -200,13 +200,13 @@ void Entity86_State4(struct Entity *self)
       self->state = 5;
     }
   }
-  var_r4 = gUnk_0203170C;
+  var_r4 = gChainLinks;
   do
   {
-    sub_080041B8(var_r4);
+    ChainLink_Update(var_r4);
     var_r4 += 0x54;
   }
-  while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
+  while (((s32) var_r4) <= ((s32) (gChainLinks + 0x24C)));
 }
 
 void Entity86_State6(struct Entity *a)
@@ -228,11 +228,11 @@ void Entity86_State6(struct Entity *a)
     a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0)))));
     i = 7;
     ((u8 *) a)[2] = i;
-    M2C_FIELD((u8 *) (&gUnk_020316C0), s8 *, 7) &= ~0xC;
+    M2C_FIELD((u8 *) (&gSharedWork), s8 *, 7) &= ~0xC;
   }
   for (i = 0; i < 8; i++)
   {
-    sub_080041B8(gUnk_0203170C + (i * 84));
+    ChainLink_Update(gChainLinks + (i * 84));
   }
 
 }
@@ -240,15 +240,15 @@ void Entity86_State6(struct Entity *a)
 void Entity86_State7(struct Entity *self)
 {
   self->direction = 0U;
-  self->callback = sub_08003710;
-  M2C_FIELD(self, void (**)(), 0x40) = sub_08024D80;
+  self->callback = Entity86_DrawGauge;
+  M2C_FIELD(self, void (**)(), 0x40) = Entity_OnHitNone;
   if (self->type == 0x86)
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gUnk_08250104, u8 *, 0));
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gEntity86Animations, u8 *, 0));
   }
   else
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gUnk_08250104, u8 *, 1));
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), (s32) M2C_FIELD(gEntity86Animations, u8 *, 1));
   }
   self->state = 1;
 }
@@ -263,15 +263,15 @@ void Entity86_State8(struct Entity *self)
   self->velY = 0;
   self->velX = 0;
   ENTITY_DATA(self, Entity86Data)->unk_08 = 0;
-  self->callback = sub_080037C4;
+  self->callback = Entity86_DrawChain;
   self->state = 9;
-  var_r4 = gUnk_0203170C;
+  var_r4 = gChainLinks;
   do
   {
-    sub_080041B8(var_r4);
+    ChainLink_Update(var_r4);
     var_r4 += 0x54;
   }
-  while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
+  while (((s32) var_r4) <= ((s32) (gChainLinks + 0x24C)));
 }
 
 struct E3_003BD0 { u8 a, b, c, d; u8 pos[80]; };
@@ -286,13 +286,13 @@ void Entity86_State9(struct Entity *a)
     s32 m = t % 3;
     if (m == 0)
     {
-      sub_08007B04((*((struct D3_003BD0 *) (&gUnk_020316C0))).arr[i].pos, 0x40);
-      (*((struct D3_003BD0 *) (&gUnk_020316C0))).arr[i].c = m;
+      Entity8A_Spawn((*((struct D3_003BD0 *) (&gSharedWork))).arr[i].pos, 0x40);
+      (*((struct D3_003BD0 *) (&gSharedWork))).arr[i].c = m;
     }
   }
   else
   {
-    struct D3_003BD0 *g = &(*((struct D3_003BD0 *) (&gUnk_020316C0)));
+    struct D3_003BD0 *g = &(*((struct D3_003BD0 *) (&gSharedWork)));
     if (((u8 *) a)[1] == 0x86)
     {
       M2C_FIELD(g, s32 *, 0x40) = 0;
@@ -304,20 +304,20 @@ void Entity86_State9(struct Entity *a)
       M2C_FIELD(g, s8 *, 7) &= ~8;
     }
     M2C_FIELD(g, u8 *, 5) = 1;
-    if (sub_08025044() == 0)
+    if (IsWorld10() == 0)
     {
-      sub_0804E360(a, ((u8 *) a) + 4, ((u8 *) a)[1]);
+      Enemy_DropRewards(a, ((u8 *) a) + 4, ((u8 *) a)[1]);
     }
-    sub_080526B4((s32) a->stats);
-    sub_080344B0((s32) a->sprite);
-    sub_08052FE0(a);
+    StatsPool_Free((s32) a->stats);
+    Sprite_Free((s32) a->sprite);
+    Entity_Clear(a);
   }
   ENTITY_DATA(a, Entity86Data)->unk_08 += 1;
 }
 
 void Entity86_State10(struct Entity *self)
 {
-  u8 *g = (u8 *) (&gUnk_020316C0);
+  u8 *g = (u8 *) (&gSharedWork);
   if (((u8 *) self)[1] == 0x86)
   {
     M2C_FIELD(g, s32 *, 0x40) = 0;
@@ -327,39 +327,39 @@ void Entity86_State10(struct Entity *self)
     M2C_FIELD(g, s32 *, 0x44) = 0;
   }
   g[5] = 1;
-  sub_08007B04(((u8 *) self) + 4, 0x100);
-  if (sub_08025044() == 0)
+  Entity8A_Spawn(((u8 *) self) + 4, 0x100);
+  if (IsWorld10() == 0)
   {
-    sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), ((u8 *) self)[1]);
+    Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), ((u8 *) self)[1]);
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
-void *sub_08003CBC(u8 *arg0)
+void *Entity86_Spawn(u8 *arg0)
 {
   s32 temp_r0;
-  temp_r0 = sub_08024648(0x86, 0);
+  temp_r0 = Entity_CreateEnemy(0x86, 0);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08003710;
-  M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08024D80;
-  sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x7D);
-  sub_080346BC((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
-  sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 1);
-  sub_080410D0((void *) temp_r0, 8, 8);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity86_DrawGauge;
+  M2C_FIELD(temp_r0, void (**)(), 0x40) = Entity_OnHitNone;
+  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x7D);
+  Sprite_ClearShadow((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
+  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 1);
+  Entity_SetHitboxSize((void *) temp_r0, 8, 8);
   M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
   M2C_FIELD(temp_r0, void **, 0x44) = arg0;
   M2C_FIELD(temp_r0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 0xFFFFEE00);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 0xE00);
   M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
   M2C_FIELD(temp_r0, s8 *, 2) = 1;
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164((void *) temp_r0, 0x78);
+    Entity_ScaleStatsPercent((void *) temp_r0, 0x78);
   }
   return (void *) temp_r0;
 }
@@ -368,28 +368,28 @@ void Entity86_State5(struct Entity *self)
 {
   u8 *var_r4;
   s32 temp_r0;
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080345E4(self->sprite);
+    Sprite_Stop(self->sprite);
     temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
     ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
     if (temp_r0 <= 0)
     {
-      gUnk_020316C0.unk_48 = 1;
+      gSharedWork.unk_48 = 1;
       self->state = 6;
     }
   }
-  var_r4 = gUnk_0203170C;
+  var_r4 = gChainLinks;
   do
   {
-    sub_080041B8(var_r4);
+    ChainLink_Update(var_r4);
     var_r4 += 0x54;
   }
-  while (((s32) var_r4) <= ((s32) (gUnk_0203170C + 0x24C)));
+  while (((s32) var_r4) <= ((s32) (gChainLinks + 0x24C)));
 }
 
-extern void (*const gUnk_08250108_003D9C[])(u8 *) __asm__("gUnk_08250108");
-extern u8 gUnk_020316C0_003D9C[] __asm__("gUnk_020316C0");
+extern void (*const gEntity86StateFuncs_003D9C[])(u8 *) __asm__("gEntity86StateFuncs");
+extern u8 gSharedWork_003D9C[] __asm__("gSharedWork");
 
 void Entity86_Update(u8 *a)
 {
@@ -397,15 +397,15 @@ void Entity86_Update(u8 *a)
   s32 w[3];
   s32 d;
   u8 *t;
-  if (!(M2C_FIELD(a, s32 *, 80) & 0x8000) && !(M2C_FIELD(gUnk_020316C0_003D9C, u16 *, 2) & 0x8000)) {
-    t = sub_08024218(a, ((M2C_FIELD(a, u32 *, 80) >> 2) & 1) == 0, &d);
+  if (!(M2C_FIELD(a, s32 *, 80) & 0x8000) && !(M2C_FIELD(gSharedWork_003D9C, u16 *, 2) & 0x8000)) {
+    t = Entity_CheckPlayerContact(a, ((M2C_FIELD(a, u32 *, 80) >> 2) & 1) == 0, &d);
     if (t) {
-      sub_0804779C(t, d, 1, 1);
-      sub_08024D84(a, (d + 4) & 7, 1, 1);
+      Player_RequestKnockback(t, d, 1, 1);
+      Entity_SetKnockback(a, (d + 4) & 7, 1, 1);
       M2C_FIELD(a, s32 *, 80) |= 4;
     } else M2C_FIELD(a, s32 *, 80) &= ~4;
   }
-  gUnk_08250108_003D9C[a[2]](a);
+  gEntity86StateFuncs_003D9C[a[2]](a);
   if (a[0]) {
     v[0] = M2C_FIELD(a, s32 *, 16) + M2C_FIELD(a, s32 *, 28);
     v[1] = M2C_FIELD(a, s32 *, 20) + M2C_FIELD(a, s32 *, 32);
@@ -413,21 +413,21 @@ void Entity86_Update(u8 *a)
     w[0] = 0;
     w[1] = 0;
     w[2] = 0;
-    d = sub_08053200(w, v, w);
-    if (sub_080511E0(a + 4, d) == 0) {
+    d = Vec3_GetDirection8(w, v, w);
+    if (MapCollision_TestDir(a + 4, d) == 0) {
       M2C_FIELD(a, s32 *, 4) += v[0];
       M2C_FIELD(a, s32 *, 8) += v[1];
       M2C_FIELD(a, s32 *, 12) += v[2];
       M2C_FIELD(a, s32 *, 80) &= ~1;
     } else M2C_FIELD(a, s32 *, 80) |= 1;
-    sub_08007840(a + 28, 0x800, 4);
+    VecXZ_ClampAndDecelerate(a + 28, 0x800, 4);
     if (!(M2C_FIELD(a, s32 *, 80) & 0x8000)) {
       u8 *s = M2C_FIELD(a, u8 **, 0x38);
       if (M2C_FIELD(s, s16 *, 0x2C)) M2C_FIELD(s, s16 *, 0x2C)--;
       if (M2C_FIELD(s, s16 *, 0) <= 0) {
         M2C_FIELD(s, s16 *, 0x2C) = 0;
         M2C_FIELD(a, s32 *, 80) |= 0x8000;
-        if (gUnk_020316C0_003D9C[7] & 4) a[2] = 8;
+        if (gSharedWork_003D9C[7] & 4) a[2] = 8;
         else a[2] = 10;
       }
     }

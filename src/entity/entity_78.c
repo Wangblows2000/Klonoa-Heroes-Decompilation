@@ -1,33 +1,33 @@
 #include "global.h"
 
-void *sub_0801C3F4(struct Entity *self)
+void *Entity78_Spawn(struct Entity *self)
 {
   s32 temp_r0;
   u8 *temp_r0_2;
-  temp_r0 = sub_08024648(0x78, 0);
+  temp_r0 = Entity_CreateEnemy(0x78, 0);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
-  M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08019B8C;
-  sub_08034CB0(M2C_FIELD(temp_r0, s32 *, 0x34), 0x78);
-  sub_080346BC((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
-  sub_080347BC(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 0);
-  sub_080410D0((void *) temp_r0, 0x10, 0x10);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawSprite2;
+  M2C_FIELD(temp_r0, void (**)(), 0x40) = Entity3A_NoHitReaction;
+  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x78);
+  Sprite_ClearShadow((void *) M2C_FIELD(temp_r0, s32 *, 0x34));
+  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 0);
+  Entity_SetHitboxSize((void *) temp_r0, 0x10, 0x10);
   M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
-  temp_r0_2 = sub_0804E2B4(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
+  temp_r0_2 = EnemyStats_GetEntry(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
   M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 2) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
   M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 0) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164((void *) temp_r0, 0x96);
+    Entity_ScaleStatsPercent((void *) temp_r0, 0x96);
   }
   sub_08024FF0((void *) temp_r0, 0);
-  sub_080346A0((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 4);
+  Sprite_SetShadow((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 4);
   M2C_FIELD(temp_r0, s32 *, 0x44) = self;
   M2C_FIELD(temp_r0, s32 *, 0x50) = 0x3C;
-  sub_0801C21C((void *) temp_r0, 1);
+  Entity77_SavePalette((void *) temp_r0, 1);
   return (void *) temp_r0;
 }
 
@@ -55,13 +55,13 @@ void Entity78_Update(struct Entity *self)
     {
       temp_r2->unk_00 = (s16) ((u16) temp_r2->unk_02);
       ENTITY_DATA(self, Entity78Data)->unk_04 = (s32) (ENTITY_DATA(self, Entity78Data)->unk_04 & 0xFFFF7FFF);
-      sub_0801D628(self, 1);
+      Entity99_SpawnOnPart(self, 1);
       m4aSongNumStart(0xF8);
     }
   }
   temp_r0_2 = ENTITY_DATA(self, Entity78Data)->unk_0C - 1;
   ENTITY_DATA(self, Entity78Data)->unk_0C = temp_r0_2;
-  sub_0801C258((s32) self, 0, temp_r0_2 / 20);
+  Entity77_CyclePalette((s32) self, 0, temp_r0_2 / 20);
   if (((s32) ENTITY_DATA(self, Entity78Data)->unk_0C) <= 0)
   {
     ENTITY_DATA(self, Entity78Data)->unk_0C = 0x3C;

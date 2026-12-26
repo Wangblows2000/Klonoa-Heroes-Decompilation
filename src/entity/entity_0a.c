@@ -10,15 +10,15 @@ void *Entity0A_Spawn(void *a) {
     Pq_000394 *p;
     void *r;
     s32 k;
-    e = (Ent_000394 *) sub_08024648(10, (s32) a);
+    e = (Ent_000394 *) Entity_CreateEnemy(10, (s32) a);
     if (e) {
-        *(void **) e->p40 = sub_080002F4;
-        sub_080410D0((u8 *) e, 0x10, 0x10);
-        sub_080346B0(e->spr);
-        sub_080347BC((s32) e->spr, e->dir, 0);
-        e->dir = sub_08054DF8() & 6;
+        *(void **) e->p40 = Entity09_OnHit;
+        Entity_SetHitboxSize((u8 *) e, 0x10, 0x10);
+        Sprite_SetShadowSize3(e->spr);
+        Sprite_SetAnim((s32) e->spr, e->dir, 0);
+        e->dir = Random_Next() & 6;
         e->f2 = 2;
-        p = (Pq_000394 *) &e->f44; p->f8 = gUnk_0824FF80;
+        p = (Pq_000394 *) &e->f44; p->f8 = gEntity0AAnimations;
         ((Hh_000394 *) a)->f1C = 10; p->f6 = ((Hh_000394 *) a)->f1C;
         r = e;
     } else r = 0;

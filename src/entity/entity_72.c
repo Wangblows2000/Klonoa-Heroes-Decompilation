@@ -1,17 +1,17 @@
 #include "global.h"
 
-void *sub_0800A534(s32 arg0, s32 arg1, s32 arg2)
+void *Entity72_Spawn(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 *e;
-  s32 k = ((s32 (*)(s32, s32)) sub_0800A864)(arg0, arg1) & (arg2 << 4);
+  s32 k = ((s32 (*)(s32, s32)) FloorGrid_GetCollision)(arg0, arg1) & (arg2 << 4);
   if (k == 0)
   {
-    e = sub_08053034();
+    e = Entity_Alloc();
     if (e == 0)
     {
       return 0;
     }
-    sub_08052FE0((s32) e);
+    Entity_Clear((s32) e);
     e[0] = 3;
     e[1] = 114;
     M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
@@ -39,7 +39,7 @@ void Entity72_Update(struct Entity *self)
   u32 temp_r7;
   u8 *temp_r0;
   var_r8 = 1;
-  temp_r0 = sub_08006604(self, 0xB504);
+  temp_r0 = Entity_FindPlayerInRadius(self, 0xB504);
   if (temp_r0 != 0)
   {
     temp_r3 = M2C_FIELD(temp_r0, s32 *, 4);
@@ -80,11 +80,11 @@ void Entity72_Update(struct Entity *self)
   ENTITY_DATA(self, Entity72Data)->unk_0C = temp_r0_2;
   if (temp_r0_2 == 0)
   {
-    sub_0800A81C(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04, ENTITY_DATA(self, Entity72Data)->unk_08);
-    sub_0800A850(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04);
+    FloorGrid_AddCellFlags(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04, ENTITY_DATA(self, Entity72Data)->unk_08);
+    FloorGrid_BlockCell(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04);
   }
   if ((((s32) ENTITY_DATA(self, Entity72Data)->unk_0C) <= 0) && (var_r8 != 0))
   {
-    sub_08052FE0((s32) self);
+    Entity_Clear((s32) self);
   }
 }

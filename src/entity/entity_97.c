@@ -1,14 +1,14 @@
 #include "global.h"
 
-s32 sub_08000940(u8 *arg0)
+s32 Position_IsOnScreen(u8 *arg0)
 {
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r1 = (((s32) M2C_FIELD(arg0, s32 *, 0)) >> 8) - gUnk_03005F60.unk_62;
-  if ((temp_r1 >= (-0x20)) && (temp_r1 <= ((s32) (gUnk_03003670.unk_E4 + 0x20))))
+  temp_r1 = (((s32) M2C_FIELD(arg0, s32 *, 0)) >> 8) - gInput.unk_62;
+  if ((temp_r1 >= (-0x20)) && (temp_r1 <= ((s32) (gGameState.unk_E4 + 0x20))))
   {
-    temp_r1_2 = (((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8) - gUnk_03005F60.unk_64;
-    if ((temp_r1_2 >= (-0x20)) && (temp_r1_2 <= ((s32) (gUnk_03003670.unk_E6 + 0x20))))
+    temp_r1_2 = (((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8) - gInput.unk_64;
+    if ((temp_r1_2 >= (-0x20)) && (temp_r1_2 <= ((s32) (gGameState.unk_E6 + 0x20))))
     {
       return 1;
     }
@@ -16,12 +16,12 @@ s32 sub_08000940(u8 *arg0)
   return 0;
 }
 
-void *sub_080009A0(struct Entity *self)
+void *Entity97_SpawnOrRemove(struct Entity *self)
 {
   u8 *e;
-  if (sub_08000940(((u8 *) self) + 4) && ((e = sub_08024888(151, 139)) != 0))
+  if (Position_IsOnScreen(((u8 *) self) + 4) && ((e = Entity_CreateEffect(151, 139)) != 0))
   {
-    M2C_FIELD(e, void **, 0x3C) = sub_08000704;
+    M2C_FIELD(e, void **, 0x3C) = Entity8B_DrawScaled;
     M2C_FIELD(e, u8 **, 0x44) = self;
     M2C_FIELD(e, s32 *, 4) = self->posX;
     M2C_FIELD(e, s32 *, 8) = self->posY;
@@ -36,7 +36,7 @@ void *sub_080009A0(struct Entity *self)
     M2C_FIELD(self, u32 *, 0x30) |= 0x80000000;
     return e;
   }
-  sub_08024E68(self);
+  Entity_Destroy(self);
   return 0;
 }
 
@@ -55,7 +55,7 @@ void Entity97_State1(struct Entity *self)
   {
     if (temp_r2_2 < 0)
     {
-      sub_08024E68(temp_r3);
+      Entity_Destroy(temp_r3);
       ENTITY_DATA(self, Entity97Data)->unk_0C = 0x100;
       self->state = 2;
       return;
@@ -75,9 +75,9 @@ void Entity97_State2(struct Entity *self)
   }
 }
 
-extern void (*const gUnk_0824FFE8_000A70[])(u8 *arg0) __asm__("gUnk_0824FFE8");
+extern void (*const gEntity97StateFuncs_000A70[])(u8 *arg0) __asm__("gEntity97StateFuncs");
 
 void Entity97_Update(struct Entity *self)
 {
-  gUnk_0824FFE8_000A70[((u8 *) self)[2]](self);
+  gEntity97StateFuncs_000A70[((u8 *) self)[2]](self);
 }

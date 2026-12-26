@@ -1,21 +1,21 @@
 #include "global.h"
 
-void sub_08001C34(u8 *arg0)
+void Entity71_Draw(u8 *arg0)
 {
-  sub_08035B0C(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, (s32) M2C_FIELD(arg0, s8 *, 0x2F));
+  Sprite_DrawBlend(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, (s32) M2C_FIELD(arg0, s8 *, 0x2F));
 }
 
-void *sub_08001C4C(u8 *arg0)
+void *Entity71_Spawn(u8 *arg0)
 {
   u8 *temp_r0;
-  temp_r0 = sub_08024888(0x71, 0);
+  temp_r0 = Entity_CreateEffect(0x71, 0);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08001C34;
-  sub_080346BC(M2C_FIELD(temp_r0, void **, 0x34));
-  sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), 0, 0);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity71_Draw;
+  Sprite_ClearShadow(M2C_FIELD(temp_r0, void **, 0x34));
+  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), 0, 0);
   M2C_FIELD(temp_r0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0);
   M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
   M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 8);
@@ -24,9 +24,9 @@ void *sub_08001C4C(u8 *arg0)
 
 void Entity71_Update(struct Entity *self)
 {
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
   }
 }

@@ -4,27 +4,27 @@ void Entity51_State0(struct Entity *None)
 {
 }
 
-extern u16 gUnk_0806A82C_005550[] __asm__("gUnk_0806A82C");
+extern u16 gSineTable_005550[] __asm__("gSineTable");
 
-void sub_08005550(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+void Entity51_SetOrbitPosition(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
 {
-  arg0[0] = arg1[0] + ((((s16) gUnk_0806A82C_005550[(arg2 + 0x40) & 0xFF]) >> 4) * (arg3 >> 8));
+  arg0[0] = arg1[0] + ((((s16) gSineTable_005550[(arg2 + 0x40) & 0xFF]) >> 4) * (arg3 >> 8));
   arg0[1] = arg1[1];
-  arg0[2] = arg1[2] + ((((s16) gUnk_0806A82C_005550[arg2 & 0xFF]) >> 4) * (arg3 >> 8));
+  arg0[2] = arg1[2] + ((((s16) gSineTable_005550[arg2 & 0xFF]) >> 4) * (arg3 >> 8));
 }
 
-void *sub_080055A0(u8 *a, s32 b, s32 c, u16 d, u16 e)
+void *Entity51_Spawn(u8 *a, s32 b, s32 c, u16 d, u16 e)
 {
-  u8 *p = (u8 *) sub_08024648(81, 0);
+  u8 *p = (u8 *) Entity_CreateEnemy(81, 0);
   void *r;
   u8 *s;
   s32 z;
   if (p != 0)
   {
-    M2C_FIELD(p, void **, 0x3C) = sub_08024A98;
-    sub_080410D0(p, 4, 16);
-    sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 6);
-    sub_080346A0(M2C_FIELD(p, u8 **, 0x34), 1);
+    M2C_FIELD(p, void **, 0x3C) = Entity_DrawSprite2;
+    Entity_SetHitboxSize(p, 4, 16);
+    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 6);
+    Sprite_SetShadow(M2C_FIELD(p, u8 **, 0x34), 1);
     M2C_FIELD(p, s32 *, 0x30) = (M2C_FIELD(p, s32 *, 0x30) & 0xFF7FFFFF) | 0x400000;
     s = M2C_FIELD(p, u8 **, 0x38);
     z = 0;
@@ -40,7 +40,7 @@ void *sub_080055A0(u8 *a, s32 b, s32 c, u16 d, u16 e)
     M2C_FIELD(p, s32 *, 16) = M2C_FIELD(a, s32 *, 4);
     M2C_FIELD(p, s32 *, 20) = M2C_FIELD(a, s32 *, 8) + 0x800;
     M2C_FIELD(p, s32 *, 24) = M2C_FIELD(a, s32 *, 12);
-    sub_08005550(p + 4, p + 16, b, c);
+    Entity51_SetOrbitPosition(p + 4, p + 16, b, c);
     r = p;
   }
   else
@@ -62,7 +62,7 @@ void Entity51_State1(struct Entity *self, s32 arg1)
   }
   else
   {
-    self->callback = sub_08024A98;
+    self->callback = Entity_DrawSprite2;
   }
   if (arg1 & 2U)
   {
@@ -70,7 +70,7 @@ void Entity51_State1(struct Entity *self, s32 arg1)
   }
   if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
-    self->callback = sub_08024A98;
+    self->callback = Entity_DrawSprite2;
     self->state = 2;
   }
 }
@@ -93,7 +93,7 @@ void Entity51_State3(struct Entity *self, s32 arg1)
   s32 temp_r0;
   temp_r0 = ENTITY_DATA(self, Entity51Data)->unk_00 - 1;
   ENTITY_DATA(self, Entity51Data)->unk_00 = temp_r0;
-  ENTITY_DATA(self, Entity51Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_08 + sub_08024E10(temp_r0 * 0x10));
+  ENTITY_DATA(self, Entity51Data)->unk_08 = (s32) (ENTITY_DATA(self, Entity51Data)->unk_08 + ScaleByTimeScale(temp_r0 * 0x10));
   if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
     self->state = 4;
@@ -116,7 +116,7 @@ void Entity51_State4(struct Entity *self)
   }
   else
   {
-    self->callback = sub_08024A98;
+    self->callback = Entity_DrawSprite2;
   }
   if (((s32) ENTITY_DATA(self, Entity51Data)->unk_00) <= 0)
   {
@@ -127,9 +127,9 @@ void Entity51_State4(struct Entity *self)
 
 void Entity51_State5(struct Entity *self, struct Entity51Data *data)
 {
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
 void Entity51_Update(struct Entity *self)
@@ -166,17 +166,17 @@ void Entity51_Update(struct Entity *self)
     ENTITY_DATA(self, Entity51Data)->unk_00 = 0x3C;
     self->state = 4U;
   }
-  gUnk_082501B4[self->state](self, (s32) var_r3);
+  gEntity51StateFuncs[self->state](self, (s32) var_r3);
   if (self->active == 0)
   {
     return;
   }
-  if ((1U >= ((u32) ((u8) (self->state - 2)))) && (sub_08024218(self, 1, 0) != 0))
+  if ((1U >= ((u32) ((u8) (self->state - 2)))) && (Entity_CheckPlayerContact(self, 1, 0) != 0))
   {
     ENTITY_DATA(self, Entity51Data)->unk_00 = 0x3C;
     self->state = 4U;
   }
-  if ((self->state == 3) && (sub_08006ED4(self->posX, self->posZ) > 1))
+  if ((self->state == 3) && (CollisionMap_GetWallTypeAt(self->posX, self->posZ) > 1))
   {
     ENTITY_DATA(self, Entity51Data)->unk_00 = 0x3C;
     self->state = 4U;
@@ -187,7 +187,7 @@ void Entity51_Update(struct Entity *self)
     self->velY = (s32) (M2C_FIELD(temp_r5, s32 *, 8) + 0x800);
     self->velZ = (s32) M2C_FIELD(temp_r5, s32 *, 0xC);
   }
-  sub_08005550(((u8 *) self) + 4, ((u8 *) self) + 0x10, ENTITY_DATA(self, Entity51Data)->unk_04, ENTITY_DATA(self, Entity51Data)->unk_08);
+  Entity51_SetOrbitPosition(((u8 *) self) + 4, ((u8 *) self) + 0x10, ENTITY_DATA(self, Entity51Data)->unk_04, ENTITY_DATA(self, Entity51Data)->unk_08);
   if (((s32) M2C_FIELD(self->stats, s16 *, 0)) <= 0)
   {
     Entity51_State5(self, 0);

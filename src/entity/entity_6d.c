@@ -1,17 +1,17 @@
 #include "global.h"
 
-void *sub_0801C510(s32 *arg0, s32 *arg1, s32 arg2)
+void *Entity6D_Spawn(s32 *arg0, s32 *arg1, s32 arg2)
 {
-  u8 *p = (u8 *) sub_08024648(0x6D, 0);
+  u8 *p = (u8 *) Entity_CreateEnemy(0x6D, 0);
   if (p == 0)
   {
     return 0;
   }
-  M2C_FIELD(p, void (**)(u8 *), 0x3C) = sub_08024A98;
-  sub_08034CB0(M2C_FIELD(p, s32 *, 0x34), 0x6D);
-  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
-  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
-  sub_080410D0(p, 0x10, 0x20);
+  M2C_FIELD(p, void (**)(u8 *), 0x3C) = Entity_DrawSprite2;
+  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  Sprite_ClearShadow(M2C_FIELD(p, u8 **, 0x34));
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
+  Entity_SetHitboxSize(p, 0x10, 0x20);
   M2C_FIELD(p, s32 *, 0x4) = arg0[0];
   M2C_FIELD(p, s32 *, 0x8) = arg0[1] + 0x1000;
   M2C_FIELD(p, s32 *, 0xC) = arg0[2];
@@ -23,9 +23,9 @@ void *sub_0801C510(s32 *arg0, s32 *arg1, s32 arg2)
   M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
   M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
   M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164(p, 0x96);
+    Entity_ScaleStatsPercent(p, 0x96);
   }
   M2C_FIELD(p, s8 *, 0x2) = 1;
   return p;
@@ -54,7 +54,7 @@ void Entity6D_State2(struct Entity *self)
     self->posX = (s32) self->velX;
     self->posY = (s32) self->velY;
     self->posZ = (s32) self->velZ;
-    self->callback = sub_08024A98;
+    self->callback = Entity_DrawSprite2;
     self->state = (u8) (self->state + 1);
   }
 }
@@ -69,12 +69,12 @@ void Entity6D_State3(struct Entity *self)
   if (temp_r0 <= 0x20)
   {
     self->posY = 0;
-    temp_r0_2 = sub_0804E0D0(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0);
     if (temp_r0_2 != 0)
     {
-      sub_0804779C(temp_r0_2, sub_08053200(((u8 *) self) + 4, temp_r0_2 + 4, (u8 *) sp0), 2, 1);
+      Player_RequestKnockback(temp_r0_2, Vec3_GetDirection8(((u8 *) self) + 4, temp_r0_2 + 4, (u8 *) sp0), 2, 1);
     }
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
     m4aSongNumStart(0xF0);
     self->state = (u8) (self->state + 1);
   }
@@ -82,15 +82,15 @@ void Entity6D_State3(struct Entity *self)
 
 void Entity6D_State4(struct Entity *self)
 {
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080526B4((s32) self->stats);
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    StatsPool_Free((s32) self->stats);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
   }
 }
 
 void Entity6D_Update(struct Entity *self)
 {
-  gUnk_08250C7C[self->state](self);
+  gEntity6DStateTable[self->state](self);
 }

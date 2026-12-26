@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 sub_08015E80(struct Entity *self)
+s32 Entity3B_IsAtHome(struct Entity *self)
 {
   s32 temp_r0;
   s32 temp_r2;
@@ -15,9 +15,9 @@ s32 sub_08015E80(struct Entity *self)
   return 0;
 }
 
-s32 sub_08015EB8(struct Entity *self)
+s32 Entity3B_IsPlayerInRange(struct Entity *self)
 {
-  if (sub_08006590((void *) self, sub_08024E9C((void *) self)) != 0)
+  if (Entity_FindTargetablePlayerInRadius((void *) self, Entity_GetRange1((void *) self)) != 0)
   {
     return 1;
   }
@@ -31,7 +31,7 @@ void Entity3B_State0(struct Entity *None)
 void Entity3B_State1(struct Entity *self, struct Entity3BData *data)
 {
   data->unk_02 &= 0xFCFF;
-  if (sub_08024E94(self) <= 8)
+  if (Entity_GetHomeRange(self) <= 8)
   {
     if (data->unk_02 & 0x10)
     {
@@ -39,13 +39,13 @@ void Entity3B_State1(struct Entity *self, struct Entity3BData *data)
     }
     else
     {
-      if (sub_08024E94(self) <= 7)
+      if (Entity_GetHomeRange(self) <= 7)
       {
-        self->direction = sub_08024E94(self);
+        self->direction = Entity_GetHomeRange(self);
       }
       else
       {
-        data->unk_04 = sub_080066B8((s32) self);
+        data->unk_04 = Entity_GetDirection8ToPlayer((s32) self);
         self->state = 2;
         data->unk_00 = 2;
       }
@@ -62,7 +62,7 @@ void Entity3B_State1(struct Entity *self, struct Entity3BData *data)
   }
   if (data->unk_02 & 1)
   {
-    if (sub_08054DF8() & 1)
+    if (Random_Next() & 1)
     {
       data->unk_04 = (((u8) self->direction) + 2) & 6;
     }
@@ -75,26 +75,26 @@ void Entity3B_State1(struct Entity *self, struct Entity3BData *data)
   {
     if (data->unk_02 & 2)
     {
-      data->unk_04 = sub_080242C8(self);
+      data->unk_04 = Entity_GetDirectionToHome4(self);
       data->unk_02 |= 0x100;
     }
     else
     {
       if (data->unk_02 & 8)
       {
-        data->unk_04 = sub_080242C8(self);
+        data->unk_04 = Entity_GetDirectionToHome4(self);
         data->unk_02 |= 0x200;
       }
       else
       {
-        data->unk_04 = sub_08054DF8() & 6;
+        data->unk_04 = Random_Next() & 6;
       }
     }
   }
-  data->unk_04 = sub_080243C0(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+  data->unk_04 = Entity_PickOpenDirection4(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
   if (data->unk_04 != self->direction)
   {
-    sub_080347BC((s32) self->sprite, self->direction, 2);
+    Sprite_SetAnim((s32) self->sprite, self->direction, 2);
     self->state = 2;
     data->unk_00 = 2;
     self->velX = 0;
@@ -118,31 +118,31 @@ void Entity3B_State2(struct Entity *self, struct Entity3BData *data)
   if (((s32) data->unk_00) <= 0)
   {
     data->unk_00 = 2U;
-    self->direction = (s8) sub_08006784((s32) data->unk_04, (s32) self->direction);
+    self->direction = (s8) Direction_StepToward((s32) data->unk_04, (s32) self->direction);
   }
 }
 
 void Entity3B_State3(struct Entity *self, struct Entity3BData *data)
 {
-  if (sub_08024E94(self) <= 8)
+  if (Entity_GetHomeRange(self) <= 8)
   {
     ((u8 *) self)[2] = 1;
     return;
   }
   if (data->unk_02 & 8)
   {
-    sub_08027B50(self->direction, ((u8 *) self) + 0x10, 7, 5);
-    data->unk_00 = (sub_08054DF8() & 15) + 10;
-    sub_080347BC((s32) self->sprite, self->direction, 1);
+    Vec3_FromDirection(self->direction, ((u8 *) self) + 0x10, 7, 5);
+    data->unk_00 = (Random_Next() & 15) + 10;
+    Sprite_SetAnim((s32) self->sprite, self->direction, 1);
   }
   else
   {
-    sub_08027B50(self->direction, ((u8 *) self) + 0x10, 4, 5);
-    data->unk_00 = (sub_08054DF8() & 63) + 60;
-    sub_080347BC((s32) self->sprite, self->direction, 0);
+    Vec3_FromDirection(self->direction, ((u8 *) self) + 0x10, 4, 5);
+    data->unk_00 = (Random_Next() & 63) + 60;
+    Sprite_SetAnim((s32) self->sprite, self->direction, 0);
   }
-  sub_08024DE0(((u8 *) self) + 0x10);
-  data->unk_00 = sub_08024E28(data->unk_00);
+  Vec3_ScaleXZByTimeScale(((u8 *) self) + 0x10);
+  data->unk_00 = ScaleDurationByTimeScale(data->unk_00);
   ((u8 *) self)[2] = 4;
 }
 
@@ -166,7 +166,7 @@ void Entity3B_State4(struct Entity *self, struct Entity3BData *data)
     {
       if (data->unk_02 & 1)
       {
-        if (sub_080511E0((s32) (((u8 *) self) + 4), self->direction) != 0)
+        if (MapCollision_TestDir((s32) (((u8 *) self) + 4), self->direction) != 0)
         {
           self->state = 1;
         }
@@ -202,20 +202,20 @@ void Entity3B_State5(struct Entity *self, struct Entity3BData *data)
 {
   s32 pos[3];
   u8 *t = M2C_FIELD(self->stats, u8 **, 0x20);
-  s32 n = sub_08024E28(60);
+  s32 n = ScaleDurationByTimeScale(60);
   self->velX = ((M2C_FIELD(t, s16 *, 4) << 8) - self->posX) / n;
   self->velZ = (((M2C_FIELD(t, s16 *, 6) + 2) << 8) - self->posZ) / n;
   n /= 2;
   self->velY = 0x4000 / n;
   self->accelY = (-self->velY) / n;
-  sub_080347BC((s32) self->sprite, self->direction, 2);
+  Sprite_SetAnim((s32) self->sprite, self->direction, 2);
   data->unk_00 = 4;
   data->unk_02 |= 0x400;
   self->state = 6;
   pos[0] = M2C_FIELD(t, s16 *, 4) << 8;
   pos[1] = M2C_FIELD(t, s8 *, 3) << 8;
   pos[2] = M2C_FIELD(t, s16 *, 6) << 8;
-  data->unk_08 = sub_08000A88((u8 *) pos);
+  data->unk_08 = Entity8E_Spawn((u8 *) pos);
   self->flags |= 0x80000000;
 }
 
@@ -236,7 +236,7 @@ void Entity3B_State6(struct Entity *self, struct Entity3BData *data)
   {
     M2C_FIELD(temp_r1, s32 *, 0x44) = 1;
   }
-  sub_08024E68(self);
+  Entity_Destroy(self);
 }
 
 void Entity3B_State7(struct Entity *self, struct Entity3BData *data)
@@ -247,8 +247,8 @@ void Entity3B_State7(struct Entity *self, struct Entity3BData *data)
   {
     M2C_FIELD(temp_r1, s32 *, 0x44) = 1;
   }
-  sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
-  sub_08024E68(self);
+  Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+  Entity_Destroy(self);
 }
 
 void Entity3B_Update(struct Entity *self)
@@ -261,17 +261,17 @@ void Entity3B_Update(struct Entity *self)
   u8 *q = ((u8 *) self) + 0x44;
   if (!(M2C_FIELD(q, u16 *, 2) & 0x8400))
   {
-    r = sub_08024218(self, 0, &tmp);
+    r = Entity_CheckPlayerContact(self, 0, &tmp);
     if (r != 0)
     {
-      sub_0804779C(r, tmp, 1, 1);
-      if (sub_08024E94(self) > 8)
+      Player_RequestKnockback(r, tmp, 1, 1);
+      if (Entity_GetHomeRange(self) > 8)
       {
-        sub_08024D98((s32) self, (tmp + 4) & 7, 2, 1);
+        Entity_SetKnockbackScaled((s32) self, (tmp + 4) & 7, 2, 1);
       }
     }
   }
-  gUnk_0825095C[self->state](self, q);
+  gEntity3BStateFuncs[self->state](self, q);
   if (self->active == 0)
   {
     return;
@@ -284,8 +284,8 @@ void Entity3B_Update(struct Entity *self)
     z[0] = 0;
     z[1] = 0;
     z[2] = 0;
-    tmp = sub_08053200(z, v, z);
-    if (sub_080511E0((s32) (((u8 *) self) + 4), tmp) == 0)
+    tmp = Vec3_GetDirection8(z, v, z);
+    if (MapCollision_TestDir((s32) (((u8 *) self) + 4), tmp) == 0)
     {
       self->posX += v[0];
       self->posY += v[1];
@@ -296,7 +296,7 @@ void Entity3B_Update(struct Entity *self)
     {
       M2C_FIELD(q, u16 *, 2) |= 1;
     }
-    sub_08024DB8((s32) (((u8 *) self) + 0x1C), 0x20);
+    Vec3_DecayByTimeScale((s32) (((u8 *) self) + 0x1C), 0x20);
   }
   else
   {
@@ -307,7 +307,7 @@ void Entity3B_Update(struct Entity *self)
   }
   if (!(M2C_FIELD(q, u16 *, 2) & 4))
   {
-    if (sub_08015EB8((s32) self) != 0)
+    if (Entity3B_IsPlayerInRange((s32) self) != 0)
     {
       M2C_FIELD(q, u16 *, 2) |= 4;
     }
@@ -325,12 +325,12 @@ void Entity3B_Update(struct Entity *self)
   }
   if (M2C_FIELD(q, u16 *, 2) & 8)
   {
-    if (sub_08015E80(self) != 0)
+    if (Entity3B_IsAtHome(self) != 0)
     {
       M2C_FIELD(q, u16 *, 2) |= 0x10;
     }
   }
-  if (sub_080244D4(self, (u16) (M2C_FIELD(q, u16 *, 2) & 2)) != 0)
+  if (Entity_IsOutsideHomeRange(self, (u16) (M2C_FIELD(q, u16 *, 2) & 2)) != 0)
   {
     M2C_FIELD(q, u16 *, 2) |= 2;
   }
@@ -356,7 +356,7 @@ void Entity3B_Update(struct Entity *self)
       if (!(M2C_FIELD(q, u16 *, 2) & 0x400))
       {
         M2C_FIELD(q, u16 *, 2) |= 0x8000;
-        sub_080009A0(self);
+        Entity97_SpawnOrRemove(self);
       }
     }
   }

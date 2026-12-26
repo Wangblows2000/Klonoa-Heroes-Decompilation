@@ -2,5 +2,5 @@
 
 s32 Entity4E_Spawn(struct Entity *self)
 {
-  return sub_08015DDC(self, 0x4E);
+  return Entity3B_SpawnByChance(self, 0x4E);
 }

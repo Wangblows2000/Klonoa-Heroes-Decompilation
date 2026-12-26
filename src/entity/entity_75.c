@@ -2,9 +2,9 @@
 
 s32 Entity75_Spawn(struct Entity *self)
 {
-  if (sub_08025064(0x75))
+  if (Enemy_IsWorld10OrUndefeated(0x75))
   {
-    u8 *p = (u8 *) sub_08024648(0x75, self);
+    u8 *p = (u8 *) Entity_CreateEnemy(0x75, self);
     if (p)
     {
       u32 z;
@@ -12,7 +12,7 @@ s32 Entity75_Spawn(struct Entity *self)
       p[2] = 2;
       p[3] = 1;
       {
-        void *d = (u8 *) (&gUnk_020316C0);
+        void *d = (u8 *) (&gSharedWork);
         volatile u32 *r;
         z = k;
         r = (volatile u32 *) 0x40000D4;

@@ -2,139 +2,139 @@
 	.align 2, 0
 
 
-	.global gUnk_08068024
-gUnk_08068024:
+	.global gEntity3DTrailOffsets
+gEntity3DTrailOffsets:
 	.incbin "baserom.gba", 0x068024, 0x40
 
-	.global gUnk_08068064
-gUnk_08068064:
+	.global gEntity3DMuzzleOffsets
+gEntity3DMuzzleOffsets:
 	.incbin "baserom.gba", 0x068064, 0x80
 
-	.global gUnk_080680E4
-gUnk_080680E4:
+	.global gEntity3DActionChances
+gEntity3DActionChances:
 	.incbin "baserom.gba", 0x0680E4, 0x20
 
-	.global gUnk_08068104
-gUnk_08068104:
+	.global gEntity8DActionChances
+gEntity8DActionChances:
 	.incbin "baserom.gba", 0x068104, 0x20
 
-	.global gUnk_08068124
-gUnk_08068124:
-	.4byte sub_0800474C
-	.4byte sub_0800478C
-	.4byte sub_080047CC
-	.4byte sub_08004814
-	.4byte sub_08004850
-	.4byte sub_08004874
+	.global gEntity80PreviewStateFuncs
+gEntity80PreviewStateFuncs:
+	.4byte Entity80_PreviewState0
+	.4byte Entity80_PreviewState1
+	.4byte Entity80_PreviewState2
+	.4byte Entity80_PreviewState3
+	.4byte Entity80_PreviewState4
+	.4byte Entity80_PreviewState5
 
-	.global gUnk_0806813C
-gUnk_0806813C:
+	.global gEntity62DirectionVelocities
+gEntity62DirectionVelocities:
 	.incbin "baserom.gba", 0x06813C, 0x20
 
-	.global gUnk_0806815C
-gUnk_0806815C:
+	.global gDirectionAngles
+gDirectionAngles:
 	.incbin "baserom.gba", 0x06815C, 0x8
 
-	.global gUnk_08068164
-gUnk_08068164:
+	.global gWallSlideDir1UpTiles
+gWallSlideDir1UpTiles:
 	.incbin "baserom.gba", 0x068164, 0x10
 
-	.global gUnk_08068174
-gUnk_08068174:
+	.global gWallSlideDir1RightTiles
+gWallSlideDir1RightTiles:
 	.incbin "baserom.gba", 0x068174, 0x10
 
-	.global gUnk_08068184
-gUnk_08068184:
+	.global gWallSlideDir3DownTiles
+gWallSlideDir3DownTiles:
 	.incbin "baserom.gba", 0x068184, 0x10
 
-	.global gUnk_08068194
-gUnk_08068194:
+	.global gWallSlideDir3RightTiles
+gWallSlideDir3RightTiles:
 	.incbin "baserom.gba", 0x068194, 0x10
 
-	.global gUnk_080681A4
-gUnk_080681A4:
+	.global gWallSlideDir5LeftTiles
+gWallSlideDir5LeftTiles:
 	.incbin "baserom.gba", 0x0681A4, 0x10
 
-	.global gUnk_080681B4
-gUnk_080681B4:
+	.global gWallSlideDir5DownTiles
+gWallSlideDir5DownTiles:
 	.incbin "baserom.gba", 0x0681B4, 0x10
 
-	.global gUnk_080681C4
-gUnk_080681C4:
+	.global gWallSlideDir7LeftTiles
+gWallSlideDir7LeftTiles:
 	.incbin "baserom.gba", 0x0681C4, 0x10
 
-	.global gUnk_080681D4
-gUnk_080681D4:
+	.global gWallSlideDir7UpTiles
+gWallSlideDir7UpTiles:
 	.incbin "baserom.gba", 0x0681D4, 0x10
 
-	.global gUnk_080681E4
-gUnk_080681E4:
+	.global gWallSlideBottomRightDirs
+gWallSlideBottomRightDirs:
 	.incbin "baserom.gba", 0x0681E4, 0x8
 
-	.global gUnk_080681EC
-gUnk_080681EC:
+	.global gWallSlideBottomLeftDirs
+gWallSlideBottomLeftDirs:
 	.incbin "baserom.gba", 0x0681EC, 0x8
 
-	.global gUnk_080681F4
-gUnk_080681F4:
+	.global gWallSlideTopRightDirs
+gWallSlideTopRightDirs:
 	.incbin "baserom.gba", 0x0681F4, 0x8
 
-	.global gUnk_080681FC
-gUnk_080681FC:
+	.global gWallSlideTopLeftDirs
+gWallSlideTopLeftDirs:
 	.incbin "baserom.gba", 0x0681FC, 0x8
 
-	.global gUnk_08068204
-gUnk_08068204:
-	.4byte sub_08006C74
-	.4byte sub_08006C78
-	.4byte sub_08006C7C
-	.4byte sub_08006CA0
-	.4byte sub_08006CC0
-	.4byte sub_08006CE0
-	.4byte sub_08006C78
-	.4byte sub_08006C7C
-	.4byte sub_08006CA0
-	.4byte sub_08006CC0
-	.4byte sub_08006CE0
-	.4byte sub_08006C78
-	.4byte sub_08006C78
-	.4byte sub_08006C78
-	.4byte sub_08006C78
-	.4byte sub_08006C78
+	.global gWallShapeFuncs
+gWallShapeFuncs:
+	.4byte WallShape_Open
+	.4byte WallShape_Solid
+	.4byte WallShape_DiagonalBottomRight
+	.4byte WallShape_DiagonalBottomLeft
+	.4byte WallShape_DiagonalTopRight
+	.4byte WallShape_DiagonalTopLeft
+	.4byte WallShape_Solid
+	.4byte WallShape_DiagonalBottomRight
+	.4byte WallShape_DiagonalBottomLeft
+	.4byte WallShape_DiagonalTopRight
+	.4byte WallShape_DiagonalTopLeft
+	.4byte WallShape_Solid
+	.4byte WallShape_Solid
+	.4byte WallShape_Solid
+	.4byte WallShape_Solid
+	.4byte WallShape_Solid
 
-	.global gUnk_08068244
-gUnk_08068244:
-	.4byte sub_08006D00
-	.4byte sub_08006D04
-	.4byte sub_08006D08
-	.4byte sub_08006D2C
-	.4byte sub_08006D4C
-	.4byte sub_08006D6C
-	.4byte sub_08006D8C
-	.4byte sub_08006D90
-	.4byte sub_08006DB4
-	.4byte sub_08006DD4
-	.4byte sub_08006DF4
-	.4byte sub_08006E14
-	.4byte sub_08006E18
-	.4byte sub_08006E3C
-	.4byte sub_08006E5C
-	.4byte sub_08006E7C
+	.global gWallTypeFuncs
+gWallTypeFuncs:
+	.4byte WallType_Open
+	.4byte WallType_Solid1
+	.4byte WallType_BottomRight1
+	.4byte WallType_BottomLeft1
+	.4byte WallType_TopRight1
+	.4byte WallType_TopLeft1
+	.4byte WallType_Solid2
+	.4byte WallType_BottomRight2
+	.4byte WallType_BottomLeft2
+	.4byte WallType_TopRight2
+	.4byte WallType_TopLeft2
+	.4byte WallType_OpenTile11
+	.4byte WallType_BottomRight2Else1
+	.4byte WallType_BottomLeft2Else1
+	.4byte WallType_TopRight2Else1
+	.4byte WallType_TopLeft2Else1
 
-	.global gUnk_08068284
-gUnk_08068284:
+	.global gHighWallShapeEdges
+gHighWallShapeEdges:
 	.incbin "baserom.gba", 0x068284, 0x40
 
-	.global gUnk_080682C4
-gUnk_080682C4:
+	.global gHighWallTileShapes
+gHighWallTileShapes:
 	.incbin "baserom.gba", 0x0682C4, 0x10
 
-	.global gUnk_080682D4
-gUnk_080682D4:
+	.global gAllWallShapeEdges
+gAllWallShapeEdges:
 	.incbin "baserom.gba", 0x0682D4, 0x40
 
-	.global gUnk_08068314
-gUnk_08068314:
+	.global gAllWallTileShapes
+gAllWallTileShapes:
 	.incbin "baserom.gba", 0x068314, 0x10
 
 	.global gUnk_08068324
@@ -149,108 +149,108 @@ gUnk_0806832C:
 gUnk_08068334:
 	.incbin "baserom.gba", 0x068334, 0x8
 
-	.global gUnk_0806833C
-gUnk_0806833C:
+	.global gEntity33BestiaryPartAnims
+gEntity33BestiaryPartAnims:
 	.incbin "baserom.gba", 0x06833C, 0x4
 
-	.global gUnk_08068340
-gUnk_08068340:
+	.global gEntity3FAngles
+gEntity3FAngles:
 	.incbin "baserom.gba", 0x068340, 0xC
 
-	.global gUnk_0806834C
-gUnk_0806834C:
+	.global gEntity59SegmentAnims
+gEntity59SegmentAnims:
 	.incbin "baserom.gba", 0x06834C, 0x8
 
-	.global gUnk_08068354
-gUnk_08068354:
+	.global gEntity0BAnimIds
+gEntity0BAnimIds:
 	.incbin "baserom.gba", 0x068354, 0xC
 
-	.global gUnk_08068360
-gUnk_08068360:
+	.global gEntity3AState1ActionTable
+gEntity3AState1ActionTable:
 	.incbin "baserom.gba", 0x068360, 0x18
 
-	.global gUnk_08068378
-gUnk_08068378:
+	.global gEntity3AMinionWaves
+gEntity3AMinionWaves:
 	.incbin "baserom.gba", 0x068378, 0xC
 
-	.global gUnk_08068384
-gUnk_08068384:
+	.global gEntity3APartAnimIds
+gEntity3APartAnimIds:
 	.incbin "baserom.gba", 0x068384, 0xC
 
-	.global gUnk_08068390
-gUnk_08068390:
+	.global gEntity3AGrabOffsets
+gEntity3AGrabOffsets:
 	.incbin "baserom.gba", 0x068390, 0x30
 
-	.global gUnk_080683C0
-gUnk_080683C0:
+	.global gEntity3AShotDirOffsets
+gEntity3AShotDirOffsets:
 	.incbin "baserom.gba", 0x0683C0, 0x10
 
-	.global gUnk_080683D0
-gUnk_080683D0:
+	.global gEntity3AState3ActionTable
+gEntity3AState3ActionTable:
 	.incbin "baserom.gba", 0x0683D0, 0x10
 
-	.global gUnk_080683E0
-gUnk_080683E0:
+	.global gEntity35PullOffsets
+gEntity35PullOffsets:
 	.incbin "baserom.gba", 0x0683E0, 0x4
 
 	.global gUnk_080683E4
 gUnk_080683E4:
 	.incbin "baserom.gba", 0x0683E4, 0x1C
 
-	.global gUnk_08068400
-gUnk_08068400:
+	.global gEntity3CActionTable
+gEntity3CActionTable:
 	.incbin "baserom.gba", 0x068400, 0x60
 
-	.global gUnk_08068460
-gUnk_08068460:
+	.global gEntity1CJumpOffsets
+gEntity1CJumpOffsets:
 	.incbin "baserom.gba", 0x068460, 0x20
 
-	.global gUnk_08068480
-gUnk_08068480:
+	.global gEntityAttackTable
+gEntityAttackTable:
 	.incbin "baserom.gba", 0x068480, 0x1D4
 
-	.global gUnk_08068654
-gUnk_08068654:
+	.global gDirectionSearchOrder8
+gDirectionSearchOrder8:
 	.incbin "baserom.gba", 0x068654, 0x10
 
-	.global gUnk_08068664
-gUnk_08068664:
+	.global gDirectionSearchOrder4
+gDirectionSearchOrder4:
 	.incbin "baserom.gba", 0x068664, 0x8
 
-	.global gUnk_0806866C
-gUnk_0806866C:
+	.global gPowersOfTen
+gPowersOfTen:
 	.incbin "baserom.gba", 0x06866C, 0x20
 
-	.global gUnk_0806868C
-gUnk_0806868C:
+	.global gBestiaryPicturePositions
+gBestiaryPicturePositions:
 	.incbin "baserom.gba", 0x06868C, 0xC
 
-	.global gUnk_08068698
-gUnk_08068698:
+	.global gBestiaryUnknownText
+gBestiaryUnknownText:
 	.incbin "baserom.gba", 0x068698, 0x8
 
-	.global gUnk_080686A0
-gUnk_080686A0:
+	.global gBestiaryRankText1
+gBestiaryRankText1:
 	.incbin "baserom.gba", 0x0686A0, 0x8
 
-	.global gUnk_080686A8
-gUnk_080686A8:
+	.global gBestiaryRankText2
+gBestiaryRankText2:
 	.incbin "baserom.gba", 0x0686A8, 0x8
 
-	.global gUnk_080686B0
-gUnk_080686B0:
+	.global gBestiaryRankText3
+gBestiaryRankText3:
 	.incbin "baserom.gba", 0x0686B0, 0x8
 
-	.global gUnk_080686B8
-gUnk_080686B8:
+	.global gBestiaryRankTextDefault
+gBestiaryRankTextDefault:
 	.incbin "baserom.gba", 0x0686B8, 0x8
 
-	.global gUnk_080686C0
-gUnk_080686C0:
+	.global gDirectionVectors
+gDirectionVectors:
 	.incbin "baserom.gba", 0x0686C0, 0x60
 
-	.global gUnk_08068720
-gUnk_08068720:
+	.global gEntityTypes
+gEntityTypes:
 	.4byte Entity_UpdateNone
 	.4byte Entity_SpawnNone
 	.incbin "baserom.gba", 0x068728, 0x4
@@ -798,144 +798,144 @@ gUnk_08068720:
 	.4byte Entity_SpawnNone
 	.incbin "baserom.gba", 0x068FA4, 0x4
 
-	.global gUnk_08068FA8
-gUnk_08068FA8:
+	.global gWorldMapStatusColors
+gWorldMapStatusColors:
 	.incbin "baserom.gba", 0x068FA8, 0x20
 
-	.global gUnk_08068FC8
-gUnk_08068FC8:
+	.global gWorldMapOverviewRanges
+gWorldMapOverviewRanges:
 	.incbin "baserom.gba", 0x068FC8, 0x30
 
-	.global gUnk_08068FF8
-gUnk_08068FF8:
+	.global gStoryDebugTextCall
+gStoryDebugTextCall:
 	.incbin "baserom.gba", 0x068FF8, 0x8
 
-	.global gUnk_08069000
-gUnk_08069000:
+	.global gStoryDebugTextPosX
+gStoryDebugTextPosX:
 	.incbin "baserom.gba", 0x069000, 0x8
 
-	.global gUnk_08069008
-gUnk_08069008:
+	.global gStoryDebugTextPosY
+gStoryDebugTextPosY:
 	.incbin "baserom.gba", 0x069008, 0x8
 
-	.global gUnk_08069010
-gUnk_08069010:
+	.global gStoryDebugTextRot
+gStoryDebugTextRot:
 	.incbin "baserom.gba", 0x069010, 0x4
 
-	.global gUnk_08069014
-gUnk_08069014:
+	.global gStoryDebugTextC
+gStoryDebugTextC:
 	.incbin "baserom.gba", 0x069014, 0x4
 
-	.global gUnk_08069018
-gUnk_08069018:
+	.global gStoryDebugTextTime
+gStoryDebugTextTime:
 	.incbin "baserom.gba", 0x069018, 0x8
 
-	.global gUnk_08069020
-gUnk_08069020:
+	.global gCutsceneSoundSongs
+gCutsceneSoundSongs:
 	.incbin "baserom.gba", 0x069020, 0xD0
 
-	.global gUnk_080690F0
-gUnk_080690F0:
+	.global gCutsceneMusicSongs
+gCutsceneMusicSongs:
 	.incbin "baserom.gba", 0x0690F0, 0x3A
 
-	.global gUnk_0806912A
-gUnk_0806912A:
+	.global gCutsceneLoopSoundSongs
+gCutsceneLoopSoundSongs:
 	.incbin "baserom.gba", 0x06912A, 0x22
 
-	.global gUnk_0806914C
-gUnk_0806914C:
+	.global gDebugTextCursor
+gDebugTextCursor:
 	.incbin "baserom.gba", 0x06914C, 0x4
 
-	.global gUnk_08069150
-gUnk_08069150:
+	.global gDebugTextLvl
+gDebugTextLvl:
 	.incbin "baserom.gba", 0x069150, 0x4
 
-	.global gUnk_08069154
-gUnk_08069154:
+	.global gDebugTextSkl
+gDebugTextSkl:
 	.incbin "baserom.gba", 0x069154, 0x4
 
-	.global gUnk_08069158
-gUnk_08069158:
+	.global gDebugTextAtk
+gDebugTextAtk:
 	.incbin "baserom.gba", 0x069158, 0x4
 
-	.global gUnk_0806915C
-gUnk_0806915C:
+	.global gDebugTextDeadly
+gDebugTextDeadly:
 	.incbin "baserom.gba", 0x06915C, 0x8
 
-	.global gUnk_08069164
-gUnk_08069164:
+	.global gDebugTextDef
+gDebugTextDef:
 	.incbin "baserom.gba", 0x069164, 0x4
 
-	.global gUnk_08069168
-gUnk_08069168:
+	.global gDebugTextDex
+gDebugTextDex:
 	.incbin "baserom.gba", 0x069168, 0x4
 
-	.global gUnk_0806916C
-gUnk_0806916C:
+	.global gDebugTextAtkMax
+gDebugTextAtkMax:
 	.incbin "baserom.gba", 0x06916C, 0x8
 
-	.global gUnk_08069174
-gUnk_08069174:
+	.global gDebugTextDeadlyMax
+gDebugTextDeadlyMax:
 	.incbin "baserom.gba", 0x069174, 0xC
 
-	.global gUnk_08069180
-gUnk_08069180:
+	.global gDebugTextDefMax
+gDebugTextDefMax:
 	.incbin "baserom.gba", 0x069180, 0x8
 
-	.global gUnk_08069188
-gUnk_08069188:
+	.global gDebugTextDexMax
+gDebugTextDexMax:
 	.incbin "baserom.gba", 0x069188, 0x8
 
-	.global gUnk_08069190
-gUnk_08069190:
+	.global gDebugTextWeaponNum
+gDebugTextWeaponNum:
 	.incbin "baserom.gba", 0x069190, 0xB
 
-	.global gUnk_0806919B
-gUnk_0806919B:
+	.global gDebugKlonoaWeaponNames
+gDebugKlonoaWeaponNames:
 	.incbin "baserom.gba", 0x06919B, 0x120
 
-	.global gUnk_080692BB
-gUnk_080692BB:
+	.global gDebugGuntzWeaponNames
+gDebugGuntzWeaponNames:
 	.incbin "baserom.gba", 0x0692BB, 0x100
 
-	.global gUnk_080693BB
-gUnk_080693BB:
+	.global gDebugPangoWeaponNames
+gDebugPangoWeaponNames:
 	.incbin "baserom.gba", 0x0693BB, 0x101
 
-	.global gUnk_080694BC
-gUnk_080694BC:
+	.global gDebugTextAtkParam
+gDebugTextAtkParam:
 	.incbin "baserom.gba", 0x0694BC, 0x8
 
-	.global gUnk_080694C4
-gUnk_080694C4:
+	.global gDebugTextKlonoa
+gDebugTextKlonoa:
 	.incbin "baserom.gba", 0x0694C4, 0x8
 
-	.global gUnk_080694CC
-gUnk_080694CC:
+	.global gDebugTextGuntz
+gDebugTextGuntz:
 	.incbin "baserom.gba", 0x0694CC, 0x8
 
-	.global gUnk_080694D4
-gUnk_080694D4:
+	.global gDebugTextPango
+gDebugTextPango:
 	.incbin "baserom.gba", 0x0694D4, 0x8
 
-	.global gUnk_080694DC
-gUnk_080694DC:
+	.global gDebugTextAtkCalcParam
+gDebugTextAtkCalcParam:
 	.incbin "baserom.gba", 0x0694DC, 0x10
 
-	.global gUnk_080694EC
-gUnk_080694EC:
+	.global gItemCharacterLetters
+gItemCharacterLetters:
 	.incbin "baserom.gba", 0x0694EC, 0x5
 
-	.global gUnk_080694F1
-gUnk_080694F1:
+	.global gItemCategoryLetters
+gItemCategoryLetters:
 	.incbin "baserom.gba", 0x0694F1, 0x7
 
-	.global gUnk_080694F8
-gUnk_080694F8:
+	.global gShotVelocities
+gShotVelocities:
 	.incbin "baserom.gba", 0x0694F8, 0x60
 
-	.global gUnk_08069558
-gUnk_08069558:
+	.global gShotMuzzleOffsets
+gShotMuzzleOffsets:
 	.incbin "baserom.gba", 0x069558, 0x120
 
 	.global gUnk_08069678
@@ -946,92 +946,92 @@ gUnk_08069678:
 gUnk_080696D8:
 	.incbin "baserom.gba", 0x0696D8, 0x160
 
-	.global gUnk_08069838
-gUnk_08069838:
+	.global gKlonoaWalkVelocities
+gKlonoaWalkVelocities:
 	.incbin "baserom.gba", 0x069838, 0xC0
 
 	.global gUnk_080698F8
 gUnk_080698F8:
 	.incbin "baserom.gba", 0x0698F8, 0xC0
 
-	.global gUnk_080699B8
-gUnk_080699B8:
+	.global gPangoWalkTable1
+gPangoWalkTable1:
 	.incbin "baserom.gba", 0x0699B8, 0xC0
 
-	.global gUnk_08069A78
-gUnk_08069A78:
+	.global gDir8Vectors
+gDir8Vectors:
 	.incbin "baserom.gba", 0x069A78, 0x60
 
 	.global gUnk_08069AD8
 gUnk_08069AD8:
 	.incbin "baserom.gba", 0x069AD8, 0xC0
 
-	.global gUnk_08069B98
-gUnk_08069B98:
+	.global gEmptyAccessoryId
+gEmptyAccessoryId:
 	.incbin "baserom.gba", 0x069B98, 0x8
 
-	.global gUnk_08069BA0
-gUnk_08069BA0:
+	.global gGaugeTileOffsets
+gGaugeTileOffsets:
 	.incbin "baserom.gba", 0x069BA0, 0x160
 
-	.global gUnk_08069D00
-gUnk_08069D00:
+	.global gZeroTiles
+gZeroTiles:
 	.incbin "baserom.gba", 0x069D00, 0x44
 
-	.global gUnk_08069D44
-gUnk_08069D44:
+	.global gInnPrices
+gInnPrices:
 	.incbin "baserom.gba", 0x069D44, 0x60
 
-	.global gUnk_08069DA4
-gUnk_08069DA4:
+	.global gInnGiftItems
+gInnGiftItems:
 	.incbin "baserom.gba", 0x069DA4, 0x180
 
-	.global gUnk_08069F24
-gUnk_08069F24:
+	.global gPressStartString
+gPressStartString:
 	.incbin "baserom.gba", 0x069F24, 0x14
 
-	.global gUnk_08069F38
-gUnk_08069F38:
+	.global gSoundTestTracks
+gSoundTestTracks:
 	.incbin "baserom.gba", 0x069F38, 0x260
 
-	.global gUnk_0806A198
-gUnk_0806A198:
+	.global gZeroTilemapRow
+gZeroTilemapRow:
 	.incbin "baserom.gba", 0x06A198, 0x40
 
-	.global gUnk_0806A1D8
-gUnk_0806A1D8:
+	.global gKlonoaShotVelocities
+gKlonoaShotVelocities:
 	.incbin "baserom.gba", 0x06A1D8, 0x60
 
-	.global gUnk_0806A238
-gUnk_0806A238:
+	.global gKlonoaShotHoldOffsets
+gKlonoaShotHoldOffsets:
 	.incbin "baserom.gba", 0x06A238, 0xC0
 
-	.global gUnk_0806A2F8
-gUnk_0806A2F8:
+	.global gKlonoaShot3RadiusDivisors
+gKlonoaShot3RadiusDivisors:
 	.incbin "baserom.gba", 0x06A2F8, 0x18
 
-	.global gUnk_0806A310
-gUnk_0806A310:
+	.global gBombThrowVelocities
+gBombThrowVelocities:
 	.incbin "baserom.gba", 0x06A310, 0x100
 
-	.global gUnk_0806A410
-gUnk_0806A410:
+	.global gBlankTilemapRow
+gBlankTilemapRow:
 	.incbin "baserom.gba", 0x06A410, 0x22C
 
-	.global gUnk_0806A63C
-gUnk_0806A63C:
+	.global gDirectionOffsets
+gDirectionOffsets:
 	.incbin "baserom.gba", 0x06A63C, 0x60
 
-	.global gUnk_0806A69C
-gUnk_0806A69C:
+	.global gDirectionVectors2
+gDirectionVectors2:
 	.incbin "baserom.gba", 0x06A69C, 0x8
 
 	.global gUnk_0806A6A4
 gUnk_0806A6A4:
 	.incbin "baserom.gba", 0x06A6A4, 0x58
 
-	.global gUnk_0806A6FC
-gUnk_0806A6FC:
+	.global gPickupScatterVectors
+gPickupScatterVectors:
 	.incbin "baserom.gba", 0x06A6FC, 0x8
 
 	.global gUnk_0806A704
@@ -1068,23 +1068,23 @@ gUnk_0806A7EC:
 
 	.global gIntrTable
 gIntrTable:
-	.4byte sub_08054BD4
-	.4byte sub_08054C38
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054D88
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054BD4
-	.4byte sub_08054DC8
-	.4byte sub_08054DC8
+	.4byte Intr_DummyCallback
+	.4byte Intr_VBlank
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_Timer3
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte Intr_DummyCallback
+	.4byte System_Hang
+	.4byte System_Hang
 
-	.global gUnk_0806A82C
-gUnk_0806A82C:
+	.global gSineTable
+gSineTable:
 	.incbin "baserom.gba", 0x06A82C, 0x280
 
 	.global gUnk_0806AAAC
@@ -1119,16 +1119,16 @@ gUnk_0806AADC:
 gUnk_0806AAE4:
 	.incbin "baserom.gba", 0x06AAE4, 0x8
 
-	.global gUnk_0806AAEC
-gUnk_0806AAEC:
+	.global gShopIdW511
+gShopIdW511:
 	.incbin "baserom.gba", 0x06AAEC, 0x8
 
-	.global gUnk_0806AAF4
-gUnk_0806AAF4:
+	.global gShopIdW721
+gShopIdW721:
 	.incbin "baserom.gba", 0x06AAF4, 0x8
 
-	.global gUnk_0806AAFC
-gUnk_0806AAFC:
+	.global gShopIdA721
+gShopIdA721:
 	.incbin "baserom.gba", 0x06AAFC, 0x8
 
 	.global EEPROM_V122

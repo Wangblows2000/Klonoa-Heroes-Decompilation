@@ -3,12 +3,12 @@
 
 	.incbin "baserom.gba", 0x252CC8, 0x7138
 
-	.global gUnk_08259E00
-gUnk_08259E00:
+	.global gCharacterGrowthTable
+gCharacterGrowthTable:
 	.incbin "baserom.gba", 0x259E00, 0x4B0
 
-	.global gUnk_0825A2B0
-gUnk_0825A2B0:
+	.global gEnemyStats
+gEnemyStats:
 	.incbin "baserom.gba", 0x25A2B0, 0x2560
 
 	.global gUnk_0825C810
@@ -19,16 +19,16 @@ gUnk_0825C810:
 gUnk_0825C880:
 	.incbin "baserom.gba", 0x25C880, 0x4
 
-	.global gUnk_0825C884
-gUnk_0825C884:
+	.global gItemsPackWeaponsOffset
+gItemsPackWeaponsOffset:
 	.incbin "baserom.gba", 0x25C884, 0x4
 
-	.global gUnk_0825C888
-gUnk_0825C888:
+	.global gItemsPackArmorOffset
+gItemsPackArmorOffset:
 	.incbin "baserom.gba", 0x25C888, 0x4
 
-	.global gUnk_0825C88C
-gUnk_0825C88C:
+	.global gItemsPackAccessoriesOffset
+gItemsPackAccessoriesOffset:
 	.incbin "baserom.gba", 0x25C88C, 0x4
 
 	.global gUnk_0825C890
@@ -47,16 +47,16 @@ gUnk_0825C898:
 gUnk_0825C8B0:
 	.incbin "baserom.gba", 0x25C8B0, 0xB090
 
-	.global gUnk_08267940
-gUnk_08267940:
+	.global gMenuPack
+gMenuPack:
 	.incbin "baserom.gba", 0x267940, 0x283D4
 
 	.global gUnk_0828FD14
 gUnk_0828FD14:
 	.incbin "baserom.gba", 0x28FD14, 0xC
 
-	.global gUnk_0828FD20
-gUnk_0828FD20:
+	.global gUiPack
+gUiPack:
 	.incbin "baserom.gba", 0x28FD20, 0x4
 
 	.global gUnk_0828FD24
@@ -67,12 +67,12 @@ gUnk_0828FD24:
 gUnk_0828FD28:
 	.incbin "baserom.gba", 0x28FD28, 0x4
 
-	.global gUnk_0828FD2C
-gUnk_0828FD2C:
+	.global gUiPackOrganizeListBgOffset
+gUiPackOrganizeListBgOffset:
 	.incbin "baserom.gba", 0x28FD2C, 0x4
 
-	.global gUnk_0828FD30
-gUnk_0828FD30:
+	.global gUiPackOrganizeCategoryBgOffset
+gUiPackOrganizeCategoryBgOffset:
 	.incbin "baserom.gba", 0x28FD30, 0x4
 
 	.global gUnk_0828FD34
@@ -135,8 +135,8 @@ gUnk_0828FD68:
 gUnk_0828FD6C:
 	.incbin "baserom.gba", 0x28FD6C, 0x4
 
-	.global gUnk_0828FD70
-gUnk_0828FD70:
+	.global gUiPackCharacterPanelsOffset
+gUiPackCharacterPanelsOffset:
 	.incbin "baserom.gba", 0x28FD70, 0x4
 
 	.global gUnk_0828FD74
@@ -223,8 +223,8 @@ gUnk_0828FDC0:
 gUnk_0828FDC4:
 	.incbin "baserom.gba", 0x28FDC4, 0xC
 
-	.global gUnk_0828FDD0
-gUnk_0828FDD0:
+	.global gUiPackWeaponButtonOffset
+gUiPackWeaponButtonOffset:
 	.incbin "baserom.gba", 0x28FDD0, 0x4
 
 	.global gUnk_0828FDD4
@@ -347,8 +347,8 @@ gUnk_0828FE44:
 gUnk_0828FE48:
 	.incbin "baserom.gba", 0x28FE48, 0x4
 
-	.global gUnk_0828FE4C
-gUnk_0828FE4C:
+	.global gUiPackMedalIconsOffset
+gUiPackMedalIconsOffset:
 	.incbin "baserom.gba", 0x28FE4C, 0x4
 
 	.global gUnk_0828FE50

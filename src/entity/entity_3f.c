@@ -1,6 +1,6 @@
 #include "global.h"
 
-void *sub_0800F37C(struct Entity3FData *arg0)
+void *Entity3F_GetParentData(struct Entity3FData *arg0)
 {
   u8 *temp_r1;
   temp_r1 = arg0->unk_08;
@@ -11,24 +11,24 @@ void *sub_0800F37C(struct Entity3FData *arg0)
   return 0;
 }
 
-void sub_0800F398(struct Entity *self, struct Entity3FData *data, s32 arg2, s32 arg3)
+void Entity3F_ShootAtPlayer(struct Entity *self, struct Entity3FData *data, s32 arg2, s32 arg3)
 {
   s32 pos[3];
   s32 v[3];
-  s32 a = sub_08006718((s32) self);
+  s32 a = Entity_GetAngleToPlayer((s32) self);
   if (data->unk_02 & 0x2000)
   {
-    s32 r = sub_08054DF8();
+    s32 r = Random_Next();
     s32 b = a - 16;
     a = b + (r % 32);
   }
-  v[0] = ((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * arg2) / 256;
-  v[2] = ((gUnk_0806A82C[a & 0xFF] >> 4) * arg2) / 256;
+  v[0] = ((gSineTable[(a + 0x40) & 0xFF] >> 4) * arg2) / 256;
+  v[2] = ((gSineTable[a & 0xFF] >> 4) * arg2) / 256;
   v[1] = 0;
   pos[0] = self->posX;
   pos[1] = self->posY + 0x700;
   pos[2] = self->posZ;
-  sub_080113AC((u8 *) pos, (u8 *) v, arg3);
+  Entity64_SpawnProjectile((u8 *) pos, (u8 *) v, arg3);
 }
 
 void Entity3F_State1_Sub1(struct Entity *self, struct Entity3FData *data)
@@ -46,27 +46,27 @@ void Entity3F_State1_Sub3(struct Entity *self)
 
 void Entity3F_State1(struct Entity *self, struct Entity3FData *data)
 {
-  gUnk_082505E4[self->substate](self, (void *) data);
+  gEntity3FState1SubFuncs[self->substate](self, (void *) data);
 }
 
-void sub_0800F470(u8 *arg0)
+void Entity3F_DrawScaledX(u8 *arg0)
 {
   u16 m[4];
   u8 *q = arg0 + 0x44;
-  s32 v = 0x100 - (gUnk_0806A82C[M2C_FIELD(q, u8 *, 0xC)] >> 4);
+  s32 v = 0x100 - (gSineTable[M2C_FIELD(q, u8 *, 0xC)] >> 4);
   if (v > 2)
   {
     if (v != 0x100)
     {
       s32 t;
-      ((void (*)(s32, s32, void *)) sub_08006C18)(v, 0x100, m);
-      t = ((s32 (*)(u16, u16, u16, u16)) sub_08052C70)(m[0], m[1], m[2], m[3]);
-      sub_08034868(M2C_FIELD(arg0, s32 *, 0x34), t, 0);
-      sub_080357C8(M2C_FIELD(arg0, u8 **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+      ((void (*)(s32, s32, void *)) Affine_SetScale)(v, 0x100, m);
+      t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(m[0], m[1], m[2], m[3]);
+      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), t, 0);
+      Sprite_DrawAffine(M2C_FIELD(arg0, u8 **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
     }
     else
     {
-      sub_080350BC(M2C_FIELD(arg0, u8 **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+      Sprite_Draw(M2C_FIELD(arg0, u8 **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
     }
   }
 }
@@ -100,22 +100,22 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FData *data)
   s32 i;
   s32 k;
   self->velX = (self->velY = (M2C_FIELD(((u8 *) self) + 0x10, s32 *, 0x8) = 0));
-  k = sub_08054DF8() % 4;
+  k = Random_Next() % 4;
   data->unk_05 = (data->unk_06 = 0);
   i = 0;
   while (i < 4)
   {
     do
     {
-      v0 = (M2C_FIELD(t, s16 *, 4) + (sub_08054DF8() % (M2C_FIELD(t, s32 *, 8) * 2))) - M2C_FIELD(t, s32 *, 8);
+      v0 = (M2C_FIELD(t, s16 *, 4) + (Random_Next() % (M2C_FIELD(t, s32 *, 8) * 2))) - M2C_FIELD(t, s32 *, 8);
       pos[0] = v0 << 8;
       pos[1] = 0;
-      v3 = M2C_FIELD(t, s16 *, 6) + (sub_08054DF8() % (2 * M2C_FIELD(t, s32 *, 8)));
+      v3 = M2C_FIELD(t, s16 *, 6) + (Random_Next() % (2 * M2C_FIELD(t, s32 *, 8)));
       v1 = v3 - M2C_FIELD(t, s32 *, 8);
       v2 = 8;
       pos[2] = v1 << v2;
     }
-    while (sub_08006ED4(pos[0], pos[2]) != 0);
+    while (CollisionMap_GetWallTypeAt(pos[0], pos[2]) != 0);
     if (i == k)
     {
       self->accelX = pos[0];
@@ -124,13 +124,13 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FData *data)
     }
     else
     {
-      sub_080110F0(M2C_FIELD(s, s32 *, 0x20), self, pos, data->unk_06);
+      Entity6B_SpawnFromParent(M2C_FIELD(s, s32 *, 0x20), self, pos, data->unk_06);
       M2C_FIELD(data, u8 *, 6) += 1;
     }
     i++;
   }
 
-  sub_080347BC((s32) self->sprite, self->direction, 3);
+  Sprite_SetAnim((s32) self->sprite, self->direction, 3);
   self->substate = 4;
 }
 
@@ -152,10 +152,10 @@ void Entity3F_State2_Sub4(struct Entity *self, struct Entity3FData *data)
       var_r0_2 += 0xF;
     }
     self->velZ = (s32) (var_r0_2 >> 4);
-    sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1);
     self->substate = 5;
     data->unk_02 = (u16) (0x8000 | data->unk_02);
-    sub_08011648(self, 0, 0);
+    EntityAA_SpawnAttached(self, 0, 0);
     m4aSongNumStart(0xDB);
   }
 }
@@ -164,9 +164,9 @@ void Entity3F_State2_Sub5(struct Entity *self, struct Entity3FData *data)
 {
   s32 var_r0;
   s32 var_r0_2;
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080345E4(self->sprite);
+    Sprite_Stop(self->sprite);
   }
   var_r0 = self->accelX - self->posX;
   if (var_r0 < 0)
@@ -180,14 +180,14 @@ void Entity3F_State2_Sub5(struct Entity *self, struct Entity3FData *data)
     var_r0_2 += 0xF;
   }
   self->velZ = (s32) (var_r0_2 >> 4);
-  if ((sub_08007840(((u8 *) self) + 0x10, 0x300, 1) <= 0xFF) || (1 & data->unk_02))
+  if ((VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1) <= 0xFF) || (1 & data->unk_02))
   {
     self->posY = 0;
     self->velZ = 0;
     self->velY = 0;
     self->velX = 0;
-    sub_080345F0(self->sprite);
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+    Sprite_Resume(self->sprite);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
     self->substate = 6;
     data->unk_02 = (u16) (0x7FFF & data->unk_02);
   }
@@ -203,8 +203,8 @@ void Entity3F_State2_Sub6(struct Entity *self, struct Entity3FData *data)
   self->accelY = 0;
   self->accelX = 0;
   data->unk_0E = 0x14;
-  data->unk_04 = (s8) sub_08054DF8();
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
+  data->unk_04 = (s8) Random_Next();
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
   self->substate = 7;
 }
 
@@ -214,9 +214,9 @@ void Entity3F_State2_Sub7(struct Entity *self, struct Entity3FData *data)
   if (data->unk_0E <= 0)
   {
     data->unk_0E = 20;
-    data->unk_04 = ((sub_08054DF8() % 128) - 64) + data->unk_04;
-    self->accelX = ((gUnk_0806A82C[(data->unk_04 + 0x40) & 0xFF] >> 4) * 10) / 256;
-    self->accelZ = ((gUnk_0806A82C[data->unk_04] >> 4) * 10) / 256;
+    data->unk_04 = ((Random_Next() % 128) - 64) + data->unk_04;
+    self->accelX = ((gSineTable[(data->unk_04 + 0x40) & 0xFF] >> 4) * 10) / 256;
+    self->accelZ = ((gSineTable[data->unk_04] >> 4) * 10) / 256;
     self->accelY = 0;
   }
   if (data->unk_02 & 1)
@@ -229,14 +229,14 @@ void Entity3F_State2_Sub7(struct Entity *self, struct Entity3FData *data)
   }
   self->velX += self->accelX;
   self->velZ += self->accelZ;
-  sub_08007840(((u8 *) self) + 0x10, 0x80, 2);
-  self->direction = sub_080066B8((s32) self);
+  VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x80, 2);
+  self->direction = Entity_GetDirection8ToPlayer((s32) self);
   if (data->unk_00 > 20)
   {
-    if (sub_08006590(self, 24) != 0)
+    if (Entity_FindTargetablePlayerInRadius(self, 24) != 0)
     {
       self->velX = (self->velY = (self->velZ = 0));
-      sub_080347BC((s32) self->sprite, self->direction, 2);
+      Sprite_SetAnim((s32) self->sprite, self->direction, 2);
       data->unk_0E = 12;
       m4aSongNumStart(0xE1);
       self->substate = 8;
@@ -255,26 +255,26 @@ void Entity3F_State2_Sub8(struct Entity *self, struct Entity3FData *data)
   u8 *temp_r0_2;
   if (M2C_FIELD(self->sprite, u16 *, 0xC) == 1)
   {
-    sub_08011648(self, 1, 0);
+    EntityAA_SpawnAttached(self, 1, 0);
   }
   data->unk_00 = (u16) (((u16) data->unk_00) - 1);
   temp_r0 = ((u16) data->unk_0E) - 1;
   data->unk_0E = ((u16) data->unk_0E) - 1;
   if ((temp_r0 << 0x10) == 0)
   {
-    sub_080241B8(self, 4);
+    Entity_SetAttackRecord(self, 4);
     self->flags = (s32) (self->flags | 0x800);
-    temp_r0_2 = sub_0804E0D0(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0);
     if (temp_r0_2 != 0)
     {
-      sub_0803F204((s32) temp_r0_2, (s32) ((s8) ((u8) self->direction)), 1, 1);
+      Player_Knockback((s32) temp_r0_2, (s32) ((s8) ((u8) self->direction)), 1, 1);
     }
     self->flags = (s32) (self->flags & 0xFFFFF7FF);
-    sub_080241CC(self);
+    Entity_ResetAttackRecord(self);
   }
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
     data->unk_0E = 0U;
     self->substate = 7;
   }
@@ -304,7 +304,7 @@ void Entity3F_State2_Sub10(struct Entity *self, struct Entity3FData *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_04 = (s8) sub_080066B8((s32) self);
+  data->unk_04 = (s8) Entity_GetDirection8ToPlayer((s32) self);
   data->unk_00 = 6;
   self->substate = 0x1B;
   data->unk_07 = 0xB;
@@ -319,7 +319,7 @@ void Entity3F_State2_Sub11(struct Entity *self, struct Entity3FData *data)
 
 void Entity3F_State2_Sub12(struct Entity *self, struct Entity3FData *data)
 {
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 2);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 2);
   data->unk_00 = 0xC;
   data->unk_0E = 5;
   self->substate = 0xD;
@@ -333,11 +333,11 @@ void Entity3F_State2_Sub13(struct Entity *self, struct Entity3FData *data)
   data->unk_00 = v1 - 1;
   if (((v1 - 1) << 0x10) == 0)
   {
-    self->direction = (u8) sub_080066B8((s32) self);
-    sub_0800F398(self, data, 0x300, 0);
+    self->direction = (u8) Entity_GetDirection8ToPlayer((s32) self);
+    Entity3F_ShootAtPlayer(self, data, 0x300, 0);
     m4aSongNumStart(0xE2);
   }
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     if (((s32) ((data->unk_0E = ((u16) data->unk_0E) - 1) << 0x10)) <= 0)
     {
@@ -347,7 +347,7 @@ void Entity3F_State2_Sub13(struct Entity *self, struct Entity3FData *data)
         return;
       }
       v0 = self;
-      sub_080347BC((s32) v0->sprite, (s32) ((s8) ((u8) v0->direction)), 5);
+      Sprite_SetAnim((s32) v0->sprite, (s32) ((s8) ((u8) v0->direction)), 5);
       data->unk_00 = 0xF0U;
       v0->substate = 0x1C;
       data->unk_07 = 0xE;
@@ -359,14 +359,14 @@ void Entity3F_State2_Sub13(struct Entity *self, struct Entity3FData *data)
 
 void Entity3F_State2_Sub14(struct Entity *self)
 {
-  sub_080345F0(self->sprite);
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+  Sprite_Resume(self->sprite);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
   self->substate = 2;
 }
 
 void Entity3F_State2_Sub15(struct Entity *self, struct Entity3FData *data)
 {
-  sub_0801F0FC(((u8 *) self) + 4, sub_080066B8((s32) self));
+  Entity54_Spawn(((u8 *) self) + 4, Entity_GetDirection8ToPlayer((s32) self));
   data->unk_00 = 0x258;
   self->substate = 0x1C;
   data->unk_07 = 0x10;
@@ -392,7 +392,7 @@ void Entity3F_State2_Sub17(struct Entity *self)
   self->velY = 0;
   self->velX = 0;
   self->direction = 0;
-  sub_080347BC((s32) self->sprite, 0, 3);
+  Sprite_SetAnim((s32) self->sprite, 0, 3);
   self->substate = (u8) (self->substate + 1);
 }
 
@@ -418,15 +418,15 @@ void Entity3F_State2_Sub19(struct Entity *self, struct Entity3FData *data)
     self->velY = 0;
     self->callback = 0;
   }
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080345E4(self->sprite);
+    Sprite_Stop(self->sprite);
   }
   temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = temp_r0;
   if (((s32) (temp_r0 << 0x10)) <= 0)
   {
-    temp_r0_2 = sub_08006590(self, 0xB504);
+    temp_r0_2 = Entity_FindTargetablePlayerInRadius(self, 0xB504);
     if (0 != temp_r0_2)
     {
       self->posX = (s32) M2C_FIELD(temp_r0_2, s32 *, 4);
@@ -434,7 +434,7 @@ void Entity3F_State2_Sub19(struct Entity *self, struct Entity3FData *data)
     }
     self->velY = 0xFFFFF800;
     self->callback = 0;
-    M2C_FIELD(self->stats, void **, 0x24) = sub_08011648(self, 3, 1);
+    M2C_FIELD(self->stats, void **, 0x24) = EntityAA_SpawnAttached(self, 3, 1);
     self->substate = (u8) (self->substate + 1);
   }
 }
@@ -447,13 +447,13 @@ void Entity3F_State2_Sub20(struct Entity *self, struct Entity3FData *data)
     self->velY = 0;
     data->unk_00 = 0x78;
     self->substate = (u8) (self->substate + 1);
-    sub_08024B10(self, 0xDF);
-    sub_080344E8(self->sprite, (s32) ((s8) ((u8) self->direction)), 3U, 3);
-    self->callback = sub_08024A80;
-    sub_080345F0(self->sprite);
+    Entity_PlaySoundIfOnScreen(self, 0xDF);
+    Sprite_SetAnimAtFrame(self->sprite, (s32) ((s8) ((u8) self->direction)), 3U, 3);
+    self->callback = Entity_DrawSprite;
+    Sprite_Resume(self->sprite);
     data->unk_02 = (u16) (0x7FFF & data->unk_02);
     M2C_FIELD(M2C_FIELD(self->stats, void **, 0x24), s32 *, 0x48) = 0;
-    sub_08011648(self, 4, 0);
+    EntityAA_SpawnAttached(self, 4, 0);
   }
 }
 
@@ -466,9 +466,9 @@ void Entity3F_State2_Sub21(struct Entity *self, struct Entity3FData *data)
   {
     self->substate = 0x18;
   }
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
   }
 }
 
@@ -479,8 +479,8 @@ void Entity3F_State2_Sub22(struct Entity *self, struct Entity3FData *data)
   self->velY = 0;
   self->velX = 0;
   data->unk_05 = 1;
-  sub_080345F0(self->sprite);
-  sub_080347BC((s32) self->sprite, (s32) self->direction, 4);
+  Sprite_Resume(self->sprite);
+  Sprite_SetAnim((s32) self->sprite, (s32) self->direction, 4);
   if (self->direction != 0)
   {
     data->unk_04 = 0;
@@ -507,7 +507,7 @@ void Entity3F_State2(struct Entity *self, struct Entity3FData *data)
 {
   u8 *q;
   struct Stats *t;
-  gUnk_082505F4[self->substate](self, data);
+  gEntity3FState2SubFuncs[self->substate](self, data);
   if (self->active == 0)
   {
     return;
@@ -517,7 +517,7 @@ void Entity3F_State2(struct Entity *self, struct Entity3FData *data)
   {
     if (data->unk_02 & 0x2000)
     {
-      q = sub_0800F37C(data);
+      q = Entity3F_GetParentData(data);
       if (q == 0)
       {
         self->substate = 0x18;
@@ -546,11 +546,11 @@ void Entity3F_State2(struct Entity *self, struct Entity3FData *data)
       {
         self->substate = 0x16;
         data->unk_02 |= 0x8000;
-        sub_08024060();
+        BossTimer_Stop();
       }
     }
   }
-  if (sub_08006ED4(self->posX + self->velX, self->posZ + self->velZ) == 0)
+  if (CollisionMap_GetWallTypeAt(self->posX + self->velX, self->posZ + self->velZ) == 0)
   {
     self->posX += self->velX;
     self->posZ += self->velZ;
@@ -571,7 +571,7 @@ void Entity3F_State3_Sub1(struct Entity *self, struct Entity3FData *data)
 {
   data->unk_02 = (u16) (0x7FFF & data->unk_02);
   data->unk_05 = 0;
-  data->unk_08 = sub_080111BC(M2C_FIELD(self->stats, s32 *, 0x20), self);
+  data->unk_08 = Entity3F_SpawnChildState3(M2C_FIELD(self->stats, s32 *, 0x20), self);
   self->substate = 2;
 }
 
@@ -580,14 +580,14 @@ void Entity3F_State3_Sub2(struct Entity *self, struct Entity3FData *data)
   u8 *q = M2C_FIELD(self->stats, u8 **, 0x20);
   do
   {
-    self->accelX = ((M2C_FIELD(q, s16 *, 4) + (sub_08054DF8() % M2C_FIELD(q, s32 *, 8))) - (M2C_FIELD(q, s32 *, 8) / 2)) << 8;
+    self->accelX = ((M2C_FIELD(q, s16 *, 4) + (Random_Next() % M2C_FIELD(q, s32 *, 8))) - (M2C_FIELD(q, s32 *, 8) / 2)) << 8;
     self->accelY = 0;
-    self->accelZ = ((M2C_FIELD(q, s16 *, 6) + (sub_08054DF8() % M2C_FIELD(q, s32 *, 8))) - (M2C_FIELD(q, s32 *, 8) / 2)) << 8;
+    self->accelZ = ((M2C_FIELD(q, s16 *, 6) + (Random_Next() % M2C_FIELD(q, s32 *, 8))) - (M2C_FIELD(q, s32 *, 8) / 2)) << 8;
   }
-  while (sub_08006ED4(self->accelX, self->accelZ));
+  while (CollisionMap_GetWallTypeAt(self->accelX, self->accelZ));
   data->unk_02 |= 0x8000;
   ((u8 *) data)[5] = 0;
-  sub_080347BC((s32) self->sprite, self->direction, 3);
+  Sprite_SetAnim((s32) self->sprite, self->direction, 3);
   ((u8 *) self)[3] = 3;
 }
 
@@ -611,10 +611,10 @@ void Entity3F_State3_Sub3(struct Entity *self)
       var_r0_2 += 0xF;
     }
     self->velZ = (s32) (var_r0_2 >> 4);
-    sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1);
     self->substate = temp_r5;
     m4aSongNumStart(0xDB);
-    sub_08011648(self, 0, 0);
+    EntityAA_SpawnAttached(self, 0, 0);
   }
 }
 
@@ -622,9 +622,9 @@ void Entity3F_State3_Sub4(struct Entity *self, struct Entity3FData *data)
 {
   s32 var_r0;
   s32 var_r0_2;
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080345E4(self->sprite);
+    Sprite_Stop(self->sprite);
   }
   var_r0 = self->accelX - self->posX;
   if (var_r0 < 0)
@@ -638,13 +638,13 @@ void Entity3F_State3_Sub4(struct Entity *self, struct Entity3FData *data)
     var_r0_2 += 0xF;
   }
   self->velZ = (s32) (var_r0_2 >> 4);
-  if ((sub_08007840(((u8 *) self) + 0x10, 0x300, 1) <= 0xFF) || (1 & data->unk_02))
+  if ((VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1) <= 0xFF) || (1 & data->unk_02))
   {
     data->unk_05 = 3;
     self->velZ = 0;
     self->velX = 0;
-    sub_080345F0(self->sprite);
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+    Sprite_Resume(self->sprite);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
     self->substate = 5;
     data->unk_02 = (u16) (0x7FFF & data->unk_02);
   }
@@ -653,7 +653,7 @@ void Entity3F_State3_Sub4(struct Entity *self, struct Entity3FData *data)
 void Entity3F_State3_Sub5(struct Entity *self, struct Entity3FData *data)
 {
   u8 *temp_r0;
-  temp_r0 = sub_0800F37C((void *) data);
+  temp_r0 = Entity3F_GetParentData((void *) data);
   if ((temp_r0 != 0) && (M2C_FIELD(temp_r0, u8 *, 5) == 3))
   {
     self->substate = 6;
@@ -662,18 +662,18 @@ void Entity3F_State3_Sub5(struct Entity *self, struct Entity3FData *data)
 
 void Entity3F_State3_Sub6(struct Entity *self, struct Entity3FData *data)
 {
-  u8 *p = sub_0800F37C(data);
+  u8 *p = Entity3F_GetParentData(data);
   if (p)
   {
     do
     {
-      ((u8 *) data)[4] = sub_08054DF8();
+      ((u8 *) data)[4] = Random_Next();
     }
     while (((u32) (((((u8 *) data)[4] - p[4]) & 0xFF) - 9)) > 0xEE);
-    sub_080347BC((s32) self->sprite, self->direction, 0);
+    Sprite_SetAnim((s32) self->sprite, self->direction, 0);
     ((u8 *) data)[5] = 0;
-    data->unk_00 = (sub_08054DF8() & 0x1F) + 180;
-    ((u8 *) data)[6] = sub_08006718((s32) self);
+    data->unk_00 = (Random_Next() & 0x1F) + 180;
+    ((u8 *) data)[6] = Entity_GetAngleToPlayer((s32) self);
     ((u8 *) self)[3] = 7;
   }
 }
@@ -688,14 +688,14 @@ void Entity3F_State3_Sub7(struct Entity *self, struct Entity3FData *data)
   }
   if (data->unk_02 & 1)
   {
-    data->unk_04 = sub_08007718(((u8 *) self) + 4, ((u8 *) self) + 0x10, data->unk_04);
+    data->unk_04 = CollisionMap_ReflectAngle(((u8 *) self) + 4, ((u8 *) self) + 0x10, data->unk_04);
   }
-  data->unk_06 = sub_08006718((s32) self);
-  self->velX = ((gUnk_0806A82C[(data->unk_04 + 0x40) & 0xFF] >> 4) * 0x180) / 256;
-  self->velZ = ((gUnk_0806A82C[data->unk_04] >> 4) * 0x180) / 256;
+  data->unk_06 = Entity_GetAngleToPlayer((s32) self);
+  self->velX = ((gSineTable[(data->unk_04 + 0x40) & 0xFF] >> 4) * 0x180) / 256;
+  self->velZ = ((gSineTable[data->unk_04] >> 4) * 0x180) / 256;
   if (data->unk_02 & 0x2000)
   {
-    q = sub_0800F37C(data);
+    q = Entity3F_GetParentData(data);
     if (q == 0)
     {
       return;
@@ -714,10 +714,10 @@ void Entity3F_State3_Sub7(struct Entity *self, struct Entity3FData *data)
   data->unk_00 -= 1;
   if (data->unk_00 <= 0)
   {
-    data->unk_00 = (sub_08054DF8() & 0x1F) + 0xB4;
-    sub_0800F398(self, data, 0x80, 1);
+    data->unk_00 = (Random_Next() & 0x1F) + 0xB4;
+    Entity3F_ShootAtPlayer(self, data, 0x80, 1);
   }
-  self->direction = sub_080066B8((s32) self);
+  self->direction = Entity_GetDirection8ToPlayer((s32) self);
 }
 
 void Entity3F_State3_Sub8(struct Entity *self, struct Entity3FData *data)
@@ -725,7 +725,7 @@ void Entity3F_State3_Sub8(struct Entity *self, struct Entity3FData *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
   data->unk_00 = 0xA;
   self->substate = 0x12;
   data->unk_07 = 9;
@@ -734,12 +734,12 @@ void Entity3F_State3_Sub8(struct Entity *self, struct Entity3FData *data)
 void Entity3F_State3_Sub9(struct Entity *self, struct Entity3FData *data)
 {
   data->unk_00 = 0x258;
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
   self->substate = 0xA;
   m4aSongNumStart(0xDC);
 }
 
-extern const s16 gUnk_0806A82C_0100A0[] __asm__("gUnk_0806A82C");
+extern const s16 gSineTable_0100A0[] __asm__("gSineTable");
 
 void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
 {
@@ -754,7 +754,7 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
   if (!(data->unk_02 & 0x10))
   {
     self->velX = (self->velY = (self->velZ = 0));
-    sub_080347BC((s32) self->sprite, self->direction, 4);
+    Sprite_SetAnim((s32) self->sprite, self->direction, 4);
     data->unk_04 = 0;
     data->unk_00 = 6;
     self->substate = 0x11;
@@ -763,13 +763,13 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
     {
       for (a = 0; a < 0x100; a += 0x20)
       {
-        vel[0] = (gUnk_0806A82C_0100A0[(a + 0x40) & 0xFF] >> 4) * 2;
-        vel[2] = (gUnk_0806A82C_0100A0[a & 0xFF] >> 4) * 2;
+        vel[0] = (gSineTable_0100A0[(a + 0x40) & 0xFF] >> 4) * 2;
+        vel[2] = (gSineTable_0100A0[a & 0xFF] >> 4) * 2;
         vel[1] = 0;
         pos[0] = self->posX;
         pos[1] = self->posY + 0x700;
         pos[2] = self->posZ;
-        sub_080113AC((u8 *) pos, (u8 *) vel, 1);
+        Entity64_SpawnProjectile((u8 *) pos, (u8 *) vel, 1);
       }
 
     }
@@ -777,7 +777,7 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
   }
   if (data->unk_02 & 0x2000)
   {
-    q = sub_0800F37C(data);
+    q = Entity3F_GetParentData(data);
     if (q == 0)
     {
       return;
@@ -792,7 +792,7 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
       self->posZ = M2C_FIELD(t, s32 *, 0xC);
       M2C_FIELD(q, u16 *, 2) &= 0xFFEF;
       data->unk_02 &= 0xFFEF;
-      sub_08011648(self, 2, 0);
+      EntityAA_SpawnAttached(self, 2, 0);
       m4aSongNumStart(0xDD);
     }
     data->unk_00 -= 1;
@@ -808,7 +808,7 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FData *data)
   self->velX = M2C_FIELD(data->unk_08, s32 *, 4) - self->posX;
   self->velY = M2C_FIELD(data->unk_08, s32 *, 8) - self->posY;
   self->velZ = M2C_FIELD(data->unk_08, s32 *, 0xC) - self->posZ;
-  sub_080077A0(((u8 *) self) + 0x10);
+  Vec3_Normalize(((u8 *) self) + 0x10);
   self->velX = (self->velX * 0x380) / 256;
   self->velY = (self->velY * 0x380) / 256;
   self->velZ = (self->velZ * 0x380) / 256;
@@ -833,8 +833,8 @@ void Entity3F_State3_Sub12(struct Entity *self, struct Entity3FData *data)
   self->velY = 0;
   self->velX = 0;
   data->unk_05 = 1;
-  sub_080345F0(self->sprite);
-  sub_080347BC((s32) self->sprite, (s32) self->direction, 4);
+  Sprite_Resume(self->sprite);
+  Sprite_SetAnim((s32) self->sprite, (s32) self->direction, 4);
   if (self->direction != 0)
   {
     data->unk_04 = 0;
@@ -861,7 +861,7 @@ void Entity3F_State3(struct Entity *self, struct Entity3FData *data)
 {
   u8 *q;
   struct Stats *t;
-  gUnk_0825066C[self->substate](self, data);
+  gEntity3FState3SubFuncs[self->substate](self, data);
   if (self->active == 0)
   {
     return;
@@ -871,7 +871,7 @@ void Entity3F_State3(struct Entity *self, struct Entity3FData *data)
   {
     if (!(data->unk_02 & 0x8000))
     {
-      q = sub_0800F37C(data);
+      q = Entity3F_GetParentData(data);
       if (q == 0)
       {
         self->substate = 0xE;
@@ -895,7 +895,7 @@ void Entity3F_State3(struct Entity *self, struct Entity3FData *data)
       data->unk_02 |= 0x8000;
     }
   }
-  if (sub_08006ED4(self->posX + self->velX, self->posZ + self->velZ) == 0)
+  if (CollisionMap_GetWallTypeAt(self->posX + self->velX, self->posZ + self->velZ) == 0)
   {
     self->posX += self->velX;
     self->posY += self->velY;
@@ -921,7 +921,7 @@ void Entity3F_State4_Sub1(struct Entity *self, struct Entity3FData *data)
   a = 21;
   for (i = 0; i < 2; i++)
   {
-    sub_0801127C((s32) q->unk_20, self, a & 0xFF);
+    Entity3F_SpawnChildState4((s32) q->unk_20, self, a & 0xFF);
     a += 85;
   }
 
@@ -937,35 +937,35 @@ void Entity3F_State4_Sub2(struct Entity *self, struct Entity3FData *data)
 {
   self->velX = (self->velY = (self->velZ = 0));
   self->accelX = (self->accelY = (self->accelZ = 0));
-  sub_080347BC((s32) self->sprite, self->direction, 3);
-  ((u8 *) data)[4] = gUnk_08068340[sub_08054DF8() % 6];
+  Sprite_SetAnim((s32) self->sprite, self->direction, 3);
+  ((u8 *) data)[4] = gEntity3FAngles[Random_Next() % 6];
   data->unk_0E = 0;
   ((u8 *) data)[5] = 0;
   ((u8 *) self)[3] = 3;
 }
 
-void sub_08010454(struct Entity *self, struct Entity3FData *data, s32 arg2, s32 arg3)
+void Entity3F_MoveOnCircle(struct Entity *self, struct Entity3FData *data, s32 arg2, s32 arg3)
 {
   u8 *t;
   s32 a;
   s32 r;
-  u8 *q = sub_0800F37C(data);
+  u8 *q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     t = M2C_FIELD(data->unk_08, u8 **, 0x38);
     a = data->unk_06 + M2C_FIELD(q, u8 *, 4);
-    r = ((((gUnk_0806A82C[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) + 0x100) * (arg3 - arg2)) / 2) + (arg2 << 8);
-    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
-    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gUnk_0806A82C[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
-    sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
-    self->direction = sub_080066B8((s32) self);
+    r = ((((gSineTable[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) + 0x100) * (arg3 - arg2)) / 2) + (arg2 << 8);
+    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gSineTable[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
+    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gSineTable[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1);
+    self->direction = Entity_GetDirection8ToPlayer((s32) self);
   }
 }
 
-s32 sub_0801051C(u8 *arg0)
+s32 Entity3F_IsPlayerNearerCentre(u8 *arg0)
 {
   u8 *q = M2C_FIELD(arg0, u8 **, 0x38);
-  u8 *p = sub_08006590(arg0, 0xB504);
+  u8 *p = Entity_FindTargetablePlayerInRadius(arg0, 0xB504);
   s32 x;
   s32 z;
   s32 d;
@@ -995,7 +995,7 @@ void Entity3F_State4_Sub3(struct Entity *self)
   if (temp_r0 == 4)
   {
     self->substate = temp_r0;
-    sub_08011648(self, 0, 0);
+    EntityAA_SpawnAttached(self, 0, 0);
     m4aSongNumStart(0xDB);
   }
 }
@@ -1005,12 +1005,12 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FData *data)
   u8 *q;
   if (data->unk_02 & 0x2000)
   {
-    q = sub_0800F37C(data);
+    q = Entity3F_GetParentData(data);
     if ((q != 0) && (M2C_FIELD(q, u8 *, 5) == 4))
     {
       self->substate = 5;
       data->unk_0C = 0xF0;
-      if (sub_08054DF8() & 1)
+      if (Random_Next() & 1)
       {
         data->unk_02 |= 0x20;
       }
@@ -1024,10 +1024,10 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FData *data)
   {
     if (((u8) data->unk_05) == 4)
     {
-      data->unk_00 = (sub_08054DF8() & 0xFF) + 0x12C;
+      data->unk_00 = (Random_Next() & 0xFF) + 0x12C;
       data->unk_0C = 0xF0;
       self->substate = 5;
-      if (sub_08054DF8() & 1)
+      if (Random_Next() & 1)
       {
         data->unk_02 |= 0x20;
       }
@@ -1045,11 +1045,11 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FData *data)
       }
     }
   }
-  if ((M2C_FIELD(self->sprite, s8 *, 0x10) == 3) && (sub_08034824(self->sprite) != 0))
+  if ((M2C_FIELD(self->sprite, s8 *, 0x10) == 3) && (Sprite_IsAnimDone(self->sprite) != 0))
   {
-    sub_080347BC((s32) self->sprite, self->direction, 0);
+    Sprite_SetAnim((s32) self->sprite, self->direction, 0);
   }
-  sub_08010454(self, data, 0, 0x40);
+  Entity3F_MoveOnCircle(self, data, 0, 0x40);
 }
 
 void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FData *data)
@@ -1057,21 +1057,21 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FData *data)
   s32 a;
   struct Stats *t;
   u8 *p;
-  u8 *q = sub_0800F37C(data);
+  u8 *q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     if (M2C_FIELD(q, u8 *, 5) == 5)
     {
       if (!(data->unk_02 & 0x2000))
       {
-        data->unk_0E = (((gUnk_0806A82C[((data->unk_0E >> 1) - 0x40) & 0xFF] >> 4) + 0x100) * 16) + 0x2000;
+        data->unk_0E = (((gSineTable[((data->unk_0E >> 1) - 0x40) & 0xFF] >> 4) + 0x100) * 16) + 0x2000;
       }
       self->substate = 6;
       return;
     }
     if (M2C_FIELD(q, u8 *, 5) == 6)
     {
-      sub_080347BC((s32) self->sprite, self->direction, 2);
+      Sprite_SetAnim((s32) self->sprite, self->direction, 2);
       data->unk_00 = 8;
       data->unk_0C = 20;
       self->substate = 8;
@@ -1082,9 +1082,9 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FData *data)
   {
     if (data->unk_00 <= 0)
     {
-      if ((((((data->unk_04 == ((s16 *) (&gUnk_08068340))[0]) || (data->unk_04 == ((s16 *) (&gUnk_08068340))[1])) || (data->unk_04 == ((s16 *) (&gUnk_08068340))[2])) || (data->unk_04 == ((s16 *) (&gUnk_08068340))[3])) || (data->unk_04 == ((s16 *) (&gUnk_08068340))[4])) || (data->unk_04 == ((s16 *) (&gUnk_08068340))[5]))
+      if ((((((data->unk_04 == ((s16 *) (&gEntity3FAngles))[0]) || (data->unk_04 == ((s16 *) (&gEntity3FAngles))[1])) || (data->unk_04 == ((s16 *) (&gEntity3FAngles))[2])) || (data->unk_04 == ((s16 *) (&gEntity3FAngles))[3])) || (data->unk_04 == ((s16 *) (&gEntity3FAngles))[4])) || (data->unk_04 == ((s16 *) (&gEntity3FAngles))[5]))
       {
-        if (((s32 (*)(u8 *, u8 *)) sub_0801051C)(self, data) != 0)
+        if (((s32 (*)(u8 *, u8 *)) Entity3F_IsPlayerNearerCentre)(self, data) != 0)
         {
           data->unk_05 = 5;
         }
@@ -1099,15 +1099,15 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FData *data)
       data->unk_00 -= 1;
     }
     t = self->stats;
-    p = sub_08006590(self, 0xB504);
+    p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
     if (p != 0)
     {
-      a = sub_08006C50(((u8 *) t) + 0x34, p + 4);
-      self->accelX += (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) / 64;
-      self->accelZ += (gUnk_0806A82C[a & 0xFF] >> 4) / 64;
+      a = Position_GetAngle(((u8 *) t) + 0x34, p + 4);
+      self->accelX += (gSineTable[(a + 0x40) & 0xFF] >> 4) / 64;
+      self->accelZ += (gSineTable[a & 0xFF] >> 4) / 64;
     }
-    sub_08007840(((u8 *) self) + 0x1C, 0xCC, 2);
-    sub_08007624(((u8 *) t) + 0x34, ((u8 *) self) + 0x1C);
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x1C, 0xCC, 2);
+    CollisionMap_MoveAndSlide(((u8 *) t) + 0x34, ((u8 *) self) + 0x1C);
     if (data->unk_02 & 0x20)
     {
       data->unk_04 += 1;
@@ -1122,14 +1122,14 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FData *data)
       data->unk_0E -= 0x200;
     }
   }
-  sub_08010454(self, data, 0x20, 0x40);
+  Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
 }
 
 void Entity3F_State4_Sub6(struct Entity *self, struct Entity3FData *data)
 {
   u8 *t;
   s32 a;
-  u8 *q = sub_0800F37C(data);
+  u8 *q = Entity3F_GetParentData(data);
   if ((q != 0) && (M2C_FIELD(q, u8 *, 5) != 5))
   {
     self->velX = (self->velY = (self->velZ = 0));
@@ -1158,19 +1158,19 @@ void Entity3F_State4_Sub6(struct Entity *self, struct Entity3FData *data)
       data->unk_0E = 0;
     }
   }
-  q = sub_0800F37C(data);
+  q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     t = M2C_FIELD(data->unk_08, u8 **, 0x38);
     a = data->unk_06 + M2C_FIELD(q, u8 *, 4);
-    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * M2C_FIELD(q, s16 *, 0xE)) / 256)) - self->posX;
-    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gUnk_0806A82C[a & 0xFF] >> 4) * M2C_FIELD(q, s16 *, 0xE)) / 256)) - self->posZ;
-    sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
-    self->direction = sub_080066B8((s32) self);
+    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gSineTable[(a + 0x40) & 0xFF] >> 4) * M2C_FIELD(q, s16 *, 0xE)) / 256)) - self->posX;
+    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gSineTable[a & 0xFF] >> 4) * M2C_FIELD(q, s16 *, 0xE)) / 256)) - self->posZ;
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1);
+    self->direction = Entity_GetDirection8ToPlayer((s32) self);
   }
 }
 
-extern const s16 gUnk_0806A82C_010904[] __asm__("gUnk_0806A82C");
+extern const s16 gSineTable_010904[] __asm__("gSineTable");
 
 void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FData *data)
 {
@@ -1213,40 +1213,40 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FData *data)
       }
     }
   }
-  q = sub_0800F37C(data);
+  q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     t = M2C_FIELD(data->unk_08, u8 **, 0x38);
     a = data->unk_06 + M2C_FIELD(q, u8 *, 4);
-    r = ((gUnk_0806A82C_010904[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) * 16) + 0x3000;
-    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gUnk_0806A82C_010904[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
-    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gUnk_0806A82C_010904[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
-    sub_08007840(((u8 *) self) + 0x10, 0x300, 1);
-    self->direction = sub_08053200(((u8 *) self) + 4, t + 0x34, pos);
+    r = ((gSineTable_010904[((M2C_FIELD(q, s16 *, 0xE) >> 1) - 0x40) & 0xFF] >> 4) * 16) + 0x3000;
+    self->velX = (M2C_FIELD(t, s32 *, 0x34) + (((gSineTable_010904[(a + 0x40) & 0xFF] >> 4) * r) / 256)) - self->posX;
+    self->velZ = (M2C_FIELD(t, s32 *, 0x3C) + (((gSineTable_010904[a & 0xFF] >> 4) * r) / 256)) - self->posZ;
+    VecXZ_ClampAndDecelerate(((u8 *) self) + 0x10, 0x300, 1);
+    self->direction = Vec3_GetDirection8(((u8 *) self) + 4, t + 0x34, pos);
     data->unk_00 -= 1;
     if (data->unk_00 == 0)
     {
       a += 0x80;
-      vel[0] = (gUnk_0806A82C_010904[(a + 0x40) & 0xFF] >> 4) * 3;
-      vel[2] = (gUnk_0806A82C_010904[a & 0xFF] >> 4) * 3;
+      vel[0] = (gSineTable_010904[(a + 0x40) & 0xFF] >> 4) * 3;
+      vel[2] = (gSineTable_010904[a & 0xFF] >> 4) * 3;
       vel[1] = 0;
       pos[0] = self->posX;
       pos[1] = self->posY + 0x700;
       pos[2] = self->posZ;
-      sub_080113AC((u8 *) pos, (u8 *) vel, 0);
+      Entity64_SpawnProjectile((u8 *) pos, (u8 *) vel, 0);
       m4aSongNumStart(0xE2);
     }
-    if (sub_08034824(self->sprite) != 0)
+    if (Sprite_IsAnimDone(self->sprite) != 0)
     {
       data->unk_00 = 8;
       data->unk_0C -= 1;
       if (data->unk_0C <= 0)
       {
-        sub_080347BC((s32) self->sprite, self->direction, 0);
-        data->unk_00 = (sub_08054DF8() & 0xFF) + 0x12C;
+        Sprite_SetAnim((s32) self->sprite, self->direction, 0);
+        data->unk_00 = (Random_Next() & 0xFF) + 0x12C;
         data->unk_05 = 4;
         self->substate = 5;
-        if (sub_08054DF8() & 1)
+        if (Random_Next() & 1)
         {
           data->unk_02 |= 0x20;
         }
@@ -1265,24 +1265,24 @@ void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FData *data)
   s32 vel[3];
   s32 i;
   s32 a;
-  u8 *q = sub_0800F37C(data);
+  u8 *q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     for (i = -1; i < 2; i++)
     {
       a = ((data->unk_06 + M2C_FIELD(q, u8 *, 4)) + (i * 16)) + 0x80;
-      vel[0] = (gUnk_0806A82C[(a + 0x40) & 0xFF] >> 4) * 2;
-      vel[2] = (gUnk_0806A82C[a & 0xFF] >> 4) * 2;
+      vel[0] = (gSineTable[(a + 0x40) & 0xFF] >> 4) * 2;
+      vel[2] = (gSineTable[a & 0xFF] >> 4) * 2;
       vel[1] = 0;
       pos[0] = self->posX;
       pos[1] = self->posY + 0x700;
       pos[2] = self->posZ;
-      sub_080113AC((u8 *) pos, (u8 *) vel, 0);
+      Entity64_SpawnProjectile((u8 *) pos, (u8 *) vel, 0);
     }
 
     m4aSongNumStart(0xE2);
-    sub_08010454(self, data, 0x20, 0x40);
-    self->direction = sub_08053200(((u8 *) self) + 4, M2C_FIELD(data->unk_08, u8 **, 0x38) + 0x34, pos);
+    Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
+    self->direction = Vec3_GetDirection8(((u8 *) self) + 4, M2C_FIELD(data->unk_08, u8 **, 0x38) + 0x34, pos);
     self->substate += 1;
   }
 }
@@ -1290,13 +1290,13 @@ void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FData *data)
 void Entity3F_State4_Sub9(struct Entity *self, struct Entity3FData *data)
 {
   s32 sp0[3];
-  if (sub_08034824(self->sprite) != 0)
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080347BC((s32) self->sprite, self->direction, 0);
-    data->unk_00 = (sub_08054DF8() & 0xFF) + 0x12C;
+    Sprite_SetAnim((s32) self->sprite, self->direction, 0);
+    data->unk_00 = (Random_Next() & 0xFF) + 0x12C;
     data->unk_05 = 4;
     self->substate = 5;
-    if (sub_08054DF8() & 1)
+    if (Random_Next() & 1)
     {
       data->unk_02 |= 0x20;
     }
@@ -1305,8 +1305,8 @@ void Entity3F_State4_Sub9(struct Entity *self, struct Entity3FData *data)
       data->unk_02 &= 0xFFDF;
     }
   }
-  sub_08010454(self, data, 0x20, 0x40);
-  self->direction = sub_08053200(((u8 *) self) + 4, M2C_FIELD(data->unk_08, s32 *, 0x38) + 0x34, sp0);
+  Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
+  self->direction = Vec3_GetDirection8(((u8 *) self) + 4, M2C_FIELD(data->unk_08, s32 *, 0x38) + 0x34, sp0);
 }
 
 void Entity3F_State4_Sub10(struct Entity *self, struct Entity3FData *data)
@@ -1316,8 +1316,8 @@ void Entity3F_State4_Sub10(struct Entity *self, struct Entity3FData *data)
   self->velY = 0;
   self->velX = 0;
   data->unk_05 = 1;
-  sub_080345F0(self->sprite);
-  sub_080347BC((s32) self->sprite, (s32) self->direction, 4);
+  Sprite_Resume(self->sprite);
+  Sprite_SetAnim((s32) self->sprite, (s32) self->direction, 4);
   if (self->direction != 0)
   {
     data->unk_04 = 0;
@@ -1344,7 +1344,7 @@ void Entity3F_State4(struct Entity *self, struct Entity3FData *data)
 {
   u8 *q;
   struct Stats *t;
-  gUnk_082506BC[self->substate](self, data);
+  gEntity3FState4SubFuncs[self->substate](self, data);
   if (self->active == 0)
   {
     return;
@@ -1354,7 +1354,7 @@ void Entity3F_State4(struct Entity *self, struct Entity3FData *data)
   {
     if (!(data->unk_02 & 0x8000))
     {
-      q = sub_0800F37C(data);
+      q = Entity3F_GetParentData(data);
       if (q == 0)
       {
         self->substate = 0xC;
@@ -1378,7 +1378,7 @@ void Entity3F_State4(struct Entity *self, struct Entity3FData *data)
       data->unk_02 |= 0x8000;
     }
   }
-  if (sub_08007624(((u8 *) self) + 4, ((u8 *) self) + 0x10) == 0)
+  if (CollisionMap_MoveAndSlide(((u8 *) self) + 4, ((u8 *) self) + 0x10) == 0)
   {
     data->unk_02 &= 0xFFFE;
   }
@@ -1396,7 +1396,7 @@ void Entity3F_State5_Sub1(struct Entity *self, struct Entity3FData *data)
   data->unk_00 = 0xF0;
   self->substate = 2;
   m4aSongNumStart(0x108);
-  sub_08023FB0((s32) self->type);
+  BossKill_SetPending((s32) self->type);
 }
 
 void Entity3F_State5_Sub2(struct Entity *self, struct Entity3FData *data)
@@ -1406,46 +1406,46 @@ void Entity3F_State5_Sub2(struct Entity *self, struct Entity3FData *data)
   s32 b;
   if ((--data->unk_00) <= 0)
   {
-    sub_08064B94(0x108);
+    Sound_StopSongIfCurrent(0x108);
     ((u8 *) self)[3] = 3;
-    sub_08007B04(((u8 *) self) + 4, 0x200);
+    Entity8A_Spawn(((u8 *) self) + 4, 0x200);
     m4aSongNumStart(0x109);
   }
   if ((((u16) data->unk_00) % 8u) == 0)
   {
-    a = (sub_08054DF8() % 32) << 8;
+    a = (Random_Next() % 32) << 8;
     a += -0x1000;
     b = self->posX;
     b += a;
     pos[0] = b;
     pos[1] = self->posY;
-    a = (sub_08054DF8() % 32) << 8;
+    a = (Random_Next() % 32) << 8;
     a += -0x1000;
     b = self->posZ;
     b += a;
     pos[2] = b;
-    sub_08007B04((u8 *) pos, 0x100);
+    Entity8A_Spawn((u8 *) pos, 0x100);
   }
 }
 
 void Entity3F_State5_Sub3(struct Entity *self)
 {
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), 0xB0);
+    Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), 0xB0);
   }
   else
   {
-    sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+    Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
 void Entity3F_State5(struct Entity *self, struct Entity3FData *data)
 {
-  gUnk_08250704[self->substate](self, (s16 *) data);
+  gEntity3FState5SubFuncs[self->substate](self, (s16 *) data);
 }
 
 void Entity3F_State0(struct Entity *None)
@@ -1466,7 +1466,7 @@ void Entity3F_State2_Sub27(struct Entity *self, struct Entity3FData *data)
     if (((s32) (temp_r0 << 0x10)) <= 0)
     {
       data->unk_00 = 6U;
-      self->direction = (s8) sub_08006784((s32) data->unk_04, (s32) self->direction);
+      self->direction = (s8) Direction_StepToward((s32) data->unk_04, (s32) self->direction);
     }
   }
 }
@@ -1487,28 +1487,28 @@ void Entity3F_State2_Sub29(struct Entity *self, struct Entity3FData *data)
   u8 *temp_r0;
   if (0x2000 & data->unk_02)
   {
-    temp_r0 = sub_0800F37C(data);
+    temp_r0 = Entity3F_GetParentData(data);
     if (temp_r0 != 0)
     {
       M2C_FIELD(temp_r0, u8 *, 6) = (u8) (M2C_FIELD(temp_r0, u8 *, 6) - 1);
     }
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
 void Entity3F_State2_Sub24(struct Entity *self, struct Entity3FData *data)
 {
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 4);
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
   data->unk_00 = 2;
   data->unk_0C = 0;
-  self->callback = sub_0800F470;
+  self->callback = Entity3F_DrawScaledX;
   self->substate = (u8) (self->substate + 1);
-  sub_08024B10(self, 0xE0);
+  Entity_PlaySoundIfOnScreen(self, 0xE0);
 }
 
 void Entity3F_State2_Sub25(struct Entity *self, struct Entity3FData *data)
@@ -1530,17 +1530,17 @@ void Entity3F_State2_Sub25(struct Entity *self, struct Entity3FData *data)
 void Entity3F_State2_Sub26(struct Entity *self, struct Entity3FData *data)
 {
   u8 *temp_r0;
-  temp_r0 = sub_0800F37C((void *) data);
+  temp_r0 = Entity3F_GetParentData((void *) data);
   if (temp_r0 != 0)
   {
     M2C_FIELD(temp_r0, u8 *, 6) = (u8) (M2C_FIELD(temp_r0, u8 *, 6) - 1);
   }
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
-extern void (*const gUnk_08250714_010F9C[])(u8 *arg0, u8 *arg1) __asm__("gUnk_08250714");
+extern void (*const gEntity3FStateFuncs_010F9C[])(u8 *arg0, u8 *arg1) __asm__("gEntity3FStateFuncs");
 
 void Entity3F_Update(struct Entity *self)
 {
@@ -1555,10 +1555,10 @@ void Entity3F_Update(struct Entity *self)
   u8 *p = ((u8 *) self) + 0x44;
   if (!(M2C_FIELD(p, u16 *, 2) & 0x8000))
   {
-    r = sub_08024218(self, !((M2C_FIELD(p, u16 *, 2) >> 3) & 1), &l);
+    r = Entity_CheckPlayerContact(self, !((M2C_FIELD(p, u16 *, 2) >> 3) & 1), &l);
     if (r)
     {
-      sub_0804779C(r, l, 2, 1);
+      Player_RequestKnockback(r, l, 2, 1);
       M2C_FIELD(p, u16 *, 2) |= 8;
     }
     else
@@ -1566,10 +1566,10 @@ void Entity3F_Update(struct Entity *self)
       M2C_FIELD(p, u16 *, 2) &= 0xFFF7;
     }
   }
-  gUnk_08250714_010F9C[((u8 *) self)[2]](self, p);
+  gEntity3FStateFuncs_010F9C[((u8 *) self)[2]](self, p);
   if (((u8 *) self)[0])
   {
-    if (sub_080244D4(self, (u16) (M2C_FIELD(p, u16 *, 2) & 2)))
+    if (Entity_IsOutsideHomeRange(self, (u16) (M2C_FIELD(p, u16 *, 2) & 2)))
     {
       M2C_FIELD(p, u16 *, 2) |= 2;
     }
@@ -1588,33 +1588,33 @@ void *Entity3F_Spawn(struct Entity *self)
 {
   s32 temp_r0;
   u8 *temp_r0_2;
-  if (sub_08025064(0x3F) == 0)
+  if (Enemy_IsWorld10OrUndefeated(0x3F) == 0)
   {
     return 0;
   }
-  temp_r0 = sub_08024648(0x3F, self);
+  temp_r0 = Entity_CreateEnemy(0x3F, self);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A80;
-  M2C_FIELD(temp_r0, void (**)(), 0x40) = sub_08024D80;
-  sub_080410D0((void *) temp_r0, 0x10, 0x10);
-  sub_080346B0(M2C_FIELD(temp_r0, void **, 0x34));
-  sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 4);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawSprite;
+  M2C_FIELD(temp_r0, void (**)(), 0x40) = Entity_OnHitNone;
+  Entity_SetHitboxSize((void *) temp_r0, 0x10, 0x10);
+  Sprite_SetShadowSize3(M2C_FIELD(temp_r0, void **, 0x34));
+  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 4);
   M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
   M2C_FIELD(temp_r0, s32 *, 0x4C) = temp_r0;
   M2C_FIELD(temp_r0, s8 *, 2) = 1;
   M2C_FIELD(temp_r0, s8 *, 3) = 1;
-  sub_08024D20((void *) temp_r0, 0x30U, 0x10U, 0x20U, 0x20);
-  temp_r0_2 = sub_0804E2B4(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
+  Entity6F_SpawnOffscreenArrow((void *) temp_r0, 0x30U, 0x10U, 0x20U, 0x20);
+  temp_r0_2 = EnemyStats_GetEntry(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
   M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 2) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
   M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 0) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0x16);
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164((void *) temp_r0, 0x78);
+    Entity_ScaleStatsPercent((void *) temp_r0, 0x78);
   }
   sub_08024FF0((void *) temp_r0, 0);
-  sub_08024034();
+  BossTimer_Reset();
   return (void *) temp_r0;
 }

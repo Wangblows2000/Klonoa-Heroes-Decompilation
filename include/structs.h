@@ -719,7 +719,7 @@ struct EntityB5Data {
     /* 0x08 */ void *unk_08;
 };
 
-struct G_02031440 {
+struct GlobalVars {
     /* 0x00 */ u8 pad_00[0x174];
     /* 0x174 */ s16 unk_174;
     /* 0x176 */ s16 unk_176;
@@ -727,7 +727,7 @@ struct G_02031440 {
     /* 0x17A */ s16 unk_17A;
 };
 
-struct G_020316C0 {
+struct SharedWork {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ u8 unk_04;
@@ -754,7 +754,7 @@ struct G_020316C0 {
     /* 0x48 */ s32 unk_48;
 };
 
-struct G_03003070 {
+struct BossState {
     /* 0x00 */ u8 pad_00[0x1];
     /* 0x01 */ s8 unk_01;
     /* 0x02 */ u8 unk_02;
@@ -764,7 +764,7 @@ struct G_03003070 {
     /* 0x0C */ u32 unk_0C;
 };
 
-struct G_03003090 {
+struct DebugCharacterStats {
     /* 0x00 */ u8 pad_00[0xA];
     /* 0x0A */ s8 unk_0A;
     /* 0x0B */ u8 pad_0B[0xB];
@@ -773,7 +773,7 @@ struct G_03003090 {
     /* 0x22 */ s8 unk_22;
 };
 
-struct G_030030C0 {
+struct DebugAttackParams {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
@@ -788,7 +788,7 @@ struct G_030030C0 {
     /* 0x2C */ s32 unk_2C;
 };
 
-struct G_03003670 {
+struct GameState {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk_01;
     /* 0x02 */ s8 unk_02;
@@ -875,7 +875,7 @@ struct G_03003670 {
     /* 0x1A3 */ u8 unk_1A3;
 };
 
-struct G_0300367C {
+struct MapLayers {
     /* 0x00 */ u8 pad_00[0x8];
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ u8 pad_0C[0x4];
@@ -887,7 +887,7 @@ struct G_0300367C {
     /* 0xBC */ void *unk_BC;
 };
 
-struct G_03005F60 {
+struct Input {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ s8 unk_01;
     /* 0x02 */ s8 unk_02;
@@ -916,7 +916,7 @@ struct G_03005F60 {
     /* 0x64 */ s16 unk_64;
 };
 
-struct G_030069D0 {
+struct Menu {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s16 unk_08;
@@ -940,7 +940,7 @@ struct G_030069D0 {
     /* 0x43E */ s16 unk_43E;
 };
 
-struct G_03006E10 {
+struct Shop {
     /* 0x00 */ u8 pad_00[0x184];
     /* 0x184 */ s32 unk_184;
     /* 0x188 */ u8 pad_188[0x4];

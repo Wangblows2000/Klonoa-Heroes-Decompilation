@@ -67,17 +67,19 @@ def bar(p):
     n = int(p / 5)
     return '`%s%s` %.2f%%' % ('\u2588' * n, '\u2591' * (20 - n), int(p * 100) / 100)
 
+GROUPS = {'entity': 'Enemies, bosses and spawned entities', 'object': 'Objects and effects', 'effect': 'Objects and effects', 'player': 'Player characters',
+          'menu': 'Menus', 'worldmap': 'Story, cutscenes and world map', 'story': 'Story, cutscenes and world map', 'cutscene': 'Story, cutscenes and world map'}
+
 def module(r):
     f = r['file']
     if r['kind'] == 'library': return 'C runtime (libgcc, libc)'
     if f.startswith('src/lib/') or r['kind'] == 'handwritten-asm': return 'SDK (sound, EEPROM, BIOS, startup)'
-    if f.startswith('src/entity/'): return 'Entities'
-    return 'Engine'
+    return GROUPS.get(f.split('/')[1] if '/' in f else '', 'Engine and game flow')
 
 def readme(path, rows, identical, data_ok):
     """Rewrite the dashboard block between the markers."""
     import datetime
-    order = ['Entities', 'Engine', 'SDK (sound, EEPROM, BIOS, startup)', 'C runtime (libgcc, libc)']
+    order = ['Enemies, bosses and spawned entities', 'Objects and effects', 'Player characters', 'Menus', 'Story, cutscenes and world map', 'Engine and game flow', 'SDK (sound, EEPROM, BIOS, startup)', 'C runtime (libgcc, libc)']
     out = ['_Verified progress, updated %s. Regenerate with `make report`._' % datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%SZ'), '',
            '| Module | Matched code | Bytes | Functions | Remaining |', '| ------ | ------------ | ----- | --------- | --------- |']
     def line(name, rs):

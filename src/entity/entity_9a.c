@@ -2,5 +2,5 @@
 
 s32 Entity9A_Spawn(struct Entity *self)
 {
-  return (s32) sub_080119D8(self, 0x9A);
+  return (s32) Entity3E_SpawnVariant(self, 0x9A);
 }

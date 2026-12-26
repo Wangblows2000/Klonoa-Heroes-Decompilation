@@ -1,32 +1,32 @@
 #include "global.h"
 
-void sub_0801C6BC(void *arg0)
+void Entity7B_DrawRing(void *arg0)
 {
   s32 v[3];
   s32 i;
   s16 *t;
   v[1] = M2C_FIELD(arg0, s32 *, 8);
-  for (i = 0, t = (s16 *) gUnk_0806A82C; i < 256; i += 8)
+  for (i = 0, t = (s16 *) gSineTable; i < 256; i += 8)
   {
     v[0] = M2C_FIELD(arg0, s32 *, 4) + (((t[(i + 64) & 0xFF] >> 4) * M2C_FIELD(arg0, s32 *, 76)) / 256);
     v[2] = M2C_FIELD(arg0, s32 *, 12) + (((t[i & 0xFF] >> 4) * M2C_FIELD(arg0, s32 *, 76)) / 384);
-    sub_080350BC(M2C_FIELD(arg0, void **, 0x34), v, 0);
+    Sprite_Draw(M2C_FIELD(arg0, void **, 0x34), v, 0);
   }
 
 }
 
-void *sub_0801C728(s32 *arg0, s32 arg1)
+void *Entity7B_Spawn(s32 *arg0, s32 arg1)
 {
-  u8 *p = (u8 *) sub_08024648(0x7B, 0);
+  u8 *p = (u8 *) Entity_CreateEnemy(0x7B, 0);
   if (p == 0)
   {
     return 0;
   }
-  M2C_FIELD(p, void (**)(void *), 0x3C) = sub_0801C6BC;
-  sub_08034CB0(M2C_FIELD(p, s32 *, 0x34), 0x6D);
-  sub_080346BC(M2C_FIELD(p, u8 **, 0x34));
-  sub_080347BC(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 2);
-  sub_080410D0(p, 4, 4);
+  M2C_FIELD(p, void (**)(void *), 0x3C) = Entity7B_DrawRing;
+  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  Sprite_ClearShadow(M2C_FIELD(p, u8 **, 0x34));
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 2);
+  Entity_SetHitboxSize(p, 4, 4);
   M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
   M2C_FIELD(p, s32 *, 0x30) |= 0x20000;
   M2C_FIELD(p, s32 *, 0x30) |= 0x80000000;
@@ -38,9 +38,9 @@ void *sub_0801C728(s32 *arg0, s32 arg1)
   M2C_FIELD(p, s32 *, 0x4C) = 0;
   M2C_FIELD(p, s32 *, 0x50) = arg1 / 0x10;
   M2C_FIELD(p, s8 *, 0x2) = 1;
-  if (sub_08025044() != 0)
+  if (IsWorld10() != 0)
   {
-    sub_08024164(p, 0x96);
+    Entity_ScaleStatsPercent(p, 0x96);
   }
   return p;
 }
@@ -66,7 +66,7 @@ void Entity7B_Update(struct Entity *self)
     if (self->state != 0)
     {
       temp_r6 = ENTITY_DATA(self, Entity7BData)->unk_08 >> 8;
-      temp_r0 = sub_08006590(self, temp_r6 + 8);
+      temp_r0 = Entity_FindTargetablePlayerInRadius(self, temp_r6 + 8);
       if (temp_r0 != 0)
       {
         temp_r2_2 = ((s32) (M2C_FIELD(temp_r0, s32 *, 4) - self->posX)) >> 8;
@@ -82,9 +82,9 @@ void Entity7B_Update(struct Entity *self)
           self->posX = (s32) M2C_FIELD(temp_r0, s32 *, 4);
           self->posY = (s32) M2C_FIELD(temp_r0, s32 *, 8);
           self->posZ = (s32) M2C_FIELD(temp_r0, s32 *, 0xC);
-          if (sub_0804E0D0(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0) != 0)
+          if (Battle_AttackNearest(self, (s32) M2C_FIELD(self, s8 *, 0x2D), 1, 0) != 0)
           {
-            sub_0804779C(temp_r0, sub_08053200(((u8 *) self) + 0x10, temp_r0 + 4, (u8 *) sp0), 2, 1);
+            Player_RequestKnockback(temp_r0, Vec3_GetDirection8(((u8 *) self) + 0x10, temp_r0 + 4, (u8 *) sp0), 2, 1);
             self->state = 0U;
           }
           self->posX = (s32) self->velX;
@@ -98,8 +98,8 @@ void Entity7B_Update(struct Entity *self)
   ENTITY_DATA(self, Entity7BData)->unk_00 = temp_r0_4;
   if (temp_r0_4 > 0x34)
   {
-    sub_080526B4((s32) self->stats);
-    sub_080344B0((u32) self->sprite);
-    sub_08052FE0((s32) self);
+    StatsPool_Free((s32) self->stats);
+    Sprite_Free((u32) self->sprite);
+    Entity_Clear((s32) self);
   }
 }

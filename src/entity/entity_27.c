@@ -1,11 +1,11 @@
 #include "global.h"
 
-void sub_0800E900(struct Entity *self, s32 *arg1, s32 arg2)
+void Entity_PredictPlayerPosClamped(struct Entity *self, s32 *arg1, s32 arg2)
 {
   s32 dx;
   s32 dz;
   u16 d;
-  u8 *p = sub_08006590(self, 0xB504);
+  u8 *p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (p != 0)
   {
     arg1[0] = M2C_FIELD(p, s32 *, 4) + (M2C_FIELD(p, s32 *, 0x10) * 0x50);
@@ -29,7 +29,7 @@ void sub_0800E900(struct Entity *self, s32 *arg1, s32 arg2)
   }
 }
 
-void sub_0800E9B4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
+void Entity27_OnHit(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u8 *q = arg1 + 0x44;
   u8 *t = M2C_FIELD(arg1, u8 **, 0x38);
@@ -39,7 +39,7 @@ void sub_0800E9B4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     return;
   }
-  n = sub_08024E94(arg1);
+  n = Entity_GetHomeRange(arg1);
   big = 1;
   if (n <= 8)
   {
@@ -64,7 +64,7 @@ void sub_0800E9B4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
         if (big)
         {
           M2C_FIELD(q, s16 *, 6) = 8;
-          sub_08024D98((s32) arg1, arg2, 2, 1);
+          Entity_SetKnockbackScaled((s32) arg1, arg2, 2, 1);
           m4aSongNumStart(0xAB);
         }
       }
@@ -75,7 +75,7 @@ void sub_0800E9B4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
           if (M2C_FIELD(q, u16 *, 2) & 0x200)
           {
             M2C_FIELD(q, s16 *, 6) = 0x10;
-            sub_08024D98((s32) arg1, arg2, 2, 1);
+            Entity_SetKnockbackScaled((s32) arg1, arg2, 2, 1);
           }
           else
           {
@@ -92,29 +92,29 @@ void sub_0800E9B4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
     if (big)
     {
       M2C_FIELD(q, s16 *, 6) = 0x10;
-      sub_08024D98((s32) arg1, arg2, 2, 1);
+      Entity_SetKnockbackScaled((s32) arg1, arg2, 2, 1);
     }
   }
 }
 
-void *sub_0800EA94(s32 arg0, s32 arg1)
+void *Entity27_SpawnVariant(s32 arg0, s32 arg1)
 {
-  arg0 = sub_08024648(arg1, arg0);
+  arg0 = Entity_CreateEnemy(arg1, arg0);
   if (arg0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(arg0, void (**)(void *), 0x3C) = sub_08024A24;
-  M2C_FIELD(arg0, void (**)(s32, s32, s32, s32, s32), 0x40) = sub_0800E9B4;
-  sub_080410D0((void *) arg0, 0x18, 0x20);
-  sub_08034C28(M2C_FIELD(arg0, void **, 0x34), 0x27, 4);
-  sub_080346A0(M2C_FIELD(arg0, void **, 0x34), 4);
-  sub_080347BC((s32) M2C_FIELD(arg0, void **, 0x34), (s32) ((s8) M2C_FIELD(arg0, u8 *, 0x2F)), 4);
+  M2C_FIELD(arg0, void (**)(void *), 0x3C) = Entity_DrawWithHpBarHigh;
+  M2C_FIELD(arg0, void (**)(s32, s32, s32, s32, s32), 0x40) = Entity27_OnHit;
+  Entity_SetHitboxSize((void *) arg0, 0x18, 0x20);
+  Sprite_InitEnemyAnim(M2C_FIELD(arg0, void **, 0x34), 0x27, 4);
+  Sprite_SetShadow(M2C_FIELD(arg0, void **, 0x34), 4);
+  Sprite_SetAnim((s32) M2C_FIELD(arg0, void **, 0x34), (s32) ((s8) M2C_FIELD(arg0, u8 *, 0x2F)), 4);
   M2C_FIELD(arg0, u8 *, 2) = 1;
   return (void *) arg0;
 }
 
 s32 Entity27_Spawn(struct Entity *self)
 {
-  return (s32) sub_0800EA94(self, 0x27);
+  return (s32) Entity27_SpawnVariant(self, 0x27);
 }

@@ -1,6 +1,6 @@
 #include "global.h"
 
-void sub_08008764(u8 *arg0)
+void Entity46_BlockHomeTile(u8 *arg0)
 {
   u8 *temp_r0;
   u8 *temp_r1;
@@ -10,12 +10,12 @@ void sub_08008764(u8 *arg0)
     temp_r1 = M2C_FIELD(temp_r0, void **, 0x20);
     if (temp_r1 != 0)
     {
-      sub_08006844((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 1U);
+      CollisionMap_SetTile((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 1U);
     }
   }
 }
 
-void sub_08008784(struct Entity *self)
+void Entity46_ClearHomeTile(struct Entity *self)
 {
   struct Stats *temp_r0;
   u8 *temp_r1;
@@ -25,12 +25,12 @@ void sub_08008784(struct Entity *self)
     temp_r1 = temp_r0->unk_20;
     if (temp_r1 != 0)
     {
-      sub_08006844((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 0U);
+      CollisionMap_SetTile((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 0U);
     }
   }
 }
 
-void sub_080087A4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
+void Entity46_OnHit(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u8 *p;
   if (arg4 == 3)
@@ -49,7 +49,7 @@ void sub_080087A4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
   }
 }
 
-void sub_08008804(u8 *arg0, u8 *arg1)
+void Entity46_MeasureSightLength(u8 *arg0, u8 *arg1)
 {
   s32 dx;
   s32 dz;
@@ -83,7 +83,7 @@ void sub_08008804(u8 *arg0, u8 *arg1)
 
   x = M2C_FIELD(arg0, s32 *, 4) >> 8;
   z = M2C_FIELD(arg0, s32 *, 12) >> 8;
-  while (sub_080067F0(x, z) <= 5)
+  while (CollisionMap_GetWallTile(x, z) <= 5)
   {
     x += dx;
     z += dz;
@@ -103,7 +103,7 @@ void sub_08008804(u8 *arg0, u8 *arg1)
   }
 }
 
-void sub_08008888(struct Entity *self, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 **a5, s32 a6)
+void Entity46_GetSightBounds(struct Entity *self, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 **a5, s32 a6)
 {
   switch (self->direction)
   {
@@ -145,7 +145,7 @@ void sub_08008888(struct Entity *self, s32 *a1, s32 *a2, s32 *a3, s32 *a4, s32 *
 
 }
 
-void *sub_0800891C(struct Entity *a, s32 b)
+void *Entity46_FindOtherInSight(struct Entity *a, s32 b)
 {
   s32 v0;
   s32 v1;
@@ -156,7 +156,7 @@ void *sub_0800891C(struct Entity *a, s32 b)
   s32 v6;
   u8 *t;
   u8 *r;
-  sub_08008888(a, &v0, &v1, &v2, &v3, &v4, b);
+  Entity46_GetSightBounds(a, &v0, &v1, &v2, &v3, &v4, b);
   r = 0;
   v6 = 0;
   v5 = 0x20B504;
@@ -164,7 +164,7 @@ void *sub_0800891C(struct Entity *a, s32 b)
   {
     do
     {
-      t = sub_08050E04(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      t = Collision_NextByType(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
       if (t)
       {
         s32 x = M2C_FIELD(t, s32 *, 4) >> 8;
@@ -185,7 +185,7 @@ void *sub_0800891C(struct Entity *a, s32 b)
   {
     do
     {
-      t = sub_08050E04(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      t = Collision_NextByType(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
       if (t)
       {
         s32 x = M2C_FIELD(t, s32 *, 12) >> 8;
@@ -205,7 +205,7 @@ void *sub_0800891C(struct Entity *a, s32 b)
   return r;
 }
 
-void *sub_08008A00(u8 *a, s32 b)
+void *Entity46_FindPlayerInSight(u8 *a, s32 b)
 {
   s32 v0;
   s32 v1;
@@ -218,11 +218,11 @@ void *sub_08008A00(u8 *a, s32 b)
   s32 x;
   s32 y;
   s32 k;
-  sub_08008888(a, &v0, &v1, &v2, &v3, &v4, b);
+  Entity46_GetSightBounds(a, &v0, &v1, &v2, &v3, &v4, b);
   r = 0;
   if ((M2C_FIELD(a, s8 *, 0x2F) == 0) || (M2C_FIELD(a, s8 *, 0x2F) == 4))
   {
-    g = (u8 *) (&gUnk_03003670);
+    g = (u8 *) (&gGameState);
     t = M2C_FIELD(g, u8 **, 0x134);
     x = M2C_FIELD(t, s32 *, 4);
     if (x > 0)
@@ -245,7 +245,7 @@ void *sub_08008A00(u8 *a, s32 b)
   }
   else
   {
-    g = (u8 *) (&gUnk_03003670);
+    g = (u8 *) (&gGameState);
     t = M2C_FIELD(g, u8 **, 0x134);
     y = M2C_FIELD(t, s32 *, 4);
     if (y > 0)
@@ -269,18 +269,18 @@ void *sub_08008A00(u8 *a, s32 b)
   return r;
 }
 
-s32 sub_08008AA4(struct Entity *self, u8 *arg1)
+s32 Entity46_FindVisiblePlayer(struct Entity *self, u8 *arg1)
 {
   s32 d;
   if (M2C_FIELD(arg1, s32 *, 8) == (-1))
   {
-    M2C_FIELD(arg1, void **, 8) = sub_0800891C(self, M2C_FIELD(arg1, s32 *, 4));
+    M2C_FIELD(arg1, void **, 8) = Entity46_FindOtherInSight(self, M2C_FIELD(arg1, s32 *, 4));
   }
   if (M2C_FIELD(arg1, u16 **, 8) != 0)
   {
     if ((*M2C_FIELD(arg1, u16 **, 8)) != 0x4603)
     {
-      M2C_FIELD(arg1, void **, 8) = sub_0800891C(self, M2C_FIELD(arg1, s32 *, 4));
+      M2C_FIELD(arg1, void **, 8) = Entity46_FindOtherInSight(self, M2C_FIELD(arg1, s32 *, 4));
     }
     if (M2C_FIELD(arg1, u8 **, 8) != 0)
     {
@@ -306,33 +306,33 @@ s32 sub_08008AA4(struct Entity *self, u8 *arg1)
 
       }
 
-      return ((s32 (*)(void *, s32)) sub_08008A00)(self, d);
+      return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, d);
     }
   }
-  return ((s32 (*)(void *, s32)) sub_08008A00)(self, M2C_FIELD(arg1, s32 *, 4));
+  return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, M2C_FIELD(arg1, s32 *, 4));
 }
 
 void *Entity46_Spawn(struct Entity *self)
 {
   s32 temp_r0;
   u8 *temp_r4;
-  temp_r0 = sub_08024648(0x46, self);
+  temp_r0 = Entity_CreateEnemy(0x46, self);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = sub_08024A98;
-  M2C_FIELD(temp_r0, void (**)(void *, s32, s32, s32, s32), 0x40) = sub_080087A4;
-  sub_080410D0((void *) temp_r0, 0x18, 0x10);
-  sub_080346B0(M2C_FIELD(temp_r0, void **, 0x34));
-  sub_080347BC((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 0);
+  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawSprite2;
+  M2C_FIELD(temp_r0, void (**)(void *, s32, s32, s32, s32), 0x40) = Entity46_OnHit;
+  Entity_SetHitboxSize((void *) temp_r0, 0x18, 0x10);
+  Sprite_SetShadowSize3(M2C_FIELD(temp_r0, void **, 0x34));
+  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 0);
   M2C_FIELD(temp_r0, s8 *, 0x2F) = (s8) (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), void **, 0x20), s32 *, 8) & 6);
   temp_r4 = (temp_r0 + 0x2F) + 0x15;
-  sub_08008804((void *) temp_r0, temp_r4);
+  Entity46_MeasureSightLength((void *) temp_r0, temp_r4);
   M2C_FIELD(temp_r4, s32 *, 8) = -1;
   M2C_FIELD(temp_r0, s8 *, 2) = 1;
-  sub_0802463C();
-  sub_08008764((void *) temp_r0);
+  PlayerMask_Clear();
+  Entity46_BlockHomeTile((void *) temp_r0);
   return (void *) temp_r0;
 }
 
@@ -348,7 +348,7 @@ void Entity46_State1(struct Entity *self)
   self->posY = (s32) (M2C_FIELD(temp_r1, s8 *, 3) << 8);
   self->posZ = (s32) (M2C_FIELD(temp_r1, s16 *, 6) << 8);
   self->direction = (u8) (M2C_FIELD(temp_r1, s32 *, 8) & 6);
-  sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
+  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
   self->state = 2;
 }
 
@@ -356,18 +356,18 @@ void Entity46_State2(struct Entity *self, struct Entity46Data *data)
 {
   if (0x40 & data->unk_02)
   {
-    sub_080347BC((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
     self->state = 3;
   }
 }
 
 void Entity46_State3(struct Entity *self, struct Entity46Data *data)
 {
-  sub_0803F43C(M2C_FIELD(data, void **, 0xC));
-  if (sub_08034824(self->sprite) != 0)
+  Player_RequestHold(M2C_FIELD(data, void **, 0xC));
+  if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    sub_080347BC((s32) self->sprite, (s32) self->direction, 2);
-    sub_08027B50((s32) self->direction, ((u8 *) self) + 0x10, 3, 1);
+    Sprite_SetAnim((s32) self->sprite, (s32) self->direction, 2);
+    Vec3_FromDirection((s32) self->direction, ((u8 *) self) + 0x10, 3, 1);
     self->flags = (s32) (self->flags | 0x80000000);
     self->state = 4;
     m4aSongNumStart(0xC5);
@@ -379,30 +379,30 @@ void Entity46_State4(struct Entity *self, struct Entity46Data *data)
   self->posX = (s32) (self->posX + self->velX);
   self->posY = (s32) (self->posY + self->velY);
   self->posZ = (s32) (self->posZ + self->velZ);
-  if (data->unk_0C == sub_08006590(self, 0x18))
+  if (data->unk_0C == Entity_FindTargetablePlayerInRadius(self, 0x18))
   {
     m4aSongNumStart(0xC4);
-    sub_08050294();
-    sub_08024608(sub_080245B4(data->unk_0C), 0, 0);
+    Game_GotoStageMode();
+    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
     data->unk_02 = (u16) (0xFFBF & data->unk_02);
     self->state = 1;
     return;
   }
-  sub_0803F43C((void *) data->unk_0C);
+  Player_RequestHold((void *) data->unk_0C);
 }
 
 void Entity46_State5(struct Entity *self, struct Entity46Data *data)
 {
   if (0x40 & data->unk_02)
   {
-    sub_08024608(sub_080245B4(data->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
   }
-  sub_08008784(self);
-  sub_0804E360((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
-  sub_08025158((s32) self->type);
-  sub_080526B4((s32) self->stats);
-  sub_080344B0((u32) self->sprite);
-  sub_08052FE0((s32) self);
+  Entity46_ClearHomeTile(self);
+  Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+  KillCount_AddEnemy((s32) self->type);
+  StatsPool_Free((s32) self->stats);
+  Sprite_Free((u32) self->sprite);
+  Entity_Clear((s32) self);
 }
 
 void Entity46_Update(struct Entity *self)
@@ -415,28 +415,28 @@ void Entity46_Update(struct Entity *self)
   temp_r8 = self->stats;
   if (!(0x40 & temp_r5->unk_02))
   {
-    temp_r0 = sub_08008AA4(self, temp_r5);
+    temp_r0 = Entity46_FindVisiblePlayer(self, temp_r5);
     if (temp_r0 != 0)
     {
-      temp_r0_2 = sub_080245B4(temp_r0);
-      if (sub_080245E8(temp_r0_2, 0) == 0)
+      temp_r0_2 = GetPlayerIndex(temp_r0);
+      if (PlayerMask_Test(temp_r0_2, 0) == 0)
       {
-        sub_08024608(temp_r0_2, 0, 1);
+        PlayerMask_Set(temp_r0_2, 0, 1);
         temp_r5->unk_02 = (u16) (0x40 | temp_r5->unk_02);
         temp_r5->unk_0C = temp_r0;
-        sub_0803F420();
+        Player_DisableUpdate();
       }
     }
   }
-  gUnk_08250284[self->state](self, temp_r5);
+  gEntity46StateFuncs[self->state](self, temp_r5);
   if (self->active != 0)
   {
     temp_r8->unk_00 = 0x14;
     temp_r8->unk_2C = 0;
     if ((!(0x8000 & temp_r5->unk_02)) && (self->flags & 0x80000))
     {
-      sub_08008784(self);
-      sub_080009A0(self);
+      Entity46_ClearHomeTile(self);
+      Entity97_SpawnOrRemove(self);
       temp_r5->unk_02 = (u16) (0x8000 | temp_r5->unk_02);
     }
   }
