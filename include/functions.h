@@ -1589,7 +1589,7 @@ void Motion2D_Stop(struct FileData *arg0);
 void Motion1D_Integrate(struct Motion1D *arg0);
 void Motion1D_Update(struct Motion1D *arg0);
 void Motion1D_Stop(struct Motion1D *arg0);
-struct FileData *sub_0802D3C0(void);
+struct FileData *CutsceneVignette_GetFile(void);
 struct FileData *StoryArchive_GetFile(struct FileData *arg0, u32 arg1);
 s32 Archive_GetCount(struct FileData *arg0);
 void Story_LoadWindowGraphic(u16 arg0, u8 arg1);

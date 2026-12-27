@@ -405,7 +405,7 @@ void Motion1D_Stop(struct Motion1D *arg0)
   arg0->easeAxes = 0;
 }
 
-struct FileData *sub_0802D3C0(void)
+struct FileData *CutsceneVignette_GetFile(void)
 {
   return TpArchive_GetFile(GameplayPack_GetFile(0x18), 0x17);
 }

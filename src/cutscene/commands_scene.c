@@ -459,7 +459,7 @@ s32 CutsceneCmd_ShowPicture(struct CutsceneContext *arg0, struct CutsceneScene *
   gCutsceneCmdS16 = arg0->script;
   if (((s16) gCutsceneCmdS16->param1) == 2)
   {
-    temp_r0 = sub_0802D3C0();
+    temp_r0 = CutsceneVignette_GetFile();
     if (temp_r0 != 0)
     {
       ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(temp_r0, 0x8280, 1);
