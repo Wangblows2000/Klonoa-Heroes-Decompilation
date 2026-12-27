@@ -6,53 +6,59 @@ void Entity7D_State0(struct Entity *None)
 
 extern u8 gSharedWork_002854[] __asm__("gSharedWork");
 
-void Entity7D_State1(u8 *arg0, u8 *arg1)
+void Entity7D_State1(struct Entity *arg0, struct Entity7DData *arg1)
 {
-  u8 *q = M2C_FIELD(arg1, u8 **, 0) + 0x44;
-  Entity7C_FollowPart(arg0, M2C_FIELD(arg1, u8 **, 0), 0x600);
-  arg1[14] = (ArcTan2(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 4) - M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(q, s16 *, 0xC)) >> 8) - 0x40;
+  struct Entity7DData *q = ENTITY_DATA(arg1->unk_00, Entity7DData);
+  Entity7C_FollowPart(arg0, arg1->unk_00, 0x600);
+  arg1->unk_0E = (ArcTan2(arg1->unk_00->posX - arg0->posX, q->unk_0C) >> 8) - 0x40;
   Entity7C_SetDirectionFromVelocity(arg0);
-  if (arg0[1] == 125) {
-    if (gSharedWork_002854[7] & 1) arg0[2]++;
-  } else if (arg0[1] == 126) {
-    if (gSharedWork_002854[7] & 2) arg0[2]++;
+  if (arg0->type == 125)
+  {
+    if (((u8) ((struct Entity7DWork *) gSharedWork)->unk_07) & 1)
+      arg0->state++;
+  }
+  else
+    if (arg0->type == 126)
+  {
+    if (((u8) ((struct Entity7DWork *) gSharedWork)->unk_07) & 2)
+      arg0->state++;
   }
 }
 
 void Entity7D_State2(struct Entity *a, struct Entity7DData *b)
 {
   s32 n;
-  u8 *p = b->unk_00;
-  M2C_FIELD(b->unk_04, u8 **, 0x44) = p;
-  M2C_FIELD(p, u8 **, 0x48) = b->unk_04;
+  struct Entity *p = b->unk_00;
+  ENTITY_DATA(b->unk_04, Entity7DData)->unk_00 = p;
+  ENTITY_DATA(p, Entity7DData)->unk_04 = b->unk_04;
   n = Entity_GetAngleToPlayer(a);
-  if (((u8 *) a)[1] == 125)
+  if (a->type == 125)
   {
-    a->velX = (gSineTable[(n + 0x80) & 0xFF] >> 4) * 2;
-    a->velZ = (gSineTable[(n + 0x40) & 0xFF] >> 4) * 2;
+    a->velX = (gSineTable[n + 0x80 & 0xFF] >> 4) * 2;
+    a->velZ = (gSineTable[n + 0x40 & 0xFF] >> 4) * 2;
   }
   else
   {
     a->velX = (gSineTable[n & 0xFF] >> 4) * 2;
-    a->velZ = (gSineTable[(n - 0x40) & 0xFF] >> 4) * 2;
+    a->velZ = (gSineTable[n - 0x40 & 0xFF] >> 4) * 2;
   }
-  a->accelX = (-a->velX) / 50;
-  a->accelZ = (-a->velZ) / 50;
+  a->accelX = -a->velX / 50;
+  a->accelZ = -a->velZ / 50;
   a->velY = (0x800 - a->posY) / 60;
   b->unk_08 = 60;
-  if (((u8 *) a)[1] == 125)
+  if (a->type == 125)
   {
-    Sprite_SetAnim((s32) a->sprite, a->direction, 0);
+    Sprite_SetAnim(a->sprite, a->direction, 0);
   }
   else
   {
-    Sprite_SetAnim((s32) a->sprite, a->direction, 3);
+    Sprite_SetAnim(a->sprite, a->direction, 3);
   }
   Sprite_SetShadow(a->sprite, 2);
   Sprite_SetPriorityOffset(a->sprite, 0);
-  ((u8 *) b)[14] = 0;
-  b->unk_0A |= 0x100;
-  ((u8 *) a)[2]++;
+  b->unk_0E = 0;
+  M2C_FIELD(b, u16 *, 0xA) |= 0x100;
+  a->state++;
   m4aSongNumStart(213);
 }
 
@@ -66,23 +72,23 @@ void Entity7D_State3(struct Entity *a, struct Entity7DData *b)
     b->unk_08--;
     a->velX += a->accelX;
     a->velZ += a->accelZ;
-    ((u8 *) b)[15] = Entity_GetAngleToPlayer(a);
-    k = gSineTable[(((u8 *) b)[15] + 0x40) & 0xFF] >> 4;
+    b->unk_0F = Entity_GetAngleToPlayer(a);
+    k = gSineTable[b->unk_0F + 0x40 & 0xFF] >> 4;
     a->velX += k / 30;
-    k = gSineTable[((u8 *) b)[15]] >> 4;
+    k = gSineTable[b->unk_0F] >> 4;
     a->velZ += k / 30;
-    VecXZ_ClampLength(((u8 *) a) + 16, 0x200);
+    VecXZ_ClampLength(&a->velX, 0x200);
     a->posY += a->velY;
   }
   else
   {
     if (b->unk_08 == 0)
     {
-      if (VecXZ_ClampLength(((u8 *) a) + 16, 0x200) <= 0x1FF)
+      if (VecXZ_ClampLength(&a->velX, 0x200) <= 0x1FF)
       {
-        k = gSineTable[(((u8 *) b)[15] + 0x40) & 0xFF] >> 4;
+        k = gSineTable[b->unk_0F + 0x40 & 0xFF] >> 4;
         a->velX += k / 30;
-        k = gSineTable[((u8 *) b)[15]] >> 4;
+        k = gSineTable[b->unk_0F] >> 4;
         a->velZ += k / 30;
       }
       else
@@ -91,11 +97,11 @@ void Entity7D_State3(struct Entity *a, struct Entity7DData *b)
       }
     }
   }
-  v[0] = 0;
-  v[1] = 0;
-  v[2] = 0;
-  d = Vec3_GetDirection8(v, ((u8 *) a) + 16, v);
-  if (MapCollision_TestDir(((u8 *) a) + 4, d) == 0)
+  M2C_FIELD((struct Entity *) v, s32 *, 0) = 0;
+  ((struct Entity *) v)->posX = 0;
+  ((struct Entity *) v)->posY = 0;
+  d = Vec3_GetDirection8(v, &a->velX, v);
+  if (MapCollision_TestDir(&a->posX, d) == 0)
   {
     a->posX += a->velX;
     a->posZ += a->velZ;
@@ -105,9 +111,9 @@ void Entity7D_State3(struct Entity *a, struct Entity7DData *b)
     b->unk_08 = 360;
     a->velX = -a->velX;
     a->velZ = -a->velZ;
-    VecXZ_ClampLength(((u8 *) a) + 16, 0x80);
+    VecXZ_ClampLength(&a->velX, 0x80);
     a->velY = 0x200;
-    ((u8 *) a)[2]++;
+    a->state++;
   }
 }
 
@@ -121,13 +127,13 @@ void Entity7D_State4(struct Entity *self, struct Entity7DData *data)
   s32 var_r0;
   s32 temp_r0_3;
   temp_r3 = self->posY;
-  if ((temp_r3 != 0) || (self->velY != 0))
+  if (temp_r3 != 0 || self->velY != 0)
   {
-    self->posX = (s32) (self->posX + self->velX);
+    self->posX = self->posX + self->velX;
     temp_r2 = self->velY;
     temp_r3_2 = temp_r3 + temp_r2;
     self->posY = temp_r3_2;
-    self->posZ = (s32) (self->posZ + self->velZ);
+    self->posZ = self->posZ + self->velZ;
     temp_r0 = temp_r2 - 0x20;
     self->velY = temp_r0;
     if (temp_r3_2 < 0)
@@ -148,107 +154,104 @@ void Entity7D_State4(struct Entity *self, struct Entity7DData *data)
   }
   temp_r0_3 = ((u16) data->unk_08) - 1;
   data->unk_08 = temp_r0_3;
-  if (((s32) (temp_r0_3 << 0x10)) <= 0)
+  if (temp_r0_3 << 0x10 <= 0)
   {
-    self->state = (u8) (self->state + 1);
+    self->state += 1;
   }
 }
 
 void Entity7D_State5(struct Entity *self)
 {
-  u8 *priv0;
+  struct Entity7DData *priv0;
   s32 temp_r1;
   s32 temp_r1_2;
   s32 temp_r3;
   s32 temp_r3_2;
   u32 temp_r5;
-  u8 *temp_r0;
-  temp_r0 = (void *) Entity7C_GetTopPart();
-  priv0 = temp_r0 + 0x44;
-  temp_r3 = M2C_FIELD(temp_r0, s32 *, 4) - self->posX;
+  struct Entity *temp_r0;
+  temp_r0 = Entity7C_GetTopPart();
+  priv0 = ENTITY_DATA(temp_r0, Entity7DData);
+  temp_r3 = temp_r0->posX - self->posX;
   self->velX = temp_r3;
-  self->velY = (s32) ((M2C_FIELD(temp_r0, s32 *, 8) + M2C_FIELD(priv0, s16 *, 0xc)) - self->posY);
-  temp_r1 = M2C_FIELD(temp_r0, s32 *, 0xC) - self->posZ;
+  self->velY = temp_r0->posY + priv0->unk_0C - self->posY;
+  temp_r1 = temp_r0->posZ - self->posZ;
   self->velZ = temp_r1;
   temp_r3_2 = temp_r3 >> 4;
   temp_r1_2 = temp_r1 >> 4;
-  temp_r5 = ((u32) (Sqrt(((temp_r3_2 * temp_r3_2) * 2) + (temp_r1_2 * temp_r1_2)) << 0x10)) >> 0xC;
+  temp_r5 = ((u32) (Sqrt(temp_r3_2 * temp_r3_2 * 2 + temp_r1_2 * temp_r1_2) << 0x10)) >> 0xC;
   if (((s32) temp_r5) > 0x200)
   {
-    self->velX = (s32) (((s32) (self->velX << 9)) / ((s32) temp_r5));
-    self->velY = (s32) (((s32) (self->velY << 9)) / ((s32) temp_r5));
-    self->velZ = (s32) (((s32) (self->velZ << 9)) / ((s32) temp_r5));
+    self->velX = (self->velX << 9) / ((s32) temp_r5);
+    self->velY = (self->velY << 9) / ((s32) temp_r5);
+    self->velZ = (self->velZ << 9) / ((s32) temp_r5);
   }
   if (0x7F >= ((s32) temp_r5))
   {
-    self->state = (u8) (self->state + 1);
+    self->state += 1;
   }
-  self->posX = (s32) (self->posX + self->velX);
-  self->posY = (s32) (self->posY + self->velY);
-  self->posZ = (s32) (self->posZ + self->velZ);
+  self->posX = self->posX + self->velX;
+  self->posY = self->posY + self->velY;
+  self->posZ = self->posZ + self->velZ;
 }
 
 struct G7_002BF0 { u8 p[7]; u8 a:1; u8 b:1; u8 c:6; };
-struct P10_002BF0 { u16 p[5]; u16 a:8; u16 b:1; };
 
 void Entity7D_State6(struct Entity *self, struct Entity7DData *data)
 {
   Entity7D_LinkBelowTopPart(self);
-  if (((u8 *) self)[1] == 125)
+  if (self->type == 125)
   {
     Sprite_SetPriorityOffset(self->sprite, 4);
-    Sprite_SetAnim((s32) self->sprite, self->direction, 2);
-    ((struct G7_002BF0 *) ((u8 *) (&gSharedWork)))->a = 0;
+    Sprite_SetAnim(self->sprite, self->direction, 2);
+    ((struct G7_002BF0 *) ((u8 *) ((struct Entity7DWork *) gSharedWork)))->a = 0;
   }
   else
   {
     Sprite_SetPriorityOffset(self->sprite, 5);
-    Sprite_SetAnim((s32) self->sprite, self->direction, 2);
-    ((struct G7_002BF0 *) ((u8 *) (&gSharedWork)))->b = 0;
+    Sprite_SetAnim(self->sprite, self->direction, 2);
+    ((struct G7_002BF0 *) ((u8 *) ((struct Entity7DWork *) gSharedWork)))->b = 0;
   }
   Sprite_ClearShadow(self->sprite);
-  data->unk_08 = (Random_Next() % 60) + 240;
-  M2C_FIELD(data, s16 *, 10) &= ~0x100;
-  ((u8 *) self)[2] -= 5;
+  data->unk_08 = Random_Next() % 60 + 240;
+  data->unk_0A &= ~0x100;
+  self->state -= 5;
 }
-
-struct D2_002C80 { u8 pad[7]; u8 f; u8 p2[20]; s32 n; u8 *list[8]; };
 
 void Entity7D_State7(struct Entity *a, struct Entity7DData *b)
 {
   s32 i;
-  struct D2_002C80 *g;
-  u8 *p;
-  if (!(b->unk_0A & 0x100))
+  struct Entity7DWork *g;
+  struct Entity *p;
+  if (!(((u16) b->unk_0A) & 0x100))
   {
     p = b->unk_00;
-    M2C_FIELD(b->unk_04, u8 **, 0x44) = p;
-    M2C_FIELD(p, u8 **, 0x48) = b->unk_04;
+    ENTITY_DATA(b->unk_04, Entity7DData)->unk_00 = p;
+    ENTITY_DATA(p, Entity7DData)->unk_04 = b->unk_04;
   }
-  if (((u8 *) a)[1] == 125)
+  if (a->type == 125)
   {
-    M2C_FIELD(&(*((struct D2_002C80 *) (&gSharedWork))), s8 *, 7) &= ~1;
+    ((struct Entity7DWork *) gSharedWork)->unk_07 &= ~1;
   }
   else
   {
-    M2C_FIELD(&(*((struct D2_002C80 *) (&gSharedWork))), s8 *, 7) &= ~2;
+    ((struct Entity7DWork *) gSharedWork)->unk_07 &= ~2;
   }
-  g = &(*((struct D2_002C80 *) (&gSharedWork)));
-  for (i = 2; i < g->n; i++)
+  g = (struct Entity7DWork *) gSharedWork;
+  for (i = 2; i < g->unk_1C; i++)
   {
-    if (g->list[i] == a)
+    if (g->unk_20[i] == a)
     {
-      g->list[i] = 0;
+      g->unk_20[i] = 0;
       break;
     }
   }
 
-  Entity8A_Spawn(((u8 *) a) + 4, 0x100);
+  Entity8A_Spawn(&a->posX, 0x100);
   if (IsWorld10() == 0)
   {
-    Enemy_DropRewards(a, ((u8 *) a) + 4, ((u8 *) a)[1]);
+    Enemy_DropRewards(a, &a->posX, a->type);
   }
-  StatsPool_Free((s32) a->stats);
-  Sprite_Free((s32) a->sprite);
+  StatsPool_Free(a->stats);
+  Sprite_Free(a->sprite);
   Entity_Clear(a);
 }

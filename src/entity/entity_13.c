@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 Entity13_Spawn(struct Entity *self)
+struct Entity *Entity13_Spawn(struct Entity *self)
 {
-  return (s32) Entity11_SpawnType(self, 0x13);
+  return Entity11_SpawnType(self, 0x13);
 }

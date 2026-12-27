@@ -1,12 +1,12 @@
 #include "global.h"
 
-s32 Entity11_IsPlayerInRange(u8 *arg0, u8 *arg1)
+s32 Entity11_IsPlayerInRange(struct Entity *arg0, struct Entity *arg1)
 {
   s32 var_r1;
   u8 *temp_r1;
   if (!(8 & M2C_FIELD(arg1, u16 *, 2)))
   {
-    temp_r1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x20);
+    temp_r1 = ((struct Entity11Stats *) arg0->stats)->unk_20;
     if (4 & M2C_FIELD(arg1, u16 *, 2))
     {
       var_r1 = M2C_FIELD(temp_r1, s32 *, 0x10);
@@ -16,7 +16,7 @@ s32 Entity11_IsPlayerInRange(u8 *arg0, u8 *arg1)
       var_r1 = M2C_FIELD(temp_r1, s32 *, 0xC);
     }
     arg1 = Entity_FindTargetablePlayerInRadius(arg0, var_r1);
-    if (((arg1 != 0) && (Entity_IsPointOutsideHomeRange(arg0, 4 + arg1) == 0)) && (PlayerMask_Test(GetPlayerIndex((s32) arg1), 0) == 0))
+    if (arg1 != 0 && Entity_IsPointOutsideHomeRange(arg0, &arg1->posX) == 0 && PlayerMask_Test(GetPlayerIndex(arg1), 0) == 0)
     {
       return 1;
     }
@@ -27,13 +27,13 @@ s32 Entity11_IsPlayerInRange(u8 *arg0, u8 *arg1)
 
 }
 
-s32 Entity11_IsPlayerAligned(struct Entity *self, struct Entity11Data *data)
+s32 Entity11_IsPlayerAligned(struct Entity *self, struct Entity *data)
 {
-  u8 *temp_r0;
-  if (!(8 & data->unk_02))
+  struct Entity *temp_r0;
+  if (!(8 & M2C_FIELD(data, u16 *, 2)))
   {
     temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0x40);
-    if ((((temp_r0 != 0) && (Entity_IsPointOutsideHomeRange(self, temp_r0 + 4) == 0)) && (PlayerMask_Test(GetPlayerIndex((s32) temp_r0), 0) == 0)) && ((((u32) ((self->posX - M2C_FIELD(temp_r0, s32 *, 4)) + 0x7FF)) <= 0xFFEU) || (((u32) ((self->posZ - M2C_FIELD(temp_r0, s32 *, 0xC)) + 0x7FF)) <= 0xFFEU)))
+    if (temp_r0 != 0 && Entity_IsPointOutsideHomeRange(self, &temp_r0->posX) == 0 && PlayerMask_Test(GetPlayerIndex(temp_r0), 0) == 0 && (((u32) (self->posX - temp_r0->posX + 0x7FF)) <= 0xFFEU || ((u32) (self->posZ - temp_r0->posZ + 0x7FF)) <= 0xFFEU))
     {
       return 1;
     }
@@ -41,10 +41,10 @@ s32 Entity11_IsPlayerAligned(struct Entity *self, struct Entity11Data *data)
   return 0;
 }
 
-void Entity11_OnHit(s32 arg0, s32 arg1, s32 arg2)
+void Entity11_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
-  s32 v0;
-  v0 = arg1 + 0x44;
+  struct Entity *v0;
+  v0 = ENTITY_DATA(arg1, Entity);
   if (0x20 & M2C_FIELD(v0, u16 *, 2))
   {
   }
@@ -57,10 +57,10 @@ void Entity11_OnHit(s32 arg0, s32 arg1, s32 arg2)
 s16 Entity11_GetParam16(struct Entity *self)
 {
   u16 var_r1;
-  u8 *temp_r0;
-  temp_r0 = EnemyStats_GetEntry(0, (s32) self->type);
-  var_r1 = M2C_FIELD(temp_r0, u16 *, 0x16);
-  if (((s32) ((s16) M2C_FIELD(temp_r0, u16 *, 0x16))) <= 0)
+  struct EnemyStatsInfo *temp_r0;
+  temp_r0 = EnemyStats_GetEntry(0, self->type);
+  var_r1 = temp_r0->unk_16;
+  if (((s32) ((s16) temp_r0->unk_16)) <= 0)
   {
     var_r1 = 0x3C;
   }
@@ -70,40 +70,40 @@ s16 Entity11_GetParam16(struct Entity *self)
 s16 Entity11_GetParam1E(struct Entity *self)
 {
   u16 var_r1;
-  u8 *temp_r0;
-  temp_r0 = EnemyStats_GetEntry(0, (s32) self->type);
+  struct EnemyStatsInfo *temp_r0;
+  temp_r0 = EnemyStats_GetEntry(0, self->type);
   var_r1 = M2C_FIELD(temp_r0, u16 *, 0x1E);
-  if (((s32) ((s16) M2C_FIELD(temp_r0, u16 *, 0x1E))) <= 0)
+  if (((s32) ((s16) ((u16) temp_r0->unk_1E))) <= 0)
   {
     var_r1 = 0x258;
   }
   return (s16) var_r1;
 }
 
-void *Entity11_SpawnType(struct Entity *self, s32 arg1)
+struct Entity *Entity11_SpawnType(struct Entity *self, s32 arg1)
 {
-  s32 temp_r0;
+  struct Entity *temp_r0;
   temp_r0 = Entity_CreateEnemy(arg1, self);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawWithHpBarHigh;
-  if (Entity_GetHomeRange((void *) temp_r0) > 8)
+  temp_r0->callback = Entity_DrawWithHpBarHigh;
+  if (Entity_GetHomeRange(temp_r0) > 8)
   {
-    M2C_FIELD(temp_r0, void (**)(s32, s32, s32), 0x40) = Entity11_OnHit;
+    temp_r0->onHit = Entity11_OnHit;
   }
-  Entity_SetHitboxSize((void *) temp_r0, 8, 0x10);
-  Sprite_SetShadowSize3(M2C_FIELD(temp_r0, void **, 0x34));
-  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 0);
-  M2C_FIELD(temp_r0, s8 *, 2) = 1;
-  M2C_FIELD(temp_r0, s8 *, 0x2F) = (s8) (Random_Next() & 6);
-  M2C_FIELD(temp_r0, s32 *, 8) = 0x800;
+  Entity_SetHitboxSize(temp_r0, 8, 0x10);
+  Sprite_SetShadowSize3(temp_r0->sprite);
+  Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 0);
+  temp_r0->state = 1;
+  temp_r0->direction = Random_Next() & 6;
+  temp_r0->posY = 0x800;
   PlayerMask_Clear();
-  return (void *) temp_r0;
+  return temp_r0;
 }
 
-s32 Entity11_Spawn(struct Entity *self)
+struct Entity *Entity11_Spawn(struct Entity *self)
 {
-  return (s32) Entity11_SpawnType(self, 0x11);
+  return Entity11_SpawnType(self, 0x11);
 }

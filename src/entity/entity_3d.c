@@ -1,70 +1,70 @@
 #include "global.h"
 
-void *Entity8B_SpawnWithResult(u8 *arg0, s32 arg1)
+struct Entity *Entity8B_SpawnWithResult(struct Entity *arg0, s32 arg1)
 {
-  u8 *temp_r0;
+  struct Entity *temp_r0;
   temp_r0 = Entity_CreateEffect(0x8B, 0x8B);
   if (temp_r0 == 0)
   {
-    return (void *) Entity_SpawnFromPlacement((s16 *) arg0);
+    return Entity_SpawnFromPlacement(arg0);
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity8B_DrawScaled;
-  M2C_FIELD(temp_r0, s32 *, 0x48) = arg1;
-  M2C_FIELD(temp_r0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s16 *, 4) << 8);
-  M2C_FIELD(temp_r0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s8 *, 3) << 8);
-  M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s16 *, 6) << 8);
-  M2C_FIELD(temp_r0, s32 *, 0x50) = 0;
-  M2C_FIELD(temp_r0, void **, 0x38) = arg0;
-  M2C_FIELD(temp_r0, s8 *, 2) = 1;
+  temp_r0->callback = Entity8B_DrawScaled;
+  ENTITY_DATA(temp_r0, Entity8BData)->unk_04 = arg1;
+  temp_r0->posX = M2C_FIELD(arg0, s16 *, 4) << 8;
+  temp_r0->posY = ((s8) arg0->substate) << 8;
+  temp_r0->posZ = M2C_FIELD(arg0, s16 *, 6) << 8;
+  ENTITY_DATA(temp_r0, Entity8BData)->unk_0C = 0;
+  temp_r0->stats = arg0;
+  temp_r0->state = 1;
   return temp_r0;
 }
 
-void Entity3D_Draw(u8 *arg0)
+void Entity3D_Draw(struct Entity *arg0)
 {
   s32 v[3];
-  Sprite_ReloadPalettes(M2C_FIELD(arg0, void **, 0x34), arg0[1]);
-  v[0] = M2C_FIELD(arg0, s32 *, 4);
-  v[1] = 0;
-  v[2] = M2C_FIELD(arg0, s32 *, 0xC);
-  Sprite_Draw(M2C_FIELD(arg0, void **, 0x50), v, M2C_FIELD(arg0, s8 *, 0x2F));
-  Sprite_Draw(M2C_FIELD(arg0, void **, 0x34), arg0 + 4, M2C_FIELD(arg0, s8 *, 0x2F));
+  Sprite_ReloadPalettes(arg0->sprite, arg0->type);
+  M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->posX;
+  ((struct Entity *) v)->posX = 0;
+  ((struct Entity *) v)->posY = arg0->posZ;
+  Sprite_Draw(ENTITY_DATA(arg0, Entity3DData)->unk_0C, v, arg0->direction);
+  Sprite_Draw(arg0->sprite, &arg0->posX, arg0->direction);
 }
 
-void *Entity3D_SpawnType(struct Entity *self, s32 arg1)
+struct Entity *Entity3D_SpawnType(struct Entity *self, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
-  u8 *temp_r0_3;
-  u8 *temp_r4;
+  struct Entity *temp_r0;
+  struct Sprite *temp_r0_2;
+  struct EnemyStatsInfo *temp_r0_3;
+  struct Entity3DData *temp_r4;
   if (Enemy_IsWorld10OrUndefeated(arg1) == 0)
   {
     return 0;
   }
-  temp_r0 = Entity_CreateEnemyEx(arg1, (void *) self, 2);
+  temp_r0 = Entity_CreateEnemyEx(arg1, self, 2);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity3D_Draw;
-  M2C_FIELD(temp_r0, void (**)(), 0x40) = Entity_OnHitNone;
+  temp_r0->callback = Entity3D_Draw;
+  temp_r0->onHit = Entity_OnHitNone;
   Entity_SetHitboxSize(temp_r0, 0x18, 0x10);
-  Sprite_InitEnemyAnim(M2C_FIELD(temp_r0, void **, 0x34), 0x3D, 2);
-  Sprite_ClearShadow(M2C_FIELD(temp_r0, void **, 0x34));
-  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 2);
-  temp_r4 = temp_r0 + 0x44;
+  Sprite_InitEnemyAnim(temp_r0->sprite, 0x3D, 2);
+  Sprite_ClearShadow(temp_r0->sprite);
+  Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 2);
+  temp_r4 = ENTITY_DATA(temp_r0, Entity3DData);
   temp_r0_2 = Sprite_Alloc();
-  M2C_FIELD(temp_r4, void **, 0xC) = temp_r0_2;
+  temp_r4->unk_0C = temp_r0_2;
   Sprite_InitEnemyAnim(temp_r0_2, 0x3D, 1);
-  Sprite_ClearShadow(M2C_FIELD(temp_r4, void **, 0xC));
-  Sprite_SetAnim((s32) M2C_FIELD(temp_r4, void **, 0xC), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 1);
-  M2C_FIELD(temp_r0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x30) | 0x100);
-  M2C_FIELD(temp_r0, s8 *, 2) = 1;
-  M2C_FIELD(temp_r0, s8 *, 0x2F) = 0;
-  M2C_FIELD(temp_r0, s32 *, 8) = 0x400;
+  Sprite_ClearShadow(temp_r4->unk_0C);
+  Sprite_SetAnim(temp_r4->unk_0C, temp_r0->direction, 1);
+  temp_r0->flags |= 0x100;
+  temp_r0->state = 1;
+  temp_r0->direction = 0;
+  temp_r0->posY = 0x400;
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x20U, 0x20U, 0x20U, 0x20);
-  temp_r0_3 = EnemyStats_GetEntry(0, (s32) M2C_FIELD(temp_r0, u8 *, 1));
-  M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 2) = (u16) M2C_FIELD(temp_r0_3, u16 *, 0x16);
-  M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), u16 *, 0) = (u16) M2C_FIELD(temp_r0_3, u16 *, 0x16);
+  temp_r0_3 = EnemyStats_GetEntry(0, temp_r0->type);
+  temp_r0->stats->unk_02 = temp_r0_3->unk_16;
+  temp_r0->stats->unk_00 = temp_r0_3->unk_16;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -74,7 +74,7 @@ void *Entity3D_SpawnType(struct Entity *self, s32 arg1)
   return temp_r0;
 }
 
-s32 Entity3D_Spawn(struct Entity *self)
+struct Entity *Entity3D_Spawn(struct Entity *self)
 {
-  return (s32) Entity3D_SpawnType(self, 0x3D);
+  return Entity3D_SpawnType(self, 0x3D);
 }

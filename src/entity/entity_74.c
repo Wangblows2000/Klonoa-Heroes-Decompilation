@@ -1,36 +1,36 @@
 #include "global.h"
 
-void *Entity74_Spawn(u8 *a, struct Entity *b, s32 c)
+struct Entity *Entity74_Spawn(struct Entity *a, struct Entity *b, s32 c)
 {
-  u8 *q;
+  struct Entity74Data *q;
   s32 n;
-  u8 *p = (u8 *) Entity_CreateEnemy(116, 0);
+  struct Entity *p = Entity_CreateEnemy(116, 0);
   if (p == 0)
   {
     return 0;
   }
   Entity_SetHitboxSize(p, 16, 16);
-  Sprite_SetShadow(M2C_FIELD(p, u8 **, 0x34), 2);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 1);
-  q = p + 0x44;
-  M2C_FIELD(p, s32 *, 4) = M2C_FIELD(a, s32 *, 0);
-  M2C_FIELD(p, s32 *, 8) = M2C_FIELD(a, s32 *, 4) + 0x400;
-  M2C_FIELD(p, s32 *, 12) = M2C_FIELD(a, s32 *, 8);
-  M2C_FIELD(p, s8 *, 0x2F) = Entity_GetDirection8ToPlayer(p);
+  Sprite_SetShadow(p->sprite, 2);
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 1);
+  q = ENTITY_DATA(p, Entity74Data);
+  p->posX = M2C_FIELD(a, s32 *, 0);
+  p->posY = a->posX + 0x400;
+  p->posZ = a->posY;
+  p->direction = Entity_GetDirection8ToPlayer(p);
   n = Entity_GetAngleToPlayer(p);
   if (c & 1)
   {
-    n += (c / 2) * 32;
+    n += c / 2 * 32;
   }
   else
   {
-    n -= (c / 2) * 32;
+    n -= c / 2 * 32;
   }
-  M2C_FIELD(p, s32 *, 16) = gSineTable[(n + 0x40) & 0xFF] >> 4;
-  M2C_FIELD(p, s32 *, 24) = gSineTable[n & 0xFF] >> 4;
-  M2C_FIELD(q, s16 *, 0) = 40;
-  M2C_FIELD(q, s32 *, 8) = b;
-  p[2] = 1;
+  p->velX = gSineTable[n + 0x40 & 0xFF] >> 4;
+  p->velZ = gSineTable[n & 0xFF] >> 4;
+  q->unk_00 = 40;
+  q->unk_08 = b;
+  p->state = 1;
   PlayerMask_Clear();
   if (IsWorld10())
   {
@@ -48,7 +48,7 @@ void Entity74_State1(struct Entity *self, struct Entity74Data *data)
   u16 temp_r0;
   temp_r0 = ((u16) data->unk_00) - 1;
   data->unk_00 = ((u16) data->unk_00) - 1;
-  if (((s32) (temp_r0 << 0x10)) <= 0)
+  if (temp_r0 << 0x10 <= 0)
   {
     self->velZ = 0;
     self->velY = 0;
@@ -63,14 +63,14 @@ extern u16 gSineTable_00AD0C[] __asm__("gSineTable");
 void Entity74_State2(struct Entity *self, struct Entity74Data *data)
 {
   s32 a;
-  if ((--data->unk_00) <= 0)
+  if (--data->unk_00 <= 0)
   {
-    ((u8 *) self)[0x2F] = Entity_GetDirection8ToPlayer((s32) self);
-    a = (Entity_GetAngleToPlayer((s32) self) + (Random_Next() % 8)) - 4;
-    self->velX = (((s16) gSineTable_00AD0C[(a + 0x40) & 0xFF]) >> 4) * 4;
+    self->direction = Entity_GetDirection8ToPlayer(self);
+    a = Entity_GetAngleToPlayer(self) + Random_Next() % 8 - 4;
+    self->velX = (((s16) gSineTable_00AD0C[a + 0x40 & 0xFF]) >> 4) * 4;
     self->velZ = (((s16) gSineTable_00AD0C[a & 0xFF]) >> 4) * 4;
     data->unk_02 |= 0x400;
-    ((u8 *) self)[2] = 3;
+    self->state = 3;
   }
 }
 
@@ -84,115 +84,115 @@ void Entity74_State3(struct Entity *self, struct Entity74Data *data)
 
 void Entity74_State4(struct Entity *a, struct Entity74Data *b)
 {
-  s32 v[3];
-  u8 *q = b->unk_08 + 0x44;
-  u8 *t;
+  struct Vec3 v;
+  struct Entity74Data *q = ENTITY_DATA(b->unk_08, Entity74Data);
+  struct Entity *t;
   s32 d;
   s32 r = Entity_IsAlivePlayer(b->unk_0C);
   if (r == 0)
   {
     PlayerMask_Set(GetPlayerIndex(b->unk_0C), 0, 0);
-    q[7] = r;
+    q->unk_07 = r;
     b->unk_02 &= 0xF7FF;
-    ((u8 *) a)[2] = 6;
+    a->state = 6;
     return;
   }
   b->unk_00--;
-  if (((u8 *) b)[4] == 0x80)
+  if (b->unk_04 == 0x80)
   {
     Sprite_Resume(a->sprite);
-    Sprite_SetAnim((s32) a->sprite, a->direction, 0);
-    ((u8 *) a)[2] = 5;
-    v[0] = (gSineTable[(((((u8 *) b)[4] + 0x40) & 0xFF) + 0x40) & 0xFF] >> 4) * 16;
-    v[2] = (gSineTable[(((u8 *) b)[4] + 0x40) & 0xFF] >> 4) * 16;
+    Sprite_SetAnim(a->sprite, a->direction, 0);
+    a->state = 5;
+    v.x = (gSineTable[(b->unk_04 + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
+    v.z = (gSineTable[b->unk_04 + 0x40 & 0xFF] >> 4) * 16;
     t = b->unk_0C;
-    a->posX = M2C_FIELD(t, s32 *, 4) + v[0];
-    a->posY = (-v[2]) + 0x400;
-    a->posZ = M2C_FIELD(t, s32 *, 12);
+    a->posX = t->posX + v.x;
+    a->posY = -v.z + 0x400;
+    a->posZ = t->posZ;
   }
   else
   {
-    d = 0x80 - ((u8 *) b)[4];
+    d = 0x80 - b->unk_04;
     if (d > 2)
     {
       d = 2;
     }
-    if (d < (-2))
+    if (d < -2)
     {
       d = -2;
     }
-    ((u8 *) b)[4] = ((u8 *) b)[4] + d;
-    v[0] = (gSineTable[(((((u8 *) b)[4] + 0x40) & 0xFF) + 0x40) & 0xFF] >> 4) * 16;
-    v[2] = (gSineTable[(((u8 *) b)[4] + 0x40) & 0xFF] >> 4) * 16;
+    b->unk_04 = b->unk_04 + d;
+    v.x = (gSineTable[(b->unk_04 + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
+    v.z = (gSineTable[b->unk_04 + 0x40 & 0xFF] >> 4) * 16;
     t = b->unk_0C;
-    a->posX = M2C_FIELD(t, s32 *, 4) + v[0];
-    a->posZ = M2C_FIELD(t, s32 *, 12) + v[2];
+    a->posX = t->posX + v.x;
+    a->posZ = t->posZ + v.z;
     a->direction = Entity_GetDirection8ToPlayer(a);
-    if (((u8) (((u8 *) b)[4] - 0x41)) <= 0x7E)
+    if (((u8) (b->unk_04 - 0x41)) <= 0x7E)
     {
-      a->posY = (-v[2]) + 0x400;
-      a->posZ = M2C_FIELD(b->unk_0C, s32 *, 12);
+      a->posY = -v.z + 0x400;
+      a->posZ = b->unk_0C->posZ;
     }
   }
 }
 
 void Entity74_State5(struct Entity *a, struct Entity74Data *b)
 {
-  s32 v[3];
-  u8 *o;
-  u8 *q = b->unk_08 + 0x44;
+  struct Vec3 v;
+  struct Entity *o;
+  struct Entity74Data *q = ENTITY_DATA(b->unk_08, Entity74Data);
   s32 r = Entity_IsAlivePlayer(b->unk_0C);
   if (r == 0)
   {
     PlayerMask_Set(GetPlayerIndex(b->unk_0C), 0, 0);
-    q[7] = r;
+    q->unk_07 = r;
     b->unk_02 &= 0xF7FF;
-    ((u8 *) a)[2] = 6;
+    a->state = 6;
   }
   else
   {
     s32 z;
-    u8 *t;
+    struct Entity *t;
     a->velX = (a->velY = (a->velZ = 0));
     b->unk_00--;
-    v[0] = 0;
+    v.x = 0;
     o = b->unk_08;
     z = a->posZ - 0x4000;
-    v[2] = (M2C_FIELD(o, s32 *, 12) - z) >> 3;
-    if (v[2] > 0x180)
+    v.z = o->posZ - z >> 3;
+    if (v.z > 0x180)
     {
-      v[2] = 0x180;
+      v.z = 0x180;
     }
     else
     {
-      if (v[2] < (-0x180))
+      if (v.z < -0x180)
       {
-        v[2] = -0x180;
+        v.z = -0x180;
       }
       else
       {
-        if (((u32) (v[2] + 16)) <= 31)
+        if (((u32) (v.z + 16)) <= 31)
         {
-          v[2] = M2C_FIELD(o, s32 *, 12) - z;
-          v[0] = (M2C_FIELD(o, s32 *, 4) - a->posX) >> 3;
-          if (v[0] > 0x180)
+          v.z = o->posZ - z;
+          v.x = o->posX - a->posX >> 3;
+          if (v.x > 0x180)
           {
-            v[0] = 0x180;
+            v.x = 0x180;
           }
           else
           {
-            if (v[0] < (-0x180))
+            if (v.x < -0x180)
             {
-              v[0] = -0x180;
+              v.x = -0x180;
             }
             else
             {
-              if (((u32) (v[0] + 16)) <= 31)
+              if (((u32) (v.x + 16)) <= 31)
               {
-                v[0] = M2C_FIELD(o, s32 *, 4) - a->posX;
-                if ((b->unk_00 <= 0) && (q[7] == 5))
+                v.x = o->posX - a->posX;
+                if (b->unk_00 <= 0 && q->unk_07 == 5)
                 {
-                  q[7] = 6;
+                  q->unk_07 = 6;
                   a->flags |= 0x80000000;
                 }
               }
@@ -201,35 +201,35 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
         }
       }
     }
-    a->posX += v[0];
-    a->posZ += v[2];
+    a->posX += v.x;
+    a->posZ += v.z;
     t = b->unk_0C;
-    M2C_FIELD(t, s32 *, 4) = a->posX;
-    M2C_FIELD(t, s32 *, 12) = a->posZ;
+    t->posX = a->posX;
+    t->posZ = a->posZ;
   }
 }
 
 void Entity74_State6(struct Entity *self, struct Entity74Data *data)
 {
-  u8 *temp_r5;
-  temp_r5 = ((s32) data->unk_08) + 0x44;
+  struct Entity74Data *temp_r5;
+  temp_r5 = ENTITY_DATA(data->unk_08, Entity74Data);
   if (0x800 & data->unk_02)
   {
-    M2C_FIELD(temp_r5, s8 *, 7) = 0;
-    PlayerMask_Set(GetPlayerIndex((s32) data->unk_0C), 0, 0);
+    temp_r5->unk_07 = 0;
+    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
   }
-  M2C_FIELD(temp_r5, u8 *, 8) = (u8) (M2C_FIELD(temp_r5, u8 *, 8) - 1);
-  if (((s32) M2C_FIELD(self->stats, s16 *, 0)) <= 0)
+  M2C_FIELD(temp_r5, u8 *, 8) -= 1;
+  if (((s32) self->stats->unk_00) <= 0)
   {
     if (IsWorld10() == 0)
     {
-      Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
+      Enemy_DropRewards(self, &self->posX, self->type);
     }
-    KillCount_AddEnemy((s32) self->type);
+    KillCount_AddEnemy(self->type);
   }
-  StatsPool_Free((s32) self->stats);
-  Sprite_Free((u32) self->sprite);
-  Entity_Clear((s32) self);
+  StatsPool_Free(self->stats);
+  Sprite_Free(self->sprite);
+  Entity_Clear(self);
 }
 
 void Entity74_Update(struct Entity *a)
@@ -237,27 +237,27 @@ void Entity74_Update(struct Entity *a)
   s32 v[3];
   s32 w[3];
   s32 d;
-  u8 *t;
-  u8 *o;
-  u8 *q = ((u8 *) a) + 0x44;
-  if (!(M2C_FIELD(q, u16 *, 2) & 0x800))
+  struct Entity *t;
+  struct Entity74Data *o;
+  struct Entity74Data *q = ENTITY_DATA(a, Entity74Data);
+  if (!(q->unk_02 & 0x800))
   {
     t = Entity_CheckPlayerContact(a, 0, &d);
     if (t)
     {
-      if (M2C_FIELD(q, u16 *, 2) & 0x400)
+      if (q->unk_02 & 0x400)
       {
         if (PlayerMask_Test(GetPlayerIndex(t), 0) == 0)
         {
           PlayerMask_Set(GetPlayerIndex(t), 0, 1);
-          o = M2C_FIELD(q, u8 **, 8) + 0x44;
-          o[7] = 5;
-          q[4] = Entity_GetAngleToPlayer(a) + 0x40;
-          M2C_FIELD(q, s16 *, 0) = 60;
-          M2C_FIELD(q, u8 **, 12) = t;
-          M2C_FIELD(q, u16 *, 2) |= 0x800;
-          ((u8 *) a)[2] = 4;
-          Battle_AttackNearest(a, M2C_FIELD(a, s8 *, 45), 1, 0);
+          o = ENTITY_DATA(q->unk_08, Entity74Data);
+          o->unk_07 = 5;
+          q->unk_04 = Entity_GetAngleToPlayer(a) + 0x40;
+          q->unk_00 = 60;
+          q->unk_0C = t;
+          q->unk_02 |= 0x800;
+          a->state = 4;
+          Battle_AttackNearest(a, M2C_FIELD(a, s8 *, 0x2D), 1, 0);
           m4aSongNumStart(229);
         }
       }
@@ -267,48 +267,48 @@ void Entity74_Update(struct Entity *a)
       }
     }
   }
-  gEntity74StateFuncs[((u8 *) a)[2]](a, q);
-  if (((u8 *) a)[0])
+  gEntity74StateFuncs[a->state](a, q);
+  if (a->active)
   {
-    v[0] = a->velX + a->accelX;
-    v[1] = a->velY + a->accelY;
-    v[2] = a->velZ + a->accelZ;
-    w[0] = 0;
-    w[1] = 0;
-    w[2] = 0;
+    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->velX + a->accelX;
+    ((struct Entity *) v)->posX = a->velY + a->accelY;
+    ((struct Entity *) v)->posY = a->velZ + a->accelZ;
+    M2C_FIELD((struct Entity *) w, s32 *, 0) = 0;
+    ((struct Entity *) w)->posX = 0;
+    ((struct Entity *) w)->posY = 0;
     d = Vec3_GetDirection8(w, v, w);
-    if (MapCollision_TestDir(((u8 *) a) + 4, d) == 0)
+    if (MapCollision_TestDir(&a->posX, d) == 0)
     {
-      a->posX += v[0];
-      a->posY += v[1];
-      a->posZ += v[2];
-      M2C_FIELD(q, u16 *, 2) &= 0xFFFE;
+      a->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
+      a->posY += ((struct Entity *) v)->posX;
+      a->posZ += ((struct Entity *) v)->posY;
+      q->unk_02 &= 0xFFFE;
     }
     else
     {
-      M2C_FIELD(q, u16 *, 2) |= 1;
+      q->unk_02 |= 1;
     }
-    if (M2C_FIELD(q, u16 *, 2) & 0x800)
+    if (q->unk_02 & 0x800)
     {
-      Player_RequestHold(M2C_FIELD(q, u8 **, 12));
+      Player_RequestHold(q->unk_0C);
     }
-    if (!(M2C_FIELD(q, u16 *, 2) & 0x8000))
+    if (!(q->unk_02 & 0x8000))
     {
-      u8 *s = a->stats;
+      struct Stats *s = a->stats;
       if (M2C_FIELD(s, s16 *, 0x2C))
       {
         M2C_FIELD(s, s16 *, 0x2C)--;
       }
-      if (M2C_FIELD(s, s16 *, 0) <= 0)
+      if (s->unk_00 <= 0)
       {
-        M2C_FIELD(q, u16 *, 2) |= 0x8000;
-        ((u8 *) a)[2] = 6;
+        q->unk_02 |= 0x8000;
+        a->state = 6;
       }
-      o = M2C_FIELD(q, u8 **, 8) + 0x44;
-      if (o[7] == 1)
+      o = ENTITY_DATA(q->unk_08, Entity74Data);
+      if (o->unk_07 == 1)
       {
-        M2C_FIELD(q, u16 *, 2) |= 0x8000;
-        ((u8 *) a)[2] = 6;
+        q->unk_02 |= 0x8000;
+        a->state = 6;
       }
     }
   }

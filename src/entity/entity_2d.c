@@ -1,86 +1,86 @@
 #include "global.h"
 
-void Entity33_BestiaryInit(u8 *arg0)
+void Entity33_BestiaryInit(struct Entity7CInfo *arg0)
 {
-  Sprite_InitEnemyMinPalettes(M2C_FIELD(arg0, void **, 0), 0x33, 1);
-  Sprite_SetAnim((s32) M2C_FIELD(arg0, void **, 0), 0, 3);
-  Sprite_InitEnemyMinPalettes(M2C_FIELD(arg0, void **, 4), 0x6C, 1);
-  Sprite_SetAnim((s32) M2C_FIELD(arg0, void **, 4), 0, 3);
-  Sprite_SetPriorityOffset(M2C_FIELD(arg0, void **, 4), -0x28);
-  M2C_FIELD(arg0, s32 *, 0x80) = 8;
+  Sprite_InitEnemyMinPalettes(arg0->unk_00, 0x33, 1);
+  Sprite_SetAnim(arg0->unk_00, 0, 3);
+  Sprite_InitEnemyMinPalettes(arg0->unk_04, 0x6C, 1);
+  Sprite_SetAnim(arg0->unk_04, 0, 3);
+  Sprite_SetPriorityOffset(arg0->unk_04, -0x28);
+  arg0->unk_80 = 8;
 }
 
-void Entity34_BestiaryInit(u8 *arg0)
+void Entity34_BestiaryInit(struct Entity7CInfo *arg0)
 {
-  Sprite_SetPaletteOffsets(M2C_FIELD(arg0, void **, 0), 1, 0x33);
-  Sprite_InitEnemyMinPalettes(M2C_FIELD(arg0, void **, 0), 0x33, 1);
-  Sprite_SetAnim((s32) M2C_FIELD(arg0, void **, 0), 0, 4);
-  Sprite_SetPaletteOffsets(M2C_FIELD(arg0, void **, 4), 1, 0x6C);
-  Sprite_InitEnemyMinPalettes(M2C_FIELD(arg0, void **, 4), 0x6C, 1);
-  Sprite_SetAnim((s32) M2C_FIELD(arg0, void **, 4), 0, 3);
-  Sprite_SetPriorityOffset(M2C_FIELD(arg0, void **, 4), -0x28);
-  M2C_FIELD(arg0, s32 *, 0x80) = 8;
+  Sprite_SetPaletteOffsets(arg0->unk_00, 1, 0x33);
+  Sprite_InitEnemyMinPalettes(arg0->unk_00, 0x33, 1);
+  Sprite_SetAnim(arg0->unk_00, 0, 4);
+  Sprite_SetPaletteOffsets(arg0->unk_04, 1, 0x6C);
+  Sprite_InitEnemyMinPalettes(arg0->unk_04, 0x6C, 1);
+  Sprite_SetAnim(arg0->unk_04, 0, 3);
+  Sprite_SetPriorityOffset(arg0->unk_04, -0x28);
+  arg0->unk_80 = 8;
 }
 
-void Entity33_BestiaryDraw(u8 *a, u8 *b)
+void Entity33_BestiaryDraw(struct Entity7CInfo *a, struct Entity *b)
 {
   s8 d[4];
   s32 v[3];
   s32 i;
   memcpy(d, gEntity33BestiaryPartAnims, 4);
-  v[0] = M2C_FIELD(b, s32 *, 0);
-  v[1] = M2C_FIELD(b, s32 *, 4);
-  v[2] = M2C_FIELD(b, s32 *, 8);
-  Sprite_Draw(M2C_FIELD(a, u8 **, 0), v, 0);
+  M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD(b, s32 *, 0);
+  ((struct Entity *) v)->posX = b->posX;
+  ((struct Entity *) v)->posY = b->posY;
+  Sprite_Draw(a->unk_00, v, 0);
   for (i = 0; i < 4; i++)
   {
-    v[0] = M2C_FIELD(b, s32 *, 0) + (((s8 (*)[2]) (&gEntity6CPartOffsets))[i][0] << 8);
-    v[2] = M2C_FIELD(b, s32 *, 8) + (((s8 (*)[2]) (&gEntity6CPartOffsets))[i][1] << 8);
+    M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD(b, s32 *, 0) + (((s8 (*)[2]) ((struct Entity6CPartOffsets *) gEntity6CPartOffsets))[i][0] << 8);
+    ((struct Entity *) v)->posY = b->posY + (((s8 (*)[2]) ((struct Entity6CPartOffsets *) gEntity6CPartOffsets))[i][1] << 8);
     Sprite_SetAnim(M2C_FIELD(a, s32 *, 4), 0, d[i]);
-    Sprite_Draw(M2C_FIELD(a, u8 **, 4), v, 0);
+    Sprite_Draw(a->unk_04, v, 0);
   }
 
-  if ((--M2C_FIELD(a, s32 *, 0x80)) == 0)
+  if (--a->unk_80 == 0)
   {
-    M2C_FIELD(a, s32 *, 0x80) = 8;
-    Entity6C_CyclePalette(M2C_FIELD(a, u8 **, 4));
+    a->unk_80 = 8;
+    Entity6C_CyclePalette(a->unk_04);
   }
 }
 
-void *Entity2D_SpawnVariant(s32 a, s32 b)
+struct Entity *Entity2D_SpawnVariant(struct Entity *a, s32 b)
 {
-  u8 *q;
+  struct Entity2DData *q;
   s32 z;
-  u8 *p = (u8 *) Entity_CreateEnemy(b, a);
+  struct Entity *p = Entity_CreateEnemy(b, a);
   if (p == 0)
   {
     return 0;
   }
-  M2C_FIELD(p, void **, 0x3C) = Entity_DrawWithHpBarHigh;
-  M2C_FIELD(p, void **, 0x40) = Entity14_OnHit;
+  p->callback = Entity_DrawWithHpBarHigh;
+  p->onHit = Entity14_OnHit;
   Entity_SetHitboxSize(p, 24, 16);
-  Sprite_SetShadow(M2C_FIELD(p, u8 **, 0x34), 4);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), 0);
-  q = p + 0x44;
-  M2C_FIELD(q, u8 **, 12) = gEntity2DAnimSet;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), gEntity2DAnimSet[2]);
+  Sprite_SetShadow(p->sprite, 4);
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+  q = ENTITY_DATA(p, Entity2DData);
+  q->unk_0C = gEntity2DAnimSet;
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, ((struct Entity2DAnimSet *) gEntity2DAnimSet)->unk_02);
   z = 0;
-  p[2] = 1;
-  M2C_FIELD(p, s8 *, 0x2F) = Random_Next() & 6;
-  M2C_FIELD(q, s16 *, 2) = z;
+  p->state = 1;
+  p->direction = Random_Next() & 6;
+  q->unk_02 = z;
   if (Entity_GetHomeRange(p) <= 7)
   {
-    M2C_FIELD(q, s16 *, 2) = 0x20;
-    M2C_FIELD(p, s8 *, 0x2F) = (M2C_FIELD(q, s8 *, 10) = Entity_GetHomeRange(p));
+    q->unk_02 = 0x20;
+    p->direction = (q->unk_0A = Entity_GetHomeRange(p));
   }
   else
   {
     if (Entity_GetHomeRange(p) == 8)
     {
-      M2C_FIELD(q, s16 *, 2) = 0x10;
+      q->unk_02 = 0x10;
     }
   }
-  if (!(M2C_FIELD(q, u16 *, 2) & 0x20))
+  if (!(((u16) q->unk_02) & 0x20))
   {
     if (Entity_GetRange2(p) == 1)
     {
@@ -99,5 +99,5 @@ void *Entity2D_SpawnVariant(s32 a, s32 b)
 
 s32 Entity2D_Spawn(struct Entity *self)
 {
-  return (s32) ((void *(*)(s32, s32, s32)) Entity2D_SpawnVariant)(self, 0x2D, 0x2D);
+  return ((void *(*)(s32, s32, s32)) Entity2D_SpawnVariant)(self, 0x2D, 0x2D);
 }

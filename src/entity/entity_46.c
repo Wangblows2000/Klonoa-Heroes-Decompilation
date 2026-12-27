@@ -1,16 +1,16 @@
 #include "global.h"
 
-void Entity46_BlockHomeTile(u8 *arg0)
+void Entity46_BlockHomeTile(struct Entity *arg0)
 {
-  u8 *temp_r0;
-  u8 *temp_r1;
-  temp_r0 = M2C_FIELD(arg0, void **, 0x38);
+  struct Stats *temp_r0;
+  struct Entity *temp_r1;
+  temp_r0 = arg0->stats;
   if (temp_r0 != 0)
   {
-    temp_r1 = M2C_FIELD(temp_r0, void **, 0x20);
+    temp_r1 = temp_r0->unk_20;
     if (temp_r1 != 0)
     {
-      CollisionMap_SetTile((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 1U);
+      CollisionMap_SetTile(M2C_FIELD(temp_r1, s16 *, 4), M2C_FIELD(temp_r1, s16 *, 6), 1U);
     }
   }
 }
@@ -18,44 +18,44 @@ void Entity46_BlockHomeTile(u8 *arg0)
 void Entity46_ClearHomeTile(struct Entity *self)
 {
   struct Stats *temp_r0;
-  u8 *temp_r1;
+  struct Entity *temp_r1;
   temp_r0 = self->stats;
   if (temp_r0 != 0)
   {
     temp_r1 = temp_r0->unk_20;
     if (temp_r1 != 0)
     {
-      CollisionMap_SetTile((s32) M2C_FIELD(temp_r1, s16 *, 4), (s32) M2C_FIELD(temp_r1, s16 *, 6), 0U);
+      CollisionMap_SetTile(M2C_FIELD(temp_r1, s16 *, 4), M2C_FIELD(temp_r1, s16 *, 6), 0U);
     }
   }
 }
 
-void Entity46_OnHit(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4)
+void Entity46_OnHit(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-  u8 *p;
+  struct Entity46Data *p;
   if (arg4 == 3)
   {
     return;
   }
-  p = arg1 + 0x44;
-  if (M2C_FIELD(p, u16 *, 2) & 0x40)
+  p = ENTITY_DATA(arg1, Entity46Data);
+  if (p->unk_02 & 0x40)
   {
     return;
   }
-  if ((((M2C_FIELD(arg1, s32 *, 4) - 0x800) < M2C_FIELD(arg0, s32 *, 4)) && (M2C_FIELD(arg0, s32 *, 4) < (M2C_FIELD(arg1, s32 *, 4) + 0x800))) || (((M2C_FIELD(arg1, s32 *, 12) - 0x800) < M2C_FIELD(arg0, s32 *, 12)) && (M2C_FIELD(arg0, s32 *, 12) < (M2C_FIELD(arg1, s32 *, 12) + 0x800))))
+  if (arg1->posX - 0x800 < arg0->posX && arg0->posX < arg1->posX + 0x800 || arg1->posZ - 0x800 < arg0->posZ && arg0->posZ < arg1->posZ + 0x800)
   {
-    M2C_FIELD(p, u16 *, 2) |= 0x8000;
-    arg1[2] = 5;
+    p->unk_02 |= 0x8000;
+    arg1->state = 5;
   }
 }
 
-void Entity46_MeasureSightLength(u8 *arg0, u8 *arg1)
+void Entity46_MeasureSightLength(struct Entity *arg0, struct Entity46Data *arg1)
 {
   s32 dx;
   s32 dz;
   s32 x;
   s32 z;
-  switch (M2C_FIELD(arg0, s8 *, 0x2F))
+  switch (arg0->direction)
   {
     case 0:
 
@@ -81,8 +81,8 @@ void Entity46_MeasureSightLength(u8 *arg0, u8 *arg1)
 
   }
 
-  x = M2C_FIELD(arg0, s32 *, 4) >> 8;
-  z = M2C_FIELD(arg0, s32 *, 12) >> 8;
+  x = arg0->posX >> 8;
+  z = arg0->posZ >> 8;
   while (CollisionMap_GetWallTile(x, z) <= 5)
   {
     x += dx;
@@ -91,15 +91,15 @@ void Entity46_MeasureSightLength(u8 *arg0, u8 *arg1)
 
   if (dx != 0)
   {
-    M2C_FIELD(arg1, s32 *, 4) = x - (M2C_FIELD(arg0, s32 *, 4) >> 8);
+    arg1->unk_04 = x - (arg0->posX >> 8);
   }
   else
   {
-    M2C_FIELD(arg1, s32 *, 4) = z - (M2C_FIELD(arg0, s32 *, 12) >> 8);
+    arg1->unk_04 = z - (arg0->posZ >> 8);
   }
-  if (M2C_FIELD(arg1, s32 *, 4) < 0)
+  if (arg1->unk_04 < 0)
   {
-    M2C_FIELD(arg1, s32 *, 4) = -M2C_FIELD(arg1, s32 *, 4);
+    arg1->unk_04 = -arg1->unk_04;
   }
 }
 
@@ -145,7 +145,7 @@ void Entity46_GetSightBounds(struct Entity *self, s32 *a1, s32 *a2, s32 *a3, s32
 
 }
 
-void *Entity46_FindOtherInSight(struct Entity *a, s32 b)
+struct Entity *Entity46_FindOtherInSight(struct Entity *a, s32 b)
 {
   s32 v0;
   s32 v1;
@@ -154,24 +154,24 @@ void *Entity46_FindOtherInSight(struct Entity *a, s32 b)
   s32 *v4;
   s32 v5;
   s32 v6;
-  u8 *t;
-  u8 *r;
+  struct Entity *t;
+  struct Entity *r;
   Entity46_GetSightBounds(a, &v0, &v1, &v2, &v3, &v4, b);
   r = 0;
   v6 = 0;
   v5 = 0x20B504;
-  if ((a->direction == 0) || (a->direction == 4))
+  if (a->direction == 0 || a->direction == 4)
   {
     do
     {
-      t = Collision_NextByType(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      t = Collision_NextByType(a, &a->posX, &v5, 3, 70, &v6);
       if (t)
       {
-        s32 x = M2C_FIELD(t, s32 *, 4) >> 8;
-        if ((v0 <= x) && (x <= v1))
+        s32 x = t->posX >> 8;
+        if (v0 <= x && x <= v1)
         {
-          x = M2C_FIELD(t, s32 *, 12) >> 8;
-          if ((v2 <= x) && (x <= v3))
+          x = t->posZ >> 8;
+          if (v2 <= x && x <= v3)
           {
             *v4 = x;
             r = t;
@@ -185,14 +185,14 @@ void *Entity46_FindOtherInSight(struct Entity *a, s32 b)
   {
     do
     {
-      t = Collision_NextByType(a, ((u8 *) a) + 4, &v5, 3, 70, &v6);
+      t = Collision_NextByType(a, &a->posX, &v5, 3, 70, &v6);
       if (t)
       {
-        s32 x = M2C_FIELD(t, s32 *, 12) >> 8;
-        if ((v0 <= x) && (x <= v1))
+        s32 x = t->posZ >> 8;
+        if (v0 <= x && x <= v1)
         {
-          x = M2C_FIELD(t, s32 *, 4) >> 8;
-          if ((v2 <= x) && (x <= v3))
+          x = t->posX >> 8;
+          if (v2 <= x && x <= v3)
           {
             *v4 = x;
             r = t;
@@ -205,36 +205,36 @@ void *Entity46_FindOtherInSight(struct Entity *a, s32 b)
   return r;
 }
 
-void *Entity46_FindPlayerInSight(u8 *a, s32 b)
+struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
 {
   s32 v0;
   s32 v1;
   s32 v2;
   s32 v3;
   s32 *v4;
-  u8 *t;
-  u8 *r;
-  u8 *g;
+  struct Entity *t;
+  struct Entity *r;
+  struct GameState *g;
   s32 x;
   s32 y;
   s32 k;
   Entity46_GetSightBounds(a, &v0, &v1, &v2, &v3, &v4, b);
   r = 0;
-  if ((M2C_FIELD(a, s8 *, 0x2F) == 0) || (M2C_FIELD(a, s8 *, 0x2F) == 4))
+  if (a->direction == 0 || a->direction == 4)
   {
-    g = (u8 *) (&gGameState);
-    t = M2C_FIELD(g, u8 **, 0x134);
-    x = M2C_FIELD(t, s32 *, 4);
+    g = (struct GameState *) (&gGameState);
+    t = g->unk_134;
+    x = t->posX;
     if (x > 0)
     {
-      y = M2C_FIELD(t, s32 *, 12);
-      if (((y > 0) && (M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s16 *, 0) > 0)) && (!(M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s32 *, 0x2C) & 0x40)))
+      y = t->posZ;
+      if (y > 0 && t->stats->unk_00 > 0 && !(((s32) t->stats->unk_2C) & 0x40))
       {
         k = x >> 8;
-        if ((v0 <= k) && (k <= v1))
+        if (v0 <= k && k <= v1)
         {
           k = y >> 8;
-          if ((v2 <= k) && (k <= v3))
+          if (v2 <= k && k <= v3)
           {
             *v4 = k;
             r = t;
@@ -245,19 +245,19 @@ void *Entity46_FindPlayerInSight(u8 *a, s32 b)
   }
   else
   {
-    g = (u8 *) (&gGameState);
-    t = M2C_FIELD(g, u8 **, 0x134);
-    y = M2C_FIELD(t, s32 *, 4);
+    g = (struct GameState *) (&gGameState);
+    t = g->unk_134;
+    y = t->posX;
     if (y > 0)
     {
-      x = M2C_FIELD(t, s32 *, 12);
-      if (((x > 0) && (M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s16 *, 0) > 0)) && (!(M2C_FIELD(M2C_FIELD(t, u8 **, 0x38), s32 *, 0x2C) & 0x40)))
+      x = t->posZ;
+      if (x > 0 && t->stats->unk_00 > 0 && !(((s32) t->stats->unk_2C) & 0x40))
       {
         k = x >> 8;
-        if ((v0 <= k) && (k <= v1))
+        if (v0 <= k && k <= v1)
         {
           k = y >> 8;
-          if ((v2 <= k) && (k <= v3))
+          if (v2 <= k && k <= v3)
           {
             *v4 = k;
             r = t;
@@ -269,39 +269,39 @@ void *Entity46_FindPlayerInSight(u8 *a, s32 b)
   return r;
 }
 
-s32 Entity46_FindVisiblePlayer(struct Entity *self, u8 *arg1)
+struct Entity *Entity46_FindVisiblePlayer(struct Entity *self, struct Entity46Data *arg1)
 {
   s32 d;
-  if (M2C_FIELD(arg1, s32 *, 8) == (-1))
+  if (arg1->unk_08 == -1)
   {
-    M2C_FIELD(arg1, void **, 8) = Entity46_FindOtherInSight(self, M2C_FIELD(arg1, s32 *, 4));
+    arg1->unk_08 = Entity46_FindOtherInSight(self, arg1->unk_04);
   }
-  if (M2C_FIELD(arg1, u16 **, 8) != 0)
+  if (arg1->unk_08 != 0)
   {
-    if ((*M2C_FIELD(arg1, u16 **, 8)) != 0x4603)
+    if (M2C_FIELD(arg1->unk_08, u16 *, 0) != 0x4603)
     {
-      M2C_FIELD(arg1, void **, 8) = Entity46_FindOtherInSight(self, M2C_FIELD(arg1, s32 *, 4));
+      arg1->unk_08 = Entity46_FindOtherInSight(self, arg1->unk_04);
     }
-    if (M2C_FIELD(arg1, u8 **, 8) != 0)
+    if (arg1->unk_08 != 0)
     {
       switch (self->direction)
       {
         case 0:
 
         default:
-          d = (M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 12) - self->posZ) >> 8;
+          d = arg1->unk_08->posZ - self->posZ >> 8;
           break;
 
         case 2:
-          d = (self->posX - M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 4)) >> 8;
+          d = self->posX - arg1->unk_08->posX >> 8;
           break;
 
         case 4:
-          d = (self->posZ - M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 12)) >> 8;
+          d = self->posZ - arg1->unk_08->posZ >> 8;
           break;
 
         case 6:
-          d = (M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 4) - self->posX) >> 8;
+          d = arg1->unk_08->posX - self->posX >> 8;
           break;
 
       }
@@ -309,31 +309,31 @@ s32 Entity46_FindVisiblePlayer(struct Entity *self, u8 *arg1)
       return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, d);
     }
   }
-  return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, M2C_FIELD(arg1, s32 *, 4));
+  return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, arg1->unk_04);
 }
 
-void *Entity46_Spawn(struct Entity *self)
+struct Entity *Entity46_Spawn(struct Entity *self)
 {
-  s32 temp_r0;
-  u8 *temp_r4;
+  struct Entity *temp_r0;
+  struct Entity46Data *temp_r4;
   temp_r0 = Entity_CreateEnemy(0x46, self);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(void *), 0x3C) = Entity_DrawSprite2;
-  M2C_FIELD(temp_r0, void (**)(void *, s32, s32, s32, s32), 0x40) = Entity46_OnHit;
-  Entity_SetHitboxSize((void *) temp_r0, 0x18, 0x10);
-  Sprite_SetShadowSize3(M2C_FIELD(temp_r0, void **, 0x34));
-  Sprite_SetAnim((s32) M2C_FIELD(temp_r0, void **, 0x34), (s32) M2C_FIELD(temp_r0, s8 *, 0x2F), 0);
-  M2C_FIELD(temp_r0, s8 *, 0x2F) = (s8) (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x38), void **, 0x20), s32 *, 8) & 6);
-  temp_r4 = (temp_r0 + 0x2F) + 0x15;
-  Entity46_MeasureSightLength((void *) temp_r0, temp_r4);
-  M2C_FIELD(temp_r4, s32 *, 8) = -1;
-  M2C_FIELD(temp_r0, s8 *, 2) = 1;
+  temp_r0->callback = Entity_DrawSprite2;
+  temp_r0->onHit = Entity46_OnHit;
+  Entity_SetHitboxSize(temp_r0, 0x18, 0x10);
+  Sprite_SetShadowSize3(temp_r0->sprite);
+  Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 0);
+  temp_r0->direction = temp_r0->stats->unk_20->posY & 6;
+  temp_r4 = ENTITY_DATA(temp_r0, Entity46Data);
+  Entity46_MeasureSightLength(temp_r0, temp_r4);
+  temp_r4->unk_08 = -1;
+  temp_r0->state = 1;
   PlayerMask_Clear();
-  Entity46_BlockHomeTile((void *) temp_r0);
-  return (void *) temp_r0;
+  Entity46_BlockHomeTile(temp_r0);
+  return temp_r0;
 }
 
 void Entity46_State0(struct Entity *None)
@@ -342,13 +342,13 @@ void Entity46_State0(struct Entity *None)
 
 void Entity46_State1(struct Entity *self)
 {
-  u8 *temp_r1;
-  temp_r1 = M2C_FIELD(self->stats, void **, 0x20);
-  self->posX = (s32) (M2C_FIELD(temp_r1, s16 *, 4) << 8);
-  self->posY = (s32) (M2C_FIELD(temp_r1, s8 *, 3) << 8);
-  self->posZ = (s32) (M2C_FIELD(temp_r1, s16 *, 6) << 8);
-  self->direction = (u8) (M2C_FIELD(temp_r1, s32 *, 8) & 6);
-  Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 0);
+  struct Entity *temp_r1;
+  temp_r1 = self->stats->unk_20;
+  self->posX = M2C_FIELD(temp_r1, s16 *, 4) << 8;
+  self->posY = ((s8) temp_r1->substate) << 8;
+  self->posZ = M2C_FIELD(temp_r1, s16 *, 6) << 8;
+  self->direction = temp_r1->posY & 6;
+  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0);
   self->state = 2;
 }
 
@@ -356,19 +356,19 @@ void Entity46_State2(struct Entity *self, struct Entity46Data *data)
 {
   if (0x40 & data->unk_02)
   {
-    Sprite_SetAnim((s32) self->sprite, (s32) ((s8) ((u8) self->direction)), 1);
+    Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
     self->state = 3;
   }
 }
 
 void Entity46_State3(struct Entity *self, struct Entity46Data *data)
 {
-  Player_RequestHold(M2C_FIELD(data, void **, 0xC));
+  Player_RequestHold(data->unk_0C);
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    Sprite_SetAnim((s32) self->sprite, (s32) self->direction, 2);
-    Vec3_FromDirection((s32) self->direction, ((u8 *) self) + 0x10, 3, 1);
-    self->flags = (s32) (self->flags | 0x80000000);
+    Sprite_SetAnim(self->sprite, self->direction, 2);
+    Vec3_FromDirection(self->direction, &self->velX, 3, 1);
+    self->flags |= 0x80000000;
     self->state = 4;
     m4aSongNumStart(0xC5);
   }
@@ -376,42 +376,42 @@ void Entity46_State3(struct Entity *self, struct Entity46Data *data)
 
 void Entity46_State4(struct Entity *self, struct Entity46Data *data)
 {
-  self->posX = (s32) (self->posX + self->velX);
-  self->posY = (s32) (self->posY + self->velY);
-  self->posZ = (s32) (self->posZ + self->velZ);
+  self->posX = self->posX + self->velX;
+  self->posY = self->posY + self->velY;
+  self->posZ = self->posZ + self->velZ;
   if (data->unk_0C == Entity_FindTargetablePlayerInRadius(self, 0x18))
   {
     m4aSongNumStart(0xC4);
     Game_GotoStageMode();
-    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
-    data->unk_02 = (u16) (0xFFBF & data->unk_02);
+    PlayerMask_Set(GetPlayerIndex(M2C_FIELD(data, s32 *, 0xC)), 0, 0);
+    data->unk_02 = 0xFFBF & data->unk_02;
     self->state = 1;
     return;
   }
-  Player_RequestHold((void *) data->unk_0C);
+  Player_RequestHold(data->unk_0C);
 }
 
 void Entity46_State5(struct Entity *self, struct Entity46Data *data)
 {
   if (0x40 & data->unk_02)
   {
-    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(M2C_FIELD(data, s32 *, 0xC)), 0, 0);
   }
   Entity46_ClearHomeTile(self);
-  Enemy_DropRewards((s32) self, (s32) (((u8 *) self) + 4), (s32) self->type);
-  KillCount_AddEnemy((s32) self->type);
-  StatsPool_Free((s32) self->stats);
-  Sprite_Free((u32) self->sprite);
-  Entity_Clear((s32) self);
+  Enemy_DropRewards(self, &self->posX, self->type);
+  KillCount_AddEnemy(self->type);
+  StatsPool_Free(self->stats);
+  Sprite_Free(self->sprite);
+  Entity_Clear(self);
 }
 
 void Entity46_Update(struct Entity *self)
 {
-  s32 temp_r0;
+  struct Entity *temp_r0;
   s32 temp_r0_2;
   struct Entity46Data *temp_r5;
   struct Stats *temp_r8;
-  temp_r5 = ((u8 *) self) + 0x44;
+  temp_r5 = ENTITY_DATA(self, Entity46Data);
   temp_r8 = self->stats;
   if (!(0x40 & temp_r5->unk_02))
   {
@@ -422,7 +422,7 @@ void Entity46_Update(struct Entity *self)
       if (PlayerMask_Test(temp_r0_2, 0) == 0)
       {
         PlayerMask_Set(temp_r0_2, 0, 1);
-        temp_r5->unk_02 = (u16) (0x40 | temp_r5->unk_02);
+        temp_r5->unk_02 = 0x40 | temp_r5->unk_02;
         temp_r5->unk_0C = temp_r0;
         Player_DisableUpdate();
       }
@@ -432,12 +432,12 @@ void Entity46_Update(struct Entity *self)
   if (self->active != 0)
   {
     temp_r8->unk_00 = 0x14;
-    temp_r8->unk_2C = 0;
-    if ((!(0x8000 & temp_r5->unk_02)) && (self->flags & 0x80000))
+    M2C_FIELD(temp_r8, s16 *, 0x2C) = 0;
+    if (!(0x8000 & temp_r5->unk_02) && self->flags & 0x80000)
     {
       Entity46_ClearHomeTile(self);
       Entity97_SpawnOrRemove(self);
-      temp_r5->unk_02 = (u16) (0x8000 | temp_r5->unk_02);
+      temp_r5->unk_02 = 0x8000 | temp_r5->unk_02;
     }
   }
 }

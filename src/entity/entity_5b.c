@@ -1,22 +1,22 @@
 #include "global.h"
 
-void *Entity5B_Spawn(struct Entity *self)
+struct Entity *Entity5B_Spawn(struct Entity *self)
 {
-  u8 *e = Entity_Alloc();
+  struct Entity *e = Entity_Alloc();
   u8 *s;
-  void *r;
+  struct Entity *r;
   if (e != 0)
   {
-    Entity_Clear((s32) e);
-    s = M2C_FIELD(e, u8 **, 0x38);
-    e[0] = 3;
-    e[1] = 91;
+    Entity_Clear(e);
+    s = e->stats;
+    e->active = 3;
+    e->type = 91;
     M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
-    M2C_FIELD(e, s32 *, 4) = M2C_FIELD(self, s16 *, 4) << 8;
-    M2C_FIELD(e, s32 *, 8) = ((s8) self->substate) << 8;
-    M2C_FIELD(e, s32 *, 12) = M2C_FIELD(self, s16 *, 6) << 8;
+    e->posX = M2C_FIELD(self, s16 *, 4) << 8;
+    e->posY = ((s8) self->substate) << 8;
+    e->posZ = M2C_FIELD(self, s16 *, 6) << 8;
     M2C_FIELD(e, s32 *, 0x44) = self->velX;
     M2C_FIELD(s, u8 **, 0x20) = self;
     r = e;
@@ -32,6 +32,6 @@ void Entity5B_Update(struct Entity *self)
 {
   if (self->flags & 0x80000)
   {
-    Entity_Clear((s32) self);
+    Entity_Clear(self);
   }
 }

@@ -5,18 +5,18 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   s32 v[3];
   s32 z[3];
   s32 tmp;
-  u8 *r;
-  struct Stats *t;
-  u8 *q = ((u8 *) self) + 0x44;
-  if (!(M2C_FIELD(q, s16 *, 2) & 0x8000))
+  struct Entity *r;
+  struct Entity0BStats *t;
+  struct Entity0BData *q = ENTITY_DATA(self, Entity0BData);
+  if (!(((s16) q->unk_02) & 0x8000))
   {
-    r = Entity_CheckPlayerContact(self, (M2C_FIELD(q, u16 *, 2) & 0x10) == 0, &tmp);
+    r = Entity_CheckPlayerContact(self, (q->unk_02 & 0x10) == 0, &tmp);
     if (r != 0)
     {
       Player_RequestKnockback(r, tmp, 1, 1);
       if (Entity_GetHomeRange(self) > 8)
       {
-        Entity_SetKnockbackScaled((s32) self, (tmp + 4) & 7, 2, 1);
+        Entity_SetKnockbackScaled(self, tmp + 4 & 7, 2, 1);
       }
     }
   }
@@ -25,50 +25,50 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   {
     return;
   }
-  v[0] = self->velX + self->accelX;
-  v[1] = self->velY + self->accelY;
-  v[2] = self->velZ + self->accelZ;
-  z[0] = 0;
-  z[1] = 0;
-  z[2] = 0;
+  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
+  ((struct Entity *) v)->posX = self->velY + self->accelY;
+  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
+  M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
+  ((struct Entity *) z)->posX = 0;
+  ((struct Entity *) z)->posY = 0;
   tmp = Vec3_GetDirection8(z, v, z);
-  if (MapCollision_TestDir((s32) (((u8 *) self) + 4), tmp) == 0)
+  if (MapCollision_TestDir(&self->posX, tmp) == 0)
   {
-    self->posX += v[0];
-    self->posY += v[1];
-    self->posZ += v[2];
+    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
+    self->posY += ((struct Entity *) v)->posX;
+    self->posZ += ((struct Entity *) v)->posY;
     M2C_FIELD(q, s16 *, 2) &= ~1;
   }
   else
   {
     M2C_FIELD(q, s16 *, 2) |= 1;
   }
-  Vec3_DecayByTimeScale((s32) (((u8 *) self) + 0x1C), 0x20);
-  if (((((u8) (self->type - 13)) > 1) && (self->type != 66)) || (((r = Entity_FindTargetablePlayerInRadius(self, 0xB504)) != 0) && (Entity_IsPointOutsideHomeRange(self, r + 4) == 0)))
+  Vec3_DecayByTimeScale(&self->accelX, 0x20);
+  if (((u8) (self->type - 13)) > 1 && self->type != 66 || (r = Entity_FindTargetablePlayerInRadius(self, 0xB504)) != 0 && Entity_IsPointOutsideHomeRange(self, &r->posX) == 0)
   {
-    M2C_FIELD(q, s16 *, 8) -= 1;
-    if (M2C_FIELD(q, s16 *, 8) <= 0)
+    q->unk_08 -= 1;
+    if (q->unk_08 <= 0)
     {
       self->state = 5;
     }
   }
-  if (Entity_IsOutsideHomeRange(self, M2C_FIELD(q, s16 *, 2) & 2) != 0)
+  if (Entity_IsOutsideHomeRange(self, ((s16) q->unk_02) & 2) != 0)
   {
-    M2C_FIELD(q, u16 *, 2) |= 2;
+    q->unk_02 |= 2;
   }
   else
   {
     M2C_FIELD(q, s16 *, 2) &= ~2;
   }
-  if (Entity0B_IsPlayerInRange((s32) self) != 0)
+  if (Entity0B_IsPlayerInRange(self) != 0)
   {
-    M2C_FIELD(q, u16 *, 2) |= 4;
+    q->unk_02 |= 4;
   }
   else
   {
     M2C_FIELD(q, s16 *, 2) &= ~4;
   }
-  if (!(M2C_FIELD(q, s16 *, 2) & 0x8000))
+  if (!(((s16) q->unk_02) & 0x8000))
   {
     t = self->stats;
     if (t->unk_2C != 0)
@@ -89,7 +89,7 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   }
 }
 
-s32 Entity0D_Spawn(struct Entity *self)
+struct Entity *Entity0D_Spawn(struct Entity *self)
 {
-  return (s32) Entity0B_SpawnType(self, 0xD, 0xD);
+  return Entity0B_SpawnType(self, 0xD, 0xD);
 }

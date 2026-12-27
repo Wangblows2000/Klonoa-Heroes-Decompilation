@@ -1,41 +1,41 @@
 #include "global.h"
 
-void *GameplayPack_GetFile(s32 arg0)
+struct LogoWork *GameplayPack_GetFile(s32 arg0)
 {
-  return gGameplayPackPtr + M2C_FIELD((arg0 * 4) + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8)), s32 *, 0);
+  return gGameplayPackPtr + M2C_FIELD((struct LogoWork *) (arg0 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))), s32 *, 0);
 }
 
-void *EnemyAnimPack_GetFile(s32 arg0)
+struct LogoWork *EnemyAnimPack_GetFile(s32 arg0)
 {
-  return gEnemyAnimationsPackPtr + M2C_FIELD((arg0 * 4) + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8)), s32 *, 0);
+  return gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg0 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
 }
 
-void *TpArchive_GetFile(u8 *arg0, s32 arg1)
+struct LogoWork *TpArchive_GetFile(struct LogoWork *arg0, s32 arg1)
 {
-  return arg0 + M2C_FIELD((arg1 * 4) + (arg0 + M2C_FIELD(arg0, s32 *, 8)), s32 *, 0);
+  return ((u8 *) arg0) + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (((u8 *) arg0) + ((s32) arg0->unk_08))), s32 *, 0);
 }
 
 void Sprite_InitPool(void)
 {
   volatile u32 t;
-  volatile u32 *d;
+  struct SpriteInfo *d;
   t = 0;
-  d = (volatile u32 *) 0x40000D4;
-  d[0] = (u32) (&t);
-  d[1] = (u32) gSpriteUsed;
-  d[2] = 0x85000012;
-  d[2];
+  d = 0x40000D4;
+  d->unk_00 = &t;
+  d->unk_04 = (u32) gSpriteUsed;
+  d->unk_08 = 0x85000012;
+  d->unk_08;
   t = 0;
-  d = (volatile u32 *) 0x40000D4;
-  d[0] = (u32) (&t);
-  d[1] = (u32) gSprites;
-  d[2] = 0x850001F8;
-  d[2];
+  d = 0x40000D4;
+  d->unk_00 = &t;
+  d->unk_04 = (u32) gSprites;
+  d->unk_08 = 0x850001F8;
+  d->unk_08;
   gSpriteAffineAttr0 = 0;
   gSpriteAffineAttr1 = 0;
 }
 
-void *Sprite_Alloc(void)
+struct Sprite *Sprite_Alloc(void)
 {
   u8 *p = gSpriteUsed;
   s32 i;
@@ -43,12 +43,12 @@ void *Sprite_Alloc(void)
   volatile u32 *d;
   for (i = 0; i < 72; i++, p++)
   {
-    if ((*p) == 0)
+    if (*p == 0)
     {
       *p = 1;
       t = 0;
-      d = (volatile u32 *) 0x40000D4;
-      d[0] = (u32) (&t);
+      d = 0x40000D4;
+      d[0] = &t;
       d[1] = (u32) ((u8 (*)[28]) (&gSprites))[i];
       d[2] = 0x85000007;
       d[2];
@@ -74,71 +74,76 @@ u32 Sprite_Free(u32 arg0)
   }
 }
 
-s32 Sprite_SetAnimAtFrame(Spr_0344E8 *p, s32 a, u32 b, s32 c)
+s32 Sprite_SetAnimAtFrame(struct Sprite *p, s32 a, u32 b, s32 c)
 {
-    Hd_0344E8 *h;
-    u8 *t, *q;
-    p->f14 &= 0xFF5F;
-    h = p->f0;
-    if (b < h->f6) {
-        p->fC = c;
-        p->fD = 0;
-        p->fE = a & 7;
-        p->f10 = b;
-    } else {
-        p->fC = 0;
-        p->fD = 0;
-        p->fE = a & 7;
-        p->f10 = 0;
-    }
-    t = (u8 *)h + h->fC;
-    q = (u8 *)h + ((s32 *)t)[p->f10];
-    t = q + 16;
-    q = q + ((An0_0344E8 *)q)->f4;
-    q = q + ((s32 *)t)[p->fE];
-    p->f4 = q;
-    t = q + ((An0_0344E8 *)q)->f4;
-    q = q + ((s32 *)t)[p->fC];
-    p->f8 = q;
+  struct LogoWork *h;
+  struct LogoWork *t;
+  struct LogoWork *q;
+  p->unk_14 &= 0xFF5F;
+  h = p->unk_00;
+  if (b < M2C_FIELD(h, s16 *, 6))
+  {
+    p->unk_0C = c;
+    p->unk_0D = 0;
+    p->unk_0E = a & 7;
+    p->unk_10 = b;
+  }
+  else
+  {
+    p->unk_0C = 0;
+    p->unk_0D = 0;
+    p->unk_0E = a & 7;
+    p->unk_10 = 0;
+  }
+  t = ((u8 *) h) + h->unk_0C;
+  q = ((u8 *) h) + ((s32 *) t)[p->unk_10];
+  t = &q->unk_10;
+  q = ((u8 *) q) + q->unk_04;
+  q = ((u8 *) q) + ((s32 *) t)[p->unk_0E];
+  p->unk_04 = q;
+  t = ((u8 *) q) + q->unk_04;
+  q = ((u8 *) q) + ((s32 *) t)[p->unk_0C];
+  p->unk_08 = q;
 }
 
-s32 Sprite_SwitchAnim(Sprite_034568 *p, s32 a, u32 b)
+s32 Sprite_SwitchAnim(struct Sprite *p, s32 a, u32 b)
 {
-    SprHd_034568 *h;
-    u8 *t, *q;
-    Anim_034568 *n;
-    p->f14 &= 0xFFDF;
-    h = p->f0;
-    p->fE = a & 7;
-    if (b < h->f6)
-        p->f10 = b;
-    else
-        p->f10 = 0;
-    t = (u8 *)h + h->fC;
-    q = (u8 *)h + ((s32 *)t)[p->f10];
-    t = q + 16;
-    q = q + ((Anim_034568 *)q)->f4;
-    n = (Anim_034568 *)(q + ((s32 *)t)[p->fE]);
-    p->f4 = n;
-    if (p->fC >= n->f2)
-        p->fC = 0;
-    t = (u8 *)n + n->f4;
-    p->f8 = (Frame_034568 *)((u8 *)n + ((s32 *)t)[p->fC]);
+  struct LogoWork *h;
+  struct LogoWork *t;
+  struct LogoWork *q;
+  struct LogoWork *n;
+  p->unk_14 &= 0xFFDF;
+  h = p->unk_00;
+  p->unk_0E = a & 7;
+  if (b < M2C_FIELD(h, s16 *, 6))
+    p->unk_10 = b;
+  else
+    p->unk_10 = 0;
+  t = ((u8 *) h) + h->unk_0C;
+  q = ((u8 *) h) + ((s32 *) t)[p->unk_10];
+  t = &q->unk_10;
+  q = ((u8 *) q) + q->unk_04;
+  n = ((u8 *) q) + ((s32 *) t)[p->unk_0E];
+  p->unk_04 = n;
+  if (p->unk_0C >= ((s16) n->unk_02))
+    p->unk_0C = 0;
+  t = ((u8 *) n) + n->unk_04;
+  p->unk_08 = ((u8 *) n) + ((s32 *) t)[p->unk_0C];
 }
 
 void Sprite_Stop(struct Sprite *arg0)
 {
-  arg0->unk_14 = (u16) (0x20 | arg0->unk_14);
+  arg0->unk_14 = 0x20 | arg0->unk_14;
 }
 
 void Sprite_Resume(struct Sprite *arg0)
 {
-  arg0->unk_14 = (u16) (0xFFDF & arg0->unk_14);
+  arg0->unk_14 = 0xFFDF & arg0->unk_14;
 }
 
-s32 Sprite_IsStopped(u8 *arg0)
+s32 Sprite_IsStopped(struct Sprite *arg0)
 {
-  if (0x20 & M2C_FIELD(arg0, u16 *, 0x14))
+  if (0x20 & arg0->unk_14)
   {
     return 1;
   }
@@ -150,149 +155,160 @@ s32 Sprite_IsStopped(u8 *arg0)
 
 void Sprite_SetReverse(struct Sprite *arg0)
 {
-  arg0->unk_14 = (u16) (0x100 | arg0->unk_14);
+  arg0->unk_14 = 0x100 | arg0->unk_14;
 }
 
 void Sprite_ClearReverse(struct Sprite *arg0)
 {
-  arg0->unk_14 = (u16) (0xFEFF & arg0->unk_14);
+  arg0->unk_14 = 0xFEFF & arg0->unk_14;
 }
 
 void Sprite_SetFlag400(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0x400 | M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 0x400 | M2C_FIELD(arg0, u16 *, 0x14);
 }
 
 void Sprite_ClearFlag400(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0xFBFF & M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 0xFBFF & M2C_FIELD(arg0, u16 *, 0x14);
 }
 
 void Shadow_EnableBlend(void)
 {
-  gGameState.unk_11E = 1;
+  ((struct GameState *) (&gGameState))->unk_11E = 1;
 }
 
 void Shadow_DisableBlend(void)
 {
-  gGameState.unk_11E = 0;
+  ((struct GameState *) (&gGameState))->unk_11E = 0;
 }
 
 void Sprite_SetOffscreenShadow(struct Sprite *arg0)
 {
-  arg0->unk_14 = (u16) (0x200 | arg0->unk_14);
+  arg0->unk_14 = 0x200 | arg0->unk_14;
 }
 
 void Sprite_ClearOffscreenShadow(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0xFDFF & M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 0xFDFF & M2C_FIELD(arg0, u16 *, 0x14);
 }
 
 void Sprite_SetShadow(struct Sprite *arg0, s32 arg1)
 {
-  arg0->unk_12 = (u8) ((0xF8 & arg0->unk_12) | (arg1 & 7));
+  arg0->unk_12 = 0xF8 & arg0->unk_12 | arg1 & 7;
 }
 
-void Sprite_SetShadowSize3(u8 *arg0)
+void Sprite_SetShadowSize3(struct Sprite *arg0)
 {
-  M2C_FIELD(arg0, u8 *, 0x12) = (u8) (3 | M2C_FIELD(arg0, u8 *, 0x12));
+  arg0->unk_12 = 3 | arg0->unk_12;
 }
 
 void Sprite_ClearShadow(struct Sprite *arg0)
 {
-  arg0->unk_12 = (u8) (0xF8 & arg0->unk_12);
+  arg0->unk_12 = 0xF8 & arg0->unk_12;
 }
-
-typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 p24[2]; s8 f26, f27; u8 p28[4]; s32 flags; } St_0346C8;
-typedef struct Ent_s0346C8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_0346C8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0346C8;
-typedef struct { u16 a; volatile u16 b; u16 c, d; } Key_0346C8;
-typedef struct { u8 p0[0x16]; u16 n; u8 p18[4]; s32 off; } Map_0346C8;
-typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_0346C8 *map; u8 pC4[0x2E]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[0x1E]; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_0346C8 *pl; u8 p138[8]; Key_0346C8 k[3]; s32 f158; u8 p15C[0x3A]; u8 f196; } Game_0346C8;
 
 void Shadow_Draw(s32 x, s32 y, u32 k)
 {
-    if ((*(Game_0346C8 *) &gGameState).f11E == 1) {
-        switch (k) {
-        case 1:
-        default:
-            Oam_AddBackBlend(0x39E, 3, x - 8, y - 4, 0x4000, y);
-            break;
-        case 2:
-            Oam_AddBackBlend(0x39C, 3, x - 8, y - 4, 0x4000, y);
-            break;
-        case 3:
-            Oam_AddBackBlend(0x394, 3, x - 16, y - 8, 0x80004000, y);
-            break;
-        case 4:
-            Oam_AddBackBlend(0x3A0, 3, x - 16, y - 16, 0x80000000, y);
-            break;
-        }
-    } else {
-        switch (k) {
-        case 1:
-        default:
-            Oam_AddBack(0x39E, 3, x - 8, y - 4, 0x4000, y);
-            break;
-        case 2:
-            Oam_AddBack(0x39C, 3, x - 8, y - 4, 0x4000, y);
-            break;
-        case 3:
-            Oam_AddBack(0x394, 3, x - 16, y - 8, 0x80004000, y);
-            break;
-        case 4:
-            Oam_AddBack(0x3A0, 3, x - 16, y - 16, 0x80000000, y);
-            break;
-        }
+  if (((u8) ((struct GameState *) (&gGameState))->unk_11E) == 1)
+  {
+    switch (k)
+    {
+      case 1:
+
+      default:
+        Oam_AddBackBlend(0x39E, 3, x - 8, y - 4, 0x4000, y);
+        break;
+
+      case 2:
+        Oam_AddBackBlend(0x39C, 3, x - 8, y - 4, 0x4000, y);
+        break;
+
+      case 3:
+        Oam_AddBackBlend(0x394, 3, x - 16, y - 8, 0x80004000, y);
+        break;
+
+      case 4:
+        Oam_AddBackBlend(0x3A0, 3, x - 16, y - 16, 0x80000000, y);
+        break;
+
     }
+
+  }
+  else
+  {
+    switch (k)
+    {
+      case 1:
+
+      default:
+        Oam_AddBack(0x39E, 3, x - 8, y - 4, 0x4000, y);
+        break;
+
+      case 2:
+        Oam_AddBack(0x39C, 3, x - 8, y - 4, 0x4000, y);
+        break;
+
+      case 3:
+        Oam_AddBack(0x394, 3, x - 16, y - 8, 0x80004000, y);
+        break;
+
+      case 4:
+        Oam_AddBack(0x3A0, 3, x - 16, y - 16, 0x80000000, y);
+        break;
+
+    }
+
+  }
 }
 
 s32 Sprite_SetAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  return Sprite_SetAnimAtFrame((void *) arg0, arg1, (u32) arg2, 0);
+  return Sprite_SetAnimAtFrame(arg0, arg1, arg2, 0);
 }
 
-void Sprite_SetDirection(u8 *arg0, s32 arg1)
+void Sprite_SetDirection(struct Sprite *arg0, s32 arg1)
 {
-  u8 *p = M2C_FIELD(arg0, u8 **, 0);
-  s32 *q;
-  arg0[14] = arg1 & 7;
-  q = (s32 *) (p + M2C_FIELD(p, s32 *, 12));
-  p += q[M2C_FIELD(arg0, s8 *, 16)];
-  q = (s32 *) (p + 16);
-  p += M2C_FIELD(p, s32 *, 4);
-  p += q[M2C_FIELD(arg0, s8 *, 14)];
-  M2C_FIELD(arg0, u8 **, 4) = p;
-  q = (s32 *) (p + M2C_FIELD(p, s32 *, 4));
-  p += q[M2C_FIELD(arg0, s8 *, 12)];
-  M2C_FIELD(arg0, u8 **, 8) = p;
+  u8 *p = arg0->unk_00;
+  struct LogoWork *q;
+  arg0->unk_0E = arg1 & 7;
+  q = p + ((struct LogoWork *) p)->unk_0C;
+  p += ((s32 *) q)[arg0->unk_10];
+  q = &((struct LogoWork *) p)->unk_10;
+  p += ((struct LogoWork *) p)->unk_04;
+  p += ((s32 *) q)[arg0->unk_0E];
+  arg0->unk_04 = p;
+  q = p + ((struct LogoWork *) p)->unk_04;
+  p += ((s32 *) q)[arg0->unk_0C];
+  arg0->unk_08 = p;
 }
 
-void Sprite_UpdateFramePtr(u8 *arg0, s32 arg1)
+void Sprite_UpdateFramePtr(struct Sprite *arg0, s32 arg1)
 {
-  void *v0;
-  v0 = M2C_FIELD(arg0, void **, 4) + M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4);
-  M2C_FIELD(arg0, void **, 8) = M2C_FIELD(arg0, void **, 4) + M2C_FIELD((M2C_FIELD(arg0, s8 *, 0xC) * 4) + v0, s32 *, 0);
+  struct LogoWork *v0;
+  v0 = ((void *) arg0->unk_04) + arg0->unk_04->unk_04;
+  arg0->unk_08 = ((void *) arg0->unk_04) + M2C_FIELD((struct LogoWork *) (arg0->unk_0C * 4 + ((void *) v0)), s32 *, 0);
 }
 
 s32 Sprite_IsAnimDone(struct Sprite *arg0)
 {
-  if ((0x80 & arg0->unk_14) && (arg0->unk_0D == (((s8) M2C_FIELD(arg0->unk_08, u8 *, 2)) - 1)))
+  if (0x80 & arg0->unk_14 && arg0->unk_0D == ((s8) M2C_FIELD(arg0->unk_08, u8 *, 2)) - 1)
   {
     return 1;
   }
   return 0;
 }
 
-s32 Sprite_FrameChanged(u8 *arg0)
+s32 Sprite_FrameChanged(struct Sprite *arg0)
 {
-  if (0x40 & M2C_FIELD(arg0, u16 *, 0x14))
+  if (0x40 & arg0->unk_14)
   {
     return 1;
   }
   return 0;
 }
 
-s32 Sprite_SetAffine(s32 arg0, s32 arg1, s32 arg2)
+s32 Sprite_SetAffine(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
   *((s16 *) (&gSpriteAffineAttr1)) = arg1 << 9;
   if (arg2)
@@ -307,57 +323,55 @@ s32 Sprite_SetAffine(s32 arg0, s32 arg1, s32 arg2)
 
 void Sprite_SetPriorityOffset(struct Sprite *arg0, s32 arg1)
 {
-  arg0->unk_18 = (s8) arg1;
+  arg0->unk_18 = arg1;
 }
 
-void Sprite_LoadPalette(u8 *arg0, s32 arg1)
+void Sprite_LoadPalette(struct Sprite *arg0, s32 arg1)
 {
   s32 v2;
-  u8 *v1;
+  struct LogoWork *v1;
   u8 v0;
-  u8 *temp_r2;
-  u8 *temp_r2_2;
-  temp_r2 = M2C_FIELD(arg0, void **, 8);
-  v0 = M2C_FIELD(temp_r2 + M2C_FIELD(temp_r2, u32 *, 4), u8 *, 8);
-  v2 = ((u8) v0) >> 4;
-  temp_r2_2 = M2C_FIELD(arg0, void **, 0);
-  v1 = (M2C_FIELD(temp_r2_2, s32 *, 8) + temp_r2_2) + (v2 << 5);
+  struct LogoWork *temp_r2;
+  struct LogoWork *temp_r2_2;
+  temp_r2 = arg0->unk_08;
+  v0 = M2C_FIELD((struct LogoWork *) (((u8 *) temp_r2) + ((u32) temp_r2->unk_04)), u8 *, 8);
+  v2 = v0 >> 4;
+  temp_r2_2 = arg0->unk_00;
+  v1 = ((s32) temp_r2_2->unk_08) + ((u8 *) temp_r2_2) + (v2 << 5);
   Palette_LoadSlot(arg1, 1, v1);
 }
 
 void Sprite_ClearPaletteLock1(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0xFFEF & M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 0xFFEF & M2C_FIELD(arg0, u16 *, 0x14);
 }
 
-void Sprite_SetPaletteLock1(u8 *arg0)
+void Sprite_SetPaletteLock1(struct Sprite *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0x10 | M2C_FIELD(arg0, u16 *, 0x14));
+  arg0->unk_14 = 0x10 | arg0->unk_14;
 }
 
 void Sprite_ClearPaletteLock2(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (0xFFF7 & M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 0xFFF7 & M2C_FIELD(arg0, u16 *, 0x14);
 }
 
 void Sprite_SetPaletteLock2(u8 *arg0)
 {
-  M2C_FIELD(arg0, u16 *, 0x14) = (u16) (8 | M2C_FIELD(arg0, u16 *, 0x14));
+  M2C_FIELD(arg0, u16 *, 0x14) = 8 | M2C_FIELD(arg0, u16 *, 0x14);
 }
 
-void SpritePart_PaletteFixed(u8 *arg0, u8 *arg1)
+void SpritePart_PaletteFixed(struct Sprite *arg0, struct LogoWork *arg1)
 {
-  M2C_FIELD(arg0, u8 *, 0xF) = (u8) M2C_FIELD(arg1, u8 *, 9);
+  arg0->unk_0F = M2C_FIELD(arg1, u8 *, 9);
 }
 
-typedef struct { u8 p0[8]; u8 f8; u8 p9[7]; } Pa_034900;
-typedef struct { u8 p0[0xF]; u8 fF; u8 p10; u8 f11; u8 p12[4]; u8 f16, f17; } Spr_034900;
-
-void SpritePart_PaletteAllocated(void *p, void *o) {
-  s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(((Spr_034900 *)p)->f17);
-  s32 t = (((Pa_034900 *)o)->f8 >> 4) + ((Spr_034900 *)p)->f16;
+void SpritePart_PaletteAllocated(struct Sprite *p, struct LogoWork *o)
+{
+  s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->unk_17);
+  s32 t = (M2C_FIELD(o, u8 *, 8) >> 4) + p->unk_16;
   s32 i;
-  if (((Spr_034900 *)p)->f11 == 0U)
+  if (p->unk_11 == 0U)
   {
     i = 0;
     while (i < 8)
@@ -366,73 +380,73 @@ void SpritePart_PaletteAllocated(void *p, void *o) {
       i++;
     }
 
-    ((Spr_034900 *)p)->fF = m;
-  gSpritePaletteMap[((Spr_034900 *)p)->f11] = t;
-  ((Spr_034900 *)p)->f11++;
+    p->unk_0F = m;
+    gSpritePaletteMap[p->unk_11] = t;
+    p->unk_11++;
   }
   else
   {
-    for (i = 0; (i < 8) && (gSpritePaletteMap[i] != 0xFF); i++)
+    for (i = 0; i < 8 && gSpritePaletteMap[i] != 0xFF; i++)
     {
       if (gSpritePaletteMap[i] == t)
       {
-((Spr_034900 *)p)->fF = m + i;
+        p->unk_0F = m + i;
         return;
       }
     }
 
-    ((Spr_034900 *)p)->fF = ((Spr_034900 *)p)->f11 + m;
-  gSpritePaletteMap[((Spr_034900 *)p)->f11] = t;
-  ((Spr_034900 *)p)->f11++;
+    p->unk_0F = p->unk_11 + m;
+    gSpritePaletteMap[p->unk_11] = t;
+    p->unk_11++;
   }
 }
 
-void SpritePart_PaletteMinus10(u8 *arg0, u8 *arg1)
+void SpritePart_PaletteMinus10(struct Sprite *arg0, struct LogoWork *arg1)
 {
-  M2C_FIELD(arg0, s8 *, 0xF) = (s8) (M2C_FIELD(arg1, u8 *, 9) - 0xA);
+  arg0->unk_0F = M2C_FIELD(arg1, u8 *, 9) - 0xA;
 }
 
-void SpritePart_PaletteLoad(u8 *arg0, u8 *arg1)
+void SpritePart_PaletteLoad(struct Sprite *arg0, struct LogoWork *arg1)
 {
-  s32 v = arg1[9];
+  s32 v = M2C_FIELD(arg1, u8 *, 9);
   s32 n;
-  u8 *p;
-  arg0[15] = v;
-  if ((v == 1) && (M2C_FIELD(arg0, u16 *, 20) & 16))
+  struct LogoWork *p;
+  arg0->unk_0F = v;
+  if (v == 1 && arg0->unk_14 & 16)
   {
     return;
   }
-  if ((v == 2) && (M2C_FIELD(arg0, u16 *, 20) & 8))
+  if (v == 2 && arg0->unk_14 & 8)
   {
     return;
   }
   if (v == 3)
   {
-    if (M2C_FIELD(arg0, u16 *, 20) & 16)
+    if (arg0->unk_14 & 16)
     {
       return;
     }
     v = 6;
-    arg0[15] = v;
+    arg0->unk_0F = v;
   }
   if (v == 1)
   {
-    n = ((arg1[8] >> 4) + arg0[22]) + arg0[23];
+    n = (M2C_FIELD(arg1, u8 *, 8) >> 4) + arg0->unk_16 + arg0->unk_17;
   }
   else
   {
-    n = arg1[8] >> 4;
+    n = M2C_FIELD(arg1, u8 *, 8) >> 4;
   }
-  p = M2C_FIELD(arg0, u8 **, 0);
-  Palette_LoadSlot(v, 1, (u16 *) ((p + M2C_FIELD(p, s32 *, 8)) + (n * 32)));
+  p = arg0->unk_00;
+  Palette_LoadSlot(v, 1, ((u8 *) p) + ((s32) p->unk_08) + n * 32);
 }
 
-void SpritePart_ApplyPalette(u8 *arg0, u8 *arg1)
+void SpritePart_ApplyPalette(struct Sprite *arg0, struct LogoWork *arg1)
 {
   s32 t;
   s32 v;
   u8 *q;
-  v = (s32) arg1;
+  v = arg1;
   if (arg0)
   {
     t = v;
@@ -441,44 +455,44 @@ void SpritePart_ApplyPalette(u8 *arg0, u8 *arg1)
   {
     t = v;
   }
-  if (arg1[8] & 0x80)
+  if (M2C_FIELD(arg1, u8 *, 8) & 0x80)
   {
     SpritePart_PaletteLoad(arg0, arg1);
   }
   else
   {
-    gUnk_08251390[arg1[8] & 0xF](arg0, arg1);
+    gUnk_08251390[M2C_FIELD(arg1, u8 *, 8) & 0xF](arg0, arg1);
     v = t;
   }
 }
 
-void Sprite_AllocPalettes(u8 *arg0, s32 arg1)
+void Sprite_AllocPalettes(struct Sprite *arg0, s32 arg1)
 {
   s32 n;
   s32 i;
   u8 *p;
-  u8 *h;
+  struct LogoWork *h;
   struct B
   {
     u8 a : 4;
     u8 b : 4;
   };
-  if (arg0[23] == 0)
+  if (arg0->unk_17 == 0)
   {
-    arg0[23] = arg1;
+    arg0->unk_17 = arg1;
   }
   n = 0;
-  h = M2C_FIELD(arg0, u8 **, 8);
-  p = h + M2C_FIELD(h, s32 *, 4);
-  for (i = 0; i < ((s8) M2C_FIELD(arg0, u8 **, 8)[3]); i++, p += 16)
+  h = arg0->unk_08;
+  p = ((u8 *) h) + h->unk_04;
+  for (i = 0; i < ((s8) M2C_FIELD(arg0->unk_08, u8 *, 3)); i++, p += 16)
   {
-    if ((p[8] & 15) == 1)
+    if ((M2C_FIELD((struct LogoWork *) p, u8 *, 8) & 15) == 1)
     {
-      s32 k = ((p[8] >> 4) & 15) + arg0[22];
+      s32 k = (M2C_FIELD((struct LogoWork *) p, u8 *, 8) >> 4 & 15) + arg0->unk_16;
       s32 q = M2C_FIELD(arg0, s32 *, 0);
-      q += M2C_FIELD(q, s32 *, 8);
+      q += (s32) ((struct LogoWork *) q)->unk_08;
       q += k * 32;
-      EnemyPalette_Load(arg0[23], q, n);
+      EnemyPalette_Load(arg0->unk_17, q, n);
       n++;
     }
   }
@@ -486,133 +500,158 @@ void Sprite_AllocPalettes(u8 *arg0, s32 arg1)
 }
 
 typedef struct { s8 f0, f1; u16 f2, f4, f6; u8 f8, f9; u16 fA; s32 fC; } Part_034A94;
-typedef struct { u8 p0[2]; s16 f2; s32 f4; } Anim_034A94;
-typedef struct { u8 p0[3]; s8 f3; s32 f4; } Frame_034A94;
-typedef struct { u8 p0[6]; s16 f6; s32 f8, fC, f10; } SprHd_034A94;
-typedef struct { SprHd_034A94 *f0; Anim_034A94 *f4; Frame_034A94 *f8; s8 fC, fD, fE, fF, f10; u8 f11, p12[2]; u16 f14; u8 f16, f17; s8 f18; } Sprite_034A94;
 
-void Sprite_AllocPalettesMin(void *p, s32 b, u32 c) {
-    u8 *s, *q;
-    u32 n;
-    s32 i, t;
-    Part_034A94 *o;
-    if (((Sprite_034A94 *)p)->f17 == 0)
-        ((Sprite_034A94 *)p)->f17 = b;
-    s = 0;
-    n = 0;
-    o = (Part_034A94 *)((u8 *)((Sprite_034A94 *)p)->f8 + ((Sprite_034A94 *)p)->f8->f4);
-    for (i = 0; i < ((Sprite_034A94 *)p)->f8->f3; i++, o++) {
-        if ((o->f8 & 15) == 1) {
-            t = ((o->f8 >> 4) & 15) + ((Sprite_034A94 *)p)->f16;
-            q = (u8 *)((Sprite_034A94 *)p)->f0 + ((Sprite_034A94 *)p)->f0->f8;
-            q += t * 32;
-            s = q;
-            EnemyPalette_Load(((Sprite_034A94 *)p)->f17, s, n);
-            n++;
-        }
+void Sprite_AllocPalettesMin(struct Sprite *p, s32 b, u32 c)
+{
+  struct LogoWork *s;
+  u8 *q;
+  u32 n;
+  s32 i;
+  s32 t;
+  Part_034A94 *o;
+  if (p->unk_17 == 0)
+    p->unk_17 = b;
+  s = 0;
+  n = 0;
+  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
+  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  {
+    if ((M2C_FIELD((struct LogoWork *) o, u8 *, 8) & 15) == 1)
+    {
+      t = (M2C_FIELD((struct LogoWork *) o, u8 *, 8) >> 4 & 15) + p->unk_16;
+      q = ((u8 *) p->unk_00) + ((s32) p->unk_00->unk_08);
+      q += t * 32;
+      s = q;
+      EnemyPalette_Load(p->unk_17, s, n);
+      n++;
     }
-if (n != 0 && n < c) { i = n; do { EnemyPalette_Load(((Sprite_034A94 *)p)->f17, s, n); n++; i++; } while (i < c); }
-}
+  }
 
-void Sprite_ReloadPalettes(Spr_034B2C *p, s32 b)
-{
-    Pa_034B2C *o;
-    Fr_034B2C *fr;
-    u8 *s;
-    s32 i, j, n, m, f, t;
-    if (p->f17 == 0)
-        p->f17 = b;
-    fr = p->f8;
-    o = (Pa_034B2C *)((u8 *)fr + fr->f4);
-    m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->f17);
-    n = 0;
-    for (i = 0; i < 8; i++)
-        gSpritePaletteMap[i] |= 0xFF;
-    for (i = 0; i < p->f8->f3; i++, o++) {
-        if ((o->f8 & 15) == 1) {
-            f = 1;
-            t = ((o->f8 >> 4) & 15) + p->f16;
-            for (j = 0; j < 8 && gSpritePaletteMap[j] != 0xFF; j++) {
-                if (gSpritePaletteMap[j] == t) {
-                    f = 0;
-                    break;
-                }
-            }
-            if (f == 1) {
-                s = p->f0;
-                s += *(s32 *)(s + 8);
-                s += t * 32;
-                Palette_LoadSlot(m + n, 1, (u16 *)s);
-                gSpritePaletteMap[n] = t;
-                n++;
-            }
-        }
+  if (n != 0 && n < c)
+  {
+    i = n;
+    do
+    {
+      EnemyPalette_Load(p->unk_17, s, n);
+      n++;
+      i++;
     }
+    while (i < c);
+  }
 }
 
-void Sprite_SetPaletteOffsets(u8 *arg0, s32 arg1, s32 arg2)
+void Sprite_ReloadPalettes(struct Sprite *p, s32 b)
 {
-  M2C_FIELD(arg0, s8 *, 0x16) = (s8) arg1;
-  M2C_FIELD(arg0, s8 *, 0x17) = (s8) arg2;
+  Pa_034B2C *o;
+  struct LogoWork *fr;
+  u8 *s;
+  s32 i;
+  s32 j;
+  s32 n;
+  s32 m;
+  s32 f;
+  s32 t;
+  if (p->unk_17 == 0)
+    p->unk_17 = b;
+  fr = p->unk_08;
+  o = ((u8 *) fr) + fr->unk_04;
+  m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->unk_17);
+  n = 0;
+  for (i = 0; i < 8; i++)
+    gSpritePaletteMap[i] |= 0xFF;
+
+  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  {
+    if ((M2C_FIELD((struct LogoWork *) o, u8 *, 8) & 15) == 1)
+    {
+      f = 1;
+      t = (M2C_FIELD((struct LogoWork *) o, u8 *, 8) >> 4 & 15) + p->unk_16;
+      for (j = 0; j < 8 && gSpritePaletteMap[j] != 0xFF; j++)
+      {
+        if (gSpritePaletteMap[j] == t)
+        {
+          f = 0;
+          break;
+        }
+      }
+
+      if (f == 1)
+      {
+        s = p->unk_00;
+        s += (s32) ((struct LogoWork *) s)->unk_08;
+        s += t * 32;
+        Palette_LoadSlot(m + n, 1, s);
+        gSpritePaletteMap[n] = t;
+        n++;
+      }
+    }
+  }
+
 }
 
-void Sprite_SetPaletteVariant(u8 *arg0, s32 arg1, s32 arg2)
+void Sprite_SetPaletteOffsets(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  M2C_FIELD(arg0, s8 *, 0x16) = (s8) arg1;
+  arg0->unk_16 = arg1;
+  arg0->unk_17 = arg2;
+}
+
+void Sprite_SetPaletteVariant(struct Sprite *arg0, struct LogoWork *arg1, s32 arg2)
+{
+  arg0->unk_16 = arg1;
   if (1 == arg2)
   {
-    M2C_FIELD(arg0, s8 *, 0x17) = 3;
+    arg0->unk_17 = 3;
   }
   else
   {
-    M2C_FIELD(arg0, s8 *, 0x17) = 0;
+    arg0->unk_17 = 0;
   }
 }
 
-void Sprite_SetPaletteOffset(u8 *arg0, s32 arg1)
+void Sprite_SetPaletteOffset(struct Sprite *arg0, struct LogoWork *arg1)
 {
-  M2C_FIELD(arg0, s8 *, 0x16) = (s8) arg1;
-  M2C_FIELD(arg0, s8 *, 0x17) = 0;
+  arg0->unk_16 = arg1;
+  arg0->unk_17 = 0;
 }
 
-void Sprite_SetFile(u8 *arg0, s32 arg1)
+void Sprite_SetFile(struct Sprite *arg0, struct LogoWork *arg1)
 {
-  M2C_FIELD(arg0, s32 *, 0) = arg1;
-  M2C_FIELD(arg0, s8 *, 0x13) = 0;
+  arg0->unk_00 = arg1;
+  arg0->unk_13 = 0;
 }
 
-void Sprite_InitEnemyAnim(u8 *arg0, s32 arg1, s32 arg2)
+void Sprite_InitEnemyAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  if (M2C_FIELD(arg0, u8 *, 0x17) == 0)
+  if (arg0->unk_17 == 0)
   {
-    M2C_FIELD(arg0, u8 *, 0x17) = (u8) arg1;
+    arg0->unk_17 = arg1;
   }
-  M2C_FIELD(arg0, void **, 0) = (void *) (gEnemyAnimationsPackPtr + M2C_FIELD((arg1 * 4) + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8)), s32 *, 0));
-  M2C_FIELD(arg0, s8 *, 0x13) = (s8) arg1;
-  Sprite_SetAnimAtFrame(arg0, 0, (u32) arg2, 0);
-  Sprite_AllocPalettes(arg0, (s32) M2C_FIELD(arg0, u8 *, 0x17));
+  arg0->unk_00 = gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_13 = arg1;
+  Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
+  Sprite_AllocPalettes(arg0, arg0->unk_17);
 }
 
 void Sprite_InitEnemyMinPalettes(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
   if (arg0->unk_17 == 0)
   {
-    arg0->unk_17 = (u8) arg1;
+    arg0->unk_17 = arg1;
   }
-  arg0->unk_00 = (void *) (gEnemyAnimationsPackPtr + M2C_FIELD((arg1 * 4) + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8)), s32 *, 0));
-  arg0->unk_13 = (s8) arg1;
+  arg0->unk_00 = gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_13 = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, 0U, 0);
-  Sprite_AllocPalettesMin(arg0, (s32) arg0->unk_17, (u32) arg2);
+  Sprite_AllocPalettesMin(arg0, arg0->unk_17, arg2);
 }
 
-void Sprite_InitEnemy(s32 arg0, s32 arg1)
+void Sprite_InitEnemy(struct Sprite *arg0, s32 arg1)
 {
-  Sprite_InitEnemyAnim((void *) arg0, arg1, 0);
+  Sprite_InitEnemyAnim(arg0, arg1, 0);
 }
 
-void Sprite_InitGameplayAnim(u8 *arg0, s32 arg1, s32 arg2)
+void Sprite_InitGameplayAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  M2C_FIELD(arg0, void **, 0) = (void *) (gGameplayPackPtr + M2C_FIELD((arg1 * 4) + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8)), s32 *, 0));
-  M2C_FIELD(arg0, s8 *, 0x13) = (s8) arg1;
-  Sprite_SetAnimAtFrame(arg0, 0, (u32) arg2, 0);
+  arg0->unk_00 = gGameplayPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_13 = arg1;
+  Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
 }

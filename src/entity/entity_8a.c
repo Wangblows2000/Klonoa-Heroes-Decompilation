@@ -2,7 +2,7 @@
 
 void Entity8A_Update(struct Entity *self)
 {
-  switch (((u8 *) self)[2])
+  switch (self->state)
   {
     case 0:
       break;
@@ -28,12 +28,12 @@ void Entity8A_Update(struct Entity *self)
   {
     if ((s32) self->stats)
     {
-      StatsPool_Free((s32) self->stats);
+      StatsPool_Free(self->stats);
     }
     if ((s32) self->sprite)
     {
-      Sprite_Free((u32) self->sprite);
+      Sprite_Free(self->sprite);
     }
-    Entity_Clear((s32) self);
+    Entity_Clear(self);
   }
 }

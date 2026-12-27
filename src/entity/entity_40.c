@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 Entity40_Spawn(struct Entity *self)
+struct Entity *Entity40_Spawn(struct Entity *self)
 {
-  return (s32) Entity01_SpawnType((void *) self, 0x40);
+  return Entity01_SpawnType(self, 0x40);
 }

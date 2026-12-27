@@ -1,44 +1,44 @@
 #include "global.h"
 
-void *Entity65_SpawnOnTarget(u8 *arg0, s32 arg1)
+struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
 {
   s16 temp_r1;
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct Entity *temp_r0;
+  struct EnemyStatsInfo *temp_r0_2;
   temp_r0 = Entity_CreateEffectAnim(0x65, 0xB);
   if (temp_r0 == 0)
   {
     return 0;
   }
-  if (0x10 & EntityType_GetFlags(M2C_FIELD(arg0, u8 *, 1)))
+  if (0x10 & EntityType_GetFlags(arg0->type))
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 1);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 2);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
   }
-  M2C_FIELD(temp_r0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
-  M2C_FIELD(temp_r0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
-  M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+  temp_r0->posX = arg0->posX;
+  temp_r0->posY = arg0->posY;
+  temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  M2C_FIELD(temp_r0, s32 *, 0x44) = (s32) M2C_FIELD(temp_r0_2, s16 *, 0x16);
-  M2C_FIELD(temp_r0, void **, 0x48) = arg0;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_00 = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_04 = arg0;
   temp_r1 = M2C_FIELD(temp_r0_2, s16 *, 0x16);
-  M2C_FIELD(temp_r0, s32 *, 0x4C) = (s32) temp_r1;
-  M2C_FIELD(temp_r0, s32 *, 0x50) = (s32) M2C_FIELD(temp_r0_2, s16 *, 0x1E);
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = temp_r1;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_0C = temp_r0_2->unk_1E;
   if (((s32) temp_r1) < 0)
   {
-    M2C_FIELD(temp_r0, s32 *, 0x4C) = 1;
+    ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = 1;
   }
-  Sprite_SetPriorityOffset((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 4);
+  Sprite_SetPriorityOffset(temp_r0->sprite, 4);
   Entity_PlaySoundIfOnScreen(temp_r0, 0xB0);
   return temp_r0;
 }
 
-void *Entity65_SpawnWithAmount(struct Entity *self, s32 arg1, s32 arg2)
+struct Entity *Entity65_SpawnWithAmount(struct Entity *self, s32 arg1, s32 arg2)
 {
-  u8 *temp_r0;
+  struct Entity *temp_r0;
   temp_r0 = Entity_CreateEffectAnim(0x65, 0xB);
   if (temp_r0 == 0)
   {
@@ -46,24 +46,24 @@ void *Entity65_SpawnWithAmount(struct Entity *self, s32 arg1, s32 arg2)
   }
   if (0x10 & EntityType_GetFlags(self->type))
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 1);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s32) ((s8) M2C_FIELD(temp_r0, u8 *, 0x2F)), 2);
+    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
   }
-  M2C_FIELD(temp_r0, s32 *, 4) = (s32) self->posX;
-  M2C_FIELD(temp_r0, s32 *, 8) = (s32) self->posY;
-  M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) self->posZ;
-  M2C_FIELD(temp_r0, s32 *, 0x44) = arg1;
-  M2C_FIELD(temp_r0, void **, 0x48) = self;
-  M2C_FIELD(temp_r0, s32 *, 0x4C) = arg1;
-  M2C_FIELD(temp_r0, s32 *, 0x50) = arg2;
+  temp_r0->posX = self->posX;
+  temp_r0->posY = self->posY;
+  temp_r0->posZ = self->posZ;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_00 = arg1;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_04 = self;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = arg1;
+  ENTITY_DATA(temp_r0, Entity65Data)->unk_0C = arg2;
   if (arg1 < 0)
   {
-    M2C_FIELD(temp_r0, s32 *, 0x4C) = 1;
+    ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = 1;
   }
-  Sprite_SetPriorityOffset((void *) M2C_FIELD(temp_r0, s32 *, 0x34), 8);
+  Sprite_SetPriorityOffset(temp_r0->sprite, 8);
   Entity_PlaySoundIfOnScreen(temp_r0, 0xB0);
   return temp_r0;
 }
@@ -75,38 +75,38 @@ void Entity65_Update(struct Entity *self)
   s32 temp_r3;
   s32 temp_r4;
   s32 temp_r5;
-  u8 *temp_r0;
-  u8 *temp_r6;
+  struct Entity *temp_r0;
+  struct Entity65Stats *temp_r6;
   temp_r0 = ENTITY_DATA(self, Entity65Data)->unk_04;
   temp_r1 = ENTITY_DATA(self, Entity65Data)->unk_00;
   temp_r3 = temp_r1 - 1;
   ENTITY_DATA(self, Entity65Data)->unk_00 = temp_r3;
-  if (M2C_FIELD(temp_r0, u8 *, 0) == 3)
+  if (temp_r0->active == 3)
   {
-    temp_r6 = M2C_FIELD(temp_r0, void **, 0x38);
-    if (M2C_FIELD(temp_r6, s16 *, 0) > 0)
+    temp_r6 = temp_r0->stats;
+    if (((s16) temp_r6->unk_00) > 0)
     {
       if (temp_r3 <= ENTITY_DATA(self, Entity65Data)->unk_08)
       {
         temp_r4 = ENTITY_DATA(self, Entity65Data)->unk_0C;
         sp0 = self;
-        temp_r5 = ((temp_r4 * temp_r1) / ENTITY_DATA(self, Entity65Data)->unk_08) - ((temp_r3 * temp_r4) / ENTITY_DATA(self, Entity65Data)->unk_08);
+        temp_r5 = temp_r4 * temp_r1 / ENTITY_DATA(self, Entity65Data)->unk_08 - temp_r3 * temp_r4 / ENTITY_DATA(self, Entity65Data)->unk_08;
         if (temp_r5 > 0)
         {
-          if (M2C_FIELD(temp_r6, s16 *, 0) < (M2C_FIELD(temp_r6, s16 *, 2) - temp_r5))
+          if (((s16) temp_r6->unk_00) < temp_r6->unk_02 - temp_r5)
           {
-            M2C_FIELD(temp_r6, u16 *, 0) = M2C_FIELD(temp_r6, u16 *, 0) + temp_r5;
+            temp_r6->unk_00 = temp_r6->unk_00 + temp_r5;
           }
           else
           {
-            M2C_FIELD(temp_r6, u16 *, 0) = M2C_FIELD(temp_r6, u16 *, 2);
+            temp_r6->unk_00 = M2C_FIELD(temp_r6, u16 *, 2);
           }
         }
-        M2C_FIELD(temp_r6, s16 *, 0x2C) = 0x78;
+        temp_r6->unk_2C = 0x78;
       }
-      self->posX = M2C_FIELD(temp_r0, s32 *, 4);
-      self->posY = M2C_FIELD(temp_r0, s32 *, 8);
-      self->posZ = M2C_FIELD(temp_r0, s32 *, 0xC);
+      self->posX = temp_r0->posX;
+      self->posY = temp_r0->posY;
+      self->posZ = temp_r0->posZ;
     }
   }
   else
@@ -116,7 +116,7 @@ void Entity65_Update(struct Entity *self)
   if (ENTITY_DATA(self, Entity65Data)->unk_00 <= 0)
   {
     sp0 = self;
-    Sprite_Free((u32) self->sprite);
+    Sprite_Free(self->sprite);
     Entity_Clear(self);
   }
 }

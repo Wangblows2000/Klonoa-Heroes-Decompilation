@@ -1,60 +1,60 @@
 #include "global.h"
 
-void Entity0B_OnHitKnockback(s32 arg0, s32 arg1, s32 arg2)
+void Entity0B_OnHitKnockback(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
 }
 
 extern u8 gEntity0BAnimIds_016CA4[][3] __asm__("gEntity0BAnimIds");
 
-void *Entity0B_SpawnType(struct Entity *self, s32 arg1, s32 arg2)
+struct Entity *Entity0B_SpawnType(struct Entity *self, s32 arg1, s32 arg2)
 {
-  u8 *p;
-  u8 *q;
+  struct Entity *p;
+  struct Entity0BData *q;
   s32 n;
-  p = (u8 *) Entity_CreateEnemy(arg1, self);
+  p = Entity_CreateEnemy(arg1, self);
   if (p == 0)
   {
     return 0;
   }
   if (Entity_GetHomeRange(p) > 8)
   {
-    M2C_FIELD(p, void (**)(s32, s32, s32), 0x40) = Entity0B_OnHitKnockback;
+    p->onHit = Entity0B_OnHitKnockback;
   }
   Entity_SetHitboxSize(p, 8, 0x10);
-  Sprite_SetShadowSize3(M2C_FIELD(p, u8 **, 0x34));
-  q = p + 0x44;
-  n = M2C_FIELD(EnemyStats_GetEntry(0, arg1), s8 *, 0x15) * 60;
-  M2C_FIELD(p, u8 *, 0x2F) = Random_Next() & 6;
-  M2C_FIELD(q, s16 *, 0) = 0;
-  M2C_FIELD(q, s16 *, 8) = n + (Random_Next() & 0x7F);
-  M2C_FIELD(q, s16 *, 0xA) = n;
+  Sprite_SetShadowSize3(p->sprite);
+  q = ENTITY_DATA(p, Entity0BData);
+  n = ((s8) EnemyStats_GetEntry(0, arg1)->unk_15) * 60;
+  p->direction = Random_Next() & 6;
+  q->unk_00 = 0;
+  q->unk_08 = n + (Random_Next() & 0x7F);
+  q->unk_0A = n;
   switch (arg2)
   {
     case 0:
 
     default:
-      M2C_FIELD(q, u8 *, 0xC) = 0;
+      q->unk_0C = 0;
       break;
 
     case 13:
-      M2C_FIELD(q, u8 *, 0xC) = 1;
+      q->unk_0C = 1;
       break;
 
     case 15:
-      M2C_FIELD(q, u8 *, 0xC) = 2;
+      q->unk_0C = 2;
       break;
 
   }
 
-  M2C_FIELD(p, u8 *, 2) = 1;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), M2C_FIELD(p, s8 *, 0x2F), gEntity0BAnimIds_016CA4[M2C_FIELD(q, u8 *, 0xC)][0]);
+  p->state = 1;
+  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, gEntity0BAnimIds_016CA4[q->unk_0C][0]);
   return p;
 }
 
 s32 Entity0B_IsPlayerInRange(struct Entity *self)
 {
-  if (0 != Entity_FindTargetablePlayerInRadius((void *) self, Entity_GetRange1((void *) self)))
+  if (0 != Entity_FindTargetablePlayerInRadius(self, Entity_GetRange1(self)))
   {
     return 1;
   }
@@ -73,9 +73,9 @@ void Entity0B_State1(struct Entity *self, struct Entity0BData *data)
   if (Entity_GetHomeRange(self) <= 8)
   {
     self->direction = 0;
-    if (M2C_FIELD(self->sprite, s8 *, 0x10) != gEntity0BAnimIds_016D88[data->unk_0C][1])
+    if (self->sprite->unk_10 != gEntity0BAnimIds_016D88[data->unk_0C][1])
     {
-      Sprite_SetAnim((s32) self->sprite, 0, gEntity0BAnimIds_016D88[data->unk_0C][1]);
+      Sprite_SetAnim(self->sprite, 0, gEntity0BAnimIds_016D88[data->unk_0C][1]);
     }
     return;
   }
@@ -83,17 +83,17 @@ void Entity0B_State1(struct Entity *self, struct Entity0BData *data)
   {
     if (Random_Next() & 1)
     {
-      data->unk_04 = (self->direction + 2) & 6;
+      data->unk_04 = self->direction + 2 & 6;
     }
     else
     {
-      data->unk_04 = (self->direction - 2) & 6;
+      data->unk_04 = self->direction - 2 & 6;
     }
     if (data->unk_02 & 4)
     {
-      if (Entity_IsPlayerInDirection((s32) self, data->unk_04) == 0)
+      if (Entity_IsPlayerInDirection(self, data->unk_04) == 0)
       {
-        data->unk_04 = (data->unk_04 + 4) & 6;
+        data->unk_04 = data->unk_04 + 4 & 6;
         data->unk_02 |= 0x20;
       }
     }
@@ -109,7 +109,7 @@ void Entity0B_State1(struct Entity *self, struct Entity0BData *data)
     {
       if (data->unk_02 & 4)
       {
-        data->unk_04 = (Entity_GetDirection4ToPlayer((s32) self) + 4) & 6;
+        data->unk_04 = Entity_GetDirection4ToPlayer(self) + 4 & 6;
         data->unk_02 |= 0x40;
       }
       else
@@ -118,10 +118,10 @@ void Entity0B_State1(struct Entity *self, struct Entity0BData *data)
       }
     }
   }
-  data->unk_04 = Entity_PickOpenDirection4(self->direction, data->unk_04, (s32) (((u8 *) self) + 4));
+  data->unk_04 = Entity_PickOpenDirection4(self->direction, data->unk_04, &self->posX);
   if (data->unk_04 != self->direction)
   {
-    Sprite_SetAnim((s32) self->sprite, self->direction, gEntity0BAnimIds_016D88[data->unk_0C][0]);
+    Sprite_SetAnim(self->sprite, self->direction, gEntity0BAnimIds_016D88[data->unk_0C][0]);
     self->state = 2;
     data->unk_00 = 8;
     self->velX = 0;
@@ -141,11 +141,11 @@ void Entity0B_State2(struct Entity *self, struct Entity0BData *data)
     self->state = 3;
     return;
   }
-  data->unk_00 = data->unk_00 - 1;
+  data->unk_00 -= 1;
   if (((s32) data->unk_00) <= 0)
   {
     data->unk_00 = 8U;
-    self->direction = (s8) Direction_StepToward((s32) data->unk_04, (s32) self->direction);
+    self->direction = Direction_StepToward(data->unk_04, self->direction);
   }
 }
 
@@ -155,33 +155,33 @@ void Entity0B_State3(struct Entity *self, struct Entity0BData *data)
 {
   if (data->unk_02 & 4)
   {
-    Vec3_FromDirection(self->direction, ((u8 *) self) + 0x10, 7, 5);
+    Vec3_FromDirection(self->direction, &self->velX, 7, 5);
     data->unk_00 = (Random_Next() & 31) + 30;
   }
   else
   {
-    Vec3_FromDirection(self->direction, ((u8 *) self) + 0x10, 1, 2);
+    Vec3_FromDirection(self->direction, &self->velX, 1, 2);
     data->unk_00 = (Random_Next() & 63) + 60;
   }
-  Vec3_ScaleXZByTimeScale(((u8 *) self) + 0x10);
+  Vec3_ScaleXZByTimeScale(&self->velX);
   data->unk_00 = ScaleDurationByTimeScale(data->unk_00);
-  Sprite_SetAnim((s32) self->sprite, self->direction, gEntity0BAnimIds_016F10[((u8 *) data)[0xC]][1]);
-  ((u8 *) self)[2] = 4;
+  Sprite_SetAnim(self->sprite, self->direction, gEntity0BAnimIds_016F10[data->unk_0C][1]);
+  self->state = 4;
 }
 
 void Entity0B_State4(struct Entity *self, struct Entity0BData *data)
 {
-  if ((--data->unk_00) <= 0)
+  if (--data->unk_00 <= 0)
   {
-    ((u8 *) self)[2] = 1;
+    self->state = 1;
   }
   else
   {
     if (data->unk_02 & 1)
     {
-      if (MapCollision_TestDir((s32) (((u8 *) self) + 4), self->direction))
+      if (MapCollision_TestDir(&self->posX, self->direction))
       {
-        ((u8 *) self)[2] = 1;
+        self->state = 1;
       }
     }
     else
@@ -190,7 +190,7 @@ void Entity0B_State4(struct Entity *self, struct Entity0BData *data)
       {
         if (!(data->unk_02 & 0x20))
         {
-          ((u8 *) self)[2] = 1;
+          self->state = 1;
         }
       }
       else
@@ -201,14 +201,14 @@ void Entity0B_State4(struct Entity *self, struct Entity0BData *data)
           {
             if (!(data->unk_02 & 0x40))
             {
-              ((u8 *) self)[2] = 1;
+              self->state = 1;
             }
           }
           else
           {
-            if (!Entity_IsPlayerInDirection((s32) self, self->direction))
+            if (!Entity_IsPlayerInDirection(self, self->direction))
             {
-              ((u8 *) self)[2] = 1;
+              self->state = 1;
             }
           }
         }
@@ -219,12 +219,12 @@ void Entity0B_State4(struct Entity *self, struct Entity0BData *data)
 
 s32 Entity0B_HasEffectTarget(struct Entity *self)
 {
-  u8 *p = M2C_FIELD(self->stats, u8 **, 0x20);
-  if (((((u8 *) self)[1] == 0xF) || (((u8 *) self)[1] == 0x10)) || (((u8 *) self)[1] == 0x43))
+  u8 *p = ((struct Entity0BStats *) self->stats)->unk_20;
+  if (self->type == 0xF || self->type == 0x10 || self->type == 0x43)
   {
     return ((s32 (*)(u8 *, s32, s32, s32)) Entity_HitTestFiltered)(self, 1, M2C_FIELD(p, s32 *, 0x10), 0);
   }
-  if ((((((u8 *) self)[1] == 0xB) || (((u8 *) self)[1] == 0xC)) || (((u8 *) self)[1] == 0x41)) || (((u8 *) self)[1] == 0xA8))
+  if (self->type == 0xB || self->type == 0xC || self->type == 0x41 || self->type == 0xA8)
   {
     return Entity0B_IsAnyDamagedInRange(self, M2C_FIELD(p, s32 *, 0x10));
   }
@@ -282,14 +282,14 @@ s32 Entity0B_CastEffect(struct Entity *self)
 
   }
 
-  t = M2C_FIELD(self->stats, u8 **, 0x20);
-  if ((((u8) (self->type - 15)) <= 1) || (self->type == 67))
+  t = ((struct Entity0BStats *) self->stats)->unk_20;
+  if (((u8) (self->type - 15)) <= 1 || self->type == 67)
   {
     r = ((s32 (*)(u8 *, s32, s32, void *)) Entity_HitTestFiltered)(self, 1, M2C_FIELD(t, s32 *, 0x10), fn);
   }
   else
   {
-    if (((((u8) (self->type - 11)) <= 1) || (self->type == 65)) || (self->type == 168))
+    if (((u8) (self->type - 11)) <= 1 || self->type == 65 || self->type == 168)
     {
       r = Entity0B_HealTwoMostDamaged(self, M2C_FIELD(t, s32 *, 0x10));
     }
@@ -312,9 +312,9 @@ void Entity0B_State5(struct Entity *self, struct Entity0BData *data)
   s32 z;
   if (Entity0B_HasEffectTarget(self))
   {
-    Sprite_SetAnim((s32) self->sprite, self->direction, gEntity0BAnimIds_017150[((u8 *) data)[0xC]][0]);
+    Sprite_SetAnim(self->sprite, self->direction, gEntity0BAnimIds_017150[data->unk_0C][0]);
     z = 0;
-    ((u8 *) self)[2] = 6;
+    self->state = 6;
     self->velX = z;
     self->velY = z;
     self->velZ = z;
@@ -323,7 +323,7 @@ void Entity0B_State5(struct Entity *self, struct Entity0BData *data)
   }
   else
   {
-    ((u8 *) self)[2] = 1;
+    self->state = 1;
     data->unk_08 = data->unk_0A;
   }
 }
@@ -332,17 +332,17 @@ extern u8 gEntity0BAnimIds_0171A8[][3] __asm__("gEntity0BAnimIds");
 
 void Entity0B_State6(struct Entity *self, struct Entity0BData *data)
 {
-  s8 *d = ((s8 *) self) + 0x2F;
-  if ((*d) == 0)
+  s8 *d = &self->direction;
+  if (*d == 0)
   {
-    Sprite_SetAnim((s32) self->sprite, *d, gEntity0BAnimIds_0171A8[((u8 *) data)[0xC]][2]);
+    Sprite_SetAnim(self->sprite, *d, gEntity0BAnimIds_0171A8[data->unk_0C][2]);
     data->unk_00 = 90;
-    ((u8 *) self)[2] = 7;
+    self->state = 7;
     Entity_PlaySoundIfOnScreen(self, 0xBC);
   }
   else
   {
-    if ((--data->unk_00) <= 0)
+    if (--data->unk_00 <= 0)
     {
       data->unk_00 = 2;
       *d = Direction_StepToward(0, *d);
@@ -354,7 +354,7 @@ extern u8 gEntity0BAnimIds_01720C[][3] __asm__("gEntity0BAnimIds");
 
 void Entity0B_State7(struct Entity *self, struct Entity0BData *data)
 {
-  if ((--data->unk_00) == 60)
+  if (--data->unk_00 == 60)
   {
     Entity0B_CastEffect(self);
   }
@@ -364,9 +364,9 @@ void Entity0B_State7(struct Entity *self, struct Entity0BData *data)
   }
   if (data->unk_00 <= 0)
   {
-    ((u8 *) self)[2] = 1;
+    self->state = 1;
     Sprite_Resume(self->sprite);
-    Sprite_SetAnim((s32) self->sprite, self->direction, gEntity0BAnimIds_01720C[((u8 *) data)[0xC]][0]);
+    Sprite_SetAnim(self->sprite, self->direction, gEntity0BAnimIds_01720C[data->unk_0C][0]);
     data->unk_08 = data->unk_0A;
   }
 }

@@ -1,24 +1,24 @@
 #include "global.h"
 
-void *EntityA1_SpawnTargetShake(u8 *arg0, s32 arg1, s32 arg2)
+struct Entity *EntityA1_SpawnTargetShake(struct Entity *arg0, s32 arg1, s32 arg2)
 {
-  u8 *e = Entity_Alloc();
-  void *r;
+  struct Entity *e = Entity_Alloc();
+  struct Entity *r;
   if (e != 0)
   {
-    Entity_Clear((s32) e);
-    e[0] = 3;
-    e[1] = 161;
+    Entity_Clear(e);
+    e->active = 3;
+    e->type = 161;
     M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
     M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
-    M2C_FIELD(e, s32 *, 0x44) = M2C_FIELD((u8 *) (&gGameState), s32 *, 0x198);
-    M2C_FIELD(e, s32 *, 0x48) = arg1;
-    M2C_FIELD(e, s32 *, 0x4C) = arg2;
-    M2C_FIELD(e, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(e, s32 *, 8) = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(e, s32 *, 12) = M2C_FIELD(arg0, s32 *, 12);
-    M2C_FIELD((u8 *) (&gGameState), u8 **, 0x198) = e;
+    ENTITY_DATA(e, EntityA1Data)->unk_00 = M2C_FIELD((struct GameState *) (&gGameState), s32 *, 0x198);
+    ENTITY_DATA(e, EntityA1Data)->unk_04 = arg1;
+    ENTITY_DATA(e, EntityA1Data)->unk_08 = arg2;
+    e->posX = arg0->posX;
+    e->posY = arg0->posY;
+    e->posZ = arg0->posZ;
+    ((struct GameState *) (&gGameState))->unk_198 = e;
     r = e;
   }
   else
@@ -33,7 +33,7 @@ void EntityA1_Update(struct Entity *self)
   s32 temp_r0;
   s32 temp_r4;
   s32 var_r1;
-  u8 *temp_r6;
+  struct Entity *temp_r6;
   temp_r6 = ENTITY_DATA(self, EntityA1Data)->unk_00;
   temp_r0 = ENTITY_DATA(self, EntityA1Data)->unk_04;
   if (temp_r0 > 0)
@@ -47,14 +47,14 @@ void EntityA1_Update(struct Entity *self)
     }
     if (temp_r4 & 1)
     {
-      self->posX = (s32) M2C_FIELD(temp_r6, s32 *, 4);
-      self->posZ = (s32) (M2C_FIELD(temp_r6, s32 *, 0xC) + (var_r1 << 8));
+      self->posX = temp_r6->posX;
+      self->posZ = temp_r6->posZ + (var_r1 << 8);
       return;
     }
-    self->posX = (s32) M2C_FIELD(temp_r6, s32 *, 4);
-    self->posZ = (s32) (M2C_FIELD(temp_r6, s32 *, 0xC) - (var_r1 << 8));
+    self->posX = temp_r6->posX;
+    self->posZ = temp_r6->posZ - (var_r1 << 8);
     return;
   }
-  gGameState.unk_198 = temp_r6;
-  Entity_Clear((s32) self);
+  ((struct GameState *) (&gGameState))->unk_198 = temp_r6;
+  Entity_Clear(self);
 }

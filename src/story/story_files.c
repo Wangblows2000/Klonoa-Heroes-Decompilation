@@ -1,22 +1,22 @@
 #include "global.h"
 
-s32 StoryBg_DecompressParts12(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
+s32 StoryBg_DecompressParts12(s32 arg0, struct LogoWork *arg1, u8 *arg2, u8 *arg3, struct Vec3 *arg4)
 {
   s32 temp_r0;
   s32 temp_r0_2;
-  u8 *temp_r5;
-  M2C_FIELD(arg4, s32 *, 4) = 0;
-  M2C_FIELD(arg4, s32 *, 8) = 0;
-  temp_r0_2 = StoryBg_DecompressPart(arg0, 1U, (s32) arg1);
+  struct LogoWork *temp_r5;
+  arg4->y = 0;
+  arg4->z = 0;
+  temp_r0_2 = StoryBg_DecompressPart(arg0, 1U, arg1);
   if (temp_r0_2 != 0)
   {
-    M2C_FIELD(arg4, s32 *, 4) = temp_r0_2;
+    arg4->y = temp_r0_2;
     M2C_FIELD(arg2, s32 *, 0) = Ct_GetTileSize(arg1);
-    temp_r5 = arg1 + temp_r0_2;
-    temp_r0 = StoryBg_DecompressPart(arg0, 2U, (s32) temp_r5);
+    temp_r5 = ((u8 *) arg1) + temp_r0_2;
+    temp_r0 = StoryBg_DecompressPart(arg0, 2U, temp_r5);
     if (temp_r0 != 0)
     {
-      M2C_FIELD(arg4, s32 *, 8) = temp_r0;
+      arg4->z = temp_r0;
       M2C_FIELD(arg3, s32 *, 0) = Ct_GetTileSize(temp_r5);
       return temp_r0;
     }
@@ -24,51 +24,51 @@ s32 StoryBg_DecompressParts12(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
   return 0;
 }
 
-s32 StoryBg_UploadParts12(s32 arg0, s32 arg1, s32 a2, u8 *arg3)
+struct LogoWork *StoryBg_UploadParts12(s32 arg0, s32 arg1, struct LogoWork *a2, struct Vec3 *arg3)
 {
   s32 temp_r4;
-  s32 arg2 = a2;
+  struct LogoWork *arg2 = a2;
   s32 temp_r5;
   s32 temp_r8;
   s32 temp_r9;
-  u8 *temp_r6;
-  temp_r8 = Ct_GetTileSize((void *) arg2);
-  temp_r6 = arg2 + M2C_FIELD(arg3, s32 *, 4);
+  struct LogoWork *temp_r6;
+  temp_r8 = Ct_GetTileSize(arg2);
+  temp_r6 = ((s32) arg2) + arg3->y;
   temp_r9 = Ct_GetTileSize(temp_r6);
   if (arg1 == 0)
   {
-    Ct_LoadBgTilesShiftPalette((void *) arg2, 0x5280, 8, 0);
+    Ct_LoadBgTilesShiftPalette(arg2, 0x5280, 8, 0);
     Ct_LoadBgTilesShiftPalette(temp_r6, 0x7080, 8, 0);
   }
   else
   {
     temp_r4 = StoryBg_GetPart1Buffer(arg1);
     temp_r5 = StoryBg_GetPart2Buffer(arg1);
-    Graphic_CopyTiles8bpp(arg2, (s8 *) temp_r4, 8);
-    Graphic_CopyTiles8bpp((s32) temp_r6, (s8 *) temp_r5, 8);
+    Graphic_CopyTiles8bpp(arg2, temp_r4, 8);
+    Graphic_CopyTiles8bpp(temp_r6, temp_r5, 8);
     VramQueue_AddVram(temp_r4, temp_r8, 0x5280);
     VramQueue_AddVram(temp_r5, temp_r9, 0x7080);
   }
   return arg2;
 }
 
-s32 StoryBg_BuildMap(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4)
+struct LogoWork *StoryBg_BuildMap(s32 arg0, s32 arg1, struct LogoWork *arg2, struct Vec3 *arg3, s32 arg4)
 {
-  u8 *temp_r6;
-  u8 *temp_r8;
-  temp_r6 = arg2 + M2C_FIELD(arg3, s32 *, 0);
-  temp_r8 = M2C_FIELD(arg3, s32 *, 4) + temp_r6;
+  struct LogoWork *temp_r6;
+  struct LogoWork *temp_r8;
+  temp_r6 = ((s32) arg2) + arg3->x;
+  temp_r8 = arg3->y + ((u8 *) temp_r6);
   if (arg1 == 0)
   {
-    Ct_DrawMapToScreenblock((void *) arg2, 0, 8, 0x1F, arg1, 4);
+    Ct_DrawMapToScreenblock(arg2, 0, 8, 0x1F, arg1, 4);
     Ct_DrawMapToScreenblock(temp_r6, 0x14A, 8, 0x1F, arg1, arg1);
     Ct_DrawMapToScreenblock(temp_r8, 0x1C2, 8, 0x1F, arg1, 0xF);
   }
   else
   {
     Graphic_CopyMap(arg2, arg1, 0, 8, 0, 4);
-    Graphic_CopyMap((s32) temp_r6, arg1, 0x14A, 8, 0, 0);
-    Graphic_CopyMap((s32) temp_r8, arg1, 0x1C2, 8, 0, 0xF);
+    Graphic_CopyMap(temp_r6, arg1, 0x14A, 8, 0, 0);
+    Graphic_CopyMap(temp_r8, arg1, 0x1C2, 8, 0, 0xF);
     VramQueue_AddVram(arg1, 0x500, 0xF800);
   }
   StoryBg_LoadPalette(arg2, arg0, arg4);
@@ -77,12 +77,12 @@ s32 StoryBg_BuildMap(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4)
 
 s32 StoryObj_Decompress(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 6U);
   if (temp_r0_2 != 0)
   {
-    temp_r0 = StoryArchive_GetFile(temp_r0_2, (u32) arg0);
+    temp_r0 = StoryArchive_GetFile(temp_r0_2, arg0);
     if (temp_r0 != 0)
     {
       return BytePair_Decompress(temp_r0, arg1);
@@ -93,32 +93,32 @@ s32 StoryObj_Decompress(s32 arg0, s32 arg1)
 
 s32 StoryObj_Load(s32 arg0, s32 arg1, s32 arg2)
 {
-  u8 *temp_r4;
-  if ((StoryObj_Decompress(arg0, arg2) == 0) && (StoryObj_Decompress(2, arg2) == 0))
+  struct LogoWork *temp_r4;
+  if (StoryObj_Decompress(arg0, arg2) == 0 && StoryObj_Decompress(2, arg2) == 0)
   {
     return 0;
   }
   if (arg1 != 0)
   {
-    ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)((void *) arg2, 0x5840, 1);
+    ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(arg2, 0x5840, 1);
   }
   else
   {
-    temp_r4 = ((void *(*)(void *)) Ct_GetTiles)((void *) arg2);
-    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) temp_r4, ((s32 (*)(void *)) Ct_GetTileSize)((void *) arg2), 0x15840);
+    temp_r4 = ((void *(*)(void *)) Ct_GetTiles)(arg2);
+    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(temp_r4, ((s32 (*)(void *)) Ct_GetTileSize)(arg2), 0x15840);
   }
-  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg2, 0xB, 1, 1);
+  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(arg2, 0xB, 1, 1);
   return arg2;
 }
 
-s32 StoryPicture_Decompress(s32 arg0, s32 arg1)
+s32 StoryPicture_Decompress(s32 arg0, struct LogoWork *arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 1U);
   if (temp_r0_2 != 0)
   {
-    temp_r0 = StoryArchive_GetFile(temp_r0_2, (u32) arg0);
+    temp_r0 = StoryArchive_GetFile(temp_r0_2, arg0);
     if (temp_r0 != 0)
     {
       return BytePair_Decompress(temp_r0, arg1);
@@ -127,7 +127,7 @@ s32 StoryPicture_Decompress(s32 arg0, s32 arg1)
   return 0;
 }
 
-s32 StoryPicture_Load(s32 arg0, s32 arg1, s32 arg2)
+struct LogoWork *StoryPicture_Load(s32 arg0, s32 arg1, struct LogoWork *arg2)
 {
   s32 w;
   if (StoryPicture_Decompress(arg0, arg2) == 0)
@@ -140,12 +140,12 @@ s32 StoryPicture_Load(s32 arg0, s32 arg1, s32 arg2)
 
 s32 StoryPicture2_Decompress(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 7U);
   if (temp_r0_2 != 0)
   {
-    temp_r0 = StoryArchive_GetFile(temp_r0_2, (u32) arg0);
+    temp_r0 = StoryArchive_GetFile(temp_r0_2, arg0);
     if (temp_r0 != 0)
     {
       return BytePair_Decompress(temp_r0, arg1);
@@ -163,21 +163,21 @@ s32 StoryPicture2_QueueSlice(s32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4)
 {
   s32 r = arg4;
   s32 n = r;
-  u8 *p = Ct_GetTiles((u8 *) n);
+  u8 *p = Ct_GetTiles(n);
   u32 l;
   if (p == 0)
   {
     return 0;
   }
-  n = Ct_GetTileSize((u8 *) n);
+  n = Ct_GetTileSize(n);
   l = ((u32) n) / arg3;
   arg2 *= l;
   p += arg2;
-  if (arg2 == (arg3 - 1))
+  if (arg2 == arg3 - 1)
   {
     l = n - arg2;
   }
-  VramQueue_AddVram((s32) p, l, arg2);
+  VramQueue_AddVram(p, l, arg2);
   return r;
 }
 
@@ -190,49 +190,49 @@ s32 StoryPicture2_ShowMap(s32 arg0, s32 arg1, s32 arg2)
   }
   ((void (*)(s32, s32, s32, s32, s32, s32)) Graphic_CopyMap)(arg2, arg1, 0, k, 0, 0);
   ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(arg1, 0x500, 0xF800);
-  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg2, k, 0, 1);
-  if ((*((u16 *) ((void *(*)(void *)) Ct_GetPalettes)((u8 *) arg2))) != 0)
+  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(arg2, k, 0, 1);
+  if (((struct LogoWork *) ((void *(*)(void *)) Ct_GetPalettes)(arg2))->unk_00 != 0)
   {
     Palette_SetColor(0, 0);
   }
 }
 
-void Graphic_ShowOnBg(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void Graphic_ShowOnBg(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-  u8 *temp_r4;
+  struct LogoWork *temp_r4;
   if (arg5 != 0)
   {
-    ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)((void *) arg0, arg1, 1);
+    ((s32 (*)(void *, s32, s32)) Ct_LoadBgTiles)(arg0, arg1, 1);
   }
   else
   {
-    temp_r4 = ((void *(*)(void *)) Ct_GetTiles)((void *) arg0);
-    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) temp_r4, ((s32 (*)(void *)) Ct_GetTileSize)((void *) arg0), arg1);
+    temp_r4 = ((void *(*)(void *)) Ct_GetTiles)(arg0);
+    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(temp_r4, ((s32 (*)(void *)) Ct_GetTileSize)(arg0), arg1);
   }
-  Ct_DrawMapToScreenblock((void *) arg0, arg2, arg4, arg3, 0, 0);
-  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg0, arg4, 0, 1);
+  Ct_DrawMapToScreenblock(arg0, arg2, arg4, arg3, 0, 0);
+  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(arg0, arg4, 0, 1);
 }
 
-void Graphic_LoadObj(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void Graphic_LoadObj(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   if (arg3 != 0)
   {
-    ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)((void *) arg0, arg1, 1);
+    ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(arg0, arg1, 1);
   }
   else
   {
     arg1 = 0x10000 + arg1;
-    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) ((void *(*)(void *)) Ct_GetTiles)((void *) arg0), ((s32 (*)(void *)) Ct_GetTileSize)((void *) arg0), arg1);
+    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(((void *(*)(void *)) Ct_GetTiles)(arg0), ((s32 (*)(void *)) Ct_GetTileSize)(arg0), arg1);
   }
-  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)((void *) arg0, arg2, 1, 1);
+  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(arg0, arg2, 1, 1);
 }
 
-void *StorySprite_GetFile(s32 arg0, s32 arg1)
+struct LogoWork *StorySprite_GetFile(s32 arg0, s32 arg1)
 {
-  void *p;
-  void *q;
-  void *r;
-  p = StoryArchive_GetFile((u32 *) gUnk_0873D350, 2);
+  struct LogoWork *p;
+  struct LogoWork *q;
+  struct LogoWork *r;
+  p = StoryArchive_GetFile(gUnk_0873D350, 2);
   if (p == 0)
   {
     return 0;
@@ -258,7 +258,7 @@ void *StorySprite_GetFile(s32 arg0, s32 arg1)
 u32 StorySprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u32 v;
-  u8 *p = (u8 *) ((s32 (*)(s32, s32)) StorySprite_GetFile)(arg1, arg2);
+  struct LogoWork *p = ((s32 (*)(s32, s32)) StorySprite_GetFile)(arg1, arg2);
   if (p == 0)
   {
     return -1;
@@ -271,7 +271,7 @@ u32 StorySprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   else
   {
     v += 0x10000;
-    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) ((void *(*)(void *)) Ct_GetTiles)(p), ((s32 (*)(void *)) Ct_GetTileSize)(p), v);
+    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(((void *(*)(void *)) Ct_GetTiles)(p), ((s32 (*)(void *)) Ct_GetTileSize)(p), v);
     v -= 0x10000;
   }
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, arg3, 1, 1);
@@ -279,22 +279,22 @@ u32 StorySprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return v;
 }
 
-s32 StorySprite_GetPalette(s32 arg0)
+struct LogoWork *StorySprite_GetPalette(s32 arg0)
 {
-  s32 v0;
-  s32 temp_r0;
+  struct LogoWork *v0;
+  struct LogoWork *temp_r0;
   temp_r0 = StorySprite_GetFile(arg0, 0);
   if (0 == temp_r0)
   {
     return 0;
   }
-  v0 = Ct_GetPalettes((void *) temp_r0);
+  v0 = Ct_GetPalettes(temp_r0);
   return v0;
 }
 
-s32 StoryWorldSprite_GetPalette(s32 arg0, s32 arg1)
+struct LogoWork *StoryWorldSprite_GetPalette(s32 arg0, s32 arg1)
 {
-  s32 temp_r0;
+  struct LogoWork *temp_r0;
   s32 var_r0;
   var_r0 = arg0;
   if (var_r0 <= 0)
@@ -306,19 +306,19 @@ s32 StoryWorldSprite_GetPalette(s32 arg0, s32 arg1)
   {
     return 0;
   }
-  return Ct_GetPalettes((void *) temp_r0);
+  return Ct_GetPalettes(temp_r0);
 }
 
-s32 StoryWorldSprite_GetFile(s32 arg0, s32 arg1)
+struct LogoWork *StoryWorldSprite_GetFile(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0_2;
   if ((temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 9U)) != 0)
   {
     if (arg0 < 0x1)
     {
       arg0 = 1;
     }
-    arg0 = arg0 - 1;
+    arg0 -= 1;
     temp_r0_2 = StoryArchive_GetFile(temp_r0_2, arg0);
     if (temp_r0_2 != 0)
     {
@@ -337,7 +337,7 @@ s32 StoryWorldSprite_GetFile(s32 arg0, s32 arg1)
 u32 StoryWorldSprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   u32 v;
-  u8 *p = (u8 *) StoryWorldSprite_GetFile(arg1, arg2);
+  struct LogoWork *p = StoryWorldSprite_GetFile(arg1, arg2);
   if (p == 0)
   {
     return -1;
@@ -350,7 +350,7 @@ u32 StoryWorldSprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   else
   {
     v += 0x10000;
-    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)((s32) ((void *(*)(void *)) Ct_GetTiles)(p), ((s32 (*)(void *)) Ct_GetTileSize)(p), v);
+    ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(((void *(*)(void *)) Ct_GetTiles)(p), ((s32 (*)(void *)) Ct_GetTileSize)(p), v);
     v -= 0x10000;
   }
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, arg3, 1, 1);
@@ -358,10 +358,10 @@ u32 StoryWorldSprite_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return v;
 }
 
-s32 StoryName_GetFile(s32 arg0)
+struct LogoWork *StoryName_GetFile(s32 arg0)
 {
-  s32 v0;
-  u8 *temp_r0;
+  struct LogoWork *v0;
+  struct LogoWork *temp_r0;
   temp_r0 = StoryArchive_GetFile(gUnk_0873D350, 4U);
   v0 = 0;
   if (v0 == temp_r0)
@@ -371,18 +371,18 @@ s32 StoryName_GetFile(s32 arg0)
   return StoryArchive_GetFile(temp_r0, arg0);
 }
 
-s32 StoryName_GetTiles(u32 arg0)
+struct LogoWork *StoryName_GetTiles(u32 arg0)
 {
-  s32 temp_r0;
-  u8 *var_r0;
-  if (((arg0 > 0x44U) || ((temp_r0 = StoryName_GetFile((s32) arg0), temp_r0 == 0))) || ((var_r0 = Ct_GetTiles((void *) temp_r0), var_r0 == 0)))
+  struct LogoWork *temp_r0;
+  struct LogoWork *var_r0;
+  if (arg0 > 0x44U || ((temp_r0 = StoryName_GetFile(arg0), temp_r0 == 0)) || ((var_r0 = Ct_GetTiles(temp_r0), var_r0 == 0)))
   {
     var_r0 = 0;
   }
-  return (s32) var_r0;
+  return var_r0;
 }
 
-s32 StoryScript_Get(s32 arg0, s32 arg1, s32 arg2)
+struct LogoWork *StoryScript_Get(s32 arg0, s32 arg1, s32 arg2)
 {
   if (arg0 <= 0)
   {
@@ -395,11 +395,11 @@ s32 StoryScript_Get(s32 arg0, s32 arg1, s32 arg2)
   return StoryScript_GetStage(arg0, arg1, arg2);
 }
 
-s32 StoryScript_GetStage(s32 arg0, s32 arg1, s32 arg2)
+struct LogoWork *StoryScript_GetStage(s32 arg0, s32 arg1, s32 arg2)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
-  u8 *temp_r0_3;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
+  struct LogoWork *temp_r0_3;
   if (arg0 > 0)
   {
     temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 3U);
@@ -408,10 +408,10 @@ s32 StoryScript_GetStage(s32 arg0, s32 arg1, s32 arg2)
       temp_r0_3 = StoryArchive_GetFile(temp_r0_2, arg0 - 1);
       if (temp_r0_3 != 0)
       {
-        temp_r0 = StoryArchive_GetFile(temp_r0_3, (u32) arg1);
+        temp_r0 = StoryArchive_GetFile(temp_r0_3, arg1);
         if (temp_r0 != 0)
         {
-          return (s32) StoryArchive_GetFile(temp_r0, (u32) arg2);
+          return StoryArchive_GetFile(temp_r0, arg2);
         }
       }
     }
@@ -419,9 +419,9 @@ s32 StoryScript_GetStage(s32 arg0, s32 arg1, s32 arg2)
   return 0;
 }
 
-s32 StoryScript_GetExtra(s32 arg0, s32 arg1)
+struct LogoWork *StoryScript_GetExtra(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
+  struct LogoWork *temp_r0;
   u32 temp_r4;
   u32 var_r1;
   temp_r4 = arg0 - 1;
@@ -439,13 +439,13 @@ s32 StoryScript_GetExtra(s32 arg0, s32 arg1)
   {
     var_r1 += 1;
   }
-  return (s32) StoryArchive_GetFile(temp_r0, var_r1);
+  return StoryArchive_GetFile(temp_r0, var_r1);
 }
 
 s32 StoryScript_GetStageCount(s32 arg0)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   if (arg0 > 0)
   {
     temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 3U);
@@ -463,9 +463,9 @@ s32 StoryScript_GetStageCount(s32 arg0)
 
 s32 StoryScript_GetSceneCount(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
-  u8 *temp_r0_3;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
+  struct LogoWork *temp_r0_3;
   if (arg0 > 0)
   {
     temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 3U);
@@ -474,7 +474,7 @@ s32 StoryScript_GetSceneCount(s32 arg0, s32 arg1)
       temp_r0_3 = StoryArchive_GetFile(temp_r0_2, arg0 - 1);
       if (temp_r0_3 != 0)
       {
-        temp_r0 = StoryArchive_GetFile(temp_r0_3, (u32) arg1);
+        temp_r0 = StoryArchive_GetFile(temp_r0_3, arg1);
         if (temp_r0 != 0)
         {
           return Archive_GetCount(temp_r0);
@@ -485,7 +485,7 @@ s32 StoryScript_GetSceneCount(s32 arg0, s32 arg1)
   return 0;
 }
 
-s32 Story_Init(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+struct LogoWork *Story_Init(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   if (arg3 == 0)
   {
@@ -526,15 +526,15 @@ void Story_Update(void)
   Game_FinishCutscene();
 }
 
-s32 StorySelect_GetScript(void)
+struct LogoWork *StorySelect_GetScript(void)
 {
-  return (s32) StoryArchive_GetFile(gUnk_0873D350, 0xBU);
+  return StoryArchive_GetFile(gUnk_0873D350, 0xBU);
 }
 
-s32 StoryPrompt_GetScript(s32 arg0, s32 arg1)
+struct LogoWork *StoryPrompt_GetScript(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   if (arg0 > 0)
   {
     temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 0xAU);
@@ -543,22 +543,22 @@ s32 StoryPrompt_GetScript(s32 arg0, s32 arg1)
       temp_r0 = StoryArchive_GetFile(temp_r0_2, arg0 - 1);
       if (temp_r0 != 0)
       {
-        return (s32) StoryArchive_GetFile(temp_r0, (u32) arg1);
+        return StoryArchive_GetFile(temp_r0, arg1);
       }
     }
   }
   return 0;
 }
 
-s32 StoryPrompt_Init(s32 arg0, s32 arg1, s32 arg2)
+struct LogoWork *StoryPrompt_Init(s32 arg0, s32 arg1, s32 arg2)
 {
-  s32 v0;
+  struct LogoWork *v0;
   v0 = arg2;
   if (v0 == 0)
   {
     v0 = gDecompressionBuffer;
   }
-  v0 = v0 + Story_InitWork(v0);
+  v0 = ((s32) v0) + Story_InitWork(v0);
   if (Story_AllocBuffers(v0) == 0)
   {
     return 0U;
@@ -593,9 +593,9 @@ void StoryPrompt_Update(void)
   Game_FinishCutscene();
 }
 
-s32 StorySelect_Init(s32 arg0)
+struct LogoWork *StorySelect_Init(s32 arg0)
 {
-  s32 p;
+  struct LogoWork *p;
   if (arg0 == 0)
   {
     arg0 = (s32) gDecompressionBuffer;
@@ -632,10 +632,10 @@ void StorySelect_Update(void)
   Game_FinishCutscene();
 }
 
-s32 StorySelect_GetStageFile(s32 arg0, s32 arg1)
+struct LogoWork *StorySelect_GetStageFile(s32 arg0, s32 arg1)
 {
-  u8 *temp_r0;
-  u8 *temp_r0_2;
+  struct LogoWork *temp_r0;
+  struct LogoWork *temp_r0_2;
   if (arg0 > 0)
   {
     temp_r0_2 = StoryArchive_GetFile(gUnk_0873D350, 0xCU);
@@ -644,39 +644,39 @@ s32 StorySelect_GetStageFile(s32 arg0, s32 arg1)
       temp_r0 = StoryArchive_GetFile(temp_r0_2, arg0 - 1);
       if (temp_r0 != 0)
       {
-        return (s32) StoryArchive_GetFile(temp_r0, (u32) arg1);
+        return StoryArchive_GetFile(temp_r0, arg1);
       }
     }
   }
   return 0;
 }
 
-s32 StorySelect_GetGraphic(s32 arg0)
+struct LogoWork *StorySelect_GetGraphic(s32 arg0)
 {
-  u8 *temp_r0;
+  struct LogoWork *temp_r0;
   if (arg0 <= 2)
   {
     temp_r0 = StoryArchive_GetFile(gUnk_0873D350, 0xDU);
     if (temp_r0 != 0)
     {
-      return (s32) StoryArchive_GetFile(temp_r0, (u32) arg0);
+      return StoryArchive_GetFile(temp_r0, arg0);
     }
   }
   return 0;
 }
 
-void StorySelect_ClearText(u8 *arg0)
+void StorySelect_ClearText(struct LogoWork *arg0)
 {
-  M2C_FIELD(arg0, s16 *, 0x324) = 0xB0;
-  M2C_FIELD(arg0, s16 *, 0x326) = 0xB0;
-  M2C_FIELD(arg0, s16 *, 0x328) = 0xB0;
-  M2C_FIELD(arg0, s16 *, 0x32A) = 0xFFFF;
+  arg0->unk_324 = 0xB0;
+  arg0->unk_326 = 0xB0;
+  arg0->unk_328 = 0xB0;
+  arg0->unk_32A = 0xFFFF;
 }
 
 void StoryText_QueueGlyph(u16 arg0, s32 arg1)
 {
-  s32 p = (s32) Ct_GetTiles(Story_GetFont());
-  s32 o = (arg0 & 31) + ((arg0 >> 5) * 64);
+  s32 p = Ct_GetTiles(Story_GetFont());
+  s32 o = (arg0 & 31) + (arg0 >> 5) * 64;
   arg1 += 0x10000;
   p += o * 32;
   VramQueue_AddVram(p, 32, arg1);
@@ -690,15 +690,15 @@ void StoryText_QueuePromptGlyph(s32 arg0)
   StoryText_QueueGlyph(0xDBU, arg0);
 }
 
-void StoryText_AppendGlyph(u8 *arg0, u16 arg1)
+void StoryText_AppendGlyph(struct StoryTextInfo *arg0, u16 arg1)
 {
   u32 *d;
   u32 *s;
   u32 i;
   u32 o;
-  if (M2C_FIELD(arg0, s32 *, 0x38) <= 0x14BF)
+  if (arg0->unk_38 <= 0x14BF)
   {
-    d = (u32 *) (M2C_FIELD(arg0, s32 *, 0x3C) + M2C_FIELD(arg0, s32 *, 0x38));
+    d = arg0->unk_3C + arg0->unk_38;
     s = Ct_GetTiles(Story_GetFont());
     o = arg1 & 0x1F;
     o += (arg1 >> 5) * 64;
@@ -715,26 +715,26 @@ void StoryText_AppendGlyph(u8 *arg0, u16 arg1)
       *(d++) = *(s++);
     }
 
-    M2C_FIELD(arg0, s32 *, 0x38) += 0x40;
+    arg0->unk_38 += 0x40;
   }
 }
 
-void StoryText_FlushGlyphs(u8 *arg0)
+void StoryText_FlushGlyphs(struct StoryTextInfo *arg0)
 {
-  VramQueue_AddVram(M2C_FIELD(arg0, s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x40));
-  M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + M2C_FIELD(arg0, s32 *, 0x38));
-  M2C_FIELD(arg0, s32 *, 0x38) = 0;
+  VramQueue_AddVram(arg0->unk_3C, arg0->unk_38, arg0->unk_40);
+  arg0->unk_40 = arg0->unk_40 + arg0->unk_38;
+  arg0->unk_38 = 0;
 }
 
-u32 StoryText_BufferString(u8 *arg0, u16 *arg1, s32 arg2, s32 arg3)
+u32 StoryText_BufferString(struct StoryTextInfo *arg0, u16 *arg1, s32 arg2, s32 arg3)
 {
-  u32 r = M2C_FIELD(arg0, u32 *, 0x40) + M2C_FIELD(arg0, u32 *, 0x38);
+  u32 r = ((u32) arg0->unk_40) + ((u32) arg0->unk_38);
   s32 i;
   for (i = 0; i < 32; arg1++, i++)
   {
-    if (!((*arg1) & 0x8000))
+    if (!(((struct LogoWork *) arg1)->unk_00 & 0x8000))
     {
-      u16 c = *arg1;
+      u16 c = ((struct LogoWork *) arg1)->unk_00;
       if (c != 0xA0)
       {
         StoryText_AppendGlyph(arg0, c);
@@ -742,22 +742,22 @@ u32 StoryText_BufferString(u8 *arg0, u16 *arg1, s32 arg2, s32 arg3)
     }
     else
     {
-      if ((*arg1) != 0xFFFD)
+      if (((struct LogoWork *) arg1)->unk_00 != 0xFFFD)
       {
         break;
       }
     }
   }
 
-  Palette_LoadSlot(arg3, 1, (u16 *) arg2);
+  Palette_LoadSlot(arg3, 1, arg2);
   r += 0xFFFF0000;
   r >>= 5;
   return r;
 }
 
-void StoryText_FlushGlyphsIfPending(u8 *arg0)
+void StoryText_FlushGlyphsIfPending(struct StoryTextInfo *arg0)
 {
-  if (M2C_FIELD(arg0, s32 *, 0x38) != 0)
+  if (arg0->unk_38 != 0)
   {
     StoryText_FlushGlyphs(arg0);
   }
@@ -775,9 +775,9 @@ void StoryText_DrawString(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
   x = arg2;
   for (i = 0; i < 32; i++, arg0++)
   {
-    if ((*arg0) & 0x8000)
+    if (((struct LogoWork *) arg0)->unk_00 & 0x8000)
     {
-      if ((*arg0) != 0xFFFD)
+      if (((struct LogoWork *) arg0)->unk_00 != 0xFFFD)
       {
         break;
       }
@@ -786,7 +786,7 @@ void StoryText_DrawString(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     else
     {
-      if ((*arg0) != 0xA0)
+      if (((struct LogoWork *) arg0)->unk_00 != 0xA0)
       {
         Oam_AddPriority(arg1, arg4, x, arg3, f, arg5);
         arg1 += 2;
@@ -797,29 +797,36 @@ void StoryText_DrawString(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 
 }
 
-typedef struct { u8 pad[0x44]; u16 f; u16 h46; u16 ids[3]; u8 p4E[11]; s8 m; } Ob_02E730;
-
-void StoryText_UploadNames(u8 *a)
+void StoryText_UploadNames(struct StoryTextInfo *a)
 {
-  Ob_02E730 *arg0 = (Ob_02E730 *)a;
-  u16 f = arg0->f;
-  s32 i, p;
-  for (i = 0; i < 3; i++) {
-    if (f & 1) {
-      p = StoryName_GetTiles(arg0->ids[i]);
-      if (p != 0) {
-        u8 *q;
-        if (arg0->m == 0) {
-          q = (u8 *)p;
-          VramQueue_AddVram((s32)q, 0x100, 0x14000 + i * 0x100);
-        } else {
-          q = (u8 *)p;
-          VramQueue_AddVram((s32)q, 0x100, 0x10000 + i * 0x100);
+  struct StoryTextInfo *arg0 = a;
+  u16 f = arg0->unk_44;
+  s32 i;
+  struct LogoWork *p;
+  for (i = 0; i < 3; i++)
+  {
+    if (f & 1)
+    {
+      p = StoryName_GetTiles(arg0->unk_48[i]);
+      if (p != 0)
+      {
+        struct LogoWork *q;
+        if (arg0->unk_59 == 0)
+        {
+          q = p;
+          VramQueue_AddVram(q, 0x100, 0x14000 + i * 0x100);
+        }
+        else
+        {
+          q = p;
+          VramQueue_AddVram(q, 0x100, 0x10000 + i * 0x100);
         }
       }
     }
     f >>= 1;
-    if (f == 0) break;
+    if (f == 0)
+      break;
   }
-  arg0->f = 0;
+
+  arg0->unk_44 = 0;
 }

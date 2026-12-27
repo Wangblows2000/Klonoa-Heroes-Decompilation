@@ -16,17 +16,17 @@ void Party_SetMemberRank(s32 arg0, s32 arg1)
   {
     var_r1 = 0;
   }
-  M2C_FIELD(arg0 + gPartyMemberRanks, s8 *, 0) = (s8) var_r1;
+  M2C_FIELD(arg0 + ((u8 *) (&gPartyMemberRanks)), s8 *, 0) = var_r1;
 }
 
 s8 Party_GetMemberRank(s32 arg0)
 {
-  return (s8) M2C_FIELD(arg0 + gPartyMemberRanks, u8 *, 0);
+  return (s8) M2C_FIELD(arg0 + ((u8 *) (&gPartyMemberRanks)), u8 *, 0);
 }
 
 s32 Party_IsMemberAvailable(s32 arg0)
 {
-  if ((gPartyMembers >> arg0) & 1)
+  if (gPartyMembers >> arg0 & 1)
   {
     return 1;
   }
@@ -46,7 +46,7 @@ s32 Party_RemoveMember(s32 a)
 s32 Party_HasSkill(s32 arg0, s32 arg1)
 {
   s32 v0;
-  v0 = gPartySkills & (arg1 << (2 * arg0));
+  v0 = gPartySkills & arg1 << 2 * arg0;
   if (v0)
   {
     return 1;
@@ -56,12 +56,12 @@ s32 Party_HasSkill(s32 arg0, s32 arg1)
 
 s32 Party_AddSkill(s32 a, s32 b)
 {
-  gPartySkills |= b << (a * 2);
+  gPartySkills |= b << a * 2;
 }
 
 s32 Party_RemoveSkill(s32 a, s32 b)
 {
-  gPartySkills &= ~(b << (a * 2));
+  gPartySkills &= ~(b << a * 2);
 }
 
 s32 Progress_SetFlag80(void)
@@ -88,9 +88,9 @@ s32 Progress_IsFlag80Set(void)
 
 void CutsceneFlags_Clear(void)
 {
-  u8 *b = gSeenEventFlags;
+  struct MapFlags *b = gSeenEventFlags;
   u8 z = 0;
-  u8 *p = b + 63;
+  u8 *p = ((u8 *) b) + 63;
   do
   {
     *p = z;
@@ -104,11 +104,11 @@ s32 CutsceneFlags_SetSeen(s32 a, s32 b, s32 c)
   s32 i;
   if (a < 10)
   {
-    i = ((a - 1) * 8) + b;
+    i = (a - 1) * 8 + b;
   }
   else
   {
-    i = ((a - 11) * 8) + 7;
+    i = (a - 11) * 8 + 7;
   }
   gSeenEventFlags[i] |= 1 << c;
 }
@@ -122,24 +122,24 @@ s32 CutsceneFlags_CheckSeen(s32 a, s32 b, s32 c)
   }
   if (a < 10)
   {
-    i = ((a - 1) * 8) + b;
+    i = (a - 1) * 8 + b;
   }
   else
   {
-    i = ((a - 11) * 8) + 7;
+    i = (a - 11) * 8 + 7;
   }
-  if ((gSeenEventFlags[i] >> c) & 1)
+  if (gSeenEventFlags[i] >> c & 1)
   {
-    return (((a & 15) << 24) | ((b & 0xFF) << 16)) | (c & 0xFF);
+    return (a & 15) << 24 | (b & 0xFF) << 16 | c & 0xFF;
   }
   return -1;
 }
 
 void EventFlags_Clear(void)
 {
-  u32 *b = gEventFlags;
+  struct MapFlags *b = gEventFlags;
   u32 z = 0;
-  u32 *p = b + 31;
+  u32 *p = ((u32 *) b) + 31;
   do
   {
     *p = z;
@@ -156,7 +156,7 @@ u32 EventFlags_Check(u32 arg0)
     return -1U;
   }
   v0 = arg0 >> 5;
-  if ((M2C_FIELD((v0 * 4U) + ((u8 *) (&gEventFlags)), u32 *, 0) & (1 << (arg0 - (v0 << 5)))) != 0)
+  if ((M2C_FIELD(v0 * 4U + ((u8 *) ((struct MapFlags *) gEventFlags)), u32 *, 0) & 1 << arg0 - (v0 << 5)) != 0)
   {
     return arg0;
   }
@@ -176,7 +176,7 @@ s32 EventFlags_Set(s32 a)
   }
   {
     u32 *p = &gEventFlags[a / 32];
-    *p |= 1 << (a % 32);
+    *p |= 1 << a % 32;
   }
   v = Progress_Get();
   switch (a)
@@ -259,11 +259,11 @@ void MapFlags_Init(void)
   u8 *var_r5;
   s32 var_r4;
   u32 var_r1;
-  var_r5 = gMapFlags;
+  var_r5 = &gMapFlags;
   var_r1 = 0;
   var_r4 = 0;
   loop_1:
-  var_r1 = (u32) MapPack_GetMapRecord(var_r5, var_r1);
+  var_r1 = MapPack_GetMapRecord(var_r5, var_r1);
 
   if (((s32) var_r1) >= 0)
   {
@@ -279,17 +279,17 @@ void MapFlags_Init(void)
 
 s32 MapFlags_Sync(s32 a)
 {
-  u8 *r = gMapFlags;
-  s8 *new_var;
-  u8 *c = r - (-(254 * 8));
-  u8 *p = r + (253 * 8);
-  u8 *q;
+  struct MapFlagsInfo3 *r = &gMapFlags;
+  struct GameState *new_var;
+  u8 *c = ((u8 *) r) - -(254 * 8);
+  u8 *p = ((u8 *) r) + 253 * 8;
+  struct MapFlagsInfo3 *q;
   s32 i;
   s32 j;
-  for (i = 0; i < gMapFlagCount; i++, r = r + 8)
+  for (i = 0; i < gMapFlagCount; i++, r = ((u8 *) r) + 8)
   {
-    new_var = (s8 *) ((u8 *) (&gGameState));
-    if (((r[0] == ((s8) gGameState.unk_CC)) && ((r[1] >> 4) == ((s8) (*((u8 *) (new_var + 205)))))) && ((r[1] & 15) == (*((s8 *) (new_var + 206)))))
+    new_var = (u8 *) ((struct GameState *) (&gGameState));
+    if (r->unk_00 == ((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC)) && r->unk_01 >> 4 == ((s8) ((u8) new_var->unk_CD)) && (r->unk_01 & 15) == new_var->unk_CE)
     {
       q = r;
       switch (a)
@@ -297,8 +297,8 @@ s32 MapFlags_Sync(s32 a)
         case 0:
           for (j = 0; j < 8; j++)
         {
-          c[j] = q[j];
-          p[j] = q[j];
+          c[j] = ((u8 *) q)[j];
+          p[j] = ((u8 *) q)[j];
         }
 
           break;
@@ -310,7 +310,7 @@ s32 MapFlags_Sync(s32 a)
         {
           do
           {
-            q[j] = c[j];
+            ((u8 *) q)[j] = c[j];
             c[j] = 0;
             p[j] = 0;
           }
@@ -321,7 +321,7 @@ s32 MapFlags_Sync(s32 a)
 
       }
 
-      return (r[0] << 8) | r[1];
+      return r->unk_00 << 8 | r->unk_01;
     }
   }
 
@@ -334,15 +334,13 @@ s32 MapFlags_Sync(s32 a)
   return -1;
 }
 
-struct G538_053824 { u8 p[0x7E8]; u8 b[8]; u8 a[8]; };
-
 s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct G538_053824 *g;
-  u8 *a;
-  u8 *b;
-  u8 *a2;
-  u8 *b2;
+  struct MapFlags *g;
+  struct MapFlagsInfo *a;
+  struct MapFlagsInfo2 *b;
+  struct MapFlagsInfo *a2;
+  struct MapFlagsInfo2 *b2;
   u8 m;
   u8 t;
   s32 i;
@@ -351,10 +349,10 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     return 0;
   }
-  g = &(*((struct G538_053824 *) (&gMapFlags)));
-  a2 = g->a;
+  g = &gMapFlags;
+  a2 = g->unk_7F0;
   a = a2;
-  b2 = g->b;
+  b2 = g->unk_7E8;
   b = b2;
   if (arg3 == 0)
   {
@@ -373,7 +371,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
       case 7:
         m = 1 << arg1;
-        m &= a[arg0];
+        m &= ((u8 *) a)[arg0];
         if (m)
       {
         return 1;
@@ -385,11 +383,11 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
         if (arg2 < 0)
       {
         m = 0x80 >> arg1;
-        if (a[arg0] & m)
+        if (((u8 *) a)[arg0] & m)
         {
           return 1;
         }
-        m &= b[arg0];
+        m &= ((u8 *) b)[arg0];
         if (m)
         {
           return 1;
@@ -399,7 +397,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
       else
       {
         m = 1 << arg2;
-        m &= (a[arg0] | b[arg0]) | b[2];
+        m &= ((u8 *) a)[arg0] | ((u8 *) b)[arg0] | b->unk_02;
         if (m)
         {
           return 1;
@@ -417,7 +415,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
         }
         else
         {
-          m = (8 >> arg1) << 4;
+          m = 8 >> arg1 << 4;
         }
       }
       else
@@ -428,12 +426,12 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
         }
         else
         {
-          m = (1 << arg1) << 4;
+          m = 1 << arg1 << 4;
         }
       }
-        if (a2[5] & m)
+        if (a2->unk_05 & m)
       {
-        m &= b2[5];
+        m &= b2->unk_05;
         if (m)
         {
           return 1;
@@ -464,21 +462,21 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
         case 7:
           m = 1 << arg1;
-          a[arg0] |= m;
+          ((u8 *) a)[arg0] |= m;
           return 1;
 
         case 6:
           if (arg2 < 0)
         {
           m = 0x80 >> arg1;
-          a[arg0] |= m;
+          ((u8 *) a)[arg0] |= m;
           return 1;
         }
         else
         {
           m = 1 << arg2;
-          a[arg0] |= m;
-          a[2] |= m;
+          ((u8 *) a)[arg0] |= m;
+          a->unk_02 |= m;
           return 1;
         }
 
@@ -492,7 +490,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
           found = 0;
           for (i = 0; i < 4; i++)
         {
-          if ((!(m & a2[5])) && (b2[5] & m))
+          if (!(m & a2->unk_05) && b2->unk_05 & m)
           {
             found = 1;
             break;
@@ -502,7 +500,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
           if (found == 1)
         {
-          a2[5] |= m;
+          a2->unk_05 |= m;
           return 0;
         }
         else
@@ -510,9 +508,9 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
           m = 1;
           for (i = 0; i < 4; i++)
           {
-            if ((m & (b2[2] & b2[6])) && (!(m & a2[6])))
+            if (m & (b2->unk_02 & b2->unk_06) && !(m & a2->unk_06))
             {
-              a2[6] |= m;
+              a2->unk_06 |= m;
               return 0;
             }
             m <<= 1;
@@ -533,7 +531,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
           if (arg2 < 0)
           {
             i = 0x80 >> arg1;
-            if (g->b[6] & i)
+            if (g->unk_7E8[6] & i)
             {
               return 1;
             }
@@ -542,7 +540,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
           else
           {
             m = 1 << arg2;
-            m &= g->b[6];
+            m &= g->unk_7E8[6];
             if (m)
             {
               return 1;
@@ -566,7 +564,7 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
               }
               else
               {
-                m = (8 >> arg1) << 4;
+                m = 8 >> arg1 << 4;
               }
             }
             else
@@ -577,23 +575,23 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
               }
               else
               {
-                m = (1 << arg1) << 4;
+                m = 1 << arg1 << 4;
               }
             }
-              b2[5] |= m;
+              b2->unk_05 |= m;
               return 1;
 
             case 6:
               if (arg2 < 0)
             {
               m = 0x80 >> arg1;
-              g->b[6] |= m;
+              g->unk_7E8[6] |= m;
               return 1;
             }
             else
             {
               m = 1 << arg2;
-              g->b[6] |= m;
+              g->unk_7E8[6] |= m;
               return 1;
             }
 
@@ -601,13 +599,13 @@ s32 MapFlags_Access(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
               if (arg2 < 0)
             {
               m = 0x80 >> arg1;
-              g->b[2] |= m;
+              g->unk_7E8[2] |= m;
               return 1;
             }
             else
             {
               m = 1 << arg2;
-              g->b[2] |= m;
+              g->unk_7E8[2] |= m;
               return 1;
             }
 
@@ -655,12 +653,12 @@ s32 Progress_UnlockAll(void)
 
 s32 Progress_GetPackedStepHigh(void)
 {
-  return ((((s8) gProgressWorld) << 8) | ((s8) gProgressStage)) | (gProgressStep << 0x10);
+  return ((s8) gProgressWorld) << 8 | ((s8) gProgressStage) | gProgressStep << 0x10;
 }
 
 s32 Progress_Get(void)
 {
-  return ((((s8) gProgressWorld) << 0x18) | (((s8) gProgressStage) << 0x10)) | gProgressStep;
+  return ((s8) gProgressWorld) << 0x18 | ((s8) gProgressStage) << 0x10 | gProgressStep;
 }
 
 s32 Progress_CheckStageCleared(s32 a, s32 b)
@@ -668,7 +666,7 @@ s32 Progress_CheckStageCleared(s32 a, s32 b)
   u32 k;
   u32 v;
   s32 m = 255;
-  k = (a << 24) | ((m & b) << 16);
+  k = a << 24 | (m & b) << 16;
   v = Progress_Get();
   switch (v & 0xFFFF0000)
   {
@@ -737,21 +735,21 @@ void Party_SaveMembers(void)
 {
   s32 temp_r1;
   temp_r1 = 0xF & gPartyMembers;
-  gPartyMembers = (temp_r1 * 0x10) | temp_r1;
+  gPartyMembers = temp_r1 * 0x10 | temp_r1;
 }
 
 void Party_RestoreMembers(void)
 {
   if (0xF0 & gPartyMembers)
   {
-    gPartyMembers = (u8) (((u8) gPartyMembers) >> 4);
+    gPartyMembers = gPartyMembers >> 4;
   }
 }
 
 void Party_FixActiveMember(void)
 {
-  u8 *g = (u8 *) (&gGameState);
-  s32 *p = (s32 *) (g + 0x158);
+  struct GameState *g = (struct GameState *) (&gGameState);
+  s32 *p = &g->unk_158;
   s32 i = *p;
   if (Party_IsMemberAvailable(i) == 0)
   {
@@ -777,30 +775,28 @@ void Party_FixActiveMember(void)
   }
 }
 
-struct G53D_053D54 { u8 p[0x158]; s32 f158; };
-
 void Party_SetupForStage(s32 arg0, s32 arg1)
 {
   s32 v;
   if (Progress_CheckStageCleared(arg0, arg1) >= 0)
   {
     Party_RestoreMembers();
-    v = (*((struct G53D_053D54 *) (&gGameState))).f158;
+    v = ((struct GameState *) (&gGameState))->unk_158;
     if (Party_IsMemberAvailable(v) == 0)
     {
-      if ((++v) > 2)
+      if (++v > 2)
       {
         v = 0;
       }
       if (Party_IsMemberAvailable(v) == 0)
       {
-        if ((++v) > 2)
+        if (++v > 2)
         {
           v = 0;
         }
       }
     }
-    (*((struct G53D_053D54 *) (&gGameState))).f158 = v;
+    ((struct GameState *) (&gGameState))->unk_158 = v;
     Party_SetActiveMember(v);
     return;
   }
@@ -808,7 +804,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
   {
     return;
   }
-  switch (((arg0 & 0xFF) << 8) | (arg1 & 0xFF))
+  switch ((arg0 & 0xFF) << 8 | arg1 & 0xFF)
   {
     case 0x303:
       Party_RestoreMembers();
@@ -824,7 +820,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(1);
       Party_RemoveMember(2);
       Party_AddMember(0);
-      (*((struct G53D_053D54 *) (&gGameState))).f158 = 0;
+      ((struct GameState *) (&gGameState))->unk_158 = 0;
       Party_SetActiveMember(0);
       break;
 
@@ -835,7 +831,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_RemoveMember(2);
       Party_AddMember(1);
-      (*((struct G53D_053D54 *) (&gGameState))).f158 = 1;
+      ((struct GameState *) (&gGameState))->unk_158 = 1;
       Party_SetActiveMember(1);
       break;
 
@@ -844,7 +840,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_RemoveMember(1);
       Party_AddMember(2);
-      (*((struct G53D_053D54 *) (&gGameState))).f158 = 2;
+      ((struct GameState *) (&gGameState))->unk_158 = 2;
       Party_SetActiveMember(2);
       break;
 
@@ -860,9 +856,9 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_AddMember(1);
       Party_AddMember(2);
-      if ((*((struct G53D_053D54 *) (&gGameState))).f158 == 0)
+      if (((struct GameState *) (&gGameState))->unk_158 == 0)
     {
-      (*((struct G53D_053D54 *) (&gGameState))).f158 = 1;
+      ((struct GameState *) (&gGameState))->unk_158 = 1;
       Party_SetActiveMember(1);
     }
       break;
@@ -874,8 +870,6 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
   }
 
 }
-
-struct G53D_053F1C { u8 p[0x158]; s32 f158; };
 
 void Progress_OnStageClear(u32 arg0)
 {
@@ -914,7 +908,7 @@ void Progress_OnStageClear(u32 arg0)
       Party_AddMember(0);
       Party_RemoveMember(1);
       Party_RemoveMember(2);
-      (*((struct G53D_053F1C *) (&gGameState))).f158 = 0;
+      ((struct GameState *) (&gGameState))->unk_158 = 0;
       Party_SetActiveMember(0);
       break;
 
@@ -971,19 +965,17 @@ void Party_RestoreAfterStage(void)
   Party_FixActiveMember();
 }
 
-struct G541_054120 { u8 p[0xCC]; s8 fCC; s8 fCD; };
-
 s32 Progress_AdvanceStage(void)
 {
-  u8 *p = gMapFlags;
+  u8 *p = &gMapFlags;
   s32 i;
   u32 k;
   u32 v;
-  if (Progress_CheckStageCleared((*((struct G541_054120 *) (&gGameState))).fCC, (*((struct G541_054120 *) (&gGameState))).fCD) == 0)
+  if (Progress_CheckStageCleared(((struct GameState *) (&gGameState))->unk_CC, ((struct GameState *) (&gGameState))->unk_CD) == 0)
   {
     return 0;
   }
-  k = ((*((struct G541_054120 *) (&gGameState))).fCC << 24) | ((*((struct G541_054120 *) (&gGameState))).fCD << 16);
+  k = ((struct GameState *) (&gGameState))->unk_CC << 24 | ((struct GameState *) (&gGameState))->unk_CD << 16;
   v = Progress_Get();
   switch (k)
   {
@@ -1035,22 +1027,22 @@ s32 Progress_AdvanceStage(void)
   }
 
   Progress_OnStageClear(k);
-  if ((*((struct G541_054120 *) (&gGameState))).fCC == 10)
+  if (((struct GameState *) (&gGameState))->unk_CC == 10)
   {
     return 0;
   }
   for (i = 0; i < gMapFlagCount; i++, p += 8)
   {
-    if ((p[0] == (*((struct G541_054120 *) (&gGameState))).fCC) && ((p[1] >> 4) == ((*((struct G541_054120 *) (&gGameState))).fCD + 1)))
+    if (((struct MapFlags *) p)->unk_00 == ((struct GameState *) (&gGameState))->unk_CC && ((struct MapFlags *) p)->unk_01 >> 4 == ((struct GameState *) (&gGameState))->unk_CD + 1)
     {
-      gProgressWorld = (*((struct G541_054120 *) (&gGameState))).fCC;
-      gProgressStage = (*((struct G541_054120 *) (&gGameState))).fCD + 1;
+      gProgressWorld = ((struct GameState *) (&gGameState))->unk_CC;
+      gProgressStage = ((struct GameState *) (&gGameState))->unk_CD + 1;
       gProgressStep = 0;
       return 0;
     }
   }
 
-  gProgressWorld = (*((struct G541_054120 *) (&gGameState))).fCC + 1;
+  gProgressWorld = ((struct GameState *) (&gGameState))->unk_CC + 1;
   gProgressStage = 1;
   gProgressStep = 0;
   return 1;
@@ -1139,13 +1131,13 @@ s32 Progress_IsPostGame(void)
   return 0;
 }
 
-s32 Save_WriteWords(s32 *a, s32 b, s32 *c, u32 d)
+s32 Save_WriteWords(struct SaveInfo4 *a, s32 b, struct SaveInfo *c, u32 d)
 {
   u32 i;
   d >>= 2;
   for (i = 0; i < d; i++)
   {
-    a[b++] = c[i];
+    ((s32 *) a)[b++] = ((s32 *) c)[i];
   }
 
   return b;

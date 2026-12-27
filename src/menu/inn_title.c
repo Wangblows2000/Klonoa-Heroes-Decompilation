@@ -1,15 +1,15 @@
 #include "global.h"
 
-void Inn_StateWelcome(u8 *arg0)
+void Inn_StateWelcome(struct Entity *arg0)
 {
-  M2C_FIELD(arg0, s32 *, 0x44) = 1;
-  M2C_FIELD(arg0, s32 *, 0x48) = 0;
+  ENTITY_DATA(arg0, InnData)->unk_00 = 1;
+  ENTITY_DATA(arg0, InnData)->unk_04 = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
+  InnText_DrawNumber(((struct GameState *) (&gGameState))->unk_160, 0, 2);
   InnText_DrawLine(0x3D, 0);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
-  if (((s32) M2C_FIELD(arg0, s8 *, 0x2F)) <= 5)
+  arg0->state += 1;
+  if (((s32) arg0->direction) <= 5)
   {
     m4aSongNumStart(0x12);
   }
@@ -20,78 +20,76 @@ void Inn_StateWelcome(u8 *arg0)
   Menu_LoadCursorGraphics(0x12000, 0xF);
 }
 
-void Inn_StateAskStay(u8 *arg0)
+void Inn_StateAskStay(struct Entity *arg0)
 {
   s32 v0;
-  if (1 & M2C_FIELD((u8 *) (&gInput), u16 *, 0xA))
+  if (1 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA))
   {
     v0 = InnText_DrawLine(0x3E, 0);
-    InnText_DrawString(0x40, InnText_DrawString(0x3F, InnText_DrawNumber(M2C_FIELD(arg0, s32 *, 0x50), v0, 0), 0), 0);
+    InnText_DrawString(0x40, InnText_DrawString(0x3F, InnText_DrawNumber(ENTITY_DATA(arg0, InnData)->unk_0C, v0, 0), 0), 0);
     InnText_DrawStringColor(2, InnText_DrawStringColor(1, 3, 1, 1) + 3, 1, 1);
     M2C_FIELD(arg0, s8 *, 0x2D) = 1;
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    arg0->state += 1;
   }
 }
 
-struct K6_0425FC { u8 p[8]; volatile u16 k, n; };
-
-void Inn_StateChooseStay(u8 *arg0)
+void Inn_StateChooseStay(struct Entity *arg0)
 {
   s32 t;
-  M2C_FIELD(arg0, s32 *, 0x48)++;
-  if ((*((struct K6_0425FC *) (&gInput))).n & 0x20)
+  M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4)++;
+  if (((struct Input *) (&gInput))->unk_0A & 0x20)
   {
     m4aSongNumStart(120);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    ENTITY_DATA(arg0, InnData)->unk_00 = 0;
   }
   else
   {
-    if ((*((struct K6_0425FC *) (&gInput))).n & 0x10)
+    if (((struct Input *) (&gInput))->unk_0A & 0x10)
     {
       m4aSongNumStart(120);
-      M2C_FIELD(arg0, s32 *, 0x44) = 1;
+      ENTITY_DATA(arg0, InnData)->unk_00 = 1;
     }
   }
-  t = (*((struct K6_0425FC *) (&gInput))).n & 1;
+  t = ((struct Input *) (&gInput))->unk_0A & 1;
   if (t)
   {
-    if (M2C_FIELD(arg0, s32 *, 0x44) == 0)
+    if (ENTITY_DATA(arg0, InnData)->unk_00 == 0)
     {
-      if (Money_Add(-M2C_FIELD(arg0, s32 *, 0x50)) > 0)
+      if (Money_Add(-ENTITY_DATA(arg0, InnData)->unk_0C) > 0)
       {
         m4aSongNumStart(124);
-        arg0[2] = 10;
+        arg0->state = 10;
       }
       else
       {
         m4aSongNumStart(121);
-        arg0[2]++;
+        arg0->state++;
       }
     }
     else
     {
       m4aSongNumStart(0x26F);
-      arg0[2] = 21;
+      arg0->state = 21;
     }
-    arg0[0x2D] = 0;
+    M2C_FIELD(arg0, u8 *, 0x2D) = 0;
   }
   else
   {
-    if ((*((struct K6_0425FC *) (&gInput))).n & 2)
+    if (((struct Input *) (&gInput))->unk_0A & 2)
     {
       m4aSongNumStart(0x26F);
-      arg0[2] = 21;
-      arg0[0x2D] = t;
+      arg0->state = 21;
+      M2C_FIELD(arg0, u8 *, 0x2D) = t;
     }
   }
 }
 
-void Inn_StateRest(u8 *arg0)
+void Inn_StateRest(struct Entity *arg0)
 {
   s32 temp_r0;
   s32 var_r4;
-  temp_r0 = ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f;
-  if ((((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f--) == 0)
+  temp_r0 = ENTITY_DATA(arg0, InnData)->unk_00;
+  if (ENTITY_DATA(arg0, InnData)->unk_00-- == 0)
   {
     m4aSongNumStart(0x5F);
     var_r4 = 0;
@@ -103,15 +101,15 @@ void Inn_StateRest(u8 *arg0)
     }
     while (var_r4 <= 2);
     InnText_ClearTiles();
-    InnText_DrawNumber(gGameState.unk_160, 0, 2);
+    InnText_DrawNumber(((struct GameState *) (&gGameState))->unk_160, 0, 2);
     InnText_DrawLine(0x41, 0);
     InnText_DrawLine(0x42, 1);
-    ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f = 0x40;
-    ((struct { u8 pad[2]; u8 f; } *) (arg0))->f += 1;
+    ENTITY_DATA(arg0, InnData)->unk_00 = 0x40;
+    arg0->state += 1;
   }
 }
 
-void Inn_StateRollGift(s32 arg0)
+void Inn_StateRollGift(struct Entity *arg0)
 {
   s32 a;
   s32 b;
@@ -119,20 +117,20 @@ void Inn_StateRollGift(s32 arg0)
   s32 v;
   s32 x;
   s32 y;
-  u8 *p;
+  struct InventoryInfo *p;
   u8 *q;
-  u8 *new_var;
+  struct InventoryInfo *new_var;
   u8 *n2;
   u32 n;
-  s8 *c = ((s8 *) arg0) + 0x2F;
-  a = (*c) - 1;
-  b = (*(--c)) - 1;
+  s8 *c = &arg0->direction;
+  a = *c - 1;
+  b = *(--c) - 1;
   x = a * 48;
   y = b * 16;
   p = y + (x + gInnGiftItems);
   q = (new_var = x + (8 + gInnGiftItems));
   q += y;
-  if (M2C_FIELD((u8 *) (&gInput), u16 *, 10) & 1)
+  if (M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA) & 1)
   {
     m4aSongNumStart(121);
     n = Random_Next() % 1000;
@@ -141,31 +139,31 @@ void Inn_StateRollGift(s32 arg0)
       if (n < 50)
       {
         r = Inventory_AddById(q);
-        M2C_FIELD(arg0, u8 **, 0x48) = Item_GetName(q);
+        ENTITY_DATA(arg0, InnData)->unk_04 = Item_GetName(q);
       }
       else
       {
         r = Inventory_AddById(p);
-        M2C_FIELD(arg0, u8 **, 0x48) = Item_GetName(p);
+        ENTITY_DATA(arg0, InnData)->unk_04 = Item_GetName(p);
       }
       if (r == 1)
       {
         m4aSongNumStart(94);
-        M2C_FIELD(arg0, u8 *, 2) = 8;
+        arg0->state = 8;
       }
       else
       {
-        M2C_FIELD(arg0, u8 *, 2) = 21;
+        arg0->state = 21;
       }
     }
     else
     {
-      M2C_FIELD(arg0, u8 *, 2) = 21;
+      arg0->state = 21;
     }
   }
 }
 
-void Inn_StateShowGift(void *arg0)
+void Inn_StateShowGift(struct Entity *arg0)
 {
   s32 v;
   s32 i;
@@ -173,16 +171,16 @@ void Inn_StateShowGift(void *arg0)
   s32 b;
   s32 c;
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
-  i = M2C_FIELD(arg0, s8 *, 0x2F) - 1;
-  a = (i * 3) + 69;
-  b = (i * 3) + 70;
-  c = (i * 3) + 71;
+  InnText_DrawNumber(((struct GameState *) (&gGameState))->unk_160, 0, 2);
+  i = arg0->direction - 1;
+  a = i * 3 + 69;
+  b = i * 3 + 70;
+  c = i * 3 + 71;
   switch (i)
   {
     case 1:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
@@ -190,112 +188,112 @@ void Inn_StateShowGift(void *arg0)
 
     case 0:
       InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), 0, 1), 1);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), 0, 1), 1);
       break;
 
     case 2:
       InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), 0, 1), 1);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), 0, 1), 1);
       break;
 
     case 3:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
     case 4:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
     case 5:
-      InnText_DrawString(a, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), 0, 0), 0);
+      InnText_DrawString(a, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), 0, 0), 0);
       InnText_DrawLine(b, 1);
       break;
 
     case 6:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(arg0, s32 *, 0x48), v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4), v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
   }
 
-  M2C_FIELD(arg0, u8 *, 2)++;
+  arg0->state++;
 }
 
-void Inn_StateWaitGift(u8 *arg0)
+void Inn_StateWaitGift(struct Entity *arg0)
 {
-  if (1 & M2C_FIELD((u8 *) (&gInput), u16 *, 0xA))
+  if (1 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA))
   {
     m4aSongNumStart(0x79);
-    M2C_FIELD(arg0, s8 *, 2) = 0x15;
+    arg0->state = 0x15;
   }
 }
 
-void Inn_StateNotEnoughMoney(u8 *arg0)
+void Inn_StateNotEnoughMoney(struct Entity *arg0)
 {
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
+  InnText_DrawNumber(((struct GameState *) (&gGameState))->unk_160, 0, 2);
   InnText_DrawLine(0x43, 0);
   InnText_DrawLine(0x44, 1);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  arg0->state += 1;
 }
 
-void Inn_StateWaitNotEnoughMoney(u8 *arg0)
+void Inn_StateWaitNotEnoughMoney(struct Entity *arg0)
 {
-  if (1 & M2C_FIELD((u8 *) (&gInput), u16 *, 0xA))
+  if (1 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA))
   {
     m4aSongNumStart(0x79);
-    M2C_FIELD(arg0, s8 *, 2) = 0x15;
+    arg0->state = 0x15;
   }
 }
 
-void Inn_StateHomeWelcome(u8 *arg0)
+void Inn_StateHomeWelcome(struct Entity *arg0)
 {
-  M2C_FIELD(arg0, s32 *, 0x44) = 0;
-  M2C_FIELD(arg0, s32 *, 0x48) = 0;
+  ENTITY_DATA(arg0, InnData)->unk_00 = 0;
+  ENTITY_DATA(arg0, InnData)->unk_04 = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
   InnText_DrawLine(0x39, 0);
   InnText_DrawLine(0x3A, 1);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  arg0->state += 1;
   m4aSongNumStart(0x12);
 }
 
-void Inn_StateWaitHomeWelcome(u8 *arg0)
+void Inn_StateWaitHomeWelcome(struct Entity *arg0)
 {
-  if (1 & M2C_FIELD((u8 *) (&gInput), u16 *, 0xA))
+  if (1 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA))
   {
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    arg0->state += 1;
   }
 }
 
 void Inn_StateGoToRestEvent(void)
 {
-  gGameState.unk_D6 = 0x12;
-  gGameState.unk_107 = 1;
-  gGameState.unk_00 = 0x16;
-  gGameState.unk_01 = 0;
+  ((struct GameState *) (&gGameState))->unk_D6 = 0x12;
+  ((struct GameState *) (&gGameState))->unk_107 = 1;
+  ((struct GameState *) (&gGameState))->unk_00 = 0x16;
+  ((struct GameState *) (&gGameState))->unk_01 = 0;
 }
 
-void Inn_StateHomeMorning(u8 *arg0)
+void Inn_StateHomeMorning(struct Entity *arg0)
 {
-  gGameState.unk_03 = 0;
+  ((struct GameState *) (&gGameState))->unk_03 = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
-  M2C_FIELD(arg0, s32 *, 0x44) = 0x3C;
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  ENTITY_DATA(arg0, InnData)->unk_00 = 0x3C;
+  arg0->state += 1;
 }
 
-void Inn_StateHomeRest(u8 *arg0)
+void Inn_StateHomeRest(struct Entity *arg0)
 {
   s32 temp_r0;
   s32 var_r4;
-  temp_r0 = ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f;
-  if ((((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f--) == 0)
+  temp_r0 = ENTITY_DATA(arg0, InnData)->unk_00;
+  if (ENTITY_DATA(arg0, InnData)->unk_00-- == 0)
   {
     m4aSongNumStart(0x5F);
     var_r4 = 0;
@@ -308,353 +306,378 @@ void Inn_StateHomeRest(u8 *arg0)
     while (var_r4 <= 2);
     InnText_DrawLine(0x3B, 0);
     InnText_DrawLine(0x3C, 1);
-    ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f = 0x40;
-    ((struct { u8 pad[2]; u8 f; } *) (arg0))->f += 1;
+    ENTITY_DATA(arg0, InnData)->unk_00 = 0x40;
+    arg0->state += 1;
   }
 }
 
-void Inn_StateWaitHomeRest(u8 *arg0)
+void Inn_StateWaitHomeRest(struct Entity *arg0)
 {
-  if (1 & M2C_FIELD((u8 *) (&gInput), u16 *, 0xA))
+  if (1 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA))
   {
-    M2C_FIELD(arg0, s8 *, 2) = 0x15;
+    arg0->state = 0x15;
   }
 }
 
-void Inn_StateFadeOutStart(u8 *arg0)
+void Inn_StateFadeOutStart(struct Entity *arg0)
 {
-  M2C_FIELD(arg0, s32 *, 0x44) = 0x40;
+  ENTITY_DATA(arg0, InnData)->unk_00 = 0x40;
   IoRegs_Set(0x04000054, 0U);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  arg0->state += 1;
   IoRegs_Set(0x04000040, 0xF0U);
   IoRegs_Set(0x04000044, 0xA0U);
   IoRegs_Set(0x04000048, 0x3FU);
   IoRegs_Set(0x04000050, 0xFFU);
 }
 
-void Inn_StateFadeOut(u8 *arg0)
+void Inn_StateFadeOut(struct Entity *arg0)
 {
   s32 v3;
-  u8 *v2;
+  struct Entity *v2;
   s32 v1;
   s32 temp_r0;
-  v1 = 0x10 - (((s32) ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f) >> 2);
+  v1 = 0x10 - (ENTITY_DATA(arg0, InnData)->unk_00 >> 2);
   IoRegs_Set(0x04000054, (u16) v1);
-  temp_r0 = ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f;
-  if ((((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f--) != 0)
+  temp_r0 = ENTITY_DATA(arg0, InnData)->unk_00;
+  if (ENTITY_DATA(arg0, InnData)->unk_00-- != 0)
   {
     return;
   }
   InnText_ClearTiles();
   v2 = arg0;
-  ((struct { u8 pad[0x44]; s32 f; } *) (v2))->f = 0x3C;
+  ENTITY_DATA(v2, InnData)->unk_00 = 0x3C;
   v3 = 1;
-  ((struct { u8 pad[2]; u8 f; } *) (arg0))->f = (u8) (v3 + ((struct { u8 pad[2]; u8 f; } *) (arg0))->f);
+  arg0->state = v3 + arg0->state;
 }
 
-void Inn_StateFadeIn(u8 *arg0)
+void Inn_StateFadeIn(struct Entity *arg0)
 {
-  s32 t = M2C_FIELD(arg0, s32 *, 0x44);
+  s32 t = ENTITY_DATA(arg0, InnData)->unk_00;
   IoRegs_Set(0x4000054, t >> 2);
-  t = M2C_FIELD(arg0, s32 *, 0x44)--;
+  t = ENTITY_DATA(arg0, InnData)->unk_00--;
   if (t == 0)
   {
-    arg0[2]++;
+    arg0->state++;
   }
 }
 
-void Inn_StateExit(u8 *arg0)
+void Inn_StateExit(struct Entity *arg0)
 {
   ScreenTransition_Start(4, 1, 2);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  arg0->state += 1;
 }
 
 void Inn_StateDone(void)
 {
 }
 
-void Inn_Update(u8 *arg0)
+void Inn_Update(struct Entity *arg0)
 {
-  gInnStates[M2C_FIELD(arg0, u8 *, 2)](arg0);
+  gInnStates[arg0->state](arg0);
 }
 
-typedef struct { s16 f0, f2; void *f4; s32 f8; u8 pC[8]; u16 f14, f16, f18, f1A; u8 p1C[4]; void *f20; u8 f24, f25; s8 f26, f27; s16 f28; u8 p2A[2]; s32 flags; u8 p30[0xC]; u16 f3C; u8 f3E; s32 f40, f44; } St_042B5C;
-typedef struct Ent_s042B5C { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; s32 flags; void *spr; St_042B5C *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_042B5C;
-typedef struct { volatile u16 a; volatile u16 b; u16 c, d; } Key_042B5C;
-typedef struct { u16 f0; s16 f2, f4, f6; u8 f8, f9, fA, fB; u8 pC[4]; } MapObj_042B5C;
-typedef struct { u8 p0[0x10]; s16 f10; volatile s16 f12; u8 p14[2]; u16 n; s32 f18; s32 off; } Map_042B5C;
-typedef struct { u8 f0, f1; u8 p2[0xBE]; Map_042B5C *map; u8 pC4[4]; void *fC8; s8 fCC, fCD, fCE, fCF; u8 pD0[2]; u16 fD2; u8 fD4, fD5; u8 pD6[0xE]; s16 fE4; u8 pE6[0xC]; u8 fF2; u8 fF3; s8 fF4; u8 fF5; u8 pF6[6]; u16 mFC, mFE; u8 p100[3]; u8 f103, f104; u8 p105[0x18]; u8 f11D; u8 f11E; u8 p11F[3]; u8 f122, f123; u8 p124[0xC]; void *ents; Ent_042B5C *pl; u8 p138[8]; Key_042B5C k[3]; s32 f158; u8 p15C[0xC]; u8 f168, f169, p16A[2]; u32 f16C; u8 p170[0x26]; u8 f196, f197; void *f198; } Game_042B5C;
 typedef struct { s32 x, y, z; } V3_042B5C;
-typedef struct { s8 f0, f1; u16 f2, f4, f6; u8 f8, f9; u16 fA; s32 fC; } Part_042B5C;
-typedef struct { u8 p0[2]; s16 f2; s32 f4; } Anim_042B5C;
-typedef struct { u8 p0[3]; s8 f3; s32 f4; } Frame_042B5C;
-typedef struct { u8 p0[6]; s16 f6; s32 f8, fC, f10; } SprHd_042B5C;
-typedef struct { SprHd_042B5C *f0; Anim_042B5C *f4; Frame_042B5C *f8; s8 fC, fD, fE, fF, f10; u8 f11, p12[2]; u16 f14; u8 f16, f17; s8 f18; } Sprite_042B5C;
 
-void Title_DrawMenu(void *arg0) {
-        u8 *s = M2C_FIELD(arg0, u8 * *, 0x38);
-    V3_042B5C v[3];
-    s32 x = 120;
-    s32 n = M2C_FIELD(s, s16 *, 0);
-    if (M2C_FIELD(s, s32 *, 0x20) != 1) return;
-    if (n == 1) {
-        v[0].x = x << 8; v[0].y = 0; v[0].z = 0x7D00;
-        Sprite_DrawBlend(M2C_FIELD(arg0, u8 * *, 0x34), (u8 *)&v[0], 1);
-    } else if (n == 2) {
-        v[0].x = x << 8; v[0].y = 0; v[0].z = 0x7500;
-        v[1].x = x << 8; v[1].y = 0; v[1].z = 0x8500;
-        if (M2C_FIELD(s, s32 *, 0x24) == 0) Sprite_DrawBlend(M2C_FIELD(arg0, u8 * *, 0x34), (u8 *)&v[0], 1);
-        else Sprite_DrawBlend(M2C_FIELD(arg0, u8 * *, 0x34), (u8 *)&v[0], 0);
-        if (M2C_FIELD(s, s32 *, 0x34) & 2) {
-            if (M2C_FIELD(s, s32 *, 0x24) == 1) Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 3);
-            else Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 2);
-        } else {
-            if (M2C_FIELD(s, s32 *, 0x24) == 1) Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 5);
-            else Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 4);
-        }
-    } else if (n == 3) {
-        v[0].x = x << 8; v[0].y = 0; v[0].z = 0x6D00;
-        v[1].x = x << 8; v[1].y = 0; v[1].z = 0x7D00;
-        v[2].x = x << 8; v[2].y = 0; v[2].z = 0x8D00;
-        if (M2C_FIELD(s, s32 *, 0x24) == 0) Sprite_DrawBlend(M2C_FIELD(arg0, u8 * *, 0x34), (u8 *)&v[0], 1);
-        else Sprite_DrawBlend(M2C_FIELD(arg0, u8 * *, 0x34), (u8 *)&v[0], 0);
-        if (M2C_FIELD(s, s32 *, 0x24) == 1) Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 3);
-        else Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x2C), (u8 *)&v[1], 2);
-        if (M2C_FIELD(s, s32 *, 0x24) == 2) Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x30), (u8 *)&v[2], 5);
-        else Sprite_DrawBlend(M2C_FIELD(s, u8 * *, 0x30), (u8 *)&v[2], 4);
+void Title_DrawMenu(struct Entity *arg0)
+{
+  struct Stats *s = arg0->stats;
+  V3_042B5C v[3];
+  s32 x = 120;
+  s32 n = s->unk_00;
+  if (s->unk_20 != 1)
+    return;
+  if (n == 1)
+  {
+    M2C_FIELD((struct Entity *) v, s32 *, 0) = x << 8;
+    ((struct Entity *) v)->posX = 0;
+    ((struct Entity *) v)->posY = 0x7D00;
+    Sprite_DrawBlend(arg0->sprite, (struct Entity *) v, 1);
+  }
+  else
+    if (n == 2)
+  {
+    M2C_FIELD((struct Entity *) v, s32 *, 0) = x << 8;
+    ((struct Entity *) v)->posX = 0;
+    ((struct Entity *) v)->posY = 0x7500;
+    ((struct Entity *) v)->posZ = x << 8;
+    ((struct Entity *) v)->velX = 0;
+    ((struct Entity *) v)->velY = 0x8500;
+    if (s->unk_24 == 0)
+      Sprite_DrawBlend(arg0->sprite, (struct Entity *) v, 1);
+    else
+      Sprite_DrawBlend(arg0->sprite, (struct Entity *) v, 0);
+    if (s->unk_34 & 2)
+    {
+      if (s->unk_24 == 1)
+        Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 3);
+      else
+        Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 2);
     }
+    else
+    {
+      if (s->unk_24 == 1)
+        Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 5);
+      else
+        Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 4);
+    }
+  }
+  else
+    if (n == 3)
+  {
+    M2C_FIELD((struct Entity *) v, s32 *, 0) = x << 8;
+    ((struct Entity *) v)->posX = 0;
+    ((struct Entity *) v)->posY = 0x6D00;
+    ((struct Entity *) v)->posZ = x << 8;
+    ((struct Entity *) v)->velX = 0;
+    ((struct Entity *) v)->velY = 0x7D00;
+    ((struct Entity *) v)->velZ = x << 8;
+    ((struct Entity *) v)->accelX = 0;
+    ((struct Entity *) v)->accelY = 0x8D00;
+    if (s->unk_24 == 0)
+      Sprite_DrawBlend(arg0->sprite, (struct Entity *) v, 1);
+    else
+      Sprite_DrawBlend(arg0->sprite, (struct Entity *) v, 0);
+    if (s->unk_24 == 1)
+      Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 3);
+    else
+      Sprite_DrawBlend(s->unk_2C, &((struct Entity *) v)->posZ, 2);
+    if (s->unk_24 == 2)
+      Sprite_DrawBlend(s->unk_30, &((struct Entity *) v)->velZ, 5);
+    else
+      Sprite_DrawBlend(s->unk_30, &((struct Entity *) v)->velZ, 4);
+  }
 }
 
-void *Title_Create(s32 arg0)
+struct Entity *Title_Create(s32 arg0)
 {
   s32 i;
-  u8 *p;
-  u8 *s;
-  u8 *f;
+  struct Entity *p;
+  struct Stats *s;
+  struct LogoWork *f;
   p = Entity_Alloc();
   if (p == 0)
   {
     return 0;
   }
-  Entity_Clear((s32) p);
-  M2C_FIELD(p, u8 *, 0) = 15;
-  M2C_FIELD(p, u8 *, 1) = 2;
-  M2C_FIELD(p, u8 *, 2) = 0;
-  M2C_FIELD(p, void (**)(void *), 0x3C) = Title_DrawMenu;
-  s = (M2C_FIELD(p, u8 **, 0x38) = StatsPool_Alloc());
-  M2C_FIELD(p, u8 **, 0x34) = Sprite_Alloc();
+  Entity_Clear(p);
+  p->active = 15;
+  p->type = 2;
+  p->state = 0;
+  p->callback = Title_DrawMenu;
+  s = (p->stats = StatsPool_Alloc());
+  p->sprite = Sprite_Alloc();
   f = GameplayPack_GetFile(0x2F);
-  Sprite_InitFile(M2C_FIELD(p, u8 **, 0x34), (s32) f);
+  Sprite_InitFile(p->sprite, f);
   Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 0);
-  Sprite_InitFile(M2C_FIELD(s, u8 **, 0x2C) = Sprite_Alloc(), (s32) f);
+  Sprite_InitFile(s->unk_2C = Sprite_Alloc(), f);
   Sprite_SetAnim(M2C_FIELD(s, s32 *, 0x2C), 0, 0);
-  Sprite_InitFile(M2C_FIELD(s, u8 **, 0x30) = Sprite_Alloc(), (s32) f);
+  Sprite_InitFile(s->unk_30 = Sprite_Alloc(), f);
   Sprite_SetAnim(M2C_FIELD(s, s32 *, 0x30), 0, 0);
-  M2C_FIELD(p, s32 *, 0x48) = 0xD600;
-  M2C_FIELD(p, s32 *, 0x4C) = 4;
-  M2C_FIELD(p, u8 **, 0x50) = GameplayPack_GetFile(0x18);
-  M2C_FIELD(p, s32 *, 0x44) = 0;
-  M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
-  M2C_FIELD(s, s32 *, 0x20) = 0;
+  ENTITY_DATA(p, TitleData)->unk_04 = 0xD600;
+  ENTITY_DATA(p, TitleData)->unk_08 = 4;
+  ENTITY_DATA(p, TitleData)->unk_0C = GameplayPack_GetFile(0x18);
+  ENTITY_DATA(p, TitleData)->unk_00 = 0;
+  p->flags |= 0x100000;
+  s->unk_20 = 0;
   M2C_FIELD(s, s32 *, 0x28) = 0xA14;
-  M2C_FIELD(s, s32 *, 0x34) = 1;
+  s->unk_34 = 1;
   if (Save_CheckExists() == 0)
   {
-    M2C_FIELD(s, s32 *, 0x24) = 0;
+    s->unk_24 = 0;
   }
   else
   {
-    M2C_FIELD(s, s32 *, 0x24) = 1;
-    M2C_FIELD(s, s32 *, 0x34) |= 2;
+    s->unk_24 = 1;
+    s->unk_34 |= 2;
     Save_Load();
     if (Progress_IsPostGame() == 1)
     {
-      M2C_FIELD(s, s32 *, 0x34) |= 4;
+      s->unk_34 |= 4;
     }
   }
-  M2C_FIELD(s, u16 *, 0) = 0;
+  s->unk_00 = 0;
   for (i = 0; i <= 2; i++)
   {
-    if ((M2C_FIELD(s, s32 *, 0x34) >> i) & 1)
+    if (s->unk_34 >> i & 1)
     {
       M2C_FIELD(s, u16 *, 0)++;
     }
   }
 
-  gGameState.unk_158 = 0;
-  gGameState.unk_160 = 0;
+  ((struct GameState *) (&gGameState))->unk_158 = 0;
+  ((struct GameState *) (&gGameState))->unk_160 = 0;
   return p;
 }
 
-u16 Title_ScrollBackground(u8 *arg0)
+u16 Title_ScrollBackground(struct Entity *arg0)
 {
   s32 temp_r5;
   u16 temp_r7;
-  u8 *temp_r4;
+  struct LogoWork *temp_r4;
   temp_r7 = IoRegs_Get(0x04000016);
   if (!(7 & temp_r7))
   {
-    temp_r4 = TpArchive_GetFile(M2C_FIELD(arg0, void **, 0x50), M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
+    temp_r4 = TpArchive_GetFile(ENTITY_DATA(arg0, TitleData)->unk_0C, ENTITY_DATA(arg0, TitleData)->unk_08);
+    ENTITY_DATA(arg0, TitleData)->unk_08 += 1;
     temp_r5 = Ct_GetTileSize(temp_r4);
-    VramQueue_AddVram(Ct_GetTiles(temp_r4), temp_r5, M2C_FIELD(arg0, s32 *, 0x48));
-    M2C_FIELD(arg0, s32 *, 0x48) = M2C_FIELD(arg0, s32 *, 0x48) + 0xFFFFF880;
+    VramQueue_AddVram(Ct_GetTiles(temp_r4), temp_r5, ENTITY_DATA(arg0, TitleData)->unk_04);
+    ENTITY_DATA(arg0, TitleData)->unk_04 += 0xFFFFF880;
   }
-  temp_r7 = temp_r7 - 1;
+  temp_r7 -= 1;
   IoRegs_Set(0x04000016, temp_r7);
   return temp_r7;
 }
 
-void Title_StateShowLayer1(u8 *arg0)
+void Title_StateShowLayer1(struct Entity *arg0)
 {
   s32 v0;
   v0 = IoRegs_Get(0x04000000);
   IoRegs_Set(0x04000000, v0 | 0x200);
   IoRegs_Set(0x04000050, 0x3F7FU);
-  M2C_FIELD(arg0, s32 *, 0x44) = 0x40;
+  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
   IoRegs_Set(0x04000052, 0x1000U);
-  M2C_FIELD(arg0, u8 *, 2) += 1;
+  arg0->state += 1;
 }
 
-void Title_StateBlendIn(u8 *arg0)
+void Title_StateBlendIn(struct Entity *arg0)
 {
-  s32 t = M2C_FIELD(arg0, s32 *, 0x44);
+  s32 t = ENTITY_DATA(arg0, TitleData)->unk_00;
   if (t != 0)
   {
-    t = (t >> 2) & 0xFF;
-    IoRegs_Set(0x4000052, (t << 8) | (16 - t));
-    M2C_FIELD(arg0, s32 *, 0x44)--;
+    t = t >> 2 & 0xFF;
+    IoRegs_Set(0x4000052, t << 8 | 16 - t);
+    ENTITY_DATA(arg0, TitleData)->unk_00--;
   }
   else
   {
-    M2C_FIELD(arg0, s32 *, 0x44) = 20;
-    arg0[2]++;
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 20;
+    arg0->state++;
   }
 }
 
-void Title_StateSetBlend(u8 *arg0)
+void Title_StateSetBlend(struct Entity *arg0)
 {
-  s32 t = M2C_FIELD(arg0, s32 *, 0x44)--;
+  s32 t = ENTITY_DATA(arg0, TitleData)->unk_00--;
   if (t == 0)
   {
     IoRegs_Set(0x4000050, 0x3F44);
     IoRegs_Set(0x4000052, 16);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    arg0[2]++;
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 0;
+    arg0->state++;
   }
 }
 
-void Title_StateScrollStart(u8 *arg0)
+void Title_StateScrollStart(struct Entity *arg0)
 {
   s32 temp_r0;
   IoRegs_Set(0x04000016, (u16) (((u32) ((IoRegs_Get(0x04000016) << 0x10) + 0xFFFF0000)) >> 0x10));
-  temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) + 1;
-  M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00 + 1;
+  ENTITY_DATA(arg0, TitleData)->unk_00 = temp_r0;
   if (temp_r0 == 4)
   {
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    arg0->state += 1;
   }
 }
 
-void Title_StateScrollToLogo(u8 *arg0)
+void Title_StateScrollToLogo(struct Entity *arg0)
 {
   s32 v1;
   s32 v0;
   u16 temp_r0;
   v1 = 0xA0;
   temp_r0 = Title_ScrollBackground(arg0);
-  M2C_FIELD(arg0, s32 *, 0x44) += 1;
+  ENTITY_DATA(arg0, TitleData)->unk_00 += 1;
   if (temp_r0 == v1)
   {
     v0 = IoRegs_Get(0x04000000);
     IoRegs_Set(0x04000000, v0 | 0x400);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0x40;
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
     IoRegs_Set(0x04000052, 0x1000U);
-    M2C_FIELD(arg0, u8 *, 2) += 1;
+    arg0->state += 1;
   }
 }
 
-void Title_StateBlendLogo(u8 *arg0)
+void Title_StateBlendLogo(struct Entity *arg0)
 {
   s32 r = Title_ScrollBackground(arg0);
-  s32 v = M2C_FIELD(arg0, s32 *, 0x44);
+  s32 v = ENTITY_DATA(arg0, TitleData)->unk_00;
   s32 i;
   if (v != 0)
   {
     v >>= 2;
     v &= 0xFF;
-    IoRegs_Set(0x04000052, (v << 8) | (16 - v));
-    M2C_FIELD(arg0, s32 *, 0x44)--;
+    IoRegs_Set(0x04000052, v << 8 | 16 - v);
+    ENTITY_DATA(arg0, TitleData)->unk_00--;
   }
   if (r == 0x60)
   {
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 1;
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 0;
+    ENTITY_DATA(arg0, TitleData)->unk_04 = 1;
     IoRegs_Set(0x04000052, 16);
     for (i = 0; i < 50; i++)
     {
       TitleSpark_Create(1);
     }
 
-    arg0[2]++;
+    arg0->state++;
     m4aSongNumStart(0x87);
   }
 }
 
-void Title_StateFlash(u8 *arg0)
+void Title_StateFlash(struct Entity *arg0)
 {
-  M2C_FIELD(arg0, s32 *, 0x44) += M2C_FIELD(arg0, s32 *, 0x48);
-  if (M2C_FIELD(arg0, s32 *, 0x44) != 0)
+  ENTITY_DATA(arg0, TitleData)->unk_00 += ENTITY_DATA(arg0, TitleData)->unk_04;
+  if (ENTITY_DATA(arg0, TitleData)->unk_00 != 0)
   {
     s32 v;
-    if (M2C_FIELD(arg0, s32 *, 0x44) == 16)
+    if (ENTITY_DATA(arg0, TitleData)->unk_00 == 16)
     {
-      M2C_FIELD(arg0, s32 *, 0x48) = -1;
+      ENTITY_DATA(arg0, TitleData)->unk_04 = -1;
     }
-    v = M2C_FIELD(arg0, s32 *, 0x44);
+    v = ENTITY_DATA(arg0, TitleData)->unk_00;
     v &= 0xFF;
-    IoRegs_Set(0x04000052, (v << 8) | 16);
+    IoRegs_Set(0x04000052, v << 8 | 16);
   }
   else
   {
     u16 r = IoRegs_Get(0x04000000);
     IoRegs_Set(0x04000000, r | 0x100);
     IoRegs_Set(0x04000052, 16);
-    M2C_FIELD(arg0, s32 *, 0x44) = 120;
-    arg0[2]++;
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 120;
+    arg0->state++;
   }
 }
 
-void Title_StateWaitTimer(u8 *arg0)
+void Title_StateWaitTimer(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = M2C_FIELD(arg0, s32 *, 0x44);
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00;
   if (temp_r0 != 0)
   {
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) (temp_r0 - 1);
+    ENTITY_DATA(arg0, TitleData)->unk_00 = temp_r0 - 1;
     return;
   }
-  M2C_FIELD(arg0, s32 *, 0x44) = 0x3C;
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x3C;
+  arg0->state += 1;
 }
 
-void Title_StateWaitTimeout(u8 *arg0)
+void Title_StateWaitTimeout(struct Entity *arg0)
 {
-  if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x28) == 0)
+  if (M2C_FIELD(arg0->stats, s32 *, 0x28) == 0)
   {
     Sound_FadeOutPlayers(4U, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0x12C;
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+    ENTITY_DATA(arg0, TitleData)->unk_00 = 0x12C;
+    arg0->state += 1;
   }
 }
 
-void Title_StateWaitFade(u8 *arg0)
+void Title_StateWaitFade(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f;
-  if ((((struct { u8 pad[0x44]; s32 f; } *) (arg0))->f--) == 0)
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00;
+  if (ENTITY_DATA(arg0, TitleData)->unk_00-- == 0)
   {
-    ((struct { u8 pad[2]; u8 f; } *) (arg0))->f += 1;
+    arg0->state += 1;
   }
 }
 
@@ -663,45 +686,43 @@ void Title_StateGoToDemo(void)
   Game_SoftReset();
 }
 
-void Title_StateFadeOutStart(u8 *arg0)
+void Title_StateFadeOutStart(struct Entity *arg0)
 {
-  M2C_FIELD(arg0, s32 *, 0x44) = 0x40;
+  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
   IoRegs_Set(0x04000054, 0U);
   IoRegs_Set(0x04000050, 0xFFU);
-  M2C_FIELD(arg0, u8 *, 2) = (u8) (M2C_FIELD(arg0, u8 *, 2) + 1);
+  arg0->state += 1;
 }
 
-void Title_StateFadeOut(u8 *arg0)
+void Title_StateFadeOut(struct Entity *arg0)
 {
   s32 v0;
-  u8 *priv0;
+  struct TitleData *priv0;
   s32 temp_r1;
-  priv0 = arg0 + 0x44;
-  v0 = 0x10 - (M2C_FIELD(priv0, s32 *, 0x0) >> 2);
+  priv0 = ENTITY_DATA(arg0, TitleData);
+  v0 = 0x10 - (priv0->unk_00 >> 2);
   IoRegs_Set(0x04000054, (u16) v0);
-  if (M2C_FIELD(priv0, s32 *, 0x0) == 4)
+  if (priv0->unk_00 == 4)
   {
     Sound_StopPlayers(-0x7ffff801);
   }
-  if ((temp_r1 = M2C_FIELD(arg0 + 0x44, s32 *, 0x0)) == 2)
+  if ((temp_r1 = ENTITY_DATA(arg0, TitleData)->unk_00) == 2)
   {
-    gGameState.unk_121 = (s8) temp_r1;
+    ((struct GameState *) (&gGameState))->unk_121 = temp_r1;
   }
-  M2C_FIELD(priv0, s32 *, 0x0) = temp_r1 - 1U;
+  priv0->unk_00 = temp_r1 - 1U;
   if (0 == temp_r1)
   {
-    M2C_FIELD(priv0, s32 *, 0x0) = 0x3C;
-    M2C_FIELD(arg0, u8 *, 2) += 1;
+    priv0->unk_00 = 0x3C;
+    arg0->state += 1;
   }
 }
 
-struct G3_043144 { u8 a0, a1, p2[0xCA]; s8 cc, cd, ce, cf, d0, d1, d2, d3, pd4[0x31]; s8 a105; };
-
-void Title_StateExecuteSelection(u8 *arg0)
+void Title_StateExecuteSelection(struct Entity *arg0)
 {
   s8 v;
-  s32 m = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x24);
-  if ((!(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x34) & 2)) && (m == 1))
+  s32 m = M2C_FIELD(arg0->stats, s32 *, 0x24);
+  if (!(arg0->stats->unk_34 & 2) && m == 1)
   {
     m = 2;
   }
@@ -714,14 +735,14 @@ void Title_StateExecuteSelection(u8 *arg0)
       Menu_InitNewGame();
       WorldMapSave_Reset();
       Characters_InitForNewGame();
-      (*((struct G3_043144 *) (&gGameState))).d0 = 1;
-      (*((struct G3_043144 *) (&gGameState))).d1 = 1;
-      (*((struct G3_043144 *) (&gGameState))).d2 = 1;
-      (*((struct G3_043144 *) (&gGameState))).a105 = 0;
+      ((struct GameState *) (&gGameState))->unk_D0 = 1;
+      ((struct GameState *) (&gGameState))->unk_D1 = 1;
+      ((struct GameState *) (&gGameState))->unk_D2 = 1;
+      ((struct GameState *) (&gGameState))->unk_105 = 0;
       v = 1;
-      (*((struct G3_043144 *) (&gGameState))).cc = v;
-      (*((struct G3_043144 *) (&gGameState))).cd = v;
-      (*((struct G3_043144 *) (&gGameState))).ce = v;
+      ((struct GameState *) (&gGameState))->unk_CC = v;
+      ((struct GameState *) (&gGameState))->unk_CD = v;
+      ((struct GameState *) (&gGameState))->unk_CE = v;
       Game_ReturnToWorldMap();
       break;
 
@@ -731,74 +752,72 @@ void Title_StateExecuteSelection(u8 *arg0)
       Game_OpenMenuSubmode7();
       return;
     }
-      v = (*((struct G3_043144 *) (&gGameState))).d0;
+      v = M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD0);
       if (v == 0)
     {
       Game_ReturnToWorldMap();
     }
     else
     {
-      if ((*((struct G3_043144 *) (&gGameState))).d0 == 20)
+      if (((s8) ((struct GameState *) (&gGameState))->unk_D0) == 20)
       {
-        (*((struct G3_043144 *) (&gGameState))).d0 = 10;
-        (*((struct G3_043144 *) (&gGameState))).cc = 10;
+        ((struct GameState *) (&gGameState))->unk_D0 = 10;
+        ((struct GameState *) (&gGameState))->unk_CC = 10;
         Game_GotoMode13();
       }
       else
       {
-        Game_EnterMap((*((struct G3_043144 *) (&gGameState))).d0, (*((struct G3_043144 *) (&gGameState))).d1, (*((struct G3_043144 *) (&gGameState))).d2, (*((struct G3_043144 *) (&gGameState))).d3, 0);
+        Game_EnterMap(M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD0), M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD1), M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD2), M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD3), 0);
         m4aSongNumStart(21);
       }
     }
       break;
 
     case 2:
-      (*((struct G3_043144 *) (&gGameState))).a0 = 20;
-      (*((struct G3_043144 *) (&gGameState))).a1 = 0;
+      ((struct GameState *) (&gGameState))->unk_00 = 20;
+      ((struct GameState *) (&gGameState))->unk_01 = 0;
       m4aSongNumStart(21);
       break;
 
   }
 
-  arg0[2]++;
+  arg0->state++;
 }
 
 void Title_StateDone(void)
 {
 }
 
-struct K6_043248 { u8 p[8]; volatile u16 k, n, r; };
-
-void Title_HandleInput(u8 *arg0)
+void Title_HandleInput(struct Entity *arg0)
 {
-  u8 *s;
+  struct Stats *s;
   u16 a;
   u16 r;
   s32 n;
   s32 t;
-  if (arg0[2] > 10)
+  if (arg0->state > 10)
   {
     return;
   }
-  s = M2C_FIELD(arg0, u8 **, 0x38);
-  (*((struct K6_043248 *) (&gInput))).k;
-  a = (*((struct K6_043248 *) (&gInput))).n;
-  r = (*((struct K6_043248 *) (&gInput))).r;
-  if (M2C_FIELD(s, s32 *, 0x20) == 0)
+  s = arg0->stats;
+  ((struct Input *) (&gInput))->unk_08;
+  a = ((struct Input *) (&gInput))->unk_0A;
+  r = ((struct Input *) (&gInput))->unk_0C;
+  if (s->unk_20 == 0)
   {
     if (a & 11)
     {
       m4aSongNumStart(121);
-      M2C_FIELD(s, s32 *, 0x20) = 1;
+      s->unk_20 = 1;
     }
     return;
   }
-  n = M2C_FIELD(s, s16 *, 0);
+  n = s->unk_00;
   if (r & 0x40)
   {
-    if ((--M2C_FIELD(s, s32 *, 0x24)) < 0)
+    if (--M2C_FIELD(s, s32 *, 0x24) < 0)
     {
-      M2C_FIELD(s, s32 *, 0x24) = 0;
+      s->unk_24 = 0;
     }
     else
     {
@@ -809,9 +828,9 @@ void Title_HandleInput(u8 *arg0)
   {
     if (r & 0x80)
     {
-      if ((++M2C_FIELD(s, s32 *, 0x24)) > (n - 1))
+      if (++M2C_FIELD(s, s32 *, 0x24) > n - 1)
       {
-        M2C_FIELD(s, s32 *, 0x24) = n - 1;
+        s->unk_24 = n - 1;
       }
       else
       {
@@ -820,19 +839,19 @@ void Title_HandleInput(u8 *arg0)
     }
     else
     {
-      t = (*((struct K6_043248 *) (&gInput))).n & 9;
+      t = ((struct Input *) (&gInput))->unk_0A & 9;
       if (t)
       {
         Sound_FadeOutPlayers(4, 2);
-        arg0[2] = 11;
-        switch ((u32) gGameState.unk_158)
+        arg0->state = 11;
+        switch ((u32) ((struct GameState *) (&gGameState))->unk_158)
         {
           case 0:
             Character_PlayVoice(0, 16);
             break;
 
           case 1:
-            if (gGameState.unk_160 == 3)
+            if (((struct GameState *) (&gGameState))->unk_160 == 3)
           {
             Character_PlayVoice(1, 16);
           }
@@ -843,7 +862,7 @@ void Title_HandleInput(u8 *arg0)
             break;
 
           case 2:
-            if (gGameState.unk_160 == 3)
+            if (((struct GameState *) (&gGameState))->unk_160 == 3)
           {
             Character_PlayVoice(2, 16);
           }
@@ -858,180 +877,180 @@ void Title_HandleInput(u8 *arg0)
       }
       else
       {
-        if ((*((struct K6_043248 *) (&gInput))).n & 2)
+        if (((struct Input *) (&gInput))->unk_0A & 2)
         {
           m4aSongNumStart(0x26F);
-          M2C_FIELD(s, s32 *, 0x20) = t;
+          s->unk_20 = t;
         }
       }
     }
   }
 }
 
-void Title_Update(u8 *arg0)
+void Title_Update(struct Entity *arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
   s32 temp_r0_3;
   u16 temp_r2;
-  u8 *temp_r1;
-  temp_r1 = M2C_FIELD(arg0, void **, 0x38);
+  struct Stats *temp_r1;
+  temp_r1 = arg0->stats;
   temp_r0 = M2C_FIELD(temp_r1, s32 *, 0x28);
   if (temp_r0 != 0)
   {
-    M2C_FIELD(temp_r1, s32 *, 0x28) = (s32) (temp_r0 - 1);
+    M2C_FIELD(temp_r1, s32 *, 0x28) = temp_r0 - 1;
   }
-  temp_r2 = 0x200 & gInput.unk_0A;
+  temp_r2 = 0x200 & ((struct Input *) (&gInput))->unk_0A;
   if (temp_r2 != 0)
   {
-    if (gGameState.unk_158 != 1)
+    if (((struct GameState *) (&gGameState))->unk_158 != 1)
     {
-      gGameState.unk_158 = 1;
-      gGameState.unk_160 = 1;
+      ((struct GameState *) (&gGameState))->unk_158 = 1;
+      ((struct GameState *) (&gGameState))->unk_160 = 1;
     }
     else
     {
-      temp_r0_2 = gGameState.unk_160 + 1;
-      gGameState.unk_160 = temp_r0_2;
+      temp_r0_2 = ((struct GameState *) (&gGameState))->unk_160 + 1;
+      ((struct GameState *) (&gGameState))->unk_160 = temp_r0_2;
       if (temp_r0_2 > 3)
       {
-        gGameState.unk_158 = 0;
-        gGameState.unk_160 = 0;
+        ((struct GameState *) (&gGameState))->unk_158 = 0;
+        ((struct GameState *) (&gGameState))->unk_160 = 0;
       }
     }
   }
   else
   {
-    if (0x100 & gInput.unk_0A)
+    if (0x100 & ((struct Input *) (&gInput))->unk_0A)
     {
-      if (gGameState.unk_158 != 2)
+      if (((struct GameState *) (&gGameState))->unk_158 != 2)
       {
-        gGameState.unk_158 = 2;
-        gGameState.unk_160 = 1;
+        ((struct GameState *) (&gGameState))->unk_158 = 2;
+        ((struct GameState *) (&gGameState))->unk_160 = 1;
       }
       else
       {
-        temp_r0_3 = gGameState.unk_160 + 1;
-        gGameState.unk_160 = temp_r0_3;
+        temp_r0_3 = ((struct GameState *) (&gGameState))->unk_160 + 1;
+        ((struct GameState *) (&gGameState))->unk_160 = temp_r0_3;
         if (temp_r0_3 > 3)
         {
-          gGameState.unk_158 = (s32) temp_r2;
-          gGameState.unk_160 = (s32) temp_r2;
+          ((struct GameState *) (&gGameState))->unk_158 = temp_r2;
+          ((struct GameState *) (&gGameState))->unk_160 = temp_r2;
         }
       }
     }
   }
-  gTitleStates[M2C_FIELD(arg0, u8 *, 2)](arg0);
+  gTitleStates[arg0->state](arg0);
   Title_HandleInput(arg0);
 }
 
-void PressStartLetter_Draw(u8 *arg0)
+void PressStartLetter_Draw(struct Entity *arg0)
 {
   s32 temp_r5;
-  temp_r5 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0x38), s32 *, 0x20);
+  temp_r5 = M2C_FIELD(ENTITY_DATA(arg0, PressStartLetterData)->unk_04->stats, s32 *, 0x20);
   if (temp_r5 == 0)
   {
-    Oam_AddPriority(M2C_FIELD(arg0, s32 *, 0x50), (s32) ((s8) M2C_FIELD(arg0, u8 *, 0x2D)), ((s32) M2C_FIELD(arg0, s32 *, 4)) >> 8, ((s32) M2C_FIELD(arg0, s32 *, 8)) >> 8, 0x40000000, temp_r5);
+    Oam_AddPriority(ENTITY_DATA(arg0, PressStartLetterData)->unk_0C, (s8) M2C_FIELD(arg0, u8 *, 0x2D), arg0->posX >> 8, arg0->posY >> 8, 0x40000000, temp_r5);
   }
 }
 
-void PressStartLetter_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void PressStartLetter_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct Entity *arg4)
 {
   s32 z;
-  u8 *p = Entity_Alloc();
+  struct Entity *p = Entity_Alloc();
   if (p)
   {
-    Entity_Clear((s32) p);
+    Entity_Clear(p);
     z = 0;
-    p[0] = 15;
-    p[1] = 3;
-    M2C_FIELD(p, s32 *, 0x3C) = z;
-    p[2] = z;
-    M2C_FIELD(p, s32 *, 4) = arg1 << 8;
-    M2C_FIELD(p, s32 *, 8) = arg2 << 8;
-    M2C_FIELD(p, s32 *, 0x44) = z;
-    p[0x2D] = arg3;
+    p->active = 15;
+    p->type = 3;
+    p->callback = z;
+    p->state = z;
+    p->posX = arg1 << 8;
+    p->posY = arg2 << 8;
+    ENTITY_DATA(p, PressStartLetterData)->unk_00 = z;
+    M2C_FIELD(p, u8 *, 0x2D) = arg3;
     switch (arg0)
     {
       case 'P':
-        M2C_FIELD(p, s32 *, 0x50) = 0x100;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x100;
         break;
 
       case 'R':
-        M2C_FIELD(p, s32 *, 0x50) = 0x104;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x104;
         break;
 
       case 'E':
-        M2C_FIELD(p, s32 *, 0x50) = 0x108;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x108;
         break;
 
       case 'S':
-        M2C_FIELD(p, s32 *, 0x50) = 0x10C;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x10C;
         break;
 
       case 'T':
-        M2C_FIELD(p, s32 *, 0x50) = 0x110;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x110;
         break;
 
       case 'A':
-        M2C_FIELD(p, s32 *, 0x50) = 0x114;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x114;
         break;
 
       case 'B':
-        M2C_FIELD(p, s32 *, 0x50) = 0x118;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x118;
         break;
 
       case 'U':
-        M2C_FIELD(p, s32 *, 0x50) = 0x11C;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x11C;
         break;
 
       case 'O':
-        M2C_FIELD(p, s32 *, 0x50) = 0x120;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x120;
         break;
 
       case 'N':
-        M2C_FIELD(p, s32 *, 0x50) = 0x124;
+        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x124;
         break;
 
     }
 
-    M2C_FIELD(p, s32 *, 0x4C) = 0x120;
-    M2C_FIELD(p, s32 *, 0x30) |= 0x100000;
-    M2C_FIELD(p, s32 *, 0x48) = arg4;
+    ENTITY_DATA(p, PressStartLetterData)->unk_08 = 0x120;
+    p->flags |= 0x100000;
+    ENTITY_DATA(p, PressStartLetterData)->unk_04 = arg4;
   }
 }
 
-void PressStartLetter_StateWait(u8 *arg0)
+void PressStartLetter_StateWait(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ((struct { u8 pad[0x4C]; s32 f; } *) (arg0))->f;
-  if ((((struct { u8 pad[0x4C]; s32 f; } *) (arg0))->f--) == 0)
+  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->unk_08;
+  if (ENTITY_DATA(arg0, PressStartLetterData)->unk_08-- == 0)
   {
-    ((struct { u8 pad[0x14]; s32 f; } *) (arg0))->f = (s32) (0 - (0x60 + (0x3F & Random_Next())));
-    ((struct { u8 pad[0x20]; s32 f; } *) (arg0))->f = 0x10;
-    ((struct { u8 pad[0x3C]; void (*f)(void *); } *) (arg0))->f = PressStartLetter_Draw;
-    ((struct { u8 pad[2]; u8 f; } *) (arg0))->f = (u8) (((struct { u8 pad[2]; u8 f; } *) (arg0))->f + 1);
+    arg0->velY = 0 - (0x60 + (0x3F & Random_Next()));
+    arg0->accelY = 0x10;
+    arg0->callback = PressStartLetter_Draw;
+    arg0->state += 1;
   }
 }
 
-void PressStartLetter_StateFall(u8 *arg0)
+void PressStartLetter_StateFall(struct Entity *arg0)
 {
   s32 temp_r0;
   u8 temp_r0_2;
-  temp_r0 = M2C_FIELD(arg0, s32 *, 0x44) + 1;
-  M2C_FIELD(arg0, s32 *, 0x44) = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->unk_00 + 1;
+  ENTITY_DATA(arg0, PressStartLetterData)->unk_00 = temp_r0;
   if (temp_r0 == 4)
   {
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    temp_r0_2 = (M2C_FIELD(arg0, u8 *, 0x2D) - 1) & 0xF;
+    ENTITY_DATA(arg0, PressStartLetterData)->unk_00 = 0;
+    temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x2D) - 1 & 0xF;
     M2C_FIELD(arg0, u8 *, 0x2D) = temp_r0_2;
     if (temp_r0_2 == 0xF)
     {
       M2C_FIELD(arg0, u8 *, 0x2D) = 0xEU;
     }
   }
-  if (((s32) M2C_FIELD(arg0, s32 *, 8)) > 0x8200)
+  if (arg0->posY > 0x8200)
   {
-    M2C_FIELD(arg0, s32 *, 8) = 0x8200;
+    arg0->posY = 0x8200;
   }
 }

@@ -15,33 +15,6 @@
 #define DATA_ALIAS(name, object, offset) \
     __asm__(".global " #name "\n\t.set " #name ", " #object " + " #offset)
 
-struct Vec3 {
-    s32 x;
-    s32 y;
-    s32 z;
-};
-
-struct AttackData {
-    u8 type;        // attack type or record number
-    u8 reach;       // index into gAttackOriginOffsets
-    u8 unk_02;
-    u8 unk_03;
-    u16 unk_04;
-    u16 unk_06;
-    u16 unk_08;
-    u16 unk_0A;
-    u16 radius;     // hit cylinder, in pixels
-    u16 height;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    u16 unk_18;
-    u16 targetMode; // 0 none, 1 by category, 2 by entity flags
-    s32 unk_1C;
-    s32 unk_20;
-};
-
 struct EntityType {
     void (*update)();
     void *(*spawn)();

@@ -8,14 +8,14 @@ void *Entity53_SpawnLobbed_00E078(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 
 void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
 {
   s32 a[3];
-  s32 b[3];
+  struct Vec3 b;
   s32 i;
   s32 fire = 0;
   u8 dir;
   s32 x;
-  u8 *t;
+  struct EnemyStatsInfo *t;
   data->unk_00 -= 1;
-  if (data->unk_02 & 0x100)
+  if (((u16) data->unk_02) & 0x100)
   {
     if (data->unk_00 == 30)
     {
@@ -34,37 +34,37 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
     for (i = 0; i < 2; i++)
     {
       t = EnemyStats_GetEntry(0, self->type);
-      if (data->unk_02 & 0x100)
+      if (((u16) data->unk_02) & 0x100)
       {
-        a[0] = self->posX + (gEntity2DShotOffsetsB_00E078[self->direction][i * 2] << 8);
-        a[1] = self->posY + 0x1000;
-        a[2] = self->posZ + (gEntity2DShotOffsetsB_00E078[self->direction][(i * 2) + 1] << 8);
+        M2C_FIELD((struct Entity *) a, s32 *, 0) = self->posX + (gEntity2DShotOffsetsB_00E078[self->direction][i * 2] << 8);
+        ((struct Entity *) a)->posX = self->posY + 0x1000;
+        ((struct Entity *) a)->posY = self->posZ + (gEntity2DShotOffsetsB_00E078[self->direction][i * 2 + 1] << 8);
         x = data->unk_04;
-        b[0] = (gEntity2DShotOffsetsB_00E078[self->direction][i * 2] + x) << 8;
-        b[1] = data->unk_06 << 8;
+        b.x = gEntity2DShotOffsetsB_00E078[self->direction][i * 2] + x << 8;
+        b.y = data->unk_06 << 8;
         x = data->unk_08;
-        b[2] = (gEntity2DShotOffsetsB_00E078[self->direction][(i * 2) + 1] + x) << 8;
-        Entity53_SpawnLobbed_00E078(a, b, 32, 60, M2C_FIELD(t, s16 *, 0x16), M2C_FIELD(t, s16 *, 0x1E), self->flags & 0xE00, 0x200);
+        b.z = gEntity2DShotOffsetsB_00E078[self->direction][i * 2 + 1] + x << 8;
+        Entity53_SpawnLobbed_00E078(a, &b, 32, 60, M2C_FIELD(t, s16 *, 0x16), t->unk_1E, self->flags & 0xE00, 0x200);
       }
       else
       {
-        a[0] = self->posX + (gEntity2DShotOffsetsA_00E078[self->direction][i * 2] << 8);
-        a[1] = self->posY + 0x800;
-        a[2] = self->posZ + (gEntity2DShotOffsetsA_00E078[self->direction][(i * 2) + 1] << 8);
+        M2C_FIELD((struct Entity *) a, s32 *, 0) = self->posX + (gEntity2DShotOffsetsA_00E078[self->direction][i * 2] << 8);
+        ((struct Entity *) a)->posX = self->posY + 0x800;
+        ((struct Entity *) a)->posY = self->posZ + (gEntity2DShotOffsetsA_00E078[self->direction][i * 2 + 1] << 8);
         x = data->unk_04;
-        b[0] = (gEntity2DShotOffsetsA_00E078[self->direction][i * 2] + x) << 8;
-        b[1] = (data->unk_06 << 8) + 0x800;
+        b.x = gEntity2DShotOffsetsA_00E078[self->direction][i * 2] + x << 8;
+        b.y = (data->unk_06 << 8) + 0x800;
         x = data->unk_08;
-        b[2] = (gEntity2DShotOffsetsA_00E078[self->direction][(i * 2) + 1] + x) << 8;
-        if (data->unk_02 & 0xC0)
+        b.z = gEntity2DShotOffsetsA_00E078[self->direction][i * 2 + 1] + x << 8;
+        if (((u16) data->unk_02) & 0xC0)
         {
-          dir = ArcTan2((b[0] - a[0]) >> 8, (b[2] - a[2]) >> 8) >> 8;
+          dir = ArcTan2(b.x - M2C_FIELD((struct Entity *) a, s32 *, 0) >> 8, b.z - ((struct Entity *) a)->posY >> 8) >> 8;
         }
         else
         {
           dir = Direction_ToAngle(self->direction);
         }
-        Entity50_SpawnAtAngle_00E078(a, dir, M2C_FIELD(t, s16 *, 0x16), M2C_FIELD(t, s16 *, 0x1E), self->flags & 0xE00);
+        Entity50_SpawnAtAngle_00E078(a, dir, M2C_FIELD(t, s16 *, 0x16), t->unk_1E, self->flags & 0xE00);
       }
     }
 
@@ -77,7 +77,7 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
   if (data->unk_00 <= 0)
   {
     Sprite_Resume(self->sprite);
-    Sprite_SetAnim((s32) self->sprite, self->direction, M2C_FIELD(data->unk_0C, u8 *, 0));
+    Sprite_SetAnim(self->sprite, self->direction, data->unk_0C->unk_00);
     data->unk_00 = 60;
     self->state = 9;
     self->substate = 1;
@@ -89,10 +89,10 @@ void Entity2D_Update(struct Entity *self)
   s32 v[3];
   s32 z[3];
   s32 tmp;
-  u8 *r;
-  u8 *q = ((u8 *) self) + 0x44;
+  struct Entity *r;
+  struct Entity2DData *q = ENTITY_DATA(self, Entity2DData);
   u8 *t = self->stats;
-  if (!(M2C_FIELD(q, s16 *, 2) & 0x8000))
+  if (!(q->unk_02 & 0x8000))
   {
     r = Entity_CheckPlayerContact(self, 0, &tmp);
     if (r != 0)
@@ -100,7 +100,7 @@ void Entity2D_Update(struct Entity *self)
       Player_RequestKnockback(r, tmp, 1, 2);
       if (Entity_GetHomeRange(self) > 8)
       {
-        Entity_SetKnockbackScaled((s32) self, (tmp + 4) & 7, 1, 1);
+        Entity_SetKnockbackScaled(self, tmp + 4 & 7, 1, 1);
       }
     }
   }
@@ -109,26 +109,26 @@ void Entity2D_Update(struct Entity *self)
   {
     return;
   }
-  v[0] = self->velX + self->accelX;
-  v[2] = self->velZ + self->accelZ;
-  tmp = Direction_FromVelocity((u8 *) v);
+  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
+  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
+  tmp = Direction_FromVelocity(v);
   Vec3_FromDirection(tmp, z, 16, 1);
-  z[0] += self->posX + v[0];
-  z[2] += self->posZ + v[2];
-  if (CollisionMap_GetWallTypeAt(z[0], z[2]) == 0)
+  M2C_FIELD((struct Entity *) z, s32 *, 0) += self->posX + M2C_FIELD((struct Entity *) v, s32 *, 0);
+  ((struct Entity *) z)->posY += self->posZ + ((struct Entity *) v)->posY;
+  if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) z, s32 *, 0), ((struct Entity *) z)->posY) == 0)
   {
-    self->posX += v[0];
-    self->posZ += v[2];
-    M2C_FIELD(q, s16 *, 2) &= ~1;
+    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
+    self->posZ += ((struct Entity *) v)->posY;
+    q->unk_02 &= ~1;
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) |= 1;
+    q->unk_02 |= 1;
   }
-  Vec3_DecayByTimeScale((s32) (((u8 *) self) + 0x1C), 0x20);
-  if (!(M2C_FIELD(q, u16 *, 2) & 4))
+  Vec3_DecayByTimeScale(&self->accelX, 0x20);
+  if (!(((u16) q->unk_02) & 4))
   {
-    if (Entity14_IsPlayerInRange((s32) self) != 0)
+    if (Entity14_IsPlayerInRange(self) != 0)
     {
       M2C_FIELD(q, u16 *, 2) |= 4;
     }
@@ -139,17 +139,17 @@ void Entity2D_Update(struct Entity *self)
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) &= ~8;
+    q->unk_02 &= ~8;
   }
-  if (Entity_IsOutsideHomeRange(self, M2C_FIELD(q, s16 *, 2) & 2) != 0)
+  if (Entity_IsOutsideHomeRange(self, q->unk_02 & 2) != 0)
   {
     M2C_FIELD(q, u16 *, 2) |= 2;
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) &= ~2;
+    q->unk_02 &= ~2;
   }
-  if (!(M2C_FIELD(q, s16 *, 2) & 0x8000))
+  if (!(q->unk_02 & 0x8000))
   {
     if (M2C_FIELD(t, s16 *, 0x2C) > 0)
     {
@@ -158,12 +158,12 @@ void Entity2D_Update(struct Entity *self)
     if (M2C_FIELD(t, s16 *, 0) <= 0)
     {
       M2C_FIELD(t, s16 *, 0x2C) = 0;
-      M2C_FIELD(q, s16 *, 2) |= 0x8000;
+      q->unk_02 |= 0x8000;
       self->state = 10;
     }
     if (self->flags & 0x80000)
     {
-      M2C_FIELD(q, s16 *, 2) |= 0x8000;
+      q->unk_02 |= 0x8000;
       Entity97_SpawnOrRemove(self);
     }
   }
