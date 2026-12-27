@@ -45,8 +45,8 @@ s32 Save_WriteInventory(struct SaveWriteBuffer *s)
     s->consumableQuantities[i] = gMenu.consumableQuantities[i] + gMenu.newConsumableQuantities[i];
 
   s->consumableTotal = gMenu.consumableTotal;
-  s->unk_16C = 0;
-  s->unk_16E = 0;
+  s->alwaysZero1 = 0;
+  s->alwaysZero2 = 0;
   for (i = 0; i < 3; i++)
   {
     o = (struct SavedEquipmentOut *) (&((SV_056594 *) s)->t[i]);
@@ -559,7 +559,7 @@ void Menu_DrawRowHighlight(s32 arg0, s32 arg1, s32 arg2)
   s32 i;
   do
   {
-    if (((u16) gMenu.unk_0C) <= 1 || gMenu.subState == 0 || gMenu.subState == 6 || gMenu.subState == 7 || gMenu.subState == 8 && gShop.listCount <= ((unsigned char) 0))
+    if (((u16) gMenu.weaponPositionOrShopCategory) <= 1 || gMenu.subState == 0 || gMenu.subState == 6 || gMenu.subState == 7 || gMenu.subState == 8 && gShop.listCount <= ((unsigned char) 0))
     {
       n = 7;
     }

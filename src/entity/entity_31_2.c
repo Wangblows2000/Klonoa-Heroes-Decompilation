@@ -195,7 +195,7 @@ void Entity31_State5(struct Entity *self)
     if (temp_r0 != 0)
     {
       self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
-      Battle_AttackNearest(self, self->unk_2D, 1, 0);
+      Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
       self->direction = 0;
     }
     Sprite_SetAnim(self->sprite, self->direction, 9);
@@ -215,7 +215,7 @@ void Entity31_State6(struct Entity *self)
     if (temp_r0 != 0)
     {
       self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
-      Battle_AttackNearest(self, self->unk_2D, 1, 0);
+      Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
       self->direction = 0U;
     }
     temp_r0_2 = ENTITY_DATA(self, Entity31Data)->timer2 - 1;

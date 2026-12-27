@@ -71,9 +71,9 @@ void Entity57_State1_Sub3(struct Entity *self, struct Entity57Data *data)
   y = data->parent->posY;
   z = data->parent->posZ + (gSineTable[a & 0xFF] >> 4) * 0x20;
   t = self->stats;
-  t->unk_34 = x;
-  t->unk_38 = y;
-  t->unk_3C = z;
+  t->storedPosXOrPushVelY = x;
+  t->storedPosYOrPushVelZ = y;
+  t->storedPosZOrKnockbackDir = z;
   self->velX = x - self->posX >> 3;
   self->velY = y - self->posY >> 3;
   self->velZ = z - self->posZ >> 3;
@@ -84,9 +84,9 @@ void Entity57_State1_Sub4(struct Entity *self, struct Entity57Data *data)
   struct Stats *temp_r3;
   self->direction = (u8) data->parent->direction;
   temp_r3 = self->stats;
-  self->velX = temp_r3->unk_34 - self->posX >> 3;
-  self->velY = temp_r3->unk_38 - self->posY >> 3;
-  self->velZ = temp_r3->unk_3C - self->posZ >> 3;
+  self->velX = temp_r3->storedPosXOrPushVelY - self->posX >> 3;
+  self->velY = temp_r3->storedPosYOrPushVelZ - self->posY >> 3;
+  self->velZ = temp_r3->storedPosZOrKnockbackDir - self->posZ >> 3;
 }
 
 void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
@@ -100,11 +100,11 @@ void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
   if (temp_r0 != 0)
   {
     temp_r1 = self->stats;
-    temp_r1->unk_34 = temp_r0->posX;
-    temp_r1->unk_38 = temp_r0->posY + 0x800;
-    temp_r1->unk_3C = temp_r0->posZ;
+    temp_r1->storedPosXOrPushVelY = temp_r0->posX;
+    temp_r1->storedPosYOrPushVelZ = temp_r0->posY + 0x800;
+    temp_r1->storedPosZOrKnockbackDir = temp_r0->posZ;
     self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp10);
-    data->unk_00 = 0x20;
+    data->timer = 0x20;
     self->substate = 6;
     temp_r0_2 = self->type;
     if (temp_r0_2 == 0x57 || temp_r0_2 == 0x9B)
@@ -126,20 +126,20 @@ void Entity57_State1_Sub6(struct Entity *self, struct Entity57Data *data)
 {
   s32 sp8[1];
   s32 sp0[2];
-  Vec3_FromDirection(((s8) ((u8) self->direction)) + 4 & 7, sp0, (s16) data->unk_00, 0x20);
+  Vec3_FromDirection(((s8) ((u8) self->direction)) + 4 & 7, sp0, (s16) data->timer, 0x20);
   self->velX = sp0[0];
   self->velY = 0x20;
   self->velZ = ((struct 
   {
     volatile s32 f;
   } *) sp8)->f;
-  data->unk_00 = ((u16) ((s16) data->unk_00)) - 1;
-  if (0 < ((s32) ((s16) data->unk_00)))
+  data->timer = ((u16) ((s16) data->timer)) - 1;
+  if (0 < ((s32) ((s16) data->timer)))
   {
     return;
   }
   data->flags |= 0x100;
-  data->unk_00 = 0x1E;
+  data->timer = 0x1E;
   self->substate = 7;
   m4aSongNumStart(0xD7);
 }
@@ -151,23 +151,23 @@ void Entity57_State1_Sub7(struct Entity *self, struct Entity57Data *data)
   temp_r3 = self->stats;
   if (0x20 & data->flags)
   {
-    temp_r3->unk_34 = self->posX;
-    temp_r3->unk_38 = self->posY;
-    temp_r3->unk_3C = self->posZ;
+    temp_r3->storedPosXOrPushVelY = self->posX;
+    temp_r3->storedPosYOrPushVelZ = self->posY;
+    temp_r3->storedPosZOrKnockbackDir = self->posZ;
   }
-  self->velX = temp_r3->unk_34 - self->posX >> 3;
-  self->velY = temp_r3->unk_38 - self->posY >> 3;
-  self->velZ = temp_r3->unk_3C - self->posZ >> 3;
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = temp_r0;
+  self->velX = temp_r3->storedPosXOrPushVelY - self->posX >> 3;
+  self->velY = temp_r3->storedPosYOrPushVelZ - self->posY >> 3;
+  self->velZ = temp_r3->storedPosZOrKnockbackDir - self->posZ >> 3;
+  temp_r0 = data->timer - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     self->velY = (self->velZ = 0);
     self->velX = 0;
-    data->unk_00 = 0x78U;
+    data->timer = 0x78U;
     self->substate = 8;
   }
-  if (((s32) ((s16) data->unk_00)) > 6 && !(2 & data->unk_00))
+  if (((s32) ((s16) data->timer)) > 6 && !(2 & data->timer))
   {
     Entity8C_SpawnRandomParticle(&self->posX, 1);
   }
@@ -176,8 +176,8 @@ void Entity57_State1_Sub7(struct Entity *self, struct Entity57Data *data)
 void Entity57_State1_Sub8(struct Entity *self, struct Entity57Data *data)
 {
   s32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = data->timer - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     data->flags = 0xFEFF & data->flags;
@@ -190,25 +190,25 @@ void Entity57_State1_Sub9(struct Entity *arg0, struct Entity57Data *data)
   arg0->velX = (arg0->velY = (arg0->velZ = (arg0->accelX = (arg0->accelY = (arg0->accelZ = 0)))));
   Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   arg0->callback = 0;
-  data->unk_00 = data->restSeconds * 60;
+  data->timer = data->restSeconds * 60;
   arg0->substate = 0xA;
   arg0->flags |= 0x80000000;
   arg0->flags |= 0x100000;
-  arg0->stats->unk_00 = 1;
+  arg0->stats->hp = 1;
 }
 
 void Entity57_State1_Sub10(struct Entity *self, struct Entity57Data *data)
 {
   s32 v0;
-  if ((data->unk_00 -= 1) << 0x10 < 0)
+  if ((data->timer -= 1) << 0x10 < 0)
   {
     self->substate = 1;
     v0 = 0x7FFFFFFF & self->flags;
     self->flags = v0 & 0xFFEFFFFF;
   }
-  if (((s32) ((s16) data->unk_00)) <= 0x3B)
+  if (((s32) ((s16) data->timer)) <= 0x3B)
   {
-    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->unk_00)) & 2)
+    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->timer)) & 2)
     {
       self->callback = 0;
     }
@@ -278,9 +278,9 @@ void Entity57_State1(struct Entity *arg0)
     k = ((NibB_012874 *) b)->b;
   else
     k = ((NibB_012874 *) b)->a;
-  if (q->unk_0C != k)
+  if (q->lastPartCommand != k)
   {
-    q->unk_0C = k;
+    q->lastPartCommand = k;
     switch (k)
     {
       case 0:
@@ -329,13 +329,13 @@ void Entity57_State1(struct Entity *arg0)
     return;
   if (!(q->flags & 0x8000))
   {
-    if (t->unk_00 <= 0)
+    if (t->hp <= 0)
     {
-      *((s16 *) (&t->unk_2C)) = 0;
+      *((s16 *) (&t->statusFlagsOrGaugeTimer)) = 0;
       arg0->substate = 9;
       q->flags |= 0x8000;
     }
-    if (*((s16 *) (&t->unk_2C)) > 0)
-      *((s16 *) (&t->unk_2C)) -= 1;
+    if (*((s16 *) (&t->statusFlagsOrGaugeTimer)) > 0)
+      *((s16 *) (&t->statusFlagsOrGaugeTimer)) -= 1;
   }
 }

@@ -12,11 +12,11 @@ void Entity7D_DrawWithGauge(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (*((s16 *) (&p->unk_2C)))
+    if (*((s16 *) (&p->statusFlagsOrGaugeTimer)))
     {
       s32 x = r & 0x1FF;
       s32 y = (((u32) r) >> 16 & 0xFF) - (arg0->posY >> 8);
-      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 16, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->hp, p->maxHp, x, y - 16, *((s8 *) (&p->vulnerableKindOrPushVelX)));
     }
   }
 }
@@ -117,7 +117,7 @@ struct Entity *Entity7C_Spawn(struct Entity *a)
   d[2] = 0x850000C2;
   d[2];
   q = ENTITY_DATA(p, Entity7CData);
-  q->unk_00 = z;
+  q->partBelow = z;
   q->partHeight = 0xC00;
   g->parts[0] = p;
   {
@@ -134,15 +134,15 @@ struct Entity *Entity7C_Spawn(struct Entity *a)
   g->spawnX = p->posX;
   g->spawnY = p->posY;
   g->spawnZ = p->posZ;
-  g->unk_16 = z;
-  g->unk_18 = z;
+  g->trailSpawnCount = z;
+  g->entity80Count = z;
   Entity7C_SetAnimation(p, 0);
   p->state = k;
   Entity6F_SpawnOffscreenArrow(p, 64, 16, 32, 32);
   {
     struct EnemyStatsEntry *t = EnemyStats_GetEntry(0, p->type);
-    p->stats->maxHp = t->unk_16;
-    p->stats->unk_00 = t->unk_16;
+    p->stats->maxHp = t->typeParam1;
+    p->stats->hp = t->typeParam1;
   }
   if (IsWorld10())
   {
@@ -182,7 +182,7 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
     d = Entity_GetDirection8ToPlayer(a);
     if (d == 0)
     {
-      d = (b->unk_14++ & 1) ? (1) : (7);
+      d = (b->sideToggle++ & 1) ? (1) : (7);
     }
     if (d == 1 || d == 2)
     {
@@ -435,10 +435,10 @@ void Entity7C_State10(struct Entity *a)
       }
       else
       {
-        ENTITY_DATA(t, Entity7CData)->unk_00 = 0;
+        ENTITY_DATA(t, Entity7CData)->partBelow = 0;
         Sprite_SetShadowSize3(t->sprite);
-        t->stats->unk_00 = 0;
-        *((s16 *) (&t->stats->unk_2C)) = 0;
+        t->stats->hp = 0;
+        *((s16 *) (&t->stats->statusFlagsOrGaugeTimer)) = 0;
       }
     }
     ((struct Entity7CWork *) gSharedWork)->parts[i] = 0;

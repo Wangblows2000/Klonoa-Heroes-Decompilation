@@ -76,7 +76,7 @@ void Entity81_Update(struct Entity *self)
     return;
   }
   temp_r1_2 = self->stats;
-  if (((s32) temp_r1_2->unk_00) <= 0)
+  if (((s32) temp_r1_2->hp) <= 0)
   {
     StatsPool_Free(temp_r1_2);
     Sprite_Free(self->sprite);

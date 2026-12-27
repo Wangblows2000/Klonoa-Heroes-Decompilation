@@ -49,9 +49,9 @@ s32 Story_AllocBuffers(struct CutsceneContext *arg0)
   o += 0x800;
   p->unk_18 = ((s32) arg0) + o;
   o += 0x800;
-  p->unk_24 = ((s32) arg0) + o;
+  p->motionTimerOrObjBuffer = ((s32) arg0) + o;
   o += 0x500;
-  p->unk_28 = ((s32) arg0) + o;
+  p->motionEaseOrPaletteBuffer = ((s32) arg0) + o;
   o += 0x200;
   p->unk_1C = ((s32) arg0) + o;
   o += 0xC000;
@@ -65,7 +65,7 @@ void Story_Noop(void)
 
 void Story_SetWorld(s32 arg0)
 {
-  ((struct CutsceneContext *) gStoryWork->unk_08)->world = arg0;
+  ((struct CutsceneContext *) gStoryWork->velXOrCutscene)->world = arg0;
 }
 
 void Story_Start(s32 arg0)
@@ -77,22 +77,22 @@ void Story_Start(s32 arg0)
   struct CutsceneContext *temp_r5;
   if (gStoryScript != 0 && gStoryWork != 0)
   {
-    temp_r1 = gStoryWork->unk_0C;
+    temp_r1 = gStoryWork->velYOrContexts;
     if (temp_r1 != 0)
     {
-      temp_r5 = gStoryWork->unk_08;
+      temp_r5 = gStoryWork->velXOrCutscene;
       if (temp_r5 != 0)
       {
-        ((void (*)(void *, s32, s32, s32, s32)) Cutscene_Init)(temp_r5, temp_r1, gStoryScript, *((s32 *) (&gStoryWork->unk_00)), 0);
-        temp_r5->bgTileBuffer = gStoryWork->unk_10;
-        temp_r5->bgMapBuffer = gStoryWork->unk_14;
-        temp_r5->vignetteMapBuffer = gStoryWork->unk_18;
-        temp_r5->decompressBuffer = gStoryWork->unk_1C;
-        temp_r5->objBuffer = gStoryWork->unk_24;
-        temp_r5->paletteBuffer = gStoryWork->unk_28;
-        ((struct StoryText *) (*((s32 *) (&gStoryWork->unk_00))))->objMode = 0;
-        temp_r5_2 = *((s32 *) (&gStoryWork->unk_00));
-        temp_r6 = gStoryWork->unk_04;
+        ((void (*)(void *, s32, s32, s32, s32)) Cutscene_Init)(temp_r5, temp_r1, gStoryScript, *((s32 *) (&gStoryWork->posXOrStoryText)), 0);
+        temp_r5->bgTileBuffer = gStoryWork->accelXOrBgTileBuffer;
+        temp_r5->bgMapBuffer = gStoryWork->accelYOrBgMapBuffer;
+        temp_r5->vignetteMapBuffer = gStoryWork->targetXOrVignetteMapBuffer;
+        temp_r5->decompressBuffer = gStoryWork->targetYOrDecompressBuffer;
+        temp_r5->objBuffer = gStoryWork->motionTimerOrObjBuffer;
+        temp_r5->paletteBuffer = gStoryWork->easeOrPaletteBuffer;
+        ((struct StoryText *) (*((s32 *) (&gStoryWork->posXOrStoryText))))->objMode = 0;
+        temp_r5_2 = *((s32 *) (&gStoryWork->posXOrStoryText));
+        temp_r6 = gStoryWork->posYOrGlyphBuffer;
         temp_r4 = Story_GetFontPalettes();
         ((void (*)(void *, s32, s32, s32)) StoryText_Init)(temp_r5_2, temp_r6, temp_r4, Story_GetFontPaletteCount());
         Story_InitVideo(0, arg0);
@@ -118,8 +118,8 @@ s32 Story_UpdateScene(void)
   s32 temp_r2;
   struct StoryText *temp_r4;
   struct CutsceneContext *temp_r5;
-  temp_r5 = gStoryWork->unk_08;
-  temp_r4 = *((void **) (&gStoryWork->unk_00));
+  temp_r5 = gStoryWork->velXOrCutscene;
+  temp_r4 = *((void **) (&gStoryWork->posXOrStoryText));
   temp_r2 = temp_r5->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
@@ -141,8 +141,8 @@ s32 Story_UpdateScene(void)
 
 void Story_DrawScene(s32 arg0)
 {
-  struct CutsceneContext *a = gStoryWork->unk_08;
-  struct StoryText *b = *((void **) (&gStoryWork->unk_00));
+  struct CutsceneContext *a = gStoryWork->velXOrCutscene;
+  struct StoryText *b = *((void **) (&gStoryWork->posXOrStoryText));
   if (arg0 == 0)
   {
     StoryText_Draw(b);
@@ -160,8 +160,8 @@ s32 StoryPrompt_UpdateScene(void)
   s32 temp_r2;
   struct StoryText *temp_r4;
   struct CutsceneContext *temp_r5;
-  temp_r5 = gStoryWork->unk_08;
-  temp_r4 = *((void **) (&gStoryWork->unk_00));
+  temp_r5 = gStoryWork->velXOrCutscene;
+  temp_r4 = *((void **) (&gStoryWork->posXOrStoryText));
   temp_r2 = temp_r5->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
@@ -186,8 +186,8 @@ void StoryPrompt_DrawScene(s32 arg0)
 {
   struct CutsceneContext *temp_r4;
   struct StoryText *temp_r5;
-  temp_r4 = gStoryWork->unk_08;
-  temp_r5 = *((void **) (&gStoryWork->unk_00));
+  temp_r4 = gStoryWork->velXOrCutscene;
+  temp_r5 = *((void **) (&gStoryWork->posXOrStoryText));
   if (arg0 == 0)
   {
     StoryText_Draw(temp_r5);
@@ -207,8 +207,8 @@ s32 StorySelect_UpdateScene(void)
   s32 temp_r2;
   struct StoryText *temp_r3;
   struct CutsceneContext *temp_r4;
-  temp_r4 = gStoryWork->unk_08;
-  temp_r3 = *((void **) (&gStoryWork->unk_00));
+  temp_r4 = gStoryWork->velXOrCutscene;
+  temp_r3 = *((void **) (&gStoryWork->posXOrStoryText));
   temp_r2 = temp_r4->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
@@ -232,7 +232,7 @@ s32 StorySelect_UpdateScene(void)
 void StorySelect_DrawScene(s32 arg0)
 {
   struct CutsceneContext *temp_r4;
-  temp_r4 = gStoryWork->unk_08;
+  temp_r4 = gStoryWork->velXOrCutscene;
   if (arg0 == 0)
   {
     if (temp_r4->screenFlags & 0x800)
@@ -250,14 +250,14 @@ struct Cm_02D18C { struct V2_02D18C a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; }
 void Motion2D_Clear(struct FileData *arg0)
 {
   struct CutsceneContext *p = arg0;
-  *((s32 *) (&p->unk_00)) = 0;
-  p->unk_04 = 0;
-  p->unk_08 = 0;
-  p->unk_0C = 0;
+  *((s32 *) (&p->posXOrStoryText)) = 0;
+  p->posYOrGlyphBuffer = 0;
+  p->velXOrCutscene = 0;
+  p->velYOrContexts = 0;
   ((struct Cm_02D18C *) p)->c = ((struct Cm_02D18C *) p)->b;
   ((struct Cm_02D18C *) p)->d = ((struct Cm_02D18C *) p)->a;
-  p->unk_24 = 0;
-  p->unk_20 = 0;
+  p->motionTimerOrObjBuffer = 0;
+  p->motionFlags = 0;
   p->motionEaseAxes = 0;
 }
 
@@ -340,18 +340,18 @@ void Motion2D_Update(struct CutsceneContext *arg0)
     Motion2D_Integrate(arg0);
     return;
   }
-  Ease_Evaluate(&arg0->unk_28, arg0, &arg0->unk_08, arg0->motionEaseDuration - arg0->unk_24);
+  Ease_Evaluate(&arg0->easeOrPaletteBuffer, arg0, &arg0->velXOrCutscene, arg0->motionEaseDuration - arg0->motionTimerOrObjBuffer);
   if (!(1 & arg0->motionEaseAxes))
   {
-    temp_r0 = ((s32) arg0->unk_08) + arg0->unk_10;
-    arg0->unk_08 = temp_r0;
-    *((s32 *) (&arg0->unk_00)) = *((s32 *) (&arg0->unk_00)) + temp_r0;
+    temp_r0 = ((s32) arg0->velXOrCutscene) + arg0->accelXOrBgTileBuffer;
+    arg0->velXOrCutscene = temp_r0;
+    *((s32 *) (&arg0->posXOrStoryText)) = *((s32 *) (&arg0->posXOrStoryText)) + temp_r0;
   }
   if (!(2 & arg0->motionEaseAxes))
   {
-    temp_r0_2 = arg0->unk_0C + arg0->unk_14;
-    arg0->unk_0C = temp_r0_2;
-    arg0->unk_04 = arg0->unk_04 + temp_r0_2;
+    temp_r0_2 = arg0->velYOrContexts + arg0->accelYOrBgMapBuffer;
+    arg0->velYOrContexts = temp_r0_2;
+    arg0->posYOrGlyphBuffer = arg0->posYOrGlyphBuffer + temp_r0_2;
   }
 }
 
@@ -361,10 +361,10 @@ struct Cm_02D340 { struct V2_02D340 a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; }
 void Motion2D_Stop(struct FileData *arg0)
 {
   struct CutsceneContext *p = arg0;
-  p->unk_08 = 0;
-  p->unk_0C = 0;
+  p->velXOrCutscene = 0;
+  p->velYOrContexts = 0;
   ((struct Cm_02D340 *) p)->c = ((struct Cm_02D340 *) p)->b;
-  p->unk_20 &= ~1;
+  p->motionFlags &= ~1;
   p->motionEaseAxes = 0;
 }
 

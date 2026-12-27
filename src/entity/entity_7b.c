@@ -82,7 +82,7 @@ void Entity7B_Update(struct Entity *self)
           self->posX = temp_r0->posX;
           self->posY = temp_r0->posY;
           self->posZ = temp_r0->posZ;
-          if (Battle_AttackNearest(self, self->unk_2D, 1, 0) != 0)
+          if (Battle_AttackNearest(self, self->attackKindOrParam, 1, 0) != 0)
           {
             Player_RequestKnockback(temp_r0, Vec3_GetDirection8(&self->velX, &temp_r0->posX, &sp0), 2, 1);
             self->state = 0U;

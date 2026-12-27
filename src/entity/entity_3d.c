@@ -63,8 +63,8 @@ struct Entity *Entity3D_SpawnType(struct Entity *self, s32 arg1)
   temp_r0->posY = 0x400;
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x20U, 0x20U, 0x20U, 0x20);
   temp_r0_3 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_3->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_3->unk_16;
+  temp_r0->stats->maxHp = temp_r0_3->typeParam1;
+  temp_r0->stats->hp = temp_r0_3->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);

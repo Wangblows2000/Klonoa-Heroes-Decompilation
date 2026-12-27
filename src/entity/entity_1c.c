@@ -34,9 +34,9 @@ struct Entity *Entity1C_SpawnType(struct Entity *self, s32 arg1)
   temp_r0->direction = Random_Next() & 6;
   temp_r0->state = 1;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  temp_r1 = temp_r0_2->unk_16;
+  temp_r1 = temp_r0_2->typeParam1;
   temp_r5->jumpDuration = temp_r1;
-  temp_r5->waitDuration = (u16) temp_r0_2->unk_1E;
+  temp_r5->waitDuration = (u16) temp_r0_2->typeParam2;
   if (((s32) ((s16) temp_r1)) <= 2)
   {
     temp_r5->jumpDuration = 0x78U;

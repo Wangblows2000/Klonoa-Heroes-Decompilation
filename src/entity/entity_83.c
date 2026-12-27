@@ -152,14 +152,14 @@ s32 Entity83_TryHitOwner(struct Entity *arg0, struct Entity *arg1)
   if (temp_r2 * temp_r2 + temp_r0 * temp_r0 <= 0x3FF)
   {
     temp_r1 = arg0->stats;
-    temp_r5 = *((s16 *) (&temp_r1->unk_1A));
-    *((s16 *) (&temp_r1->unk_1A)) = *((s16 *) (&arg1->stats->unk_1A));
-    temp_r0_2 = Battle_AttackNearest(arg0, arg0->unk_2D, 3, 0)->type;
+    temp_r5 = *((s16 *) (&temp_r1->agility));
+    *((s16 *) (&temp_r1->agility)) = *((s16 *) (&arg1->stats->agility));
+    temp_r0_2 = Battle_AttackNearest(arg0, arg0->attackKindOrParam, 3, 0)->type;
     if (temp_r0_2 == 0x76 || temp_r0_2 == 0x89)
     {
       return 1;
     }
-    *((s16 *) (&arg0->stats->unk_1A)) = temp_r5;
+    *((s16 *) (&arg0->stats->agility)) = temp_r5;
     goto block_5;
   }
   block_5:

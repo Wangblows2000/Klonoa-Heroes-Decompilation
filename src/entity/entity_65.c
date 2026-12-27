@@ -22,11 +22,11 @@ struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   temp_r0->posY = arg0->posY;
   temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  ENTITY_DATA(temp_r0, Entity65Data)->timer = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity65Data)->timer = (s16) temp_r0_2->typeParam1;
   ENTITY_DATA(temp_r0, Entity65Data)->target = arg0;
-  temp_r1 = temp_r0_2->unk_16;
+  temp_r1 = temp_r0_2->typeParam1;
   ENTITY_DATA(temp_r0, Entity65Data)->duration = temp_r1;
-  ENTITY_DATA(temp_r0, Entity65Data)->amount = temp_r0_2->unk_1E;
+  ENTITY_DATA(temp_r0, Entity65Data)->amount = temp_r0_2->typeParam2;
   if (((s32) temp_r1) < 0)
   {
     ENTITY_DATA(temp_r0, Entity65Data)->duration = 1;

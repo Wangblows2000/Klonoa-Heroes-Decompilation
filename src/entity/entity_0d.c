@@ -71,13 +71,13 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   if (!(((s16) q->flags) & 0x8000))
   {
     t = self->stats;
-    if (t->unk_2C != 0)
+    if (t->gaugeTimer != 0)
     {
-      t->unk_2C -= 1;
+      t->gaugeTimer -= 1;
     }
     if (t->hp <= 0)
     {
-      t->unk_2C = 0;
+      t->gaugeTimer = 0;
       M2C_FIELD(q, s16 *, 2) |= 0x8000;
       self->state = 8;
     }

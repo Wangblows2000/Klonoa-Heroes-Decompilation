@@ -362,7 +362,7 @@ void Entity26_State14(struct Entity *self)
   if (temp_r0 == 0)
   {
     Entity_SetAttackRecord(self, 4);
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     m4aSongNumStart(0xAA);
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
@@ -533,7 +533,7 @@ void Entity26_Update(struct Entity *self)
     {
       M2C_FIELD(t, s16 *, 0x2C) -= 1;
     }
-    if (t->unk_00 <= 0)
+    if (t->hp <= 0)
     {
       M2C_FIELD(t, s16 *, 0x2C) = 0;
       ENTITY_DATA(self, Entity26Data)->flags |= 0x8000;

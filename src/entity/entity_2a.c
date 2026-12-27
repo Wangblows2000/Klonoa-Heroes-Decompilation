@@ -33,7 +33,7 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
           s->hp = q->lastHp;
           if (f)
           {
-            q->unk_06 = 8;
+            q->hitResultCode = 8;
             Entity_SetKnockbackScaled(p, dir, 2, 1);
             m4aSongNumStart(0xAB);
           }
@@ -43,7 +43,7 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
         {
           if (n & 0x200)
           {
-            q->unk_06 = 16;
+            q->hitResultCode = 16;
             Entity_SetKnockbackScaled(p, dir, 2, 1);
           }
           else
@@ -59,7 +59,7 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
     {
       if (f)
       {
-        q->unk_06 = 16;
+        q->hitResultCode = 16;
         Entity_SetKnockbackScaled(p, dir, 2, 1);
       }
     }

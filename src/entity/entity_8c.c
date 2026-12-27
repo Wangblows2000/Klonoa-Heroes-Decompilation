@@ -65,10 +65,10 @@ void Entity_StoreHpToPlacement(struct Entity *self)
   struct Stats *temp_r0;
   struct Entity *temp_r4;
   temp_r0 = self->stats;
-  temp_r4 = temp_r0->unk_20;
-  if (((s32) ((s16) ((u16) temp_r0->unk_00))) > 0)
+  temp_r4 = temp_r0->placementOrCharacterRecord;
+  if (((s32) ((s16) ((u16) temp_r0->hp))) > 0)
   {
-    M2C_FIELD(temp_r4, u16 *, 0x1E) = temp_r0->unk_00;
+    M2C_FIELD(temp_r4, u16 *, 0x1E) = temp_r0->hp;
     return;
   }
   KillCount_AddEnemy(self->type);
@@ -93,17 +93,17 @@ void Entity_Destroy(struct Entity *self)
 
 s32 Entity_GetHomeRange(struct Entity *self)
 {
-  return self->stats->unk_20->posY;
+  return self->stats->placementOrCharacterRecord->posY;
 }
 
 s32 Entity_GetRange1(struct Entity *self)
 {
-  return self->stats->unk_20->posZ;
+  return self->stats->placementOrCharacterRecord->posZ;
 }
 
 s32 Entity_GetRange2(struct Entity *self)
 {
-  return self->stats->unk_20->velX;
+  return self->stats->placementOrCharacterRecord->velX;
 }
 
 struct Entity *Entity8C_Spawn(struct Vec3 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, struct Entity *arg6, s32 arg7)

@@ -113,7 +113,7 @@ struct Entity *Entity6A_Spawn(struct Entity *self)
     q->uploadOffset = 0;
     q->paletteCounter = 0;
     q->fileIndex = 0;
-    q->unk_0E = 0;
+    q->blendToggle = 0;
     q->blendCounter = 0;
     p->state = 0;
     r = p;
@@ -156,7 +156,7 @@ void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
     IoRegs_Set(0x04000052, 0x1000U);
     IoRegs_Set(0x04000000, (u16) (IoRegs_Get(0x04000000) | 0x2400));
     var_r1 = 0;
-    if (!(0xF0 & ((u8) data->unk_0E)))
+    if (!(0xF0 & ((u8) data->blendToggle)))
     {
       var_r1 = 1;
     }

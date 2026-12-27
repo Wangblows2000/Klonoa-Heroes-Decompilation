@@ -47,7 +47,7 @@ void Entity01_State1(struct Entity *self, struct Entity01Info *data)
         data->timer = 0x10;
       }
     }
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
     return;
   }
   data->timer = 0;
@@ -87,7 +87,7 @@ void Entity01_State1(struct Entity *self, struct Entity01Info *data)
 
 void Entity01_State2(struct Entity *self, struct Entity01Info *data)
 {
-  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->unk_00);
+  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->idleAnim);
   data->timer = Random_Next() % 60 + 0x3C;
   self->velZ = 0;
   self->velY = 0;
@@ -136,7 +136,7 @@ void Entity01_State4(struct Entity *self, struct Entity01Info *data)
   data->direction = Entity_PickOpenDirection4(self->direction, data->direction, &self->posX);
   if (data->direction != self->direction)
   {
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
     self->state = 5;
     data->timer = 0x10;
     self->velX = 0;
@@ -177,7 +177,7 @@ void Entity01_State6(struct Entity *self, struct Entity01Info *data)
   {
     if ((self->velX | self->velZ) == 0)
     {
-      Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_01);
+      Sprite_SetAnim(self->sprite, self->direction, data->animSet->walkAnim);
     }
     Vec3_FromDirection(self->direction, &self->velX, 1, 4);
     var_r0_2 = self->velX * gTimeScale;
@@ -218,7 +218,7 @@ void Entity01_State7(struct Entity *e, struct Entity01Info *p)
 
 void Entity01_State8(struct Entity *self, struct Entity01Info *data)
 {
-  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->unk_00);
+  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->idleAnim);
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
@@ -244,18 +244,18 @@ void Entity01_State9(struct Entity *self, struct Entity01Info *data)
       {
         if (data)
         {
-          Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_02);
+          Sprite_SetAnim(self->sprite, self->direction, data->animSet->attackAnim);
           self->state = 0xB;
           return;
         }
         else
         {
-          Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_02);
+          Sprite_SetAnim(self->sprite, self->direction, data->animSet->attackAnim);
           self->state = 0xB;
           return;
         }
       }
-      Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_02);
+      Sprite_SetAnim(self->sprite, self->direction, data->animSet->attackAnim);
       goto block_9;
     }
     block_9:
@@ -283,12 +283,12 @@ void Entity01_State10(struct Entity *self, struct Entity01Info *data)
   data->timer = temp_r0;
   if (temp_r0 << 0x10 == 0)
   {
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     Entity_PlaySoundIfOnScreen(self, 0xAA);
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
     data->timer = 0x3CU;
     v0 = self;
     v0->state = 0xF;
@@ -361,7 +361,7 @@ void Entity01_UpdateDash(struct Entity *self, struct Entity01Info *data)
   {
     data->flags = 0x20 | data->flags;
     Entity_SetKnockbackScaled(self, sp0, 2, 1);
-    Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->idleAnim);
     self->velZ = temp_r6;
     self->velY = temp_r6;
     self->velX = temp_r6;
@@ -375,7 +375,7 @@ void Entity01_UpdateDash(struct Entity *self, struct Entity01Info *data)
   temp_r0_2 = temp_r0;
   if (((s32) temp_r0_2) <= 0)
   {
-    Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), data->animSet->idleAnim);
     self->velZ = 0;
     self->velY = 0;
     self->velX = 0;
@@ -437,7 +437,7 @@ void Entity01_State16(struct Entity *self, struct Entity01Info *data)
 {
   struct Entity *temp_r5;
   Enemy_DropRewards(self, &self->posX, data->enemyType);
-  temp_r5 = self->stats->unk_20;
+  temp_r5 = self->stats->placementOrCharacterRecord;
   KillCount_AddEnemy(data->enemyType);
   M2C_FIELD(temp_r5, s16 *, 0x1E) = 0xFFFF;
   StatsPool_Free(self->stats);
@@ -455,7 +455,7 @@ void Entity01_Update(struct Entity *e)
   struct Entity *t;
   struct Stats *st;
   struct Entity01Data *p = ENTITY_DATA(e, Entity01Data);
-  if ((p->unk_02 & 0x8000) == 0)
+  if ((p->flags & 0x8000) == 0)
   {
     t = Entity_CheckPlayerContact(e, 0, &d);
     if (t)
@@ -480,31 +480,31 @@ void Entity01_Update(struct Entity *e)
     e->posX += v.x;
     e->posY += ((struct Entity *) &v)->posX;
     e->posZ += ((struct Entity *) &v)->posY;
-    p->unk_02 &= 0xFFFE;
+    p->flags &= 0xFFFE;
   }
   else
   {
-    p->unk_02 |= 1;
+    p->flags |= 1;
   }
   Vec3_DecayByTimeScale(&e->accelX, 0x20);
-  if (((s32 (*)(u8 *, u16)) Entity_IsOutsideHomeRange)(e, p->unk_02 & 2))
-    p->unk_02 |= 2;
+  if (((s32 (*)(u8 *, u16)) Entity_IsOutsideHomeRange)(e, p->flags & 2))
+    p->flags |= 2;
   else
-    p->unk_02 &= 0xFFFD;
-  if ((p->unk_02 & 0x8000) == 0)
+    p->flags &= 0xFFFD;
+  if ((p->flags & 0x8000) == 0)
   {
     st = e->stats;
-    if (*((s16 *) (&st->unk_2C)))
-      (*((s16 *) (&st->unk_2C)))--;
-    if (st->unk_00 <= 0)
+    if (*((s16 *) (&st->statusFlagsOrGaugeTimer)))
+      (*((s16 *) (&st->statusFlagsOrGaugeTimer)))--;
+    if (st->hp <= 0)
     {
       e->state = 16;
-      *((s16 *) (&st->unk_2C)) = 0;
-      p->unk_02 |= 0x8000;
+      *((s16 *) (&st->statusFlagsOrGaugeTimer)) = 0;
+      p->flags |= 0x8000;
     }
     if (((u32) e->flags) & 0x80000)
     {
-      p->unk_02 |= 0x8000;
+      p->flags |= 0x8000;
       Entity97_SpawnOrRemove(e);
     }
   }

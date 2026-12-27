@@ -70,8 +70,8 @@ void HudObject_Update(struct Entity *arg0)
 
 void Entity_SetHitboxSize(struct Entity *self, s32 arg1, s32 arg2)
 {
-  self->unk_28 = arg1;
-  self->unk_2A = arg2;
+  self->hitRadius = arg1;
+  self->hitHeight = arg2;
 }
 
 s32 Sprite_DrawTenStepGauge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
@@ -458,11 +458,11 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   if (w <= 3)
   {
-    gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | base + w | flip;
+    gTileQueue[gTileQueueLength] = arg0->attackKindOrParam << 12 | base + w | flip;
   }
   else
   {
-    gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + 4 | flip;
+    gTileQueue[gTileQueueLength] = arg0->attackKindOrParam << 12 | b2 + 4 | flip;
   }
   gTileQueueLength += step;
   rem = max - w;
@@ -474,18 +474,18 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       if (w > k)
       {
-        gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + 18 | flip;
+        gTileQueue[gTileQueueLength] = arg0->attackKindOrParam << 12 | b2 + 18 | flip;
       }
       else
       {
         if (w <= (lim = k - 8))
         {
-          gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | base + 10 | flip;
+          gTileQueue[gTileQueueLength] = arg0->attackKindOrParam << 12 | base + 10 | flip;
         }
         else
         {
           s32 ten = 10;
-          gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + (w - lim + ten) | flip;
+          gTileQueue[gTileQueueLength] = arg0->attackKindOrParam << 12 | b2 + (w - lim + ten) | flip;
         }
       }
       k += 8;
@@ -500,7 +500,7 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   b2 = 0x1E0;
   o = 9;
-  gTileQueue[gTileQueueLength] = flip | (arg0->unk_2D << 12 | base - (k - o));
+  gTileQueue[gTileQueueLength] = flip | (arg0->attackKindOrParam << 12 | base - (k - o));
   gTileQueueLength = end;
   gTileQueue[gTileQueueLength] = 0xFFFF;
   gTileQueueLength = next;
@@ -519,19 +519,19 @@ void EnemyGauge_Init(struct Entity *arg0)
   f = GameplayPack_GetFile(31);
   if (ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags & 0x01000000)
   {
-    p->unk_2D = 7;
+    p->attackKindOrParam = 7;
   }
   else
   {
-    p->unk_2D = 8;
+    p->attackKindOrParam = 8;
   }
   if (ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags & 0x02000000)
   {
-    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 1, 1, 0, 1);
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->attackKindOrParam, 1, 1, 0, 1);
   }
   else
   {
-    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 0, 1, 0, 1);
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->attackKindOrParam, 0, 1, 0, 1);
   }
   Ct_LoadBgTiles(f, 0x7C00, 1);
   x = ENTITY_DATA(p, EnemyGaugeData)->position & 0xFFFF;
@@ -540,13 +540,13 @@ void EnemyGauge_Init(struct Entity *arg0)
   {
     f = GameplayPack_GetFile(33);
     Ct_LoadBgTiles(f, 0x7F00, 1);
-    Ct_DrawMapToScreenblock(f, 0x1F8, p->unk_2D, 7, x + ENTITY_DATA(p, EnemyGaugeData)->width - 2, y);
+    Ct_DrawMapToScreenblock(f, 0x1F8, p->attackKindOrParam, 7, x + ENTITY_DATA(p, EnemyGaugeData)->width - 2, y);
   }
   else
   {
     f = GameplayPack_GetFile(32);
     Ct_LoadBgTiles(f, 0x7E80, 1);
-    Ct_DrawMapToScreenblock(f, 0x1F4, p->unk_2D, 7, x, y);
+    Ct_DrawMapToScreenblock(f, 0x1F4, p->attackKindOrParam, 7, x, y);
   }
   p->state++;
 }
@@ -1068,10 +1068,10 @@ s32 Text_DrawScrollingString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 void Inn_Draw(struct Entity *arg0)
 {
   s32 var_r2;
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     var_r2 = 0x50;
-    if (ENTITY_DATA(arg0, InnData)->unk_00 != 0)
+    if (ENTITY_DATA(arg0, InnData)->timerOrChoice != 0)
     {
       var_r2 = 0x78;
     }
@@ -1090,13 +1090,13 @@ void Inn_CreateHomeRest(void)
     temp_r0->active = 0xF;
     temp_r0->type = 1;
     temp_r0->callback = Inn_Draw;
-    temp_r0->unk_2D = 0;
+    temp_r0->attackKindOrParam = 0;
     temp_r0->state = 0x11;
-    ENTITY_DATA(temp_r0, InnData)->unk_08 = 0x14;
+    ENTITY_DATA(temp_r0, InnData)->stateAfterFadeIn = 0x14;
     ENTITY_DATA(temp_r0, InnData)->price = 0;
     temp_r0->flags |= 0x100000;
     temp_r0->direction = 1;
-    temp_r0->unk_2E = 0;
+    temp_r0->tileKindOrInnDigit = 0;
     Text_LoadPalette15();
   }
 }
@@ -1115,15 +1115,15 @@ void Inn_Create(struct InnInfo *arg0)
     p->active = 15;
     p->type = 1;
     p->callback = Inn_Draw;
-    p->unk_2D = z;
-    t = arg0->unk_01 - '0';
+    p->attackKindOrParam = z;
+    t = arg0->townDigit - '0';
     p->direction = t;
-    t = arg0->unk_02 - '0';
-    p->unk_2E = t;
-    if (arg0->unk_02 == '0')
+    t = arg0->innDigit - '0';
+    p->tileKindOrInnDigit = t;
+    if (arg0->innDigit == '0')
     {
       p->state = 12;
-      ENTITY_DATA(p, InnData)->unk_08 = 20;
+      ENTITY_DATA(p, InnData)->stateAfterFadeIn = 20;
       ENTITY_DATA(p, InnData)->price = z;
     }
     else
@@ -1131,9 +1131,9 @@ void Inn_Create(struct InnInfo *arg0)
       s32 a;
       s32 b;
       p->state = z;
-      ENTITY_DATA(p, InnData)->unk_08 = 7;
+      ENTITY_DATA(p, InnData)->stateAfterFadeIn = 7;
       a = p->direction - 1;
-      b = p->unk_2E - 1;
+      b = p->tileKindOrInnDigit - 1;
       ENTITY_DATA(p, InnData)->price = gInnPrices_0424A0[a][b][0];
     }
     p->flags |= 0x100000;

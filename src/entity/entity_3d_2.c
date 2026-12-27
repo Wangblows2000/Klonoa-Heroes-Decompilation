@@ -6,7 +6,7 @@ s32 Entity3D_GetSpeedFromHp(struct Entity *self)
   struct Stats *temp_r0;
   temp_r0 = self->stats;
   temp_r1 = temp_r0->maxHp;
-  return (temp_r1 - temp_r0->unk_00) * 0x300 / temp_r1 + 0x200;
+  return (temp_r1 - temp_r0->hp) * 0x300 / temp_r1 + 0x200;
 }
 
 void Entity3D_RaiseEffectPower(struct Entity3DData *arg0)
@@ -72,7 +72,7 @@ void Entity3D_SetAccelToward(struct Entity *self, struct Entity3DData *data, str
   temp_r1 = arg2->z - self->posZ;
   temp_r1_2 = temp_r1 >> 8;
   temp_r4 = Sqrt(temp_r2 * temp_r2 + temp_r1_2 * temp_r1_2);
-  data->unk_06 = (temp_r4 - (temp_r6 * 0xF >> 8)) / (temp_r6 >> 8);
+  data->coastTimeOrSweepAngle = (temp_r4 - (temp_r6 * 0xF >> 8)) / (temp_r6 >> 8);
   temp_r4_2 = temp_r4 << 8;
   self->accelX = temp_r5 * temp_r6 / temp_r4_2 / 30;
   self->accelZ = temp_r1 * temp_r6 / temp_r4_2 / 30;
@@ -84,7 +84,7 @@ void Entity3D_State0(struct Entity *None)
 
 void Entity3D_State1(struct Entity *self, struct Entity3DData *data)
 {
-  data->unk_00 = 0x96;
+  data->timerOrSpeed = 0x96;
   self->state = 0x16;
   self->substate = 2;
 }
@@ -97,14 +97,14 @@ void Entity3D_State2(struct Entity *a, struct Entity3DData *b)
   s32 k;
   memcpy(t1, gEntity3DActionChances, 32);
   memcpy(t2, gEntity8DActionChances, 32);
-  if (b->unk_0A > 0)
+  if (b->dashesLeft > 0)
   {
-    b->unk_0A--;
+    b->dashesLeft--;
     a->state = 12;
   }
   else
   {
-    n = a->stats->unk_00 * 4 / a->stats->maxHp;
+    n = a->stats->hp * 4 / a->stats->maxHp;
     if (n < 0)
     {
       n = 0;
@@ -129,7 +129,7 @@ void Entity3D_State2(struct Entity *a, struct Entity3DData *b)
       {
         s32 z = 0;
         a->state = 4;
-        b->unk_0A = z;
+        b->dashesLeft = z;
         break;
       }
 
@@ -139,7 +139,7 @@ void Entity3D_State2(struct Entity *a, struct Entity3DData *b)
 
       case 2:
         a->state = 12;
-        b->unk_0A = 3;
+        b->dashesLeft = 3;
         break;
 
       case 3:
@@ -154,17 +154,17 @@ void Entity3D_State2(struct Entity *a, struct Entity3DData *b)
 void Entity3D_State3(struct Entity *self, struct Entity3DData *data)
 {
   s32 v0;
-  if (self->direction == data->unk_04)
+  if (self->direction == data->targetDirection)
   {
     self->state = self->substate;
     return;
   }
-  v0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = v0;
+  v0 = ((u16) data->timerOrSpeed) - 1;
+  data->timerOrSpeed = v0;
   if (v0 << 0x10 <= 0)
   {
-    self->direction = Direction_StepToward(data->unk_04, self->direction);
-    data->unk_00 = 0x10U;
+    self->direction = Direction_StepToward(data->targetDirection, self->direction);
+    data->timerOrSpeed = 0x10U;
   }
 }
 
@@ -174,10 +174,10 @@ void Entity3D_State4(struct Entity *self, struct Entity3DData *data)
   struct Entity *t = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (t != 0)
   {
-    data->unk_04 = Vec3_GetDirection8(&self->posX, &t->posX, &v);
-    data->unk_00 = 16;
-    data->unk_08 = 60;
-    Vec3_FromDirection(data->unk_04, &v, 32, 0);
+    data->targetDirection = Vec3_GetDirection8(&self->posX, &t->posX, &v);
+    data->timerOrSpeed = 16;
+    data->restOrShotDelay = 60;
+    Vec3_FromDirection(data->targetDirection, &v, 32, 0);
     self->accelX = self->posX + v.x;
     self->accelY = self->posY + ((struct Entity *) &v)->posX;
     self->accelZ = self->posZ + ((struct Entity *) &v)->posY;
@@ -193,7 +193,7 @@ void Entity3D_State4(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State5(struct Entity *self, struct Entity3DData *data)
 {
   Entity3D_SetAccelToward(self, data, &self->accelX);
-  data->unk_00 = 0x5A;
+  data->timerOrSpeed = 0x5A;
   self->state = 6;
   self->substate = 7;
   Entity_PlaySoundIfOnScreen(self, 0xCC);
@@ -202,18 +202,18 @@ void Entity3D_State5(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State6(struct Entity *self, struct Entity3DData *data)
 {
   u16 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  temp_r0 = ((u16) data->timerOrSpeed) - 1;
+  data->timerOrSpeed = ((u16) data->timerOrSpeed) - 1;
   if (temp_r0 << 0x10 <= 0)
   {
-    data->unk_00 = 0x1EU;
+    data->timerOrSpeed = 0x1EU;
     self->state = self->substate;
     Entity_PlaySoundIfOnScreen(self, 0xCC);
   }
-  if (!(0x20 & ((u16) data->unk_00)))
+  if (!(0x20 & ((u16) data->timerOrSpeed)))
   {
     Entity3D_RaiseEffectPower(data);
-    if (1 & ((u16) data->unk_00))
+    if (1 & ((u16) data->timerOrSpeed))
     {
       Entity3D_EmitTrail(self, data);
     }
@@ -227,12 +227,12 @@ void Entity3D_State6(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State7(struct Entity *a, struct Entity3DData *b)
 {
   struct Vec3 v;
-  if (--b->unk_00 <= 0)
+  if (--b->timerOrSpeed <= 0)
   {
-    b->unk_00 = b->unk_06;
+    b->timerOrSpeed = b->coastTimeOrSweepAngle;
     a->state = 8;
   }
-  if (((u16) b->unk_00) & 1)
+  if (((u16) b->timerOrSpeed) & 1)
   {
     Entity3D_EmitTrail(a, b);
   }
@@ -242,29 +242,29 @@ void Entity3D_State7(struct Entity *a, struct Entity3DData *b)
   Entity3D_PredictPosition(a, &v);
   if (MapCollision_TestDir(&v, a->direction))
   {
-    if (b->unk_0A <= 0)
+    if (b->dashesLeft <= 0)
     {
       s32 d = Entity_GetDirection8ToPlayer(a);
       if (d == -1)
       {
         d = 0;
       }
-      b->unk_04 = Direction_GetTurnSign(d, a->direction);
-      if (b->unk_04 != 0)
+      b->targetDirection = Direction_GetTurnSign(d, a->direction);
+      if (b->targetDirection != 0)
       {
-        b->unk_04 = b->unk_04 * 2 + a->direction;
+        b->targetDirection = b->targetDirection * 2 + a->direction;
       }
       else
       {
-        b->unk_04 = a->direction + 2;
+        b->targetDirection = a->direction + 2;
       }
-      b->unk_04 &= 7;
+      b->targetDirection &= 7;
     }
     else
     {
-      b->unk_04 = Entity_GetDirection8ToPlayer(a);
+      b->targetDirection = Entity_GetDirection8ToPlayer(a);
     }
-    b->unk_00 = 80;
+    b->timerOrSpeed = 80;
     a->state = 9;
     a->substate = 2;
   }
@@ -277,8 +277,8 @@ void Entity3D_State8(struct Entity *self, struct Entity3DData *data)
   s32 temp_r0_2;
   s32 temp_r0;
   var_r7 = 0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  temp_r0 = ((u16) data->timerOrSpeed) - 1;
+  data->timerOrSpeed = ((u16) data->timerOrSpeed) - 1;
   if (temp_r0 << 0x10 <= 0)
   {
     var_r7 = 1;
@@ -290,25 +290,25 @@ void Entity3D_State8(struct Entity *self, struct Entity3DData *data)
   }
   if (0 != var_r7)
   {
-    if (data->unk_0A <= 0)
+    if (data->dashesLeft <= 0)
     {
       temp_r0_2 = Direction_GetTurnSign(Entity_GetDirection8ToPlayer(self), self->direction);
-      data->unk_04 = temp_r0_2;
+      data->targetDirection = temp_r0_2;
       if (0 != temp_r0_2 << 0x18)
       {
-        data->unk_04 = data->unk_04 * 2 + ((u8) self->direction);
+        data->targetDirection = data->targetDirection * 2 + ((u8) self->direction);
       }
       else
       {
-        data->unk_04 = ((u8) self->direction) + 2;
+        data->targetDirection = ((u8) self->direction) + 2;
       }
-      data->unk_04 = 7 & ((u8) data->unk_04);
+      data->targetDirection = 7 & ((u8) data->targetDirection);
     }
     else
     {
-      data->unk_04 = Entity_GetDirection8ToPlayer(self);
+      data->targetDirection = Entity_GetDirection8ToPlayer(self);
     }
-    data->unk_00 = 0x50U;
+    data->timerOrSpeed = 0x50U;
     self->state = 9;
     self->substate = 2;
   }
@@ -317,34 +317,34 @@ void Entity3D_State8(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State9(struct Entity *a, struct Entity3DData *b)
 {
   s32 r;
-  if (b->unk_0A > 0)
+  if (b->dashesLeft > 0)
   {
-    b->unk_04 = Entity_GetDirection8ToPlayer(a);
+    b->targetDirection = Entity_GetDirection8ToPlayer(a);
   }
-  if (a->direction != b->unk_04 && b->unk_00 % 8 == 0)
+  if (a->direction != b->targetDirection && b->timerOrSpeed % 8 == 0)
   {
     s32 q;
     q = Sqrt(a->velX * a->velX + a->velZ * a->velZ);
     if (q > 0x7F)
     {
-      a->direction = Direction_StepToward(b->unk_04, a->direction);
+      a->direction = Direction_StepToward(b->targetDirection, a->direction);
     }
   }
   r = Entity3D_GetSpeedFromHp(a);
   if (VecXZ_ClampAndDecelerate(&a->velX, r, r / 64) <= 0)
   {
-    b->unk_00 = 1;
+    b->timerOrSpeed = 1;
   }
-  if (--b->unk_00 <= 0)
+  if (--b->timerOrSpeed <= 0)
   {
     a->velX = (a->velY = (a->velZ = 0));
-    if (b->unk_0A > 0)
+    if (b->dashesLeft > 0)
     {
-      b->unk_00 = b->unk_08;
+      b->timerOrSpeed = b->restOrShotDelay;
     }
     else
     {
-      b->unk_00 = 60;
+      b->timerOrSpeed = 60;
     }
     a->state = 0x16;
   }
@@ -358,10 +358,10 @@ void Entity3D_State12(struct Entity *self, struct Entity3DData *data)
   {
     s32 d = Vec3_GetDirection8(&self->posX, &t->posX, &v);
     s32 z = 0;
-    data->unk_04 = d;
-    data->unk_00 = 16;
-    data->unk_08 = z;
-    Vec3_FromDirection(data->unk_04, &v, 32, 0);
+    data->targetDirection = d;
+    data->timerOrSpeed = 16;
+    data->restOrShotDelay = z;
+    Vec3_FromDirection(data->targetDirection, &v, 32, 0);
     self->accelX = self->posX + v.x;
     self->accelY = self->posY + ((struct Entity *) &v)->posX;
     self->accelZ = self->posZ + ((struct Entity *) &v)->posY;
@@ -377,7 +377,7 @@ void Entity3D_State12(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State13(struct Entity *self, struct Entity3DData *data)
 {
   Entity3D_SetAccelToward(self, data, &self->accelX);
-  data->unk_00 = 0x1E;
+  data->timerOrSpeed = 0x1E;
   self->state = 7;
   Entity_PlaySoundIfOnScreen(self, 0xCC);
 }
@@ -389,9 +389,9 @@ void Entity3D_State10(struct Entity *self, struct Entity3DData *data)
   temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (temp_r0 != 0)
   {
-    data->unk_04 = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
-    data->unk_00 = 0x10;
-    data->unk_08 = 0x1E;
+    data->targetDirection = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
+    data->timerOrSpeed = 0x10;
+    data->restOrShotDelay = 0x1E;
     self->accelX = temp_r0->posX;
     self->accelY = temp_r0->posY;
     self->accelZ = temp_r0->posZ;
@@ -411,7 +411,7 @@ void Entity3D_State11(struct Entity *e, struct Entity3DData *p)
   s32 a;
   s32 i;
   s32 b;
-  if (p->unk_08 == 30)
+  if (p->restOrShotDelay == 30)
   {
     ((struct Entity *) &v)->posX = e->posY + 0xC00;
     v.x = e->posX + (gEntity3DMuzzleOffsets_001338[e->direction][0] << 8);
@@ -421,7 +421,7 @@ void Entity3D_State11(struct Entity *e, struct Entity3DData *p)
     ((struct Entity *) &v)->posY = e->posZ + (gEntity3DMuzzleOffsets_001338[e->direction][3] << 8);
     Entity71_Spawn((struct Entity *) &v);
   }
-  if (--p->unk_08 <= 0)
+  if (--p->restOrShotDelay <= 0)
   {
     a = Vec3_GetDirection8(&e->accelX, &e->posX, (struct Entity *) &u) - 2;
     a &= 7;
@@ -439,7 +439,7 @@ void Entity3D_State11(struct Entity *e, struct Entity3DData *p)
       m4aSongNumStart(0xAC);
     }
 
-    p->unk_00 = 60;
+    p->timerOrSpeed = 60;
     e->state = 22;
     e->substate = 2;
   }
@@ -449,12 +449,12 @@ void Entity3D_State14(struct Entity *self, struct Entity3DData *data)
 {
   struct Vec3 v;
   struct Vec3 w;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   s32 x = (self->posX >> 8) - *((s16 *) (&p->posX));
   s32 z = (self->posZ >> 8) - M2C_FIELD(p, s16 *, 6);
   if (x * x + z * z < 64)
   {
-    data->unk_04 = (Random_Next() & 1) ? (2) : (6);
+    data->targetDirection = (Random_Next() & 1) ? (2) : (6);
     self->state = 18;
   }
   else
@@ -462,8 +462,8 @@ void Entity3D_State14(struct Entity *self, struct Entity3DData *data)
     v.x = *((s16 *) (&p->posX)) << 8;
     ((struct Entity *) &v)->posX = 0;
     ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
-    data->unk_04 = Vec3_GetDirection8(&self->posX, &v, &w);
-    data->unk_00 = 16;
+    data->targetDirection = Vec3_GetDirection8(&self->posX, &v, &w);
+    data->timerOrSpeed = 16;
     self->state = 3;
     self->substate = 15;
   }
@@ -472,12 +472,12 @@ void Entity3D_State14(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State15(struct Entity *self, struct Entity3DData *arg1)
 {
   struct Vec3 v;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   v.x = *((s16 *) (&p->posX)) << 8;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
   Entity3D_SetAccelToward(self, arg1, &v);
-  arg1->unk_00 = 30;
+  arg1->timerOrSpeed = 30;
   self->state = 16;
 }
 
@@ -487,12 +487,12 @@ void Entity3D_State16(struct Entity *a, struct Entity3DData *b)
   struct Entity *s;
   s32 x;
   s32 z;
-  if (--b->unk_00 <= 0)
+  if (--b->timerOrSpeed <= 0)
   {
-    b->unk_00 = b->unk_06;
+    b->timerOrSpeed = b->coastTimeOrSweepAngle;
     a->state = 17;
   }
-  if (((u16) b->unk_00) & 1)
+  if (((u16) b->timerOrSpeed) & 1)
   {
     Entity3D_EmitTrail(a, b);
   }
@@ -500,14 +500,14 @@ void Entity3D_State16(struct Entity *a, struct Entity3DData *b)
   a->velX += a->accelX;
   a->velZ += a->accelZ;
   Entity3D_PredictPosition(a, &v);
-  s = a->stats->unk_20;
+  s = a->stats->placementOrCharacterRecord;
   x = (v.x >> 8) - *((s16 *) (&s->posX));
   z = (((struct Entity *) &v)->posY >> 8) - M2C_FIELD(s, s16 *, 6);
   if (x * x + z * z <= 63)
   {
-    b->unk_04 = (Random_Next() & 1) ? (2) : (6);
-    b->unk_00 = 80;
-    b->unk_08 = 0;
+    b->targetDirection = (Random_Next() & 1) ? (2) : (6);
+    b->timerOrSpeed = 80;
+    b->restOrShotDelay = 0;
     a->state = 9;
     a->substate = 18;
   }
@@ -520,12 +520,12 @@ void Entity3D_State17(struct Entity *self, struct Entity3DData *data)
   struct Entity *p;
   s32 x;
   s32 z;
-  if (--data->unk_00 <= 0)
+  if (--data->timerOrSpeed <= 0)
   {
     f = 1;
   }
   Entity3D_PredictPosition(self, &v);
-  p = self->stats->unk_20;
+  p = self->stats->placementOrCharacterRecord;
   x = (v.x >> 8) - *((s16 *) (&p->posX));
   z = (((struct Entity *) &v)->posY >> 8) - M2C_FIELD(p, s16 *, 6);
   if (x * x + z * z < 64)
@@ -534,9 +534,9 @@ void Entity3D_State17(struct Entity *self, struct Entity3DData *data)
   }
   if (f)
   {
-    data->unk_04 = (Random_Next() & 1) ? (2) : (6);
-    data->unk_00 = 80;
-    data->unk_08 = 0;
+    data->targetDirection = (Random_Next() & 1) ? (2) : (6);
+    data->timerOrSpeed = 80;
+    data->restOrShotDelay = 0;
     self->state = 9;
     self->substate = 18;
   }
@@ -544,24 +544,24 @@ void Entity3D_State17(struct Entity *self, struct Entity3DData *data)
 
 void Entity3D_State18(struct Entity *self, struct Entity3DData *data)
 {
-  data->unk_00 = 0x10;
-  data->unk_06 = 0;
+  data->timerOrSpeed = 0x10;
+  data->coastTimeOrSweepAngle = 0;
   self->state = 3;
   self->substate = 0x13;
 }
 
 void Entity3D_State19(struct Entity *self, struct Entity3DData *data)
 {
-  data->unk_00 = 0x5A;
+  data->timerOrSpeed = 0x5A;
   self->state = 6;
   self->substate = 0x14;
 }
 
 void Entity3D_State20(struct Entity *self, struct Entity3DData *data)
 {
-  data->unk_00 = 1;
+  data->timerOrSpeed = 1;
   self->state = 0x15;
-  data->unk_08 = 4;
+  data->restOrShotDelay = 4;
 }
 
 typedef struct { s32 x, y, z; } V3_00168C;
@@ -573,21 +573,21 @@ void Entity3D_State21(struct Entity *e, struct Entity3DData *p)
   s32 a;
   s32 x;
   s32 z;
-  if (p->unk_04 == 2)
-    a = 0x80 - p->unk_06;
+  if (p->targetDirection == 2)
+    a = 0x80 - p->coastTimeOrSweepAngle;
   else
-    a = p->unk_06;
+    a = p->coastTimeOrSweepAngle;
   a &= 0xFF;
   x = gSineTable[a + 0x40 & 0xFF] >> 4;
-  e->velX = p->unk_00 * x / 100;
+  e->velX = p->timerOrSpeed * x / 100;
   e->velY = 0;
   z = gSineTable[a & 0xFF] >> 4;
-  e->velZ = p->unk_00 * z / 100;
+  e->velZ = p->timerOrSpeed * z / 100;
   v.x = (((struct Entity *) &v)->posX = (((struct Entity *) &v)->posY = 0));
   e->direction = Vec3_GetDirection8((struct Entity *) &v, &e->velX, (struct Entity *) &w);
-  if (--p->unk_08 <= 0)
+  if (--p->restOrShotDelay <= 0)
   {
-    p->unk_08 = 4;
+    p->restOrShotDelay = 4;
     w.x = x * 5 / 2;
     ((struct Entity *) &w)->posX = 0;
     ((struct Entity *) &w)->posY = z * 5 / 2;
@@ -605,27 +605,27 @@ void Entity3D_State21(struct Entity *e, struct Entity3DData *p)
       p->flags |= 0x100;
     }
   }
-  if (p->unk_00 <= 99)
+  if (p->timerOrSpeed <= 99)
   {
-    if (((s16) (p->unk_00 % 8)) == 1)
+    if (((s16) (p->timerOrSpeed % 8)) == 1)
       Entity3D_EmitTrail(e, p);
     Entity3D_RaiseEffectPower(p);
-    p->unk_00 += 4;
-    p->unk_06 += 4;
+    p->timerOrSpeed += 4;
+    p->coastTimeOrSweepAngle += 4;
   }
   else
   {
-    p->unk_00 = 100;
-    p->unk_06 += 5;
+    p->timerOrSpeed = 100;
+    p->coastTimeOrSweepAngle += 5;
   }
-  if (p->unk_06 > 0x3FF)
+  if (p->coastTimeOrSweepAngle > 0x3FF)
   {
-    if (p->unk_04 == 2)
-      p->unk_04 = e->direction - 3 & 7;
+    if (p->targetDirection == 2)
+      p->targetDirection = e->direction - 3 & 7;
     else
-      p->unk_04 = e->direction + 3 & 7;
-    p->unk_00 = 80;
-    p->unk_08 = 180;
+      p->targetDirection = e->direction + 3 & 7;
+    p->timerOrSpeed = 80;
+    p->restOrShotDelay = 180;
     e->state = 9;
     e->substate = 2;
   }
@@ -634,8 +634,8 @@ void Entity3D_State21(struct Entity *e, struct Entity3DData *p)
 void Entity3D_State22(struct Entity *self, struct Entity3DData *data)
 {
   u16 v0;
-  v0 = data->unk_00;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  v0 = data->timerOrSpeed;
+  data->timerOrSpeed = ((u16) data->timerOrSpeed) - 1;
   if (v0 - 1 << 0x10 > 0)
   {
     return;
@@ -648,7 +648,7 @@ void Entity3D_State23(struct Entity *self, struct Entity3DData *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_00 = 0xF0;
+  data->timerOrSpeed = 0xF0;
   self->state = 0x18;
   m4aSongNumStart(0x108);
   BossKill_SetPending(self->type);
@@ -657,14 +657,14 @@ void Entity3D_State23(struct Entity *self, struct Entity3DData *data)
 void Entity3D_State24(struct Entity *a, struct Entity3DData *b)
 {
   struct Vec3 v;
-  if (--b->unk_00 <= 0)
+  if (--b->timerOrSpeed <= 0)
   {
     Sound_StopSongIfCurrent(0x108);
     a->state = 25;
     Entity8A_Spawn(&a->posX, 0x200);
     m4aSongNumStart(0x109);
   }
-  if (b->unk_00 % 8 == 0)
+  if (b->timerOrSpeed % 8 == 0)
   {
     s32 x;
     s32 y;
@@ -745,7 +745,7 @@ void Entity3D_Update(struct Entity *a)
     {
       q->effectPower = 0;
     }
-    if (s->unk_00 <= 0 && !(q->flags & 0x8000))
+    if (s->hp <= 0 && !(q->flags & 0x8000))
     {
       a->state = 23;
       q->flags |= 0x8000;

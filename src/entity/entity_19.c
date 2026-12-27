@@ -4,7 +4,7 @@ void Entity19_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   Entity_SetKnockbackScaled(arg1, arg2, 3, 1);
   arg1->direction = arg2 + 4 & 7;
-  ENTITY_DATA(arg1, Entity19Data)->unk_0C = 0x10;
+  ENTITY_DATA(arg1, Entity19Data)->knockbackCode = 0x10;
   ENTITY_DATA(arg1, Entity19Data)->timer = 0x14;
   arg1->state = 3;
   arg1->substate = 1;

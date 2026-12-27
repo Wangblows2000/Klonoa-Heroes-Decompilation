@@ -56,7 +56,7 @@ void Bestiary_DrawDescription(struct BestiaryWork *arg0, s32 arg1)
           Text_FormatNumber(n, 3, (s32) buf);
         }
       }
-      Text_ReplaceChar(Archive_GetFile(arg0->uiArchive, 12), arg0->unk_68[4], buf, ((u8 *) arg0) + 0x74);
+      Text_ReplaceChar(Archive_GetFile(arg0->uiArchive, 12), arg0->questionMarksAndPlaceholder[4], buf, ((u8 *) arg0) + 0x74);
     }
     else
     {
@@ -76,7 +76,7 @@ void Bestiary_DrawDescription(struct BestiaryWork *arg0, s32 arg1)
           Text_FormatNumber(n, 3, (s32) buf);
         }
       }
-      Text_ReplaceChar(Archive_GetFile(arg0->uiArchive, 13), arg0->unk_68[4], buf, ((u8 *) arg0) + 0x74);
+      Text_ReplaceChar(Archive_GetFile(arg0->uiArchive, 13), arg0->questionMarksAndPlaceholder[4], buf, ((u8 *) arg0) + 0x74);
     }
     arg0->textTile += Text_DrawToBg(13, 3, ((u8 *) arg0) + 0x74, arg0->textMap, 3, arg0->textTile, 17);
   }
@@ -125,7 +125,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
     case 154:
 
     case 160:
-      v = (s16) e->unk_16;
+      v = (s16) e->typeParam1;
       break;
 
     default:
@@ -140,7 +140,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
     if (id == 61 && KillCount_Get(141) != 0)
     {
       e = EnemyStats_GetEntry(0, 141);
-      v = (s16) e->unk_16;
+      v = (s16) e->typeParam1;
     }
     switch (e->vulnerableKind)
     {
@@ -331,14 +331,14 @@ void Bestiary_StateInit(struct BestiaryWork *s)
   s->bgTile += Bg_LoadGraphic(Archive_GetFile(s->uiArchive, 0), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->bgTile, x, 0);
   s->bgTile += Bg_LoadGraphic(Archive_GetFile(s->uiArchive, 6), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->bgTile, y, 0);
   r = Archive_GetFile(gMenuPack, 5);
-  s->unk_68[0] = *((u16 *) (&r->unk_18));
-  s->unk_68[1] = *((u16 *) (&r->unk_18));
-  s->unk_68[2] = *((u16 *) (&r->unk_18));
-  s->unk_68[3] = 0xFFFF;
-  s->unk_68[4] = Archive_GetFile(s->uiArchive, 11)->unk_00;
+  s->questionMarksAndPlaceholder[0] = *((u16 *) (&r->unk_18));
+  s->questionMarksAndPlaceholder[1] = *((u16 *) (&r->unk_18));
+  s->questionMarksAndPlaceholder[2] = *((u16 *) (&r->unk_18));
+  s->questionMarksAndPlaceholder[3] = 0xFFFF;
+  s->questionMarksAndPlaceholder[4] = Archive_GetFile(s->uiArchive, 11)->unk_00;
   ScrollArrow_LoadGraphics(0x39C, 15);
   s->arrowTimer = 0;
-  s->unk_5D = 0;
+  s->clearedWithArrowTimer = 0;
   for (i = 0; i < 8; i++)
   {
     ((S7_027074 *) s)->a[i] = Sprite_Alloc();
@@ -360,7 +360,7 @@ void Bestiary_DrawGridSprites(struct BestiaryWork *arg0)
   if (arg0->enemyId != 0)
   {
     Sprite_ReloadPalettes(arg0->enemySprite, arg0->enemyId);
-    Sprite_Draw(arg0->enemySprite, &sp0, arg0->unk_20);
+    Sprite_Draw(arg0->enemySprite, &sp0, arg0->enemyDirection);
   }
   else
   {
@@ -389,7 +389,7 @@ void Bestiary_DrawDetailSprites(struct BestiaryWork *arg0)
   if (arg0->enemyId != 0)
   {
     Sprite_ReloadPalettes(arg0->enemySprite, arg0->enemyId);
-    Sprite_Draw(arg0->enemySprite, (struct Entity *) &v, arg0->unk_20);
+    Sprite_Draw(arg0->enemySprite, (struct Entity *) &v, arg0->enemyDirection);
   }
   else
   {
@@ -827,11 +827,11 @@ void Entity_SetStats(u8 *arg0, u16 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5)
   temp_r2 = arg2;
   ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->hp = temp_r1;
   ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->maxHp = temp_r1;
-  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->unk_14 = temp_r2;
-  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->unk_16 = temp_r2;
-  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->unk_18 = arg3;
-  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->unk_1A = arg4;
-  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->unk_30 = arg5;
+  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->attack = temp_r2;
+  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->special = temp_r2;
+  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->defense = arg3;
+  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->agility = arg4;
+  ((struct EntityInfo2 *) M2C_FIELD(arg0, void **, 0x38))->vulnerableKind = arg5;
 }
 
 s32 Entity_SpawnNone(void)

@@ -28,8 +28,8 @@ struct Entity *Entity51_Spawn(struct Entity *a, s32 b, s32 c, u16 d, u16 e)
     p->flags = p->flags & 0xFF7FFFFF | 0x400000;
     s = p->stats;
     z = 0;
-    s->unk_14 = (s->specialPower = d);
-    *((u16 *) (&s->unk_1A)) = e;
+    s->attackPower = (s->specialPower = d);
+    *((u16 *) (&s->agility)) = e;
     p->flags |= a->flags & 0xE00;
     p->state = 1;
     p->direction = z;
@@ -188,7 +188,7 @@ void Entity51_Update(struct Entity *self)
     self->velZ = temp_r5->posZ;
   }
   Entity51_SetOrbitPosition(&self->posX, &self->velX, ENTITY_DATA(self, Entity51Data)->orbitAngle, ENTITY_DATA(self, Entity51Data)->orbitRadius);
-  if (((s32) self->stats->unk_00) <= 0)
+  if (((s32) self->stats->hp) <= 0)
   {
     Entity51_State5(self, 0);
   }

@@ -60,8 +60,8 @@ void Entity3A_State1_Sub1(struct Entity *self, struct Entity3AWork *data)
   self->flags |= 0x100;
   data->offscreenArrow = Entity6F_SpawnOffscreenArrow(self, 0x38U, 0x18U, 0x20U, 0x20);
   temp_r0 = EnemyStats_GetEntry(0, self->type);
-  self->stats->maxHp = temp_r0->unk_16;
-  self->stats->unk_00 = temp_r0->unk_16;
+  self->stats->maxHp = temp_r0->typeParam1;
+  self->stats->hp = temp_r0->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(self, 0x96);
@@ -84,7 +84,7 @@ void Entity3A_State1_Sub2(struct Entity *self, struct Entity3AWork *data)
   n = Entity3A_CountMinions(data);
   if (n > 3)
   {
-    if (data->unk_06 > 0)
+    if (data->counter2 > 0)
     {
       n = 2;
     }
@@ -203,7 +203,7 @@ void Entity3A_State1_Sub9(struct Entity *self, struct Entity3AWork *data)
   }
   else
   {
-    if (self->stats->unk_00 < self->stats->maxHp)
+    if (self->stats->hp < self->stats->maxHp)
     {
       if (Random_Next() % 100 > 0x28)
       {
@@ -275,7 +275,7 @@ void Entity3A_State1_Sub11(struct Entity *self, struct Entity3AWork *data)
     data->counter += 1;
     if (data->counter >= data->minionCount)
     {
-      data->unk_06 = 0x4B0;
+      data->counter2 = 0x4B0;
       data->counter = 0x3C;
       data->nextSubstate = 2;
       self->substate = 4;
@@ -366,7 +366,7 @@ void Entity3A_State1_Sub17(struct Entity *self, struct Entity3AWork *data)
 {
   self->velX = (self->velY = (self->velZ = 0));
   Sprite_SetAnim(self->sprite, self->direction, 1);
-  ENTITY_DATA(self, Entity3AData)->unk_00 = 0x14;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle = 0x14;
   self->callback = Entity3A_DrawStretched;
   self->substate = 0x12;
   m4aSongNumStart(0xF1);
@@ -378,11 +378,11 @@ void Entity3A_State1_Sub17(struct Entity *self, struct Entity3AWork *data)
 void Entity3A_State1_Sub18(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity3AData)->unk_00 - 1;
-  ENTITY_DATA(self, Entity3AData)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle - 1;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle = temp_r0;
   if (temp_r0 <= 0)
   {
-    ENTITY_DATA(self, Entity3AData)->unk_00 = 1;
+    ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle = 1;
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
@@ -438,7 +438,7 @@ void Entity3A_State1_Sub21(struct Entity *self, struct Entity3AWork *data)
   if (((s16) ((u16) data->counter)) == 0)
   {
     Entity_SetAttackRecord(self, 0xA);
-    temp_r0 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    temp_r0 = Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     temp_r7 = &self->posX;
     if (temp_r0 != 0)
     {
@@ -482,7 +482,7 @@ void Entity3A_State1_Sub23(struct Entity *self, struct Entity3AWork *data)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 5);
     data->counter = 0xA;
-    data->unk_0B = 0;
+    data->effectTick = 0;
     self->substate = 0x18;
     m4aSongNumStart(0xF3);
   }
@@ -509,7 +509,7 @@ void Entity3A_State1_Sub25(struct Entity *self, struct Entity3AWork *data)
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 9);
     self->substate = 0x1A;
     data->counter = 0x14;
-    data->unk_0B = 0;
+    data->effectTick = 0;
     m4aSongNumStart(0xF4);
     m4aSongNumStart(0x108);
   }
@@ -533,8 +533,8 @@ void Entity3A_State1_Sub26(struct Entity *e, struct Entity3AWork *p)
     else
       p->counter--;
   }
-  p->unk_0B = (p->unk_0B + 1) % 8;
-  if (p->unk_0B == 0)
+  p->effectTick = (p->effectTick + 1) % 8;
+  if (p->effectTick == 0)
   {
     a = Random_Next() % 48;
     a = a * 256 + -0x1800;
@@ -556,8 +556,8 @@ void Entity3A_State1_Sub27(struct Entity *self, struct Entity3AWork *data)
   struct Vec3 v;
   s32 a;
   s32 b;
-  data->unk_0B = (data->unk_0B + 1) % 8;
-  if (data->unk_0B == 0)
+  data->effectTick = (data->effectTick + 1) % 8;
+  if (data->effectTick == 0)
   {
     a = Random_Next() % 48 * 256;
     a += -0x1800;
@@ -604,13 +604,13 @@ void Entity3A_State1(struct Entity *self, struct Entity3AWork *data)
     {
       data->flags |= 1;
     }
-    if (data->unk_06 > 0)
+    if (data->counter2 > 0)
     {
-      data->unk_06 -= 1;
+      data->counter2 -= 1;
     }
     if (!(data->flags & 0x8000))
     {
-      if (self->stats->unk_00 <= 0)
+      if (self->stats->hp <= 0)
       {
         data->flags |= 0x8000;
         self->substate = 0x16;
@@ -632,19 +632,19 @@ void Entity3A_SetPartAnimations(struct Entity3AWork *arg0, s32 arg1)
   struct Entity *p;
   arg0->partAnim = arg1;
   arg1 *= 3;
-  if (ENTITY_DATA(arg0->part0, Entity3AData)->unk_04 & 0x8000)
+  if (ENTITY_DATA(arg0->part0, Entity3AData)->orbitRadiusOrPartFlags & 0x8000)
   {
     arg1 += 2;
   }
   else
   {
-    if (ENTITY_DATA(arg0->part1, Entity3AData)->unk_04 & 0x8000)
+    if (ENTITY_DATA(arg0->part1, Entity3AData)->orbitRadiusOrPartFlags & 0x8000)
     {
       arg1 += 1;
     }
   }
   p = arg0->part0;
-  if (ENTITY_DATA(p, Entity3AData)->unk_04 & 0x8000)
+  if (ENTITY_DATA(p, Entity3AData)->orbitRadiusOrPartFlags & 0x8000)
   {
     Sprite_SetPaletteOffsets(p->sprite, 1, p->type);
   }
@@ -655,7 +655,7 @@ void Entity3A_SetPartAnimations(struct Entity3AWork *arg0, s32 arg1)
   Sprite_SetAnim(p->sprite, p->direction, gEntity3APartAnimIds_01A770[arg1][0]);
   Sprite_ReloadPalettes(p->sprite, p->type);
   p = arg0->part1;
-  if (ENTITY_DATA(p, Entity3AData)->unk_04 & 0x8000)
+  if (ENTITY_DATA(p, Entity3AData)->orbitRadiusOrPartFlags & 0x8000)
   {
     Sprite_SetPaletteOffsets(p->sprite, 1, p->type);
   }
@@ -695,7 +695,7 @@ void Entity3A_State2_Sub1(struct Entity *self, struct Entity3AWork *data)
   Entity_SetHitboxSize(self, 24, 0);
   {
     struct Stats *p = self->stats;
-    p->unk_00 = 1;
+    p->hp = 1;
     p->maxHp = 1;
   }
   data->flags = 0;
@@ -720,7 +720,7 @@ void Entity3A_State2_Sub2(struct Entity *self, struct Entity3AWork *data)
 void Entity3A_State2_Sub3(struct Entity *self)
 {
   struct Vec3 v;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   v.x = (*((s16 *) (&p->posX)) << 8) - self->posX >> 2;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = (M2C_FIELD(p, s16 *, 6) << 8) - self->posZ >> 2;
@@ -744,8 +744,8 @@ void Entity3A_State2_Sub4(struct Entity *self, struct Entity3AWork *data)
   Entity3A_SetPartAnimations(data, 0);
   data->counter = 0;
   self->substate = 5;
-  ENTITY_DATA(self, Entity3AData)->unk_00 = 0;
-  ENTITY_DATA(self, Entity3AData)->unk_04 = 0;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle = 0;
+  ENTITY_DATA(self, Entity3AData)->orbitRadiusOrPartFlags = 0;
 }
 
 void Entity3A_State2_Sub5(struct Entity *self, struct Entity3AWork *data)
@@ -772,9 +772,9 @@ void Entity3A_State2_Sub6(struct Entity *self, struct Entity3AWork *data)
 {
   Entity3A_SetPartAnimations(data, 1);
   data->counter = 1;
-  data->unk_06 = 0;
-  ENTITY_DATA(self, Entity3AData)->unk_00 = 0;
-  ENTITY_DATA(self, Entity3AData)->unk_04 = 0x8000;
+  data->counter2 = 0;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle = 0;
+  ENTITY_DATA(self, Entity3AData)->orbitRadiusOrPartFlags = 0x8000;
   self->substate = 7;
 }
 
@@ -798,16 +798,16 @@ void Entity3A_State2_Sub7(struct Entity *self, struct Entity3AWork *data)
       {
         if (M2C_FIELD(M2C_FIELD(*((u8 **) (((u8 *) p) + (i << 2))), u8 **, 0x38), s16 *, 0) > 0)
         {
-          n = data->unk_06 << 5;
+          n = data->counter2 << 5;
           v.x = self->posX + (((s8 (*)[3]) &gEntity3AShotOffsets)[i][0] << 8);
           v.y = self->posY + (((s8 (*)[3]) &gEntity3AShotOffsets)[i][1] << 8);
           v.z = self->posZ + (((s8 (*)[3]) &gEntity3AShotOffsets)[i][2] << 8);
           w.x = gSineTable[n + 0x40 & 0xFF] >> 4;
           w.y = 0x200;
           w.z = gSineTable[n & 0xFF] >> 4;
-          data->spawnedEntities[data->unk_06] = Entity7A_Spawn(self, &v, &w, n);
-          data->unk_06 += 1;
-          if (data->unk_06 > 7)
+          data->spawnedEntities[data->counter2] = Entity7A_Spawn(self, &v, &w, n);
+          data->counter2 += 1;
+          if (data->counter2 > 7)
           {
             break;
           }
@@ -821,7 +821,7 @@ void Entity3A_State2_Sub7(struct Entity *self, struct Entity3AWork *data)
   {
     data->counter = 1;
   }
-  if (data->unk_06 > 7)
+  if (data->counter2 > 7)
   {
     if (Sprite_IsAnimDone(data->part0->sprite) != 0)
     {
@@ -845,13 +845,13 @@ void Entity3A_State2_Sub8(struct Entity *self, struct Entity3AWork *data)
 void Entity3A_State2_Sub9(struct Entity *self, struct Entity3AWork *data)
 {
   s32 temp_r0;
-  ENTITY_DATA(self, Entity3AData)->unk_00 += 0xC0;
-  temp_r0 = ENTITY_DATA(self, Entity3AData)->unk_04 - 0x40;
-  ENTITY_DATA(self, Entity3AData)->unk_04 = temp_r0;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle += 0xC0;
+  temp_r0 = ENTITY_DATA(self, Entity3AData)->orbitRadiusOrPartFlags - 0x40;
+  ENTITY_DATA(self, Entity3AData)->orbitRadiusOrPartFlags = temp_r0;
   if (temp_r0 <= 0x2800)
   {
     data->counter = 0x78;
-    ENTITY_DATA(self, Entity3AData)->unk_04 = 0x2800;
+    ENTITY_DATA(self, Entity3AData)->orbitRadiusOrPartFlags = 0x2800;
     self->substate += 1;
   }
 }
@@ -870,7 +870,7 @@ void Entity3A_State2_Sub11(struct Entity *self, struct Entity3AWork *data)
 {
   struct Vec3 v;
   struct Entity *p;
-  ENTITY_DATA(self, Entity3AData)->unk_00 += 0x100;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle += 0x100;
   p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (p)
   {
@@ -898,20 +898,20 @@ void Entity3A_State2_Sub12(struct Entity *self, struct Entity3AWork *data)
   self->velY = 0;
   self->velX = 0;
   data->counter = 0x78;
-  data->unk_06 = 0;
+  data->counter2 = 0;
   self->substate = 0xD;
 }
 
 void Entity3A_State2_Sub13(struct Entity *self, struct Entity3AWork *data)
 {
-  ENTITY_DATA(self, Entity3AData)->unk_00 += 0x100;
+  ENTITY_DATA(self, Entity3AData)->stretchTimerOrOrbitAngle += 0x100;
   if (--data->counter <= 0)
   {
     data->counter = 100;
-    ENTITY_DATA(data->spawnedEntities[data->unk_06], Entity3AData)->unk_0C = 1;
-    data->unk_06++;
+    ENTITY_DATA(data->spawnedEntities[data->counter2], Entity3AData)->command = 1;
+    data->counter2++;
   }
-  if (data->unk_06 > 7)
+  if (data->counter2 > 7)
   {
     self->substate = 2;
   }
@@ -972,8 +972,8 @@ void Entity3A_State2_Sub16(struct Entity *self, struct Entity3AWork *data)
   }
   if (data->counter <= 0x27)
   {
-    data->unk_0B = (data->unk_0B + 1) % 8;
-    if (data->unk_0B == 0)
+    data->effectTick = (data->effectTick + 1) % 8;
+    if (data->effectTick == 0)
     {
       r = Random_Next() % 48 * 256 - 6144;
       q = self->posX;
@@ -994,8 +994,8 @@ void Entity3A_State2_Sub17(struct Entity *self, struct Entity3AWork *data)
   struct Vec3 v;
   s32 a;
   s32 b;
-  data->unk_0B = (data->unk_0B + 1) % 8;
-  if (data->unk_0B == 0)
+  data->effectTick = (data->effectTick + 1) % 8;
+  if (data->effectTick == 0)
   {
     a = Random_Next() % 48 * 256;
     a += -0x1800;
@@ -1052,10 +1052,10 @@ void Entity3A_State2(struct Entity *self, struct Entity3AWork *data)
     a->posZ = (b->posZ = self->posZ);
     if (!(data->flags & 0x8000))
     {
-      if (ENTITY_DATA(a, Entity3AData)->unk_04 & 0x8000 && ENTITY_DATA(b, Entity3AData)->unk_04 & 0x8000)
+      if (ENTITY_DATA(a, Entity3AData)->orbitRadiusOrPartFlags & 0x8000 && ENTITY_DATA(b, Entity3AData)->orbitRadiusOrPartFlags & 0x8000)
       {
-        ENTITY_DATA(a, Entity3AData)->unk_08 = 0x7FFF;
-        ENTITY_DATA(b, Entity3AData)->unk_08 = 0x7FFF;
+        ENTITY_DATA(a, Entity3AData)->recoverTimer = 0x7FFF;
+        ENTITY_DATA(b, Entity3AData)->recoverTimer = 0x7FFF;
         data->flags |= 0x8000;
         self->substate = 0xE;
         BossTimer_Stop();
@@ -1084,8 +1084,8 @@ void Entity3A_State3_Sub1(struct Entity *self, struct Entity3AWork *data)
   data->part0 = Entity89_Spawn(self, 0);
   data->part1 = Entity89_Spawn(self, 1);
   temp_r0 = EnemyStats_GetEntry(0, self->type);
-  self->stats->maxHp = temp_r0->unk_16;
-  self->stats->unk_00 = temp_r0->unk_16;
+  self->stats->maxHp = temp_r0->typeParam1;
+  self->stats->hp = temp_r0->typeParam1;
   data->offscreenArrow = Entity6F_SpawnOffscreenArrow(self, 0x30U, 0x18U, 0x20U, 0x20);
   if (IsWorld10() != 0)
   {
@@ -1107,7 +1107,7 @@ void Entity3A_State3_Sub2(struct Entity *e, struct Entity3AWork *p)
   s32 r;
   s32 d;
   memcpy(t, gEntity3AState3ActionTable, 16);
-  if ((p->flags & 0x8000) == 0 && e->stats->unk_00 <= 0)
+  if ((p->flags & 0x8000) == 0 && e->stats->hp <= 0)
   {
     e->substate = 42;
     p->flags |= 0x8000;
@@ -1335,7 +1335,7 @@ void Entity3A_State3_Sub16(struct Entity *self, struct Entity3AWork *data)
   struct Vec3 v;
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 = 0xA;
+    data->counter2 = 0xA;
     Sprite_SetAnim(self->sprite, self->direction, 2);
     Vec3_FromDirection(self->direction, &v, 8, 1);
     v.x += self->posX + (gEntity3AShotDirOffsets_01B418[self->direction][0] << 8);
@@ -1350,11 +1350,11 @@ void Entity3A_State3_Sub17(struct Entity *self, struct Entity3AWork *data)
 {
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 -= 1;
-    if (((s32) data->unk_06) <= 0)
+    data->counter2 -= 1;
+    if (((s32) data->counter2) <= 0)
     {
       Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 4);
-      ENTITY_DATA(data->attackEffect, Entity3AData)->unk_00 = 1;
+      ENTITY_DATA(data->attackEffect, Entity3AData)->stretchTimerOrOrbitAngle = 1;
       Sound_StopSongIfCurrent(0x101);
       self->substate += 1;
     }
@@ -1366,7 +1366,7 @@ void Entity3A_State3_Sub18(struct Entity *self, struct Entity3AWork *data)
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     data->counter = 0;
-    data->unk_06 = 0xA;
+    data->counter2 = 0xA;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 6);
     m4aSongNumStart(0x102);
     self->substate += 1;
@@ -1379,9 +1379,9 @@ extern s8 gEntity3AShotDirOffsets_01B544[][2] __asm__("gEntity3AShotDirOffsets")
 void Entity3A_State3_Sub19(struct Entity *e, struct Entity3AWork *p)
 {
   V3_01B544 v;
-  if (Sprite_IsAnimDone(e->sprite) && --p->unk_06 <= 0)
+  if (Sprite_IsAnimDone(e->sprite) && --p->counter2 <= 0)
   {
-    p->unk_06 = 60;
+    p->counter2 = 60;
     Sprite_SetAnim(e->sprite, e->direction, 0);
     Sound_StopSongIfCurrent(0x102);
     e->substate++;
@@ -1402,8 +1402,8 @@ void Entity3A_State3_Sub19(struct Entity *e, struct Entity3AWork *p)
 
 void Entity3A_State3_Sub20(struct Entity *self, struct Entity3AWork *data)
 {
-  data->unk_06 -= 1;
-  if (((s32) data->unk_06) <= 0)
+  data->counter2 -= 1;
+  if (((s32) data->counter2) <= 0)
   {
     data->flags = 0xFFDF & data->flags;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0x10);
@@ -1435,7 +1435,7 @@ void Entity3A_State3_Sub23(struct Entity *self, struct Entity3AWork *data)
 {
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 = 0xA;
+    data->counter2 = 0xA;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 3);
     self->substate += 1;
   }
@@ -1445,8 +1445,8 @@ void Entity3A_State3_Sub24(struct Entity *self, struct Entity3AWork *data)
 {
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 -= 1;
-    if (((s32) data->unk_06) <= 0)
+    data->counter2 -= 1;
+    if (((s32) data->counter2) <= 0)
     {
       Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 5);
       self->substate += 1;
@@ -1459,7 +1459,7 @@ void Entity3A_State3_Sub25(struct Entity *self, struct Entity3AWork *data)
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     data->counter = 0;
-    data->unk_06 = 0xA;
+    data->counter2 = 0xA;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 8);
     self->substate += 1;
   }
@@ -1474,9 +1474,9 @@ void Entity3A_State3_Sub26(struct Entity *self, struct Entity3AWork *data)
     v.y = 0x2800;
     v.z = self->posZ;
     Entity83_Spawn(&v, self);
-    if (--data->unk_06 <= 0)
+    if (--data->counter2 <= 0)
     {
-      data->unk_06 = 600;
+      data->counter2 = 600;
       Sprite_SetAnim(self->sprite, self->direction, 9);
       self->substate++;
     }
@@ -1485,8 +1485,8 @@ void Entity3A_State3_Sub26(struct Entity *self, struct Entity3AWork *data)
 
 void Entity3A_State3_Sub27(struct Entity *self, struct Entity3AWork *data)
 {
-  data->unk_06 -= 1;
-  if (((s32) data->unk_06) <= 0)
+  data->counter2 -= 1;
+  if (((s32) data->counter2) <= 0)
   {
     data->flags = 0xFFDF & data->flags;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0x10);
@@ -1719,10 +1719,10 @@ void Entity3A_State3_Sub34(struct Entity *self, struct Entity3AWork *data)
   if (temp_r0 <= 0)
   {
     self->posY = 0x1C00;
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     self->posY = 0;
     self->velY = 0;
-    ENTITY_DATA(data->cameraFollower, Entity3AData)->unk_0C = 1;
+    ENTITY_DATA(data->cameraFollower, Entity3AData)->command = 1;
     data->counter = 0x3C;
     self->substate = 0x23;
     m4aSongNumStart(0xFC);
@@ -1744,7 +1744,7 @@ void Entity3A_State3_Sub35(struct Entity *self, struct Entity3AWork *data)
     self->accelZ = (t[a & 0xFF] >> 4) * 3;
     self->substate = 36;
     data->counter = 120;
-    ENTITY_DATA(data->cameraFollower, Entity3AData)->unk_0C = 3;
+    ENTITY_DATA(data->cameraFollower, Entity3AData)->command = 3;
     Sprite_SetAnim(self->sprite, self->direction, 18);
   }
 }
@@ -1813,9 +1813,9 @@ void Entity3A_State3_Sub38(struct Entity *self, struct Entity3AWork *data)
   struct Entity *temp_r1_2;
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 = 0xA;
+    data->counter2 = 0xA;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 3);
-    self->stats->unk_00 = 1;
+    self->stats->hp = 1;
     self->flags |= 0x80000000;
     temp_r1 = data->part0;
     temp_r1->flags |= 0x80000000;
@@ -1837,8 +1837,8 @@ void Entity3A_State3_Sub39(struct Entity *self, struct Entity3AWork *data)
   struct Entity *temp_r1_2;
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    data->unk_06 -= 1;
-    if (((s32) data->unk_06) <= 0)
+    data->counter2 -= 1;
+    if (((s32) data->counter2) <= 0)
     {
       self->flags &= 0x7FFFFFFF;
       temp_r1 = data->part0;
@@ -1951,7 +1951,7 @@ void Entity3A_State3_Sub45(struct Entity *self, struct Entity3AWork *data)
     m4aSongNumStart(0x109);
   }
 
-  ENTITY_DATA(data->offscreenArrow, Entity3AData)->unk_0C = 1;
+  ENTITY_DATA(data->offscreenArrow, Entity3AData)->command = 1;
   if (IsWorld10())
   {
     Enemy_DropRewards(self, &self->posX, 0xB4);
@@ -1972,12 +1972,12 @@ void Entity3A_State3(struct Entity *self, struct Entity3AWork *data)
   struct Vec3 w;
   s32 d;
   struct Entity *t;
-  if (!(data->flags & 0x8140) && self->stats->unk_00 <= 0)
+  if (!(data->flags & 0x8140) && self->stats->hp <= 0)
   {
     self->substate = 0x2A;
     data->flags |= 0x8000;
   }
-  if (!(data->flags & 0x8040) && self->stats->unk_00 != 0)
+  if (!(data->flags & 0x8040) && self->stats->hp != 0)
   {
     t = Entity_CheckPlayerContact(self, (data->flags & 8) == 0, &d);
     if (t != 0)

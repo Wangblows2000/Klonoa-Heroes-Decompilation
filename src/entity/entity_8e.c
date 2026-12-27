@@ -12,7 +12,7 @@ struct Entity *Entity8E_Spawn(struct Vec3 *arg0)
   temp_r0->posX = arg0->x;
   temp_r0->posY = arg0->y;
   temp_r0->posZ = arg0->z;
-  ENTITY_DATA(temp_r0, Entity8EData)->unk_00 = 0;
+  ENTITY_DATA(temp_r0, Entity8EData)->removeRequested = 0;
   ENTITY_DATA(temp_r0, Entity8EData)->scale = 0;
   temp_r0->state = 1;
   return temp_r0;
@@ -32,7 +32,7 @@ void Entity8E_State1(struct Entity *self)
 
 void Entity8E_State2(struct Entity *self)
 {
-  if (ENTITY_DATA(self, Entity8EData)->unk_00 != 0)
+  if (ENTITY_DATA(self, Entity8EData)->removeRequested != 0)
   {
     self->state += 1;
   }

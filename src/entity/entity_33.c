@@ -17,7 +17,7 @@ struct Entity *Entity33_SpawnVariant(struct Entity *self, s32 arg1)
   temp_r0->state = 1;
   ENTITY_DATA(temp_r0, Entity33Data)->timer = 0xF0;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  if (((s16) temp_r0_2->unk_16) < 0)
+  if (((s16) temp_r0_2->typeParam1) < 0)
   {
     var_r1 = (u8) EntityType_GetDirection(temp_r0->type);
     ENTITY_DATA(temp_r0, Entity33Data)->child = Entity6C_SpawnForParent(temp_r0, var_r1, 0x64);
@@ -25,7 +25,7 @@ struct Entity *Entity33_SpawnVariant(struct Entity *self, s32 arg1)
   else
   {
     var_r1 = (u8) EntityType_GetDirection(temp_r0->type);
-    ENTITY_DATA(temp_r0, Entity33Data)->child = Entity6C_SpawnForParent(temp_r0, var_r1, (s16) temp_r0_2->unk_16);
+    ENTITY_DATA(temp_r0, Entity33Data)->child = Entity6C_SpawnForParent(temp_r0, var_r1, (s16) temp_r0_2->typeParam1);
   }
   Sprite_SetPriorityOffset(temp_r0->sprite, 4);
   return temp_r0;

@@ -65,7 +65,7 @@ void EntityA3_State1(struct Entity *a, struct EntityA3Data *b)
   b->angle += (u8) b->turnSpeed;
   a->velX = (gSineTable[b->angle + 0x40 & 0xFF] >> 4) * 2;
   a->velZ = (gSineTable[b->angle] >> 4) * 2;
-  if (ENTITY_DATA(b->owner, EntityA3Data)->unk_07 == 4)
+  if (ENTITY_DATA(b->owner, EntityA3Data)->childSignal == 4)
   {
     b->flags |= 0x200;
     a->state++;
@@ -143,7 +143,7 @@ void EntityA3_Update(struct Entity *a)
       a->posX += a->velX;
       a->posZ += a->velZ;
     }
-    if (a->stats->unk_00 <= 0)
+    if (a->stats->hp <= 0)
     {
       EntityA3_State3(a, q);
     }

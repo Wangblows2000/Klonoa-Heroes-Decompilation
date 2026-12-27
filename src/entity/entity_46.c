@@ -7,7 +7,7 @@ void Entity46_BlockHomeTile(struct Entity *arg0)
   temp_r0 = arg0->stats;
   if (temp_r0 != 0)
   {
-    temp_r1 = temp_r0->unk_20;
+    temp_r1 = temp_r0->placementOrCharacterRecord;
     if (temp_r1 != 0)
     {
       CollisionMap_SetTile(*((s16 *) (&temp_r1->posX)), M2C_FIELD(temp_r1, s16 *, 6), 1U);
@@ -22,7 +22,7 @@ void Entity46_ClearHomeTile(struct Entity *self)
   temp_r0 = self->stats;
   if (temp_r0 != 0)
   {
-    temp_r1 = temp_r0->unk_20;
+    temp_r1 = temp_r0->placementOrCharacterRecord;
     if (temp_r1 != 0)
     {
       CollisionMap_SetTile(*((s16 *) (&temp_r1->posX)), M2C_FIELD(temp_r1, s16 *, 6), 0U);
@@ -228,7 +228,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
     if (x > 0)
     {
       y = t->posZ;
-      if (y > 0 && t->stats->unk_00 > 0 && !(((s32) t->stats->unk_2C) & 0x40))
+      if (y > 0 && t->stats->hp > 0 && !(((s32) t->stats->statusFlagsOrGaugeTimer) & 0x40))
       {
         k = x >> 8;
         if (v0 <= k && k <= v1)
@@ -251,7 +251,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
     if (y > 0)
     {
       x = t->posZ;
-      if (x > 0 && t->stats->unk_00 > 0 && !(((s32) t->stats->unk_2C) & 0x40))
+      if (x > 0 && t->stats->hp > 0 && !(((s32) t->stats->statusFlagsOrGaugeTimer) & 0x40))
       {
         k = x >> 8;
         if (v0 <= k && k <= v1)
@@ -326,7 +326,7 @@ struct Entity *Entity46_Spawn(struct Entity *self)
   Entity_SetHitboxSize(temp_r0, 0x18, 0x10);
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 0);
-  temp_r0->direction = temp_r0->stats->unk_20->posY & 6;
+  temp_r0->direction = temp_r0->stats->placementOrCharacterRecord->posY & 6;
   temp_r4 = ENTITY_DATA(temp_r0, Entity46Data);
   Entity46_MeasureSightLength(temp_r0, temp_r4);
   temp_r4->sightBlocker = -1;
@@ -343,7 +343,7 @@ void Entity46_State0(struct Entity *None)
 void Entity46_State1(struct Entity *self)
 {
   struct Entity *temp_r1;
-  temp_r1 = self->stats->unk_20;
+  temp_r1 = self->stats->placementOrCharacterRecord;
   self->posX = *((s16 *) (&temp_r1->posX)) << 8;
   self->posY = ((s8) temp_r1->substate) << 8;
   self->posZ = M2C_FIELD(temp_r1, s16 *, 6) << 8;
@@ -431,8 +431,8 @@ void Entity46_Update(struct Entity *self)
   gEntity46StateFuncs[self->state](self, temp_r5);
   if (self->active != 0)
   {
-    temp_r8->unk_00 = 0x14;
-    *((s16 *) (&temp_r8->unk_2C)) = 0;
+    temp_r8->hp = 0x14;
+    *((s16 *) (&temp_r8->statusFlagsOrGaugeTimer)) = 0;
     if (!(0x8000 & temp_r5->flags) && self->flags & 0x80000)
     {
       Entity46_ClearHomeTile(self);

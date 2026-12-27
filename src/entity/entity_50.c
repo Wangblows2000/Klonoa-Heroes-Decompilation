@@ -30,8 +30,8 @@ struct Entity *Entity50_SpawnAtAngle(struct Vec3 *arg0, s32 arg1, u16 arg2, u16 
   pos.x = (((struct Entity *) &pos)->posX = (((struct Entity *) &pos)->posY = 0));
   p->direction = Vec3_GetDirection8(&pos, &p->velX, &tmp);
   t = p->stats;
-  t->unk_14 = (t->specialPower = arg2);
-  *((u16 *) (&t->unk_1A)) = arg3;
+  t->attackPower = (t->specialPower = arg2);
+  *((u16 *) (&t->agility)) = arg3;
   p->flags |= arg4;
   return p;
 }
@@ -48,7 +48,7 @@ void Entity50_Update(struct Entity *self)
   s32 temp_r0;
   if (self->active != 0)
   {
-    if (Entity_FindTargetablePlayerInRadius(self, 8) != 0 && Battle_AttackNearest(self, self->unk_2D, 1, 0) != 0 || CollisionMap_GetWallTypeAt(self->posX, self->posZ) > 1)
+    if (Entity_FindTargetablePlayerInRadius(self, 8) != 0 && Battle_AttackNearest(self, self->attackKindOrParam, 1, 0) != 0 || CollisionMap_GetWallTypeAt(self->posX, self->posZ) > 1)
     {
       Entity50_Destroy(self);
       return;
@@ -60,7 +60,7 @@ void Entity50_Update(struct Entity *self)
       return;
     }
     ENTITY_DATA((struct Entity *) self, Entity50Data)->lifeTimer = temp_r0 - 1;
-    if (((s32) self->stats->unk_00) <= 0)
+    if (((s32) self->stats->hp) <= 0)
     {
       Entity50_Destroy(self);
       return;

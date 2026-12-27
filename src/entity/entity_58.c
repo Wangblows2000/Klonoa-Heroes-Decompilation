@@ -33,8 +33,8 @@ struct Entity *Entity58_SpawnForParent(struct Entity *arg0, s32 arg1)
   M2C_FIELD(temp_r4, void **, 4) = arg0;
   M2C_FIELD(temp_r4, s8 *, 0xC) = 4;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  M2C_FIELD(((s32) temp_r0) + v0 + 0x15, u8 *, 0xE) = temp_r0_2->unk_15;
-  M2C_FIELD(temp_r4, u8 *, 0xF) = temp_r0_2->unk_1D;
+  M2C_FIELD(((s32) temp_r0) + v0 + 0x15, u8 *, 0xE) = temp_r0_2->actionSeconds;
+  M2C_FIELD(temp_r4, u8 *, 0xF) = temp_r0_2->restSeconds;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -71,14 +71,14 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
     self->velX = 0;
     self->velZ = 0;
     data->angle = Random_Next();
-    data->unk_00 = 20;
+    data->timer = 20;
   }
   else
   {
-    data->unk_00 -= 1;
-    if (((s16) data->unk_00) <= 0)
+    data->timer -= 1;
+    if (((s16) data->timer) <= 0)
     {
-      data->unk_00 = 20;
+      data->timer = 20;
       p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
       if (p != 0)
       {
@@ -91,7 +91,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
   if (p != 0)
   {
     Sprite_SetAnim(self->sprite, self->direction, 0);
-    data->unk_00 = 60;
+    data->timer = 60;
     self->substate = 3;
     self->direction = Vec3_GetDirection8(&self->posX, &p->posX, &tmp);
     self->velX = 0;
@@ -108,13 +108,13 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
 
 void Entity58_State2_Sub3(struct Entity *self, struct Entity57Data *data)
 {
-  s16 t = --data->unk_00;
+  s16 t = --data->timer;
   if (t <= 0)
   {
     self->substate = 4;
     self->velX = 0;
     self->velZ = 0;
-    data->unk_00 = 30;
+    data->timer = 30;
   }
   else
   {
@@ -157,8 +157,8 @@ void Entity58_State2_Sub3(struct Entity *self, struct Entity57Data *data)
 void Entity58_State2_Sub4(struct Entity *self, struct Entity57Data *data)
 {
   s32 temp_r0;
-  temp_r0 = ((u16) ((s16) data->unk_00)) - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = ((u16) ((s16) data->timer)) - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 6);
@@ -171,25 +171,25 @@ void Entity58_State2_Sub5(struct Entity *arg0, struct Entity57Data *data)
   arg0->velX = (arg0->velY = (arg0->velZ = (arg0->accelX = (arg0->accelY = (arg0->accelZ = 0)))));
   Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   arg0->callback = 0;
-  data->unk_00 = data->restSeconds * 60;
+  data->timer = data->restSeconds * 60;
   arg0->substate = 6;
   arg0->flags |= 0x80000000;
   arg0->flags |= 0x100000;
-  arg0->stats->unk_00 = 1;
+  arg0->stats->hp = 1;
 }
 
 void Entity58_State2_Sub6(struct Entity *self, struct Entity57Data *data)
 {
   s32 v0;
-  if ((data->unk_00 -= 1) << 0x10 < 0)
+  if ((data->timer -= 1) << 0x10 < 0)
   {
     self->substate = 1;
     v0 = 0x7FFFFFFF & self->flags;
     self->flags = v0 & 0xFFEFFFFF;
   }
-  if (((s32) ((s16) data->unk_00)) <= 0x3B)
+  if (((s32) ((s16) data->timer)) <= 0x3B)
   {
-    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->unk_00)) & 2)
+    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->timer)) & 2)
     {
       self->callback = 0;
     }
@@ -258,9 +258,9 @@ void Entity58_State2(struct Entity *arg0)
     arg0->accelZ = 0;
   }
   k = ((NibB_012E1C *) b)->a;
-  if (q->unk_0C != k)
+  if (q->lastPartCommand != k)
   {
-    q->unk_0C = k;
+    q->lastPartCommand = k;
     switch (k)
     {
       case 0:
@@ -297,14 +297,14 @@ void Entity58_State2(struct Entity *arg0)
     return;
   if (!(q->flags & 0x8000))
   {
-    if (t->unk_00 <= 0)
+    if (t->hp <= 0)
     {
       arg0->substate = 5;
       q->flags |= 0x8000;
-      *((s16 *) (&t->unk_2C)) = 0;
+      *((s16 *) (&t->statusFlagsOrGaugeTimer)) = 0;
     }
-    if (*((s16 *) (&t->unk_2C)) > 0)
-      *((s16 *) (&t->unk_2C)) -= 1;
+    if (*((s16 *) (&t->statusFlagsOrGaugeTimer)) > 0)
+      *((s16 *) (&t->statusFlagsOrGaugeTimer)) -= 1;
   }
 }
 

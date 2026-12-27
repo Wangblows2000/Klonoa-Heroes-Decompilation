@@ -61,9 +61,9 @@ void Entity3E_BestiaryInit(struct BestiaryPreviewWork *arg0)
   Sprite_SetPriorityOffset(arg0->sprite2, 0x20);
   arg0->offset2X = 0x1F00;
   arg0->offset2Y = 0;
-  arg0->unk_40 = 0xD00;
-  arg0->unk_84 = 0x64;
-  arg0->unk_88 = 0xC8;
+  arg0->offset2ZOrPartHeight = 0xD00;
+  arg0->timerOrAngle = 0x64;
+  arg0->motionParam = 0xC8;
 }
 
 extern const s16 gSineTable_013D58[] __asm__("gSineTable");
@@ -76,16 +76,16 @@ void Entity3E_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
   ((struct Entity *) &pos)->posX = arg0->offset0Y + arg1->y;
   ((struct Entity *) &pos)->posY = arg0->offset0Z + arg1->z;
   Sprite_Draw(arg0->sprite0, &pos, 0);
-  pos.x = arg0->offset1X + arg1->x + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  pos.x = arg0->offset1X + arg1->x + ((gSineTable_013D58[arg0->timerOrAngle + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->motionParam & 0xFF] >> 4) >> 6);
   ((struct Entity *) &pos)->posX = arg0->offset1Y + arg1->y;
-  ((struct Entity *) &pos)->posY = arg0->offset1Z + arg1->z + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  ((struct Entity *) &pos)->posY = arg0->offset1Z + arg1->z + ((gSineTable_013D58[arg0->timerOrAngle & 0xFF] >> 4) * (gSineTable_013D58[arg0->motionParam & 0xFF] >> 4) >> 6);
   Sprite_Draw(arg0->sprite1, &pos, 0);
-  pos.x = arg0->offset2X + arg1->x + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  pos.x = arg0->offset2X + arg1->x + ((gSineTable_013D58[arg0->timerOrAngle + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->motionParam + 0x40 & 0xFF] >> 4) >> 6);
   ((struct Entity *) &pos)->posX = arg0->offset2Y + arg1->y;
-  ((struct Entity *) &pos)->posY = arg0->unk_40 + arg1->z + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  ((struct Entity *) &pos)->posY = arg0->offset2ZOrPartHeight + arg1->z + ((gSineTable_013D58[arg0->timerOrAngle & 0xFF] >> 4) * (gSineTable_013D58[arg0->motionParam + 0x40 & 0xFF] >> 4) >> 6);
   Sprite_Draw(arg0->sprite2, &pos, 0);
-  arg0->unk_84 += 1;
-  arg0->unk_88 += 2;
+  arg0->timerOrAngle += 1;
+  arg0->motionParam += 2;
 }
 
 void Entity9A_BestiaryInit(struct BestiaryPreviewWork *arg0)
@@ -106,21 +106,21 @@ void Entity9A_BestiaryInit(struct BestiaryPreviewWork *arg0)
   Sprite_SetPriorityOffset(arg0->sprite2, 0x20);
   arg0->offset2X = 0x2500;
   arg0->offset2Y = 0;
-  arg0->unk_40 = 0x1600;
+  arg0->offset2ZOrPartHeight = 0x1600;
   Sprite_InitEnemy(arg0->sprite3, 0x3E);
   Sprite_SetAnim(arg0->sprite3, 0, 0xD);
   Sprite_SetPriorityOffset(arg0->sprite3, -0x30);
   arg0->offset3X = 0xFFFFFA00;
   arg0->offset3Y = 0;
-  arg0->unk_4C = 0x1100;
+  arg0->offset3ZOrPartHeight = 0x1100;
   Sprite_InitEnemy(arg0->sprite4, 0x3E);
   Sprite_SetAnim(arg0->sprite4, 0, 0xE);
   Sprite_SetPriorityOffset(arg0->sprite4, -0x31);
   arg0->offset4X = 0xFFFFF400;
   arg0->offset4Y = 0;
-  arg0->unk_58 = 0xFFFFFB00;
-  arg0->unk_84 = 0x64;
-  arg0->unk_88 = 0xC8;
+  arg0->offset4ZOrPartHeight = 0xFFFFFB00;
+  arg0->timerOrAngle = 0x64;
+  arg0->motionParam = 0xC8;
 }
 
 typedef struct { u8 *p[8]; struct { s32 x, y, z; } v[8]; } S13F70_013F70;
@@ -135,16 +135,16 @@ void Entity9A_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Entity *arg1
   pos.y = arg0->offset0Y + ((s32 *) arg1)[1];
   pos.z = arg0->offset0Z + ((s32 *) arg1)[2];
   Sprite_Draw(arg0->sprite0, &pos, 0);
-  pos.x = arg0->offset1X + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  pos.x = arg0->offset1X + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->timerOrAngle + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->motionParam & 0xFF] >> 4) >> 6);
   pos.y = arg0->offset1Y + ((s32 *) arg1)[1];
-  pos.z = arg0->offset1Z + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  pos.z = arg0->offset1Z + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->timerOrAngle & 0xFF] >> 4) * (gSineTable_013F70[arg0->motionParam & 0xFF] >> 4) >> 6);
   Sprite_Draw(arg0->sprite1, &pos, 0);
-  pos.x = arg0->offset2X + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  pos.x = arg0->offset2X + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->timerOrAngle + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->motionParam + 0x40 & 0xFF] >> 4) >> 6);
   pos.y = arg0->offset2Y + ((s32 *) arg1)[1];
-  pos.z = arg0->unk_40 + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  pos.z = arg0->offset2ZOrPartHeight + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->timerOrAngle & 0xFF] >> 4) * (gSineTable_013F70[arg0->motionParam + 0x40 & 0xFF] >> 4) >> 6);
   Sprite_Draw(arg0->sprite2, &pos, 0);
-  arg0->unk_84 += 1;
-  arg0->unk_88 += 2;
+  arg0->timerOrAngle += 1;
+  arg0->motionParam += 2;
   Sprite_ReloadPalettes(arg0->sprite3, 0x59);
   for (i = 3; i < 4; i++)
   {
@@ -162,19 +162,19 @@ void Entity06_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
   struct Entity06Stats *q = arg1->stats;
   if (arg4 == 3 || arg3 < 0)
   {
-    p->unk_06 = 16;
+    p->hitResultCode = 16;
   }
   else
   {
     if (arg2 == (arg1->direction + 3 & 7) || arg2 == (arg1->direction + 4 & 7) || arg2 == (arg1->direction + 5 & 7))
     {
       q->hp = p->lastHp;
-      p->unk_06 = 8;
+      p->hitResultCode = 8;
       m4aSongNumStart(0xAB);
     }
     else
     {
-      p->unk_06 = 16;
+      p->hitResultCode = 16;
     }
   }
   if (Entity_GetHomeRange(arg1) > 8)
@@ -183,7 +183,7 @@ void Entity06_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
   }
   else
   {
-    p->unk_06 = 0;
+    p->hitResultCode = 0;
   }
 }
 

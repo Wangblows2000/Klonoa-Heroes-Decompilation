@@ -21,7 +21,7 @@ struct Entity *Entity7A_Spawn(struct Entity *self, struct Vec3 *arg1, struct Vec
   Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   Entity_SetHitboxSize(temp_r0, 8, 0x10);
   ENTITY_DATA(temp_r0, Entity7AData)->parent = self;
-  ENTITY_DATA(temp_r0, Entity7AData)->unk_04 = arg3;
+  ENTITY_DATA(temp_r0, Entity7AData)->orbitAngleOffset = arg3;
   temp_r0->posX = arg1->x;
   temp_r0->posY = arg1->y;
   temp_r0->posZ = arg1->z;
@@ -56,9 +56,9 @@ void Entity7A_State2(struct Entity *self)
   struct Vec3 v;
   struct Vec3 w;
   struct Entity *p = ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->parent;
-  ((s32 *) &v)[0] = p->posX + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 + 0x40 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
+  ((s32 *) &v)[0] = p->posX + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->orbitAngleOffset + 0x40 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
   ((s32 *) &v)[1] = 0;
-  ((s32 *) &v)[2] = p->posZ + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
+  ((s32 *) &v)[2] = p->posZ + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->orbitAngleOffset & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
   w.x = ((s32 *) &v)[0] - ((struct Entity *) self)->posX >> 3;
   w.y = 0;
   w.z = ((s32 *) &v)[2] - ((struct Entity *) self)->posZ >> 3;
@@ -123,25 +123,25 @@ void Entity7A_Update(struct Entity *self)
   self->posX += self->velX;
   self->posY += self->velY;
   self->posZ += self->velZ;
-  if (ENTITY_DATA(p, Entity7AData)->unk_04 <= 0)
+  if (ENTITY_DATA(p, Entity7AData)->orbitAngleOffset <= 0)
   {
     StatsPool_Free(self->stats);
     Sprite_Free(self->sprite);
     Entity_Clear(self);
     return;
   }
-  if (ENTITY_DATA(self, Entity7AData)->unk_0C != 0)
+  if (ENTITY_DATA(self, Entity7AData)->launchRequest != 0)
   {
-    ENTITY_DATA(self, Entity7AData)->unk_0C = 0;
+    ENTITY_DATA(self, Entity7AData)->launchRequest = 0;
     self->state = 3;
   }
   self->direction = Entity_GetDirection8ToPlayer(self);
   q = self->stats;
-  if (*((s16 *) (&q->unk_2C)) != 0)
+  if (*((s16 *) (&q->statusFlagsOrGaugeTimer)) != 0)
   {
-    *((s16 *) (&q->unk_2C)) -= 1;
+    *((s16 *) (&q->statusFlagsOrGaugeTimer)) -= 1;
   }
-  if (q->unk_00 <= 0)
+  if (q->hp <= 0)
   {
     KillCount_AddEnemy(self->type);
     StatsPool_Free(self->stats);

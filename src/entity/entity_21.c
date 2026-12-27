@@ -36,7 +36,7 @@ struct Entity *Entity21_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 2);
   temp_r1 = ENTITY_DATA(temp_r0, Entity21Data);
-  temp_r1->unk_0A = 1;
+  temp_r1->statusFlags = 1;
   temp_r1->spawnTimer = 0xB4;
   ENTITY_DATA(temp_r0, Entity21Data)->timer = 0;
   temp_r1->flags = 0;

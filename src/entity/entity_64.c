@@ -25,12 +25,12 @@ struct Entity *Entity6B_SpawnFromParent(struct Entity *arg0, struct Entity *arg1
   temp_r1 = ENTITY_DATA(temp_r0, Entity6BData);
   temp_r1->flags = 0x2000 | temp_r1->flags;
   temp_r1->parent = arg1;
-  temp_r1->unk_06 = arg3;
+  temp_r1->childIndex = arg3;
   temp_r0->state = 2;
   temp_r0->substate = 4;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_2->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->typeParam1;
+  temp_r0->stats->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -64,10 +64,10 @@ struct Entity *Entity3F_SpawnChildState3(struct Entity *arg0, struct Entity *arg
   temp_r1->linkedEntity = arg1;
   temp_r0->state = 3;
   temp_r0->substate = 2;
-  temp_r0->stats->unk_00 = (u16) arg1->stats->unk_00;
+  temp_r0->stats->hp = (u16) arg1->stats->hp;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_2->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->typeParam1;
+  temp_r0->stats->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -98,13 +98,13 @@ struct Entity *Entity3F_SpawnChildState4(struct Entity *arg0, struct Entity *arg
   temp_r1 = ENTITY_DATA(temp_r0, Entity3FData);
   temp_r1->flags = 0x2000 | temp_r1->flags;
   temp_r1->linkedEntity = arg1;
-  temp_r1->unk_06 = arg2;
+  temp_r1->childNumberOrAngle = arg2;
   temp_r0->state = 4;
   temp_r0->substate = 2;
-  temp_r0->stats->unk_00 = (u16) arg1->stats->unk_00;
+  temp_r0->stats->hp = (u16) arg1->stats->hp;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_2->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->typeParam1;
+  temp_r0->stats->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -203,7 +203,7 @@ void Entity64_Update(struct Entity *self)
       Sprite_SetAnim(self->sprite, self->direction, 0);
     }
   }
-  if (self->stats->unk_00 <= 0 && ENTITY_DATA(self, Entity64Data)->phase == 2)
+  if (self->stats->hp <= 0 && ENTITY_DATA(self, Entity64Data)->phase == 2)
   {
     ENTITY_DATA(self, Entity64Data)->phase = 1;
     Sprite_SetAnim(self->sprite, self->direction, 0);

@@ -14,7 +14,7 @@ struct Entity *EntityA1_SpawnTargetShake(struct Entity *arg0, s32 arg1, s32 arg2
     e->flags |= 0x80000000;
     ENTITY_DATA(e, EntityA1Data)->cameraTarget = gGameState.cameraTarget;
     ENTITY_DATA(e, EntityA1Data)->timer = arg1;
-    ENTITY_DATA(e, EntityA1Data)->unk_08 = arg2;
+    ENTITY_DATA(e, EntityA1Data)->direction = arg2;
     e->posX = arg0->posX;
     e->posY = arg0->posY;
     e->posZ = arg0->posZ;

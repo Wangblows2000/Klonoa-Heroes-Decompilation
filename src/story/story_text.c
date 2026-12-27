@@ -1478,15 +1478,15 @@ void Motion2D_Start(struct FileData *arg0)
 
 s32 StoryCmd_SetVelocity(struct CutsceneContext *arg0)
 {
-  StoryCmd_ReadVec2(arg0, &arg0->unk_08, 8);
+  StoryCmd_ReadVec2(arg0, &arg0->velXOrCutscene, 8);
   Motion2D_Start(arg0);
   return 1;
 }
 
 s32 StoryCmd_SetAcceleration(struct CutsceneContext *arg0)
 {
-  StoryCmd_ReadVec2(arg0, &arg0->unk_10, 8);
-  arg0->unk_20 |= 1;
+  StoryCmd_ReadVec2(arg0, &arg0->accelXOrBgTileBuffer, 8);
+  arg0->motionFlags |= 1;
   return 1;
 }
 
@@ -1515,7 +1515,7 @@ void Motion2D_SetTarget(struct FileData *arg0, s32 arg1)
   {
     arg0->unk_20 |= 4;
   }
-  arg0->unk_24 = arg1;
+  arg0->motionTimerOrObjBuffer = arg1;
   arg0->unk_20 |= 1;
 }
 
@@ -1581,14 +1581,14 @@ void Motion2D_SetLinearAxis(struct FileData *arg0, struct CutsceneContext *arg1,
   temp_r5 = *((s16 *) (&gUnk_0300004C->param4));
   if (temp_r5 == 0)
   {
-    arg1->unk_0C = arg0->unk_04 / arg2;
-    arg1->unk_14 = temp_r5;
+    arg1->velYOrContexts = arg0->unk_04 / arg2;
+    arg1->accelYOrBgMapBuffer = temp_r5;
     var_r0 = 1;
   }
   else
   {
-    arg1->unk_08 = *((s32 *) (&arg0->unk_00)) / arg2;
-    arg1->unk_10 = 0;
+    arg1->velXOrCutscene = *((s32 *) (&arg0->unk_00)) / arg2;
+    arg1->accelXOrBgTileBuffer = 0;
     var_r0 = 2;
   }
   arg1->motionEaseAxes = var_r0;
@@ -1621,7 +1621,7 @@ void Motion2D_StartMoveBy(struct CutsceneContext *arg0, struct FileData *arg1, s
   }
   sp8 = M2C_FIELD(arg1, Pt_02FF00 *, 8);
   Motion2D_SetTarget(arg1, arg0->moveDuration);
-  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->motionEaseOrPaletteBuffer, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct FileData *) (&sp8), arg1, arg0->moveDuration);
@@ -1656,7 +1656,7 @@ void Motion2D_StartMoveTo(struct CutsceneContext *arg0, struct FileData *arg1, s
   arg1->unk_0C = ((s32) arg1->unk_1C) - arg1->unk_04;
   spC = M2C_FIELD(arg1, Pt_02FFBC *, 8);
   Motion2D_SetTarget(arg1, temp_r2);
-  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->motionEaseOrPaletteBuffer, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct FileData *) (&spC), arg1, arg0->moveDuration);

@@ -782,7 +782,7 @@ void Entity_UpdateFrozen(void)
     temp_r1 = ((struct Entity *) var_r4)->flags;
     if (0xC00000 & temp_r1)
     {
-      if (((struct Entity *) var_r4)->stats->unk_00 == 0 || temp_r1 & 0x80000)
+      if (((struct Entity *) var_r4)->stats->hp == 0 || temp_r1 & 0x80000)
       {
         gEntityUpdateFuncs[((struct Entity *) var_r4)->active](var_r4);
       }
@@ -811,7 +811,7 @@ void Entity_DrawFrozen(void)
     if (cb && ((struct Entity *) e)->active)
     {
       struct Stats *s = ((struct Entity *) e)->stats;
-      if (((u32) ((struct Entity *) e)->flags) & 0xC00000 && s->unk_00)
+      if (((u32) ((struct Entity *) e)->flags) & 0xC00000 && s->hp)
       {
         if (((struct Entity *) e)->sprite)
         {

@@ -627,11 +627,11 @@ void Game_StartEventCutscene(s32 arg0, s32 arg1, s32 arg2)
 
 void Game_StartMode18(struct MapCommand *arg0)
 {
-  gGameState.unk_1A0 = arg0->command;
-  gGameState.unk_1A1 = arg0->unk_01;
-  gGameState.unk_1A2 = arg0->unk_02;
-  gGameState.unk_1A3 = arg0->unk_03;
-  gGameState.unk_107 = 0;
+  gGameState.innCommand = arg0->command;
+  gGameState.innTownDigit = arg0->worldDigit;
+  gGameState.innDigit = arg0->indexDigit;
+  gGameState.innPartDigit = arg0->partDigit;
+  gGameState.eventContext = 0;
   gGameState.returnMode = 1;
   gGameState.mode = 0x12;
   gGameState.modeStep = 0;

@@ -86,7 +86,7 @@ s32 EventReplay_BuildLists(struct EventReplayMenu *arg0)
       }
       else
       {
-        arg0->unk_440[arg0->chapterEventCounts[8]] = i;
+        arg0->extraEvents[arg0->chapterEventCounts[8]] = i;
         arg0->chapterEventCounts[8]++;
       }
     }
@@ -267,7 +267,7 @@ void EventReplay_StateInit(struct EventReplayMenu *g)
   g->eventNames = Archive_GetFile(g->graphicsArchive, 4);
   Story_LoadTextObjGraphics(1);
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(*((s32 *) 0x0828FD60) + 0x0828FD20, 9, 0, 0);
-  q = g->unk_E60;
+  q = g->graphicBuffer;
   TopicMenu_LoadBackground(3, 0x20, 0x1F, 0, q);
   n = 0x20;
   n += Bg_LoadGraphic(Archive_GetFile(g->graphicsArchive, 1), q, 0, 12, 1, 2, n, 0x600B800, 0);
@@ -276,7 +276,7 @@ void EventReplay_StateInit(struct EventReplayMenu *g)
   EventReplay_BuildLists(g);
   ScrollArrow_LoadGraphics(0xC4, 11);
   g->arrowTimer = 0;
-  g->unk_19 = 0;
+  g->clearedWithArrowTimer = 0;
   Palette_SetColor(0, 0x3FBE);
   EventReplay_InitBgControl();
   Window_SetRect(0, 0, 0xA0, 0, 0xF0);
@@ -628,7 +628,7 @@ void EventReplay_Init(s32 arg0)
   EventReplay_InitBgControl();
   IoRegs_Set(0x04000000, 0x60U);
   ((struct EventReplayWork *) gSharedWork)->state = 1;
-  ((struct EventReplayWork *) gSharedWork)->unk_16 = ((u32) (0 - arg0 | arg0)) >> 0x1F;
+  ((struct EventReplayWork *) gSharedWork)->returnToEvents = ((u32) (0 - arg0 | arg0)) >> 0x1F;
 }
 
 extern void (*const gEventReplayStateTable_021240[])(u8 *arg0) __asm__("gEventReplayStateTable");
@@ -651,9 +651,9 @@ void EventReplay_Update(void)
       n = g->chapterIds[g->chapterCursor];
       t = g->eventCodes[g->chapterEvents[n][g->eventCursor]];
       ((struct WorldMapExitCode *) s)->kind = 0x52;
-      ((struct WorldMapExitCode *) s)->unk_01 = (t >> 24) + 0x30;
-      ((struct WorldMapExitCode *) s)->unk_02 = (t >> 16) + 0x30;
-      ((struct WorldMapExitCode *) s)->unk_03 = t + 0x30;
+      ((struct WorldMapExitCode *) s)->worldDigit = (t >> 24) + 0x30;
+      ((struct WorldMapExitCode *) s)->indexDigit = (t >> 16) + 0x30;
+      ((struct WorldMapExitCode *) s)->partDigit = t + 0x30;
       Game_RunMapCommand(s);
     }
     else

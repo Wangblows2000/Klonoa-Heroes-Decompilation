@@ -14,9 +14,9 @@ void Entity3F_BestiaryInit(struct BestiaryPreviewWork *arg0)
   arg0->offset1X = 0;
   arg0->offset1Y = 0;
   arg0->offset1Z = 0;
-  arg0->unk_80 = 0;
-  arg0->unk_84 = 0x1E;
-  arg0->unk_88 = 1;
+  arg0->stepOrTimer = 0;
+  arg0->timerOrAngle = 0x1E;
+  arg0->motionParam = 1;
 }
 
 void Entity3F_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
@@ -25,62 +25,62 @@ void Entity3F_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
   pos.x = arg1->x + arg0->offset0X;
   ((struct Entity *) &pos)->posX = arg1->y + arg0->offset0Y;
   ((struct Entity *) &pos)->posY = arg1->z + arg0->offset0Z;
-  switch (arg0->unk_80)
+  switch (arg0->stepOrTimer)
   {
     case 0:
-      arg0->unk_84 -= 1;
-      if (arg0->unk_84 <= 0)
+      arg0->timerOrAngle -= 1;
+      if (arg0->timerOrAngle <= 0)
     {
       Sprite_SetAnim(arg0->sprite0, 1, 2);
       Sprite_SetAnim(arg0->sprite1, 1, 1);
-      arg0->unk_80 += 1;
+      arg0->stepOrTimer += 1;
     }
       break;
 
     case 1:
       if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
-      arg0->unk_80 += 1;
-      arg0->unk_84 = 6;
-      arg0->unk_88 = 0;
+      arg0->stepOrTimer += 1;
+      arg0->timerOrAngle = 6;
+      arg0->motionParam = 0;
       Sprite_SetAnim(arg0->sprite0, 0, 5);
     }
       if (arg0->sprite0->frame > 0)
     {
       Sprite_ReloadPalettes(arg0->sprite1, arg0->sprite1->fileIndex);
-      Sprite_Draw(arg0->sprite1, &pos, arg0->unk_88);
+      Sprite_Draw(arg0->sprite1, &pos, arg0->motionParam);
     }
       break;
 
     case 2:
       if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
-      arg0->unk_84 -= 1;
-      if (arg0->unk_84 <= 0)
+      arg0->timerOrAngle -= 1;
+      if (arg0->timerOrAngle <= 0)
       {
-        arg0->unk_80 += 1;
-        arg0->unk_84 = 30;
+        arg0->stepOrTimer += 1;
+        arg0->timerOrAngle = 30;
         Sprite_SetAnim(arg0->sprite0, 1, 4);
       }
     }
       break;
 
     case 3:
-      arg0->unk_84 -= 1;
-      if (arg0->unk_84 <= 0)
+      arg0->timerOrAngle -= 1;
+      if (arg0->timerOrAngle <= 0)
     {
-      arg0->unk_80 += 1;
-      arg0->unk_84 = 30;
+      arg0->stepOrTimer += 1;
+      arg0->timerOrAngle = 30;
     }
       break;
 
     case 4:
-      arg0->unk_88 = 0;
+      arg0->motionParam = 0;
       Sprite_SetAnim(arg0->sprite0, 0, 4);
-      arg0->unk_84 -= 1;
-      if (arg0->unk_84 <= 0)
+      arg0->timerOrAngle -= 1;
+      if (arg0->timerOrAngle <= 0)
     {
-      arg0->unk_80 += 1;
+      arg0->stepOrTimer += 1;
       Sprite_SetAnim(arg0->sprite0, 0, 3);
       Sprite_SetAnim(arg0->sprite1, 0, 0);
     }
@@ -90,31 +90,31 @@ void Entity3F_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
       if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
       Sprite_SetAnim(arg0->sprite0, 0, 0);
-      arg0->unk_80 += 1;
-      arg0->unk_84 = 120;
+      arg0->stepOrTimer += 1;
+      arg0->timerOrAngle = 120;
     }
       if (arg0->sprite0->frame > 3)
     {
       Sprite_ReloadPalettes(arg0->sprite1, arg0->sprite1->fileIndex);
-      Sprite_Draw(arg0->sprite1, &pos, arg0->unk_88);
+      Sprite_Draw(arg0->sprite1, &pos, arg0->motionParam);
     }
       break;
 
     case 6:
-      arg0->unk_84 -= 1;
-      if (arg0->unk_84 <= 0)
+      arg0->timerOrAngle -= 1;
+      if (arg0->timerOrAngle <= 0)
     {
       Sprite_SetAnim(arg0->sprite0, 1, 4);
-      arg0->unk_80 = 0;
-      arg0->unk_84 = 120;
-      arg0->unk_88 = 1;
+      arg0->stepOrTimer = 0;
+      arg0->timerOrAngle = 120;
+      arg0->motionParam = 1;
     }
       break;
 
   }
 
   Sprite_ReloadPalettes(arg0->sprite0, arg0->sprite0->fileIndex);
-  Sprite_Draw(arg0->sprite0, &pos, arg0->unk_88);
+  Sprite_Draw(arg0->sprite0, &pos, arg0->motionParam);
 }
 
 void Entity3E_DrawScaledX(struct Entity *arg0)
@@ -186,8 +186,8 @@ struct Entity *Entity3E_SpawnVariant(struct Entity *arg0, s32 arg1)
   q->scaleX = 0x100;
   Entity6F_SpawnOffscreenArrow(p, 0x30, 0x20, 0x20, 0x20);
   t = EnemyStats_GetEntry(0, p->type);
-  p->stats->maxHp = t->unk_16;
-  p->stats->unk_00 = t->unk_16;
+  p->stats->maxHp = t->typeParam1;
+  p->stats->hp = t->typeParam1;
   if (IsWorld10() != 0)
     Entity_ScaleStatsPercent(p, 0x78);
   EnemyGauge_CreateForEntity(p, 0);

@@ -141,7 +141,7 @@ void Entity2A_State3(struct Entity *self, struct Entity2AData *data)
   struct Sprite *v0;
   Vec3_FromDirection(self->direction, &self->velX, 1, 3);
   Vec3_ScaleXZByTimeScale(&self->velX);
-  data->unk_00 = (Random_Next() & 0x3F) + 0x3C;
+  data->timer = (Random_Next() & 0x3F) + 0x3C;
   self->state = 4;
   v0 = self->sprite;
   Sprite_SetAnim(v0, self->direction, 2);
@@ -189,7 +189,7 @@ void Entity2A_State5(struct Entity *self, struct Entity2AData *data)
   self->velY = 0;
   self->velX = 0;
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
-  data->unk_00 = 0x78;
+  data->timer = 0x78;
   self->state = 6;
 }
 
@@ -214,15 +214,15 @@ void Entity2A_State7(struct Entity *self, struct Entity2AData *data)
   self->velY = 0;
   self->velX = 0;
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 4);
-  data->unk_00 = 0x12C;
+  data->timer = 0x12C;
   self->state = 8;
 }
 
 void Entity2A_State8(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0 && Sprite_IsAnimDone(self->sprite) != 0)
   {
     self->state = 1;
@@ -240,7 +240,7 @@ void Entity2A_State9(struct Entity *self, struct Entity2AData *data)
   self->velY = 0;
   self->velX = 0;
   data->direction = Entity_GetDirection8ToPlayer(self);
-  data->unk_00 = 0x14;
+  data->timer = 0x14;
   self->state = 2;
   self->substate = 0xA;
 }
@@ -248,7 +248,7 @@ void Entity2A_State9(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State10(struct Entity *self, struct Entity2AData *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 8);
-  data->unk_00 = ScaleDurationByTimeScale(0x1E);
+  data->timer = ScaleDurationByTimeScale(0x1E);
   self->state = 0xB;
   data->flags = 0x200 | data->flags;
 }
@@ -256,13 +256,13 @@ void Entity2A_State10(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State11(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     Vec3_FromDirection((s8) ((u8) self->direction), &self->velX, 5, 2);
     Vec3_ScaleXZByTimeScale(&self->velX);
-    data->unk_00 = ScaleDurationByTimeScale(Entity_GetRange1(self) * 2 / 5);
+    data->timer = ScaleDurationByTimeScale(Entity_GetRange1(self) * 2 / 5);
     self->state = 0xC;
     Entity_PlaySoundIfOnScreen(self, 0xAE);
   }
@@ -272,8 +272,8 @@ void Entity2A_State12(struct Entity *self, struct Entity2AData *data)
 {
   s32 var_r0;
   s32 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     var_r0 = 0xE;
@@ -291,7 +291,7 @@ void Entity2A_State12(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State13(struct Entity *self, struct Entity2AData *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 5);
-  data->unk_00 = 4;
+  data->timer = 4;
   self->state = 0xE;
 }
 
@@ -327,7 +327,7 @@ void Entity2A_State15(struct Entity *self, struct Entity2AData *data)
   self->accelZ = 0;
   self->accelY = 0;
   self->accelX = 0;
-  data->unk_00 = 4;
+  data->timer = 4;
   data->flags = 0x400 | data->flags;
   data->slideTimer = ScaleDurationByTimeScale(0xB4);
   Sprite_SetAnim(self->sprite, self->direction, 3);
@@ -368,7 +368,7 @@ void Entity2A_State16(struct Entity *self, struct Entity2AInfo2 *data)
 void Entity2A_State17(struct Entity *self, struct Entity2AData *data)
 {
   s8 temp_r4;
-  if (0 >= (data->unk_00 -= 1) << 0x10 || ((temp_r4 = self->direction, temp_r4 != Entity_GetDirection8ToPlayer(self))))
+  if (0 >= (data->timer -= 1) << 0x10 || ((temp_r4 = self->direction, temp_r4 != Entity_GetDirection8ToPlayer(self))))
   {
     self->state = self->substate;
   }

@@ -29,7 +29,7 @@ s32 Sprite_GetLastFrame(struct Sprite *arg0)
 
 void Sprite_Animate(struct Sprite *p, s32 b)
 {
-  if (gInput.unk_00[0] != 0 && gInput.unk_00[2] == 0)
+  if (gInput.pauseFlags[0] != 0 && gInput.pauseFlags[2] == 0)
     return;
   *((s16 *) &gSpriteAffineAttr0) = 0;
   *((s16 *) &gSpriteAffineAttr1) = 0;
@@ -258,10 +258,10 @@ s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
     }
   }
 
@@ -298,10 +298,10 @@ s32 Sprite_DrawAtPacked(struct Sprite *p, s32 pos, s32 c)
     t = (u16) r;
     if (((s16) r) >= 0)
     {
-      *((u16 *) (&at.unk_02)) = x + *((s8 *) (&((struct FileData *) o)->unk_00));
-      at.unk_00 = y + M2C_FIELD((struct FileData *) o, s8 *, 1);
+      *((u16 *) (&at.xBits)) = x + *((s8 *) (&((struct FileData *) o)->unk_00));
+      at.yBits = y + M2C_FIELD((struct FileData *) o, s8 *, 1);
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + y + p->priorityOffset);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + y + p->priorityOffset);
     }
   }
 
@@ -333,12 +333,12 @@ s32 Sprite_DrawScreenBlend(struct Sprite *p, s32 sx, s32 sz, s32 c)
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02;
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits;
         u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
@@ -608,12 +608,12 @@ s32 Sprite_DrawBlend(struct Sprite *p, struct Vec3 *v, s32 c)
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02;
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits;
         u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
@@ -797,7 +797,7 @@ s32 EnemyList_GetSpecialIndex(u8 *arg0)
   p = ((u8 *) h) + h->recordsOffset;
   for (i = 0; i < h->recordCount; i++, p += 32)
   {
-    if (((struct EnemyPlacement *) p)->unk_18 == 1 || ((struct EnemyPlacement *) p)->unk_18 == 2)
+    if (((struct EnemyPlacement *) p)->keyDrop == 1 || ((struct EnemyPlacement *) p)->keyDrop == 2)
     {
       if (p == arg0)
       {
@@ -813,13 +813,13 @@ s32 EnemyList_GetSpecialIndex(u8 *arg0)
 void Pango_SwitchTo(struct Entity *arg0)
 {
   struct Stats *temp_r4;
-  Player_SwapToCharacterRecord(arg0, arg0->unk_2C, 2);
+  Player_SwapToCharacterRecord(arg0, arg0->playerIndexOrRewardSlot, 2);
   arg0->type = 3U;
   arg0->callback = Player_Draw;
   arg0->state = 2;
   arg0->substate = 0;
   temp_r4 = arg0->stats;
-  arg0->unk_2C = M2C_FIELD(temp_r4, u8 *, 0x25);
+  arg0->playerIndexOrRewardSlot = M2C_FIELD(temp_r4, u8 *, 0x25);
   Player_CancelCharge(arg0);
   M2C_FIELD(temp_r4, s8 *, 0x26) = 0;
   Entity_SetHitboxSize(arg0, 0xC, 0x10);
@@ -852,7 +852,7 @@ struct Entity *Pango_Spawn(s32 x, s32 y, s32 z, s32 d, s32 e)
   p->posX = x << 8;
   p->posY = y << 8;
   p->posZ = z << 8;
-  p->unk_2E = 0;
+  p->tileKindOrInnDigit = 0;
   p->direction = e;
   p->stats = StatsPool_Alloc();
   p->sprite = Sprite_Alloc();
@@ -863,7 +863,7 @@ struct Entity *Pango_Spawn(s32 x, s32 y, s32 z, s32 d, s32 e)
   r[1] = st;
   r[2] = 0x85000012;
   r[2];
-  p->unk_2C = d;
+  p->playerIndexOrRewardSlot = d;
   M2C_FIELD(st, u8 *, 0x25) = d;
   M2C_FIELD(st, s8 *, 0x27) = 2;
   M2C_FIELD(st, s8 *, 0x26) = 0;
@@ -974,7 +974,7 @@ s32 Pango_HandleMoveInput(struct Entity *arg0)
   u16 temp_r1;
   u16 temp_r4;
   v0 = &gGameState;
-  temp_r1 = ((struct PlayerSlotView *) (arg0->unk_2C * 8 + ((u8 *) v0)))->keysHeld & 0xF0;
+  temp_r1 = ((struct PlayerSlotView *) (arg0->playerIndexOrRewardSlot * 8 + ((u8 *) v0)))->keysHeld & 0xF0;
   if (temp_r1 != 0)
   {
     temp_r4 = DPad_ToDir8(temp_r1);
@@ -1107,13 +1107,13 @@ extern void (*const gPangoAttackStartFuncs_0366C4[])(void *arg0, u16 arg1) __asm
 
 void Pango_AttackStart(struct Entity *arg0, u16 arg1)
 {
-  struct AttackRecord *p = arg0->stats->unk_04;
+  struct AttackRecord *p = arg0->stats->attackData;
   gPangoAttackStartFuncs_0366C4[p->type](arg0, arg1);
 }
 
 void Pango_AttackInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   arg0->substate += 1;
   Player_StopUnlessInertia(arg0);
   Pango_AttackStart(arg0, Pango_HandleMoveInput16(arg0));
@@ -1121,7 +1121,7 @@ void Pango_AttackInit(struct Entity *arg0)
 
 void Pango_NormalBombInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_StopUnlessInertia(arg0);
   Pango_AttackStart(arg0, Pango_HandleMoveInput16(arg0));
   arg0->substate += 1;
@@ -1166,7 +1166,7 @@ void Pango_NormalBombUpdate(struct Entity *p)
 
 void Pango_ManyBombInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_StopUnlessInertia(arg0);
   Pango_AttackStart(arg0, Pango_HandleMoveInput16(arg0));
   arg0->substate += 1;
@@ -1211,7 +1211,7 @@ void Pango_ManyBombUpdate(struct Entity *p)
 
 void Pango_PineappleInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_StopUnlessInertia(arg0);
   Pango_AttackStart(arg0, Pango_HandleMoveInput16(arg0));
   arg0->substate += 1;
@@ -1256,7 +1256,7 @@ void Pango_PineappleUpdate(struct Entity *p)
 
 void Pango_BigBombInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_StopUnlessInertia(arg0);
   Pango_AttackStart(arg0, Pango_HandleMoveInput16(arg0));
   arg0->substate += 1;
@@ -1297,21 +1297,21 @@ void Pango_PunchInit(struct Entity *arg0)
 {
   arg0->substate += 1;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   m4aSongNumStart(0x22C);
 }
 
 void Pango_PunchUpdate(struct Entity *arg0)
 {
   arg0->stats->comboTimer++;
-  if (ENTITY_DATA(arg0, PlayerData)->unk_00 == 0 && ((s32 (*)(u8 *)) Sprite_GetFrame)(arg0->sprite) == 2)
+  if (ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection == 0 && ((s32 (*)(u8 *)) Sprite_GetFrame)(arg0->sprite) == 2)
   {
-    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 1;
+    Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0);
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 1;
   }
   if (Pango_CheckAttackInput(arg0))
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_0C = 1;
+    ENTITY_DATA(arg0, PlayerData)->savedAttackQueuedOrVelocity = 1;
   }
   if (Sprite_IsAnimDone(arg0->sprite))
   {
@@ -1330,13 +1330,13 @@ void Pango_Attack(struct Entity *arg0)
 void Pango_EnterKnockback(struct Entity *p)
 {
   V3_036AC4 v;
-  *((s32 *) (&p->stats->unk_2C)) &= ~0x20;
-  if (p->state != 1 && !(p->flags & 0x80040000) && !(((s32) p->stats->unk_2C) & 0x110))
+  *((s32 *) (&p->stats->statusFlagsOrGaugeTimer)) &= ~0x20;
+  if (p->state != 1 && !(p->flags & 0x80040000) && !(((s32) p->stats->statusFlagsOrGaugeTimer) & 0x110))
   {
     if (((s32 (*)(void *)) Player_GetChargeTimer)(p) == 0)
       Sound_StopPlayers(32);
-    Dir8_ToScaledVector(*((u16 *) (&p->stats->unk_3C)), (struct Entity *) &v, p->stats->knockbackSpeed, p->stats->knockbackDivisor);
-    if (((s32) p->stats->unk_2C) & 0x1000)
+    Dir8_ToScaledVector(*((u16 *) (&p->stats->storedPosZOrKnockbackDir)), (struct Entity *) &v, p->stats->knockbackSpeed, p->stats->knockbackDivisor);
+    if (((s32) p->stats->statusFlagsOrGaugeTimer) & 0x1000)
     {
       p->velX = v.x / 2;
       p->velZ = ((struct Entity *) &v)->posY / 2;
@@ -1353,7 +1353,7 @@ void Pango_EnterKnockback(struct Entity *p)
 
 void Pango_KnockbackInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 8;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 8;
   Player_SetAnimByMoveMode(arg0, 2, 1);
   arg0->substate += 1;
 }
@@ -1362,8 +1362,8 @@ void Pango_KnockbackUpdate(struct Entity *arg0)
 {
   s32 sp0;
   s32 temp_r0;
-  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) - 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r0;
+  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) - 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r0;
   if (temp_r0 != 0)
   {
     if (MapCollision_TestEntityGetTile(arg0, &arg0->posX, arg0->direction + 4 & 7, &sp0) != 0)
@@ -1389,7 +1389,7 @@ void Pango_KnockbackEnd(struct Entity *arg0)
 {
   s32 temp_r0;
   struct Entity *temp_r5;
-  temp_r5 = arg0->stats->unk_20;
+  temp_r5 = arg0->stats->placementOrCharacterRecord;
   temp_r0 = Pango_CheckDeath(arg0);
   if (temp_r0 == 0)
   {
@@ -1428,8 +1428,8 @@ void Pango_DeathInit(struct Entity *arg0)
   struct Stats *temp_r2;
   Player_SetAnimByMoveMode(arg0, 0, 2);
   Portrait_ShowTimed(0, 6, -3);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x78;
-  if (((s32) arg0->stats->unk_2C) & 0x1000)
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x78;
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000)
   {
     var_r0 = arg0->velX;
     if (var_r0 < 0)
@@ -1446,7 +1446,7 @@ void Pango_DeathInit(struct Entity *arg0)
   }
   Player_CancelCharge(arg0);
   temp_r2 = arg0->stats;
-  temp_r2->unk_2C = ((s32) temp_r2->unk_2C) | 0x8000;
+  temp_r2->statusFlagsOrGaugeTimer = ((s32) temp_r2->statusFlagsOrGaugeTimer) | 0x8000;
   arg0->substate += 1;
   Sound_StopPlayers(0x20);
 }
@@ -1472,26 +1472,26 @@ void Pango_ExitStatus(struct Entity *arg0)
     arg0->substate = temp_r0;
   }
   temp_r0_2 = arg0->stats;
-  temp_r0_2->unk_2C = ((s32) temp_r0_2->unk_2C) & 0xFEFF5EEE;
+  temp_r0_2->statusFlagsOrGaugeTimer = ((s32) temp_r0_2->statusFlagsOrGaugeTimer) & 0xFEFF5EEE;
   Player_StopUnlessInertia(arg0);
 }
 
 void Pango_EnterStatus6(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
-  if (((s32) s->unk_2C) & 0x400000)
+  if (((s32) s->statusFlagsOrGaugeTimer) & 0x400000)
   {
-    *((s32 *) (&s->unk_2C)) &= ~0x800000;
+    *((s32 *) (&s->statusFlagsOrGaugeTimer)) &= ~0x800000;
   }
   else
   {
-    *((s32 *) (&s->unk_2C)) &= ~0x800000;
+    *((s32 *) (&s->statusFlagsOrGaugeTimer)) &= ~0x800000;
     if ((arg0->flags & 0x80000000) == 0)
     {
       arg0->state = 6;
       arg0->substate = 0;
-      *((s32 *) (&s->unk_2C)) |= 0x400000;
-      *((s32 *) (&s->unk_2C)) |= 0x10;
+      *((s32 *) (&s->statusFlagsOrGaugeTimer)) |= 0x400000;
+      *((s32 *) (&s->statusFlagsOrGaugeTimer)) |= 0x10;
       Sound_StopPlayers(32);
       Player_StopUnlessInertia(arg0);
     }
@@ -1501,7 +1501,7 @@ void Pango_EnterStatus6(struct Entity *arg0)
 void Pango_Status6Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_SetAnimByMoveMode(arg0, 0, 2);
 }
 
@@ -1511,17 +1511,17 @@ void Pango_Status6Update(struct Entity *arg0)
   struct AttackRecord *temp_r4;
   struct Stats *temp_r6;
   v0 = &gGameState;
-  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (8 * arg0->unk_2C + ((u8 *) v0)))->keysHeld);
+  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (8 * arg0->playerIndexOrRewardSlot + ((u8 *) v0)))->keysHeld);
   temp_r6 = arg0->stats;
   if (0 == Pango_CheckAttackInput(arg0))
   {
   }
   else
   {
-    temp_r4 = temp_r6->unk_04;
-    temp_r6->unk_04 = gPangoPunchAttackData;
-    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
-    temp_r6->unk_04 = temp_r4;
+    temp_r4 = temp_r6->attackData;
+    temp_r6->attackData = gPangoPunchAttackData;
+    Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0);
+    temp_r6->attackData = temp_r4;
   }
 }
 
@@ -1572,7 +1572,7 @@ void Pango_EnterStatus8(struct Entity *arg0)
 void Pango_Status8Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
 }
 
 void Pango_Status8Update(void)
@@ -1596,7 +1596,7 @@ void Pango_EnterStatus9(struct Entity *arg0)
 void Pango_Status9Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
 }
 
 void Pango_Status9End(struct Entity *arg0)
@@ -1616,17 +1616,17 @@ void Pango_Status9(struct Entity *arg0)
 void Pango_EnterStatus10(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
-  if (((s32) s->unk_2C) & 0x100000)
+  if (((s32) s->statusFlagsOrGaugeTimer) & 0x100000)
   {
-    *((s32 *) (&s->unk_2C)) &= ~0x200000;
+    *((s32 *) (&s->statusFlagsOrGaugeTimer)) &= ~0x200000;
   }
   else
   {
-    *((s32 *) (&s->unk_2C)) &= ~0x200000;
+    *((s32 *) (&s->statusFlagsOrGaugeTimer)) &= ~0x200000;
     if (arg0->flags >= 0)
     {
-      *((s32 *) (&s->unk_2C)) |= 0x100000;
-      *((s32 *) (&s->unk_2C)) |= 0x10;
+      *((s32 *) (&s->statusFlagsOrGaugeTimer)) |= 0x100000;
+      *((s32 *) (&s->statusFlagsOrGaugeTimer)) |= 0x10;
       Player_StopUnlessInertia(arg0);
     }
   }
@@ -1676,12 +1676,12 @@ void Pango_Special1Init(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x1E;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x1E;
   temp_r2 = arg0->stats;
-  temp_r1 = temp_r2->unk_2C;
+  temp_r1 = temp_r2->statusFlagsOrGaugeTimer;
   if (!(0x1000 & temp_r1))
   {
-    temp_r2->unk_2C = temp_r1 | 0x01000000;
+    temp_r2->statusFlagsOrGaugeTimer = temp_r1 | 0x01000000;
   }
   arg0->substate += 1;
 }
@@ -1689,15 +1689,15 @@ void Pango_Special1Init(struct Entity *arg0)
 void Pango_Special1Jump(struct Entity *arg0)
 {
   s32 temp_r5;
-  temp_r5 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) - 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r5;
+  temp_r5 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) - 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r5;
   if (temp_r5 == 0)
   {
     Player_SetAnimByMoveMode(arg0, 8, 1);
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = temp_r5;
-    ENTITY_DATA(arg0, PlayerData)->unk_08 = temp_r5;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = temp_r5;
+    ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = temp_r5;
     arg0->substate += 1;
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 3;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 3;
     arg0->velY = 0x140;
     arg0->accelY = -8;
     TimeFreeze_BeginForSpecial();
@@ -1716,8 +1716,8 @@ void Pango_Special1Apex(struct Entity *arg0)
     arg0->substate += 1;
     Character_PlayVoice(gGameState.activeCharacter, 5);
     SpeechText_ShowForDuration(0x29, 0x96);
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x40;
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x40;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = 0;
     ScreenShake_Spawn(0xF0);
   }
 }
@@ -1725,16 +1725,16 @@ void Pango_Special1Apex(struct Entity *arg0)
 void Pango_Special1Hover(struct Entity *arg0)
 {
   s32 v;
-  if (((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) % 11 == 0)
+  if (((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) % 11 == 0)
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = ENTITY_DATA(arg0, PlayerData)->unk_04 + 1 & 1;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter + 1 & 1;
   }
-  v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
+  v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection)))--;
   if (v == 0)
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 0xD8;
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = v;
-    ENTITY_DATA(arg0, PlayerData)->unk_08 = v;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0xD8;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = v;
+    ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = v;
     arg0->substate++;
   }
 }
@@ -1742,32 +1742,32 @@ void Pango_Special1Hover(struct Entity *arg0)
 void Pango_Special1ThrowBombs(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
-  struct AttackRecord *old = s->unk_04;
+  struct AttackRecord *old = s->attackData;
   s32 z;
-  s->unk_04 = gUnk_08251550;
+  s->attackData = gUnk_08251550;
   z = 0;
-  if ((((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) & 15) == 0)
+  if ((((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) & 15) == 0)
   {
     Player_SetAnimByMoveMode(arg0, 7, 0);
-    PangoBomb_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D);
+    PangoBomb_Spawn(arg0, &arg0->posX, arg0->direction, arg0->attackKindOrParam);
     m4aSongNumStart(76);
   }
-  s->unk_04 = old;
-  if (++ENTITY_DATA(arg0, PlayerData)->unk_08 > 63)
+  s->attackData = old;
+  if (++ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag > 63)
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = z;
-    ENTITY_DATA(arg0, PlayerData)->unk_08 = z;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = z;
+    ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = z;
   }
-  if (--(*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00))) == 0)
+  if (--(*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection))) == 0)
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 10;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 10;
     arg0->substate++;
   }
 }
 
 void Pango_Special1StartFall(struct Entity *arg0)
 {
-  s32 v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
+  s32 v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection)))--;
   if (v == 0)
   {
     arg0->velY = v;
@@ -1828,20 +1828,20 @@ void Pango_Special2Init(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x3C;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x3C;
   arg0->substate += 1;
 }
 
 void Pango_Special2Start(struct Entity *arg0)
 {
-  s32 v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
+  s32 v = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection)))--;
   if (v == 0)
   {
     Player_SetAnimByMoveMode(arg0, 4, 1);
     SpeechText_ShowForDuration(42, 150);
     Character_PlayVoice(gGameState.activeCharacter, 6);
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = v;
-    ENTITY_DATA(arg0, PlayerData)->unk_08 = 40;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = v;
+    ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 40;
     m4aSongNumStart(77);
     arg0->substate++;
   }
@@ -1857,9 +1857,9 @@ void Pango_Special2Update(struct Entity *p)
   st = ((Ent_03727C *) p)->st;
   old = ((St_03727C *) st)->f4;
   ((St_03727C *) st)->f4 = gPangoSpecial2AttackData;
-  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->unk_04);
-  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->unk_04);
-  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->unk_04);
+  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->targetIndexOrCounter);
+  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->targetIndexOrCounter);
+  Battle_AttackNext(p, ((Ent_03727C *) p)->f2D, 0x800000, &ENTITY_DATA(p, PlayerData)->targetIndexOrCounter);
   if (((Ent_03727C *) p)->f4C == 0)
   {
     if (((Ent_03727C *) p)->f44 % 12 == 0)
@@ -1899,8 +1899,8 @@ void Pango_Special2Update(struct Entity *p)
 void Pango_Special2Recover(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) + 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r0;
+  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) + 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r0;
   if (temp_r0 == 0x1E)
   {
     arg0->substate += 1;

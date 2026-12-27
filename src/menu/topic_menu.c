@@ -105,7 +105,7 @@ void TopicMenu_BuildCursorFrame(struct TopicMenuWork *arg0)
   struct FileData *s;
   struct CursorFrameGraphic *d;
   volatile u32 *r;
-  s32 c = arg0->unk_11;
+  s32 c = arg0->totalTopicCount;
   m = 0;
   for (i = 0; i < c; i++)
   {
@@ -743,9 +743,9 @@ void TopicMenu_Update(void)
     Game_EndCutscene();
     return;
   }
-  ((struct TopicMenuWork *) gSharedWork)->unk_1C -= 1;
-  ((struct TopicMenuWork *) gSharedWork)->unk_1E += 1;
-  Bg_SetPosition(3, ((s16) ((struct TopicMenuWork *) gSharedWork)->unk_1C) / 2, ((s16) ((struct TopicMenuWork *) gSharedWork)->unk_1E) / 2);
+  ((struct TopicMenuWork *) gSharedWork)->bgScrollX -= 1;
+  ((struct TopicMenuWork *) gSharedWork)->bgScrollY += 1;
+  Bg_SetPosition(3, ((s16) ((struct TopicMenuWork *) gSharedWork)->bgScrollX) / 2, ((s16) ((struct TopicMenuWork *) gSharedWork)->bgScrollY) / 2);
 }
 
 void BossKill_ClearPending(void)
@@ -858,8 +858,8 @@ void Entity_InitStats(struct Entity *self, struct Entity *arg1, s32 arg2)
   struct Stats *temp_r6;
   temp_r6 = self->stats;
   EnemyStats_CopyToEntity(self, arg2);
-  temp_r6->unk_20 = arg1;
-  temp_r6->unk_04 = EntityType_GetAttackIndex((u8) arg2) * 0x24 + gEntityAttackTable;
+  temp_r6->placementOrCharacterRecord = arg1;
+  temp_r6->attackData = EntityType_GetAttackIndex((u8) arg2) * 0x24 + gEntityAttackTable;
 }
 
 s32 ScalePercentClamped(s32 arg0, s32 arg1)
@@ -877,31 +877,31 @@ void Entity_ScaleStatsPercent(struct Entity *self, s32 arg1)
 {
   struct Stats *temp_r4;
   temp_r4 = self->stats;
-  temp_r4->unk_00 = ScalePercentClamped(temp_r4->unk_00, arg1);
+  temp_r4->hp = ScalePercentClamped(temp_r4->hp, arg1);
   temp_r4->maxHp = ScalePercentClamped(temp_r4->maxHp, arg1);
-  temp_r4->unk_14 = ScalePercentClamped((s16) temp_r4->unk_14, arg1);
+  temp_r4->attackPower = ScalePercentClamped((s16) temp_r4->attackPower, arg1);
   temp_r4->specialPower = ScalePercentClamped((s16) temp_r4->specialPower, arg1);
-  temp_r4->unk_18 = ScalePercentClamped(temp_r4->unk_18, arg1);
-  *((s16 *) (&temp_r4->unk_1A)) = ScalePercentClamped(*((s16 *) (&temp_r4->unk_1A)), arg1);
+  temp_r4->defense = ScalePercentClamped(temp_r4->defense, arg1);
+  *((s16 *) (&temp_r4->agility)) = ScalePercentClamped(*((s16 *) (&temp_r4->agility)), arg1);
 }
 
 void Entity_SetAttackRecord(struct Entity *self, s32 arg1)
 {
-  self->stats->unk_04 = arg1 * 0x24 + gEntityAttackTable;
+  self->stats->attackData = arg1 * 0x24 + gEntityAttackTable;
 }
 
 void Entity_ResetAttackRecord(struct Entity *self)
 {
   struct Stats *temp_r4;
   temp_r4 = self->stats;
-  temp_r4->unk_04 = EntityType_GetAttackIndex(self->type) * 0x24 + gEntityAttackTable;
+  temp_r4->attackData = EntityType_GetAttackIndex(self->type) * 0x24 + gEntityAttackTable;
 }
 
 void Entity_AddAttack(struct Entity *arg0, s32 arg1)
 {
   struct Stats *temp_r2;
   temp_r2 = arg0->stats;
-  temp_r2->unk_14 = temp_r2->unk_14 + arg1;
+  temp_r2->attackPower = temp_r2->attackPower + arg1;
   temp_r2->specialPower = temp_r2->specialPower + arg1;
 }
 
@@ -910,9 +910,9 @@ void Entity_ReloadStatsKeepHp(struct Entity *arg0)
   struct Stats *temp_r4;
   s32 temp_r5;
   temp_r4 = arg0->stats;
-  temp_r5 = temp_r4->unk_00;
+  temp_r5 = temp_r4->hp;
   EnemyStats_CopyToEntity(arg0, arg0->type);
-  temp_r4->unk_00 = temp_r5;
+  temp_r4->hp = temp_r5;
 }
 
 struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg2)
@@ -920,12 +920,12 @@ struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg
   struct Vec3 v;
   s32 d;
   struct Entity *r = 0;
-  struct Entity *p = Entity_FindTargetablePlayerInRadius(self, self->unk_28);
+  struct Entity *p = Entity_FindTargetablePlayerInRadius(self, self->hitRadius);
   if (p)
   {
     s32 a = self->posY >> 8;
     s32 b = p->posY >> 8;
-    if (a + self->unk_2A < b || a > b + p->unk_2A)
+    if (a + self->hitHeight < b || a > b + p->hitHeight)
     {
       return 0;
     }
@@ -938,7 +938,7 @@ struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg
     {
       s32 o = self->direction;
       self->direction = d;
-      Battle_AttackNearest(self, self->unk_2D, 1, 0);
+      Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
       self->direction = o;
     }
     r = p;
@@ -950,7 +950,7 @@ s32 Entity_GetDirectionToHome(struct Entity *self)
 {
   struct Vec3 v;
   struct Vec3 w;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   v.x = *((s16 *) (&p->posX)) << 8;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
@@ -961,7 +961,7 @@ s32 Entity_GetDirectionToHome4(struct Entity *self)
 {
   struct Vec3 v;
   struct Vec3 w;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   v.x = *((s16 *) (&p->posX)) << 8;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
@@ -971,7 +971,7 @@ s32 Entity_GetDirectionToHome4(struct Entity *self)
 s32 Entity_GetAngleToHome(struct Entity *self)
 {
   struct Vec3 v;
-  struct Entity *p = self->stats->unk_20;
+  struct Entity *p = self->stats->placementOrCharacterRecord;
   v.x = *((s16 *) (&p->posX)) << 8;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
@@ -1131,7 +1131,7 @@ s32 Entity_IsPointOutsideHomeRange(struct Entity *self, struct Vec3 *arg1)
   s32 temp_r0;
   s32 temp_r2;
   struct Entity *temp_r3;
-  temp_r3 = self->stats->unk_20;
+  temp_r3 = self->stats->placementOrCharacterRecord;
   temp_r2 = (arg1->x >> 8) - *((s16 *) (&temp_r3->posX));
   temp_r0 = (arg1->z >> 8) - M2C_FIELD(temp_r3, s16 *, 6);
   if (temp_r2 * temp_r2 + temp_r0 * temp_r0 - temp_r3->posY * temp_r3->posY > 0)
@@ -1276,7 +1276,7 @@ struct Entity *Entity_CreateEnemyEx(s32 arg0, struct Entity *arg1, s32 arg2)
   }
   if (arg1 != 0)
   {
-    s->unk_00 = M2C_FIELD(arg1, u16 *, 0x1E);
+    s->hp = M2C_FIELD(arg1, u16 *, 0x1E);
   }
   Sprite_SetPaletteOffsets(e->sprite, (u8) EntityType_GetDirection(e->type), e->type);
   Sprite_InitEnemyMinPalettes(e->sprite, EntityType_GetAnimFile(e->type), arg2);
@@ -1348,7 +1348,7 @@ struct Entity *Entity_CreateEnemyFixedAnim(s32 arg0, struct Entity *arg1)
   }
   if (new_var2 = 0 != arg1)
   {
-    new_var3->unk_00 = M2C_FIELD(arg1, u16 *, 0x1E);
+    new_var3->hp = M2C_FIELD(arg1, u16 *, 0x1E);
   }
   new_var4 = EnemyAnimPack_GetFile(EntityType_GetAnimFile(arg0));
   Sprite_InitFile(new_var->sprite, new_var4);
@@ -1437,12 +1437,12 @@ void Entity_DrawWithHpBar(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (*((s16 *) (&p->unk_2C)) != 0)
+    if (*((s16 *) (&p->statusFlagsOrGaugeTimer)) != 0)
     {
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 30, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->hp, p->maxHp, x, y - 30, *((s8 *) (&p->vulnerableKindOrPushVelX)));
     }
   }
 }
@@ -1453,12 +1453,12 @@ void Entity_DrawWithHpBarHigh(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (*((s16 *) (&p->unk_2C)) != 0)
+    if (*((s16 *) (&p->statusFlagsOrGaugeTimer)) != 0)
     {
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 32, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->hp, p->maxHp, x, y - 32, *((s8 *) (&p->vulnerableKindOrPushVelX)));
     }
   }
 }
@@ -1476,7 +1476,7 @@ void Entity_DrawSprite2(struct Entity *arg0)
 struct Entity *Entity_FindPlayerInRange1(struct Entity *self)
 {
   struct Entity *temp_r0;
-  temp_r0 = Entity_FindTargetablePlayerInRadius(self, self->stats->unk_20->posZ);
+  temp_r0 = Entity_FindTargetablePlayerInRadius(self, self->stats->placementOrCharacterRecord->posZ);
   if (temp_r0 != 0 && Entity_IsPointOutsideHomeRange(self, &temp_r0->posX) == 0)
   {
     return temp_r0;
@@ -1487,7 +1487,7 @@ struct Entity *Entity_FindPlayerInRange1(struct Entity *self)
 struct Entity *Entity_FindPlayerInRange2(struct Entity *self)
 {
   struct Entity *temp_r0;
-  temp_r0 = Entity_FindTargetablePlayerInRadius(self, self->stats->unk_20->velX);
+  temp_r0 = Entity_FindTargetablePlayerInRadius(self, self->stats->placementOrCharacterRecord->velX);
   if (temp_r0 != 0 && Entity_IsPointOutsideHomeRange(self, &temp_r0->posX) == 0)
   {
     return temp_r0;
@@ -1520,10 +1520,10 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
   s8 temp_r0_4;
   struct Entity *temp_r0_5;
   struct Entity *temp_r1;
-  arg1->unk_04[4] = 0;
+  arg1->offscreenCheck[4] = 0;
   arg0->direction = 0;
   temp_r1 = arg1->targetEntity;
-  if (temp_r1->active != 3 || temp_r1->type != arg1->unk_04[5] || ENTITY_DATA(arg0, Entity6FData)->unk_0C != 0)
+  if (temp_r1->active != 3 || temp_r1->type != arg1->offscreenCheck[5] || ENTITY_DATA(arg0, Entity6FData)->removeRequested != 0)
   {
     Sprite_Free(arg0->sprite);
     Entity_Clear(arg0);
@@ -1531,11 +1531,11 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
   }
   temp_r5 = temp_r1->posX >> 8;
   temp_r6 = temp_r1->posZ - temp_r1->posY >> 8;
-  if (temp_r5 < gInput.scrollX - ((s8) arg1->unk_04[3]) || temp_r5 > gInput.scrollX + gGameState.viewWidth + ((s8) arg1->unk_04[2]) || temp_r6 < gInput.scrollY - ((s8) arg1->unk_04[1]) || temp_r6 > gInput.scrollY + gGameState.viewHeight + *((s8 *) (&arg1->unk_04)))
+  if (temp_r5 < gInput.scrollX - ((s8) arg1->offscreenCheck[3]) || temp_r5 > gInput.scrollX + gGameState.viewWidth + ((s8) arg1->offscreenCheck[2]) || temp_r6 < gInput.scrollY - ((s8) arg1->offscreenCheck[1]) || temp_r6 > gInput.scrollY + gGameState.viewHeight + *((s8 *) (&arg1->offscreenCheck)))
   {
-    arg1->unk_04[4] = 1;
+    arg1->offscreenCheck[4] = 1;
   }
-  if (((s8) arg1->unk_04[4]) != 0)
+  if (((s8) arg1->offscreenCheck[4]) != 0)
   {
     if (temp_r5 < ((s32) gInput.scrollX))
     {
@@ -1600,7 +1600,7 @@ void Entity6F_Draw(struct Entity *arg0)
   struct Entity6FData *temp_r5;
   temp_r5 = ENTITY_DATA(arg0, Entity6FData);
   Entity6F_UpdatePosition(arg0, temp_r5);
-  if (arg0->active != 0 && ((s8) temp_r5->unk_04[4]) != 0)
+  if (arg0->active != 0 && ((s8) temp_r5->offscreenCheck[4]) != 0)
   {
     Sprite_DrawBlend(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
   }
@@ -1616,13 +1616,13 @@ struct Entity *Entity6F_SpawnOffscreenArrow(struct Entity *self, u8 arg1, u8 arg
     p->callback = Entity6F_Draw;
     q = ENTITY_DATA(p, Entity6FData);
     ENTITY_DATA(p, Entity6FData)->targetEntity = self;
-    q->unk_04[0] = arg1;
-    q->unk_04[1] = arg2;
-    q->unk_04[2] = arg3;
-    q->unk_04[3] = arg4;
-    q->unk_04[4] = 0;
-    q->unk_04[5] = self->type;
-    q->unk_0C = 0;
+    q->offscreenCheck[0] = arg1;
+    q->offscreenCheck[1] = arg2;
+    q->offscreenCheck[2] = arg3;
+    q->offscreenCheck[3] = arg4;
+    q->offscreenCheck[4] = 0;
+    q->offscreenCheck[5] = self->type;
+    q->removeRequested = 0;
     r = p;
   }
   else

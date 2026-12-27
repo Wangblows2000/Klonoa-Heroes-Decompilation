@@ -7,12 +7,12 @@ void Pango_Update(struct Entity *arg0)
 {
   Player_ProcessStateRequests(arg0);
   Player_UpdateCharge(arg0, 11, 12);
-  if (!(((s32) arg0->stats->unk_2C) & 0x80))
+  if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x80))
     gPangoStateFuncs_0373F0[arg0->state](arg0);
   Player_CollectNearbyPickup(arg0);
   if (MapCollision_TestMove3Way(arg0, &arg0->posX, &arg0->velX) != 0)
   {
-    if (((s32) arg0->stats->unk_2C) & 0x1000)
+    if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000)
     {
       arg0->velX = -arg0->velX;
       arg0->velZ = -arg0->velZ;
@@ -29,7 +29,7 @@ void Pango_Update(struct Entity *arg0)
     }
   }
   Player_ApplyMovement(arg0);
-  if (!(((s32) arg0->stats->unk_2C) & 0x8000))
+  if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x8000))
     Map_RunTriggerAt(((struct GameState *) &gGameState_0373F0)->objectList, &arg0->posX);
   if (arg0->state != 5)
     Pango_CheckDeath(arg0);
@@ -771,7 +771,7 @@ struct Entity *Portrait_ShowTimed(s32 a, s32 b, s32 c)
   ENTITY_DATA(p, PortraitData)->timer = a;
   ENTITY_DATA(p, PortraitData)->portrait = b;
   ENTITY_DATA(p, PortraitData)->nextPortrait = c;
-  ENTITY_DATA(p, PortraitData)->unk_0C = b;
+  ENTITY_DATA(p, PortraitData)->portraitCopy = b;
   gGameState.currentPortrait = b;
   if (ENTITY_DATA(p, PortraitData)->nextPortrait >= 0)
     gGameState.defaultPortrait = ENTITY_DATA(p, PortraitData)->nextPortrait;

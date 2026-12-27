@@ -59,13 +59,13 @@ void Entity7D_Update(struct Entity *a)
     if (!(q->flags & 0x8000))
     {
       struct Stats *s = a->stats;
-      if (*((s16 *) (&s->unk_2C)))
+      if (*((s16 *) (&s->statusFlagsOrGaugeTimer)))
       {
-        (*((s16 *) (&s->unk_2C)))--;
+        (*((s16 *) (&s->statusFlagsOrGaugeTimer)))--;
       }
-      if (s->unk_00 <= 0)
+      if (s->hp <= 0)
       {
-        *((s16 *) (&s->unk_2C)) = 0;
+        *((s16 *) (&s->statusFlagsOrGaugeTimer)) = 0;
         q->flags |= 0x8000;
         a->state = 7;
       }

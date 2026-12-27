@@ -52,7 +52,7 @@ void Entity54_Update(struct Entity *arg0)
   }
   else
   {
-    if (arg0->stats->unk_00 <= 0)
+    if (arg0->stats->hp <= 0)
     {
       StatsPool_Free(arg0->stats);
       Sprite_Free(arg0->sprite);

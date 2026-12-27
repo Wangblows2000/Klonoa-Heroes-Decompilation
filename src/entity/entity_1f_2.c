@@ -278,7 +278,7 @@ void Entity1F_Update(struct Entity *e)
     p->flags |= 1;
   }
   Vec3_DecayByTimeScale(&e->accelX, 0x20);
-  if ((p->flags & 0x30) == 0x10 && --p->unk_08 <= 0)
+  if ((p->flags & 0x30) == 0x10 && --p->fuseTimer <= 0)
   {
     p->flags |= 0x20;
     e->state = 5;
@@ -292,11 +292,11 @@ void Entity1F_Update(struct Entity *e)
   if ((p->flags & 0x8000) == 0)
   {
     st = e->stats;
-    if (*((s16 *) (&st->unk_2C)))
-      (*((s16 *) (&st->unk_2C)))--;
-    if (st->unk_00 <= 0)
+    if (*((s16 *) (&st->statusFlagsOrGaugeTimer)))
+      (*((s16 *) (&st->statusFlagsOrGaugeTimer)))--;
+    if (st->hp <= 0)
     {
-      *((s16 *) (&st->unk_2C)) = 0;
+      *((s16 *) (&st->statusFlagsOrGaugeTimer)) = 0;
       p->flags &= 0x8000;
       e->state = 7;
     }

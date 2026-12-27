@@ -391,11 +391,11 @@ struct Entity {
     /* 0x1C */ s32 accelX;
     /* 0x20 */ s32 accelY;
     /* 0x24 */ s32 accelZ;
-    /* 0x28 */ s16 unk_28;
-    /* 0x2A */ s16 unk_2A;
-    /* 0x2C */ s8 unk_2C;
-    /* 0x2D */ s8 unk_2D;
-    /* 0x2E */ s8 unk_2E;
+    /* 0x28 */ s16 hitRadius;
+    /* 0x2A */ s16 hitHeight;
+    /* 0x2C */ s8 playerIndexOrRewardSlot;
+    /* 0x2D */ s8 attackKindOrParam;
+    /* 0x2E */ s8 tileKindOrInnDigit;
     /* 0x2F */ s8 direction;
     /* 0x30 */ s32 flags;
     /* 0x34 */ struct Sprite *sprite;
@@ -427,36 +427,36 @@ struct Sprite {
 };
 
 struct Stats {
-    /* 0x00 */ s16 unk_00;
+    /* 0x00 */ s16 hp;
     /* 0x02 */ s16 maxHp;
-    /* 0x04 */ struct AttackRecord *unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ u16 unk_14;
+    /* 0x04 */ struct AttackRecord *attackData;
+    /* 0x08 */ s32 trackPosOrAttackArg;
+    /* 0x0C */ s32 trackNumber;
+    /* 0x10 */ s16 selectHoldTimer;
+    /* 0x12 */ s16 controlsLocked;
+    /* 0x14 */ u16 attackPower;
     /* 0x16 */ u16 specialPower;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s8 unk_1A;
-    /* 0x1B */ s8 unk_1B;
+    /* 0x18 */ s16 defense;
+    /* 0x1A */ s8 agility;
+    /* 0x1B */ s8 agilityHighOrTitleScroll;
     /* 0x1C */ u8 pad_1C[0x4];
-    /* 0x20 */ struct Entity *unk_20;
-    /* 0x24 */ struct Entity *unk_24;
+    /* 0x20 */ struct Entity *placementOrCharacterRecord;
+    /* 0x24 */ struct Entity *cursorOrAttachedEntity;
     /* 0x28 */ s16 chargeTimer;
     /* 0x2A */ s16 comboTimer;
-    /* 0x2C */ struct Sprite *unk_2C;
-    /* 0x30 */ struct Sprite *unk_30;
-    /* 0x34 */ s32 unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
+    /* 0x2C */ struct Sprite *statusFlagsOrGaugeTimer;
+    /* 0x30 */ struct Sprite *vulnerableKindOrPushVelX;
+    /* 0x34 */ s32 storedPosXOrPushVelY;
+    /* 0x38 */ s32 storedPosYOrPushVelZ;
+    /* 0x3C */ s32 storedPosZOrKnockbackDir;
     /* 0x40 */ s32 knockbackSpeed;
     /* 0x44 */ s32 knockbackDivisor;
 };
 
 struct AccessoryRecordData {
     /* 0x00 */ u8 pad_00[0x6];
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08[6];
+    /* 0x06 */ s16 accessory0EffectType;
+    /* 0x08 */ s16 accessory1Params[6];
     /* 0x14 */ u8 pad_14[0x12];
     /* 0x26 */ u16 stageExp;
 };
@@ -498,7 +498,7 @@ struct AttackData {
     u8 type;        // attack type or record number
     u8 reach;       // index into gAttackOriginOffsets
     u8 unk_02;
-    u8 unk_03;
+    u8 linkedAttack;
     u16 unk_04;
     u16 unk_06;
     u16 unk_08;
@@ -561,7 +561,7 @@ struct BestiaryWork {
     /* 0x1A */ s16 textLineCount;
     /* 0x1C */ s16 prevTextScroll;
     /* 0x1E */ s16 fadeMode;
-    /* 0x20 */ s8 unk_20;
+    /* 0x20 */ s8 enemyDirection;
     /* 0x21 */ s8 cursorDirection;
     /* 0x22 */ u8 textMapPage;
     /* 0x23 */ u8 pictureMapPage;
@@ -580,11 +580,11 @@ struct BestiaryWork {
     /* 0x54 */ struct Sprite *enemySprite;
     /* 0x58 */ struct Sprite *cursorSprite;
     /* 0x5C */ u8 arrowTimer;
-    /* 0x5D */ u8 unk_5D;
+    /* 0x5D */ u8 clearedWithArrowTimer;
     /* 0x5E */ u8 pad_5E[0x2];
     /* 0x60 */ struct FileData *uiArchive;
     /* 0x64 */ u8 *entryArchive;
-    /* 0x68 */ u16 unk_68[5];
+    /* 0x68 */ u16 questionMarksAndPlaceholder[5];
     /* 0x72 */ s16 enemyId;
     /* 0x74 */ u8 pad_74[0x40];
     /* 0xB4 */ s32 textTile;
@@ -604,19 +604,19 @@ struct GraphicDmaRegs {
 
 struct BgScrollLayer {
     /* 0x00 */ u8 pad_00[0x17];
-    /* 0x17 */ s8 unk_17;
+    /* 0x17 */ s8 parallaxModeOrAutoSpeed;
     /* 0x18 */ s16 autoScrollDirection;
-    /* 0x1A */ s16 unk_1A;
+    /* 0x1A */ s16 autoSpeedOrWaveMode;
     /* 0x1C */ u8 pad_1C[0x4];
     /* 0x20 */ u16 scrollX;
     /* 0x22 */ u16 scrollY;
 };
 
 struct BgScrollInfo2 {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 affinePaPb;
     /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x08 */ s32 affineRefX;
+    /* 0x0C */ s32 affineRefY;
 };
 
 struct BossState {
@@ -633,7 +633,7 @@ struct ChainLinkInfo {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ s8 active;
     /* 0x03 */ u8 pad_03[0x1];
-    /* 0x04 */ u8 unk_04[0x50];
+    /* 0x04 */ u8 linkData[0x50];
 };
 
 struct ChainLinkInfo2 {
@@ -664,7 +664,7 @@ struct ChainLinkWork {
     /* 0x00 */ u8 pad_00[0x7];
     /* 0x07 */ u8 partCommands;
     /* 0x08 */ u8 pad_08[0x18];
-    /* 0x20 */ void *unk_20;
+    /* 0x20 */ void *bodyPart;
     /* 0x24 */ u8 pad_24[0x1C];
     /* 0x40 */ void *leftArm;
     /* 0x44 */ void *rightArm;
@@ -681,19 +681,19 @@ struct ChainLink {
     /* 0x10 */ u8 pad_10[0x34];
     /* 0x44 */ struct ChainLinkInfo4 *armSideLink;
     /* 0x48 */ s32 bodySideLink;
-    /* 0x4C */ s32 unk_4C;
+    /* 0x4C */ s32 attachState;
     /* 0x50 */ s32 angle;
 };
 
 struct CharSwitchData {
     /* 0x00 */ u8 pad_00[0x8];
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 previousCharacter;
     /* 0x0C */ s32 characterIndex;
 };
 
 struct CharacterData {
     /* 0x00 */ u8 pad_00[0x14];
-    /* 0x14 */ u16 unk_14;
+    /* 0x14 */ u16 attackType;
     /* 0x16 */ u8 pad_16[0xA];
     /* 0x20 */ s16 *stats;
     /* 0x24 */ u8 pad_24[0x2];
@@ -703,8 +703,8 @@ struct CharacterData {
 struct CharacterGrowthTable {
     /* 0x00 */ u8 pad_00[0x8];
     /* 0x08 */ s32 characterStride;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
+    /* 0x0C */ s16 expEntryCount;
+    /* 0x0E */ s16 expEntrySize;
     /* 0x10 */ u8 pad_10[0x8];
     /* 0x18 */ s16 statCount;
     /* 0x1A */ s16 rowsPerLevel;
@@ -723,14 +723,14 @@ struct ChargeEffectInfo {
     /* 0x03 */ u8 pad_03[0x2C];
     /* 0x2F */ u8 direction;
     /* 0x30 */ u8 pad_30[0x4];
-    /* 0x34 */ struct Sprite *unk_34;
+    /* 0x34 */ struct Sprite *sprite;
     /* 0x38 */ u8 pad_38[0x4];
-    /* 0x3C */ void (*unk_3C)();
+    /* 0x3C */ void (*callback)();
 };
 
 struct ChargeEffectStats {
     /* 0x00 */ u8 pad_00[0x28];
-    /* 0x28 */ s16 unk_28;
+    /* 0x28 */ s16 chargeTimer;
     /* 0x2A */ u8 pad_2A[0x2];
     /* 0x2C */ s32 statusFlags;
 };
@@ -739,7 +739,7 @@ struct CoinData {
     /* 0x00 */ s32 bouncesLeft;
     /* 0x04 */ s32 lifetime;
     /* 0x08 */ s32 visible;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 tile;
 };
 
 struct CtHeader {
@@ -753,8 +753,8 @@ struct CtHeader {
 
 struct CtInfo2 {
     /* 0x00 */ u8 pad_00[0x18];
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
+    /* 0x18 */ s32 tilemapSize;
+    /* 0x1C */ s32 tilemapOffset;
 };
 
 struct CharacterInventory {
@@ -849,7 +849,7 @@ struct CutsceneScene {
     /* 0x31A */ u8 pad_31A[0x16];
     /* 0x330 */ s16 pictureIds[2];
     /* 0x334 */ u8 pad_334[0x48];
-    /* 0x37C */ s32 unk_37C;
+    /* 0x37C */ s32 bg2ShadowEntry;
 };
 
 struct CutsceneModeWork {
@@ -888,8 +888,8 @@ struct CutsceneSprite {
 };
 
 struct CutsceneSpriteTransform {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
+    /* 0x00 */ s32 posX;
+    /* 0x04 */ s32 posYOrScaleY;
     /* 0x08 */ u8 pad_08[0x78];
     /* 0x80 */ s32 rotation;
 };
@@ -964,8 +964,8 @@ struct DollExchangeMenu {
     /* 0x0A */ u8 timer;
     /* 0x0B */ s8 prizeIndex;
     /* 0x0C */ u8 pad_0C[0xC];
-    /* 0x18 */ u16 unk_18[8][0x20];
-    /* 0x218 */ u16 unk_218[8][0x20];
+    /* 0x18 */ u16 normalPortraitMap[8][0x20];
+    /* 0x218 */ u16 surprisedPortraitMap[8][0x20];
     /* 0x418 */ u8 pad_418[0x40];
     /* 0x458 */ s8 transferCount;
     /* 0x459 */ u8 heldCount;
@@ -1018,11 +1018,11 @@ struct EffectSpreadData {
 };
 
 struct EmptyAccessoryId {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u8 unk_04;
+    /* 0x00 */ u8 character;
+    /* 0x01 */ u8 category;
+    /* 0x02 */ u8 digit1;
+    /* 0x03 */ u8 digit2;
+    /* 0x04 */ u8 digit3;
 };
 
 struct EnemyGaugeData {
@@ -1036,7 +1036,7 @@ struct EnemyPlacement {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ s8 section;
     /* 0x03 */ u8 pad_03[0x15];
-    /* 0x18 */ u8 unk_18;
+    /* 0x18 */ u8 keyDrop;
     /* 0x19 */ u8 pad_19[0x5];
     /* 0x1E */ s16 spawnState;
 };
@@ -1061,15 +1061,15 @@ struct EnemyStatsEntry {
     /* 0x04 */ s16 defense;
     /* 0x06 */ s16 agility;
     /* 0x08 */ s8 vulnerableKind;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 unk_0B;
+    /* 0x09 */ u8 dropCharacter;
+    /* 0x0A */ u8 dropCategoryHundreds;
+    /* 0x0B */ u8 dropTensOnes;
     /* 0x0C */ u8 pad_0C[0x9];
-    /* 0x15 */ u8 unk_15;
-    /* 0x16 */ u16 unk_16;
+    /* 0x15 */ u8 actionSeconds;
+    /* 0x16 */ u16 typeParam1;
     /* 0x18 */ u8 pad_18[0x5];
-    /* 0x1D */ u8 unk_1D;
-    /* 0x1E */ s16 unk_1E;
+    /* 0x1D */ u8 restSeconds;
+    /* 0x1E */ s16 typeParam2;
     /* 0x20 */ s16 defaultHomeRange;
     /* 0x22 */ s16 defaultRange1;
     /* 0x24 */ s16 defaultRange2;
@@ -1098,9 +1098,9 @@ struct EnemyStatsStats {
 
 struct Entity01Data {
     /* 0x00 */ u8 pad_00[0x2];
-    /* 0x02 */ u16 unk_02;
+    /* 0x02 */ u16 flags;
     /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ s8 unk_06;
+    /* 0x06 */ s8 enemyType;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ s32 *animIds;
 };
@@ -1116,16 +1116,16 @@ struct Entity01Info {
 };
 
 struct Entity01Info2 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
+    /* 0x00 */ u8 idleAnim;
+    /* 0x01 */ u8 walkAnim;
+    /* 0x02 */ u8 attackAnim;
 };
 
 struct Entity03Data {
     /* 0x00 */ s16 timer;
     /* 0x02 */ u16 flags;
     /* 0x04 */ s16 direction;
-    /* 0x06 */ u16 unk_06;
+    /* 0x06 */ u16 hitResultCode;
     /* 0x08 */ u16 lastHp;
 };
 
@@ -1139,7 +1139,7 @@ struct Entity06Data {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ u16 unk_06;
+    /* 0x06 */ u16 hitResultCode;
     /* 0x08 */ u16 lastHp;
 };
 
@@ -1156,11 +1156,11 @@ struct Entity06Stats {
 };
 
 struct Entity09Data {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 timer;
     /* 0x02 */ u16 flags;
-    /* 0x04 */ s8 unk_04;
+    /* 0x04 */ s8 direction;
     /* 0x05 */ u8 pad_05[0x1];
-    /* 0x06 */ s8 unk_06;
+    /* 0x06 */ s8 enemyType;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ s32 *animSet;
 };
@@ -1179,9 +1179,9 @@ struct Entity09Info2 {
 };
 
 struct Entity0AData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 timerAndFlags;
     /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ u8 unk_06;
+    /* 0x06 */ u8 enemyType;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ void *animSet;
 };
@@ -1200,9 +1200,9 @@ struct Entity0BStats {
     /* 0x00 */ s16 hp;
     /* 0x02 */ s16 maxHp;
     /* 0x04 */ u8 pad_04[0x1C];
-    /* 0x20 */ u8 *unk_20;
+    /* 0x20 */ u8 *placement;
     /* 0x24 */ u8 pad_24[0x8];
-    /* 0x2C */ s16 unk_2C;
+    /* 0x2C */ s16 gaugeTimer;
 };
 
 struct Entity11Stats {
@@ -1243,7 +1243,7 @@ struct Entity19Data {
     /* 0x00 */ s32 timer;
     /* 0x04 */ s32 direction;
     /* 0x08 */ s32 flags;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 knockbackCode;
 };
 
 struct Entity19Stats {
@@ -1280,7 +1280,7 @@ struct Entity1FData {
     /* 0x02 */ s16 flags;
     /* 0x04 */ s16 direction;
     /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 fuseTimer;
 };
 
 struct Entity21Data {
@@ -1289,7 +1289,7 @@ struct Entity21Data {
     /* 0x04 */ s16 direction;
     /* 0x06 */ u8 pad_06[0x2];
     /* 0x08 */ s16 spawnTimer;
-    /* 0x0A */ u8 unk_0A;
+    /* 0x0A */ u8 statusFlags;
 };
 
 struct Entity21Stats {
@@ -1328,7 +1328,7 @@ struct Entity27Data {
     /* 0x00 */ u16 timer;
     /* 0x02 */ u16 flags;
     /* 0x04 */ s16 direction;
-    /* 0x06 */ s16 unk_06;
+    /* 0x06 */ s16 hitResultCode;
     /* 0x08 */ s16 lastHp;
     /* 0x0A */ s16 slideTimer;
 };
@@ -1340,10 +1340,10 @@ struct Entity27Stats {
 };
 
 struct Entity2AData {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 timer;
     /* 0x02 */ u16 flags;
     /* 0x04 */ s16 direction;
-    /* 0x06 */ s16 unk_06;
+    /* 0x06 */ s16 hitResultCode;
     /* 0x08 */ u16 lastHp;
     /* 0x0A */ s16 slideTimer;
 };
@@ -1391,9 +1391,9 @@ struct Entity2AStats {
 };
 
 struct Entity2DAnimSet {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
+    /* 0x00 */ u8 idleAnim;
+    /* 0x01 */ u8 walkAnim;
+    /* 0x02 */ u8 attackAnim;
 };
 
 struct Entity2DData {
@@ -1489,22 +1489,22 @@ struct Entity37Data {
 struct Entity39Data {
     /* 0x00 */ s16 timer;
     /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 unk_04;
+    /* 0x04 */ u8 heading;
     /* 0x05 */ s8 nextSubstate;
-    /* 0x06 */ u8 unk_06;
+    /* 0x06 */ u8 spawnCountdown;
     /* 0x07 */ s8 childSignal;
-    /* 0x08 */ s8 unk_08;
-    /* 0x09 */ s8 unk_09;
-    /* 0x0A */ s8 unk_0A;
+    /* 0x08 */ s8 childCount;
+    /* 0x09 */ s8 stepCountdown;
+    /* 0x0A */ s8 returnSubstateOrShotCount;
     /* 0x0B */ s8 wallType;
-    /* 0x0C */ struct Entity *unk_0C;
+    /* 0x0C */ struct Entity *linkedEntity;
 };
 
 struct Entity3AData {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x00 */ s32 stretchTimerOrOrbitAngle;
+    /* 0x04 */ s32 orbitRadiusOrPartFlags;
+    /* 0x08 */ s32 recoverTimer;
+    /* 0x0C */ s32 command;
 };
 
 struct Entity3AInfo2 {
@@ -1519,11 +1519,11 @@ struct Entity3AWork {
     /* 0x02 */ u16 flags;
     /* 0x04 */ s8 direction;
     /* 0x05 */ s8 waveIndex;
-    /* 0x06 */ s16 unk_06;
+    /* 0x06 */ s16 counter2;
     /* 0x08 */ s8 partAnim;
     /* 0x09 */ s8 nextSubstate;
     /* 0x0A */ s8 minionCount;
-    /* 0x0B */ s8 unk_0B;
+    /* 0x0B */ s8 effectTick;
     /* 0x0C */ s8 shotsLeft;
     /* 0x0D */ s8 hpRefillsLeft;
     /* 0x0E */ u8 pad_0E[0x2];
@@ -1544,7 +1544,7 @@ struct Entity3BData {
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 direction;
     /* 0x05 */ u8 pad_05[0x1];
-    /* 0x06 */ s16 unk_06;
+    /* 0x06 */ s16 returnHomeTimer;
     /* 0x08 */ struct Entity *effect;
 };
 
@@ -1568,7 +1568,7 @@ struct Entity3CData {
     /* 0x02 */ u16 flags;
     /* 0x04 */ s8 direction;
     /* 0x05 */ s8 attackPhase;
-    /* 0x06 */ s8 unk_06;
+    /* 0x06 */ s8 chargesLeft;
     /* 0x07 */ s8 actionStep;
     /* 0x08 */ s16 hpThreshold;
     /* 0x0A */ s16 rotation;
@@ -1577,13 +1577,13 @@ struct Entity3CData {
 };
 
 struct Entity3DData {
-    /* 0x00 */ s16 unk_00;
+    /* 0x00 */ s16 timerOrSpeed;
     /* 0x02 */ u16 flags;
-    /* 0x04 */ s8 unk_04;
+    /* 0x04 */ s8 targetDirection;
     /* 0x05 */ u8 effectPower;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
+    /* 0x06 */ s16 coastTimeOrSweepAngle;
+    /* 0x08 */ s16 restOrShotDelay;
+    /* 0x0A */ s16 dashesLeft;
     /* 0x0C */ struct Sprite *groundSprite;
 };
 
@@ -1592,8 +1592,8 @@ struct Entity3EData {
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 angle;
     /* 0x05 */ u8 angleToPlayer;
-    /* 0x06 */ s8 unk_06;
-    /* 0x07 */ s8 unk_07;
+    /* 0x06 */ s8 partCommands;
+    /* 0x07 */ s8 chainActive;
     /* 0x08 */ s16 hpThreshold;
     /* 0x0A */ u16 timer2;
     /* 0x0C */ s16 scaleX;
@@ -1601,12 +1601,12 @@ struct Entity3EData {
 };
 
 struct Entity3FAngles {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
+    /* 0x00 */ s16 angle0;
+    /* 0x02 */ s16 angle1;
+    /* 0x04 */ s16 angle2;
+    /* 0x06 */ s16 angle3;
+    /* 0x08 */ s16 angle4;
+    /* 0x0A */ s16 angle5;
 };
 
 struct Entity3FData {
@@ -1614,24 +1614,24 @@ struct Entity3FData {
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 angle;
     /* 0x05 */ u8 formationPhase;
-    /* 0x06 */ u8 unk_06;
+    /* 0x06 */ u8 childNumberOrAngle;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ struct Entity *linkedEntity;
     /* 0x0C */ u8 squashPhase;
     /* 0x0D */ u8 pad_0D[0x1];
-    /* 0x0E */ s16 unk_0E;
+    /* 0x0E */ s16 orbitRadiusOrTimer;
 };
 
 struct Entity3FInfo {
     /* 0x00 */ s16 timer;
     /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 unk_04;
+    /* 0x04 */ u8 angle;
     /* 0x05 */ s8 formationPhase;
-    /* 0x06 */ s8 unk_06;
+    /* 0x06 */ s8 childNumberOrAngle;
     /* 0x07 */ s8 nextSubstate;
     /* 0x08 */ struct Entity *linkedEntity;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
+    /* 0x0C */ s16 squashPhaseOrShotCounter;
+    /* 0x0E */ s16 orbitRadiusOrTimer;
 };
 
 struct Entity46Data {
@@ -1678,18 +1678,18 @@ struct Entity53Stats {
 
 struct Entity55Data {
     /* 0x00 */ s32 lifeTimer;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 pushRatio;
     /* 0x08 */ s32 flags;
     /* 0x0C */ struct Entity *owner;
 };
 
 struct Entity57Data {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 timer;
     /* 0x02 */ u16 flags;
     /* 0x04 */ struct Entity *parent;
     /* 0x08 */ s16 moveTimer;
     /* 0x0A */ s16 knockbackTimer;
-    /* 0x0C */ u8 unk_0C;
+    /* 0x0C */ u8 lastPartCommand;
     /* 0x0D */ u8 angle;
     /* 0x0E */ s8 moveSeconds;
     /* 0x0F */ s8 restSeconds;
@@ -1702,7 +1702,7 @@ struct Entity59Data {
 };
 
 struct Entity62Data {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 timerOrSpeed;
     /* 0x02 */ u16 flags;
     /* 0x04 */ s8 direction;
     /* 0x05 */ u8 pad_05[0x3];
@@ -1769,7 +1769,7 @@ struct Entity6AData {
     /* 0x08 */ s32 uploadOffset;
     /* 0x0C */ s8 paletteCounter;
     /* 0x0D */ s8 fileIndex;
-    /* 0x0E */ s8 unk_0E;
+    /* 0x0E */ s8 blendToggle;
     /* 0x0F */ s8 blendCounter;
 };
 
@@ -1791,7 +1791,7 @@ struct Entity6BData {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 pad_04[0x2];
-    /* 0x06 */ s8 unk_06;
+    /* 0x06 */ s8 childIndex;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ struct Entity *parent;
 };
@@ -1823,9 +1823,9 @@ struct Entity6EData {
 
 struct Entity6FData {
     /* 0x00 */ struct Entity *targetEntity;
-    /* 0x04 */ u8 unk_04[6];
+    /* 0x04 */ u8 offscreenCheck[6];
     /* 0x0A */ u8 pad_0A[0x2];
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 removeRequested;
 };
 
 struct Entity70Data {
@@ -1833,7 +1833,7 @@ struct Entity70Data {
     /* 0x02 */ u16 flags;
     /* 0x04 */ s32 orbitRadius;
     /* 0x08 */ u16 angle;
-    /* 0x0A */ s16 unk_0A;
+    /* 0x0A */ s16 spawnAngle;
     /* 0x0C */ struct Entity *owner;
 };
 
@@ -1859,7 +1859,7 @@ struct Entity74Data {
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 angle;
     /* 0x05 */ u8 pad_05[0x2];
-    /* 0x07 */ u8 unk_07;
+    /* 0x07 */ u8 childSignal;
     /* 0x08 */ struct Entity *parent;
     /* 0x0C */ struct Entity *heldPlayer;
 };
@@ -1890,9 +1890,9 @@ struct Entity78Stats {
 
 struct Entity7AData {
     /* 0x00 */ struct Entity *parent;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 orbitAngleOffset;
     /* 0x08 */ s32 flags;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 launchRequest;
 };
 
 struct Entity7BData {
@@ -1903,7 +1903,7 @@ struct Entity7BData {
 };
 
 struct Entity7CData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 partBelow;
     /* 0x04 */ u8 pad_04[0x8];
     /* 0x0C */ s16 partHeight;
 };
@@ -1923,34 +1923,34 @@ struct BestiaryPreviewWork {
     /* 0x34 */ s32 offset1Z;
     /* 0x38 */ s32 offset2X;
     /* 0x3C */ s32 offset2Y;
-    /* 0x40 */ s32 unk_40;
+    /* 0x40 */ s32 offset2ZOrPartHeight;
     /* 0x44 */ s32 offset3X;
     /* 0x48 */ s32 offset3Y;
-    /* 0x4C */ s32 unk_4C;
+    /* 0x4C */ s32 offset3ZOrPartHeight;
     /* 0x50 */ s32 offset4X;
     /* 0x54 */ s32 offset4Y;
-    /* 0x58 */ s32 unk_58;
+    /* 0x58 */ s32 offset4ZOrPartHeight;
     /* 0x5C */ u8 pad_5C[0x24];
-    /* 0x80 */ s32 unk_80;
-    /* 0x84 */ s32 unk_84;
-    /* 0x88 */ s32 unk_88;
-    /* 0x8C */ s32 unk_8C;
-    /* 0x90 */ s32 unk_90;
+    /* 0x80 */ s32 stepOrTimer;
+    /* 0x84 */ s32 timerOrAngle;
+    /* 0x88 */ s32 motionParam;
+    /* 0x8C */ s32 velocityY;
+    /* 0x90 */ s32 waitTimerOrFallSpeed;
 };
 
 struct Entity7CWork {
     /* 0x00 */ s16 timer;
     /* 0x02 */ u16 flags;
     /* 0x04 */ s8 direction;
-    /* 0x05 */ s8 unk_05;
+    /* 0x05 */ s8 animRestartRequest;
     /* 0x06 */ s8 animAction;
     /* 0x07 */ s8 partCommands;
     /* 0x08 */ s32 spawnX;
     /* 0x0C */ s32 spawnY;
     /* 0x10 */ s32 spawnZ;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ s16 unk_18;
+    /* 0x14 */ u16 sideToggle;
+    /* 0x16 */ u16 trailSpawnCount;
+    /* 0x18 */ s16 entity80Count;
     /* 0x1A */ u8 pad_1A[0x2];
     /* 0x1C */ s32 partCount;
     /* 0x20 */ u8 *parts[8];
@@ -2017,7 +2017,7 @@ struct Entity85Data {
 
 struct Entity86Data {
     /* 0x00 */ struct Entity *parent;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 chainLinks;
     /* 0x08 */ s32 timer;
     /* 0x0C */ s32 flags;
 };
@@ -2033,7 +2033,7 @@ struct Entity86Work {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u16 flags;
     /* 0x04 */ u8 pad_04[0x1];
-    /* 0x05 */ u8 unk_05;
+    /* 0x05 */ u8 animRestartRequest;
     /* 0x06 */ u8 pad_06[0x1];
     /* 0x07 */ s8 partCommands;
     /* 0x08 */ u8 pad_08[0x38];
@@ -2070,7 +2070,7 @@ struct Entity8CData {
 };
 
 struct Entity8EData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 removeRequested;
     /* 0x04 */ u8 pad_04[0x8];
     /* 0x0C */ s32 scale;
 };
@@ -2099,7 +2099,7 @@ struct Entity97Data {
 struct EntityA1Data {
     /* 0x00 */ struct Entity *cameraTarget;
     /* 0x04 */ s32 timer;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 direction;
 };
 
 struct EntityA2Data {
@@ -2122,7 +2122,7 @@ struct EntityA2Info2 {
     /* 0x30 */ u8 pad_30[0x4];
     /* 0x34 */ struct Sprite *sprite;
     /* 0x38 */ u8 pad_38[0x10];
-    /* 0x48 */ s32 unk_48;
+    /* 0x48 */ s32 scale;
 };
 
 struct EntityA3Data {
@@ -2131,7 +2131,7 @@ struct EntityA3Data {
     /* 0x04 */ u8 angle;
     /* 0x05 */ s8 turnSpeed;
     /* 0x06 */ u8 pad_06[0x1];
-    /* 0x07 */ u8 unk_07;
+    /* 0x07 */ u8 childSignal;
     /* 0x08 */ struct Entity *owner;
 };
 
@@ -2163,12 +2163,12 @@ struct EntityInfo2 {
     /* 0x00 */ u16 hp;
     /* 0x02 */ u16 maxHp;
     /* 0x04 */ u8 pad_04[0x10];
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
+    /* 0x14 */ u16 attack;
+    /* 0x16 */ u16 special;
+    /* 0x18 */ s16 defense;
+    /* 0x1A */ s16 agility;
     /* 0x1C */ u8 pad_1C[0x14];
-    /* 0x30 */ s8 unk_30;
+    /* 0x30 */ s8 vulnerableKind;
 };
 
 struct EntityInfo3 {
@@ -2199,7 +2199,7 @@ struct EventReplayMenu {
     /* 0x16 */ s8 returnToEvents;
     /* 0x17 */ s8 mainCursor;
     /* 0x18 */ u8 arrowTimer;
-    /* 0x19 */ u8 unk_19;
+    /* 0x19 */ u8 clearedWithArrowTimer;
     /* 0x1A */ s8 prevEventCursor;
     /* 0x1B */ s8 startEvent;
     /* 0x1C */ s8 chapterCursor;
@@ -2213,13 +2213,13 @@ struct EventReplayMenu {
     /* 0x28 */ s16 chapterIds[0xC];
     /* 0x40 */ s16 chapterEvents[1][0x40];
     /* 0xC0 */ u8 pad_C0[0x380];
-    /* 0x440 */ s16 unk_440[0x100];
+    /* 0x440 */ s16 extraEvents[0x100];
     /* 0x640 */ s16 chapterEventCounts[9];
     /* 0x652 */ u8 pad_652[0x6];
     /* 0x658 */ s32 textTile;
     /* 0x65C */ s32 windowX;
     /* 0x660 */ u8 pad_660[0x800];
-    /* 0xE60 */ u8 unk_E60[4];
+    /* 0xE60 */ u8 graphicBuffer[4];
 };
 
 struct EventReplayWork {
@@ -2232,7 +2232,7 @@ struct EventReplayWork {
     /* 0x12 */ s16 bgScrollY;
     /* 0x14 */ s8 state;
     /* 0x15 */ u8 pad_15[0x1];
-    /* 0x16 */ s8 unk_16;
+    /* 0x16 */ s8 returnToEvents;
     /* 0x17 */ u8 pad_17[0x4];
     /* 0x1B */ s8 startEvent;
     /* 0x1C */ s8 chapterCursor;
@@ -2256,7 +2256,7 @@ struct ExpOrbData {
     /* 0x00 */ s32 bouncesLeft;
     /* 0x04 */ s32 lifetime;
     /* 0x08 */ s32 visible;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 tile;
 };
 
 struct Fader {
@@ -2301,10 +2301,10 @@ struct FloorGridResetDmaRegs {
 
 struct MapCommand {
     /* 0x00 */ u8 command;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u8 unk_04;
+    /* 0x01 */ u8 worldDigit;
+    /* 0x02 */ u8 indexDigit;
+    /* 0x03 */ u8 partDigit;
+    /* 0x04 */ u8 terminator;
 };
 
 struct GameState {
@@ -2344,9 +2344,9 @@ struct GameState {
     /* 0xED */ u8 hudPlayerIndex;
     /* 0xEE */ u8 unk_EE;
     /* 0xEF */ u8 hudUpdateDisabled;
-    /* 0xF0 */ u8 unk_F0;
-    /* 0xF1 */ u8 unk_F1;
-    /* 0xF2 */ u8 unk_F2;
+    /* 0xF0 */ u8 updatedEntityCount;
+    /* 0xF1 */ u8 lastUpdatedEntityCount;
+    /* 0xF2 */ u8 charSwitchDisabled;
     /* 0xF3 */ u8 pad_F3[0x1];
     /* 0xF4 */ s8 currentPortrait;
     /* 0xF5 */ s8 defaultPortrait;
@@ -2358,13 +2358,13 @@ struct GameState {
     /* 0xFC */ u16 shoulderKey1;
     /* 0xFE */ u16 shoulderKey2;
     /* 0x100 */ u8 pad_100[0x1];
-    /* 0x101 */ u8 unk_101;
+    /* 0x101 */ u8 disguisesRevealed;
     /* 0x102 */ u8 transitionNextMode;
     /* 0x103 */ u8 exitDoorState;
     /* 0x104 */ u8 hitParticleBursts;
     /* 0x105 */ u8 windowFrame;
     /* 0x106 */ s8 enemiesStopped;
-    /* 0x107 */ s8 unk_107;
+    /* 0x107 */ s8 eventContext;
     /* 0x108 */ u32 fadedPlayersMask;
     /* 0x10C */ struct Entity *speechTextEntity;
     /* 0x110 */ s32 unk_110;
@@ -2408,15 +2408,15 @@ struct GameState {
     /* 0x197 */ u8 pad_197[0x1];
     /* 0x198 */ struct Entity *cameraTarget;
     /* 0x19C */ struct Entity *attachedEntity;
-    /* 0x1A0 */ u8 unk_1A0;
-    /* 0x1A1 */ u8 unk_1A1;
-    /* 0x1A2 */ u8 unk_1A2;
-    /* 0x1A3 */ u8 unk_1A3;
+    /* 0x1A0 */ u8 innCommand;
+    /* 0x1A1 */ u8 innTownDigit;
+    /* 0x1A2 */ u8 innDigit;
+    /* 0x1A3 */ u8 innPartDigit;
 };
 
 struct GaugeFlashData {
     /* 0x00 */ s32 graphic;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 paletteSlot;
     /* 0x08 */ s32 paletteCount;
 };
 
@@ -2479,20 +2479,20 @@ struct HudPlayerStats {
 };
 
 struct InnData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 timerOrChoice;
     /* 0x04 */ struct FileData *cursorTimerOrItemName;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 stateAfterFadeIn;
     /* 0x0C */ s32 price;
 };
 
 struct InnInfo {
     /* 0x00 */ u8 pad_00[0x1];
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
+    /* 0x01 */ u8 townDigit;
+    /* 0x02 */ u8 innDigit;
 };
 
 struct Input {
-    /* 0x00 */ u8 unk_00[8];
+    /* 0x00 */ u8 pauseFlags[8];
     /* 0x08 */ volatile u16 heldKeys;
     /* 0x0A */ volatile u16 pressedKeys;
     /* 0x0C */ volatile u16 repeatKeys;
@@ -2501,11 +2501,11 @@ struct Input {
     /* 0x18 */ u16 keyHoldFrames[0x10];
     /* 0x38 */ s32 vblankCallback;
     /* 0x3C */ s32 hblankCallback;
-    /* 0x40 */ s32 unk_40;
+    /* 0x40 */ s32 unusedCallback;
     /* 0x44 */ s32 timer3Callback;
-    /* 0x48 */ volatile u16 unk_48;
+    /* 0x48 */ volatile u16 frameEndVCount;
     /* 0x4A */ u8 pad_4A[0x6];
-    /* 0x50 */ s16 unk_50;
+    /* 0x50 */ s16 vblankCount;
     /* 0x52 */ u8 pad_52[0x4];
     /* 0x56 */ s16 randomSeed;
     /* 0x58 */ s16 unk_58;
@@ -2526,9 +2526,9 @@ struct InventoryInfo {
     /* 0x02 */ u8 digit1;
     /* 0x03 */ u8 digit2;
     /* 0x04 */ u8 digit3;
-    /* 0x05 */ u8 unk_05;
+    /* 0x05 */ u8 terminator;
     /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ volatile s32 unk_08;
+    /* 0x08 */ volatile s32 fillValue;
 };
 
 struct CharacterInventorySetup {
@@ -2634,16 +2634,16 @@ struct KlonoaAttack5Data {
 };
 
 struct KlonoaAttack7Data {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 scale;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 lifetime;
 };
 
 struct KlonoaShot1Data {
     /* 0x00 */ s32 timer;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ s32 alongXOrReturnStep;
+    /* 0x08 */ s32 launchVelocityOrHitTimer;
     /* 0x0C */ struct Entity *owner;
 };
 
@@ -2677,7 +2677,7 @@ struct KlonoaShot3Stats {
 
 struct KlonoaShot4Data {
     /* 0x00 */ s32 timer;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 alongXOrReturnStep;
     /* 0x08 */ s32 launchVelocity;
     /* 0x0C */ struct Entity *owner;
 };
@@ -2686,13 +2686,13 @@ struct KlonoaShot4Stats {
     /* 0x00 */ u8 pad_00[0x20];
     /* 0x20 */ s32 hasHit;
     /* 0x24 */ u8 pad_24[0x2];
-    /* 0x26 */ s8 unk_26;
-    /* 0x27 */ u8 unk_27;
+    /* 0x26 */ s8 shotCount;
+    /* 0x27 */ u8 characterIndex;
 };
 
 struct KlonoaShot6Data {
     /* 0x00 */ s32 timer;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 angleOrReturnStep;
     /* 0x08 */ struct Entity *target;
     /* 0x0C */ struct Entity *owner;
 };
@@ -2708,41 +2708,41 @@ struct LcdShadowBgEntry {
     /* 0x00 */ u8 pad_00[0x4];
     /* 0x04 */ struct FileData *graphic;
     /* 0x08 */ u8 pad_08[0x4];
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 tilemap;
 };
 
 struct LockedDoorData {
     /* 0x00 */ s32 unlockDistance;
     /* 0x04 */ s32 keyType;
     /* 0x08 */ s32 isWide;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 kind;
 };
 
 struct CutsceneContext {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ struct FileData *unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ struct FileData *unk_1C;
-    /* 0x20 */ s32 unk_20;
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ s32 unk_28;
+    /* 0x00 */ u16 posXOrStoryText;
+    /* 0x02 */ u16 posXHigh;
+    /* 0x04 */ s32 posYOrGlyphBuffer;
+    /* 0x08 */ struct FileData *velXOrCutscene;
+    /* 0x0C */ s32 velYOrContexts;
+    /* 0x10 */ s32 accelXOrBgTileBuffer;
+    /* 0x14 */ s32 accelYOrBgMapBuffer;
+    /* 0x18 */ s32 targetXOrVignetteMapBuffer;
+    /* 0x1C */ struct FileData *targetYOrDecompressBuffer;
+    /* 0x20 */ s32 motionFlags;
+    /* 0x24 */ s32 motionTimerOrObjBuffer;
+    /* 0x28 */ s32 easeOrPaletteBuffer;
     /* 0x2C */ u8 pad_2C[0x6];
     /* 0x32 */ u16 motionEaseAxes;
     /* 0x34 */ u8 pad_34[0x4];
     /* 0x38 */ s32 motionEaseDuration;
-    /* 0x3C */ s32 unk_3C;
+    /* 0x3C */ s32 motionEaseSpeedSquareDelta;
     /* 0x40 */ s32 scaleX;
     /* 0x44 */ s32 scaleY;
     /* 0x48 */ u8 pad_48[0x4];
-    /* 0x4C */ s32 unk_4C;
+    /* 0x4C */ s32 scaleVelY;
     /* 0x50 */ u8 pad_50[0x8];
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
+    /* 0x58 */ s32 scaleTargetX;
+    /* 0x5C */ s32 scaleTargetY;
     /* 0x60 */ s32 scaleMotionFlags;
     /* 0x64 */ u8 pad_64[0x4C];
     /* 0xB0 */ s32 actorFlags;
@@ -2842,14 +2842,14 @@ struct FileData {
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ struct FileData *unk_1C;
     /* 0x20 */ s32 unk_20;
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ s32 unk_28;
+    /* 0x24 */ s32 motionTimerOrObjBuffer;
+    /* 0x28 */ s32 motionEaseOrPaletteBuffer;
     /* 0x2C */ u8 pad_2C[0x10];
-    /* 0x3C */ s32 unk_3C;
+    /* 0x3C */ s32 returnToTitleTextOffset;
     /* 0x40 */ u8 pad_40[0xC];
-    /* 0x4C */ s32 unk_4C;
+    /* 0x4C */ s32 sellCategoryTextOffset;
     /* 0x50 */ u8 pad_50[0x8];
-    /* 0x58 */ s32 unk_58;
+    /* 0x58 */ s32 sellThanksTextOffset;
 };
 
 struct LoopSoundSlot {
@@ -2947,9 +2947,9 @@ struct MapLayerHeader {
     /* 0x2E */ u16 bgControl;
     /* 0x30 */ u8 pad_30[0x8];
     /* 0x38 */ u16 scrollMode;
-    /* 0x3A */ u16 unk_3A;
+    /* 0x3A */ u16 parallaxModeOrAutoSpeed;
     /* 0x3C */ u16 autoScrollDirection;
-    /* 0x3E */ u16 unk_3E;
+    /* 0x3E */ u16 autoSpeedOrWaveMode;
 };
 
 struct MapLayerDma {
@@ -2995,9 +2995,9 @@ struct MapLayers {
     /* 0x14 */ s8 screenBlock;
     /* 0x15 */ s8 isStreamed;
     /* 0x16 */ s8 scrollMode;
-    /* 0x17 */ u8 unk_17;
+    /* 0x17 */ u8 parallaxModeOrAutoSpeed;
     /* 0x18 */ u16 autoScrollDirection;
-    /* 0x1A */ u16 unk_1A;
+    /* 0x1A */ u16 autoSpeedOrWaveMode;
     /* 0x1C */ u8 pad_1C[0x4];
     /* 0x20 */ u16 scrollX;
     /* 0x22 */ u16 scrollY;
@@ -3025,7 +3025,7 @@ struct MapPackEntry {
 
 struct MapPropData {
     /* 0x00 */ s32 kind;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ s32 subKind;
     /* 0x08 */ u8 pad_08[0x4];
     /* 0x0C */ struct MapObjectRecord *record;
 };
@@ -3035,21 +3035,21 @@ struct MapTriggerRecord {
     /* 0x02 */ s16 posX;
     /* 0x04 */ s16 posY;
     /* 0x06 */ s16 posZ;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 unk_0B;
+    /* 0x08 */ u8 typeParam0;
+    /* 0x09 */ u8 typeParam1;
+    /* 0x0A */ u8 typeParam2;
+    /* 0x0B */ u8 typeParam3;
     /* 0x0C */ u8 rewardDigits[4];
 };
 
 struct MapTriggerParams {
     /* 0x00 */ u8 pad_00[0x8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 unk_0B;
+    /* 0x08 */ u8 typeParam0;
+    /* 0x09 */ u8 typeParam1;
+    /* 0x0A */ u8 typeParam2;
+    /* 0x0B */ u8 typeParam3;
     /* 0x0C */ u8 pad_0C[0x1];
-    /* 0x0D */ u8 unk_0D;
+    /* 0x0D */ u8 exitId;
 };
 
 struct MapTriggerPlayerStats {
@@ -3064,7 +3064,7 @@ struct Menu {
     /* 0x04 */ s32 characterIndex;
     /* 0x08 */ s16 cursor;
     /* 0x0A */ s16 listCursor;
-    /* 0x0C */ s16 unk_0C;
+    /* 0x0C */ s16 weaponPositionOrShopCategory;
     /* 0x0E */ s16 armorPosition;
     /* 0x10 */ s16 subState;
     /* 0x12 */ u16 confirmYes;
@@ -3087,9 +3087,9 @@ struct Menu {
     /* 0x424 */ s16 listCount;
     /* 0x426 */ u16 frameCounter;
     /* 0x428 */ u16 menuFlags;
-    /* 0x42A */ u16 unk_42A;
+    /* 0x42A */ u16 levelUpFlags;
     /* 0x42C */ u16 saveStatus;
-    /* 0x42E */ u16 unk_42E;
+    /* 0x42E */ u16 maxWeapons;
     /* 0x430 */ s16 maxArmor;
     /* 0x432 */ u16 unk_432;
     /* 0x434 */ u16 unk_434;
@@ -3101,12 +3101,12 @@ struct Menu {
 
 struct CharacterGraphicsArchive {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
+    /* 0x04 */ s32 topLeftPieceOffset;
+    /* 0x08 */ s32 topSecondPieceOffset;
+    /* 0x0C */ s32 bottomLeftOrTopRightPieceOffset;
+    /* 0x10 */ s32 bottomRowPieceOffset;
+    /* 0x14 */ s32 bottomMiddleOrRightPieceOffset;
+    /* 0x18 */ s32 bottomRightPieceOffset;
 };
 
 struct AccessoryBonusRecord {
@@ -3120,9 +3120,9 @@ struct AccessoryBonusRecord {
 
 struct MenuWork {
     /* 0x00 */ u8 pad_00[0x44A];
-    /* 0x44A */ u16 unk_44A;
-    /* 0x44C */ u16 unk_44C;
-    /* 0x44E */ u16 unk_44E;
+    /* 0x44A */ u16 ownedCountTens;
+    /* 0x44C */ u16 ownedCountOnes;
+    /* 0x44E */ u16 ownedCountSuffix;
 };
 
 struct Motion1D {
@@ -3147,7 +3147,7 @@ struct MpodStats {
 struct OamBufferEntry {
     /* 0x00 */ u32 attr01;
     /* 0x04 */ u16 attr2;
-    /* 0x06 */ u16 unk_06;
+    /* 0x06 */ u16 affineParam;
 };
 
 struct OamListNode {
@@ -3224,15 +3224,15 @@ struct BomberEntity {
 
 struct PangoBombData {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ s32 kickable;
+    /* 0x08 */ s32 kickTimer;
     /* 0x0C */ struct BomberEntity *owner;
 };
 
 struct BomberStats {
     /* 0x00 */ u8 pad_00[0x4];
     /* 0x04 */ struct AttackRecord *attack;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 attackArg;
     /* 0x0C */ u8 pad_0C[0x8];
     /* 0x14 */ u16 attackPower;
     /* 0x16 */ u16 specialPower;
@@ -3257,15 +3257,15 @@ struct PauseMenuEntity {
     /* 0x03 */ u8 substate;
     /* 0x04 */ u8 pad_04[0x40];
     /* 0x44 */ s32 cursor;
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ s32 unk_4C;
-    /* 0x50 */ s32 unk_50;
+    /* 0x48 */ s32 selection;
+    /* 0x4C */ s32 frameChangeStep;
+    /* 0x50 */ s32 frameGraphic;
 };
 
 struct PickupData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 itemTypeOrAmount;
     /* 0x04 */ s32 itemNumber;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 visibleOrShowTimer;
     /* 0x0C */ s32 kind;
 };
 
@@ -3275,10 +3275,10 @@ struct MapObjectRecord {
     /* 0x04 */ s16 y;
     /* 0x06 */ s16 z;
     /* 0x08 */ u8 kind;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 unk_0B;
-    /* 0x0C */ u8 unk_0C[4];
+    /* 0x09 */ u8 typeParam1;
+    /* 0x0A */ u8 typeParam2;
+    /* 0x0B */ u8 typeParam3;
+    /* 0x0C */ u8 typeParams4To7[4];
 };
 
 struct ItemIdDigits {
@@ -3290,19 +3290,19 @@ struct ItemIdDigits {
 };
 
 struct PlayerData {
-    /* 0x00 */ struct Entity *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ struct AttackRecord *unk_0C;
+    /* 0x00 */ struct Entity *timerShotOrDirection;
+    /* 0x04 */ s32 targetIndexOrCounter;
+    /* 0x08 */ s32 counterOrHitFlag;
+    /* 0x0C */ struct AttackRecord *savedAttackQueuedOrVelocity;
     /* 0x10 */ u8 pad_10[0x4];
     /* 0x14 */ s16 attackType;
-    /* 0x16 */ s16 unk_16;
+    /* 0x16 */ s16 chargeButton;
     /* 0x18 */ s16 invincibilityTimer;
     /* 0x1A */ u8 pad_1A[0x2];
     /* 0x1C */ s32 sprite;
     /* 0x20 */ struct Stats *stats;
     /* 0x24 */ s16 floorDamageTimer;
-    /* 0x26 */ s16 unk_26;
+    /* 0x26 */ s16 stageExp;
 };
 
 struct PlayerEffectData {
@@ -3371,7 +3371,7 @@ struct PlayerSetHpStats {
 };
 
 struct PlayerShotData {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ s32 timer;
     /* 0x04 */ u8 pad_04[0x8];
     /* 0x0C */ struct ShooterEntity *owner;
 };
@@ -3379,7 +3379,7 @@ struct PlayerShotData {
 struct ShooterStats {
     /* 0x00 */ u8 pad_00[0x4];
     /* 0x04 */ struct AttackRecord *attack;
-    /* 0x08 */ s32 unk_08;
+    /* 0x08 */ s32 attackArg;
     /* 0x0C */ u8 pad_0C[0x8];
     /* 0x14 */ u16 attackPower;
     /* 0x16 */ u16 specialPower;
@@ -3389,7 +3389,7 @@ struct ShooterStats {
     /* 0x20 */ struct Entity *characterRecord;
     /* 0x24 */ u8 pad_24[0x2];
     /* 0x26 */ s8 shotCount;
-    /* 0x27 */ s8 unk_27;
+    /* 0x27 */ s8 characterIndex;
 };
 
 struct ShooterEntity {
@@ -3402,7 +3402,7 @@ struct ShooterEntity {
     /* 0x30 */ u8 pad_30[0x8];
     /* 0x38 */ struct ShooterStats *stats;
     /* 0x3C */ u8 pad_3C[0xC];
-    /* 0x48 */ s32 unk_48;
+    /* 0x48 */ s32 burstShotCount;
 };
 
 struct PlayerWarpData {
@@ -3416,7 +3416,7 @@ struct PortraitData {
     /* 0x00 */ s32 timer;
     /* 0x04 */ s32 portrait;
     /* 0x08 */ s32 nextPortrait;
-    /* 0x0C */ s32 unk_0C;
+    /* 0x0C */ s32 portraitCopy;
 };
 
 struct PressStartLetterData {
@@ -3444,8 +3444,8 @@ struct SaveProgressHeader {
     /* 0x15 */ u8 nextStage;
     /* 0x16 */ u8 nextArea;
     /* 0x17 */ u8 nextEntrance;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
+    /* 0x18 */ s32 reservedZero0;
+    /* 0x1C */ s32 reservedZero1;
     /* 0x20 */ u16 klonoaLevel;
     /* 0x22 */ u16 klonoaExp;
     /* 0x24 */ u16 klonoaHp;
@@ -3506,8 +3506,8 @@ struct SaveWriteBuffer {
     /* 0x84 */ u8 keyItemQuantities[0x20];
     /* 0xA4 */ u8 consumableQuantities[8];
     /* 0xAC */ u8 pad_AC[0xC0];
-    /* 0x16C */ u16 unk_16C;
-    /* 0x16E */ u16 unk_16E;
+    /* 0x16C */ u16 alwaysZero1;
+    /* 0x16E */ u16 alwaysZero2;
 };
 
 struct EepromConfig {
@@ -3532,9 +3532,9 @@ struct KeyState {
 };
 
 struct ScreenTransitionData {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x00 */ s32 timer;
+    /* 0x04 */ s32 fadeSpeedOrBaseTile;
+    /* 0x08 */ s32 stopMusicOrFrameIndex;
     /* 0x0C */ struct FileData *archiveOrTargetMode;
 };
 
@@ -3562,9 +3562,9 @@ struct Shop {
 
 struct ShopId {
     /* 0x00 */ u8 kind;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
+    /* 0x01 */ u8 townDigit;
+    /* 0x02 */ u8 stockDigit;
+    /* 0x03 */ u8 rankStockDigit;
 };
 
 struct EquipmentRecord {
@@ -3576,70 +3576,70 @@ struct EquipmentRecord {
 
 struct ShopInitArchive {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
+    /* 0x04 */ s32 equipmentPanelOffset;
+    /* 0x08 */ s32 itemPanelOffset;
+    /* 0x0C */ s32 customizeHintOffset;
+    /* 0x10 */ s32 townGraphicsOffset;
+    /* 0x14 */ s32 weaponShopPortraitsOffset;
+    /* 0x18 */ s32 armorShopPortraitsOffset;
 };
 
 struct ShopStockRecord {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
+    /* 0x00 */ u8 itemCharacter;
+    /* 0x01 */ u8 itemCategory;
+    /* 0x02 */ u8 itemDigit1;
+    /* 0x03 */ u8 itemDigit2;
     /* 0x04 */ u16 count;
 };
 
 struct ShopFullTextArchive {
     /* 0x00 */ u8 pad_00[0x34];
-    /* 0x34 */ s32 unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
+    /* 0x34 */ s32 cannotCarryMoreTextOffset;
+    /* 0x38 */ s32 belongingsFullTextOffset;
+    /* 0x3C */ s32 klonoaNameOffset;
+    /* 0x40 */ s32 guntzNameOffset;
+    /* 0x44 */ s32 pangoNameOffset;
     /* 0x48 */ u8 pad_48[0x1C];
-    /* 0x64 */ s32 unk_64;
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
+    /* 0x64 */ s32 weaponWordOffset;
+    /* 0x68 */ s32 armorWordOffset;
+    /* 0x6C */ s32 accessoryWordOffset;
 };
 
 struct ShopPanelArchive {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
+    /* 0x04 */ s32 topLeftPieceOffset;
+    /* 0x08 */ s32 topMiddlePieceOffset;
+    /* 0x0C */ s32 topRightPieceOffset;
+    /* 0x10 */ s32 bottomLeftPieceOffset;
+    /* 0x14 */ s32 bottomMiddlePieceOffset;
+    /* 0x18 */ s32 bottomRightPieceOffset;
 };
 
 struct ShopPortraitArchive {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
+    /* 0x04 */ s32 topLeftPieceOffset;
+    /* 0x08 */ s32 bottomLeftPieceOffset;
+    /* 0x0C */ s32 rightTopPieceOffset;
+    /* 0x10 */ s32 rightMiddlePieceOffset;
+    /* 0x14 */ s32 rightBottomPieceOffset;
 };
 
 struct ShopMenuTextArchive {
     /* 0x00 */ u8 pad_00[0x20];
-    /* 0x20 */ s32 unk_20;
+    /* 0x20 */ s32 mainMenuTextOffset;
     /* 0x24 */ u8 pad_24[0x50];
-    /* 0x74 */ s32 unk_74;
-    /* 0x78 */ s32 unk_78;
-    /* 0x7C */ s32 unk_7C;
-    /* 0x80 */ s32 unk_80;
+    /* 0x74 */ s32 shop511HighRankTextOffset;
+    /* 0x78 */ s32 shop511LowRankTextOffset;
+    /* 0x7C */ s32 shop721HighRankTextOffset;
+    /* 0x80 */ s32 shop721LowRankTextOffset;
 };
 
 struct ShopUpdateArchive {
     /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ s32 equipmentPanelOffset;
+    /* 0x08 */ s32 itemPanelOffset;
     /* 0x0C */ u8 pad_0C[0x4];
-    /* 0x10 */ s32 unk_10;
+    /* 0x10 */ s32 townGraphicsOffset;
 };
 
 struct ShopSellCharacter {
@@ -3676,27 +3676,27 @@ struct SpriteInfo3 {
 };
 
 struct SpriteInfo4 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ volatile u16 unk_02;
+    /* 0x00 */ u16 yBits;
+    /* 0x02 */ volatile u16 xBits;
 };
 
 struct SpriteInfo5 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ volatile u16 unk_02;
+    /* 0x00 */ u16 yBits;
+    /* 0x02 */ volatile u16 xBits;
 };
 
 struct SpriteInfo6 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ volatile u16 unk_02;
+    /* 0x00 */ u16 yBits;
+    /* 0x02 */ volatile u16 xBits;
 };
 
 struct SpriteInfo7 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ volatile u16 unk_02;
+    /* 0x00 */ u16 yBits;
+    /* 0x02 */ volatile u16 xBits;
 };
 
 struct StageTitleData {
-    /* 0x00 */ s32 unk_00[4];
+    /* 0x00 */ s32 titleWork[4];
 };
 
 struct StageTitleEntity {
@@ -3815,7 +3815,7 @@ struct TimeAttackInitWork {
     /* 0x462 */ u8 courseFinished;
     /* 0x463 */ u8 pad_463[0x1];
     /* 0x464 */ u8 arrowTimer;
-    /* 0x465 */ u8 unk_465;
+    /* 0x465 */ u8 clearedWithArrowTimer;
     /* 0x466 */ u8 pad_466[0x2];
     /* 0x468 */ u8 courseIds[8];
     /* 0x470 */ u8 courseCleared[8];
@@ -3933,7 +3933,7 @@ struct TimeLimitEntity {
     /* 0x08 */ u8 pad_08[0x4];
     /* 0x0C */ s32 posZ;
     /* 0x10 */ u8 pad_10[0x1D];
-    /* 0x2D */ s8 unk_2D;
+    /* 0x2D */ s8 warningActive;
     /* 0x2E */ u8 pad_2E[0xA];
     /* 0x38 */ u8 *stats;
     /* 0x3C */ u8 pad_3C[0x8];
@@ -3992,13 +3992,13 @@ struct TopicMenuWork {
     /* 0x0E */ s8 textLineCount;
     /* 0x0F */ s8 prevTextScroll;
     /* 0x10 */ s8 maxTitleLength;
-    /* 0x11 */ s8 unk_11;
+    /* 0x11 */ s8 totalTopicCount;
     /* 0x12 */ u8 pad_12[0x2];
     /* 0x14 */ s32 topicIndex;
     /* 0x18 */ s16 savedScreenWidth;
     /* 0x1A */ u16 savedScreenHeight;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
+    /* 0x1C */ u16 bgScrollX;
+    /* 0x1E */ u16 bgScrollY;
     /* 0x20 */ s32 windowX;
     /* 0x24 */ s32 windowY;
     /* 0x28 */ u8 unlockedBits[0x10];
@@ -4014,7 +4014,7 @@ struct TopicMenuWork {
     /* 0x1054 */ s32 cursorZ;
     /* 0x1058 */ s32 cursorDirection;
     /* 0x105C */ u8 arrowTimer;
-    /* 0x105D */ u8 unk_105D;
+    /* 0x105D */ u8 clearedWithArrowTimer;
     /* 0x105E */ u8 pad_105E[0x2];
     /* 0x1060 */ u8 frameGraphic[0x800];
     /* 0x1860 */ u8 graphicBuffer[0x800];
@@ -4022,20 +4022,20 @@ struct TopicMenuWork {
 
 struct WorldMapExitCode {
     /* 0x00 */ u8 kind;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u8 unk_04;
+    /* 0x01 */ u8 worldDigit;
+    /* 0x02 */ u8 indexDigit;
+    /* 0x03 */ u8 partDigit;
+    /* 0x04 */ u8 terminator;
 };
 
 struct WorldMapInfo {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s8 unk_02;
-    /* 0x03 */ s8 unk_03;
+    /* 0x00 */ s16 objectId;
+    /* 0x02 */ s8 angleLowOrAction;
+    /* 0x03 */ s8 angleHighOrArgument;
     /* 0x04 */ s16 radius;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
+    /* 0x06 */ s16 nodeParam;
+    /* 0x08 */ s16 nodeX;
+    /* 0x0A */ s16 nodeY;
 };
 
 struct WorldMapInfo10 {
@@ -4051,7 +4051,7 @@ struct WorldMapObjects {
     /* 0x12 */ u8 pad_12[0x2];
     /* 0x14 */ s16 objectCount;
     /* 0x16 */ u8 pad_16[0x2];
-    /* 0x18 */ s16 unk_18;
+    /* 0x18 */ s16 frameEntryCount;
     /* 0x1A */ u8 pad_1A[0x2];
     /* 0x1C */ s16 tileCount;
     /* 0x1E */ u8 pad_1E[0x6];
@@ -4090,8 +4090,8 @@ struct WorldMapObjectsInit {
     /* 0x12 */ s16 maxPalettes;
     /* 0x14 */ s16 objectCount;
     /* 0x16 */ s16 maxObjects;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
+    /* 0x18 */ s16 frameEntryCount;
+    /* 0x1A */ s16 maxFrameEntries;
     /* 0x1C */ s16 tileCount;
     /* 0x1E */ s16 maxTiles;
     /* 0x20 */ void *buffers[4];
@@ -4110,9 +4110,9 @@ struct WorldMapObject {
 
 struct WorldMapInfo8 {
     /* 0x00 */ u8 pad_00[0x18];
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
+    /* 0x18 */ u16 ailmentColor0;
+    /* 0x1A */ u16 ailmentColor1;
+    /* 0x1C */ u16 ailmentColor2;
 };
 
 struct WorldMapProgress {
@@ -4125,25 +4125,25 @@ struct WorldMapWork {
     /* 0x1002 */ u16 pressedKeys;
     /* 0x1004 */ u16 repeatKeys;
     /* 0x1006 */ u8 pad_1006[0x22];
-    /* 0x1028 */ u8 unk_1028;
-    /* 0x1029 */ u8 unk_1029;
+    /* 0x1028 */ u8 viewEditMode;
+    /* 0x1029 */ u8 drawBuffer;
     /* 0x102A */ s8 screenMode;
     /* 0x102B */ s8 world;
     /* 0x102C */ s8 node;
     /* 0x102D */ s8 shownNode;
     /* 0x102E */ s8 revealTimer;
     /* 0x102F */ s8 noticeTimer;
-    /* 0x1030 */ s16 unk_1030;
+    /* 0x1030 */ s16 projectionDistance;
     /* 0x1032 */ s16 centerX;
     /* 0x1034 */ s16 centerY;
-    /* 0x1036 */ s16 unk_1036;
+    /* 0x1036 */ s16 cameraDistance;
     /* 0x1038 */ s16 scaleY;
     /* 0x103A */ s16 scaleX;
     /* 0x103C */ s16 rotation;
     /* 0x103E */ u8 frameCounter;
-    /* 0x103F */ u8 unk_103F;
-    /* 0x1040 */ s8 unk_1040;
-    /* 0x1041 */ s8 unk_1041;
+    /* 0x103F */ u8 labelTimer;
+    /* 0x1040 */ s8 shownLabelFile;
+    /* 0x1041 */ s8 nextLabelFile;
     /* 0x1042 */ s16 nextAnim;
     /* 0x1044 */ s16 currentAnim;
     /* 0x1046 */ s16 nextDirection;
@@ -4153,8 +4153,8 @@ struct WorldMapWork {
     /* 0x1050 */ s32 targetY;
     /* 0x1054 */ s32 positionX;
     /* 0x1058 */ s32 positionY;
-    /* 0x105C */ s32 unk_105C;
-    /* 0x1060 */ struct WorldMapFile *unk_1060;
+    /* 0x105C */ s32 groundSlope;
+    /* 0x1060 */ struct WorldMapFile *areaTiles;
     /* 0x1064 */ struct Sprite *playerSprite;
     /* 0x1068 */ s32 playerX;
     /* 0x106C */ s32 playerY;
@@ -4163,10 +4163,10 @@ struct WorldMapWork {
     /* 0x1078 */ s32 noticeX;
     /* 0x107C */ s32 noticeY;
     /* 0x1080 */ s32 noticeZ;
-    /* 0x1084 */ s16 unk_1084[0x80];
-    /* 0x1184 */ s16 unk_1184[0x80];
-    /* 0x1284 */ s16 unk_1284[0xA0];
-    /* 0x13C4 */ s16 unk_13C4[0xA0];
+    /* 0x1084 */ s16 tileSlots1[0x80];
+    /* 0x1184 */ s16 tileSlots0[0x80];
+    /* 0x1284 */ s16 lineScales[0xA0];
+    /* 0x13C4 */ s16 lineOffsetsY[0xA0];
     /* 0x1504 */ s16 unk_1504;
     /* 0x1506 */ u8 pad_1506[0x9FE];
     /* 0x1F04 */ u16 flags;
@@ -4179,12 +4179,12 @@ struct WorldMapWork {
     /* 0x1F11 */ u8 klonoaCondition;
     /* 0x1F12 */ u8 guntzCondition;
     /* 0x1F13 */ u8 pangoCondition;
-    /* 0x1F14 */ s16 unk_1F14;
+    /* 0x1F14 */ s16 altPlayerSprite;
     /* 0x1F16 */ s16 moveSoundTimer;
 };
 
 struct WorldMapFile {
-    /* 0x00 */ u16 unk_00;
+    /* 0x00 */ u16 sizeOrPanelTileCount;
     /* 0x02 */ u8 attr0High;
     /* 0x03 */ u8 attr1High;
     /* 0x04 */ u8 tileCount;
@@ -4192,9 +4192,9 @@ struct WorldMapFile {
     /* 0x06 */ u8 pad_06[0x6];
     /* 0x0C */ u8 worldTile;
     /* 0x0D */ u8 worldTileCount;
-    /* 0x0E */ u8 unk_0E;
-    /* 0x0F */ u8 unk_0F;
-    /* 0x10 */ u32 unk_10;
+    /* 0x0E */ u8 nodeLabelTile;
+    /* 0x0F */ u8 nodeLabelTileCount;
+    /* 0x10 */ u32 tilesSizeOrPanelMap;
     /* 0x14 */ u32 tilesOffset;
     /* 0x18 */ u32 tilemapSize;
     /* 0x1C */ u32 tilemapOffset;
@@ -4253,26 +4253,26 @@ struct GlobalVars {
 struct SharedWork {
     /* 0x00 */ u8 pad_00[0x2];
     /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 unk_04;
+    /* 0x04 */ u8 direction;
     /* 0x05 */ u8 pad_05[0x2];
-    /* 0x07 */ u8 unk_07;
-    /* 0x08 */ s8 unk_08;
+    /* 0x07 */ u8 partCommands;
+    /* 0x08 */ s8 spawnXLowByte;
     /* 0x09 */ u8 pad_09[0x1];
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ u16 unk_12;
-    /* 0x14 */ s8 unk_14;
+    /* 0x0A */ u16 spawnXHigh;
+    /* 0x0C */ u16 spawnYLow;
+    /* 0x0E */ u16 spawnYHigh;
+    /* 0x10 */ u16 spawnZLow;
+    /* 0x12 */ u16 spawnZHigh;
+    /* 0x14 */ s8 sideToggle;
     /* 0x15 */ u8 pad_15[0x1];
-    /* 0x16 */ s8 unk_16;
+    /* 0x16 */ s8 trailSpawnCount;
     /* 0x17 */ u8 pad_17[0x1];
     /* 0x18 */ s16 entity80Count;
     /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
+    /* 0x1C */ u16 partCountLow;
+    /* 0x1E */ u16 partCountHigh;
     /* 0x20 */ u8 pad_20[0x4];
-    /* 0x24 */ s32 unk_24;
+    /* 0x24 */ s32 topPart;
     /* 0x28 */ u8 pad_28[0x20];
     /* 0x48 */ s32 chainReleased;
 };

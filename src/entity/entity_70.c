@@ -117,7 +117,7 @@ struct Entity *Entity70_Spawn(struct Vec3 *a, struct Entity *b, s32 c)
   t = Entity_GetAngleToPlayer(p) << 8;
   t += -0x8000;
   q->angle = t;
-  q->unk_0A = c << 8;
+  q->spawnAngle = c << 8;
   q->orbitRadius = ((s32 (*)(u8 *)) Entity_GetDistanceToPlayer)(p);
   if (q->orbitRadius < 0)
   {
@@ -221,7 +221,7 @@ void Entity70_State4(struct Entity *self, struct Entity70Data *data)
   struct Entity *temp_r1;
   temp_r1 = data->owner;
   *((u8 *) (&ENTITY_DATA(temp_r1, Entity70Data)->angle)) -= 1;
-  if (((s32) self->stats->unk_00) <= 0)
+  if (((s32) self->stats->hp) <= 0)
   {
     if (IsWorld10() == 0)
     {
@@ -266,11 +266,11 @@ void Entity70_Update(struct Entity *p)
     if (!(q->flags & 0x8000))
     {
       struct Stats *s = p->stats;
-      if (*((s16 *) (&s->unk_2C)))
+      if (*((s16 *) (&s->statusFlagsOrGaugeTimer)))
       {
-        (*((s16 *) (&s->unk_2C)))--;
+        (*((s16 *) (&s->statusFlagsOrGaugeTimer)))--;
       }
-      if (s->unk_00 <= 0)
+      if (s->hp <= 0)
       {
         q->flags |= 0x8000;
         p->state = 4;

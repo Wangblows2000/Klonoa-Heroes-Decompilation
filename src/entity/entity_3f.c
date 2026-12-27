@@ -74,7 +74,7 @@ void Entity3F_DrawScaledX(struct Entity *arg0)
 void Entity3F_State2_Sub1(struct Entity *self, struct Entity3FInfo *data)
 {
   data->linkedEntity = self;
-  data->unk_06 = 0;
+  data->childNumberOrAngle = 0;
   data->flags = 0x7FFF & data->flags;
   data->formationPhase = 0;
   self->substate = 2;
@@ -82,7 +82,7 @@ void Entity3F_State2_Sub1(struct Entity *self, struct Entity3FInfo *data)
 
 void Entity3F_State2_Sub2(struct Entity *self, struct Entity3FInfo *data)
 {
-  data->unk_04 = 0;
+  data->angle = 0;
   data->timer = 6;
   self->substate = 0x1B;
   data->nextSubstate = 3;
@@ -96,12 +96,12 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FInfo *data)
   s32 v0;
   struct Vec3 pos;
   struct Stats *s = self->stats;
-  struct Entity *t = s->unk_20;
+  struct Entity *t = s->placementOrCharacterRecord;
   s32 i;
   s32 k;
   self->velX = (self->velY = (self->velZ = 0));
   k = Random_Next() % 4;
-  data->formationPhase = (data->unk_06 = 0);
+  data->formationPhase = (data->childNumberOrAngle = 0);
   i = 0;
   while (i < 4)
   {
@@ -124,8 +124,8 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FInfo *data)
     }
     else
     {
-      Entity6B_SpawnFromParent(s->unk_20, self, &pos, data->unk_06);
-      data->unk_06 += 1;
+      Entity6B_SpawnFromParent(s->placementOrCharacterRecord, self, &pos, data->childNumberOrAngle);
+      data->childNumberOrAngle += 1;
     }
     i++;
   }
@@ -202,21 +202,21 @@ void Entity3F_State2_Sub6(struct Entity *self, struct Entity3FInfo *data)
   self->accelZ = 0;
   self->accelY = 0;
   self->accelX = 0;
-  data->unk_0E = 0x14;
-  data->unk_04 = Random_Next();
+  data->orbitRadiusOrTimer = 0x14;
+  data->angle = Random_Next();
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0);
   self->substate = 7;
 }
 
 void Entity3F_State2_Sub7(struct Entity *self, struct Entity3FInfo *data)
 {
-  data->unk_0E -= 1;
-  if (data->unk_0E <= 0)
+  data->orbitRadiusOrTimer -= 1;
+  if (data->orbitRadiusOrTimer <= 0)
   {
-    data->unk_0E = 20;
-    data->unk_04 = Random_Next() % 128 - 64 + data->unk_04;
-    self->accelX = (gSineTable[data->unk_04 + 0x40 & 0xFF] >> 4) * 10 / 256;
-    self->accelZ = (gSineTable[data->unk_04] >> 4) * 10 / 256;
+    data->orbitRadiusOrTimer = 20;
+    data->angle = Random_Next() % 128 - 64 + data->angle;
+    self->accelX = (gSineTable[data->angle + 0x40 & 0xFF] >> 4) * 10 / 256;
+    self->accelZ = (gSineTable[data->angle] >> 4) * 10 / 256;
     self->accelY = 0;
   }
   if (data->flags & 1)
@@ -225,7 +225,7 @@ void Entity3F_State2_Sub7(struct Entity *self, struct Entity3FInfo *data)
     self->velZ = 0;
     self->accelX = -self->accelX;
     self->accelZ = -self->accelZ;
-    data->unk_04 += 0x80;
+    data->angle += 0x80;
   }
   self->velX += self->accelX;
   self->velZ += self->accelZ;
@@ -237,7 +237,7 @@ void Entity3F_State2_Sub7(struct Entity *self, struct Entity3FInfo *data)
     {
       self->velX = (self->velY = (self->velZ = 0));
       Sprite_SetAnim(self->sprite, self->direction, 2);
-      data->unk_0E = 12;
+      data->orbitRadiusOrTimer = 12;
       m4aSongNumStart(0xE1);
       self->substate = 8;
     }
@@ -258,13 +258,13 @@ void Entity3F_State2_Sub8(struct Entity *self, struct Entity3FInfo *data)
     EntityAA_SpawnAttached(self, 1, 0);
   }
   data->timer = ((u16) data->timer) - 1;
-  temp_r0 = ((u16) data->unk_0E) - 1;
-  data->unk_0E = ((u16) data->unk_0E) - 1;
+  temp_r0 = ((u16) data->orbitRadiusOrTimer) - 1;
+  data->orbitRadiusOrTimer = ((u16) data->orbitRadiusOrTimer) - 1;
   if (temp_r0 << 0x10 == 0)
   {
     Entity_SetAttackRecord(self, 4);
     self->flags |= 0x800;
-    temp_r0_2 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     if (temp_r0_2 != 0)
     {
       Player_Knockback(temp_r0_2, (s8) ((u8) self->direction), 1, 1);
@@ -275,7 +275,7 @@ void Entity3F_State2_Sub8(struct Entity *self, struct Entity3FInfo *data)
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0);
-    data->unk_0E = 0U;
+    data->orbitRadiusOrTimer = 0U;
     self->substate = 7;
   }
 }
@@ -288,7 +288,7 @@ void Entity3F_State2_Sub9(struct Entity *self, struct Entity3FInfo *data)
   }
   else
   {
-    if (data->unk_06 > 0)
+    if (data->childNumberOrAngle > 0)
     {
       self->substate = 0xA;
     }
@@ -304,7 +304,7 @@ void Entity3F_State2_Sub10(struct Entity *self, struct Entity3FInfo *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_04 = Entity_GetDirection8ToPlayer(self);
+  data->angle = Entity_GetDirection8ToPlayer(self);
   data->timer = 6;
   self->substate = 0x1B;
   data->nextSubstate = 0xB;
@@ -321,7 +321,7 @@ void Entity3F_State2_Sub12(struct Entity *self, struct Entity3FInfo *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 2);
   data->timer = 0xC;
-  data->unk_0E = 5;
+  data->orbitRadiusOrTimer = 5;
   self->substate = 0xD;
 }
 
@@ -339,7 +339,7 @@ void Entity3F_State2_Sub13(struct Entity *self, struct Entity3FInfo *data)
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
-    if ((data->unk_0E = ((u16) data->unk_0E) - 1) << 0x10 <= 0)
+    if ((data->orbitRadiusOrTimer = ((u16) data->orbitRadiusOrTimer) - 1) << 0x10 <= 0)
     {
       if (0x2000 & data->flags)
       {
@@ -402,7 +402,7 @@ void Entity3F_State2_Sub18(struct Entity *self, struct Entity3FInfo *data)
   {
     self->velY = 0x800;
     data->flags = 0x8000 | data->flags;
-    data->timer = data->unk_06 * 0x14 + 0x78;
+    data->timer = data->childNumberOrAngle * 0x14 + 0x78;
     self->substate += 1;
     m4aSongNumStart(0xDE);
   }
@@ -434,7 +434,7 @@ void Entity3F_State2_Sub19(struct Entity *self, struct Entity3FInfo *data)
     }
     self->velY = 0xFFFFF800;
     self->callback = 0;
-    self->stats->unk_24 = EntityAA_SpawnAttached(self, 3, 1);
+    self->stats->cursorOrAttachedEntity = EntityAA_SpawnAttached(self, 3, 1);
     self->substate += 1;
   }
 }
@@ -452,7 +452,7 @@ void Entity3F_State2_Sub20(struct Entity *self, struct Entity3FInfo *data)
     self->callback = Entity_DrawSprite;
     Sprite_Resume(self->sprite);
     data->flags = 0x7FFF & data->flags;
-    *((s32 *) (&ENTITY_DATA(self->stats->unk_24, Entity3FData)->angle)) = 0;
+    *((s32 *) (&ENTITY_DATA(self->stats->cursorOrAttachedEntity, Entity3FData)->angle)) = 0;
     EntityAA_SpawnAttached(self, 4, 0);
   }
 }
@@ -483,7 +483,7 @@ void Entity3F_State2_Sub22(struct Entity *self, struct Entity3FInfo *data)
   Sprite_SetAnim(self->sprite, self->direction, 4);
   if (self->direction != 0)
   {
-    data->unk_04 = 0;
+    data->angle = 0;
     data->timer = 6;
     self->substate = 0x1B;
     var_r0 = 0x16;
@@ -532,7 +532,7 @@ void Entity3F_State2(struct Entity *self, struct Entity3FInfo *data)
         }
         else
         {
-          if (t->unk_00 <= 0 && !(data->flags & 0x8000))
+          if (t->hp <= 0 && !(data->flags & 0x8000))
           {
             self->substate = 0x1D;
             data->flags |= 0x8000;
@@ -542,7 +542,7 @@ void Entity3F_State2(struct Entity *self, struct Entity3FInfo *data)
     }
     else
     {
-      if (t->unk_00 <= 0)
+      if (t->hp <= 0)
       {
         self->substate = 0x16;
         data->flags |= 0x8000;
@@ -571,13 +571,13 @@ void Entity3F_State3_Sub1(struct Entity *self, struct Entity3FInfo *data)
 {
   data->flags = 0x7FFF & data->flags;
   data->formationPhase = 0;
-  data->linkedEntity = Entity3F_SpawnChildState3(self->stats->unk_20, self);
+  data->linkedEntity = Entity3F_SpawnChildState3(self->stats->placementOrCharacterRecord, self);
   self->substate = 2;
 }
 
 void Entity3F_State3_Sub2(struct Entity *self, struct Entity3FInfo *data)
 {
-  struct Entity *q = self->stats->unk_20;
+  struct Entity *q = self->stats->placementOrCharacterRecord;
   do
   {
     self->accelX = *((s16 *) (&q->posX)) + Random_Next() % q->posY - q->posY / 2 << 8;
@@ -667,13 +667,13 @@ void Entity3F_State3_Sub6(struct Entity *self, struct Entity3FInfo *data)
   {
     do
     {
-      data->unk_04 = Random_Next();
+      data->angle = Random_Next();
     }
-    while (((u32) ((data->unk_04 - p->angle & 0xFF) - 9)) > 0xEE);
+    while (((u32) ((data->angle - p->angle & 0xFF) - 9)) > 0xEE);
     Sprite_SetAnim(self->sprite, self->direction, 0);
     data->formationPhase = 0;
     data->timer = (Random_Next() & 0x1F) + 180;
-    data->unk_06 = Entity_GetAngleToPlayer(self);
+    data->childNumberOrAngle = Entity_GetAngleToPlayer(self);
     self->substate = 7;
   }
 }
@@ -688,11 +688,11 @@ void Entity3F_State3_Sub7(struct Entity *self, struct Entity3FInfo *data)
   }
   if (data->flags & 1)
   {
-    data->unk_04 = CollisionMap_ReflectAngle(&self->posX, &self->velX, data->unk_04);
+    data->angle = CollisionMap_ReflectAngle(&self->posX, &self->velX, data->angle);
   }
-  data->unk_06 = Entity_GetAngleToPlayer(self);
-  self->velX = (gSineTable[data->unk_04 + 0x40 & 0xFF] >> 4) * 0x180 / 256;
-  self->velZ = (gSineTable[data->unk_04] >> 4) * 0x180 / 256;
+  data->childNumberOrAngle = Entity_GetAngleToPlayer(self);
+  self->velX = (gSineTable[data->angle + 0x40 & 0xFF] >> 4) * 0x180 / 256;
+  self->velZ = (gSineTable[data->angle] >> 4) * 0x180 / 256;
   if (data->flags & 0x2000)
   {
     q = Entity3F_GetParentData(data);
@@ -700,7 +700,7 @@ void Entity3F_State3_Sub7(struct Entity *self, struct Entity3FInfo *data)
     {
       return;
     }
-    if ((q->unk_06 & 0x7C) == (((u8) data->unk_06) & 0x7C) && (((s8) q->unk_06) & 0x80) != (data->unk_06 & 0x80))
+    if ((q->childNumberOrAngle & 0x7C) == (((u8) data->childNumberOrAngle) & 0x7C) && (((s8) q->childNumberOrAngle) & 0x80) != (data->childNumberOrAngle & 0x80))
     {
       q->flags |= 0x10;
       data->flags |= 0x10;
@@ -755,7 +755,7 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FInfo *data)
   {
     self->velX = (self->velY = (self->velZ = 0));
     Sprite_SetAnim(self->sprite, self->direction, 4);
-    data->unk_04 = 0;
+    data->angle = 0;
     data->timer = 6;
     self->substate = 0x11;
     data->nextSubstate = 0xB;
@@ -837,7 +837,7 @@ void Entity3F_State3_Sub12(struct Entity *self, struct Entity3FInfo *data)
   Sprite_SetAnim(self->sprite, self->direction, 4);
   if (self->direction != 0)
   {
-    data->unk_04 = 0;
+    data->angle = 0;
     data->timer = 6;
     self->substate = 0x11;
     var_r0 = 0xC;
@@ -889,7 +889,7 @@ void Entity3F_State3(struct Entity *self, struct Entity3FInfo *data)
   }
   else
   {
-    if (t->unk_00 <= t->maxHp * 2 / 3 && !(data->flags & 0x8000))
+    if (t->hp <= t->maxHp * 2 / 3 && !(data->flags & 0x8000))
     {
       self->substate = 0xC;
       data->flags |= 0x8000;
@@ -917,19 +917,19 @@ void Entity3F_State4_Sub1(struct Entity *self, struct Entity3FInfo *data)
   data->formationPhase = 0;
   q = self->stats;
   a = -64;
-  data->unk_06 = a;
+  data->childNumberOrAngle = a;
   a = 21;
   for (i = 0; i < 2; i++)
   {
-    Entity3F_SpawnChildState4(q->unk_20, self, a & 0xFF);
+    Entity3F_SpawnChildState4(q->placementOrCharacterRecord, self, a & 0xFF);
     a += 85;
   }
 
   data->linkedEntity = self;
-  data->unk_0E = 0;
-  q->unk_34 = self->posX;
-  q->unk_38 = self->posY;
-  q->unk_3C = self->posZ;
+  data->orbitRadiusOrTimer = 0;
+  q->storedPosXOrPushVelY = self->posX;
+  q->storedPosYOrPushVelZ = self->posY;
+  q->storedPosZOrKnockbackDir = self->posZ;
   self->substate = 2;
 }
 
@@ -938,8 +938,8 @@ void Entity3F_State4_Sub2(struct Entity *self, struct Entity3FInfo *data)
   self->velX = (self->velY = (self->velZ = 0));
   self->accelX = (self->accelY = (self->accelZ = 0));
   Sprite_SetAnim(self->sprite, self->direction, 3);
-  data->unk_04 = gEntity3FAngles[Random_Next() % 6];
-  data->unk_0E = 0;
+  data->angle = gEntity3FAngles[Random_Next() % 6];
+  data->orbitRadiusOrTimer = 0;
   data->formationPhase = 0;
   self->substate = 3;
 }
@@ -953,10 +953,10 @@ void Entity3F_MoveOnCircle(struct Entity *self, struct Entity3FInfo *data, s32 a
   if (q != 0)
   {
     t = data->linkedEntity->stats;
-    a = data->unk_06 + q->angle;
-    r = ((gSineTable[(q->unk_0E >> 1) - 0x40 & 0xFF] >> 4) + 0x100) * (arg3 - arg2) / 2 + (arg2 << 8);
-    self->velX = t->unk_34 + (gSineTable[a + 0x40 & 0xFF] >> 4) * r / 256 - self->posX;
-    self->velZ = t->unk_3C + (gSineTable[a & 0xFF] >> 4) * r / 256 - self->posZ;
+    a = data->childNumberOrAngle + q->angle;
+    r = ((gSineTable[(q->orbitRadiusOrTimer >> 1) - 0x40 & 0xFF] >> 4) + 0x100) * (arg3 - arg2) / 2 + (arg2 << 8);
+    self->velX = t->storedPosXOrPushVelY + (gSineTable[a + 0x40 & 0xFF] >> 4) * r / 256 - self->posX;
+    self->velZ = t->storedPosZOrKnockbackDir + (gSineTable[a & 0xFF] >> 4) * r / 256 - self->posZ;
     VecXZ_ClampAndDecelerate(&self->velX, 0x300, 1);
     self->direction = Entity_GetDirection8ToPlayer(self);
   }
@@ -971,11 +971,11 @@ s32 Entity3F_IsPlayerNearerCentre(struct Entity *arg0)
   s32 d;
   if (p)
   {
-    x = p->posX - q->unk_34 >> 8;
-    z = p->posZ - q->unk_3C >> 8;
+    x = p->posX - q->storedPosXOrPushVelY >> 8;
+    z = p->posZ - q->storedPosZOrKnockbackDir >> 8;
     d = x * x + z * z;
-    x = arg0->posX - q->unk_34 >> 8;
-    z = arg0->posZ - q->unk_3C >> 8;
+    x = arg0->posX - q->storedPosXOrPushVelY >> 8;
+    z = arg0->posZ - q->storedPosZOrKnockbackDir >> 8;
     if (d < x * x + z * z)
     {
       return 1;
@@ -1009,7 +1009,7 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FInfo *data)
     if (q != 0 && q->formationPhase == 4)
     {
       self->substate = 5;
-      data->unk_0C = 0xF0;
+      data->squashPhaseOrShotCounter = 0xF0;
       if (Random_Next() & 1)
       {
         data->flags |= 0x20;
@@ -1025,7 +1025,7 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FInfo *data)
     if (((u8) data->formationPhase) == 4)
     {
       data->timer = (Random_Next() & 0xFF) + 0x12C;
-      data->unk_0C = 0xF0;
+      data->squashPhaseOrShotCounter = 0xF0;
       self->substate = 5;
       if (Random_Next() & 1)
       {
@@ -1038,8 +1038,8 @@ void Entity3F_State4_Sub4(struct Entity *self, struct Entity3FInfo *data)
     }
     else
     {
-      data->unk_0E += 2;
-      if (data->unk_0E >= 0x100)
+      data->orbitRadiusOrTimer += 2;
+      if (data->orbitRadiusOrTimer >= 0x100)
       {
         data->formationPhase = 4;
       }
@@ -1064,7 +1064,7 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FInfo *data)
     {
       if (!(data->flags & 0x2000))
       {
-        data->unk_0E = ((gSineTable[(data->unk_0E >> 1) - 0x40 & 0xFF] >> 4) + 0x100) * 16 + 0x2000;
+        data->orbitRadiusOrTimer = ((gSineTable[(data->orbitRadiusOrTimer >> 1) - 0x40 & 0xFF] >> 4) + 0x100) * 16 + 0x2000;
       }
       self->substate = 6;
       return;
@@ -1073,7 +1073,7 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FInfo *data)
     {
       Sprite_SetAnim(self->sprite, self->direction, 2);
       data->timer = 8;
-      data->unk_0C = 20;
+      data->squashPhaseOrShotCounter = 20;
       self->substate = 8;
       return;
     }
@@ -1082,7 +1082,7 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FInfo *data)
   {
     if (data->timer <= 0)
     {
-      if (data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_00 || data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_02 || data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_04 || data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_06 || data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_08 || data->unk_04 == ((struct Entity3FAngles *) gEntity3FAngles)->unk_0A)
+      if (data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle0 || data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle1 || data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle2 || data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle3 || data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle4 || data->angle == ((struct Entity3FAngles *) gEntity3FAngles)->angle5)
       {
         if (((s32 (*)(u8 *, u8 *)) Entity3F_IsPlayerNearerCentre)(self, data) != 0)
         {
@@ -1102,24 +1102,24 @@ void Entity3F_State4_Sub5(struct Entity *self, struct Entity3FInfo *data)
     p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
     if (p != 0)
     {
-      a = Position_GetAngle(&t->unk_34, &p->posX);
+      a = Position_GetAngle(&t->storedPosXOrPushVelY, &p->posX);
       self->accelX += (gSineTable[a + 0x40 & 0xFF] >> 4) / 64;
       self->accelZ += (gSineTable[a & 0xFF] >> 4) / 64;
     }
     VecXZ_ClampAndDecelerate(&self->accelX, 0xCC, 2);
-    CollisionMap_MoveAndSlide(&t->unk_34, &self->accelX);
+    CollisionMap_MoveAndSlide(&t->storedPosXOrPushVelY, &self->accelX);
     if (data->flags & 0x20)
     {
-      data->unk_04 += 1;
+      data->angle += 1;
     }
     else
     {
-      data->unk_04 -= 1;
+      data->angle -= 1;
     }
-    data->unk_0E += 2;
-    if (data->unk_0E > 0x200)
+    data->orbitRadiusOrTimer += 2;
+    if (data->orbitRadiusOrTimer > 0x200)
     {
-      data->unk_0E -= 0x200;
+      data->orbitRadiusOrTimer -= 0x200;
     }
   }
   Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
@@ -1140,31 +1140,31 @@ void Entity3F_State4_Sub6(struct Entity *self, struct Entity3FInfo *data)
   }
   if (!(data->flags & 0x2000))
   {
-    if (data->unk_0E > 0)
+    if (data->orbitRadiusOrTimer > 0)
     {
       if (data->flags & 0x20)
       {
-        data->unk_04 += 3;
+        data->angle += 3;
       }
       else
       {
-        data->unk_04 -= 3;
+        data->angle -= 3;
       }
-      data->unk_0E -= 0x100;
+      data->orbitRadiusOrTimer -= 0x100;
     }
     else
     {
       data->formationPhase = 0;
-      data->unk_0E = 0;
+      data->orbitRadiusOrTimer = 0;
     }
   }
   q = Entity3F_GetParentData(data);
   if (q != 0)
   {
     t = data->linkedEntity->stats;
-    a = data->unk_06 + q->angle;
-    self->velX = t->unk_34 + (gSineTable[a + 0x40 & 0xFF] >> 4) * q->unk_0E / 256 - self->posX;
-    self->velZ = t->unk_3C + (gSineTable[a & 0xFF] >> 4) * q->unk_0E / 256 - self->posZ;
+    a = data->childNumberOrAngle + q->angle;
+    self->velX = t->storedPosXOrPushVelY + (gSineTable[a + 0x40 & 0xFF] >> 4) * q->orbitRadiusOrTimer / 256 - self->posX;
+    self->velZ = t->storedPosZOrKnockbackDir + (gSineTable[a & 0xFF] >> 4) * q->orbitRadiusOrTimer / 256 - self->posZ;
     VecXZ_ClampAndDecelerate(&self->velX, 0x300, 1);
     self->direction = Entity_GetDirection8ToPlayer(self);
   }
@@ -1184,32 +1184,32 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
   {
     if (data->flags & 0x20)
     {
-      data->unk_04 += 1;
+      data->angle += 1;
     }
     else
     {
-      data->unk_04 -= 1;
+      data->angle -= 1;
     }
-    if (data->unk_0E < 0x100)
+    if (data->orbitRadiusOrTimer < 0x100)
     {
-      if (data->unk_0E > 0)
+      if (data->orbitRadiusOrTimer > 0)
       {
-        data->unk_0E -= 1;
+        data->orbitRadiusOrTimer -= 1;
       }
       else
       {
-        data->unk_0E = 0;
+        data->orbitRadiusOrTimer = 0;
       }
     }
     else
     {
-      if (data->unk_0E < 0x200)
+      if (data->orbitRadiusOrTimer < 0x200)
       {
-        data->unk_0E += 1;
+        data->orbitRadiusOrTimer += 1;
       }
       else
       {
-        data->unk_0E = 0x200;
+        data->orbitRadiusOrTimer = 0x200;
       }
     }
   }
@@ -1217,12 +1217,12 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
   if (q != 0)
   {
     t = data->linkedEntity->stats;
-    a = data->unk_06 + q->angle;
-    r = (gSineTable_010904[(q->unk_0E >> 1) - 0x40 & 0xFF] >> 4) * 16 + 0x3000;
-    self->velX = t->unk_34 + (gSineTable_010904[a + 0x40 & 0xFF] >> 4) * r / 256 - self->posX;
-    self->velZ = t->unk_3C + (gSineTable_010904[a & 0xFF] >> 4) * r / 256 - self->posZ;
+    a = data->childNumberOrAngle + q->angle;
+    r = (gSineTable_010904[(q->orbitRadiusOrTimer >> 1) - 0x40 & 0xFF] >> 4) * 16 + 0x3000;
+    self->velX = t->storedPosXOrPushVelY + (gSineTable_010904[a + 0x40 & 0xFF] >> 4) * r / 256 - self->posX;
+    self->velZ = t->storedPosZOrKnockbackDir + (gSineTable_010904[a & 0xFF] >> 4) * r / 256 - self->posZ;
     VecXZ_ClampAndDecelerate(&self->velX, 0x300, 1);
-    self->direction = Vec3_GetDirection8(&self->posX, &t->unk_34, &pos);
+    self->direction = Vec3_GetDirection8(&self->posX, &t->storedPosXOrPushVelY, &pos);
     data->timer -= 1;
     if (data->timer == 0)
     {
@@ -1239,8 +1239,8 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
     if (Sprite_IsAnimDone(self->sprite) != 0)
     {
       data->timer = 8;
-      data->unk_0C -= 1;
-      if (data->unk_0C <= 0)
+      data->squashPhaseOrShotCounter -= 1;
+      if (data->squashPhaseOrShotCounter <= 0)
       {
         Sprite_SetAnim(self->sprite, self->direction, 0);
         data->timer = (Random_Next() & 0xFF) + 0x12C;
@@ -1270,7 +1270,7 @@ void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FInfo *data)
   {
     for (i = -1; i < 2; i++)
     {
-      a = data->unk_06 + q->angle + i * 16 + 0x80;
+      a = data->childNumberOrAngle + q->angle + i * 16 + 0x80;
       vel.x = (gSineTable[a + 0x40 & 0xFF] >> 4) * 2;
       vel.z = (gSineTable[a & 0xFF] >> 4) * 2;
       vel.y = 0;
@@ -1282,7 +1282,7 @@ void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FInfo *data)
 
     m4aSongNumStart(0xE2);
     Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
-    self->direction = Vec3_GetDirection8(&self->posX, &data->linkedEntity->stats->unk_34, &pos);
+    self->direction = Vec3_GetDirection8(&self->posX, &data->linkedEntity->stats->storedPosXOrPushVelY, &pos);
     self->substate += 1;
   }
 }
@@ -1320,7 +1320,7 @@ void Entity3F_State4_Sub10(struct Entity *self, struct Entity3FInfo *data)
   Sprite_SetAnim(self->sprite, self->direction, 4);
   if (self->direction != 0)
   {
-    data->unk_04 = 0;
+    data->angle = 0;
     data->timer = 6;
     self->substate = 0xF;
     var_r0 = 0xA;
@@ -1372,7 +1372,7 @@ void Entity3F_State4(struct Entity *self, struct Entity3FInfo *data)
   }
   else
   {
-    if (t->unk_00 <= ((s16) (t->maxHp / 3)) && !(data->flags & 0x8000))
+    if (t->hp <= ((s16) (t->maxHp / 3)) && !(data->flags & 0x8000))
     {
       self->substate = 0xA;
       data->flags |= 0x8000;
@@ -1455,7 +1455,7 @@ void Entity3F_State0(struct Entity *None)
 void Entity3F_State2_Sub27(struct Entity *self, struct Entity3FInfo *data)
 {
   u32 temp_r0;
-  if (self->direction == data->unk_04)
+  if (self->direction == data->angle)
   {
     self->substate = data->nextSubstate;
   }
@@ -1466,7 +1466,7 @@ void Entity3F_State2_Sub27(struct Entity *self, struct Entity3FInfo *data)
     if (((s32) (temp_r0 << 0x10)) <= 0)
     {
       data->timer = 6U;
-      self->direction = Direction_StepToward(data->unk_04, self->direction);
+      self->direction = Direction_StepToward(data->angle, self->direction);
     }
   }
 }
@@ -1490,7 +1490,7 @@ void Entity3F_State2_Sub29(struct Entity *self, struct Entity3FInfo *data)
     temp_r0 = Entity3F_GetParentData(data);
     if (temp_r0 != 0)
     {
-      temp_r0->unk_06 -= 1;
+      temp_r0->childNumberOrAngle -= 1;
     }
   }
   StatsPool_Free(self->stats);
@@ -1505,7 +1505,7 @@ void Entity3F_State2_Sub24(struct Entity *self, struct Entity3FInfo *data)
   self->velY = 0;
   self->velZ = 0;
   data->timer = 2;
-  data->unk_0C = 0;
+  data->squashPhaseOrShotCounter = 0;
   self->callback = Entity3F_DrawScaledX;
   self->substate += 1;
   Entity_PlaySoundIfOnScreen(self, 0xE0);
@@ -1521,7 +1521,7 @@ void Entity3F_State2_Sub25(struct Entity *self, struct Entity3FInfo *data)
     data->timer = 2U;
     self->direction = ((u8) self->direction) + 1 & 7;
   }
-  if (((s32) (data->unk_0C += 2)) > 0x40)
+  if (((s32) (data->squashPhaseOrShotCounter += 2)) > 0x40)
   {
     self->substate += 1;
   }
@@ -1533,7 +1533,7 @@ void Entity3F_State2_Sub26(struct Entity *self, struct Entity3FInfo *data)
   temp_r0 = Entity3F_GetParentData(data);
   if (temp_r0 != 0)
   {
-    temp_r0->unk_06 -= 1;
+    temp_r0->childNumberOrAngle -= 1;
   }
   StatsPool_Free(self->stats);
   Sprite_Free(self->sprite);
@@ -1577,9 +1577,9 @@ void Entity3F_Update(struct Entity *self)
     {
       p->flags &= 0xFFFD;
     }
-    if (*((s16 *) (&self->stats->unk_2C)))
+    if (*((s16 *) (&self->stats->statusFlagsOrGaugeTimer)))
     {
-      (*((s16 *) (&self->stats->unk_2C)))--;
+      (*((s16 *) (&self->stats->statusFlagsOrGaugeTimer)))--;
     }
   }
 }
@@ -1608,8 +1608,8 @@ struct Entity *Entity3F_Spawn(struct Entity *self)
   temp_r0->substate = 1;
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x30U, 0x10U, 0x20U, 0x20);
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_2->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->typeParam1;
+  temp_r0->stats->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);

@@ -1333,7 +1333,7 @@ void Bestiary_LoadEntry(struct BestiaryWork *p, s32 arg1, s32 arg2)
     p->enemySprite->paletteVariant = 91;
     Sprite_SetAnimAtFrame(p->enemySprite, 0, 0, 0);
     Sprite_AllocPalettes(p->enemySprite, p->enemySprite->paletteVariant);
-    n = Text_DrawToBg(1, 0, p->unk_68, p->textMap, 3, p->textTile, 0x12);
+    n = Text_DrawToBg(1, 0, p->questionMarksAndPlaceholder, p->textMap, 3, p->textTile, 0x12);
     p->textTile += n;
     ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) Bestiary_GetSpriteOffsets)(&p->gridOffsetX, &p->detailOffsetX, 0);
     p->gridOffsetX -= 0x200;

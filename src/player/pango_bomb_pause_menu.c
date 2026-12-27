@@ -67,7 +67,7 @@ void PangoBomb5_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xD);
   }
@@ -85,7 +85,7 @@ void PangoBomb5_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -225,7 +225,7 @@ void PangoBomb12_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -308,7 +308,7 @@ extern s32 (*const gPangoBombSpawnFuncs_04AA40[])(void *, s32, s32, s32) __asm__
 
 s32 PangoBomb_Spawn(struct Entity *a, s32 b, s32 c, s32 d)
 {
-  struct AttackRecord *p = a->stats->unk_04;
+  struct AttackRecord *p = a->stats->attackData;
   return gPangoBombSpawnFuncs_04AA40[p->type](a, b, c, d);
 }
 
@@ -364,7 +364,7 @@ s32 PauseMenu_TryOpen(struct Entity *arg0)
     arg0->type = 1;
     arg0->state = 2;
     arg0->substate = 0;
-    gInput.unk_00[1] = 1;
+    gInput.pauseFlags[1] = 1;
     m4aSongNumStart(0x7A);
     Sound_FadeOutPlayers(0x800006FFU, 1);
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
@@ -619,10 +619,10 @@ s32 StageTitle_Init(struct Entity *arg0, s32 arg1)
   }
 
   arg0->state = 0;
-  ENTITY_DATA(arg0, StageTitleData)->unk_00[1] = 0x180;
+  ENTITY_DATA(arg0, StageTitleData)->titleWork[1] = 0x180;
   f = GameplayPack_GetFile(35);
-  ENTITY_DATA(arg0, StageTitleData)->unk_00[3] = f;
-  ENTITY_DATA(arg0, StageTitleData)->unk_00[0] = 0;
+  ENTITY_DATA(arg0, StageTitleData)->titleWork[3] = f;
+  ENTITY_DATA(arg0, StageTitleData)->titleWork[0] = 0;
   pal = gUnk_0202B000;
   buf = pal - 0x3000;
   BytePair_Decompress(TpArchive_GetFile(f, n), buf);
@@ -642,14 +642,14 @@ s32 StageTitle_Init(struct Entity *arg0, s32 arg1)
   if (flag == 0)
   {
     arg0->state = 6;
-    arg0->unk_2D = flag;
+    arg0->attackKindOrParam = flag;
   }
   else
   {
     s32 z = 0;
-    arg0->unk_2D = 1;
-    ENTITY_DATA(arg0, StageTitleData)->unk_00[2] = IoRegs_Get(0x04000048);
-    ENTITY_DATA(arg0, StageTitleData)->unk_00[2] |= IoRegs_Get(0x04000000) << 16;
+    arg0->attackKindOrParam = 1;
+    ENTITY_DATA(arg0, StageTitleData)->titleWork[2] = IoRegs_Get(0x04000048);
+    ENTITY_DATA(arg0, StageTitleData)->titleWork[2] |= IoRegs_Get(0x04000000) << 16;
     IoRegs_Set(0x04000040, 0xB0);
     IoRegs_Set(0x04000044, 0x3868);
     IoRegs_Set(0x04000042, 0xB0);
@@ -809,11 +809,11 @@ void StageTitle_Update(struct Entity *a)
   gStageTitleFuncs_04B310[a->state](a);
   if (PauseMenu_TryOpen(a) == 1 || gGameState.mapChangeRequested == 1 || ((s8) gGameState.doorTransitionActive) == 1)
   {
-    p = a->unk_2D;
+    p = a->attackKindOrParam;
     if (p == 1)
     {
-      IoRegs_Set(0x4000048, ENTITY_DATA(a, StageTitleData)->unk_00[2]);
-      IoRegs_Set(0x4000000, ((u32) ENTITY_DATA(a, StageTitleData)->unk_00[2]) >> 16);
+      IoRegs_Set(0x4000048, ENTITY_DATA(a, StageTitleData)->titleWork[2]);
+      IoRegs_Set(0x4000000, ((u32) ENTITY_DATA(a, StageTitleData)->titleWork[2]) >> 16);
       gGameState.shadowBlendEnabled = p;
       IoRegs_Set(0x4000052, 0x80C);
     }
@@ -991,9 +991,9 @@ void PauseMenu_MainInit(struct PauseMenuEntity *arg0)
   PauseMenu_DrawMainPage();
   PauseMenu_LoadMainTiles(arg0);
   gGameState.scrollEnabled = 0;
-  arg0->unk_48 = 0;
-  arg0->unk_4C = 0;
-  arg0->unk_50 = 0;
+  arg0->selection = 0;
+  arg0->frameChangeStep = 0;
+  arg0->frameGraphic = 0;
   arg0->substate += 1;
 }
 
@@ -1101,10 +1101,10 @@ void PauseMenu_MainInput(struct PauseMenuEntity *a)
       m4aSongNumStart(0x78);
 
       z:
-      a->unk_48 = 0;
+      a->selection = 0;
 
-      a->unk_4C = 0;
-      a->unk_50 = 0;
+      a->frameChangeStep = 0;
+      a->frameGraphic = 0;
       r = 1;
     }
   }
@@ -1133,12 +1133,12 @@ void PauseMenu_ButtonConfigInit(struct PauseMenuEntity *arg0)
   if (temp_r4 == 0)
   {
     var_r5 = TpArchive_GetFile(temp_r1, 0xE);
-    arg0->unk_48 = temp_r4;
+    arg0->selection = temp_r4;
   }
   else
   {
     var_r5 = TpArchive_GetFile(temp_r1, 0xF);
-    arg0->unk_48 = 1;
+    arg0->selection = 1;
   }
   temp_r4_2 = Ct_GetTileSize(var_r5);
   VramQueue_AddVram(Ct_GetTiles(var_r5), temp_r4_2, 0x6680);
@@ -1239,12 +1239,12 @@ void PauseMenu_MessageConfigInit(struct PauseMenuEntity *arg0)
   if (((s8) gGameState.messagesEnabled) == 1)
   {
     c = TpArchive_GetFile(b, 0xC);
-    arg0->unk_48 = 0;
+    arg0->selection = 0;
   }
   else
   {
     c = TpArchive_GetFile(b, 0xD);
-    arg0->unk_48 = 1;
+    arg0->selection = 1;
   }
   d = Ct_GetTileSize(c);
   VramQueue_AddVram(Ct_GetTiles(c), d, 0x6680);
@@ -1274,18 +1274,18 @@ void PauseMenu_MessageConfigRun(struct PauseMenuEntity *arg0)
   var_r5 = 0;
   if (0x20 & gInput.pressedKeys)
   {
-    if (arg0->unk_48 != 0)
+    if (arg0->selection != 0)
     {
-      arg0->unk_48 = 0;
+      arg0->selection = 0;
       goto block_6;
     }
     goto block_14;
   }
   if (0x10 & gInput.pressedKeys)
   {
-    if (arg0->unk_48 != 1)
+    if (arg0->selection != 1)
     {
-      arg0->unk_48 = 1;
+      arg0->selection = 1;
       block_6:
       m4aSongNumStart(0x78);
 
@@ -1301,7 +1301,7 @@ void PauseMenu_MessageConfigRun(struct PauseMenuEntity *arg0)
   }
   if (1 & gInput.pressedKeys)
   {
-    if (arg0->unk_48 == 0)
+    if (arg0->selection == 0)
     {
       gGameState.messagesEnabled = 1;
     }
@@ -1317,7 +1317,7 @@ void PauseMenu_MessageConfigRun(struct PauseMenuEntity *arg0)
   if (var_r5 == 1)
   {
     temp_r1 = GameplayPack_GetFile(0xC);
-    if (arg0->unk_48 == 0)
+    if (arg0->selection == 0)
     {
       temp_r0 = TpArchive_GetFile(temp_r1, 0xC);
     }
@@ -1343,9 +1343,9 @@ void PauseMenu_FrameConfigInit(struct PauseMenuEntity *arg0)
   struct FileData *temp_r0;
   struct FileData *temp_r0_2;
   PauseMenu_ClearTilemapRows();
-  arg0->unk_48 = 0;
-  arg0->unk_4C = 0;
-  arg0->unk_50 = 0;
+  arg0->selection = 0;
+  arg0->frameChangeStep = 0;
+  arg0->frameGraphic = 0;
   temp_r0 = TpArchive_GetFile(GameplayPack_GetFile(0xC), 0x10);
   Ct_DrawMapToScreenblock(temp_r0, 0x134, 0xB, 7, 0, 0x14);
   Ct_GetTileSetWidth(temp_r0);
@@ -1357,7 +1357,7 @@ void PauseMenu_FrameConfigInit(struct PauseMenuEntity *arg0)
   Bg_QueueCopyTilemapRect(0xC, 0x14, 8, 0xA, 2, 2, 7);
   Bg_QueueCopyTilemapRect(0xE, 0x14, 0xE, 0xA, 2, 2, 7);
   temp_r0_3 = gGameState.windowFrame;
-  arg0->unk_48 = temp_r0_3;
+  arg0->selection = temp_r0_3;
   PauseMenu_DrawFrameNumber(temp_r0_3);
   arg0->substate += 1;
 }

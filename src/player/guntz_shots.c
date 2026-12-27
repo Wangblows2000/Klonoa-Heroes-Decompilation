@@ -20,10 +20,10 @@ s32 MapTrigger_Exit(struct MapTriggerParams *arg0)
   struct Entity *e = ((struct GameState *) gGameState_03C2E0)->playerEntity;
   ((struct GameState *) gGameState_03C2E0)->nextWorld = ((struct GameState *) gGameState_03C2E0)->world;
   ((struct GameState *) gGameState_03C2E0)->nextStage = ((struct GameState *) gGameState_03C2E0)->stage;
-  ((struct GameState *) gGameState_03C2E0)->nextArea = arg0->unk_09;
-  ((struct GameState *) gGameState_03C2E0)->nextEntrance = arg0->unk_0A;
+  ((struct GameState *) gGameState_03C2E0)->nextArea = arg0->typeParam1;
+  ((struct GameState *) gGameState_03C2E0)->nextEntrance = arg0->typeParam2;
   ((struct GameState *) gGameState_03C2E0)->mapChangeRequested = 1;
-  ((struct GameState *) gGameState_03C2E0)->mapExitId = arg0->unk_0D;
+  ((struct GameState *) gGameState_03C2E0)->mapExitId = arg0->exitId;
   Player_CancelCharge(e);
   Player_EnterMoveState(e);
 }
@@ -40,11 +40,11 @@ s32 MapTrigger_Warp(struct MapTriggerParams *arg0)
     o = ((u8 *) m) + m->triggersOffset;
     for (i = 0; i < m->triggerCount; i++, o++)
     {
-      if (((struct MapTriggerRecord *) o)->type == 4 && o != arg0 && ((struct MapTriggerRecord *) o)->unk_0A == arg0->unk_0A)
+      if (((struct MapTriggerRecord *) o)->type == 4 && o != arg0 && ((struct MapTriggerRecord *) o)->typeParam2 == arg0->typeParam2)
       {
-        PlayerWarp_Spawn(&p->posX, ((struct MapTriggerRecord *) o)->posX, ((struct MapTriggerRecord *) o)->posY, ((struct MapTriggerRecord *) o)->posZ, ((struct MapTriggerRecord *) o)->unk_0B);
-        if (arg0->unk_0B != ((struct MapTriggerRecord *) o)->unk_0B && arg0->unk_0B != 0 && gGameState.currentSection != 0xFF)
-          SectionClear_Spawn(arg0->unk_0B);
+        PlayerWarp_Spawn(&p->posX, ((struct MapTriggerRecord *) o)->posX, ((struct MapTriggerRecord *) o)->posY, ((struct MapTriggerRecord *) o)->posZ, ((struct MapTriggerRecord *) o)->typeParam3);
+        if (arg0->typeParam3 != ((struct MapTriggerRecord *) o)->typeParam3 && arg0->typeParam3 != 0 && gGameState.currentSection != 0xFF)
+          SectionClear_Spawn(arg0->typeParam3);
         ((struct MapTriggerPlayerStats *) p->stats)->statusFlags |= 0x40;
       }
     }
@@ -58,7 +58,7 @@ s32 MapTrigger_Push(struct MapTriggerParams *o)
   s32 t;
   if (q->posY > 0)
     return 0;
-  switch (o->unk_08)
+  switch (o->typeParam0)
   {
     case 0:
       q->velZ = 0x200;
@@ -115,18 +115,18 @@ s32 MapTrigger_SetSection(struct MapTriggerParams *arg0)
 {
   struct Entity *e = gGameState.playerEntity;
   struct MapTriggerPlayerStats *s;
-  if (arg0->unk_08 == 0)
+  if (arg0->typeParam0 == 0)
   {
     if (gGameState.currentSection != 0xFF)
     {
-      SectionClear_Spawn(arg0->unk_09);
+      SectionClear_Spawn(arg0->typeParam1);
     }
   }
   else
   {
-    if (arg0->unk_08 != gGameState.currentSection)
+    if (arg0->typeParam0 != gGameState.currentSection)
     {
-      gGameState.currentSection = arg0->unk_08;
+      gGameState.currentSection = arg0->typeParam0;
       SectionSpawner_Start(gGameState.enemyList);
     }
   }
@@ -145,7 +145,7 @@ s32 MapTrigger_HalfCell(struct MapTriggerParams *o)
   struct MapTriggerPlayerStats *st = q->stats;
   s32 r = 0;
   s32 t;
-  switch (o->unk_08)
+  switch (o->typeParam0)
   {
     case 0:
       t = q->posZ >> 8 & 31;
@@ -207,17 +207,17 @@ s32 MapTrigger_CharacterWarp(struct MapTriggerParams *arg0)
   {
     m = gGameState.objectList;
     o = ((u8 *) m) + m->triggersOffset;
-    if (arg0->unk_08 == 0)
+    if (arg0->typeParam0 == 0)
       n = ((struct MapTriggerPlayerStats *) p->stats)->characterIndex + 1;
     else
       n = 0;
     for (i = 0; i < m->triggerCount; i++, o++)
     {
-      if (((struct MapTriggerRecord *) o)->type == 14 && o != arg0 && ((struct MapTriggerRecord *) o)->unk_09 == arg0->unk_09 && ((struct MapTriggerRecord *) o)->unk_08 == n)
+      if (((struct MapTriggerRecord *) o)->type == 14 && o != arg0 && ((struct MapTriggerRecord *) o)->typeParam1 == arg0->typeParam1 && ((struct MapTriggerRecord *) o)->typeParam0 == n)
       {
-        PlayerWarp_Spawn(&p->posX, ((struct MapTriggerRecord *) o)->posX, ((struct MapTriggerRecord *) o)->posY, ((struct MapTriggerRecord *) o)->posZ, ((struct MapTriggerRecord *) o)->unk_0A);
-        if (arg0->unk_0A != ((struct MapTriggerRecord *) o)->unk_0A && arg0->unk_0A != 0 && gGameState.currentSection != 0xFF)
-          SectionClear_Spawn(arg0->unk_0A);
+        PlayerWarp_Spawn(&p->posX, ((struct MapTriggerRecord *) o)->posX, ((struct MapTriggerRecord *) o)->posY, ((struct MapTriggerRecord *) o)->posZ, ((struct MapTriggerRecord *) o)->typeParam2);
+        if (arg0->typeParam2 != ((struct MapTriggerRecord *) o)->typeParam2 && arg0->typeParam2 != 0 && gGameState.currentSection != 0xFF)
+          SectionClear_Spawn(arg0->typeParam2);
         ((struct MapTriggerPlayerStats *) p->stats)->statusFlags |= 0x40;
       }
     }
@@ -337,20 +337,20 @@ struct Entity *PlayerShot_Alloc(struct ShooterEntity *a, s32 b)
   p->active = 1;
   p->type = 6;
   p->callback = PlayerShot_Draw;
-  p->unk_2D = b;
+  p->attackKindOrParam = b;
   ENTITY_DATA(p, PlayerShotData)->owner = a;
   st = p->stats;
   t = a->stats;
-  st->unk_2C = *c;
-  st->unk_00 = 1;
+  st->statusFlagsOrGaugeTimer = *c;
+  st->hp = 1;
   st->maxHp = 1;
-  st->unk_04 = t->attack;
-  st->unk_08 = t->unk_08;
-  st->unk_14 = t->attackPower;
+  st->attackData = t->attack;
+  st->trackPosOrAttackArg = t->attackArg;
+  st->attackPower = t->attackPower;
   st->specialPower = t->specialPower;
-  st->unk_18 = t->defense;
-  *((u16 *) (&st->unk_1A)) = t->agility;
-  st->unk_20 = t->characterRecord;
+  st->defense = t->defense;
+  *((u16 *) (&st->agility)) = t->agility;
+  st->placementOrCharacterRecord = t->characterRecord;
   p->flags |= 0x4000000;
   return p;
 }
@@ -407,7 +407,7 @@ void Bullet_Fly(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   M2C_FIELD(arg0, s32 *, 0x44) -= 1;
-  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -433,7 +433,7 @@ void Bullet_Impact(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   v0 = GameplayPack_GetFile(0x2EU);
   Sprite_InitFile(arg0->sprite, v0);
-  if (arg0->unk_2D == 1)
+  if (arg0->attackKindOrParam == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -519,7 +519,7 @@ void Bazooka_Fly(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   ENTITY_DATA(arg0, Vec3)->x -= 1;
-  if (Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if (Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -541,7 +541,7 @@ void Bazooka_Explode(struct Entity *arg0)
   st->f4 = gBazookaExplosionAttackData;
   v = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v);
-  if (arg0->unk_2D == 1)
+  if (arg0->attackKindOrParam == 1)
     Sprite_SetAnim(arg0->sprite, 0, 6);
   else
     Sprite_SetAnim(arg0->sprite, 0, 5);
@@ -557,9 +557,9 @@ void Bazooka_ExplodeUpdate(struct Entity *arg0)
   s32 t;
   if (ENTITY_DATA(arg0, Vec3)->y != 0 && ENTITY_DATA(arg0, Vec3)->x < 0x48)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
-    Battle_AttackNext(arg0, t = arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, t = arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   t = ENTITY_DATA(arg0, Vec3)->x;
   if (t == 0)
@@ -646,7 +646,7 @@ s32 Mpod_SpawnThree(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 void Mpod_Launch(struct Entity *arg0)
 {
   s32 temp_r0;
-  if ((((struct MpodStats *) arg0->stats)->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((((struct MpodStats *) arg0->stats)->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     Mpod_SetImpact(arg0);
     return;
@@ -676,7 +676,7 @@ void Mpod_Hover(struct Entity *arg0)
   {
     Sprite_Stop(arg0->sprite);
   }
-  if ((((struct MpodStats *) arg0->stats)->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((((struct MpodStats *) arg0->stats)->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     Mpod_SetImpact(arg0);
     return;
@@ -710,7 +710,7 @@ void Mpod_Fly(struct Entity *arg0)
   struct MpodStats *temp_r5;
   temp_r5 = arg0->stats;
   ENTITY_DATA(arg0, Vec3)->x -= 1;
-  if ((temp_r5->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((temp_r5->attackPhase & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     temp_r5->hp = 0;
   }
@@ -731,7 +731,7 @@ void Mpod_Impact(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (arg0->unk_2D == 1)
+  if (arg0->attackKindOrParam == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -837,7 +837,7 @@ void Flame_Fly(struct Entity *p)
   s32 s;
   if (ENTITY_DATA(p, FlameData)->canHit != 0 && (st->attackPhase & 7) == (gGameState.frameCounter & 7))
   {
-    if (Battle_AttackNearest(p, p->unk_2D, 0xC00000, 0) != 0)
+    if (Battle_AttackNearest(p, p->attackKindOrParam, 0xC00000, 0) != 0)
     {
       st->hp = 0;
     }
@@ -1068,7 +1068,7 @@ void ScatterBomb_Explode(struct Entity *arg0)
   M2C_FIELD(temp_r4, s32 **, 4) = gScatterBombExplosionAttackData;
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -1085,7 +1085,7 @@ void ScatterBomb_ExplodeUpdate(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {

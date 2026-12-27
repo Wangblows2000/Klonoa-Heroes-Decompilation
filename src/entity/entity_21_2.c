@@ -153,7 +153,7 @@ void Entity21_State6(struct Entity *self, struct Entity21Data *data)
     self->state = 7;
     data->timer = 0x5AU;
     Sprite_SetAnim(self->sprite, self->direction, 0);
-    data->unk_0A &= 0xFD;
+    data->statusFlags &= 0xFD;
     return;
   }
   temp_r0 = ((u16) data->timer) - 1;
@@ -170,7 +170,7 @@ void Entity21_State7(struct Entity *a, struct Entity21Data *b)
   s16 t = --b->timer;
   if (t == 30)
   {
-    b->unk_0A |= 4;
+    b->statusFlags |= 4;
     b->flags |= 0x10;
     Entity_PlaySoundIfOnScreen(a, 175);
   }
@@ -185,7 +185,7 @@ void Entity21_State7(struct Entity *a, struct Entity21Data *b)
     a->state = 1;
     b->flags &= 0xFFEF;
     b->flags &= 0xFFDF;
-    b->unk_0A &= ~4;
+    b->statusFlags &= ~4;
     b->spawnTimer = 0;
   }
 }
@@ -247,7 +247,7 @@ void Entity21_Update(struct Entity *e)
     if (p->spawnTimer > 179)
     {
       p->spawnTimer = 0;
-      p->unk_0A |= 2;
+      p->statusFlags |= 2;
       r = Random_Next() & 0xFF;
       for (i = 0; i < 4; i++, r += 0x40)
       {
@@ -268,14 +268,14 @@ void Entity21_Update(struct Entity *e)
     if (st->hp <= 0)
     {
       st->gaugeTimer = 0;
-      p->unk_0A = 0;
+      p->statusFlags = 0;
       e->state = 8;
       p->flags |= 0x8000;
     }
     if (((u32) e->flags) & 0x80000)
     {
       Entity97_SpawnOrRemove(e);
-      p->unk_0A = 0;
+      p->statusFlags = 0;
       p->flags |= 0x8000;
     }
   }

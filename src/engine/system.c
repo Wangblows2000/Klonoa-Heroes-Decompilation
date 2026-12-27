@@ -61,8 +61,8 @@ s32 Save_WriteProgress(struct SaveWriteBuffer *arg0)
   s.nextArea = gGameState.nextArea;
   s.nextEntrance = gGameState.nextEntrance;
   s.activeCharacter = gGameState.activeCharacter;
-  s.unk_18 = 0;
-  s.unk_1C = 0;
+  s.reservedZero0 = 0;
+  s.reservedZero1 = 0;
   Character_GetSaveFields(0, &s.klonoaLevel, &s.klonoaExp, &s.klonoaHp, &s.klonoaGauge, &s.klonoaAilments);
   Character_GetSaveFields(1, &s.guntzLevel, &s.guntzExp, &s.guntzHp, &s.guntzGauge, &s.guntzAilments);
   Character_GetSaveFields(2, &s.pangoLevel, &s.pangoExp, &s.pangoHp, &s.pangoGauge, &s.pangoAilments);
@@ -202,11 +202,11 @@ void Game_CheckSoftReset(void)
 void System_Init(void)
 {
   M2C_FIELD(&gInput, s8 *, 0) = 0;
-  gInput.unk_00[1] = 0;
+  gInput.pauseFlags[1] = 0;
   gInput.vblankCallback = 0;
   gInput.randomSeed = 0;
   gInput.unk_58 = 0;
-  gInput.unk_00[5] = 0;
+  gInput.pauseFlags[5] = 0;
   Keys_Init();
   Palette_Init();
 }
@@ -343,7 +343,7 @@ void Intr_Init(void)
   p = &gInput;
   p->vblankCallback = 0;
   p->hblankCallback = 0;
-  p->unk_40 = 0;
+  p->unusedCallback = 0;
   d = 0x40000D4;
   d->s = 0x8000104;
   d->d = (u32) gIntrHandlerRam;
@@ -382,7 +382,7 @@ void Intr_VBlank(void)
   ((void (*)(void)) Sound_Main)();
   {
     struct Input *g = &gInput;
-    g->unk_50++;
+    g->vblankCount++;
   }
   Intr_SetVBlankFlag();
 }
@@ -404,7 +404,7 @@ void Intr_SetVBlankCallback(s32 arg0)
 void Intr_WaitVBlank(void)
 {
   Intr_ClearVBlankFlag();
-  gInput.unk_50 = 0;
+  gInput.vblankCount = 0;
   VBlankIntrWait();
 }
 

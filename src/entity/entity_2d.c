@@ -7,7 +7,7 @@ void Entity33_BestiaryInit(struct BestiaryPreviewWork *arg0)
   Sprite_InitEnemyMinPalettes(arg0->sprite1, 0x6C, 1);
   Sprite_SetAnim(arg0->sprite1, 0, 3);
   Sprite_SetPriorityOffset(arg0->sprite1, -0x28);
-  arg0->unk_80 = 8;
+  arg0->stepOrTimer = 8;
 }
 
 void Entity34_BestiaryInit(struct BestiaryPreviewWork *arg0)
@@ -19,7 +19,7 @@ void Entity34_BestiaryInit(struct BestiaryPreviewWork *arg0)
   Sprite_InitEnemyMinPalettes(arg0->sprite1, 0x6C, 1);
   Sprite_SetAnim(arg0->sprite1, 0, 3);
   Sprite_SetPriorityOffset(arg0->sprite1, -0x28);
-  arg0->unk_80 = 8;
+  arg0->stepOrTimer = 8;
 }
 
 void Entity33_BestiaryDraw(struct BestiaryPreviewWork *a, struct Vec3 *b)
@@ -40,9 +40,9 @@ void Entity33_BestiaryDraw(struct BestiaryPreviewWork *a, struct Vec3 *b)
     Sprite_Draw(a->sprite1, &v, 0);
   }
 
-  if (--a->unk_80 == 0)
+  if (--a->stepOrTimer == 0)
   {
-    a->unk_80 = 8;
+    a->stepOrTimer = 8;
     Entity6C_CyclePalette(a->sprite1);
   }
 }
@@ -63,7 +63,7 @@ struct Entity *Entity2D_SpawnVariant(struct Entity *a, s32 b)
   Sprite_SetAnim(p->sprite, p->direction, 0);
   q = ENTITY_DATA(p, Entity2DData);
   q->animSet = gEntity2DAnimSet;
-  Sprite_SetAnim(p->sprite, p->direction, ((struct Entity2DAnimSet *) gEntity2DAnimSet)->unk_02);
+  Sprite_SetAnim(p->sprite, p->direction, ((struct Entity2DAnimSet *) gEntity2DAnimSet)->attackAnim);
   z = 0;
   p->state = 1;
   p->direction = Random_Next() & 6;

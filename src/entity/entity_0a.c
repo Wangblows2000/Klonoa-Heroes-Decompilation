@@ -18,7 +18,7 @@ struct Entity *Entity0A_Spawn(struct Entity *a)
     p = ENTITY_DATA(e, Entity0AData);
     p->animSet = gEntity0AAnimations;
     *((s16 *) (&a->accelX)) = 10;
-    p->unk_06 = *((s16 *) (&a->accelX));
+    p->enemyType = *((s16 *) (&a->accelX));
     r = e;
   }
   else

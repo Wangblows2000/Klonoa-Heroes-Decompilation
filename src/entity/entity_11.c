@@ -59,8 +59,8 @@ s16 Entity11_GetParam16(struct Entity *self)
   u16 var_r1;
   struct EnemyStatsEntry *temp_r0;
   temp_r0 = EnemyStats_GetEntry(0, self->type);
-  var_r1 = temp_r0->unk_16;
-  if (((s32) ((s16) temp_r0->unk_16)) <= 0)
+  var_r1 = temp_r0->typeParam1;
+  if (((s32) ((s16) temp_r0->typeParam1)) <= 0)
   {
     var_r1 = 0x3C;
   }
@@ -72,8 +72,8 @@ s16 Entity11_GetParam1E(struct Entity *self)
   u16 var_r1;
   struct EnemyStatsEntry *temp_r0;
   temp_r0 = EnemyStats_GetEntry(0, self->type);
-  var_r1 = temp_r0->unk_1E;
-  if (((s32) ((s16) ((u16) temp_r0->unk_1E))) <= 0)
+  var_r1 = temp_r0->typeParam2;
+  if (((s32) ((s16) ((u16) temp_r0->typeParam2))) <= 0)
   {
     var_r1 = 0x258;
   }

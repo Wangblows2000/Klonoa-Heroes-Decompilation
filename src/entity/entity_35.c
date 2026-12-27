@@ -24,7 +24,7 @@ void Entity3APartsPreview_Init(struct BestiaryPreviewWork *arg0)
   arg0->offset1X = 0x900;
   arg0->offset1Y = 0;
   arg0->offset1Z = 0xC00;
-  arg0->unk_88 = 0x14;
+  arg0->motionParam = 0x14;
 }
 
 typedef struct { s32 x, y, z; } V3_01D8E8;

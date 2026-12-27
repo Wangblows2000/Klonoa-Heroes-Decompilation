@@ -69,7 +69,7 @@ void Game_GotoStageMode(void)
 void GameModeStageIntro_Main(void)
 {
   struct FileData *r;
-  gGameState.unk_107 = 0;
+  gGameState.eventContext = 0;
   if (((s8) gGameState.nextArea) != 1)
   {
     gGameState.mode++;
@@ -94,7 +94,7 @@ void GameModeStageIntro_Main(void)
       else
       {
         Game_StartCutscene(10, 0, gGameState.mode + 1);
-        gGameState.unk_107 = 1;
+        gGameState.eventContext = 1;
       }
     }
   }
@@ -271,13 +271,13 @@ void GameModeStage_Main(void)
   TileQueue_Reset();
   if ((*((KS_050724 *) &gInput)).p[0] == 0)
   {
-    gGameState.unk_F0 = 0;
+    gGameState.updatedEntityCount = 0;
     if (gGameState.timeFreezeFlags == 0)
       Entity_UpdateAll();
     else
       Entity_UpdateFrozen();
     Camera_CenterOnTarget();
-    gGameState.unk_F1 = gGameState.unk_F0;
+    gGameState.lastUpdatedEntityCount = gGameState.updatedEntityCount;
     gGameState.frameCounter += 1;
   }
   else
@@ -296,7 +296,7 @@ void GameModeStageOutro_Main(void)
   s32 n;
   struct FileData *r;
   s32 v;
-  gGameState.unk_107 = 0;
+  gGameState.eventContext = 0;
   switch (gGameState.mapExitId)
   {
     case 2 ... 6:
@@ -408,7 +408,7 @@ void GameModeStageOutro_Main(void)
     else
     {
       Game_StartCutscene(10, n, ((s8) ((u8) gGameState.mode)) + 1);
-      gGameState.unk_107 = 1;
+      gGameState.eventContext = 1;
     }
       break;
 
@@ -660,7 +660,7 @@ struct Entity *Collision_NextByCategory(struct Entity *a, struct Vec3 *b, struct
   e = ((E_050D8C *) gGameState.entities) + i;
   for (; i < 72; i++, e++)
   {
-    if (((struct Entity *) e)->active == d && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
+    if (((struct Entity *) e)->active == d && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->hitRadius)))) != 0x1000000)
     {
       *n = i + 1;
       return e;
@@ -680,7 +680,7 @@ struct Entity *Collision_NextByType(struct Entity *a, struct Vec3 *b, struct Hit
   e = ((E_050E04 *) gGameState.entities) + i;
   for (; i < 72; i++, e++)
   {
-    if (((struct Entity *) e)->active == d && ((struct Entity *) e)->type == t && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
+    if (((struct Entity *) e)->active == d && ((struct Entity *) e)->type == t && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->hitRadius)))) != 0x1000000)
     {
       *n = i + 1;
       return e;
@@ -998,7 +998,7 @@ s32 Vec3_GetDirection8_05125C() __asm__("Vec3_GetDirection8");
 
 s32 MapCollision_TestMove3Way(struct Entity *a, struct Vec3 *p, struct Vec3 *v)
 {
-  s32 r = a->unk_28;
+  s32 r = a->hitRadius;
   u8 *map = gMapLayers.collision;
   VV_05125C n;
   struct Vec3 t;
@@ -1053,7 +1053,7 @@ s32 MapCollision_TestMove(struct Entity *a, struct Vec3 *b, struct Vec3 *c)
   s32 z;
   s32 k;
   u8 *p;
-  r = a->unk_28;
+  r = a->hitRadius;
   p = (*((MS_0513C8 *) &gMapLayers)).p;
   if (!p)
   {
@@ -1083,7 +1083,7 @@ s32 Vec3_GetDirection8_051470() __asm__("Vec3_GetDirection8");
 
 s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *v, s32 *px, s32 *py, s32 *pd)
 {
-  s32 r = a->unk_28;
+  s32 r = a->hitRadius;
   u8 *map = gMapLayers.collision;
   VV_051470 n;
   struct Vec3 t;
@@ -1212,9 +1212,9 @@ void Map_LoadLayer(struct MapLayers *b, struct MapLayerHeader *a1, s32 dst, s32 
   else
     b->isStreamed = 1;
   b->scrollMode = h->scrollMode;
-  b->unk_17 = h->unk_3A;
+  b->parallaxModeOrAutoSpeed = h->parallaxModeOrAutoSpeed;
   b->autoScrollDirection = h->autoScrollDirection;
-  b->unk_1A = h->unk_3E;
+  b->autoSpeedOrWaveMode = h->autoSpeedOrWaveMode;
   pal = ((u8 *) base) + h->paletteOffset + g * 32;
   til = h->tilesOffset + ((u8 *) base);
   t = ((s32 (*)(void)) MapPack_GetSharedData)();
@@ -1422,7 +1422,7 @@ void BgScroll_Parallax(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
 {
   s32 a;
   s32 c;
-  switch (b->unk_17)
+  switch (b->parallaxModeOrAutoSpeed)
   {
     case 0:
       b->scrollX = x & 7;
@@ -1450,25 +1450,25 @@ void BgScroll_Parallax(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
       break;
 
     case 5:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = (x >> 1 & 255) + a;
       b->scrollY = (y >> 1 & 255) + c;
       break;
 
     case 6:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = (x << 1 & 255) + a;
       b->scrollY = (y << 1 & 255) + c;
       break;
 
     case 7:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = (x >> 2 & 255) + a;
       b->scrollY = (y >> 2 & 255) + c;
       break;
 
     case 8:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = (x << 2 & 255) + a;
       b->scrollY = (y << 2 & 255) + c;
       break;
@@ -1479,7 +1479,7 @@ void BgScroll_Parallax(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
       break;
 
     case 10:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = (x & 255) + a;
       b->scrollY = (y & 255) + c;
       break;
@@ -1511,7 +1511,7 @@ void BgScroll_Wave(struct BgScrollLayer *arg0, s32 arg1, s16 arg2, s16 arg3)
   s32 *buf;
   unsigned int new_var;
   u32 t;
-  s32 mode = arg0->unk_1A;
+  s32 mode = arg0->autoSpeedOrWaveMode;
   flag = gGameState.hblankDmaBuffer + 1 & 1;
   buf = gHBlankDmaBuffers + flag * 0x400;
   gGameState.waveLayer = arg1;
@@ -1548,7 +1548,7 @@ void BgScroll_Wave(struct BgScrollLayer *arg0, s32 arg1, s16 arg2, s16 arg3)
       break;
 
     case 3:
-      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->unk_17, &px, &py);
+      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->parallaxModeOrAutoSpeed, &px, &py);
       for (i = start; i < end; i++)
     {
       x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) + px & 0x1FF;
@@ -1561,7 +1561,7 @@ void BgScroll_Wave(struct BgScrollLayer *arg0, s32 arg1, s16 arg2, s16 arg3)
       break;
 
     case 4:
-      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->unk_17, &px, &py);
+      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->parallaxModeOrAutoSpeed, &px, &py);
       for (i = start; i < end; i++)
     {
       x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
@@ -1608,7 +1608,7 @@ void BgScroll_ParallaxInverted(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
 {
   s32 a;
   s32 c;
-  s32 m = b->unk_17;
+  s32 m = b->parallaxModeOrAutoSpeed;
   if (m != 0)
     m = 1;
   switch (m)
@@ -1639,25 +1639,25 @@ void BgScroll_ParallaxInverted(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
       break;
 
     case 5:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = a + 255 - (x >> 1 & 255);
       b->scrollY = c + 255 - (y >> 1 & 255);
       break;
 
     case 6:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = a + 255 - (x << 1 & 255);
       b->scrollY = c + 255 - (y << 1 & 255);
       break;
 
     case 7:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = a + 255 - (x >> 2 & 255);
       b->scrollY = c + 255 - (y >> 2 & 255);
       break;
 
     case 8:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->autoSpeedOrWaveMode, &a, &c);
       b->scrollX = a + 255 - (x << 2 & 255);
       b->scrollY = c + 255 - (y << 2 & 255);
       break;

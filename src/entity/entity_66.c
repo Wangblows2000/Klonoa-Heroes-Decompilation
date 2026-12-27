@@ -21,10 +21,10 @@ struct Entity *Entity66_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   temp_r0->posY = arg0->posY;
   temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  ENTITY_DATA(temp_r0, Entity66Data)->timer = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity66Data)->timer = (s16) temp_r0_2->typeParam1;
   ENTITY_DATA(temp_r0, Entity66Data)->target = arg0;
-  ENTITY_DATA(temp_r0, Entity66Data)->duration = (s16) temp_r0_2->unk_16;
-  ENTITY_DATA(temp_r0, Entity66Data)->attackBonus = temp_r0_2->unk_1E;
+  ENTITY_DATA(temp_r0, Entity66Data)->duration = (s16) temp_r0_2->typeParam1;
+  ENTITY_DATA(temp_r0, Entity66Data)->attackBonus = temp_r0_2->typeParam2;
   temp_r0->state = 0;
   temp_r0->substate = 1;
   Entity_PlaySoundIfOnScreen(temp_r0, 0xBD);

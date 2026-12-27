@@ -75,7 +75,7 @@ s32 DollExchange_LoadPortraits(struct DollExchangeMenu *arg0)
   v = Ct_LoadBgTiles(p, 0x4020, 1) + 0x20;
   for (i = 0; i < 8; i++)
     for (j = 7; j >= 0; j--)
-    arg0->unk_18[0][i * 32 + j] = n++ | 0x400;
+    arg0->normalPortraitMap[0][i * 32 + j] = n++ | 0x400;
 
   {
     struct PortraitDmaRegs *d = 0x040000D4;
@@ -88,7 +88,7 @@ s32 DollExchange_LoadPortraits(struct DollExchangeMenu *arg0)
   v2 = v + Ct_LoadBgTiles(p, 0x4000 + v, 1);
   for (i = 0; i < 8; i++)
     for (j = 7; j >= 0; j--)
-    arg0->unk_218[i][j] = n++ | 0x400;
+    arg0->surprisedPortraitMap[i][j] = n++ | 0x400;
 
   {
     struct PortraitDmaRegs *d = 0x040000D4;
@@ -230,7 +230,7 @@ void DollExchange_StateInit(struct DollExchangeMenu *arg0)
   n += Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 2), ((u8 *) arg0) + 0x19C4, 18, 13, 5, 2, n, 0x600B800, 0);
   Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 1), ((u8 *) arg0) + 0x19C4, 0, 0, 6, 2, n, 0x600B800, 0);
   m = DollExchange_LoadPortraits(arg0);
-  DollExchange_ShowPortrait(arg0->unk_18, ((u8 *) arg0) + 0x418);
+  DollExchange_ShowPortrait(arg0->normalPortraitMap, ((u8 *) arg0) + 0x418);
   Bg_SetPosition(1, 8, 32);
   p = Archive_GetFile(arg0->graphicsArchive, 3);
   m += Text_DrawLinesToBg(10, 1, p, 0x6007800, 1, m, 17, 0, 1);
@@ -399,7 +399,7 @@ void DollExchange_StateFarewell(struct DollExchangeMenu *arg0)
   struct FileData *g;
   struct FileData *h;
   struct StoryText *q;
-  DollExchange_ShowPortrait(arg0->unk_18, ((u8 *) arg0) + 0x418);
+  DollExchange_ShowPortrait(arg0->normalPortraitMap, ((u8 *) arg0) + 0x418);
   for (i = 0; ((s16 (*)[4]) &gDollPrizeTable)[i][0] != -1 && arg0->settledCount >= ((s16 (*)[4]) &gDollPrizeTable)[i][0]; i++)
   {
     ;
@@ -448,7 +448,7 @@ void DollExchange_StateAskDolls(struct DollExchangeMenu *arg0)
     DollExchange_ShowMessage(arg0, 2, 0xD);
     return;
   }
-  DollExchange_ShowPortrait(arg0->unk_218, ((u8 *) arg0) + 0x438);
+  DollExchange_ShowPortrait(arg0->surprisedPortraitMap, ((u8 *) arg0) + 0x438);
   DollExchange_ShowMessage(arg0, 6, 0xB);
 }
 
@@ -576,7 +576,7 @@ void DollExchange_StateGivePrize(struct DollExchangeMenu *arg0)
   arg0->nextState = 0x12;
   arg0->state = 4;
   arg0->timer = temp_r0;
-  DollExchange_ShowPortrait(arg0->unk_218, ((u8 *) arg0) + 0x438);
+  DollExchange_ShowPortrait(arg0->surprisedPortraitMap, ((u8 *) arg0) + 0x438);
 }
 
 void DollExchange_StateReturnDolls(struct DollExchangeMenu *arg0)
@@ -676,7 +676,7 @@ struct Entity *Entity3B_SpawnByChance(struct Entity *self, s32 arg1)
   struct Entity *p;
   struct Entity3BData *q;
   struct EnemyStatsEntry *t = EnemyStats_GetEntry(0, arg1);
-  if (Random_Next() % 100 < t->unk_1E)
+  if (Random_Next() % 100 < t->typeParam2)
   {
     p = Entity_CreateEnemy(arg1, self);
     if (p != 0)
@@ -688,7 +688,7 @@ struct Entity *Entity3B_SpawnByChance(struct Entity *self, s32 arg1)
       p->direction = Random_Next() & 6;
       p->state = 1;
       q = ENTITY_DATA(p, Entity3BData);
-      q->unk_06 = t->unk_16;
+      q->returnHomeTimer = t->typeParam1;
       return p;
     }
   }

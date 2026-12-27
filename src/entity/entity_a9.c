@@ -24,7 +24,7 @@ void EntityA9_Update(struct Entity *self)
   {
     ENTITY_DATA((struct Entity *) self, EntityA9Data)->phase = 0;
   }
-  if (self->stats->unk_00 <= 0 && ENTITY_DATA((struct Entity *) self, EntityA9Data)->phase == 2)
+  if (self->stats->hp <= 0 && ENTITY_DATA((struct Entity *) self, EntityA9Data)->phase == 2)
   {
     ENTITY_DATA((struct Entity *) self, EntityA9Data)->phase = 0;
   }

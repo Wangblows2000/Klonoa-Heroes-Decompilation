@@ -63,7 +63,7 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
         t->hp = q->lastHp;
         if (big)
         {
-          q->unk_06 = 8;
+          q->hitResultCode = 8;
           Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
           m4aSongNumStart(0xAB);
         }
@@ -74,7 +74,7 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
         {
           if (q->flags & 0x200)
           {
-            q->unk_06 = 0x10;
+            q->hitResultCode = 0x10;
             Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
           }
           else
@@ -91,7 +91,7 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
   {
     if (big)
     {
-      q->unk_06 = 0x10;
+      q->hitResultCode = 0x10;
       Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
     }
   }

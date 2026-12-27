@@ -44,23 +44,23 @@ struct ChainLinkInfo *ChainLink_Init(struct ChainLinkInfo *arg0, struct Entity86
   s32 temp_r2;
   s32 temp_r2_2;
   arg0->active = 1;
-  *((void **) (&arg0->unk_04[64])) = arg1;
-  *((s32 *) (&arg0->unk_04[68])) = 0;
-  *((s32 *) (&arg0->unk_04[72])) = 1;
-  *((s32 *) (&arg0->unk_04[76])) = arg2;
+  *((void **) (&arg0->linkData[64])) = arg1;
+  *((s32 *) (&arg0->linkData[68])) = 0;
+  *((s32 *) (&arg0->linkData[72])) = 1;
+  *((s32 *) (&arg0->linkData[76])) = arg2;
   temp_r2 = arg1->posX;
-  *((s32 *) (&arg0->unk_04[24])) = temp_r2;
-  *((s32 *) (&arg0->unk_04)) = temp_r2;
+  *((s32 *) (&arg0->linkData[24])) = temp_r2;
+  *((s32 *) (&arg0->linkData)) = temp_r2;
   temp_r2_2 = arg1->posY;
-  *((s32 *) (&arg0->unk_04[28])) = temp_r2_2;
-  *((s32 *) (&arg0->unk_04[4])) = temp_r2_2;
+  *((s32 *) (&arg0->linkData[28])) = temp_r2_2;
+  *((s32 *) (&arg0->linkData[4])) = temp_r2_2;
   temp_r1 = arg1->posZ;
-  *((s32 *) (&arg0->unk_04[32])) = temp_r1;
-  *((s32 *) (&arg0->unk_04[8])) = temp_r1;
-  *((s32 *) (&arg0->unk_04[12])) = 0;
-  *((s32 *) (&arg0->unk_04[16])) = 0;
-  *((s32 *) (&arg0->unk_04[20])) = 0;
-  arg0->unk_04[43] = 0;
+  *((s32 *) (&arg0->linkData[32])) = temp_r1;
+  *((s32 *) (&arg0->linkData[8])) = temp_r1;
+  *((s32 *) (&arg0->linkData[12])) = 0;
+  *((s32 *) (&arg0->linkData[16])) = 0;
+  *((s32 *) (&arg0->linkData[20])) = 0;
+  arg0->linkData[43] = 0;
   return arg0;
 }
 
@@ -79,7 +79,7 @@ void ChainLink_Update(struct ChainLink *e)
     return;
   o = e->armSideLink;
   t = e->bodySideLink;
-  if (t == 0 && e->unk_4C < 0)
+  if (t == 0 && e->attachState < 0)
   {
     e->active = 0;
     return;
@@ -100,7 +100,7 @@ void ChainLink_Update(struct ChainLink *e)
   }
   if (t)
     return;
-  c = ((struct ChainLinkWork *) gSharedWork)->unk_20;
+  c = ((struct ChainLinkWork *) gSharedWork)->bodyPart;
   if (((struct ChainLinkWork *) gSharedWork)->partCommands & 4)
     w.x = c->x - 0xE00;
   else
@@ -144,7 +144,7 @@ void ChainLink_Update(struct ChainLink *e)
   {
     o = e->armSideLink;
     o->bodySideLink = 0;
-    e->unk_4C = -1;
+    e->attachState = -1;
   }
 }
 

@@ -271,7 +271,7 @@ void Entity73_State9(struct Entity *self, struct Entity73Data *data)
       self->posX = (u32) temp_r0_3->posX;
       self->posY = temp_r0_3->posY;
       self->posZ = temp_r0_3->posZ;
-      Battle_AttackNearest(self, self->unk_2D, 1, 0);
+      Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     }
   }
 }

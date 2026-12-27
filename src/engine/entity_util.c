@@ -25,7 +25,7 @@ s32 Archive_GetFileSize(s32 arg0, s32 arg1)
 
 s32 Entity_IsAlivePlayer(struct Entity *arg0)
 {
-  if (arg0->active == 1 && arg0->posX > 0 && arg0->posZ > 0 && ((s32) arg0->stats->unk_00) > 0)
+  if (arg0->active == 1 && arg0->posX > 0 && arg0->posZ > 0 && ((s32) arg0->stats->hp) > 0)
   {
     return 1;
   }
@@ -39,7 +39,7 @@ struct Entity *Entity_FindTargetablePlayerInRadius(struct Entity *self, s32 arg1
   s32 x = self->posX >> 8;
   s32 z = self->posZ >> 8;
   struct Entity *e = gGameState.playerEntity;
-  if (Entity_IsAlivePlayer(e) && !(((u32) e->flags) & 1) && !(((u32) e->stats->unk_2C) & 0xF0000))
+  if (Entity_IsAlivePlayer(e) && !(((u32) e->flags) & 1) && !(((u32) e->stats->statusFlagsOrGaugeTimer) & 0xF0000))
   {
     s32 dx = (e->posX >> 8) - x;
     s32 dz = (e->posZ >> 8) - z;

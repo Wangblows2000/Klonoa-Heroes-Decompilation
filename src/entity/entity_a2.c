@@ -4,7 +4,7 @@ void EntityA2_DrawScaled(u8 *a)
 {
   u16 m[4];
   s32 k;
-  s32 t = ((struct EntityA2Info2 *) a)->unk_48;
+  s32 t = ((struct EntityA2Info2 *) a)->scale;
   if (t <= 0xFF)
   {
     ((void (*)(s16 a, s16 b, void *c)) Affine_SetScale)(t, t, m);

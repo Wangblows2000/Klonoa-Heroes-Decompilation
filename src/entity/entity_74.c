@@ -92,7 +92,7 @@ void Entity74_State4(struct Entity *a, struct Entity74Data *b)
   if (r == 0)
   {
     PlayerMask_Set(GetPlayerIndex(b->heldPlayer), 0, 0);
-    q->unk_07 = r;
+    q->childSignal = r;
     b->flags &= 0xF7FF;
     a->state = 6;
     return;
@@ -145,7 +145,7 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
   if (r == 0)
   {
     PlayerMask_Set(GetPlayerIndex(b->heldPlayer), 0, 0);
-    q->unk_07 = r;
+    q->childSignal = r;
     b->flags &= 0xF7FF;
     a->state = 6;
   }
@@ -190,9 +190,9 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
               if (((u32) (v.x + 16)) <= 31)
               {
                 v.x = o->posX - a->posX;
-                if (b->timer <= 0 && q->unk_07 == 5)
+                if (b->timer <= 0 && q->childSignal == 5)
                 {
-                  q->unk_07 = 6;
+                  q->childSignal = 6;
                   a->flags |= 0x80000000;
                 }
               }
@@ -215,11 +215,11 @@ void Entity74_State6(struct Entity *self, struct Entity74Data *data)
   temp_r5 = ENTITY_DATA(data->parent, Entity74Data);
   if (0x800 & data->flags)
   {
-    temp_r5->unk_07 = 0;
+    temp_r5->childSignal = 0;
     PlayerMask_Set(GetPlayerIndex(data->heldPlayer), 0, 0);
   }
   *((u8 *) (&temp_r5->parent)) -= 1;
-  if (((s32) self->stats->unk_00) <= 0)
+  if (((s32) self->stats->hp) <= 0)
   {
     if (IsWorld10() == 0)
     {
@@ -251,13 +251,13 @@ void Entity74_Update(struct Entity *a)
         {
           PlayerMask_Set(GetPlayerIndex(t), 0, 1);
           o = ENTITY_DATA(q->parent, Entity74Data);
-          o->unk_07 = 5;
+          o->childSignal = 5;
           q->angle = Entity_GetAngleToPlayer(a) + 0x40;
           q->timer = 60;
           q->heldPlayer = t;
           q->flags |= 0x800;
           a->state = 4;
-          Battle_AttackNearest(a, a->unk_2D, 1, 0);
+          Battle_AttackNearest(a, a->attackKindOrParam, 1, 0);
           m4aSongNumStart(229);
         }
       }
@@ -295,17 +295,17 @@ void Entity74_Update(struct Entity *a)
     if (!(q->flags & 0x8000))
     {
       struct Stats *s = a->stats;
-      if (*((s16 *) (&s->unk_2C)))
+      if (*((s16 *) (&s->statusFlagsOrGaugeTimer)))
       {
-        (*((s16 *) (&s->unk_2C)))--;
+        (*((s16 *) (&s->statusFlagsOrGaugeTimer)))--;
       }
-      if (s->unk_00 <= 0)
+      if (s->hp <= 0)
       {
         q->flags |= 0x8000;
         a->state = 6;
       }
       o = ENTITY_DATA(q->parent, Entity74Data);
-      if (o->unk_07 == 1)
+      if (o->childSignal == 1)
       {
         q->flags |= 0x8000;
         a->state = 6;

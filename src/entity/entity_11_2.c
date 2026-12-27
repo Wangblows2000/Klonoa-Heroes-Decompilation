@@ -334,7 +334,7 @@ void Entity11_State12(struct Entity *self, struct Entity *data)
   {
     *((s16 *) (&data->posY)) = Entity11_GetParam16(self);
     self->posY = 0;
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
   }
   self->posY = 0x1500;
   M2C_FIELD(data, s16 *, 0xA)--;

@@ -42,7 +42,7 @@ void Entity33_State2(struct Entity *self)
   if (temp_r5 == 1)
   {
     Entity_PlaySoundIfOnScreen(self, 0xC9);
-    temp_r0 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    temp_r0 = Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     if (temp_r0 != 0)
     {
       ENTITY_DATA(self, Entity33Data)->flags = ENTITY_DATA(self, Entity33Data)->flags | temp_r5;
@@ -123,7 +123,7 @@ void Entity33_Update(struct Entity *self)
     {
       M2C_FIELD(temp_r1_2, s16 *, 0x2C) -= 1;
     }
-    if (((s32) temp_r1_2->unk_00) <= 0)
+    if (((s32) temp_r1_2->hp) <= 0)
     {
       ENTITY_DATA(self, Entity33Data)->flags |= 0x8000;
       self->state = 4U;

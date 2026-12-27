@@ -100,7 +100,7 @@ void Entity14_State2(struct Entity *self, struct Entity2DData *data)
   data->direction = Entity_PickOpenDirection4(self->direction, data->direction, &self->posX);
   if (data->direction != self->direction)
   {
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
     self->state = 3;
     data->timer = 0x10;
     self->velX = 0;
@@ -147,7 +147,7 @@ void Entity14_State4(struct Entity *self, struct Entity2DData *data)
     var_r0_2 += 0xFF;
   }
   self->velZ = var_r0_2 >> 8;
-  Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_01);
+  Sprite_SetAnim(self->sprite, self->direction, data->animSet->walkAnim);
   data->timer = (Random_Next() & 0x3F) + 0x3C;
   self->state = 5;
 }
@@ -190,7 +190,7 @@ void Entity14_State6(struct Entity *self, struct Entity2DData *data)
   struct Vec3 pos;
   struct Vec3 tmp;
   struct Entity *p;
-  Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+  Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
@@ -223,7 +223,7 @@ void Entity14_State7(struct Entity *self, struct Entity2DData *data)
   struct Vec3 pos;
   if (self->direction == data->direction)
   {
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_02);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->attackAnim);
     data->timer = 40;
     self->state = 8;
     return;
@@ -278,7 +278,7 @@ void Entity14_State8(struct Entity *self, struct Entity14Info *data)
       dst.x = data->targetX << 8;
       dst.y = data->targetY << 8;
       dst.z = data->targetZ << 8;
-      ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32)) Entity53_SpawnLobbed)(&pos, &dst, 32, 60, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00, 0x180);
+      ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32)) Entity53_SpawnLobbed)(&pos, &dst, 32, 60, (s16) t->typeParam1, t->typeParam2, self->flags & 0xE00, 0x180);
     }
     else
     {
@@ -290,7 +290,7 @@ void Entity14_State8(struct Entity *self, struct Entity14Info *data)
       {
         a = Direction_ToAngle(self->direction);
       }
-      ((void *(*)(void *, s32, s32, s32, s32)) Entity50_SpawnAtAngle)(&pos, a, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00);
+      ((void *(*)(void *, s32, s32, s32, s32)) Entity50_SpawnAtAngle)(&pos, a, (s16) t->typeParam1, t->typeParam2, self->flags & 0xE00);
     }
     Entity_PlaySoundIfOnScreen(self, 0xAC);
   }

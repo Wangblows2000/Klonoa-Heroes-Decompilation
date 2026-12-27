@@ -3,14 +3,14 @@
 struct Entity *Entity09_SpawnNextForm(struct Entity *self, struct Entity09Info *data)
 {
   struct Entity *var_r0;
-  var_r0 = self->stats->unk_20;
+  var_r0 = self->stats->placementOrCharacterRecord;
   if (0xA == self->type)
   {
     var_r0 = Entity09_Spawn(var_r0);
   }
   else
   {
-    var_r0 = Entity01_SpawnType(self->stats->unk_20, 1);
+    var_r0 = Entity01_SpawnType(self->stats->placementOrCharacterRecord, 1);
   }
   if (var_r0 == 0)
   {
@@ -29,8 +29,8 @@ void Entity09_State16(struct Entity *self, struct Entity09Data *data)
   self->velY = 0;
   self->velX = 0;
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), M2C_FIELD(data->animSet, u8 *, 0));
-  data->unk_00 = 8;
-  data->unk_04 = 0;
+  data->timer = 8;
+  data->direction = 0;
   self->state += 1;
 }
 

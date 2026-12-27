@@ -108,7 +108,7 @@ s32 Entity0B_ApplyHealToTarget(struct Entity *arg0)
 
 s32 Entity0C_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0xC) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->hp) <= 0 || Entity65_SpawnOnTarget(arg0, 0xC) != 0)
   {
     return 1;
   }
@@ -117,7 +117,7 @@ s32 Entity0C_ApplyHealToTarget(struct Entity *arg0)
 
 s32 Entity41_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0x41) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->hp) <= 0 || Entity65_SpawnOnTarget(arg0, 0x41) != 0)
   {
     return 1;
   }
@@ -126,7 +126,7 @@ s32 Entity41_ApplyHealToTarget(struct Entity *arg0)
 
 s32 EntityA8_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0xA8) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->hp) <= 0 || Entity65_SpawnOnTarget(arg0, 0xA8) != 0)
   {
     return 1;
   }
@@ -552,7 +552,7 @@ void TimeAttack_StateInit(struct TimeAttackInitWork *arg0)
   }
   ScrollArrow_LoadGraphics(0x180, 12);
   arg0->arrowTimer = 0;
-  arg0->unk_465 = 0;
+  arg0->clearedWithArrowTimer = 0;
   Window_SetRect(0, 0, 160, 0, 240);
   Window_SetRect(1, 0, 160, 0, 240);
   IoRegs_Set(0x4000048, 0x3F3F);
@@ -1001,10 +1001,10 @@ void TimeAttack_Update(void)
       gBossState.menuState = ((u8) g->courseId) | g->courseScroll << 8 & 0xFF00 | x << 16 & 0x7FFF0000;
       TimeAttack_SaveMenuState(gBossState.menuState);
       ((struct WorldMapExitCode *) buf)->kind = 0x56;
-      ((struct WorldMapExitCode *) buf)->unk_01 = 0x3A;
-      ((struct WorldMapExitCode *) buf)->unk_02 = gTimeAttackMapDigits[g->courseId] + 0x30;
-      ((struct WorldMapExitCode *) buf)->unk_03 = 0x31;
-      ((struct WorldMapExitCode *) buf)->unk_04 = 0;
+      ((struct WorldMapExitCode *) buf)->worldDigit = 0x3A;
+      ((struct WorldMapExitCode *) buf)->indexDigit = gTimeAttackMapDigits[g->courseId] + 0x30;
+      ((struct WorldMapExitCode *) buf)->partDigit = 0x31;
+      ((struct WorldMapExitCode *) buf)->terminator = 0;
       Game_RunMapCommand(buf);
     }
     else
@@ -1052,6 +1052,6 @@ struct Entity *Entity01_SpawnType(struct Entity *self, s32 arg1)
     var_r0 = 2;
   }
   temp_r0->state = var_r0;
-  temp_r2->unk_06 = *((u16 *) (&self->accelX));
+  temp_r2->enemyType = *((u16 *) (&self->accelX));
   return temp_r0;
 }

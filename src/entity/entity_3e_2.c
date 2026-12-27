@@ -24,7 +24,7 @@ void Entity3E_State3(struct Entity *self, struct Entity3EData *data)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 3);
     self->state = 4;
-    data->hpThreshold = (u16) self->stats->unk_00;
+    data->hpThreshold = (u16) self->stats->hp;
   }
 }
 
@@ -45,7 +45,7 @@ void Entity3E_State4(struct Entity *arg0, struct Entity3EData *arg1)
   arg0->velX = (arg0->velY = (arg0->velZ = 0));
   ((NibA_011B58 *) arg1)->a = 4;
   ((NibA_011B58 *) arg1)->b = 4;
-  arg1->unk_07 = 0;
+  arg1->chainActive = 0;
   arg1->scaleX = 0x100;
   arg0->state = 6;
   arg0->substate = 5;
@@ -106,7 +106,7 @@ void Entity3E_State7(struct Entity *self, struct Entity3EData *data)
     var_r0 = 9;
   }
   self->state = var_r0;
-  data->unk_06 = (-0x10 & data->unk_06 | 2) & 0xF | 0x20;
+  data->partCommands = (-0x10 & data->partCommands | 2) & 0xF | 0x20;
   data->timer = 0x100;
 }
 
@@ -146,7 +146,7 @@ void Entity3E_State10(struct Entity *self, struct Entity3EData *data)
 {
   data->flags = 0x40 | data->flags;
   data->timer = 0x1E;
-  data->unk_06 = 0x11;
+  data->partCommands = 0x11;
   self->state = 0xB;
   m4aSongNumStart(0xD8);
 }
@@ -171,7 +171,7 @@ void Entity3E_State11(struct Entity *self, struct Entity3EData *data)
 void Entity3E_State12(struct Entity *self, struct Entity3EData *data)
 {
   struct Vec3 pos;
-  struct Entity *t = self->stats->unk_20;
+  struct Entity *t = self->stats->placementOrCharacterRecord;
   pos.x = *((s16 *) (&t->posX)) + Random_Next() % t->posY - t->posY / 2 << 8;
   pos.z = M2C_FIELD(t, s16 *, 6) + Random_Next() % t->posY - t->posY / 2 << 8;
   if (CollisionMap_GetWallTypeAt(pos.x, pos.z) == 0)
@@ -272,8 +272,8 @@ void Entity3E_State17(struct Entity *self, struct Entity3EData *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_06 = 0x55;
-  data->unk_07 = 2;
+  data->partCommands = 0x55;
+  data->chainActive = 2;
   data->scaleX = 0x100;
   self->state = 6;
   self->substate = 0x12;
@@ -354,26 +354,26 @@ void Entity3E_State19(struct Entity *self, struct Entity3EData *data)
   if (temp_r0_3 != 0)
   {
     temp_r1 = self->stats;
-    temp_r1->unk_34 = temp_r0_3->posX;
-    temp_r1->unk_38 = temp_r0_3->posY;
-    temp_r1->unk_3C = temp_r0_3->posZ;
+    temp_r1->storedPosXOrPushVelY = temp_r0_3->posX;
+    temp_r1->storedPosYOrPushVelZ = temp_r0_3->posY;
+    temp_r1->storedPosZOrKnockbackDir = temp_r0_3->posZ;
     self->state = 0x14;
   }
 }
 
 void Entity3E_State20(struct Entity *arg0, struct Entity3EData *data)
 {
-  s32 a = Position_GetAngle(&arg0->posX, &arg0->stats->unk_34);
+  s32 a = Position_GetAngle(&arg0->posX, &arg0->stats->storedPosXOrPushVelY);
   s32 i;
   for (i = -2; i < 3; i += 2)
   {
     if (arg0->type == 0x3E)
     {
-      ((void *(*)(u8 *, u8 *, s32, s32, s32, s32)) Entity5A_SpawnProjectile)(&arg0->posX, &arg0->stats->unk_34, 1, a + i * 32 & 0xFF, a, 0);
+      ((void *(*)(u8 *, u8 *, s32, s32, s32, s32)) Entity5A_SpawnProjectile)(&arg0->posX, &arg0->stats->storedPosXOrPushVelY, 1, a + i * 32 & 0xFF, a, 0);
     }
     else
     {
-      ((void *(*)(u8 *, u8 *, s32, s32, s32, s32)) Entity5A_SpawnProjectile)(&arg0->posX, &arg0->stats->unk_34, 1, a + i * 32 & 0xFF, a, 1);
+      ((void *(*)(u8 *, u8 *, s32, s32, s32, s32)) Entity5A_SpawnProjectile)(&arg0->posX, &arg0->stats->storedPosXOrPushVelY, 1, a + i * 32 & 0xFF, a, 1);
     }
   }
 
@@ -546,7 +546,7 @@ void Entity3E_Update(struct Entity *self)
     return;
   }
   Entity3E_FacePlayer(self, q);
-  if (t->unk_00 < q->hpThreshold && self->state != 6)
+  if (t->hp < q->hpThreshold && self->state != 6)
   {
     if (self->state <= 16)
     {
@@ -557,9 +557,9 @@ void Entity3E_Update(struct Entity *self)
       self->state = 4;
     }
   }
-  if (t->unk_00 <= 0)
+  if (t->hp <= 0)
   {
-    t->unk_00 = (q->hpThreshold = 0);
+    t->hp = (q->hpThreshold = 0);
     q->flags |= 0x8000;
     self->state = 22;
     BossTimer_Stop();

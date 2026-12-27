@@ -37,7 +37,7 @@ void PressStart_CreateLetters(struct Entity *arg0)
 
 void TitleSpark_Draw(struct Entity *arg0)
 {
-  Oam_AddPriority(ENTITY_DATA(arg0, TitleSparkData)->baseTile + (ENTITY_DATA(arg0, TitleSparkData)->animCounter >> 2 & 3), (s8) arg0->unk_2D, arg0->posX >> 8, arg0->posY >> 8, 0, 0);
+  Oam_AddPriority(ENTITY_DATA(arg0, TitleSparkData)->baseTile + (ENTITY_DATA(arg0, TitleSparkData)->animCounter >> 2 & 3), (s8) arg0->attackKindOrParam, arg0->posX >> 8, arg0->posY >> 8, 0, 0);
 }
 
 void TitleSpark_Create(s32 arg0)
@@ -58,10 +58,10 @@ void TitleSpark_Create(s32 arg0)
     temp_r0->state = 0;
     ENTITY_DATA(temp_r0, TitleSparkData)->animCounter = 3 & Random_Next();
     ENTITY_DATA(temp_r0, TitleSparkData)->baseTile = 0x118;
-    temp_r0->unk_2D = Random_Next() & 0xF;
-    if (temp_r0->unk_2D == 0xF)
+    temp_r0->attackKindOrParam = Random_Next() & 0xF;
+    if (temp_r0->attackKindOrParam == 0xF)
     {
-      temp_r0->unk_2D = 0;
+      temp_r0->attackKindOrParam = 0;
     }
     temp_r0->posX = 0x7500;
     new_var = 0x1E;
@@ -162,10 +162,10 @@ void SoundTest_Draw(struct Entity *arg0)
   s32 y;
   s32 v;
   s32 t;
-  if (p->unk_20 == 1)
+  if (p->placementOrCharacterRecord == 1)
   {
     x = 0x16;
-    switch ((s32) p->unk_24)
+    switch ((s32) p->cursorOrAttachedEntity)
     {
       case 0:
 
@@ -199,10 +199,10 @@ void SoundTest_Draw(struct Entity *arg0)
   }
   else
   {
-    if (p->unk_20 == 2)
+    if (p->placementOrCharacterRecord == 2)
     {
       x = 0x6E;
-      switch ((s32) p->unk_24)
+      switch ((s32) p->cursorOrAttachedEntity)
       {
         case 0:
 
@@ -224,10 +224,10 @@ void SoundTest_Draw(struct Entity *arg0)
     }
     else
     {
-      if (p->unk_20 == 4)
+      if (p->placementOrCharacterRecord == 4)
       {
         x = 0x6E;
-        switch ((s32) p->unk_24)
+        switch ((s32) p->cursorOrAttachedEntity)
         {
           case 0:
 
@@ -247,12 +247,12 @@ void SoundTest_Draw(struct Entity *arg0)
   }
   x = -0x28;
   y = 5;
-  if (p->unk_20 != 3)
+  if (p->placementOrCharacterRecord != 3)
   {
-    if (q->unk_04 == 1 && (q->unk_18 == 0 || q->unk_18 > 0x3C))
+    if (q->attackData == 1 && (q->defense == 0 || q->defense > 0x3C))
     {
-      v = gInput.unk_48;
-      if (q->unk_1A == 1)
+      v = gInput.frameEndVCount;
+      if (q->agility == 1)
       {
         v = v * 2 / 3;
       }
@@ -269,7 +269,7 @@ void SoundTest_Draw(struct Entity *arg0)
       }
       t = v * 4;
       v = t + 0x100;
-      if (((s32) p->unk_2C) & 0x8000)
+      if (((s32) p->statusFlagsOrGaugeTimer) & 0x8000)
       {
         v = t + 0x140;
       }
@@ -313,23 +313,23 @@ void SoundTest_Create(void)
         d[2] = 0x85000007;
         d[2];
       }
-      *((s32 *) (&s->unk_00)) = z;
-      s->unk_04 = z;
-      s->unk_08 = z;
-      s->unk_0C = z;
-      s->unk_10 = z;
-      s->unk_12 = z;
-      s->unk_14 = z;
+      *((s32 *) (&s->hp)) = z;
+      s->attackData = z;
+      s->trackPosOrAttackArg = z;
+      s->trackNumber = z;
+      s->selectHoldTimer = z;
+      s->controlsLocked = z;
+      s->attackPower = z;
       ENTITY_DATA(p, SoundTestData)->unk_00 = z;
       ENTITY_DATA(p, SoundTestData)->unk_04 = z;
       ENTITY_DATA(p, SoundTestData)->trackCount = z;
       ENTITY_DATA(p, SoundTestData)->playOrder = gSharedWork;
-      p->stats->unk_20 = z;
-      p->stats->unk_24 = z;
+      p->stats->placementOrCharacterRecord = z;
+      p->stats->cursorOrAttachedEntity = z;
       *((s32 *) (&p->stats->chargeTimer)) = z;
-      p->stats->unk_2C = z;
+      p->stats->statusFlagsOrGaugeTimer = z;
       p->flags |= 0x100000;
-      s->unk_1A = 0;
+      s->agility = 0;
     }
   }
 }
@@ -353,8 +353,8 @@ void SoundTest_ResetPlayOrder(struct Entity *arg0)
   }
   while (var_r1 >= 0);
   ENTITY_DATA(arg0, SoundTestData)->trackCount = 0x26;
-  v2 = &v1->unk_2C;
-  M2C_FIELD(v2, s32 *, 0x0) = 1 | ((u32) v1->unk_2C) & 0xFFF0;
+  v2 = &v1->statusFlagsOrGaugeTimer;
+  M2C_FIELD(v2, s32 *, 0x0) = 1 | ((u32) v1->statusFlagsOrGaugeTimer) & 0xFFF0;
 }
 
 void SoundTest_ShufflePlayOrder(struct Entity *arg0)
@@ -385,7 +385,7 @@ void SoundTest_ShufflePlayOrder(struct Entity *arg0)
     while (--n != 0);
   }
   ENTITY_DATA(arg0, SoundTestData)->trackCount = 38;
-  s->unk_2C = ((s32) s->unk_2C) & 0xFFF0 | 2;
+  s->statusFlagsOrGaugeTimer = ((s32) s->statusFlagsOrGaugeTimer) & 0xFFF0 | 2;
 }
 
 void SoundTest_ApplyPlayOrder(struct Entity *arg0)
@@ -404,12 +404,12 @@ void SoundTest_Stop(struct Entity *arg0)
   struct Stats *temp_r4;
   temp_r4 = arg0->stats;
   Sound_StopPlayers(0x800007FF);
-  temp_r4->unk_04 = 0;
-  *((s32 *) (&temp_r4->unk_00)) = 0;
-  temp_r4->unk_1B = 0;
-  temp_r4->unk_18 = 0;
+  temp_r4->attackData = 0;
+  *((s32 *) (&temp_r4->hp)) = 0;
+  temp_r4->agilityHighOrTitleScroll = 0;
+  temp_r4->defense = 0;
   Sound_RequestMode2();
-  temp_r4->unk_1A = 0;
+  temp_r4->agility = 0;
 }
 
 struct U5_043AFC { s32 a, b, c, d; };
@@ -419,19 +419,19 @@ extern void m4aSongNumStart_043AFC(u16 arg0) __asm__("m4aSongNumStart");
 void SoundTest_Play(struct Entity *arg0)
 {
   struct Stats *p = arg0->stats;
-  if (p->unk_18 == 0)
+  if (p->defense == 0)
   {
     SoundTest_Stop(arg0);
-    if (gSoundTestTracks_043AFC[p->unk_0C].a == 17)
+    if (gSoundTestTracks_043AFC[p->trackNumber].a == 17)
     {
       Sound_RequestMode1();
       ((u8 *) p)[0x1A] = 1;
     }
-    m4aSongNumStart_043AFC(gSoundTestTracks_043AFC[p->unk_0C].a);
-    *((s32 *) (&p->unk_00)) = 0;
-    p->unk_04 = 1;
+    m4aSongNumStart_043AFC(gSoundTestTracks_043AFC[p->trackNumber].a);
+    *((s32 *) (&p->hp)) = 0;
+    p->attackData = 1;
     ((u8 *) p)[0x1B] = 0;
-    p->unk_18 = 0;
+    p->defense = 0;
   }
 }
 
@@ -439,15 +439,15 @@ void SoundTest_StartTrackFade(struct Entity *arg0, s32 arg1)
 {
   struct Stats *temp_r4;
   temp_r4 = arg0->stats;
-  if (temp_r4->unk_18 == 0 && temp_r4->unk_04 == 1)
+  if (temp_r4->defense == 0 && temp_r4->attackData == 1)
   {
     if (arg1 == 0)
     {
-      temp_r4->unk_18 = 0x7C;
+      temp_r4->defense = 0x7C;
     }
     else
     {
-      temp_r4->unk_18 = -0x7C;
+      temp_r4->defense = -0x7C;
     }
     Sound_FadeOutPlayers(0x800007FFU, 4);
   }
@@ -455,48 +455,48 @@ void SoundTest_StartTrackFade(struct Entity *arg0, s32 arg1)
   {
     if (arg1 == 0)
     {
-      if (temp_r4->unk_18 <= 0x1D)
+      if (temp_r4->defense <= 0x1D)
       {
-        temp_r4->unk_18 = 0x1E;
+        temp_r4->defense = 0x1E;
       }
     }
     else
     {
-      if (temp_r4->unk_18 > -0x1E)
+      if (temp_r4->defense > -0x1E)
       {
-        temp_r4->unk_18 = -0x1E;
+        temp_r4->defense = -0x1E;
       }
     }
   }
-  temp_r4->unk_1B = 0;
+  temp_r4->agilityHighOrTitleScroll = 0;
 }
 
 void SoundTest_ChangeTrack(struct Entity *arg0, s32 arg1)
 {
   s16 *q = ENTITY_DATA(arg0, SoundTestData)->playOrder;
   struct Stats *p = arg0->stats;
-  p->unk_08 += arg1;
-  if (p->unk_08 < ENTITY_DATA(arg0, SoundTestData)->trackCount && p->unk_08 >= 0)
+  p->trackPosOrAttackArg += arg1;
+  if (p->trackPosOrAttackArg < ENTITY_DATA(arg0, SoundTestData)->trackCount && p->trackPosOrAttackArg >= 0)
   {
-    p->unk_0C = q[p->unk_08];
+    p->trackNumber = q[p->trackPosOrAttackArg];
   }
   else
   {
-    if (p->unk_08 < 0)
+    if (p->trackPosOrAttackArg < 0)
     {
-      p->unk_08 += ENTITY_DATA(arg0, SoundTestData)->trackCount;
-      p->unk_0C = q[p->unk_08];
+      p->trackPosOrAttackArg += ENTITY_DATA(arg0, SoundTestData)->trackCount;
+      p->trackNumber = q[p->trackPosOrAttackArg];
     }
     else
     {
-      if (p->unk_08 >= ENTITY_DATA(arg0, SoundTestData)->trackCount)
+      if (p->trackPosOrAttackArg >= ENTITY_DATA(arg0, SoundTestData)->trackCount)
       {
-        p->unk_08 -= ENTITY_DATA(arg0, SoundTestData)->trackCount;
-        p->unk_0C = q[p->unk_08];
+        p->trackPosOrAttackArg -= ENTITY_DATA(arg0, SoundTestData)->trackCount;
+        p->trackNumber = q[p->trackPosOrAttackArg];
       }
     }
   }
-  if (p->unk_04 == 1)
+  if (p->attackData == 1)
   {
     SoundTest_StartTrackFade(arg0, 0);
   }
@@ -511,56 +511,56 @@ void SoundTest_UpdatePlayback(struct Entity *arg0)
   s16 *d = ENTITY_DATA(arg0, SoundTestData)->playOrder;
   struct Stats *s = arg0->stats;
   s32 t;
-  if (s->unk_18 == 1)
+  if (s->defense == 1)
   {
-    s->unk_18 = 0;
+    s->defense = 0;
     SoundTest_Play(arg0);
   }
   else
   {
-    if (s->unk_18 > 0)
+    if (s->defense > 0)
     {
-      s->unk_18--;
+      s->defense--;
     }
     else
     {
-      if (s->unk_18 == -1)
+      if (s->defense == -1)
       {
-        s->unk_18 = 0;
+        s->defense = 0;
         SoundTest_Stop(arg0);
       }
       else
       {
-        if (s->unk_18 < 0)
+        if (s->defense < 0)
         {
-          s->unk_18++;
+          s->defense++;
         }
         else
         {
-          if (s->unk_04 == 1 && *((s32 *) (&s->unk_00)) == gSoundTestTracks_043BEC[s->unk_0C][1])
+          if (s->attackData == 1 && *((s32 *) (&s->hp)) == gSoundTestTracks_043BEC[s->trackNumber][1])
           {
-            if (s->unk_08 + 1 < ENTITY_DATA(arg0, SoundTestData)->trackCount)
+            if (s->trackPosOrAttackArg + 1 < ENTITY_DATA(arg0, SoundTestData)->trackCount)
             {
-              if (((s16) s->unk_14) != 1)
+              if (((s16) s->attackPower) != 1)
               {
                 SoundTest_ChangeTrack(arg0, 1);
               }
             }
             else
             {
-              t = (s16) s->unk_14;
+              t = (s16) s->attackPower;
               if (t == 0)
               {
                 SoundTest_StartTrackFade(arg0, 1);
-                s->unk_08 = t;
-                s->unk_0C = d[0];
+                s->trackPosOrAttackArg = t;
+                s->trackNumber = d[0];
               }
               else
               {
                 if (t == 2)
                 {
-                  s->unk_08 = 0;
-                  s->unk_0C = d[0];
+                  s->trackPosOrAttackArg = 0;
+                  s->trackNumber = d[0];
                   SoundTest_StartTrackFade(arg0, 0);
                 }
               }
@@ -570,7 +570,7 @@ void SoundTest_UpdatePlayback(struct Entity *arg0)
       }
     }
   }
-  if (!(((s32) s->unk_2C) & 0x8000))
+  if (!(((s32) s->statusFlagsOrGaugeTimer) & 0x8000))
   {
     if (((struct Input *) &gInput_043BEC)->pressedKeys & 0x200)
     {
@@ -607,7 +607,7 @@ void SoundTest_DrawButtons(struct Entity *arg0)
   s32 m;
   s32 v;
   m = 7;
-  v = ((s32) p->unk_2C) & m;
+  v = ((s32) p->statusFlagsOrGaugeTimer) & m;
   switch (v)
   {
     case 1:
@@ -625,7 +625,7 @@ void SoundTest_DrawButtons(struct Entity *arg0)
   }
 
   m = 0x8800;
-  v = ((s32) p->unk_2C) & m;
+  v = ((s32) p->statusFlagsOrGaugeTimer) & m;
   switch (v)
   {
     case 0:
@@ -646,9 +646,9 @@ void SoundTest_DrawButtons(struct Entity *arg0)
 
   }
 
-  if (p->unk_20 == 0)
+  if (p->placementOrCharacterRecord == 0)
   {
-    switch ((s32) p->unk_24)
+    switch ((s32) p->cursorOrAttachedEntity)
     {
       case 0:
         Tilemap_CopyRect(0, 2, 0x1E, 0, 0xD, 0x1D, 0x1E, 2);
@@ -683,7 +683,7 @@ void SoundTest_StateInit(struct Entity *arg0)
   temp_r4 = arg0->stats;
   SoundTest_ResetPlayOrder(arg0);
   SoundTest_ApplyPlayOrder(arg0);
-  temp_r4->unk_0C = M2C_FIELD(temp_r4->unk_08 * 2 + temp_r5, s16 *, 0);
+  temp_r4->trackNumber = M2C_FIELD(temp_r4->trackPosOrAttackArg * 2 + temp_r5, s16 *, 0);
   Tilemap_CopyRect(0, 0x29, 0x1E, 6, 1, 0x1D, 0x12, 0xB);
   Tilemap_CopyRect(0, 0, 0x18, 0, 0, 0x1C, 0x1E, 0x14);
   Tilemap_CopyRect(0, 0, 0x1E, 0, 0xD, 0x1D, 0x1E, 2);
@@ -703,51 +703,51 @@ void SoundTest_StateMain(struct Entity *arg0)
   {
     if (gInput.pressedKeys & 4)
     {
-      p->unk_10 = 0;
+      p->selectHoldTimer = 0;
     }
-    p->unk_10++;
-    if (p->unk_10 == 90)
+    p->selectHoldTimer++;
+    if (p->selectHoldTimer == 90)
     {
-      if (p->unk_12 == 0)
+      if (p->controlsLocked == 0)
       {
-        p->unk_10 = 0;
-        p->unk_12 = 1;
-        *((s32 *) (&p->unk_2C)) |= 0x8000;
+        p->selectHoldTimer = 0;
+        p->controlsLocked = 1;
+        *((s32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x8000;
       }
       else
       {
-        p->unk_10 = 0;
-        p->unk_12 = 0;
-        *((s32 *) (&p->unk_2C)) &= ~0x8000;
+        p->selectHoldTimer = 0;
+        p->controlsLocked = 0;
+        *((s32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x8000;
       }
     }
   }
-  Text_DrawNumber2(q->unk_0C + 1, 9, 4, 0, 0x40, 0x1B, 0xF, 1);
-  if (Text_DrawScrollingString(q->unk_0C + 90, 8, 9, 0, 0x50, 0x1B, 1, q->unk_1B, 0xE) == 0)
+  Text_DrawNumber2(q->trackNumber + 1, 9, 4, 0, 0x40, 0x1B, 0xF, 1);
+  if (Text_DrawScrollingString(q->trackNumber + 90, 8, 9, 0, 0x50, 0x1B, 1, q->agilityHighOrTitleScroll, 0xE) == 0)
   {
-    q->unk_1B = -13;
+    q->agilityHighOrTitleScroll = -13;
   }
-  if (q->unk_04 == 1 && q->unk_18 == 0 && *((s32 *) (&q->unk_00)) >= 150 && *((s32 *) (&q->unk_00)) % 20 == 0)
+  if (q->attackData == 1 && q->defense == 0 && *((s32 *) (&q->hp)) >= 150 && *((s32 *) (&q->hp)) % 20 == 0)
   {
-    q->unk_1B++;
+    q->agilityHighOrTitleScroll++;
   }
-  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->unk_00)) / 3600, 0x10, 4, 0, 0x41, 0x1B, 0xF, 1);
-  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->unk_00)) % 3600 / 60, 0x13, 4, 0, 0x42, 0x1B, 0xF, 1);
+  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->hp)) / 3600, 0x10, 4, 0, 0x41, 0x1B, 0xF, 1);
+  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->hp)) % 3600 / 60, 0x13, 4, 0, 0x42, 0x1B, 0xF, 1);
   ((void (*)(struct E24_043F5C *)) SoundTest_UpdatePlayback)(arg0);
-  if (q->unk_12 == 1)
+  if (q->controlsLocked == 1)
   {
     return;
   }
-  switch ((u32) p->unk_20)
+  switch ((u32) p->placementOrCharacterRecord)
   {
     case 0:
       if (gInput.pressedKeys & 1)
     {
-      switch ((s32) p->unk_24)
+      switch ((s32) p->cursorOrAttachedEntity)
       {
         case 0:
           ((void (*)(struct E24_043F5C *)) SoundTest_ApplyPlayOrder)(arg0);
-          q->unk_0C = b[q->unk_08];
+          q->trackNumber = b[q->trackPosOrAttackArg];
           ((void (*)(struct E24_043F5C *)) SoundTest_Play)(arg0);
           break;
 
@@ -772,10 +772,10 @@ void SoundTest_StateMain(struct Entity *arg0)
     {
       if (gInput.repeatKeys & 0x10)
       {
-        (*((s32 *) (&p->unk_24)))++;
-        if (((s32) p->unk_24) > 3)
+        (*((s32 *) (&p->cursorOrAttachedEntity)))++;
+        if (((s32) p->cursorOrAttachedEntity) > 3)
         {
-          p->unk_24 = 3;
+          p->cursorOrAttachedEntity = 3;
         }
         else
         {
@@ -786,10 +786,10 @@ void SoundTest_StateMain(struct Entity *arg0)
       {
         if (gInput.repeatKeys & 0x20)
         {
-          (*((s32 *) (&p->unk_24)))--;
-          if (((s32) p->unk_24) < 0)
+          (*((s32 *) (&p->cursorOrAttachedEntity)))--;
+          if (((s32) p->cursorOrAttachedEntity) < 0)
           {
-            p->unk_24 = 0;
+            p->cursorOrAttachedEntity = 0;
           }
           else
           {
@@ -800,8 +800,8 @@ void SoundTest_StateMain(struct Entity *arg0)
         {
           if (gInput.pressedKeys & 10)
           {
-            p->unk_20 = 1;
-            p->unk_24 = 0;
+            p->placementOrCharacterRecord = 1;
+            p->cursorOrAttachedEntity = 0;
             Tilemap_CopyRect(0, 0x1B, 0x1E, 2, 2, 0x1A, 10, 0xE);
             m4aSongNumStart(0x81);
           }
@@ -813,25 +813,25 @@ void SoundTest_StateMain(struct Entity *arg0)
     case 1:
       if (gInput.pressedKeys & 1)
     {
-      switch ((s32) p->unk_24)
+      switch ((s32) p->cursorOrAttachedEntity)
       {
         case 0:
-          p->unk_20 = 2;
-          p->unk_24 = 0;
+          p->placementOrCharacterRecord = 2;
+          p->cursorOrAttachedEntity = 0;
           Tilemap_CopyRect(10, 0x1B, 0x1E, 12, 2, 0x1A, 10, 12);
           m4aSongNumStart(0x79);
           break;
 
         case 1:
-          p->unk_20 = 3;
-          p->unk_24 = 0;
+          p->placementOrCharacterRecord = 3;
+          p->cursorOrAttachedEntity = 0;
           arg0->state++;
           m4aSongNumStart(0x79);
           break;
 
         case 2:
-          p->unk_20 = 4;
-          p->unk_24 = 0;
+          p->placementOrCharacterRecord = 4;
+          p->cursorOrAttachedEntity = 0;
           Tilemap_CopyRect(20, 0x1B, 0x1E, 12, 2, 0x1A, 10, 12);
           m4aSongNumStart(0x79);
           break;
@@ -839,14 +839,14 @@ void SoundTest_StateMain(struct Entity *arg0)
         case 3:
           ((void (*)(struct E24_043F5C *)) SoundTest_ResetPlayOrder)(arg0);
           ((void (*)(struct E24_043F5C *)) SoundTest_Stop)(arg0);
-          q->unk_08 = 0;
-          q->unk_0C = b[0];
+          q->trackPosOrAttackArg = 0;
+          q->trackNumber = b[0];
           m4aSongNumStart(0x79);
           break;
 
         case 4:
-          p->unk_20 = 0;
-          p->unk_24 = 0;
+          p->placementOrCharacterRecord = 0;
+          p->cursorOrAttachedEntity = 0;
           Tilemap_ClearScreenBlock(0x1A);
           m4aSongNumStart(0x26F);
           break;
@@ -863,10 +863,10 @@ void SoundTest_StateMain(struct Entity *arg0)
     {
       if (gInput.repeatKeys & 0x80)
       {
-        (*((s32 *) (&p->unk_24)))++;
-        if (((s32) p->unk_24) > 5)
+        (*((s32 *) (&p->cursorOrAttachedEntity)))++;
+        if (((s32) p->cursorOrAttachedEntity) > 5)
         {
-          p->unk_24 = 5;
+          p->cursorOrAttachedEntity = 5;
         }
         else
         {
@@ -876,10 +876,10 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
       if (gInput.repeatKeys & 0x40)
     {
-      (*((s32 *) (&p->unk_24)))--;
-      if (((s32) p->unk_24) < 0)
+      (*((s32 *) (&p->cursorOrAttachedEntity)))--;
+      if (((s32) p->cursorOrAttachedEntity) < 0)
       {
-        p->unk_24 = 0;
+        p->cursorOrAttachedEntity = 0;
       }
       else
       {
@@ -890,8 +890,8 @@ void SoundTest_StateMain(struct Entity *arg0)
     {
       if (gInput.pressedKeys & 10)
       {
-        p->unk_20 = 0;
-        p->unk_24 = 0;
+        p->placementOrCharacterRecord = 0;
+        p->cursorOrAttachedEntity = 0;
         Tilemap_ClearScreenBlock(0x1A);
         m4aSongNumStart(0x26F);
       }
@@ -901,20 +901,20 @@ void SoundTest_StateMain(struct Entity *arg0)
     case 2:
       if (gInput.pressedKeys & 1)
     {
-      q->unk_14 = p->unk_24;
+      q->attackPower = p->cursorOrAttachedEntity;
       m4aSongNumStart(0x79);
-      switch ((s16) q->unk_14)
+      switch ((s16) q->attackPower)
       {
         case 0:
-          *((s32 *) (&p->unk_2C)) &= ~0x800;
+          *((s32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x800;
           break;
 
         case 1:
-          *((s32 *) (&p->unk_2C)) |= 0x800;
+          *((s32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x800;
           break;
 
         case 2:
-          *((s32 *) (&p->unk_2C)) |= 0x800;
+          *((s32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x800;
           break;
 
       }
@@ -924,10 +924,10 @@ void SoundTest_StateMain(struct Entity *arg0)
     {
       if (gInput.repeatKeys & 0x40)
       {
-        (*((s32 *) (&p->unk_24)))--;
-        if (((s32) p->unk_24) < 0)
+        (*((s32 *) (&p->cursorOrAttachedEntity)))--;
+        if (((s32) p->cursorOrAttachedEntity) < 0)
         {
-          p->unk_24 = 0;
+          p->cursorOrAttachedEntity = 0;
         }
         else
         {
@@ -938,10 +938,10 @@ void SoundTest_StateMain(struct Entity *arg0)
       {
         if (gInput.repeatKeys & 0x80)
         {
-          (*((s32 *) (&p->unk_24)))++;
-          if (((s32) p->unk_24) > 2)
+          (*((s32 *) (&p->cursorOrAttachedEntity)))++;
+          if (((s32) p->cursorOrAttachedEntity) > 2)
           {
-            p->unk_24 = 2;
+            p->cursorOrAttachedEntity = 2;
           }
           else
           {
@@ -952,8 +952,8 @@ void SoundTest_StateMain(struct Entity *arg0)
         {
           if (gInput.pressedKeys & 2)
           {
-            p->unk_20 = 1;
-            p->unk_24 = 0;
+            p->placementOrCharacterRecord = 1;
+            p->cursorOrAttachedEntity = 0;
             Tilemap_ClearScreenBlock(0x1A);
             Tilemap_CopyRect(0, 0x1B, 0x1E, 2, 2, 0x1A, 10, 0xE);
             m4aSongNumStart(0x26F);
@@ -969,22 +969,22 @@ void SoundTest_StateMain(struct Entity *arg0)
     case 4:
       if (gInput.pressedKeys & 1)
     {
-      switch ((s32) p->unk_24)
+      switch ((s32) p->cursorOrAttachedEntity)
       {
         case 0:
           ((void (*)(struct E24_043F5C *)) SoundTest_ShufflePlayOrder)(arg0);
           ((void (*)(struct E24_043F5C *)) SoundTest_Stop)(arg0);
           ((void (*)(struct E24_043F5C *)) SoundTest_ApplyPlayOrder)(arg0);
-          q->unk_08 = 0;
-          q->unk_0C = b[0];
+          q->trackPosOrAttackArg = 0;
+          q->trackNumber = b[0];
           break;
 
         case 1:
           ((void (*)(struct E24_043F5C *)) SoundTest_ResetPlayOrder)(arg0);
           ((void (*)(struct E24_043F5C *)) SoundTest_Stop)(arg0);
           ((void (*)(struct E24_043F5C *)) SoundTest_ApplyPlayOrder)(arg0);
-          q->unk_08 = 0;
-          q->unk_0C = b[0];
+          q->trackPosOrAttackArg = 0;
+          q->trackNumber = b[0];
           break;
 
       }
@@ -995,28 +995,28 @@ void SoundTest_StateMain(struct Entity *arg0)
     {
       if (gInput.repeatKeys & 0x40)
       {
-        if (p->unk_24 != 0)
+        if (p->cursorOrAttachedEntity != 0)
         {
           m4aSongNumStart(0x78);
         }
-        p->unk_24 = 0;
+        p->cursorOrAttachedEntity = 0;
       }
       else
       {
         if (gInput.repeatKeys & 0x80)
         {
-          if (p->unk_24 != 1)
+          if (p->cursorOrAttachedEntity != 1)
           {
             m4aSongNumStart(0x78);
           }
-          p->unk_24 = 1;
+          p->cursorOrAttachedEntity = 1;
         }
         else
         {
           if (gInput.pressedKeys & 2)
           {
-            p->unk_20 = 1;
-            p->unk_24 = 0;
+            p->placementOrCharacterRecord = 1;
+            p->cursorOrAttachedEntity = 0;
             Tilemap_ClearScreenBlock(0x1A);
             Tilemap_CopyRect(0, 0x1B, 0x1E, 2, 2, 0x1A, 10, 0xE);
             m4aSongNumStart(0x26F);
@@ -1207,9 +1207,9 @@ void SoundTest_Update(struct Entity *arg0)
 {
   struct Stats *temp_r1;
   temp_r1 = arg0->stats;
-  if (temp_r1->unk_04 == 1)
+  if (temp_r1->attackData == 1)
   {
-    *((s32 *) (&temp_r1->unk_00)) += 1;
+    *((s32 *) (&temp_r1->hp)) += 1;
   }
   gSoundTestStates[arg0->state](arg0);
   Random_Next();
@@ -1228,9 +1228,9 @@ void ScreenTransition_Start(s32 arg0, s32 arg1, s32 arg2)
       temp_r0->type = 6;
       temp_r0->callback = 0;
       temp_r0->state = 0;
-      ENTITY_DATA(temp_r0, ScreenTransitionData)->unk_00 = arg2 * 0x10;
-      ENTITY_DATA(temp_r0, ScreenTransitionData)->unk_04 = arg2;
-      ENTITY_DATA(temp_r0, ScreenTransitionData)->unk_08 = arg1;
+      ENTITY_DATA(temp_r0, ScreenTransitionData)->timer = arg2 * 0x10;
+      ENTITY_DATA(temp_r0, ScreenTransitionData)->fadeSpeedOrBaseTile = arg2;
+      ENTITY_DATA(temp_r0, ScreenTransitionData)->stopMusicOrFrameIndex = arg1;
       ENTITY_DATA(temp_r0, ScreenTransitionData)->archiveOrTargetMode = arg0;
       if (arg1 == 1)
       {
@@ -1244,7 +1244,7 @@ void ScreenTransition_Start(s32 arg0, s32 arg1, s32 arg2)
 
 void ScreenTransition_StateInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, ScreenTransitionData)->unk_00 = 0x20;
+  ENTITY_DATA(arg0, ScreenTransitionData)->timer = 0x20;
   IoRegs_Set(0x04000054, 0U);
   arg0->state += 1;
   IoRegs_Set(0x04000040, 0xF0U);
@@ -1258,24 +1258,24 @@ void ScreenTransition_StateInit(struct Entity *arg0)
 void ScreenTransition_StateFade(struct Entity *arg0)
 {
   s32 v0;
-  v0 = 0x10 - (ENTITY_DATA(arg0, ScreenTransitionData)->unk_00 >> 1);
+  v0 = 0x10 - (ENTITY_DATA(arg0, ScreenTransitionData)->timer >> 1);
   IoRegs_Set(0x04000054, (u16) v0);
-  if (ENTITY_DATA(arg0, ScreenTransitionData)->unk_00-- != 0)
+  if (ENTITY_DATA(arg0, ScreenTransitionData)->timer-- != 0)
   {
     return;
   }
-  ENTITY_DATA(arg0, ScreenTransitionData)->unk_00 = 5;
+  ENTITY_DATA(arg0, ScreenTransitionData)->timer = 5;
   arg0->state += 1;
 }
 
 void ScreenTransition_StateDisplayOff(struct Entity *arg0)
 {
-  s32 t = ENTITY_DATA(arg0, ScreenTransitionData)->unk_00--;
+  s32 t = ENTITY_DATA(arg0, ScreenTransitionData)->timer--;
   if (t == 0)
   {
     IoRegs_Set(0x4000050, 0x3F7F);
     IoRegs_Set(0x4000052, 16);
-    ENTITY_DATA(arg0, ScreenTransitionData)->unk_00 = 0;
+    ENTITY_DATA(arg0, ScreenTransitionData)->timer = 0;
     IoRegs_Set(0x4000000, 0);
     arg0->state++;
   }
@@ -1285,7 +1285,7 @@ extern u8 gGameState_0449E0[] __asm__("gGameState");
 
 void ScreenTransition_StateChangeMode(struct Entity *arg0)
 {
-  if (ENTITY_DATA(arg0, ScreenTransitionData)->unk_08 == 1)
+  if (ENTITY_DATA(arg0, ScreenTransitionData)->stopMusicOrFrameIndex == 1)
     Sound_StopPlayers(0x800007FF);
   else
     Sound_StopPlayers(0x2A4);

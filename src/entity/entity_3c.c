@@ -44,7 +44,7 @@ struct Entity *Entity3C_SpawnType(struct Entity *self, s32 arg1)
   temp_r0->flags |= 0x100;
   temp_r5 = ENTITY_DATA(temp_r0, Entity3CData);
   d = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0_2 = d->unk_1E;
+  temp_r0_2 = d->typeParam2;
   temp_r5->pullPercent = temp_r0_2;
   if (temp_r0_2 << 0x10 <= 0)
   {
@@ -52,8 +52,8 @@ struct Entity *Entity3C_SpawnType(struct Entity *self, s32 arg1)
   }
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x20U, 0x20U, 0x20U, 0x20);
   d = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = d->unk_16;
-  temp_r0->stats->unk_00 = d->unk_16;
+  temp_r0->stats->maxHp = d->typeParam1;
+  temp_r0->stats->hp = d->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -111,7 +111,7 @@ void Entity3C_State3(struct Entity *self, struct Entity3CData *data)
     }
     else
     {
-      if (self->stats->unk_00 < ((s16) (self->stats->maxHp / 3)))
+      if (self->stats->hp < ((s16) (self->stats->maxHp / 3)))
       {
         n = 6;
       }
@@ -396,7 +396,7 @@ void Entity3C_State11(struct Entity *self, struct Entity3CData *data)
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 2);
   self->state = 0xC;
   data->attackPhase = 1;
-  data->hpThreshold = ((u16) self->stats->unk_00) - 0xC8;
+  data->hpThreshold = ((u16) self->stats->hp) - 0xC8;
   data->flags = 0xEFFF & data->flags;
 }
 
@@ -416,7 +416,7 @@ void Entity3C_State12(struct Entity *self, struct Entity3CData *data)
   if (0x1000 & data->flags)
   {
     data->timer = 0;
-    data->unk_06 = 0;
+    data->chargesLeft = 0;
     self->state = 0x11;
   }
 }
@@ -431,7 +431,7 @@ void Entity3C_State13(struct Entity *self, struct Entity3CData *data)
     Sprite_SetAnim(self->sprite, self->direction, 0xE);
     self->state = 0xE;
     data->timer = 0xB4U;
-    data->unk_06 = 0x10;
+    data->chargesLeft = 0x10;
   }
   if (!(3 & ((u16) data->timer)))
   {
@@ -440,7 +440,7 @@ void Entity3C_State13(struct Entity *self, struct Entity3CData *data)
   if (0x1000 & data->flags)
   {
     data->timer = 0U;
-    data->unk_06 = 0;
+    data->chargesLeft = 0;
     self->state = 0x11;
   }
 }
@@ -460,14 +460,14 @@ void Entity3C_State14(struct Entity *self, struct Entity3CData *data)
     self->accelY = self->posY;
     self->accelZ = self->posZ;
     temp_r0_2 = self->stats;
-    temp_r0_2->unk_34 = 0;
-    temp_r0_2->unk_38 = 0;
-    self->stats->unk_3C = 0;
+    temp_r0_2->storedPosXOrPushVelY = 0;
+    temp_r0_2->storedPosYOrPushVelZ = 0;
+    self->stats->storedPosZOrKnockbackDir = 0;
   }
   if (0x1000 & data->flags)
   {
     data->timer = 0U;
-    data->unk_06 = 0;
+    data->chargesLeft = 0;
     self->state = 0x11;
   }
 }
@@ -489,11 +489,11 @@ void Entity3C_State15(struct Entity *arg0, struct Entity3CData *data)
       arg0->direction = Direction_StepToward(data->direction, arg0->direction);
     }
   }
-  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->unk_34, data->direction, data->attackPhase);
+  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->storedPosXOrPushVelY, data->direction, data->attackPhase);
   if (data->flags & 0x1000)
   {
     data->timer = 0;
-    data->unk_06 = 0;
+    data->chargesLeft = 0;
     arg0->state = 17;
   }
 }
@@ -511,11 +511,11 @@ void Entity3C_State16(struct Entity *arg0, struct Entity3CData *data)
   {
     Sprite_SetAnim(arg0->sprite, arg0->direction, 14);
   }
-  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->unk_34, data->direction, data->attackPhase);
+  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->storedPosXOrPushVelY, data->direction, data->attackPhase);
   if (data->flags & 0x1000)
   {
     data->timer = 0;
-    data->unk_06 = 0;
+    data->chargesLeft = 0;
     arg0->state = 17;
   }
 }
@@ -531,8 +531,8 @@ void Entity3C_State17(struct Entity *arg0, struct Entity3CData *data)
   data->timer = v0;
   if (v0 << 0x10 <= 0)
   {
-    data->unk_06 -= 1;
-    if (data->unk_06 <= 0)
+    data->chargesLeft -= 1;
+    if (data->chargesLeft <= 0)
     {
       Sprite_SetAnim(arg0->sprite, arg0->direction, 0xE);
       data->attackPhase = 0;
@@ -542,7 +542,7 @@ void Entity3C_State17(struct Entity *arg0, struct Entity3CData *data)
       arg0->accelZ = 0;
       arg0->accelY = 0;
       arg0->accelX = 0;
-      data->hpThreshold = arg0->stats->unk_00 - 0xC8;
+      data->hpThreshold = arg0->stats->hp - 0xC8;
       v0 = 0xEFFF;
       v0 &= temp_r1;
       data->flags = v0;
@@ -562,11 +562,11 @@ void Entity3C_State17(struct Entity *arg0, struct Entity3CData *data)
       arg0->state = 0xF;
     }
   }
-  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->unk_34, data->direction, data->attackPhase);
+  Entity3C_UpdateRecoilVelocity(&arg0->accelX, &arg0->stats->storedPosXOrPushVelY, data->direction, data->attackPhase);
   if (0x1000 & data->flags)
   {
     data->timer = 0U;
-    data->unk_06 = 0U;
+    data->chargesLeft = 0U;
     arg0->state = 0x11;
   }
 }
@@ -576,7 +576,7 @@ void Entity3C_State18(struct Entity *self, struct Entity3CData *data)
   data->timer = 0x258;
   self->state = 0x13;
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0x12);
-  data->hpThreshold = ((u16) self->stats->unk_00) - 0xC8;
+  data->hpThreshold = ((u16) self->stats->hp) - 0xC8;
   data->flags = 0xEFFF & data->flags;
   data->attackPhase = 3;
   data->pullCooldown = 0;
@@ -793,11 +793,11 @@ void Entity3C_Update(struct Entity *self)
     {
       q->flags &= ~4;
     }
-    if (s->unk_00 <= q->hpThreshold)
+    if (s->hp <= q->hpThreshold)
     {
       q->flags |= 0x1000;
     }
-    if (s->unk_00 <= 0 && !(q->flags & 0x8000))
+    if (s->hp <= 0 && !(q->flags & 0x8000))
     {
       self->state = 0x17;
       q->flags |= 0x8000;

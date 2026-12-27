@@ -24,7 +24,7 @@ struct Entity *Entity0B_SpawnType(struct Entity *self, s32 arg1, s32 arg2)
   Entity_SetHitboxSize(p, 8, 0x10);
   Sprite_SetShadowSize3(p->sprite);
   q = ENTITY_DATA(p, Entity0BData);
-  n = ((s8) EnemyStats_GetEntry(0, arg1)->unk_15) * 60;
+  n = ((s8) EnemyStats_GetEntry(0, arg1)->actionSeconds) * 60;
   p->direction = Random_Next() & 6;
   q->timer = 0;
   q->actionTimer = n + (Random_Next() & 0x7F);
@@ -219,7 +219,7 @@ void Entity0B_State4(struct Entity *self, struct Entity0BData *data)
 
 s32 Entity0B_HasEffectTarget(struct Entity *self)
 {
-  u8 *p = ((struct Entity0BStats *) self->stats)->unk_20;
+  u8 *p = ((struct Entity0BStats *) self->stats)->placement;
   if (self->type == 0xF || self->type == 0x10 || self->type == 0x43)
   {
     return ((s32 (*)(u8 *, s32, s32, s32)) Entity_HitTestFiltered)(self, 1, M2C_FIELD(p, s32 *, 0x10), 0);
@@ -282,7 +282,7 @@ s32 Entity0B_CastEffect(struct Entity *self)
 
   }
 
-  t = ((struct Entity0BStats *) self->stats)->unk_20;
+  t = ((struct Entity0BStats *) self->stats)->placement;
   if (((u8) (self->type - 15)) <= 1 || self->type == 67)
   {
     r = ((s32 (*)(u8 *, s32, s32, void *)) Entity_HitTestFiltered)(self, 1, M2C_FIELD(t, s32 *, 0x10), fn);

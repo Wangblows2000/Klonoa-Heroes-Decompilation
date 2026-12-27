@@ -195,7 +195,7 @@ s32 CutsceneCmd_CopyVignetteTiles(struct CutsceneContext *arg0, s32 arg1)
 s32 CutsceneCmd_DrawVignetteMap(struct CutsceneContext *arg0, struct CutsceneScene *arg1)
 {
   struct CutsceneScene *q = arg1;
-  s32 *f = &q->unk_37C;
+  s32 *f = &q->bg2ShadowEntry;
   s32 w;
   if (((s32 (*)(s32)) Ct_GetBpp)(f[1]) == 8)
   {
@@ -334,8 +334,8 @@ s32 Cutscene_GetSlotX(s32 arg0)
 
 s32 CutsceneCmd_SetSlotPosition(struct CutsceneContext *arg0, struct CutsceneScene *arg1)
 {
-  StoryCmd_ReadScalar(arg0, &arg0->unk_04, 4);
-  *((s32 *) (&arg0->unk_00)) = Cutscene_GetSlotX(arg1->currentContextIndex) << 8;
+  StoryCmd_ReadScalar(arg0, &arg0->posYOrGlyphBuffer, 4);
+  *((s32 *) (&arg0->posXOrStoryText)) = Cutscene_GetSlotX(arg1->currentContextIndex) << 8;
   return 1;
 }
 

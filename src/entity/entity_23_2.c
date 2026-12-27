@@ -269,7 +269,7 @@ void Entity23_State12(struct Entity *self, struct Entity23Data *data)
     temp_r4 = self->direction;
     self->direction = Entity_GetDirection8ToPlayer(self);
     Entity_SetAttackRecord(self, 9);
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     m4aSongNumStart(0xC1);
     self->direction = temp_r4;
     Entity_ResetAttackRecord(self);
@@ -313,7 +313,7 @@ void Entity23_State15(struct Entity *self, struct Entity23Data *data)
   data->timer -= 1;
   if (((s16) ((u16) data->timer)) == 8)
   {
-    if (Battle_AttackNearest(self, self->unk_2D, 1, 0) != 0 && Entity_GetHomeRange(self) > 8)
+    if (Battle_AttackNearest(self, self->attackKindOrParam, 1, 0) != 0 && Entity_GetHomeRange(self) > 8)
     {
       Entity_SetKnockbackScaled(self, self->direction + 4 & 7, 2, 1);
     }

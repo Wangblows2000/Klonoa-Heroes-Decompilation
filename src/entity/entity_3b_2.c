@@ -314,9 +314,9 @@ void Entity3B_Update(struct Entity *self)
   }
   else
   {
-    if (q->unk_06 > 0)
+    if (q->returnHomeTimer > 0)
     {
-      q->unk_06 -= 1;
+      q->returnHomeTimer -= 1;
     }
     else
     {

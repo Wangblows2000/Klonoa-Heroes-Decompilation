@@ -93,7 +93,7 @@ void PlayerWarp_HidePlayer(struct Entity *arg0)
       ENTITY_DATA(arg0, PlayerWarpData)->travelTime = 120;
     }
     ((s32 (*)(s32, s8, s32)) Sprite_SetAnim)(arg0->sprite, (s8) ((u8) arg0->direction), 0);
-    *((s32 *) (&e->stats->unk_2C)) |= 8;
+    *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) |= 8;
     arg0->state++;
     m4aSongNumStart(110);
   }
@@ -143,7 +143,7 @@ void PlayerWarp_End(struct Entity *arg0)
   v1 = gGameState.playerEntity;
   v1->flags &= 0x7FFFFF7E;
   v0 = v1;
-  v0->stats->unk_2C = 0xFFFFDFF7 & ((s32) v0->stats->unk_2C);
+  v0->stats->statusFlagsOrGaugeTimer = 0xFFFFDFF7 & ((s32) v0->stats->statusFlagsOrGaugeTimer);
   gGameState.playerEntity->posX = arg0->accelX;
   v0->posY = arg0->accelY;
   v1->posZ = arg0->accelZ;
@@ -396,7 +396,7 @@ void GaugeFlash_Spawn(void)
     p->callback = z;
     p->state = 3;
     ENTITY_DATA(p, GaugeFlashData)->graphic = a;
-    ENTITY_DATA(p, GaugeFlashData)->unk_04 = 13;
+    ENTITY_DATA(p, GaugeFlashData)->paletteSlot = 13;
     ENTITY_DATA(p, GaugeFlashData)->paletteCount = ((s32 (*)(s32)) Ct_GetPaletteCount)(a);
     p->flags |= 0x100000;
   }
@@ -830,18 +830,18 @@ void ChargeEffect_Spawn(void)
 
 void ChargeEffect_Start(struct ChargeEffectInfo *arg0)
 {
-  if (((struct ChargeEffectStats *) gGameState.playerEntity->stats)->unk_28 == 0x5A)
+  if (((struct ChargeEffectStats *) gGameState.playerEntity->stats)->chargeTimer == 0x5A)
   {
     m4aSongNumStart(0x39);
-    Sprite_SetAnim(arg0->unk_34, (s8) arg0->direction, 0);
-    arg0->unk_3C = ChargeEffect_Draw;
+    Sprite_SetAnim(arg0->sprite, (s8) arg0->direction, 0);
+    arg0->callback = ChargeEffect_Draw;
     arg0->state += 1;
   }
 }
 
 void ChargeEffect_WaitFull(struct Entity *arg0)
 {
-  if (((struct ChargeEffectStats *) gGameState.playerEntity->stats)->unk_28 == 2)
+  if (((struct ChargeEffectStats *) gGameState.playerEntity->stats)->chargeTimer == 2)
   {
     Sprite_SetAnim(arg0->sprite, (s8) ((u8) arg0->direction), 1);
     Sound_StopPlayers(0x20);
@@ -894,7 +894,7 @@ void ChargeEffect_Update(struct Entity *p)
   p->posX = q->posX;
   p->posY = q->posY;
   p->posZ = q->posZ - 0x100;
-  if (st->unk_28 == 0)
+  if (st->chargeTimer == 0)
   {
     if (p->state != 3)
       p->state = 3;

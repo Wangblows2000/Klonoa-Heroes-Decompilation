@@ -17,8 +17,8 @@ struct Entity *Entity78_Spawn(struct Entity *self)
   Entity_SetHitboxSize(temp_r0, 0x10, 0x10);
   temp_r0->flags |= 0x100;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  ((struct Entity78Stats *) temp_r0->stats)->maxHp = temp_r0_2->unk_16;
-  ((struct Entity78Stats *) temp_r0->stats)->hp = temp_r0_2->unk_16;
+  ((struct Entity78Stats *) temp_r0->stats)->maxHp = temp_r0_2->typeParam1;
+  ((struct Entity78Stats *) temp_r0->stats)->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x96);

@@ -2164,7 +2164,7 @@ void CustomMenu_FindEquippedPositions(struct CharacterInventory *t)
   for (i = 0; i < t->weaponCount; i++)
     if (gMenu.sortedList[i] == t->equippedWeapon)
   {
-    gMenu.unk_0C = i;
+    gMenu.weaponPositionOrShopCategory = i;
     break;
   }
 
@@ -2234,7 +2234,7 @@ void CustomMenu_FindEquippedWeaponPosition(struct CharacterInventory *arg0)
   {
     if (((G *) ((u8 *) &gMenu))->list[i] == t->equippedWeapon)
     {
-      gMenu.unk_0C = i;
+      gMenu.weaponPositionOrShopCategory = i;
       break;
     }
   }
@@ -2459,30 +2459,30 @@ void CustomMenu_Update(void)
     Inventory_SortWeaponsDescending(gMenu.sortedList, 0, gMenu.listCount - 1, gMenu.characterIndex);
     if (gInput.repeatKeys & 0x10)
     {
-      gMenu.unk_0C++;
+      gMenu.weaponPositionOrShopCategory++;
       if (t->weaponCount <= 1)
         m4aSongNumStart(0x7C);
       else
         m4aSongNumStart(0x26C);
-      if (gMenu.unk_0C >= t->weaponCount)
-        gMenu.unk_0C = 0;
+      if (gMenu.weaponPositionOrShopCategory >= t->weaponCount)
+        gMenu.weaponPositionOrShopCategory = 0;
     }
     else
       if (gInput.repeatKeys & 0x20)
     {
-      gMenu.unk_0C--;
+      gMenu.weaponPositionOrShopCategory--;
       if (t->weaponCount <= 1)
         m4aSongNumStart(0x7C);
       else
         m4aSongNumStart(0x26C);
-      if (gMenu.unk_0C < 0)
-        gMenu.unk_0C = t->weaponCount - 1;
+      if (gMenu.weaponPositionOrShopCategory < 0)
+        gMenu.weaponPositionOrShopCategory = t->weaponCount - 1;
     }
-    if (gMenu.sortedList[gMenu.unk_0C] != t->equippedWeapon)
+    if (gMenu.sortedList[gMenu.weaponPositionOrShopCategory] != t->equippedWeapon)
     {
       w = ((I_05ECD8 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->weapons[t->equippedWeapon];
       Menu_DrawText(12, 0, w->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x1E6, 16);
-      w = ((I_05ECD8 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->weapons[gMenu.sortedList[gMenu.unk_0C]];
+      w = ((I_05ECD8 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->weapons[gMenu.sortedList[gMenu.weaponPositionOrShopCategory]];
       Menu_DrawText(21, 0, w->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x206, 17);
       x3 += 24;
       x4 += 24;
@@ -2511,7 +2511,7 @@ void CustomMenu_Update(void)
       }
       if (gInput.pressedKeys & 1)
       {
-        t->equippedWeapon = gMenu.sortedList[gMenu.unk_0C];
+        t->equippedWeapon = gMenu.sortedList[gMenu.weaponPositionOrShopCategory];
         Menu_LoadCharacterGraphics();
         m4aSongNumStart(0x79);
       }
@@ -2519,7 +2519,7 @@ void CustomMenu_Update(void)
   }
   else
     CustomMenu_FindEquippedWeaponPosition(t);
-  if (gMenu.cursor != 0 || gMenu.sortedList[gMenu.unk_0C] == t->equippedWeapon)
+  if (gMenu.cursor != 0 || gMenu.sortedList[gMenu.weaponPositionOrShopCategory] == t->equippedWeapon)
   {
     w = ((I_05ECD8 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->weapons[t->equippedWeapon];
     Menu_DrawText(18, 0, w->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x1E6, 16);
@@ -3008,7 +3008,7 @@ void SaveMenu_ReturnToTitleConfirm(void)
   s32 b;
   Menu_ClearTilemapBuffer((u8 *) ((struct MenuWork *) gSharedWork));
   q = gUnk_0828FE58 + ((u8 *) &gUiPack);
-  q += ((struct FileData *) q)->unk_3C;
+  q += ((struct FileData *) q)->returnToTitleTextOffset;
   p = q;
   n = Menu_DrawText(10, 4, p, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x332, 17);
   n++;

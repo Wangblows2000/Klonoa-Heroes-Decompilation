@@ -30,7 +30,7 @@ struct Entity *Entity7F_Spawn(struct Entity *a)
     p->posY = a->posY + s->partHeight;
     p->posZ = a->posZ;
     q->timer = 300;
-    p->stats->unk_00 = 1;
+    p->stats->hp = 1;
     Sprite_SetPriorityOffset(p->sprite, 6);
     r = p;
   }

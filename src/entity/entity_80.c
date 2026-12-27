@@ -50,7 +50,7 @@ struct Entity *Entity80_Spawn(struct Vec3 *a)
     {
       s32 k = 1;
       p->state = k;
-      p->stats->unk_00 = k;
+      p->stats->hp = k;
     }
   }
   ENTITY_DATA(p, Entity80Data)->lifeTimer = 600;
@@ -229,7 +229,7 @@ void Entity80_State10(struct Entity *self)
       var_r0_2 += 3;
     }
     self->velZ = var_r0_2 >> 2;
-    self->stats->unk_00 = 0;
+    self->stats->hp = 0;
   }
 }
 
@@ -297,7 +297,7 @@ void Entity80_Update(struct Entity *e)
     {
       Player_RequestKnockback(t, d, 1, 1);
       ENTITY_DATA(e, Entity80Data)->flags |= 4;
-      st->unk_00 = 0;
+      st->hp = 0;
     }
     else
     {
@@ -328,16 +328,16 @@ void Entity80_Update(struct Entity *e)
     VecXZ_ClampAndDecelerate(&e->accelX, 0x800, 0x20);
     if ((ENTITY_DATA(e, Entity80Data)->flags & 0x8000) == 0)
     {
-      if (*((s16 *) (&st->unk_2C)))
-        (*((s16 *) (&st->unk_2C)))--;
+      if (*((s16 *) (&st->statusFlagsOrGaugeTimer)))
+        (*((s16 *) (&st->statusFlagsOrGaugeTimer)))--;
       if (ENTITY_DATA(e, Entity80Data)->lifeTimer <= 0 && e->posY == 0)
-        st->unk_00 = 0;
-      if (st->unk_00 <= 0)
+        st->hp = 0;
+      if (st->hp <= 0)
       {
         e->velX = (e->velY = (e->velZ = 0));
         e->accelX = (e->accelY = (e->accelZ = 0));
         Sprite_SetAnim(e->sprite, e->direction, 4);
-        *((s16 *) (&st->unk_2C)) = 0;
+        *((s16 *) (&st->statusFlagsOrGaugeTimer)) = 0;
         e->state = 11;
         ENTITY_DATA(e, Entity80Data)->flags |= 0x8000;
       }
@@ -350,7 +350,7 @@ void Entity80_Update(struct Entity *e)
     {
       e->accelX = (e->accelY = (e->accelZ = 0));
       Sprite_SetAnim(e->sprite, e->direction, 4);
-      *((s16 *) (&st->unk_2C)) = 0;
+      *((s16 *) (&st->statusFlagsOrGaugeTimer)) = 0;
       e->state = 11;
       ENTITY_DATA(e, Entity80Data)->flags |= 0x8000;
     }

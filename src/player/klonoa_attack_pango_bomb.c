@@ -6,7 +6,7 @@ void KlonoaAttack4_State7(struct Entity *arg0)
   s32 t;
   if ((ENTITY_DATA(arg0, Vec3)->z++ & 7) == 0)
   {
-    r = Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
+    r = Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0);
   }
   t = ENTITY_DATA(arg0, Vec3)->x--;
   if (t == 0 || r || MapCollision_TestDirHigh(&arg0->posX, 8))
@@ -26,7 +26,7 @@ void KlonoaAttack5_Draw(struct Entity *arg0)
 {
   s32 temp_r1;
   s32 var_r4;
-  if (!(((s32) arg0->stats->unk_2C) & 8))
+  if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 8))
   {
     var_r4 = ENTITY_DATA(arg0, KlonoaAttack5Data)->timer * 4;
     if (var_r4 > 0x200)
@@ -78,7 +78,7 @@ struct Entity *KlonoaAttack5_Spawn(struct Entity *arg0, s32 arg1, s32 arg2)
     p->posY = arg0->posY & -0x100;
     p->posZ = arg0->posZ & -0x100;
     p->direction = 0U;
-    p->unk_2D = arg2;
+    p->attackKindOrParam = arg2;
     ENTITY_DATA(p, KlonoaAttack5Data)->timer = one;
     Entity_SetHitboxSize(p, 4, 4);
     p->flags |= 0x04000000;
@@ -122,7 +122,7 @@ void KlonoaAttack5_Update(struct Entity *arg0)
 void KlonoaAttack7_Draw(struct Entity *arg0)
 {
   s32 temp_r0;
-  if (!(((s32) arg0->stats->unk_2C) & 8))
+  if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 8))
   {
     temp_r0 = Oam_AllocAffineScaleRotate(0x140, 0x140, 0);
     if (temp_r0 != 0)
@@ -173,8 +173,8 @@ struct Entity *KlonoaAttack7_Spawn(struct Entity *arg0, s32 arg1, s32 arg2)
     p->posY = arg0->posY;
     p->posZ = arg0->posZ + (r * gSineTable[a & 0xFF] >> 11);
     p->direction = z;
-    p->unk_2D = arg2;
-    ENTITY_DATA(p, KlonoaAttack7Data)->unk_00 = 320;
+    p->attackKindOrParam = arg2;
+    ENTITY_DATA(p, KlonoaAttack7Data)->scale = 320;
     Entity_SetHitboxSize(p, 4, 4);
     return p;
   }
@@ -182,10 +182,10 @@ struct Entity *KlonoaAttack7_Spawn(struct Entity *arg0, s32 arg1, s32 arg2)
 
 void KlonoaAttack7_Init(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, KlonoaAttack7Data)->unk_00 = 0x140;
+  ENTITY_DATA(arg0, KlonoaAttack7Data)->scale = 0x140;
   ENTITY_DATA(arg0, KlonoaAttack7Data)->unk_04 = 0;
   ENTITY_DATA(arg0, KlonoaAttack7Data)->unk_08 = 0;
-  ENTITY_DATA(arg0, KlonoaAttack7Data)->unk_0C = (0x7F & Random_Next()) + 0x64;
+  ENTITY_DATA(arg0, KlonoaAttack7Data)->lifetime = (0x7F & Random_Next()) + 0x64;
   m4aSongNumStart(0x231);
   arg0->substate += 1;
 }
@@ -251,7 +251,7 @@ void PangoBomb_KickTouched(struct Entity *arg0)
 {
   struct Entity *temp_r0;
   temp_r0 = Collision_FindNearestByType(arg0, &arg0->posX, ((u8 *) arg0) + 0x28, 1, 7);
-  if (temp_r0 != 0 && ENTITY_DATA(temp_r0, PangoBombData)->unk_04 == 1)
+  if (temp_r0 != 0 && ENTITY_DATA(temp_r0, PangoBombData)->kickable == 1)
   {
     PangoBomb_Kick(temp_r0, arg0->direction);
   }
@@ -304,7 +304,7 @@ void PangoBomb_TriggerObjects(struct Entity *arg0)
   } v;
   s32 it = 0;
   struct Entity *e;
-  struct AttackRecord *p = arg0->stats->unk_04;
+  struct AttackRecord *p = arg0->stats->attackData;
   v.a = p->radius;
   v.b = p->height;
   while ((e = Collision_NextByType(arg0, &arg0->posX, (struct HitCylinder *) &v, 14, 4, &it)) != 0)
@@ -316,7 +316,7 @@ void PangoBomb_TriggerObjects(struct Entity *arg0)
 
 s32 PangoBomb_DestroyIfPlayerDown(struct Entity *arg0)
 {
-  if (((s32) gGameState.playerEntity->stats->unk_2C) & 0x100)
+  if (((s32) gGameState.playerEntity->stats->statusFlagsOrGaugeTimer) & 0x100)
   {
     PangoBomb_Destroy(arg0);
     return -1;
@@ -356,10 +356,10 @@ struct Entity *PangoBomb_Create(struct BomberEntity *arg0, s32 arg1)
     return 0;
   }
   p->stats = s;
-  ((struct InventoryInfo *) &l)->unk_08 = 0;
+  ((struct InventoryInfo *) &l)->fillValue = 0;
   {
     volatile u32 *d = 0x040000D4;
-    d[0] = &((struct InventoryInfo *) &l)->unk_08;
+    d[0] = &((struct InventoryInfo *) &l)->fillValue;
     d[1] = s;
     d[2] = 0x85000012;
     d[2];
@@ -369,20 +369,20 @@ struct Entity *PangoBomb_Create(struct BomberEntity *arg0, s32 arg1)
   p->active = a;
   p->type = 7;
   p->callback = PangoBomb_Draw;
-  p->unk_2D = arg1;
+  p->attackKindOrParam = arg1;
   ENTITY_DATA(p, PangoBombData)->owner = arg0;
   s = p->stats;
   q = arg0->stats;
-  s->unk_00 = a;
+  s->hp = a;
   s->maxHp = a;
-  s->unk_04 = q->attack;
-  s->unk_08 = q->unk_08;
-  s->unk_14 = q->attackPower;
+  s->attackData = q->attack;
+  s->trackPosOrAttackArg = q->attackArg;
+  s->attackPower = q->attackPower;
   s->specialPower = q->specialPower;
-  s->unk_18 = q->defense;
-  *((u16 *) (&s->unk_1A)) = q->agility;
-  Entity_SetHitboxSize(p, (s16) s->unk_04->radius, (s16) s->unk_04->height);
-  s->unk_20 = q->characterRecord;
+  s->defense = q->defense;
+  *((u16 *) (&s->agility)) = q->agility;
+  Entity_SetHitboxSize(p, (s16) s->attackData->radius, (s16) s->attackData->height);
+  s->placementOrCharacterRecord = q->characterRecord;
   p->flags |= 0x7000000;
   {
     struct FileData *f = GameplayPack_GetFile(36);
@@ -405,7 +405,7 @@ void PangoBomb_ChainExplode(struct Entity *arg0, u32 arg1)
     u32 b : 16;
   } s;
   s32 n = 0;
-  struct AttackRecord *q = arg0->stats->unk_04;
+  struct AttackRecord *q = arg0->stats->attackData;
   struct Entity *r;
   s.a = q->radius;
   s.b = q->height;
@@ -460,7 +460,7 @@ struct Entity *PangoBomb2_Spawn(struct BomberEntity *arg0, struct Vec3 *arg1, s3
   p->accelY = -16;
   ENTITY_DATA(p, Vec3)->y = z;
   ENTITY_DATA(p, Vec3)->z = z;
-  if (p->unk_2D == 1)
+  if (p->attackKindOrParam == 1)
   {
     Sprite_SetAnim(p->sprite, 0, 9);
     n = Sprite_GetLastFrame(p->sprite);
@@ -551,7 +551,7 @@ void PangoBomb2_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -570,7 +570,7 @@ void PangoBomb2_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -627,7 +627,7 @@ struct Entity *PangoBomb3_Spawn(struct BomberEntity *arg0, struct Vec3 *arg1, s3
   p->accelY = -16;
   ENTITY_DATA(p, Vec3)->y = z;
   ENTITY_DATA(p, Vec3)->z = z;
-  if (p->unk_2D == 1)
+  if (p->attackKindOrParam == 1)
   {
     Sprite_SetAnim(p->sprite, 0, 7);
     n = Sprite_GetLastFrame(p->sprite);
@@ -709,7 +709,7 @@ void PangoBomb3_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -727,7 +727,7 @@ void PangoBomb3_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -780,7 +780,7 @@ struct Entity *PangoBomb4_Spawn(struct BomberEntity *a, struct Vec3 *b, s32 c, s
   ((E_04A1E0 *) r)->ay = -16;
   ((E_04A1E0 *) r)->d[1] = z;
   ((E_04A1E0 *) r)->d[2] = z;
-  if (((s8) r->unk_2D) == 1)
+  if (((s8) r->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(((E_04A1E0 *) r)->spr, 0, 11);
     {
@@ -866,7 +866,7 @@ void PangoBomb4_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) arg0->unk_2D) == 1)
+  if (((s8) arg0->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -884,7 +884,7 @@ void PangoBomb4_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->attackKindOrParam, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -937,7 +937,7 @@ struct Entity *PangoBomb5_Spawn(struct BomberEntity *a, struct Vec3 *b, s32 c, s
   ((E_04A480 *) r)->ay = -16;
   ((E_04A480 *) r)->d[1] = z;
   ((E_04A480 *) r)->d[2] = z;
-  if (((s8) r->unk_2D) == 1)
+  if (((s8) r->attackKindOrParam) == 1)
   {
     Sprite_SetAnim(((E_04A480 *) r)->spr, 0, 3);
     {

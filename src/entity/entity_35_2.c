@@ -258,7 +258,7 @@ void Entity35_State8(struct Entity *self)
     v.x = self->posX;
     v.y = self->posY;
     v.z = self->posZ;
-    Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     self->posX = v.x;
     self->posY = v.y;
     self->posZ = v.z;

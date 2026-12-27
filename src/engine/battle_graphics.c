@@ -6,12 +6,12 @@ void Guntz_Update(struct Entity *a)
 {
   Player_ProcessStateRequests(a);
   Player_UpdateCharge(a, 11, 12);
-  if (!(((s32) a->stats->unk_2C) & 0x80))
+  if (!(((s32) a->stats->statusFlagsOrGaugeTimer) & 0x80))
     gGuntzStateFuncs_04D6B4[a->state](a);
   Player_CollectNearbyPickup(a);
   if (MapCollision_TestMove3Way(a, &a->posX, &a->velX))
   {
-    if (((s32) a->stats->unk_2C) & 0x1000)
+    if (((s32) a->stats->statusFlagsOrGaugeTimer) & 0x1000)
     {
       a->velX = -a->velX;
       a->velZ = -a->velZ;
@@ -28,7 +28,7 @@ void Guntz_Update(struct Entity *a)
     }
   }
   Player_ApplyMovement(a);
-  if (!(((s32) a->stats->unk_2C) & 0x8000))
+  if (!(((s32) a->stats->statusFlagsOrGaugeTimer) & 0x8000))
     Map_RunTriggerAt(gGameState.objectList, &a->posX);
   if (a->state != 5)
     Guntz_CheckDeath(a);
@@ -654,11 +654,11 @@ s32 EnemyStats_GetNibbles(s32 arg0, struct EnemyDropDigits *arg1)
   struct EnemyStatsEntry *temp_r3;
   v0 = M2C_FIELD(gEnemyStats, s32 *, 8) + gEnemyStats;
   temp_r3 = v0 + arg0 * 0x30;
-  arg1->itemCharacter = temp_r3->unk_09 & 0xF;
-  arg1->itemCategory = temp_r3->unk_0A >> 4;
-  arg1->itemHundreds = 0xF & temp_r3->unk_0A;
-  arg1->itemTens = temp_r3->unk_0B >> 4;
-  arg1->itemOnes = 0xF & temp_r3->unk_0B;
+  arg1->itemCharacter = temp_r3->dropCharacter & 0xF;
+  arg1->itemCategory = temp_r3->dropCategoryHundreds >> 4;
+  arg1->itemHundreds = 0xF & temp_r3->dropCategoryHundreds;
+  arg1->itemTens = temp_r3->dropTensOnes >> 4;
+  arg1->itemOnes = 0xF & temp_r3->dropTensOnes;
   return 1;
 }
 
@@ -698,7 +698,7 @@ void Enemy_DropRewards(struct Entity *a, struct Vec3 *b, s32 c)
   s32 t;
   s16 r;
   p += c;
-  q = a->stats->unk_20;
+  q = a->stats->placementOrCharacterRecord;
   Map_SpawnSectionRewards(a, q);
   if (((u8) (q[24] - 1)) <= 1)
   {
@@ -980,16 +980,16 @@ s32 Ct_CopyMap(struct CtInfo2 *a, void *b, s32 c)
   if (c)
   {
     volatile struct D_04E710 *d = 0x40000D4;
-    d->s = ((u8 *) a) + a->unk_1C;
+    d->s = ((u8 *) a) + a->tilemapOffset;
     d->d = b;
-    d->c = a->unk_18 / 4 | 0x84000000;
+    d->c = a->tilemapSize / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + a->unk_1C, b, a->unk_18 / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->tilemapOffset, b, a->tilemapSize / 4 & 0x1FFFFF | 0x4000000);
   }
-  return a->unk_18;
+  return a->tilemapSize;
 }
 
 s32 Ct_DrawMapToScreenblock(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)

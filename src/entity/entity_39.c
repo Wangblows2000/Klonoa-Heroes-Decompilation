@@ -56,8 +56,8 @@ struct Entity *Entity39_Spawn(struct Entity *self)
   temp_r0->substate = 1;
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x38U, 0x28U, 0x28U, 0x28);
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->maxHp = temp_r0_2->unk_16;
-  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->typeParam1;
+  temp_r0->stats->hp = temp_r0_2->typeParam1;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -84,13 +84,13 @@ void Entity39_State2_Sub21(struct Entity *self, struct Entity39Data *data)
   data->timer -= 1;
   if (data->timer <= 0)
   {
-    if (self->direction == data->unk_04)
+    if (self->direction == data->heading)
     {
       self->substate = data->nextSubstate;
       return;
     }
     data->timer = 8U;
-    self->direction = Direction_StepToward(data->unk_04, self->direction);
+    self->direction = Direction_StepToward(data->heading, self->direction);
   }
 }
 
@@ -137,7 +137,7 @@ void Entity39_State2_Sub1(struct Entity *self, struct Entity39Data *data)
     }
     else
     {
-      data->unk_0A = 1;
+      data->returnSubstateOrShotCount = 1;
       var_r0 = 0xD;
     }
   }
@@ -146,7 +146,7 @@ void Entity39_State2_Sub1(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State2_Sub2(struct Entity *self, struct Entity39Data *data)
 {
-  data->unk_04 = Entity_GetDirection8ToPlayer(self);
+  data->heading = Entity_GetDirection8ToPlayer(self);
   self->substate = 0x15;
   data->timer = 8;
   data->nextSubstate = 3;
@@ -155,8 +155,8 @@ void Entity39_State2_Sub2(struct Entity *self, struct Entity39Data *data)
 void Entity39_State2_Sub3(struct Entity *self, struct Entity39Data *data)
 {
   data->timer = 8;
-  data->unk_06 = 8;
-  data->unk_08 = 0;
+  data->spawnCountdown = 8;
+  data->childCount = 0;
   data->childSignal = 0;
   EnemyPalette_Reset();
   Sprite_InitEnemyMinPalettes(self->sprite, 0x39, 3);
@@ -174,16 +174,16 @@ void Entity39_State2_Sub4(struct Entity *self, struct Entity39Data *data)
     v.x = self->posX;
     v.y = self->posY + 0x800;
     v.z = self->posZ;
-    if (Entity70_Spawn(&v, self, data->unk_06 * 40))
+    if (Entity70_Spawn(&v, self, data->spawnCountdown * 40))
     {
-      data->unk_08++;
+      data->childCount++;
       m4aSongNumStart(227);
     }
-    if (--data->unk_06 == 0)
+    if (--data->spawnCountdown == 0)
     {
       data->flags |= 0x1000;
-      data->unk_06 = 180;
-      data->unk_09 = 1;
+      data->spawnCountdown = 180;
+      data->stepCountdown = 1;
       self->substate = 5;
     }
   }
@@ -197,8 +197,8 @@ void Entity39_State2_Sub5(struct Entity *self, struct Entity39Data *data)
     self->state = 0x13;
     return;
   }
-  temp_r0 = ((u8) data->unk_09) - 1;
-  data->unk_09 = temp_r0;
+  temp_r0 = ((u8) data->stepCountdown) - 1;
+  data->stepCountdown = temp_r0;
   if (((s32) (temp_r0 << 0x18)) < 0)
   {
     data->flags &= 0xEFFF;
@@ -206,14 +206,14 @@ void Entity39_State2_Sub5(struct Entity *self, struct Entity39Data *data)
     data->timer = 0xF0;
     return;
   }
-  data->unk_0A = 5;
+  data->returnSubstateOrShotCount = 5;
   self->substate = 0xD;
 }
 
 void Entity39_State2_Sub6(struct Entity *self, struct Entity39Data *data)
 {
   s32 temp_r0;
-  if (0 >= ((s32) data->unk_08))
+  if (0 >= ((s32) data->childCount))
   {
     self->substate = 0x14;
     data->nextSubstate = 1;
@@ -231,7 +231,7 @@ void Entity39_State2_Sub6(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State2_Sub7(struct Entity *self, struct Entity39Data *data)
 {
-  data->unk_04 = Entity_GetDirection8ToPlayer(self);
+  data->heading = Entity_GetDirection8ToPlayer(self);
   self->substate = 0x15;
   data->timer = 8;
   data->nextSubstate = 8;
@@ -250,13 +250,13 @@ void Entity39_State2_Sub8(struct Entity *self, struct Entity39Data *data)
 void Entity39_State2_Sub9(struct Entity *self, struct Entity39Data *data)
 {
   u32 var_r4;
-  data->unk_08 = 0U;
+  data->childCount = 0U;
   var_r4 = 0;
   do
   {
     if (Entity74_Spawn(&self->posX, self, var_r4) != 0)
     {
-      data->unk_08 = ((u8) data->unk_08) + 1;
+      data->childCount = ((u8) data->childCount) + 1;
     }
     var_r4 += 1;
   }
@@ -271,13 +271,13 @@ void Entity39_State2_Sub10(struct Entity *self, struct Entity39Data *data)
   if (((u8) data->childSignal) == 5)
   {
     self->substate = 0x15;
-    data->unk_04 = 0;
+    data->heading = 0;
     data->nextSubstate = 0xB;
     data->timer = 8;
     data->flags = 0x2000 | data->flags;
     return;
   }
-  if (((s32) data->unk_08) <= 0)
+  if (((s32) data->childCount) <= 0)
   {
     self->substate = 0x14;
     data->nextSubstate = 1;
@@ -340,15 +340,15 @@ void Entity39_State2_Sub12(struct Entity *self, struct Entity39Data *data)
 void Entity39_State2_Sub13(struct Entity *self, struct Entity39Data *data)
 {
   u8 temp_r2;
-  data->unk_04 = Entity_GetDirection8ToPlayer(self);
-  temp_r2 = data->unk_04;
+  data->heading = Entity_GetDirection8ToPlayer(self);
+  temp_r2 = data->heading;
   if (((u32) ((temp_r2 - ((s8) ((u8) self->direction)) & 7) - 3)) > 2U)
   {
     data->flags = 0xFF7F & data->flags;
   }
   else
   {
-    data->unk_04 = temp_r2 + 4 & 7;
+    data->heading = temp_r2 + 4 & 7;
     data->flags = 0x80 | data->flags;
   }
   self->velX = 0;
@@ -441,7 +441,7 @@ void Entity39_State2_Sub18(struct Entity *self, struct Entity39Data *data)
   if (VecXZ_ClampAndDecelerate(&self->velX, 0x400, 4) <= 3)
   {
     self->substate = 0x14;
-    data->nextSubstate = data->unk_0A;
+    data->nextSubstate = data->returnSubstateOrShotCount;
     data->timer = 0x14;
   }
 }
@@ -524,9 +524,9 @@ s32 Entity39_PlayDelayedSound(struct Entity *arg0)
 {
   s32 v0;
   struct Entity *temp_r2;
-  temp_r2 = ENTITY_DATA(arg0, Entity39Data)->unk_0C;
+  temp_r2 = ENTITY_DATA(arg0, Entity39Data)->linkedEntity;
   v0 = 0x44;
-  if (*((u16 *) (&ENTITY_DATA(arg0, Entity39Data)->unk_0C->active)) == 0x3903 && !(0x8000 & M2C_FIELD((struct Entity *) (((u8 *) temp_r2) + v0), u16 *, 2)))
+  if (*((u16 *) (&ENTITY_DATA(arg0, Entity39Data)->linkedEntity->active)) == 0x3903 && !(0x8000 & M2C_FIELD((struct Entity *) (((u8 *) temp_r2) + v0), u16 *, 2)))
   {
     m4aSongNumStart(0xE4);
   }
@@ -568,22 +568,22 @@ void Entity39_State2(struct Entity *a, struct Entity39Data *b)
     }
     if (b->flags & 0x1000)
     {
-      if (b->unk_06 == 1)
+      if (b->spawnCountdown == 1)
       {
         p = EntityB5_SpawnTimer(Entity39_PlayDelayedSound, 40);
         if (p)
         {
-          ENTITY_DATA(p, Entity39Data)->unk_0C = a;
+          ENTITY_DATA(p, Entity39Data)->linkedEntity = a;
         }
         b->childSignal = 2;
-        b->unk_06--;
+        b->spawnCountdown--;
       }
       else
       {
-        b->unk_06--;
+        b->spawnCountdown--;
       }
     }
-    if (!(b->flags & 0x8000) && a->stats->unk_00 <= 0)
+    if (!(b->flags & 0x8000) && a->stats->hp <= 0)
     {
       b->flags |= 0x8000;
       b->childSignal = 1;
@@ -597,7 +597,7 @@ void Entity39_State3_Sub1(struct Entity *self, struct Entity39Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_04 = 0;
+  data->heading = 0;
   data->timer = 8;
   data->nextSubstate = self->substate + 1;
   self->substate = 0x1CU;
@@ -626,10 +626,10 @@ void Entity39_State3_Sub3(struct Entity *self, struct Entity39Data *data)
     Sprite_InitEnemyMinPalettes(self->sprite, 0x39, 4);
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0xA);
     self->substate = 4;
-    Entity_InitStats(self, self->stats->unk_20, 0xA0);
+    Entity_InitStats(self, self->stats->placementOrCharacterRecord, 0xA0);
     temp_r0 = EnemyStats_GetEntry(0, 0xA0);
-    self->stats->maxHp = temp_r0->unk_16;
-    self->stats->unk_00 = temp_r0->unk_16;
+    self->stats->maxHp = temp_r0->typeParam1;
+    self->stats->hp = temp_r0->typeParam1;
     if (IsWorld10() != 0)
     {
       Entity_ScaleStatsPercent(self, 0x78);
@@ -667,7 +667,7 @@ void Entity39_State3_Sub5(struct Entity *self, struct Entity39Data *data)
   self->velY = 0;
   self->velX = 0;
   temp_r0 = EntityA2_SpawnInFront(self);
-  data->unk_0C = temp_r0;
+  data->linkedEntity = temp_r0;
   if (temp_r0 == 0)
   {
     self->substate = 4;
@@ -687,7 +687,7 @@ void Entity39_State3_Sub6(struct Entity *self, struct Entity39Data *data)
   data->timer = temp_r0;
   if (((s32) (temp_r0 << 0x10)) < 0x1)
   {
-    temp_r1 = data->unk_0C;
+    temp_r1 = data->linkedEntity;
     ENTITY_DATA(temp_r1, Entity39Data)->flags |= 0x100U;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0xA);
     self->substate = data->nextSubstate;
@@ -710,7 +710,7 @@ void Entity39_State3_Sub8(struct Entity *self, struct Entity39Data *data)
   {
     Sound_StopSongIfCurrent(0xE9);
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0xB);
-    data->unk_04 = Entity_GetAngleToPlayer(self);
+    data->heading = Entity_GetAngleToPlayer(self);
     data->timer = 0x384;
     self->substate = 9;
     m4aSongNumStart(0xEA);
@@ -725,36 +725,36 @@ void Entity39_State3_Sub9(struct Entity *a, struct Entity39Data *b)
     Vec3_FromDirection(Direction_FromVelocity(&a->velX), &v, 24, 1);
     v.x += a->velX;
     ((struct Entity *) &v)->posY += a->velZ;
-    b->unk_04 = CollisionMap_ReflectAngle(&a->posX, &v, b->unk_04);
+    b->heading = CollisionMap_ReflectAngle(&a->posX, &v, b->heading);
   }
   else
   {
     if (b->flags & 8)
     {
-      b->unk_04 = Entity_GetAngleToPlayer(a) - 0x80;
+      b->heading = Entity_GetAngleToPlayer(a) - 0x80;
     }
     else
     {
       if (b->flags & 0x40)
       {
-        b->unk_04 = Entity_GetAngleToPlayer(a) - 0x80;
+        b->heading = Entity_GetAngleToPlayer(a) - 0x80;
       }
       else
       {
-        s16 d = b->unk_04 - Entity_GetAngleToPlayer(a);
+        s16 d = b->heading - Entity_GetAngleToPlayer(a);
         if (d > 0 && d < 128 || d < -128)
         {
-          b->unk_04--;
+          b->heading--;
         }
         else
         {
-          b->unk_04++;
+          b->heading++;
         }
       }
     }
   }
-  a->velX = (gSineTable[b->unk_04 + 0x40 & 0xFF] >> 4) * 2;
-  a->velZ = (gSineTable[b->unk_04] >> 4) * 2;
+  a->velX = (gSineTable[b->heading + 0x40 & 0xFF] >> 4) * 2;
+  a->velZ = (gSineTable[b->heading] >> 4) * 2;
   if (--b->timer <= 0)
   {
     a->velX = (a->velY = (a->velZ = 0));
@@ -781,9 +781,9 @@ void Entity39_State3_Sub10(struct Entity *self, struct Entity39Data *data)
   {
     var_r0 = temp_r1 + 3;
   }
-  data->unk_09 = temp_r1 - (var_r0 >> 2) * 4 + 8;
-  data->unk_06 = 4;
-  data->unk_0A = 0;
+  data->stepCountdown = temp_r1 - (var_r0 >> 2) * 4 + 8;
+  data->spawnCountdown = 4;
+  data->returnSubstateOrShotCount = 0;
   data->childSignal = 0;
   self->substate = 0xB;
 }
@@ -796,11 +796,11 @@ void Entity39_State3_Sub11(struct Entity *self, struct Entity39Data *data)
   d = self->direction;
   if (d == 0 || d == 3 || d == 5)
   {
-    data->unk_04 = t[1][Random_Next() % 3];
+    data->heading = t[1][Random_Next() % 3];
   }
   else
   {
-    data->unk_04 = t[0][Random_Next() % 3];
+    data->heading = t[0][Random_Next() % 3];
   }
   data->timer = 6;
   data->nextSubstate = 12;
@@ -809,14 +809,14 @@ void Entity39_State3_Sub11(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State3_Sub12(struct Entity *self, struct Entity39Data *data)
 {
-  if (data->unk_06 != 0)
+  if (data->spawnCountdown != 0)
   {
     Random_Next();
     if (EntityA3_SpawnInFront(self, 0) != 0)
     {
-      data->unk_0A = ((u8) data->unk_0A) + 1;
+      data->returnSubstateOrShotCount = ((u8) data->returnSubstateOrShotCount) + 1;
     }
-    data->unk_06 -= 1;
+    data->spawnCountdown -= 1;
     m4aSongNumStart(0x10A);
   }
   Vec3_FromDirection((s8) ((u8) self->direction), &self->velX, 3, 1);
@@ -834,8 +834,8 @@ void Entity39_State3_Sub13(struct Entity *self, struct Entity39Data *data)
   {
     self->velY = (self->velZ = 0);
     self->velX = 0;
-    temp_r0_2 = ((u8) data->unk_09) - 1;
-    data->unk_09 = temp_r0_2;
+    temp_r0_2 = ((u8) data->stepCountdown) - 1;
+    data->stepCountdown = temp_r0_2;
     if (temp_r0_2 << 0x18 <= 0)
     {
       data->childSignal = 4;
@@ -850,7 +850,7 @@ void Entity39_State3_Sub13(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State3_Sub14(struct Entity *self, struct Entity39Data *data)
 {
-  if (data->unk_0A == 0)
+  if (data->returnSubstateOrShotCount == 0)
   {
     self->substate = 0x1B;
     data->nextSubstate = 4;
@@ -868,7 +868,7 @@ void Entity39_State3_Sub15(struct Entity *self, struct Entity39Data *data)
   self->velY = 0;
   self->velX = 0;
   data->timer = 0x78;
-  data->unk_09 = 0;
+  data->stepCountdown = 0;
   data->flags |= 0x10;
   data->nextSubstate = 0x10;
   self->substate = 0x1B;
@@ -1169,7 +1169,7 @@ void Entity39_State3_Sub28(struct Entity *self, struct Entity39Data *data)
 {
   if ((data->timer = ((u16) data->timer) - 1) << 0x10 <= 0)
   {
-    if (self->direction == data->unk_04)
+    if (self->direction == data->heading)
     {
       self->substate = data->nextSubstate;
       return;
@@ -1177,7 +1177,7 @@ void Entity39_State3_Sub28(struct Entity *self, struct Entity39Data *data)
     else
     {
       data->timer = 6U;
-      self->direction = Direction_StepToward(data->unk_04, self->direction);
+      self->direction = Direction_StepToward(data->heading, self->direction);
     }
   }
 }
@@ -1207,16 +1207,16 @@ void Entity39_State3(struct Entity *a, struct Entity39Data *b)
       if (a->velX || a->velZ)
       {
         v.x = (((struct Entity *) &v)->posX = (((struct Entity *) &v)->posY = 0));
-        b->unk_04 = Vec3_GetDirection8(&v, &a->velX, &v);
+        b->heading = Vec3_GetDirection8(&v, &a->velX, &v);
       }
-      if (b->unk_09 <= 0)
+      if (b->stepCountdown <= 0)
       {
-        a->direction = Direction_StepToward(b->unk_04, a->direction);
-        b->unk_09 = 3;
+        a->direction = Direction_StepToward(b->heading, a->direction);
+        b->stepCountdown = 3;
       }
       else
       {
-        b->unk_09--;
+        b->stepCountdown--;
       }
     }
     else
@@ -1233,7 +1233,7 @@ void Entity39_State3(struct Entity *a, struct Entity39Data *b)
         b->flags |= 1;
       }
     }
-    if (!(b->flags & 0x8000) && a->stats->unk_00 <= 0)
+    if (!(b->flags & 0x8000) && a->stats->hp <= 0)
     {
       b->flags |= 0x8000;
       a->state = 4;

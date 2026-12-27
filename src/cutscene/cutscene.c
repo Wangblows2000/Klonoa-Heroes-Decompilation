@@ -224,11 +224,11 @@ void CutsceneMover_TickTimer(struct FileData *arg0)
   s32 temp_r0_2;
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r0 = arg0->unk_24;
+  temp_r0 = arg0->motionTimerOrObjBuffer;
   if (temp_r0 != 0)
   {
     temp_r0_2 = temp_r0 - 1;
-    arg0->unk_24 = temp_r0_2;
+    arg0->motionTimerOrObjBuffer = temp_r0_2;
     if (temp_r0_2 == 0)
     {
       Motion2D_Stop(arg0);
@@ -300,26 +300,26 @@ void CutsceneContext_RunScript(struct CutsceneContext *arg0, struct FileData *ar
 void Cutscene_ClampScale(struct CutsceneContext *arg0)
 {
   s32 max = 0x200;
-  if (*((s32 *) (&arg0->unk_00)) > max)
+  if (*((s32 *) (&arg0->posXOrStoryText)) > max)
   {
-    *((s32 *) (&arg0->unk_00)) = max;
+    *((s32 *) (&arg0->posXOrStoryText)) = max;
   }
   else
   {
-    if (*((s32 *) (&arg0->unk_00)) < 0)
+    if (*((s32 *) (&arg0->posXOrStoryText)) < 0)
     {
-      *((s32 *) (&arg0->unk_00)) = 0;
+      *((s32 *) (&arg0->posXOrStoryText)) = 0;
     }
   }
-  if (arg0->unk_04 > max)
+  if (arg0->posYOrGlyphBuffer > max)
   {
-    arg0->unk_04 = max;
+    arg0->posYOrGlyphBuffer = max;
   }
   else
   {
-    if (arg0->unk_04 < 0)
+    if (arg0->posYOrGlyphBuffer < 0)
     {
-      arg0->unk_04 = 0;
+      arg0->posYOrGlyphBuffer = 0;
     }
   }
 }
@@ -578,12 +578,12 @@ s32 CutsceneSprite_GetAffineScreenPos(struct CutsceneSprite *a, struct Vec2 *b, 
     k = 0x80;
   }
   while (0);
-  n = p->unk_00;
+  n = p->posX;
   x = n >> 8;
   if (n & k)
     x++;
-  y = p->unk_04 >> 8;
-  if (p->unk_04 & k)
+  y = p->posYOrScaleY >> 8;
+  if (p->posYOrScaleY & k)
     y++;
   do
   {
@@ -599,7 +599,7 @@ s32 CutsceneSprite_GetAffineScreenPos(struct CutsceneSprite *a, struct Vec2 *b, 
   while (0);
   *c = s;
   p = &a->scaleX;
-  m = p->unk_04;
+  m = p->posYOrScaleY;
   z = p;
   w = a->scaleX;
   if (w >= m)
@@ -613,7 +613,7 @@ s32 CutsceneSprite_GetAffineScreenPos(struct CutsceneSprite *a, struct Vec2 *b, 
   if (y + h <= 0 || y - h > 159 || x + h <= 0 || x - h > 239)
     return 0;
   if (a->pivotFlags != 0)
-    Cutscene_RotateOffset(&x, &y, x, y, w, z->unk_04, 32, s, a->pivotFlags);
+    Cutscene_RotateOffset(&x, &y, x, y, w, z->posYOrScaleY, 32, s, a->pivotFlags);
   if (r != 0)
   {
     x -= 64;

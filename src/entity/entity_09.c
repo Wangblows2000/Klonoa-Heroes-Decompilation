@@ -32,6 +32,6 @@ struct Entity *Entity09_Spawn(struct Entity *self)
   {
     *((u16 *) (&self->accelX)) = 9U;
   }
-  temp_r1->unk_06 = *((u16 *) (&self->accelX));
+  temp_r1->enemyType = *((u16 *) (&self->accelX));
   return temp_r0;
 }

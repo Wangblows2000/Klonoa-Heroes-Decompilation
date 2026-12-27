@@ -58,7 +58,7 @@ void PauseMenu_CloseFinish(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   v1->substate = 0;
   Sound_ResumeAfterPause();
   gGameState.scrollEnabled = arg0;
-  *((s8 *) (&gInput.unk_00)) = (gInput.unk_00[1] = 0);
+  *((s8 *) (&gInput.pauseFlags)) = (gInput.pauseFlags[1] = 0);
 }
 
 extern void (*const gPauseMenuCloseFuncs_04BFF4[])(void *) __asm__("gPauseMenuCloseFuncs");
@@ -78,10 +78,10 @@ void PauseMenu_FrameStepInit(struct Entity *a)
 
 void PauseMenu_FrameStepRun(struct Entity *arg0)
 {
-  gInput.unk_00[2] = 0;
+  gInput.pauseFlags[2] = 0;
   if (4 & gInput.repeatKeys)
   {
-    gInput.unk_00[2] = 1;
+    gInput.pauseFlags[2] = 1;
   }
   if (8 & gInput.pressedKeys)
   {
@@ -94,8 +94,8 @@ void PauseMenu_FrameStepFinish(struct Entity *arg0)
   arg0->state = 1;
   arg0->substate = 0;
   Sound_ResumeAfterPause();
-  gInput.unk_00[1] = 0;
-  *((s8 *) (&gInput.unk_00)) = 0;
+  gInput.pauseFlags[1] = 0;
+  *((s8 *) (&gInput.pauseFlags)) = 0;
   gGameState.scrollEnabled = 1;
 }
 
@@ -111,7 +111,7 @@ void PauseMenu_Update(struct Entity *arg0)
 
 void EntityCat9_Update(struct Entity *arg0)
 {
-  if (gInput.unk_00[0] != 0 || arg0->type != 1)
+  if (gInput.pauseFlags[0] != 0 || arg0->type != 1)
   {
     if (arg0->type == 1)
     {
@@ -124,13 +124,13 @@ void EntityCat9_Update(struct Entity *arg0)
 void Guntz_SwitchIn(struct Entity *arg0)
 {
   struct Stats *temp_r4;
-  Player_SwapToCharacterRecord(arg0, arg0->unk_2C, 1);
+  Player_SwapToCharacterRecord(arg0, arg0->playerIndexOrRewardSlot, 1);
   arg0->type = 2U;
   arg0->callback = Player_Draw;
   arg0->state = 2;
   arg0->substate = 0;
   temp_r4 = arg0->stats;
-  arg0->unk_2C = M2C_FIELD(temp_r4, u8 *, 0x25);
+  arg0->playerIndexOrRewardSlot = M2C_FIELD(temp_r4, u8 *, 0x25);
   Player_CancelCharge(arg0);
   M2C_FIELD(temp_r4, s8 *, 0x26) = 0;
   Entity_SetHitboxSize(arg0, 8, 0x10);
@@ -160,7 +160,7 @@ struct Entity *Guntz_Spawn(s32 x, s32 y, s32 z, s32 pl, s32 dir)
     e->posX = x << 8;
     e->posY = y << 8;
     e->posZ = z << 8;
-    e->unk_2E = 0;
+    e->tileKindOrInnDigit = 0;
     e->direction = dir;
     e->stats = StatsPool_Alloc();
     e->sprite = Sprite_Alloc();
@@ -171,7 +171,7 @@ struct Entity *Guntz_Spawn(s32 x, s32 y, s32 z, s32 pl, s32 dir)
     d[1] = s;
     d[2] = 0x85000012;
     d[2];
-    e->unk_2C = pl;
+    e->playerIndexOrRewardSlot = pl;
     M2C_FIELD(s, u8 *, 0x25) = pl;
     M2C_FIELD(s, u8 *, 0x27) = 1;
     M2C_FIELD(s, u8 *, 0x26) = 0;
@@ -229,16 +229,16 @@ s32 Guntz_CheckAttackInput(struct Entity *a)
   if (M2C_FIELD(q, s8 *, 0x26) >= 0)
   {
     struct GameState *g = &gGameState;
-    u16 k = *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
+    u16 k = *((volatile u16 *) (a->playerIndexOrRewardSlot * 8 + ((u32) g) + 0x142));
     if (k & 3)
     {
       if (k & 1)
       {
-        a->unk_2D = 1;
+        a->attackKindOrParam = 1;
       }
       else
       {
-        a->unk_2D = 2;
+        a->attackKindOrParam = 2;
       }
       r = 1;
     }
@@ -258,7 +258,7 @@ void Guntz_EndStatusState(struct Entity *arg0)
     arg0->substate = temp_r0;
   }
   temp_r0_2 = arg0->stats;
-  temp_r0_2->unk_2C = ((s32) temp_r0_2->unk_2C) & 0xFEFF5EEE;
+  temp_r0_2->statusFlagsOrGaugeTimer = ((s32) temp_r0_2->statusFlagsOrGaugeTimer) & 0xFEFF5EEE;
   Player_StopUnlessInertia(arg0);
 }
 
@@ -490,7 +490,7 @@ extern void (*const gGuntzBeginAttackFuncs_04C914[])(void *, u16) __asm__("gGunt
 
 void Guntz_BeginAttack(struct Entity *a, u16 b)
 {
-  struct AttackRecord *p = a->stats->unk_04;
+  struct AttackRecord *p = a->stats->attackData;
   gGuntzBeginAttackFuncs_04C914[p->type](a, b);
 }
 
@@ -502,7 +502,7 @@ u16 Guntz_MoveWhileAttacking(struct Entity *arg0)
 void Guntz_AttackInit(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Guntz_BeginAttack(arg0, Guntz_MoveWhileAttacking(arg0));
 }
 
@@ -535,10 +535,10 @@ void Guntz_AttackWaitAnimEnd(struct Entity *a)
 void Guntz_AttackType2Fire(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_08 = 6;
-  ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
+  ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 6;
+  ENTITY_DATA(arg0, PlayerData)->savedAttackQueuedOrVelocity = 0;
   Player_StopUnlessInertia(arg0);
-  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D);
+  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->attackKindOrParam);
   m4aSongNumStart(0x3E);
 }
 
@@ -562,9 +562,9 @@ void Guntz_AttackType2Recover(E_04C9E8 *a)
 void Guntz_AttackType3Fire(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_08 = 0x3C;
+  ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 0x3C;
   Player_StopUnlessInertia(arg0);
-  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D);
+  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->attackKindOrParam);
   m4aSongNumStart(0x3F);
 }
 
@@ -572,7 +572,7 @@ void Guntz_AttackType3Recover(struct Entity *a)
 {
   s32 t;
   s32 v = ((s32 (*)(void *a)) Guntz_MoveWhileAttacking)(a);
-  if (!(((u32) a->stats->unk_2C) & 0x1000))
+  if (!(((u32) a->stats->statusFlagsOrGaugeTimer) & 0x1000))
   {
     if (v)
     {
@@ -583,11 +583,11 @@ void Guntz_AttackType3Recover(struct Entity *a)
       Sprite_SwitchAnim(a->sprite, a->direction, 0);
     }
   }
-  t = ENTITY_DATA(a, PlayerData)->unk_08;
-  ENTITY_DATA(a, PlayerData)->unk_08 = t - 1;
+  t = ENTITY_DATA(a, PlayerData)->counterOrHitFlag;
+  ENTITY_DATA(a, PlayerData)->counterOrHitFlag = t - 1;
   if (t == 0)
   {
-    if (ENTITY_DATA(a, PlayerData)->unk_0C == 1)
+    if (ENTITY_DATA(a, PlayerData)->savedAttackQueuedOrVelocity == 1)
     {
       Guntz_BeginAttack(a, v);
     }
@@ -602,9 +602,9 @@ void Guntz_AttackType3Recover(struct Entity *a)
 void Guntz_AttackType4Fire(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_08 = 0x1E;
+  ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 0x1E;
   Player_StopUnlessInertia(arg0);
-  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D);
+  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->attackKindOrParam);
   m4aSongNumStart(0x40);
 }
 
@@ -612,7 +612,7 @@ void Guntz_AttackType4Recover(struct Entity *a)
 {
   s32 t;
   s32 v = ((s32 (*)(void *a)) Guntz_MoveWhileAttacking)(a);
-  if (!(((u32) a->stats->unk_2C) & 0x1000))
+  if (!(((u32) a->stats->statusFlagsOrGaugeTimer) & 0x1000))
   {
     if (v)
     {
@@ -623,11 +623,11 @@ void Guntz_AttackType4Recover(struct Entity *a)
       Sprite_SwitchAnim(a->sprite, a->direction, 16);
     }
   }
-  t = ENTITY_DATA(a, PlayerData)->unk_08;
-  ENTITY_DATA(a, PlayerData)->unk_08 = t - 1;
+  t = ENTITY_DATA(a, PlayerData)->counterOrHitFlag;
+  ENTITY_DATA(a, PlayerData)->counterOrHitFlag = t - 1;
   if (t == 0)
   {
-    if (ENTITY_DATA(a, PlayerData)->unk_0C == 1)
+    if (ENTITY_DATA(a, PlayerData)->savedAttackQueuedOrVelocity == 1)
     {
       Guntz_BeginAttack(a, v);
     }
@@ -642,9 +642,9 @@ void Guntz_AttackType4Recover(struct Entity *a)
 void Guntz_AttackType5Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_08 = 0xF;
-  ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
+  ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = 0;
+  ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 0xF;
+  ENTITY_DATA(arg0, PlayerData)->savedAttackQueuedOrVelocity = 0;
   Player_StopUnlessInertia(arg0);
 }
 
@@ -672,11 +672,11 @@ void Guntz_AttackType5Burst(E_04CBC4 *a)
 void Guntz_AttackType6Fire(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_08 = 0x3C;
-  ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
+  ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = 0;
+  ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = 0x3C;
+  ENTITY_DATA(arg0, PlayerData)->savedAttackQueuedOrVelocity = 0;
   Player_StopUnlessInertia(arg0);
-  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D);
+  GuntzShot_Spawn(arg0, &arg0->posX, arg0->direction, arg0->attackKindOrParam);
 }
 
 void Guntz_AttackType6Recover(E_04CC9C *a)
@@ -700,21 +700,21 @@ void Guntz_AttackType1Init(struct Entity *arg0)
 {
   arg0->substate += 1;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   m4aSongNumStart(0x22C);
 }
 
 void Guntz_AttackType1Strike(struct Entity *a)
 {
   M2C_FIELD(a->stats, u16 *, 0x2A)++;
-  if (ENTITY_DATA(a, PlayerData)->unk_00 == 0 && ((s32 (*)(u8 *a)) Sprite_GetFrame)(a->sprite) == 2)
+  if (ENTITY_DATA(a, PlayerData)->timerShotOrDirection == 0 && ((s32 (*)(u8 *a)) Sprite_GetFrame)(a->sprite) == 2)
   {
     Battle_AttackNearest(a, M2C_FIELD(a, s8 *, 0x2D), 0x800000, 0);
-    ENTITY_DATA(a, PlayerData)->unk_00 = 1;
+    ENTITY_DATA(a, PlayerData)->timerShotOrDirection = 1;
   }
   if (Guntz_CheckAttackInput(a))
   {
-    ENTITY_DATA(a, PlayerData)->unk_0C = 1;
+    ENTITY_DATA(a, PlayerData)->savedAttackQueuedOrVelocity = 1;
   }
   if (Sprite_IsAnimDone(a->sprite))
   {
@@ -753,7 +753,7 @@ void Guntz_StartPendingKnockback(E_04CDCC *a)
 
 void Guntz_KnockbackInit(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 8;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 8;
   Player_SetAnimByMoveMode(arg0, 2, 7);
   arg0->substate += 1;
 }
@@ -762,8 +762,8 @@ void Guntz_KnockbackRun(struct Entity *arg0)
 {
   s32 sp0;
   s32 temp_r0;
-  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) - 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r0;
+  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) - 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r0;
   if (temp_r0 != 0)
   {
     if (MapCollision_TestEntityGetTile(arg0, &arg0->posX, arg0->direction + 4 & 7, &sp0) != 0)
@@ -787,7 +787,7 @@ void Guntz_KnockbackEnd(struct Entity *arg0)
 {
   s32 temp_r0;
   struct Entity *temp_r5;
-  temp_r5 = arg0->stats->unk_20;
+  temp_r5 = arg0->stats->placementOrCharacterRecord;
   temp_r0 = Guntz_CheckDeath(arg0);
   if (temp_r0 == 0)
   {
@@ -826,8 +826,8 @@ void Guntz_DeadInit(struct Entity *arg0)
   struct Stats *temp_r2;
   Player_SetAnimByMoveMode(arg0, 0x14, 8);
   Portrait_ShowTimed(0, 6, -3);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x78;
-  if (((s32) arg0->stats->unk_2C) & 0x1000)
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x78;
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000)
   {
     var_r0 = arg0->velX;
     if (var_r0 < 0)
@@ -844,7 +844,7 @@ void Guntz_DeadInit(struct Entity *arg0)
   }
   Player_CancelCharge(arg0);
   temp_r2 = arg0->stats;
-  temp_r2->unk_2C = ((s32) temp_r2->unk_2C) | 0x8000;
+  temp_r2->statusFlagsOrGaugeTimer = ((s32) temp_r2->statusFlagsOrGaugeTimer) | 0x8000;
   arg0->substate += 1;
   Sound_StopPlayers(0x20);
 }
@@ -862,19 +862,19 @@ void Guntz_StateDead(struct Entity *arg0)
 void Guntz_EnterState6(struct Entity *a)
 {
   struct Stats *p = a->stats;
-  if (((u32) p->unk_2C) & 0x400000)
+  if (((u32) p->statusFlagsOrGaugeTimer) & 0x400000)
   {
-    *((u32 *) (&p->unk_2C)) &= ~0x800000;
+    *((u32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x800000;
   }
   else
   {
-    *((u32 *) (&p->unk_2C)) &= ~0x800000;
+    *((u32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x800000;
     if (!(((u32) a->flags) & 0x80000000))
     {
       a->state = 6;
       a->substate = 0;
-      *((u32 *) (&p->unk_2C)) |= 0x400000;
-      *((u32 *) (&p->unk_2C)) |= 0x10;
+      *((u32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x400000;
+      *((u32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x10;
       Sound_StopPlayers(32);
       Player_StopUnlessInertia(a);
     }
@@ -884,7 +884,7 @@ void Guntz_EnterState6(struct Entity *a)
 void Guntz_State6Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
   Player_SetAnimByMoveMode(arg0, 0x14, 8);
 }
 
@@ -894,16 +894,16 @@ void Guntz_State6Run(struct Entity *arg0)
   struct AttackRecord *temp_r4;
   struct Stats *temp_r6;
   v0 = &gGameState;
-  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (arg0->unk_2C * 8 + ((u8 *) v0)))->keysHeld);
+  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (arg0->playerIndexOrRewardSlot * 8 + ((u8 *) v0)))->keysHeld);
   temp_r6 = arg0->stats;
   if (0 == Guntz_CheckAttackInput(arg0))
   {
     return;
   }
-  temp_r4 = temp_r6->unk_04;
-  temp_r6->unk_04 = gGuntzState6Attack;
-  Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
-  temp_r6->unk_04 = temp_r4;
+  temp_r4 = temp_r6->attackData;
+  temp_r6->attackData = gGuntzState6Attack;
+  Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0);
+  temp_r6->attackData = temp_r4;
   return;
 }
 
@@ -954,7 +954,7 @@ void Guntz_EnterState8(struct Entity *arg0)
 void Guntz_State8Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
 }
 
 void Guntz_State8Update(void)
@@ -978,7 +978,7 @@ void Guntz_EnterState9(struct Entity *arg0)
 void Guntz_State9Init(struct Entity *arg0)
 {
   arg0->substate += 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0;
 }
 
 void Guntz_State9Run(struct Entity *arg0)
@@ -998,17 +998,17 @@ void Guntz_State9(struct Entity *arg0)
 void Guntz_ApplyStatusFlag100000(struct Entity *a)
 {
   struct Stats *p = a->stats;
-  if (((u32) p->unk_2C) & 0x100000)
+  if (((u32) p->statusFlagsOrGaugeTimer) & 0x100000)
   {
-    *((u32 *) (&p->unk_2C)) &= ~0x200000;
+    *((u32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x200000;
   }
   else
   {
-    *((u32 *) (&p->unk_2C)) &= ~0x200000;
+    *((u32 *) (&p->statusFlagsOrGaugeTimer)) &= ~0x200000;
     if (a->flags >= 0)
     {
-      *((u32 *) (&p->unk_2C)) |= 0x100000;
-      *((u32 *) (&p->unk_2C)) |= 0x10;
+      *((u32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x100000;
+      *((u32 *) (&p->statusFlagsOrGaugeTimer)) |= 0x10;
       Player_StopUnlessInertia(a);
     }
   }
@@ -1058,12 +1058,12 @@ void Guntz_Special1Init(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x1E;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x1E;
   temp_r2 = arg0->stats;
-  temp_r1 = temp_r2->unk_2C;
+  temp_r1 = temp_r2->statusFlagsOrGaugeTimer;
   if (!(0x1000 & temp_r1))
   {
-    temp_r2->unk_2C = temp_r1 | 0x01000000;
+    temp_r2->statusFlagsOrGaugeTimer = temp_r1 | 0x01000000;
   }
   arg0->substate += 1;
 }
@@ -1071,14 +1071,14 @@ void Guntz_Special1Init(struct Entity *arg0)
 void Guntz_Special1Jump(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) - 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r0;
+  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) - 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r0;
   if (temp_r0 == 0)
   {
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = temp_r0;
-    ENTITY_DATA(arg0, PlayerData)->unk_08 = temp_r0;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = temp_r0;
+    ENTITY_DATA(arg0, PlayerData)->counterOrHitFlag = temp_r0;
     arg0->substate += 1;
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 3;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 3;
     arg0->velY = 0x140;
     arg0->accelY = -8;
     TimeFreeze_BeginForSpecial();
@@ -1097,8 +1097,8 @@ void Guntz_Special1Hover(struct Entity *arg0)
     arg0->substate += 1;
     SpeechText_ShowForDuration(0x19, 0x96);
     Character_PlayVoice(gGameState.activeCharacter, 5);
-    ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x40;
-    ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
+    ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x40;
+    ENTITY_DATA(arg0, PlayerData)->targetIndexOrCounter = 0;
     ScreenShake_Spawn(0xF0);
   }
 }
@@ -1122,23 +1122,23 @@ void Guntz_Special1Ready(struct Entity *a)
 void Guntz_Special1Fire(struct Entity *a)
 {
   struct Stats *p = a->stats;
-  struct AttackRecord *o = p->unk_04;
+  struct AttackRecord *o = p->attackData;
   s32 z;
-  p->unk_04 = gGuntzSpecial1Attack;
+  p->attackData = gGuntzSpecial1Attack;
   z = 0;
-  if (((s32) ENTITY_DATA(a, PlayerData)->unk_00) % 12 == 0)
+  if (((s32) ENTITY_DATA(a, PlayerData)->timerShotOrDirection) % 12 == 0)
   {
-    GuntzShot_Spawn(a, &a->posX, a->direction, a->unk_2D);
+    GuntzShot_Spawn(a, &a->posX, a->direction, a->attackKindOrParam);
   }
-  p->unk_04 = o;
-  if (++ENTITY_DATA(a, PlayerData)->unk_08 >= 64)
+  p->attackData = o;
+  if (++ENTITY_DATA(a, PlayerData)->counterOrHitFlag >= 64)
   {
-    ENTITY_DATA(a, PlayerData)->unk_04 = z;
-    ENTITY_DATA(a, PlayerData)->unk_08 = z;
+    ENTITY_DATA(a, PlayerData)->targetIndexOrCounter = z;
+    ENTITY_DATA(a, PlayerData)->counterOrHitFlag = z;
   }
-  if (--(*((s32 *) (&ENTITY_DATA(a, PlayerData)->unk_00))) == 0)
+  if (--(*((s32 *) (&ENTITY_DATA(a, PlayerData)->timerShotOrDirection))) == 0)
   {
-    ENTITY_DATA(a, PlayerData)->unk_00 = 10;
+    ENTITY_DATA(a, PlayerData)->timerShotOrDirection = 10;
     a->substate++;
   }
 }
@@ -1205,7 +1205,7 @@ void Guntz_Special2Init(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x3C;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = 0x3C;
   arg0->substate += 1;
 }
 
@@ -1226,7 +1226,7 @@ void Guntz_Special2Ready(struct Entity *a)
 void Guntz_Special2Fire(struct Entity *a)
 {
   struct GameState *g = &gGameState;
-  s32 key = ((struct PlayerSlotView *) (((s8) a->unk_2C) * 8 + ((u8 *) g)))->keysHeld & 0x30F;
+  s32 key = ((struct PlayerSlotView *) (((s8) a->playerIndexOrRewardSlot) * 8 + ((u8 *) g)))->keysHeld & 0x30F;
   s32 t = Guntz_HandleMoveInput(a);
   struct Stats *s;
   struct AttackRecord *old;
@@ -1243,29 +1243,29 @@ void Guntz_Special2Fire(struct Entity *a)
   else
     Player_SwitchAnimByMoveMode(a, 12, 4);
   s = a->stats;
-  old = s->unk_04;
-  s->unk_04 = gGuntzSpecial2Attack;
-  Battle_AttackNext(a, a->unk_2D, 0x800000, &ENTITY_DATA(a, PlayerData)->unk_04);
-  Battle_AttackNext(a, a->unk_2D, 0x800000, &ENTITY_DATA(a, PlayerData)->unk_04);
-  Battle_AttackNext(a, a->unk_2D, 0x800000, &ENTITY_DATA(a, PlayerData)->unk_04);
-  s->unk_04 = gGuntzSpecial2Attack + 36;
-  if ((((s32) ENTITY_DATA(a, PlayerData)->unk_00) & 15) == 0)
-    GuntzShot_Spawn(a, &a->posX, a->direction, a->unk_2D);
-  s->unk_04 = old;
-  if (++(*((s32 *) (&ENTITY_DATA(a, PlayerData)->unk_00))) == 216)
+  old = s->attackData;
+  s->attackData = gGuntzSpecial2Attack;
+  Battle_AttackNext(a, a->attackKindOrParam, 0x800000, &ENTITY_DATA(a, PlayerData)->targetIndexOrCounter);
+  Battle_AttackNext(a, a->attackKindOrParam, 0x800000, &ENTITY_DATA(a, PlayerData)->targetIndexOrCounter);
+  Battle_AttackNext(a, a->attackKindOrParam, 0x800000, &ENTITY_DATA(a, PlayerData)->targetIndexOrCounter);
+  s->attackData = gGuntzSpecial2Attack + 36;
+  if ((((s32) ENTITY_DATA(a, PlayerData)->timerShotOrDirection) & 15) == 0)
+    GuntzShot_Spawn(a, &a->posX, a->direction, a->attackKindOrParam);
+  s->attackData = old;
+  if (++(*((s32 *) (&ENTITY_DATA(a, PlayerData)->timerShotOrDirection))) == 216)
   {
     t = 0;
     if (key & 2 && Player_SpendSpecialGauge(a, 200) >= 0)
     {
-      ENTITY_DATA(a, PlayerData)->unk_00 = t;
-      ENTITY_DATA(a, PlayerData)->unk_04 = t;
+      ENTITY_DATA(a, PlayerData)->timerShotOrDirection = t;
+      ENTITY_DATA(a, PlayerData)->targetIndexOrCounter = t;
     }
     else
       t = 1;
     if (t == 1)
     {
       Player_SetAnimByMoveMode(a, 19, 7);
-      ENTITY_DATA(a, PlayerData)->unk_00 = 0;
+      ENTITY_DATA(a, PlayerData)->timerShotOrDirection = 0;
       a->velX = 0;
       a->velY = 0;
       a->velZ = 0;
@@ -1280,8 +1280,8 @@ void Guntz_Special2Fire(struct Entity *a)
 void Guntz_Special2Recover(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) + 1;
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = temp_r0;
+  temp_r0 = ((s32) ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection) + 1;
+  ENTITY_DATA(arg0, PlayerData)->timerShotOrDirection = temp_r0;
   if (temp_r0 == 0x1E)
   {
     arg0->substate += 1;

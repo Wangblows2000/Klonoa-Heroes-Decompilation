@@ -65,8 +65,8 @@ void Game_InitNewGame(struct GameState *g)
   g->keyCountA = z;
   g->keyCountB = z;
   g->hudUpdateDisabled = z;
-  g->unk_F2 = z;
-  gInput.unk_00[0] = z;
+  g->charSwitchDisabled = z;
+  gInput.pauseFlags[0] = z;
   g->quickItem = z;
   g->timeFreezeFlags = z;
   g->enemiesStopped = z;
@@ -86,8 +86,8 @@ void Game_InitNewGame(struct GameState *g)
   g->unk_DA = z;
   g->nextEntrance = 1;
   g->doorTransitionActive = 0;
-  gInput.unk_00[1] = 0;
-  gInput.unk_00[0] = 0;
+  gInput.pauseFlags[1] = 0;
+  gInput.pauseFlags[0] = 0;
 }
 
 void Game_VBlankCallback(void)
@@ -473,7 +473,7 @@ void GameMode22_Init(void)
 {
   Game_ResetGraphics();
   Game_EnableInterrupts();
-  if (((s8) ((u8) gGameState.unk_107)) == 1)
+  if (((s8) ((u8) gGameState.eventContext)) == 1)
   {
     EventReplay_Init(0);
   }

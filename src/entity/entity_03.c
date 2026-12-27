@@ -9,7 +9,7 @@ void Entity03_OnHit(s32 arg0, struct Entity *e, s32 arg2, s32 arg3, s32 arg4)
     s->hp = p->lastHp;
     do
     {
-      p->unk_06 = 8;
+      p->hitResultCode = 8;
     }
     while (0);
     m4aSongNumStart(0xAB);
@@ -18,7 +18,7 @@ void Entity03_OnHit(s32 arg0, struct Entity *e, s32 arg2, s32 arg3, s32 arg4)
   {
     if (1)
     {
-      p->unk_06 = 16;
+      p->hitResultCode = 16;
     }
   }
   if (Entity_GetHomeRange(e) > 8)
@@ -27,7 +27,7 @@ void Entity03_OnHit(s32 arg0, struct Entity *e, s32 arg2, s32 arg3, s32 arg4)
   }
   else
   {
-    p->unk_06 = 0;
+    p->hitResultCode = 0;
   }
 }
 

@@ -156,7 +156,7 @@ void Entity5A_Update(struct Entity *self)
       return;
     }
   }
-  if (self->stats->unk_00 <= 0)
+  if (self->stats->hp <= 0)
   {
     StatsPool_Free(self->stats);
     Sprite_Free(self->sprite);

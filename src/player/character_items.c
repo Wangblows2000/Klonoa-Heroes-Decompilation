@@ -11,7 +11,7 @@ void GuntzShot11_HitUntilTimeout(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   M2C_FIELD(arg0, s32 *, 0x44) -= 1;
-  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->attackKindOrParam, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -26,7 +26,7 @@ void GuntzShot11_StartEndAnim(struct Entity *arg0)
   struct FileData *v0;
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (1 == arg0->unk_2D)
+  if (1 == arg0->attackKindOrParam)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -62,7 +62,7 @@ extern s32 (*const gGuntzShotSpawners_03DB10[])(void *arg0, s32 arg1, s32 arg2, 
 
 s32 GuntzShot_Spawn(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  u8 *p = arg0->stats->unk_04;
+  u8 *p = arg0->stats->attackData;
   return gGuntzShotSpawners_03DB10[*p](arg0, arg1, arg2, arg3);
 }
 
@@ -274,11 +274,11 @@ void Player_RefreshAccessoryState(struct Entity *arg0)
 {
   struct GameState *g = (u8 *) (&gGameState);
   s32 v;
-  g->unk_101 = 0;
+  g->disguisesRevealed = 0;
   v = Accessory_ApplyEffect(arg0, 1, 1, 0);
   if (v == 1)
   {
-    g->unk_101 = v;
+    g->disguisesRevealed = v;
   }
   if (((s32 (*)(u8 *)) Player_GetSpecialGauge)(arg0) >= 200)
   {
@@ -293,7 +293,7 @@ s32 Accessory_CheckFlag101(void)
   s32 v0;
   v0 = 1;
   v1 = &gGameState;
-  if (v1->unk_101 == v0)
+  if (v1->disguisesRevealed == v0)
   {
     return 0;
   }
@@ -339,7 +339,7 @@ s32 Accessory_ShareExp(s32 *arg0)
       continue;
     }
     p = (struct Entity *) (&((Pc_03DFE8 *) &gCharacterRecords)[i]);
-    if (ENTITY_DATA(p, AccessoryRecordData)->unk_06 < 0 && ENTITY_DATA(p, AccessoryRecordData)->unk_08[5] < 0)
+    if (ENTITY_DATA(p, AccessoryRecordData)->accessory0EffectType < 0 && ENTITY_DATA(p, AccessoryRecordData)->accessory1Params[5] < 0)
     {
       continue;
     }
@@ -583,7 +583,7 @@ extern u8 gGameState_03E374[] __asm__("gGameState");
 void Player_UseQuickItem(struct Entity *e)
 {
   struct Stats *st = e->stats;
-  struct Entity *q = st->unk_20;
+  struct Entity *q = st->placementOrCharacterRecord;
   u8 *p;
   switch (((struct GameState *) gGameState_03E374)->quickItem)
   {
@@ -591,12 +591,12 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 1:
-      if (st->unk_00 == st->maxHp)
+      if (st->hp == st->maxHp)
       return;
       Player_AddHpPercent(e, 30);
       PlayerEffect_Spawn(2);
       m4aSongNumStart(95);
-      if (!(((s32) e->stats->unk_2C) & 0x100))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0x100))
     {
       Portrait_ShowTimed(90, 1, 1);
       Character_PlayVoice(M2C_FIELD(q, u8 *, 0x11), 12);
@@ -605,12 +605,12 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 2:
-      if (st->unk_00 == st->maxHp)
+      if (st->hp == st->maxHp)
       return;
       Player_AddHpPercent(e, 60);
       PlayerEffect_Spawn(2);
       m4aSongNumStart(95);
-      if (!(((s32) e->stats->unk_2C) & 0x100))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0x100))
     {
       Portrait_ShowTimed(90, 1, 1);
       Character_PlayVoice(M2C_FIELD(q, u8 *, 0x11), 12);
@@ -619,12 +619,12 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 3:
-      if (st->unk_00 == st->maxHp)
+      if (st->hp == st->maxHp)
       return;
       Player_AddHpPercent(e, 100);
       PlayerEffect_Spawn(2);
       m4aSongNumStart(95);
-      if (!(((s32) e->stats->unk_2C) & 0x100))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0x100))
     {
       Portrait_ShowTimed(90, 1, 1);
       Character_PlayVoice(M2C_FIELD(q, u8 *, 0x11), 12);
@@ -637,7 +637,7 @@ void Player_UseQuickItem(struct Entity *e)
       return;
       Player_AddSpecialGauge(e, 250);
       PlayerEffect_Spawn(1);
-      if (!(((s32) e->stats->unk_2C) & 0x100))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0x100))
     {
       Portrait_ShowTimed(90, 8, 1);
       Character_PlayVoice(M2C_FIELD(q, u8 *, 0x11), 12);
@@ -648,12 +648,12 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 5:
-      if (!(((s32) e->stats->unk_2C) & 0xE0000000))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0xE0000000))
       return;
-      *((s32 *) (&e->stats->unk_2C)) &= 0x1FFFFFFF;
+      *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) &= 0x1FFFFFFF;
       PlayerEffect_Spawn(3);
       m4aSongNumStart(96);
-      if (!(((s32) e->stats->unk_2C) & 0x100))
+      if (!(((s32) e->stats->statusFlagsOrGaugeTimer) & 0x100))
     {
       Portrait_ShowTimed(90, 8, 1);
       Character_PlayVoice(M2C_FIELD(q, u8 *, 0x11), 12);
@@ -664,15 +664,15 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 6:
-      if (st->unk_00 <= 0)
-      st->unk_00 = 1;
+      if (st->hp <= 0)
+      st->hp = 1;
       Inventory_DiscardNewItems();
       ScreenTransition_Spawn(1);
       m4aSongNumStart(0x25D);
       break;
 
     case 7:
-      if (((s32) e->stats->unk_2C) & 0xFF0000)
+      if (((s32) e->stats->statusFlagsOrGaugeTimer) & 0xFF0000)
       return;
       if (((struct GameState *) gGameState_03E374)->timeFreezeFlags != 0)
       return;
@@ -694,9 +694,9 @@ struct G5_03E56C { u8 p[0xFE]; u16 mask; u8 q[0x40]; struct K5_03E56C k[4]; };
 
 void Player_HandleQuickItemInput(struct Entity *arg0)
 {
-  if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->unk_2C].b & (*((struct G5_03E56C *) (&gGameState))).mask)
+  if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->playerIndexOrRewardSlot].b & (*((struct G5_03E56C *) (&gGameState))).mask)
   {
-    if (((u32) arg0->stats->unk_2C) & 0x4000000)
+    if (((u32) arg0->stats->statusFlagsOrGaugeTimer) & 0x4000000)
     {
       m4aSongNumStart(124);
     }
@@ -707,7 +707,7 @@ void Player_HandleQuickItemInput(struct Entity *arg0)
   }
   else
   {
-    if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->unk_2C].b & 4)
+    if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->playerIndexOrRewardSlot].b & 4)
     {
       QuickItem_SelectNext();
     }
@@ -743,7 +743,7 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
   if (k == 0x80102 || k == 0xA0802)
   {
     ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, 20, 16);
-    *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
+    *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) |= 0x1C00;
     Sprite_InitGameplay(e->sprite, a);
     Sprite_SetShadow(e->sprite, 4);
     gGameState.blendEva = 8;
@@ -769,7 +769,7 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 
     case 0x1001:
       ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, 20, 16);
-      *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
+      *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) |= 0x1C00;
       Sprite_InitGameplay(e->sprite, a);
       Sprite_SetShadow(e->sprite, 4);
       gGameState.blendEva = 7;
@@ -779,7 +779,7 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 
     default:
       ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, b, c);
-      *((s32 *) (&e->stats->unk_2C)) &= ~0x1000;
+      *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) &= ~0x1000;
       Sprite_InitGameplay(e->sprite, e->type);
       Sprite_SetShadow(e->sprite, 3);
       TimeScale_SetNormal();
@@ -791,7 +791,7 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 
 void Player_SetAnimByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 {
-  if (((s32) arg0->stats->unk_2C) & 0x1000)
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000)
   {
     Sprite_SetAnim(arg0->sprite, (s8) ((u8) arg0->direction), arg2);
     return;
@@ -801,7 +801,7 @@ void Player_SetAnimByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 
 void Player_SetAnimAtDirFrameByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 {
-  if (0x1000 & ((s32) arg0->stats->unk_2C))
+  if (0x1000 & ((s32) arg0->stats->statusFlagsOrGaugeTimer))
   {
     Sprite_SetAnimAtFrame(arg0->sprite, arg0->direction, arg2, arg0->direction);
     return;
@@ -811,7 +811,7 @@ void Player_SetAnimAtDirFrameByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 
 void Player_SwitchAnimByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 {
-  if (((s32) arg0->stats->unk_2C) & 0x1000)
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000)
   {
     Sprite_SwitchAnim(arg0->sprite, (s8) ((u8) arg0->direction), arg2);
     return;
@@ -832,7 +832,7 @@ s32 Player_GetSlideDirAlongWall(struct Entity *e, u32 d)
   mx = e->posX >> 13;
   mz = e->posZ >> 13;
   n = d;
-  switch (e->unk_2E)
+  switch (e->tileKindOrInnDigit)
   {
     case 0:
 
@@ -1247,7 +1247,7 @@ void Player_SetVelocityFromDir(struct Entity *e, s32 d, void *t0, V3_03EB68 *u, 
 void Player_StopUnlessInertia(struct Entity *arg0)
 {
   s32 temp_r1;
-  temp_r1 = ((s32) arg0->stats->unk_2C) & 0x1000;
+  temp_r1 = ((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x1000;
   if (temp_r1 == 0)
   {
     arg0->velX = temp_r1;

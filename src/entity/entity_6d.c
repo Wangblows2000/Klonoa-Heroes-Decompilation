@@ -69,7 +69,7 @@ void Entity6D_State3(struct Entity *self)
   if (temp_r0 <= 0x20)
   {
     self->posY = 0;
-    temp_r0_2 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, self->attackKindOrParam, 1, 0);
     if (temp_r0_2 != 0)
     {
       Player_RequestKnockback(temp_r0_2, Vec3_GetDirection8(&self->posX, &temp_r0_2->posX, &sp0), 2, 1);

@@ -123,7 +123,7 @@ void Entity19_Update(struct Entity *e)
       {
         Entity_SetKnockbackScaled(e, d + 4 & 7, 3, 1);
         e->direction = d;
-        ENTITY_DATA(e, Entity19Data)->unk_0C = 0x10;
+        ENTITY_DATA(e, Entity19Data)->knockbackCode = 0x10;
         ENTITY_DATA(e, Entity19Data)->timer = 0x14;
       }
       ENTITY_DATA(e, Entity19Data)->flags |= 8;

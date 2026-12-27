@@ -3,8 +3,8 @@
 void Entity59_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   Entity_SetKnockback(arg1, arg2, 3, 1);
-  arg1->stats->unk_00 = 1;
-  *((s16 *) (&arg1->stats->unk_2C)) = 0;
+  arg1->stats->hp = 1;
+  *((s16 *) (&arg1->stats->statusFlagsOrGaugeTimer)) = 0;
 }
 
 struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32 arg2, s32 arg3)
@@ -67,8 +67,8 @@ struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32
   p->direction = 0;
   ENTITY_DATA(p, Entity59Data)->owner = self;
   ENTITY_DATA(p, Entity59Data)->otherEnd = arg1;
-  p->stats->unk_00 = 1;
-  *((s16 *) (&p->stats->unk_2C)) = 0;
+  p->stats->hp = 1;
+  *((s16 *) (&p->stats->statusFlagsOrGaugeTimer)) = 0;
   if (arg2 != 0)
   {
     Entity59_SpawnChain(self, p, arg2 - 1, arg3);

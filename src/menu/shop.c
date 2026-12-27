@@ -105,13 +105,13 @@ void Shop_DrawCharacterPanel(s32 arg0)
   struct ShopPanelArchive *temp_r4_2;
   temp_r4 = gUiPackCharacterPanelsOffset + (((u8 *) &gUiPackCharacterPanelsOffset) - 0x50);
   temp_r4_2 = temp_r4 + M2C_FIELD(arg0 * 4 + temp_r4, s32 *, 4);
-  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(((u8 *) temp_r4_2) + temp_r4_2->unk_04, 3, 1, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_04, 0x2400, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_08, 0x2480, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_0C, 0x2500, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_10, 0x2580, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_14, 0x25C0, 1);
-  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->unk_18, 0x2600, 1);
+  ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(((u8 *) temp_r4_2) + temp_r4_2->topLeftPieceOffset, 3, 1, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->topLeftPieceOffset, 0x2400, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->topMiddlePieceOffset, 0x2480, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->topRightPieceOffset, 0x2500, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->bottomLeftPieceOffset, 0x2580, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->bottomMiddlePieceOffset, 0x25C0, 1);
+  ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(((u8 *) temp_r4_2) + temp_r4_2->bottomRightPieceOffset, 0x2600, 1);
   ((void (*)(s32, s32, s32, s32, s32, s32)) Oam_AddPriority)(0x120, 3, 0x88, 0, 0x40000000, 0);
   ((void (*)(s32, s32, s32, s32, s32, s32)) Oam_AddPriority)(0x124, 3, 0x98, 0, 0x40000000, 0);
   ((void (*)(s32, s32, s32, s32, s32, s32)) Oam_AddPriority)(0x128, 3, 0xA8, 0, 0x40000000, 0);
@@ -240,10 +240,10 @@ void Shop_LoadStock(struct ShopId *arg0)
   gShop.stockCount = 0;
   for (i = 0; i < n; i++)
   {
-    id.a = ((struct ShopStockRecord *) q)->unk_00 + 'A';
-    id.b = ((struct ShopStockRecord *) q)->unk_01 + 'A';
-    id.c = ((struct ShopStockRecord *) q)->unk_02 + '0';
-    id.d = ((struct ShopStockRecord *) q)->unk_03 + '0';
+    id.a = ((struct ShopStockRecord *) q)->itemCharacter + 'A';
+    id.b = ((struct ShopStockRecord *) q)->itemCategory + 'A';
+    id.c = ((struct ShopStockRecord *) q)->itemDigit1 + '0';
+    id.d = ((struct ShopStockRecord *) q)->itemDigit2 + '0';
     id.e = *((u8 *) (&((struct ShopStockRecord *) q)->count)) + '0';
     switch ((u8) (*((u32 *) (&((struct InventoryInfo *) &id)->character)) >> 8))
     {
@@ -310,37 +310,37 @@ void Shop_Init(void)
   CpuSet(&t3, 0x6004000, 0x5000008);
   Shop_LoadStock(((struct Shop *) &gShop_060FE0)->shopId);
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  q = ((u8 *) a) + a->unk_10 + ((s32 *) (((u8 *) a) + a->unk_10))[(((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '1') * 4 + 2];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 2];
   Ct_LoadBgTiles(q, 0xAF40, 1);
   Ct_LoadOnePalette(q, 6, 0, 1);
   Ct_QueueTiles(q, 0x141C0);
-  q = ((u8 *) a) + a->unk_10 + ((s32 *) (((u8 *) a) + a->unk_10))[(((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '1') * 4 + 1];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 1];
   Ct_LoadOnePalette(q, 8, 0, 0);
   Ct_LoadBgTiles(q, 0x6940, 1);
   Ct_DrawMapToScreenblock(q, 0x14A, 8, 6, 0, 0);
-  q = ((u8 *) a) + a->unk_10 + ((s32 *) (((u8 *) a) + a->unk_10))[(((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '1') * 4 + 4];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 4];
   Ct_LoadBgTiles(q, 0xB740, 1);
-  q = ((u8 *) a) + a->unk_10 + ((s32 *) (((u8 *) a) + a->unk_10))[(((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '1') * 4 + 3];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 3];
   Ct_LoadBgTiles(q, 0xB900, 1);
-  q = ((u8 *) a) + a->unk_04;
+  q = ((u8 *) a) + a->equipmentPanelOffset;
   Ct_LoadBgTiles(q, 0xB400, 1);
-  q = ((u8 *) a) + a->unk_0C;
+  q = ((u8 *) a) + a->customizeHintOffset;
   Ct_LoadOnePalette(q, 1, 0, 0);
   Ct_LoadBgTiles(q, 0xB240, 1);
-  q = ((u8 *) a) + a->unk_04;
+  q = ((u8 *) a) + a->equipmentPanelOffset;
   Ct_LoadBgTiles(q, 0xB400, 1);
-  q = ((u8 *) a) + a->unk_08;
+  q = ((u8 *) a) + a->itemPanelOffset;
   Ct_LoadBgTiles(q, 0xB700, 1);
   switch (((struct Shop *) &gShop_060FE0)->shopKind)
   {
     case 0:
 
     case 1:
-      q = ((u8 *) a) + a->unk_14 + ((s32 *) (((u8 *) a) + a->unk_14))[((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '0'];
+      q = ((u8 *) a) + a->weaponShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->weaponShopPortraitsOffset))[((struct Shop *) &gShop_060FE0)->shopId->townDigit - '0'];
       break;
 
     default:
-      q = ((u8 *) a) + a->unk_18 + ((s32 *) (((u8 *) a) + a->unk_18))[((struct Shop *) &gShop_060FE0)->shopId->unk_01 - '0'];
+      q = ((u8 *) a) + a->armorShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->armorShopPortraitsOffset))[((struct Shop *) &gShop_060FE0)->shopId->townDigit - '0'];
       break;
 
   }
@@ -381,7 +381,7 @@ void Shop_Init(void)
   ((struct Shop *) &gShop_060FE0)->savedCharacterIndex = ((struct Menu *) &gMenu_060FE0)->characterIndex;
   ((struct Shop *) &gShop_060FE0)->drawFlags = 0;
   ((struct Menu *) &gMenu_060FE0)->menuState = 9;
-  if (((struct Shop *) &gShop_060FE0)->shopId->unk_01 < 0x36)
+  if (((struct Shop *) &gShop_060FE0)->shopId->townDigit < 0x36)
   {
     s = 19;
   }
@@ -438,7 +438,7 @@ void Shop_MainMenuUpdate(void)
   }
   if (r == 0)
   {
-    q = ((u8 *) a) + a->unk_20;
+    q = ((u8 *) a) + a->mainMenuTextOffset;
     k = Menu_DrawText(9, 14, q, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
     k++;
   }
@@ -447,19 +447,19 @@ void Shop_MainMenuUpdate(void)
     switch (r)
     {
       case 1:
-        q = ((u8 *) a) + a->unk_74;
+        q = ((u8 *) a) + a->shop511HighRankTextOffset;
         break;
 
       case 2:
-        q = ((u8 *) a) + a->unk_78;
+        q = ((u8 *) a) + a->shop511LowRankTextOffset;
         break;
 
       case 3:
-        q = ((u8 *) a) + a->unk_7C;
+        q = ((u8 *) a) + a->shop721HighRankTextOffset;
         break;
 
       case 4:
-        q = ((u8 *) a) + a->unk_80;
+        q = ((u8 *) a) + a->shop721LowRankTextOffset;
         break;
 
     }
@@ -467,7 +467,7 @@ void Shop_MainMenuUpdate(void)
     k = Menu_DrawText(9, 14, q, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
     k++;
     Menu_DrawText(9, 16, ((u16 *) q) + k, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
-    q = ((u8 *) a) + a->unk_20;
+    q = ((u8 *) a) + a->mainMenuTextOffset;
     k = Text_SkipLines(q, 1);
   }
   k += Text_SkipLines(((u16 *) q) + k, 1);
@@ -820,12 +820,12 @@ void Shop_BuyListUpdate(s32 mode)
         if (k > 9)
         {
           Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
-          *(&((struct MenuWork *) gSharedWork)->unk_44A) = 0x41D7;
+          *(&((struct MenuWork *) gSharedWork)->ownedCountTens) = 0x41D7;
         }
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7B00, DivRem(k, 10) + 162);
-        *(&((struct MenuWork *) gSharedWork)->unk_44C) = 0x41D8;
+        *(&((struct MenuWork *) gSharedWork)->ownedCountOnes) = 0x41D8;
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AC0, 89);
-        *(&((struct MenuWork *) gSharedWork)->unk_44E) = 0x41D6;
+        *(&((struct MenuWork *) gSharedWork)->ownedCountSuffix) = 0x41D6;
         break;
       }
 
@@ -950,12 +950,12 @@ void Shop_BuyConfirmUpdate(s32 mode)
       if (k > 9)
     {
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
-      *(&((struct MenuWork *) gSharedWork)->unk_44A) = 0x41D7;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountTens) = 0x41D7;
     }
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7B00, DivRem(k, 10) + 162);
-      *(&((struct MenuWork *) gSharedWork)->unk_44C) = 0x41D8;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountOnes) = 0x41D8;
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AC0, 89);
-      *(&((struct MenuWork *) gSharedWork)->unk_44E) = 0x41D6;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountSuffix) = 0x41D6;
       break;
 
   }
@@ -1171,7 +1171,7 @@ void Shop_InventoryFullUpdate(void)
       w = ((I_062A34 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + gShop.listItems[gMenu.cursor + gMenu.listScroll];
       c = w->itemId[0];
       Shop_DrawWeaponInfo(w);
-      q = a->unk_64 + ((s32) a);
+      q = a->weaponWordOffset + ((s32) a);
       break;
     }
 
@@ -1180,12 +1180,12 @@ void Shop_InventoryFullUpdate(void)
       struct EquipmentRecord *w = ((I_062A34 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + gShop.listItems[gMenu.cursor + gMenu.listScroll];
       c = w->itemId[0];
       Shop_DrawArmorInfo(w);
-      q = a->unk_68 + ((s32) a);
+      q = a->armorWordOffset + ((s32) a);
       break;
     }
 
     case 2:
-      q = a->unk_6C + ((s32) a);
+      q = a->accessoryWordOffset + ((s32) a);
       fl = 1;
       c = *((u8 *) (&gMenu.characterIndex));
       break;
@@ -1201,17 +1201,17 @@ void Shop_InventoryFullUpdate(void)
   switch (c)
   {
     case 'G':
-      e = ((u8 *) a) + a->unk_40;
+      e = ((u8 *) a) + a->guntzNameOffset;
       break;
 
     case 'P':
-      e = ((u8 *) a) + a->unk_44;
+      e = ((u8 *) a) + a->pangoNameOffset;
       break;
 
     case 'K':
 
     default:
-      e = ((u8 *) a) + a->unk_3C;
+      e = ((u8 *) a) + a->klonoaNameOffset;
       break;
 
   }
@@ -1219,15 +1219,15 @@ void Shop_InventoryFullUpdate(void)
   if (fl == 0)
   {
     len = Menu_DrawText(9, 14, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
-    e = ((u8 *) a) + a->unk_34;
+    e = ((u8 *) a) + a->cannotCarryMoreTextOffset;
     m = Menu_DrawText(len + 10, 14, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, len * 2 + 0x312, 20);
     m++;
   }
   else
   {
-    e = ((u8 *) a) + a->unk_38;
+    e = ((u8 *) a) + a->belongingsFullTextOffset;
     Menu_DrawText(9, 14, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
-    e = ((u8 *) a) + a->unk_34;
+    e = ((u8 *) a) + a->cannotCarryMoreTextOffset;
     m = Text_SkipLines(e, 1);
   }
   len = Menu_DrawText(9, 16, q, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
@@ -1249,11 +1249,11 @@ void Shop_Update(void)
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
   r = Money_Get();
   Menu_ClearTilemapBuffer((u8 *) ((struct MenuWork *) gSharedWork));
-  if ((gMenu.unk_0C == 0 || gMenu.unk_0C == 1) && !(gShop.drawFlags & 1))
+  if ((gMenu.weaponPositionOrShopCategory == 0 || gMenu.weaponPositionOrShopCategory == 1) && !(gShop.drawFlags & 1))
   {
-    q = a + ((struct ShopUpdateArchive *) a)->unk_10 + ((s32 *) (a + ((struct ShopUpdateArchive *) a)->unk_10))[(gShop.shopId->unk_01 - '1') * 4 + 4];
+    q = a + ((struct ShopUpdateArchive *) a)->townGraphicsOffset + ((s32 *) (a + ((struct ShopUpdateArchive *) a)->townGraphicsOffset))[(gShop.shopId->townDigit - '1') * 4 + 4];
     Ct_DrawMapToScreenblock(q, 0x3BA, 8, 6, 14, 0);
-    q = a + ((struct ShopUpdateArchive *) a)->unk_04;
+    q = a + ((struct ShopUpdateArchive *) a)->equipmentPanelOffset;
     Ct_LoadOnePalette(q, 7, 0, 0);
     Ct_DrawMapToScreenblock(q, 0x3A0, 7, 6, 15, 0);
   }
@@ -1261,12 +1261,12 @@ void Shop_Update(void)
   if (!(gShop.drawFlags & 1) && (v = gShop.drawFlags & 4) == 0)
   {
     gShop.drawFlags |= 4;
-    if (gMenu.unk_0C == 2 || gMenu.unk_0C == 3)
+    if (gMenu.weaponPositionOrShopCategory == 2 || gMenu.weaponPositionOrShopCategory == 3)
     {
-      q = a + ((struct ShopUpdateArchive *) a)->unk_08;
+      q = a + ((struct ShopUpdateArchive *) a)->itemPanelOffset;
       Ct_LoadOnePalette(q, 7, 0, 0);
       Ct_DrawMapToScreenblock(q, 0x3B8, 7, 6, 14, 3);
-      q = a + ((struct ShopUpdateArchive *) a)->unk_10 + ((s32 *) (a + ((struct ShopUpdateArchive *) a)->unk_10))[(gShop.shopId->unk_01 - '1') * 4 + 3];
+      q = a + ((struct ShopUpdateArchive *) a)->townGraphicsOffset + ((s32 *) (a + ((struct ShopUpdateArchive *) a)->townGraphicsOffset))[(gShop.shopId->townDigit - '1') * 4 + 3];
       Ct_DrawMapToScreenblock(q, 0x3C8, 10, 6, 14, 0);
     }
   }
@@ -1279,9 +1279,9 @@ void Shop_Update(void)
   {
     case 0:
       if (gShop.shopKind == 0)
-      gMenu.unk_0C = 0;
+      gMenu.weaponPositionOrShopCategory = 0;
     else
-      gMenu.unk_0C = 2;
+      gMenu.weaponPositionOrShopCategory = 2;
       Shop_MainMenuUpdate();
       break;
 
@@ -1314,19 +1314,19 @@ void Shop_Update(void)
       break;
 
     case 8:
-      Shop_SellListUpdate(gMenu.unk_0C);
+      Shop_SellListUpdate(gMenu.weaponPositionOrShopCategory);
       break;
 
     case 9:
-      Shop_SellConfirmUpdate(gMenu.unk_0C);
+      Shop_SellConfirmUpdate(gMenu.weaponPositionOrShopCategory);
       break;
 
     case 10:
-      Shop_SellThanksUpdate(gMenu.unk_0C);
+      Shop_SellThanksUpdate(gMenu.weaponPositionOrShopCategory);
       break;
 
     case 11:
-      Shop_CannotSellUpdate(gMenu.unk_0C);
+      Shop_CannotSellUpdate(gMenu.weaponPositionOrShopCategory);
       break;
 
   }
@@ -1339,7 +1339,7 @@ void Shop_Update(void)
     gMenu.menuFlags |= 0x80;
   }
   Menu_QueueTilemap((u8 *) ((struct MenuWork *) gSharedWork), 7);
-  if (gMenu.subState == 0 || gMenu.subState == 6 || gMenu.subState == 7 || gMenu.subState == 10 && (gMenu.unk_0C == 0 || gMenu.unk_0C == 1) || gMenu.subState == 8 && gShop.listCount <= 0 || (gMenu.subState == 8 || gMenu.subState == 9) && gMenu.unk_0C > 1 && gMenu.unk_0C == 0)
+  if (gMenu.subState == 0 || gMenu.subState == 6 || gMenu.subState == 7 || gMenu.subState == 10 && (gMenu.weaponPositionOrShopCategory == 0 || gMenu.weaponPositionOrShopCategory == 1) || gMenu.subState == 8 && gShop.listCount <= 0 || (gMenu.subState == 8 || gMenu.subState == 9) && gMenu.weaponPositionOrShopCategory > 1 && gMenu.weaponPositionOrShopCategory == 0)
   {
     gShop.drawFlags |= 2;
     TownBg_DrawTilemaps(gShop.shopId, 14, 0, 7, 6, 10, 1, 1, 0, 0x26A, gUnk_020320C0);
@@ -1356,13 +1356,13 @@ void Shop_Update(void)
 void Shop_LoadPortrait(s32 arg0, s32 arg1)
 {
   struct ShopPortraitArchive *p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77] + ((s32 *) (((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77]))[7] + *((s32 *) (arg0 * 4 + (((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77] + ((s32 *) (((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77]))[7]) + 4));
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 0, 0, 1);
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 1, 1, 1);
-  Ct_QueueTiles(((u8 *) p) + p->unk_04, arg1 + 0x10000);
-  Ct_QueueTiles(((u8 *) p) + p->unk_08, arg1 + 0x10400);
-  Ct_QueueTiles(((u8 *) p) + p->unk_0C, arg1 + 0x10600);
-  Ct_QueueTiles(((u8 *) p) + p->unk_10, arg1 + 0x10680);
-  Ct_QueueTiles(((u8 *) p) + p->unk_14, arg1 + 0x10700);
+  Ct_LoadOnePalette(((u8 *) p) + p->topLeftPieceOffset, 0, 0, 1);
+  Ct_LoadOnePalette(((u8 *) p) + p->topLeftPieceOffset, 1, 1, 1);
+  Ct_QueueTiles(((u8 *) p) + p->topLeftPieceOffset, arg1 + 0x10000);
+  Ct_QueueTiles(((u8 *) p) + p->bottomLeftPieceOffset, arg1 + 0x10400);
+  Ct_QueueTiles(((u8 *) p) + p->rightTopPieceOffset, arg1 + 0x10600);
+  Ct_QueueTiles(((u8 *) p) + p->rightMiddlePieceOffset, arg1 + 0x10680);
+  Ct_QueueTiles(((u8 *) p) + p->rightBottomPieceOffset, arg1 + 0x10700);
 }
 
 void Shop_DrawPortrait(u32 arg0)
@@ -1676,35 +1676,35 @@ void Shop_SellCharacterSelect(void)
   }
   if (gInput.repeatKeys & 0x40)
   {
-    if (gShop.sellCharacterCursors[gMenu.unk_0C] <= 0)
-      gShop.sellCharacterCursors[gMenu.unk_0C] = 0;
+    if (gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory] <= 0)
+      gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory] = 0;
     else
     {
-      gShop.sellCharacterCursors[gMenu.unk_0C]--;
+      gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory]--;
       m4aSongNumStart(0x78);
     }
   }
   else
     if (gInput.repeatKeys & 0x80)
   {
-    if (gShop.sellCharacterCursors[gMenu.unk_0C] >= n - 1)
-      gShop.sellCharacterCursors[gMenu.unk_0C] = n - 1;
+    if (gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory] >= n - 1)
+      gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory] = n - 1;
     else
     {
-      gShop.sellCharacterCursors[gMenu.unk_0C]++;
+      gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory]++;
       m4aSongNumStart(0x78);
     }
   }
   t = gMenu.frameCounter >> 2 & 7;
   if (t > 4)
     t = 8 - t;
-  Menu_DrawCursorRow(0x1FA, 2, gShop.sellCharacterCursors[gMenu.unk_0C], gMenu.frameCounter);
+  Menu_DrawCursorRow(0x1FA, 2, gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory], gMenu.frameCounter);
   if (gInput.pressedKeys & 1)
   {
-    gMenu.characterIndex = v[gShop.sellCharacterCursors[gMenu.unk_0C]];
+    gMenu.characterIndex = v[gShop.sellCharacterCursors[gMenu.weaponPositionOrShopCategory]];
     gMenu.cursor = 0;
     gMenu.listScroll = 0;
-    switch (gMenu.unk_0C)
+    switch (gMenu.weaponPositionOrShopCategory)
     {
       case 0:
         Shop_BuildSellWeaponList();
@@ -1745,7 +1745,7 @@ void Shop_SellCategorySelect(void)
   s32 s;
   s32 t;
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  a += ((struct FileData *) a)->unk_4C;
+  a += ((struct FileData *) a)->sellCategoryTextOffset;
   e = a;
   n = Menu_DrawText(9, 14, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
   n++;
@@ -1785,14 +1785,14 @@ void Shop_SellCategorySelect(void)
   if (gInput.pressedKeys & 1)
   {
     m4aSongNumStart(0x79);
-    gMenu.unk_0C = gShop.sellCategoryCursor;
+    gMenu.weaponPositionOrShopCategory = gShop.sellCategoryCursor;
     gMenu.cursor = 0;
     gMenu.listScroll = 0;
-    if (gMenu.unk_0C == 0 || gMenu.unk_0C == 1)
+    if (gMenu.weaponPositionOrShopCategory == 0 || gMenu.weaponPositionOrShopCategory == 1)
       gMenu.subState = 6;
     else
     {
-      switch (gMenu.unk_0C)
+      switch (gMenu.weaponPositionOrShopCategory)
       {
         case 0:
           Shop_BuildSellWeaponList();
@@ -2002,12 +2002,12 @@ void Shop_SellListUpdate(s32 arg)
         if (k > 9)
       {
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
-        *(&((struct MenuWork *) gSharedWork)->unk_44A) = 0x41D7;
+        *(&((struct MenuWork *) gSharedWork)->ownedCountTens) = 0x41D7;
       }
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7B00, DivRem(k, 10) + 162);
-        *(&((struct MenuWork *) gSharedWork)->unk_44C) = 0x41D8;
+        *(&((struct MenuWork *) gSharedWork)->ownedCountOnes) = 0x41D8;
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AC0, 89);
-        *(&((struct MenuWork *) gSharedWork)->unk_44E) = 0x41D6;
+        *(&((struct MenuWork *) gSharedWork)->ownedCountSuffix) = 0x41D6;
         break;
 
     }
@@ -2183,12 +2183,12 @@ void Shop_SellConfirmUpdate(s32 arg)
       if (k > 9)
     {
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
-      *(&((struct MenuWork *) gSharedWork)->unk_44A) = 0x41D7;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountTens) = 0x41D7;
     }
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7B00, DivRem(k, 10) + 162);
-      *(&((struct MenuWork *) gSharedWork)->unk_44C) = 0x41D8;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountOnes) = 0x41D8;
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AC0, 89);
-      *(&((struct MenuWork *) gSharedWork)->unk_44E) = 0x41D6;
+      *(&((struct MenuWork *) gSharedWork)->ownedCountSuffix) = 0x41D6;
       break;
 
   }
@@ -2298,7 +2298,7 @@ void Shop_SellThanksUpdate(s32 arg0)
   if (gShop.listCount > 0)
   {
     a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-    a += ((struct FileData *) a)->unk_58;
+    a += ((struct FileData *) a)->sellThanksTextOffset;
     p = a;
     n = Menu_DrawText(9, 14, p, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20) + 1;
     p += n;

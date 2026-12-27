@@ -58,7 +58,7 @@ void Entity56_Update(struct Entity *self)
   self->posX = self->posX + self->velX;
   self->posY = self->posY + self->velY;
   self->posZ = self->posZ + self->velZ;
-  if (((s32) self->stats->unk_00) <= 0)
+  if (((s32) self->stats->hp) <= 0)
   {
     Entity56_Destroy(self);
   }

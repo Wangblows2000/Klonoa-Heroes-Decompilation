@@ -30,10 +30,10 @@ void Entity3A_DrawStretched(struct Entity *arg0)
   u16 m[4];
   s32 s;
   Sprite_ReloadPalettes(arg0->sprite, arg0->type);
-  if (ENTITY_DATA(arg0, Entity3AData)->unk_00 != 0)
+  if (ENTITY_DATA(arg0, Entity3AData)->stretchTimerOrOrbitAngle != 0)
   {
     s16 *t = gSineTable;
-    s = t[(ENTITY_DATA(arg0, Entity3AData)->unk_00 << 8) / 80 & 0xFF] >> 4;
+    s = t[(ENTITY_DATA(arg0, Entity3AData)->stretchTimerOrOrbitAngle << 8) / 80 & 0xFF] >> 4;
     if (s != 0x100)
     {
       Affine_SetScale(s, 0x100, m);

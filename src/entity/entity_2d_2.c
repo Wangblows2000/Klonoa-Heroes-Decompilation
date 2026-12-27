@@ -44,7 +44,7 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
         b.y = data->targetY << 8;
         x = data->targetZ;
         b.z = gEntity2DShotOffsetsB_00E078[self->direction][i * 2 + 1] + x << 8;
-        Entity53_SpawnLobbed_00E078(&a, &b, 32, 60, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00, 0x200);
+        Entity53_SpawnLobbed_00E078(&a, &b, 32, 60, (s16) t->typeParam1, t->typeParam2, self->flags & 0xE00, 0x200);
       }
       else
       {
@@ -64,7 +64,7 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
         {
           dir = Direction_ToAngle(self->direction);
         }
-        Entity50_SpawnAtAngle_00E078(&a, dir, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00);
+        Entity50_SpawnAtAngle_00E078(&a, dir, (s16) t->typeParam1, t->typeParam2, self->flags & 0xE00);
       }
     }
 
@@ -77,7 +77,7 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
   if (data->timer <= 0)
   {
     Sprite_Resume(self->sprite);
-    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->idleAnim);
     data->timer = 60;
     self->state = 9;
     self->substate = 1;

@@ -85,7 +85,7 @@ struct Entity *Entity62_FindMarkerById(struct Entity *self, s32 arg1)
   struct Entity *r;
   while ((r = ((void *(*)(s32, s32, s32 *, s32, s32, s32 *)) Collision_NextByType)(self, &self->posX, &a, 3, 0x5B, &b)) != 0)
   {
-    if (*((s32 *) (&ENTITY_DATA(r, Entity62Data)->unk_00)) == arg1)
+    if (*((s32 *) (&ENTITY_DATA(r, Entity62Data)->timerOrSpeed)) == arg1)
     {
       return r;
     }
@@ -114,7 +114,7 @@ void Entity62_State1(struct Entity *e, struct Entity62Data *p)
     else
       p->direction = Entity_GetDirection4ToPlayer(e);
     Entity62_SetAnimation(e, 8);
-    p->unk_00 = 4;
+    p->timerOrSpeed = 4;
     e->state = 13;
     e->substate = 1;
     return;
@@ -143,7 +143,7 @@ void Entity62_State1(struct Entity *e, struct Entity62Data *p)
     {
       p->direction = Vec3_GetDirection4(&e->posX, &t->posX, &v);
       Entity62_SetAnimation(e, 8);
-      p->unk_00 = 4;
+      p->timerOrSpeed = 4;
       e->state = 13;
       e->substate = 4;
       return;
@@ -156,7 +156,7 @@ void Entity62_State1(struct Entity *e, struct Entity62Data *p)
     q = Random_Next() & 63;
     if (q <= 7)
     {
-      p->unk_00 = 60;
+      p->timerOrSpeed = 60;
       e->state = 14;
       e->substate = 1;
       return;
@@ -168,7 +168,7 @@ void Entity62_State1(struct Entity *e, struct Entity62Data *p)
   if (((u8) p->direction) != e->direction)
   {
     Entity62_SetAnimation(e, 8);
-    p->unk_00 = 4;
+    p->timerOrSpeed = 4;
     e->state = 13;
     e->substate = 2;
   }
@@ -289,7 +289,7 @@ void Entity62_State5(struct Entity *self, struct Entity62Data *data)
   else
   {
     self->state = 6;
-    data->unk_00 = 0x3C;
+    data->timerOrSpeed = 0x3C;
   }
   self->velZ = 0;
   self->velY = 0;
@@ -304,8 +304,8 @@ void Entity62_State6(struct Entity *self, struct Entity62Data *data)
   {
     Entity62_SetAnimationStopped(self, 1);
   }
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = data->timerOrSpeed - 1;
+  data->timerOrSpeed = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
     self->state = 1;
@@ -371,7 +371,7 @@ void Entity62_State9(struct Entity *self, struct Entity62Data *data)
     Entity62_SetAnimation(self, 5);
     Entity62_SetAnimationStopped(self, 0);
     self->state = 0xA;
-    data->unk_00 = 0;
+    data->timerOrSpeed = 0;
   }
   self->posY = self->posY + self->velY;
   temp_r1 = data->heldPlayer;
@@ -386,17 +386,17 @@ void Entity62_State10(struct Entity *self, struct Entity62Data *data)
   s32 temp_r2;
   s32 temp_r3;
   struct Entity *temp_r1;
-  if (((s32) ((s16) data->unk_00)) <= 0x2FF)
+  if (((s32) ((s16) data->timerOrSpeed)) <= 0x2FF)
   {
-    data->unk_00 += 0x10;
+    data->timerOrSpeed += 0x10;
   }
   self->velX = self->accelX - self->posX >> 5;
   self->velZ = self->accelZ - self->posZ >> 5;
-  if (VecXZ_ClampAndDecelerate(&self->velX, (s16) data->unk_00, 2) <= 7 && self->posY > 0x2700)
+  if (VecXZ_ClampAndDecelerate(&self->velX, (s16) data->timerOrSpeed, 2) <= 7 && self->posY > 0x2700)
   {
     self->posX = self->accelX;
     self->posZ = self->accelZ;
-    data->unk_00 = 0U;
+    data->timerOrSpeed = 0U;
     self->state = 0xB;
     Sound_StopSongIfCurrent(0x2AC);
   }
@@ -443,7 +443,7 @@ void Entity62_State11(struct Entity *self, struct Entity62Data *data)
     self->accelX = M2C_FIELD(temp_r1_2, s16 *, 4) << 8;
     self->accelY = M2C_FIELD(temp_r1_2, s8 *, 3) << 8;
     self->accelZ = M2C_FIELD(temp_r1_2, s16 *, 6) << 8;
-    data->unk_00 = 0;
+    data->timerOrSpeed = 0;
     self->direction = Vec3_GetDirection4(&self->posX, &self->accelX, &sp0);
     self->state = 0xC;
   }
@@ -451,17 +451,17 @@ void Entity62_State11(struct Entity *self, struct Entity62Data *data)
 
 void Entity62_State12(struct Entity *a, struct Entity62Data *b)
 {
-  if (((s16) b->unk_00) <= 0x2FF)
+  if (((s16) b->timerOrSpeed) <= 0x2FF)
   {
-    b->unk_00 += 8;
+    b->timerOrSpeed += 8;
   }
   a->velX = a->accelX - a->posX >> 5;
   a->velZ = a->accelZ - a->posZ >> 5;
-  if (VecXZ_ClampAndDecelerate(&a->velX, (s16) b->unk_00, 2) <= 7)
+  if (VecXZ_ClampAndDecelerate(&a->velX, (s16) b->timerOrSpeed, 2) <= 7)
   {
     a->posX = a->accelX;
     a->posZ = a->accelZ;
-    b->unk_00 = (a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0))))));
+    b->timerOrSpeed = (a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0))))));
     Entity62_SetAnimation(a, 8);
     b->flags &= 0xFDFF;
     a->state = 3;
@@ -481,11 +481,11 @@ void Entity62_State13(struct Entity *self, struct Entity62Data *data)
   }
   else
   {
-    temp_r0 = data->unk_00 - 1;
-    data->unk_00 = temp_r0;
+    temp_r0 = data->timerOrSpeed - 1;
+    data->timerOrSpeed = temp_r0;
     if (temp_r0 << 0x10 <= 0)
     {
-      data->unk_00 = 4U;
+      data->timerOrSpeed = 4U;
       self->direction = Direction_StepToward((u8) data->direction, self->direction);
     }
   }
@@ -494,8 +494,8 @@ void Entity62_State13(struct Entity *self, struct Entity62Data *data)
 void Entity62_State14(struct Entity *self, struct Entity62Data *data)
 {
   u32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = data->timerOrSpeed - 1;
+  data->timerOrSpeed = temp_r0;
   if (0 >= ((s32) (temp_r0 << 0x10)))
   {
     self->state = self->substate;

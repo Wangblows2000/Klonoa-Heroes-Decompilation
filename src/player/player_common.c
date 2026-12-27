@@ -3,7 +3,7 @@
 s32 Player_SpendSpecialGauge(struct Entity *arg0, s32 arg1)
 {
   struct Entity *temp_r2;
-  temp_r2 = arg0->stats->unk_20;
+  temp_r2 = arg0->stats->placementOrCharacterRecord;
   if (((s32) (*((s16 *) (&temp_r2->posX)))) < arg1)
   {
     return -1;
@@ -15,7 +15,7 @@ s32 Player_SpendSpecialGauge(struct Entity *arg0, s32 arg1)
 s16 Player_SetSpecialGauge(struct Entity *arg0, s16 arg1)
 {
   struct Entity *v0;
-  v0 = &arg0->stats->unk_20->posX;
+  v0 = &arg0->stats->placementOrCharacterRecord->posX;
   *((s16 *) (&v0->active)) = arg1;
   return *((s16 *) (&v0->active));
 }
@@ -23,7 +23,7 @@ s16 Player_SetSpecialGauge(struct Entity *arg0, s16 arg1)
 s16 Player_AccessFloorDamageTimer(struct Entity *arg0, s32 arg1)
 {
   struct Entity *temp_r2;
-  temp_r2 = arg0->stats->unk_20;
+  temp_r2 = arg0->stats->placementOrCharacterRecord;
   if (arg1 >= 0)
   {
     ENTITY_DATA(temp_r2, PlayerData)->floorDamageTimer = arg1;
@@ -55,9 +55,9 @@ void Player_ClearExternalVelocity(struct Entity *arg0)
 {
   struct Stats *temp_r1;
   temp_r1 = arg0->stats;
-  temp_r1->unk_30 = 0;
-  temp_r1->unk_34 = 0;
-  temp_r1->unk_38 = 0;
+  temp_r1->vulnerableKindOrPushVelX = 0;
+  temp_r1->storedPosXOrPushVelY = 0;
+  temp_r1->storedPosYOrPushVelZ = 0;
 }
 
 void Player_ProcessStateRequests(struct Entity *arg0)
@@ -69,12 +69,12 @@ void Player_ProcessStateRequests(struct Entity *arg0)
   struct Stats *temp_r0;
   struct Stats *temp_r2;
   struct Stats *temp_r2_2;
-  if (((s32) arg0->stats->unk_2C) & 1)
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 1)
   {
     Player_CallStateRequestHandler(arg0, 0);
   }
   temp_r2 = arg0->stats;
-  temp_r1 = temp_r2->unk_2C;
+  temp_r1 = temp_r2->statusFlagsOrGaugeTimer;
   if (0x800000 & temp_r1)
   {
     if (temp_r1 & 0x100)
@@ -92,16 +92,16 @@ void Player_ProcessStateRequests(struct Entity *arg0)
   {
     if (0x400000 & temp_r1)
     {
-      temp_r2->unk_2C = temp_r1 & -0x1c08001;
+      temp_r2->statusFlagsOrGaugeTimer = temp_r1 & -0x1c08001;
       Player_CallStateRequestHandler(arg0, 0);
       arg0->accelY = -0x10;
     }
   }
   temp_r2_2 = arg0->stats;
-  temp_r1_2 = temp_r2_2->unk_2C;
+  temp_r1_2 = temp_r2_2->statusFlagsOrGaugeTimer;
   if (0x10000 & temp_r1_2)
   {
-    temp_r2_2->unk_2C = temp_r1_2 & -0xc2011;
+    temp_r2_2->statusFlagsOrGaugeTimer = temp_r1_2 & -0xc2011;
     Player_CallStateRequestHandler(arg0, 6);
   }
   else
@@ -110,7 +110,7 @@ void Player_ProcessStateRequests(struct Entity *arg0)
     {
       Player_CallStateRequestHandler(arg0, 3);
       temp_r0 = arg0->stats;
-      temp_r0->unk_2C = ((s32) temp_r0->unk_2C) | 0x2000;
+      temp_r0->statusFlagsOrGaugeTimer = ((s32) temp_r0->statusFlagsOrGaugeTimer) | 0x2000;
     }
     else
     {
@@ -133,7 +133,7 @@ void Player_ProcessStateRequests(struct Entity *arg0)
         {
           if (!(0xB0000 & temp_r1_2))
           {
-            temp_r2_2->unk_2C = temp_r1_2 & -0x40001;
+            temp_r2_2->statusFlagsOrGaugeTimer = temp_r1_2 & -0x40001;
             Player_CallStateRequestHandler(arg0, 0);
             Player_ClearExternalVelocity(arg0);
           }
@@ -141,7 +141,7 @@ void Player_ProcessStateRequests(struct Entity *arg0)
       }
     }
   }
-  temp_r1_3 = arg0->stats->unk_2C;
+  temp_r1_3 = arg0->stats->statusFlagsOrGaugeTimer;
   if (0x200000 & temp_r1_3)
   {
     if (temp_r1_3 & 0x100)
@@ -159,13 +159,13 @@ void Player_ProcessStateRequests(struct Entity *arg0)
   {
     if (0x100000 & temp_r1_3)
     {
-      arg0->stats->unk_2C = temp_r1_3 & -0x100001;
+      arg0->stats->statusFlagsOrGaugeTimer = temp_r1_3 & -0x100001;
       Player_CallStateRequestHandler(arg0, 0);
       Player_ClearExternalVelocity(arg0);
     }
   }
   v0 = arg0->stats;
-  if (((s32) v0->unk_2C) & 0x20)
+  if (((s32) v0->statusFlagsOrGaugeTimer) & 0x20)
   {
     Player_CallStateRequestHandler(arg0, 6);
   }
@@ -181,7 +181,7 @@ void Player_SetLevel(struct Entity *arg0, s32 arg1)
   struct Stats *temp_r1;
   struct Entity *temp_r4;
   temp_r1 = arg0->stats;
-  temp_r4 = temp_r1->unk_20;
+  temp_r4 = temp_r1->placementOrCharacterRecord;
   *((s16 *) (&temp_r4->velZ)) = Character_GetExpForLevel(*((s16 *) (&temp_r4->velY)), M2C_FIELD(temp_r1, s8 *, 0x27));
   *((s16 *) (&temp_r4->state)) = Character_GetMaxHP();
   if (arg1 != 0xFF)
@@ -225,7 +225,7 @@ void Attack_PlayFlaggedHitVoice(struct Entity *arg0)
 void Player_CheckLevelUp(struct Entity *e)
 {
   struct Stats *st = e->stats;
-  struct Entity *t = st->unk_20;
+  struct Entity *t = st->placementOrCharacterRecord;
   s32 i;
   s32 f;
   if (*((s16 *) (&t->velZ)) < 0 || M2C_FIELD(t, s16 *, 0x16) < *((s16 *) (&t->velZ)))
@@ -257,10 +257,10 @@ void Player_CheckLevelUp(struct Entity *e)
   {
     st->maxHp = Character_GetMaxHP();
     M2C_FIELD(t, s16 *, 6) = Character_CalcMaxSpecialGauge(M2C_FIELD(st, s8 *, 0x27), *((s16 *) (&t->velY)));
-    st->unk_00 = st->maxHp;
+    st->hp = st->maxHp;
     PlayerEffect_Spawn(5);
     Portrait_ShowTimed(120, 5, 1);
-    *((s32 *) (&e->stats->unk_2C)) &= 0x1FFFFFFF;
+    *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) &= 0x1FFFFFFF;
     m4aSongNumStart(0x25F);
     Character_PlayVoice(M2C_FIELD(t, u8 *, 0x11), 13);
     SpeechText_Show(M2C_FIELD(t, u8 *, 0x11) * 16 + 13);
@@ -366,7 +366,7 @@ s32 Character_GetGrowthStat(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     arg0 = 60;
   }
-  q = p->dataOffset + ((u8 *) p) + p->characterStride * arg1 + p->unk_0E * p->unk_0C;
+  q = p->dataOffset + ((u8 *) p) + p->characterStride * arg1 + p->expEntrySize * p->expEntryCount;
   return q[p->statCount * p->rowsPerLevel * arg0 + p->statCount * arg3 + arg2];
 }
 
@@ -378,7 +378,7 @@ void Hud_UpdateStatus(struct Entity *e)
   s32 n;
   if (gGameState.hudUpdateDisabled != 0)
     return;
-  if (gGameState.hudPlayerIndex != e->unk_2C)
+  if (gGameState.hudPlayerIndex != e->playerIndexOrRewardSlot)
     return;
   st = e->stats;
   q = st->characterRecord;
@@ -714,11 +714,11 @@ void Player_ApplyMovement(struct Entity *arg0)
   struct Stats *temp_r6;
   temp_r6 = arg0->stats;
   MapCollision_TestEntityGetTile(arg0, &arg0->posX, arg0->direction, &sp0);
-  if (((s32) arg0->stats->unk_2C) & 0x3C0000)
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x3C0000)
   {
-    arg0->posX = arg0->posX + (arg0->velX + ((s32) temp_r6->unk_30));
-    arg0->posY = arg0->posY + (arg0->velY + temp_r6->unk_34);
-    arg0->posZ = arg0->posZ + (arg0->velZ + temp_r6->unk_38);
+    arg0->posX = arg0->posX + (arg0->velX + ((s32) temp_r6->vulnerableKindOrPushVelX));
+    arg0->posY = arg0->posY + (arg0->velY + temp_r6->storedPosXOrPushVelY);
+    arg0->posZ = arg0->posZ + (arg0->velZ + temp_r6->storedPosYOrPushVelZ);
   }
   else
   {
@@ -774,8 +774,8 @@ s32 Player_TryDie(struct Entity *arg0, s32 arg1)
   struct Stats *temp_r0;
   struct Entity *temp_r6;
   temp_r0 = arg0->stats;
-  temp_r6 = temp_r0->unk_20;
-  if (((s32) temp_r0->unk_00) > 0)
+  temp_r6 = temp_r0->placementOrCharacterRecord;
+  if (((s32) temp_r0->hp) > 0)
   {
     return 0;
   }
@@ -793,16 +793,16 @@ void Player_UpdateDeath(struct Entity *e, s32 n)
   struct Entity *q;
   Sl_0404B8 *s;
   s32 i;
-  if (ENTITY_DATA(e, PlayerData)->unk_00 == 0)
+  if (ENTITY_DATA(e, PlayerData)->timerShotOrDirection == 0)
   {
-    if (!(((s32) st->unk_2C) & 0x4000000))
-      st->unk_00 = ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Accessory_ApplyEffect)(e, 1, 2, 0);
-    if (st->unk_00 == 0)
+    if (!(((s32) st->statusFlagsOrGaugeTimer) & 0x4000000))
+      st->hp = ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Accessory_ApplyEffect)(e, 1, 2, 0);
+    if (st->hp == 0)
     {
       Game_HandleDefeat();
       return;
     }
-    q = e->stats->unk_20;
+    q = e->stats->placementOrCharacterRecord;
     s = ((Eq_0404B8 *) q)->s;
     for (i = 0; i < 2; i++)
     {
@@ -814,7 +814,7 @@ void Player_UpdateDeath(struct Entity *e, s32 n)
       }
     }
 
-    *((s32 *) (&e->stats->unk_2C)) &= ~0x8000;
+    *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) &= ~0x8000;
     e->state = n;
     e->substate = 0;
     Player_StopUnlessInertia(e);
@@ -824,11 +824,11 @@ void Player_UpdateDeath(struct Entity *e, s32 n)
   }
   else
   {
-    (*((s32 *) (&ENTITY_DATA(e, PlayerData)->unk_00)))--;
+    (*((s32 *) (&ENTITY_DATA(e, PlayerData)->timerShotOrDirection)))--;
     e->direction = gGameState.frameCounter >> 2 & 7;
-    if (st->unk_00 > 0)
+    if (st->hp > 0)
     {
-      *((s32 *) (&e->stats->unk_2C)) &= ~0x8000;
+      *((s32 *) (&e->stats->statusFlagsOrGaugeTimer)) &= ~0x8000;
       e->state = n;
       e->substate = 0;
       Player_StopUnlessInertia(e);
@@ -857,12 +857,12 @@ void Game_HandleDefeat(void)
 
 s16 Player_GetAttackType(struct Entity *arg0)
 {
-  return ENTITY_DATA(arg0->stats->unk_20, PlayerData)->attackType;
+  return ENTITY_DATA(arg0->stats->placementOrCharacterRecord, PlayerData)->attackType;
 }
 
 s32 Player_SelectAttackTable(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct Entity *t = arg0->stats->unk_20;
+  struct Entity *t = arg0->stats->placementOrCharacterRecord;
   u32 k = gGameState.world << 16 | gGameState.stage << 8 | gGameState.area;
   t->posZ = arg2;
   switch (k)
@@ -880,7 +880,7 @@ s32 Player_SelectAttackTable(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
     case 0xD0101 ... 0xD0105:
       t->posY = arg3;
       Progress_ClearFlag80();
-      *((s32 *) (&arg0->stats->unk_2C)) |= 0xC000000;
+      *((s32 *) (&arg0->stats->statusFlagsOrGaugeTimer)) |= 0xC000000;
       return 1;
 
     default:
@@ -918,7 +918,7 @@ void Player_LoadCharacterStats(struct Entity *arg0, s32 arg1)
 
 void Player_BindCharacterRecord(struct Entity *arg0, s32 arg1, s32 arg2)
 {
-  arg0->stats->unk_20 = (arg1 * 3 + arg2) * 0x6C + gCharacterRecords;
+  arg0->stats->placementOrCharacterRecord = (arg1 * 3 + arg2) * 0x6C + gCharacterRecords;
   M2C_FIELD(gCharacterRecords + (arg1 * 3 + arg2) * 0x6C, s8 *, 0x10) = arg1;
   M2C_FIELD((arg1 * 3 + arg2) * 0x6C + gCharacterRecords, s8 *, 0x11) = arg2;
   M2C_FIELD((arg1 * 3 + arg2) * 0x6C + gCharacterRecords, void **, 0x64) = arg0->stats;
@@ -932,7 +932,7 @@ void Player_LoadFromCharacterRecord(struct Entity *arg0, s32 arg1, s32 arg2)
   struct Entity *temp_r6;
   struct Stats *temp_r7;
   temp_r7 = arg0->stats;
-  temp_r6 = temp_r7->unk_20;
+  temp_r6 = temp_r7->placementOrCharacterRecord;
   temp_r5 = Party_GetActiveMember();
   Party_SetActiveMember(arg2);
   *((u16 *) (&temp_r6->state)) = Character_GetMaxHP();
@@ -941,20 +941,20 @@ void Player_LoadFromCharacterRecord(struct Entity *arg0, s32 arg1, s32 arg2)
   {
     *((s16 *) (&temp_r6->active)) = *((u16 *) (&temp_r6->state));
   }
-  temp_r7->unk_00 = *((s16 *) (&temp_r6->active));
+  temp_r7->hp = *((s16 *) (&temp_r6->active));
   temp_r7->maxHp = *((u16 *) (&temp_r6->state));
-  temp_r7->unk_14 = M2C_FIELD(temp_r6, u16 *, 0x1A);
+  temp_r7->attackPower = M2C_FIELD(temp_r6, u16 *, 0x1A);
   temp_r7->specialPower = *((u16 *) (&temp_r6->accelX));
-  temp_r7->unk_18 = M2C_FIELD(temp_r6, u16 *, 0x1E);
-  *((u16 *) (&temp_r7->unk_1A)) = *((u16 *) (&temp_r6->accelY));
-  temp_r7->unk_04 = temp_r6->posY;
-  temp_r7->unk_08 = temp_r6->posZ;
+  temp_r7->defense = M2C_FIELD(temp_r6, u16 *, 0x1E);
+  *((u16 *) (&temp_r7->agility)) = *((u16 *) (&temp_r6->accelY));
+  temp_r7->attackData = temp_r6->posY;
+  temp_r7->trackPosOrAttackArg = temp_r6->posZ;
   M2C_FIELD(temp_r7, u8 *, 0x25) = *((u8 *) (&temp_r6->velX));
-  temp_r7->unk_2C = ((s32) temp_r7->unk_2C) | ((s32) temp_r6->callback) & 0xE0000000;
-  temp_r6->unk_2A = ((u16) temp_r7->unk_00) + 1;
-  *((s16 *) (&temp_r6->unk_2C)) = ((u16) temp_r7->maxHp) + 1;
+  temp_r7->statusFlagsOrGaugeTimer = ((s32) temp_r7->statusFlagsOrGaugeTimer) | ((s32) temp_r6->callback) & 0xE0000000;
+  temp_r6->hitHeight = ((u16) temp_r7->hp) + 1;
+  *((s16 *) (&temp_r6->playerIndexOrRewardSlot)) = ((u16) temp_r7->maxHp) + 1;
   M2C_FIELD(temp_r6, s16 *, 0x32) = M2C_FIELD(temp_r6, u16 *, 0x16) + 1;
-  *((s16 *) (&temp_r6->unk_2E)) = *((u16 *) (&temp_r6->posX)) + 1;
+  *((s16 *) (&temp_r6->tileKindOrInnDigit)) = *((u16 *) (&temp_r6->posX)) + 1;
   *((s16 *) (&temp_r6->flags)) = M2C_FIELD(temp_r6, u16 *, 6) + 1;
   *((s16 *) (&temp_r6->sprite)) = gGameState.money + 1;
 }
@@ -971,13 +971,13 @@ void Player_SwapToCharacterRecord(struct Entity *arg0, s32 arg1, s32 arg2)
   gGameState.activeCharacter = M2C_FIELD(temp_r1, s8 *, 0x27);
   Party_SetActiveMember(gGameState.activeCharacter);
   temp_r1_2 = arg0->stats;
-  temp_r5->unk_2A = ((u16) temp_r1_2->unk_00) - 1;
-  *((s16 *) (&temp_r5->unk_2C)) = ((u16) temp_r1_2->maxHp) - 1;
+  temp_r5->hitHeight = ((u16) temp_r1_2->hp) - 1;
+  *((s16 *) (&temp_r5->playerIndexOrRewardSlot)) = ((u16) temp_r1_2->maxHp) - 1;
   if (((s32) (*((s16 *) (&temp_r5->velZ)))) >= 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0x32) = M2C_FIELD(temp_r5, u16 *, 0x16) - 1;
   }
-  *((s16 *) (&temp_r5->unk_2E)) = *((u16 *) (&temp_r5->posX)) - 1;
+  *((s16 *) (&temp_r5->tileKindOrInnDigit)) = *((u16 *) (&temp_r5->posX)) - 1;
   *((s16 *) (&temp_r5->flags)) = M2C_FIELD(temp_r5, u16 *, 6) - 1;
   *((s16 *) (&temp_r5->sprite)) = gGameState.money - 1;
 }
@@ -988,10 +988,10 @@ void Player_StoreToCharacterRecord(struct Entity *arg0)
   struct Stats *temp_r2;
   struct Entity *temp_r3;
   temp_r2 = arg0->stats;
-  temp_r3 = temp_r2->unk_20;
-  if (((s16) ((u16) temp_r2->unk_00)) != 0)
+  temp_r3 = temp_r2->placementOrCharacterRecord;
+  if (((s16) ((u16) temp_r2->hp)) != 0)
   {
-    *((u16 *) (&temp_r3->active)) = (u16) temp_r2->unk_00;
+    *((u16 *) (&temp_r3->active)) = (u16) temp_r2->hp;
   }
   temp_r4 = temp_r2->maxHp;
   *((u16 *) (&temp_r3->state)) = temp_r4;
@@ -999,10 +999,10 @@ void Player_StoreToCharacterRecord(struct Entity *arg0)
   {
     *((u16 *) (&temp_r3->active)) = temp_r4;
   }
-  temp_r3->posY = temp_r2->unk_04;
-  temp_r3->posZ = temp_r2->unk_08;
+  temp_r3->posY = temp_r2->attackData;
+  temp_r3->posZ = temp_r2->trackPosOrAttackArg;
   *((u8 *) (&temp_r3->velX)) = M2C_FIELD(temp_r2, u8 *, 0x25);
-  temp_r3->callback = ((s32) temp_r2->unk_2C) & 0xE0000000;
+  temp_r3->callback = ((s32) temp_r2->statusFlagsOrGaugeTimer) & 0xE0000000;
 }
 
 struct K5_040910 { u16 a; volatile u16 b; u16 c, d; };
@@ -1013,11 +1013,11 @@ void Player_TryStartCharge(struct Entity *arg0)
   if (Progress_IsFlag80Set())
   {
     struct Stats *s = arg0->stats;
-    struct Entity *t = s->unk_20;
-    s32 k = (*((struct G5_040910 *) (&gGameState))).k[arg0->unk_2C].b;
+    struct Entity *t = s->placementOrCharacterRecord;
+    s32 k = (*((struct G5_040910 *) (&gGameState))).k[arg0->playerIndexOrRewardSlot].b;
     if (k & 1 && Party_HasSkill(M2C_FIELD(s, s8 *, 0x27), 1) == 1 || k & 2 && Party_HasSkill(M2C_FIELD(s, s8 *, 0x27), 2) == 1)
     {
-      if (!(((s32) arg0->stats->unk_2C) & 0x2000000) && ((s32 (*)(u8 *)) Player_GetSpecialGauge)(arg0) >= 200)
+      if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x2000000) && ((s32 (*)(u8 *)) Player_GetSpecialGauge)(arg0) >= 200)
       {
         if (k & 1)
         {
@@ -1035,7 +1035,7 @@ void Player_TryStartCharge(struct Entity *arg0)
 
 void Player_EndInvincibility(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0->stats->unk_20, PlayerData)->invincibilityTimer = 0;
+  ENTITY_DATA(arg0->stats->placementOrCharacterRecord, PlayerData)->invincibilityTimer = 0;
   arg0->flags &= 0xFFFBFFFF;
 }
 
@@ -1043,9 +1043,9 @@ void Player_EndSpecialWithInvincibility(struct Entity *arg0)
 {
   struct Stats *temp_r3;
   temp_r3 = arg0->stats;
-  temp_r3->unk_2C = ((s32) temp_r3->unk_2C) & 0xFEFFFEFF;
+  temp_r3->statusFlagsOrGaugeTimer = ((s32) temp_r3->statusFlagsOrGaugeTimer) & 0xFEFFFEFF;
   arg0->flags &= 0x3FFFFFFE;
-  ENTITY_DATA(temp_r3->unk_20, PlayerData)->invincibilityTimer = 0x1E;
+  ENTITY_DATA(temp_r3->placementOrCharacterRecord, PlayerData)->invincibilityTimer = 0x1E;
   arg0->flags |= 0x40000;
 }
 
@@ -1053,7 +1053,7 @@ void Player_ClearSpecialFlags(struct Entity *arg0)
 {
   struct Stats *temp_r3;
   temp_r3 = arg0->stats;
-  temp_r3->unk_2C = ((s32) temp_r3->unk_2C) & 0xFEFFFEFF;
+  temp_r3->statusFlagsOrGaugeTimer = ((s32) temp_r3->statusFlagsOrGaugeTimer) & 0xFEFFFEFF;
   arg0->flags &= 0x3FFFFFFE;
 }
 
@@ -1061,7 +1061,7 @@ void Player_BeginSpecial(struct Entity *arg0)
 {
   struct Stats *temp_r3;
   temp_r3 = arg0->stats;
-  temp_r3->unk_2C = ((s32) temp_r3->unk_2C) | 0x100;
+  temp_r3->statusFlagsOrGaugeTimer = ((s32) temp_r3->statusFlagsOrGaugeTimer) | 0x100;
   arg0->flags |= 0x80000001;
 }
 
@@ -1156,11 +1156,11 @@ void Player_UpdateCharge(struct Entity *e, s32 a, s32 b)
 void Player_Draw(struct Entity *arg0)
 {
   s32 temp_r1;
-  if (((s32) arg0->stats->unk_2C) & 0x10000000 && gGameState.attachedEntity != 0 && gGameState.attachedEntity->active == 3)
+  if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x10000000 && gGameState.attachedEntity != 0 && gGameState.attachedEntity->active == 3)
   {
     Sprite_DrawBlend(gGameState.attachedEntity->sprite, &gGameState.attachedEntity->posX, (s8) ((u8) gGameState.attachedEntity->direction));
   }
-  temp_r1 = arg0->stats->unk_2C;
+  temp_r1 = arg0->stats->statusFlagsOrGaugeTimer;
   if (!(8 & temp_r1))
   {
     if (temp_r1 & 0x01000000)
@@ -1178,13 +1178,13 @@ void Player_Draw(struct Entity *arg0)
 void Player_UpdateAilments(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
-  if (((s32) s->unk_2C) & 0xE0000000 && s->unk_00 != 0 && !(((s32) s->unk_2C) & 0x100))
+  if (((s32) s->statusFlagsOrGaugeTimer) & 0xE0000000 && s->hp != 0 && !(((s32) s->statusFlagsOrGaugeTimer) & 0x100))
   {
-    if (((s32) s->unk_2C) & 0x80000000 && gGameState.frameCounter % 60 == 0)
+    if (((s32) s->statusFlagsOrGaugeTimer) & 0x80000000 && gGameState.frameCounter % 60 == 0)
     {
       Player_AddHpPercent(arg0, -1);
-      *((s32 *) (&arg0->stats->unk_2C)) |= 0x4000;
-      if (s->unk_00 >= ((s16) (s->maxHp / 10)))
+      *((s32 *) (&arg0->stats->statusFlagsOrGaugeTimer)) |= 0x4000;
+      if (s->hp >= ((s16) (s->maxHp / 10)))
       {
         m4aSongNumStart(112);
       }
@@ -1193,7 +1193,7 @@ void Player_UpdateAilments(struct Entity *arg0)
     {
       if (*((u8 *) (&gGameState.frameCounter)) == 0)
       {
-        if (((s32) arg0->stats->unk_2C) & 0x80000000)
+        if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x80000000)
         {
           Portrait_ShowTimed(0, 12, 12);
         }
@@ -1202,7 +1202,7 @@ void Player_UpdateAilments(struct Entity *arg0)
       {
         if (*((u8 *) (&gGameState.frameCounter)) == 0x40)
         {
-          if (((s32) arg0->stats->unk_2C) & 0x20000000)
+          if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x20000000)
           {
             Portrait_ShowTimed(0, 13, 13);
           }
@@ -1211,7 +1211,7 @@ void Player_UpdateAilments(struct Entity *arg0)
         {
           if (*((u8 *) (&gGameState.frameCounter)) == 0x80)
           {
-            if (((s32) arg0->stats->unk_2C) & 0x40000000)
+            if (((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x40000000)
             {
               Portrait_ShowTimed(0, 11, 11);
             }
@@ -1232,7 +1232,7 @@ void Player_UpdateStatus(struct Entity *arg0)
   struct Entity *temp_r4;
   struct Stats *temp_r6;
   temp_r6 = arg0->stats;
-  temp_r4 = temp_r6->unk_20;
+  temp_r4 = temp_r6->placementOrCharacterRecord;
   if (ENTITY_DATA(temp_r4, PlayerData)->invincibilityTimer != 0)
   {
     ENTITY_DATA(temp_r4, PlayerData)->invincibilityTimer -= 1;
@@ -1244,14 +1244,14 @@ void Player_UpdateStatus(struct Entity *arg0)
   ((void (*)(void *)) Player_HandleQuickItemInput)(arg0);
   ((void (*)(void *)) Player_UpdateAilments)(arg0);
   temp_r2 = arg0->stats;
-  temp_r1 = temp_r2->unk_2C;
+  temp_r1 = temp_r2->statusFlagsOrGaugeTimer;
   if (0x4000 & temp_r1)
   {
-    temp_r2->unk_2C = temp_r1 & -0x4001;
+    temp_r2->statusFlagsOrGaugeTimer = temp_r1 & -0x4001;
   }
   else
   {
-    temp_r1_2 = temp_r6->unk_00;
+    temp_r1_2 = temp_r6->hp;
     if (((s32) temp_r1_2) < ((s32) (*((s16 *) (&temp_r4->active)))) && temp_r1_2 != 0)
     {
       if (0x20000000 & (temp_r1_3 = arg0->flags))
@@ -1269,9 +1269,9 @@ void Player_UpdateStatus(struct Entity *arg0)
       }
     }
   }
-  if (((s32) temp_r6->unk_00) < ((s32) ((s16) (temp_r6->maxHp / 10))))
+  if (((s32) temp_r6->hp) < ((s32) ((s16) (temp_r6->maxHp / 10))))
   {
-    if (temp_r6->unk_00 != 0)
+    if (temp_r6->hp != 0)
     {
       var_r0 = ((s32) gGameState.frameCounter) * 2 & 0x3F;
       if (var_r0 > 0x1FU)
@@ -1279,7 +1279,7 @@ void Player_UpdateStatus(struct Entity *arg0)
         var_r0 = 0x3F - var_r0;
       }
       Palette_SetColor(0xFB, (u16) (var_r0 << 5 | 0x1F));
-      if (((s8) ((u8) gGameState.timedPortraitActive)) == 0 && !(((s32) arg0->stats->unk_2C) & -0x1fffff00))
+      if (((s8) ((u8) gGameState.timedPortraitActive)) == 0 && !(((s32) arg0->stats->statusFlagsOrGaugeTimer) & -0x1fffff00))
       {
         ((void *(*)(s32, s32, s32)) Portrait_ShowTimed)(0, 4, -1);
       }
@@ -1298,7 +1298,7 @@ void Player_UpdateStatus(struct Entity *arg0)
 
 void Player_Update(struct Entity *arg0)
 {
-  if (!(((s32) arg0->stats->unk_2C) & 0x2000))
+  if (!(((s32) arg0->stats->statusFlagsOrGaugeTimer) & 0x2000))
   {
     gPlayerUpdates[arg0->type](arg0);
     if (arg0->flags & 0x08000000)

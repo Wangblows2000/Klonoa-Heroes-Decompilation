@@ -796,39 +796,39 @@ void Menu_LoadCharacterGraphics(void)
   p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD6C);
   p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
   p = ((u8 *) p) + ((s32 *) p)[k + 1];
-  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->unk_04, 0, 1, 1);
-  Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x10000);
-  Ct_QueueTiles(((u8 *) p) + p->unk_08, 0x11000);
-  Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x11800);
-  Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12000);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->topLeftPieceOffset, 0, 1, 1);
+  Ct_QueueTiles(((u8 *) p) + p->topLeftPieceOffset, 0x10000);
+  Ct_QueueTiles(((u8 *) p) + p->topSecondPieceOffset, 0x11000);
+  Ct_QueueTiles(((u8 *) p) + p->bottomLeftOrTopRightPieceOffset, 0x11800);
+  Ct_QueueTiles(((u8 *) p) + p->bottomRowPieceOffset, 0x12000);
   p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD70);
   p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
-  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->unk_04, 8, 1, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_04, 0x2400, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_08, 0x2480, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_0C, 0x2500, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_10, 0x2580, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_14, 0x25C0, 1);
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_18, 0x2600, 1);
+  ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->topLeftPieceOffset, 8, 1, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->topLeftPieceOffset, 0x2400, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->topSecondPieceOffset, 0x2480, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->bottomLeftOrTopRightPieceOffset, 0x2500, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->bottomRowPieceOffset, 0x2580, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->bottomMiddleOrRightPieceOffset, 0x25C0, 1);
+  Ct_LoadObjTiles(((u8 *) p) + p->bottomRightPieceOffset, 0x2600, 1);
   if (((u32) gMenu.menuState) == 2 || ((u32) gMenu.menuState) == 3)
   {
     p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD84);
     p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
     p = ((u8 *) p) + ((s32 *) p)[k + 1];
-    Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 14, 0, 1);
-    Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12640);
-    Ct_QueueTiles(((u8 *) p) + p->unk_08, 0x12A40);
-    Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x12C40);
-    Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12D40);
-    Ct_QueueTiles(((u8 *) p) + p->unk_14, 0x12E40);
+    Ct_LoadOnePalette(((u8 *) p) + p->topLeftPieceOffset, 14, 0, 1);
+    Ct_QueueTiles(((u8 *) p) + p->topLeftPieceOffset, 0x12640);
+    Ct_QueueTiles(((u8 *) p) + p->topSecondPieceOffset, 0x12A40);
+    Ct_QueueTiles(((u8 *) p) + p->bottomLeftOrTopRightPieceOffset, 0x12C40);
+    Ct_QueueTiles(((u8 *) p) + p->bottomRowPieceOffset, 0x12D40);
+    Ct_QueueTiles(((u8 *) p) + p->bottomMiddleOrRightPieceOffset, 0x12E40);
     p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD88);
     p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
-    Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 15, 0, 1);
-    Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12F40);
-    Ct_QueueTiles(((u8 *) p) + p->unk_08, 0x13340);
-    Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x13540);
-    Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x13640);
-    Ct_QueueTiles(((u8 *) p) + p->unk_14, 0x13740);
+    Ct_LoadOnePalette(((u8 *) p) + p->topLeftPieceOffset, 15, 0, 1);
+    Ct_QueueTiles(((u8 *) p) + p->topLeftPieceOffset, 0x12F40);
+    Ct_QueueTiles(((u8 *) p) + p->topSecondPieceOffset, 0x13340);
+    Ct_QueueTiles(((u8 *) p) + p->bottomLeftOrTopRightPieceOffset, 0x13540);
+    Ct_QueueTiles(((u8 *) p) + p->bottomRowPieceOffset, 0x13640);
+    Ct_QueueTiles(((u8 *) p) + p->bottomMiddleOrRightPieceOffset, 0x13740);
   }
   Menu_LoadStatusIcons();
 }
@@ -954,7 +954,7 @@ void Inventory_InitNewGame(void)
     r->newArmorBits = 0;
   }
 
-  gMenu.unk_42E = 10;
+  gMenu.maxWeapons = 10;
   gMenu.maxArmor = 10;
   gMenu.unk_432 = 20;
   gMenu.unk_434 = 20;
@@ -964,7 +964,7 @@ void Inventory_InitNewGame(void)
 void Menu_InitNewGame(void)
 {
   Inventory_InitNewGame();
-  gMenu.unk_42A = 0;
+  gMenu.levelUpFlags = 0;
   gMenu.shownMoney = 0;
   gMenu.shownExp = 0;
   gMenu.shownRowCount = 0;
