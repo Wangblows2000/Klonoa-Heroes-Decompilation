@@ -40,6 +40,22 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 with 
 4. Run `make report` for matching statistics (also written to `docs/progress.md` and the table above).
 5. The first `make` extracts graphics, animations, maps, text, tables and sound to `assets/` (about half a minute) and builds the ROM from these files. Edit them and run `make mod` for a changed ROM. Editing and formats: [docs/formats.md](docs/formats.md).
 
+## English version
+
+The build can apply the English fan translation by the KMC (Klonoa Mega Chat) Translation team. The patch is their work and is not
+stored here. Get the release (tested: 1.1.9; see [GameBrew](https://www.gamebrew.org/wiki/Klonoa_Heroes_-_Densetsu_no_Star_Medal_GBA)) and save
+the `.zip` in this folder as `english.zip`, or the unpacked patch under the name from the table.
+
+| Command | Patch, if not `english.zip` | Result |
+|---|---|---|
+| `make ENGLISH=1` | `english.bps` | `klonoaheroes_en.gba`, normal saves |
+| `make ENGLISH=sram` | `english_sram.bps` | `klonoaheroes_en_sram.gba`, SRAM saves for flash carts |
+
+- `ENGLISH_PATCH=<file>` uses another file. Any BPS patch for the original ROM works.
+- `klonoaheroes.gba` is still built and checked first. `tools/patch.py` checks the patch's own checksums, and for release 1.1.9 also the MD5 from its readme.
+- `make mod ENGLISH=1` combines the translation with your own changes, if they fit in their original place. The translation uses the free space at the
+  end of the ROM, so changes that move files there stop with an error. Changes to a file that the translation replaces have no effect in the English ROM.
+
 ## Layout
 
 | Path | Contents |
@@ -49,6 +65,7 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 with 
 | `data/` | Sound data and asset packs |
 | `include/` | Types, prototypes and variables |
 | `tools/assets/` | Asset extraction, asset build and round-trip check |
+| `tools/patch.py` | Applies a BPS patch such as the English translation |
 | `tools/save.py` | Shows, checks and edits save files ([docs/save.md](docs/save.md)) |
 | `docs/` | Progress, matching notes, symbol evidence, asset and save formats, struct fields, verification |
 

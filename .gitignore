@@ -6,3 +6,5 @@ __pycache__/
 /assets/
 *.sav
 *.bak
+*.bps
+/english.zip
