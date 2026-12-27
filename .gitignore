@@ -4,3 +4,5 @@ build/
 tools/agbcc/
 __pycache__/
 /assets/
+*.sav
+*.bak

@@ -1009,7 +1009,7 @@ void PressStartLetter_StateWait(u8 *arg0)
   {
     ((struct { u8 pad[0x14]; s32 f; } *) (arg0))->f = (s32) (0 - (0x60 + (0x3F & Random_Next())));
     ((struct { u8 pad[0x20]; s32 f; } *) (arg0))->f = 0x10;
-    ((struct { u8 pad[0x3C]; __typeof__(*(void (**)(void *))0) f; } *) (arg0))->f = PressStartLetter_Draw;
+    ((struct { u8 pad[0x3C]; void (*f)(void *); } *) (arg0))->f = PressStartLetter_Draw;
     ((struct { u8 pad[2]; u8 f; } *) (arg0))->f = (u8) (((struct { u8 pad[2]; u8 f; } *) (arg0))->f + 1);
   }
 }

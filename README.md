@@ -7,7 +7,7 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-26 23:52:23Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-27 00:13:47Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
@@ -44,11 +44,12 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 
 | Path | Contents |
 |---|---|
-| `src/` | C source by subsystem: `entity`, `object`, `effect`, `player`, `menu`, `story`, `cutscene`, `worldmap`, `engine`, `game`, `lib`. Link order is in `ld_script.ld` |
+| `src/` | C source by subsystem: `entity`, `object`, `effect`, `player`, `menu`, `story`, `cutscene`, `worldmap`, `engine`, `game`, `lib`; `data` holds state tables, parameters and strings. Link order is in `ld_script.ld` |
 | `asm/` | Cartridge header, startup code, BIOS call wrappers and the hand-written sound mixer, which were assembly in the original too |
-| `data/` | Read-only and initialised data with symbols |
+| `data/` | Sound data and asset packs |
 | `include/` | Types, prototypes and variables |
 | `tools/assets/` | Asset extraction and round-trip check |
-| `docs/` | Progress, matching notes, symbol evidence, asset formats, verification |
+| `tools/save.py` | Shows, checks and edits save files ([docs/save.md](docs/save.md)) |
+| `docs/` | Progress, matching notes, symbol evidence, asset and save formats, verification |
 
 Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet. `docs/symbols.md` gives the evidence for each recovered name. File boundaries are inferred, so some files hold more than their name says.

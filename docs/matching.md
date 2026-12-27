@@ -31,6 +31,6 @@ Others may exist: many matches came from automated search and agents, and were c
 ## Limits
 
 - `M2C_FIELD(ptr, type *, offset)` marks a field access whose structure is not worked out yet. Local typedefs with a hex suffix describe the same objects separately in different functions and should be merged into `include/structs.h`.
-- Read-only data and assets are included from `baserom.gba` as binary ranges with symbols. `tools/assets/` parses and rebuilds the containers, but the build does not use the extracted files.
-- The save file layout is not documented.
+- Sound data and asset packs are included from `baserom.gba` as binary ranges with symbols. `tools/assets/` parses and rebuilds the containers, but the build does not use the extracted files.
+- `src/data/*.c` does not include `variables.h`: the matching code needs most tables declared as byte arrays there.
 - File names and boundaries are inferred.
