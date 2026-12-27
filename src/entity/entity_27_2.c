@@ -69,7 +69,7 @@ void Entity27_State1(struct Entity *self, struct Entity27Data *data)
     if (data->unk_02 & 2)
     {
       data->unk_04 = Entity_GetDirectionToHome4(self);
-      M2C_FIELD(data, s16 *, 2) |= 0x10;
+      data->unk_02 |= 0x10;
       self->substate = 3;
     }
     else
@@ -153,7 +153,7 @@ void Entity27_State3(struct Entity *self, struct Entity27Data *data)
 
 void Entity27_State4(struct Entity *self, struct Entity27Data *data)
 {
-  M2C_FIELD(data, s16 *, 0) -= 1;
+  data->unk_00 -= 1;
   if (((s16) data->unk_00) <= 0)
   {
     self->state = 1;
@@ -394,8 +394,8 @@ void Entity27_State18(struct Entity *self)
 
 void Entity27_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   s32 f;
   s32 k;
@@ -440,19 +440,19 @@ void Entity27_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  tmp = Direction_FromVelocity(v);
-  Vec3_FromDirection(tmp, z, 16, 1);
-  M2C_FIELD((struct Entity *) z, s32 *, 0) += self->posX + M2C_FIELD((struct Entity *) v, s32 *, 0);
-  ((struct Entity *) z)->posY += self->posZ + ((struct Entity *) v)->posY;
-  k = CollisionMap_GetWallShapeAt(M2C_FIELD((struct Entity *) z, s32 *, 0), ((struct Entity *) z)->posY);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  tmp = Direction_FromVelocity(&v);
+  Vec3_FromDirection(tmp, &z, 16, 1);
+  z.x += self->posX + v.x;
+  ((struct Entity *) &z)->posY += self->posZ + ((struct Entity *) &v)->posY;
+  k = CollisionMap_GetWallShapeAt(z.x, ((struct Entity *) &z)->posY);
   if (k == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) &v)->posX;
+    self->posZ += ((struct Entity *) &v)->posY;
     q->unk_02 &= 0xFFFE;
   }
   else
@@ -460,10 +460,10 @@ void Entity27_Update(struct Entity *self)
     q->unk_02 |= 1;
     if (q->unk_02 & 0x400)
     {
-      M2C_FIELD((struct Entity *) z, s32 *, 0) >>= 8;
-      ((struct Entity *) z)->posX >>= 8;
-      ((struct Entity *) z)->posY >>= 8;
-      q->unk_04 = (u8) WallSlide_GetDirection((s32) z, q->unk_04, k);
+      z.x >>= 8;
+      ((struct Entity *) &z)->posX >>= 8;
+      ((struct Entity *) &z)->posY >>= 8;
+      q->unk_04 = (u8) WallSlide_GetDirection((s32) &z, q->unk_04, k);
       m4aSongNumStart(200);
     }
   }
@@ -503,7 +503,7 @@ void Entity27_Update(struct Entity *self)
       q->unk_02 |= 0x8000;
       self->state = 18;
     }
-    q->unk_08 = M2C_FIELD(t, u16 *, 0);
+    q->unk_08 = t->unk_00;
     if (self->flags & 0x80000)
     {
       q->unk_02 |= 0x8000;

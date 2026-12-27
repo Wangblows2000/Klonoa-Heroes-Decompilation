@@ -1,8 +1,8 @@
 #include "global.h"
 
-struct Entity *Entity82_Spawn(struct Entity *arg0, s32 arg1)
+struct Entity *Entity82_Spawn(struct Vec3 *arg0, s32 arg1)
 {
-  struct Entity *v0;
+  struct Vec3 *v0;
   struct Entity *temp_r0;
   v0 = arg0;
   temp_r0 = Entity81_SpawnType(0x82, v0, arg1);
@@ -10,7 +10,7 @@ struct Entity *Entity82_Spawn(struct Entity *arg0, s32 arg1)
   {
     return 0;
   }
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 2);
   Entity_SetHitboxSize(temp_r0, 8, 8);
   temp_r0->flags = temp_r0->flags & -0x800001 | 0x400000;
   return temp_r0;
@@ -23,9 +23,9 @@ void Entity83_OnHit(s32 arg0, struct Entity *e, s32 dir)
   V3_01CD78 v;
   s32 d;
   struct Entity *o = ENTITY_DATA(e, Entity83Data)->unk_04;
-  if (M2C_FIELD(o, u16 *, 0) == 0x7603)
+  if (*((u16 *) (&o->active)) == 0x7603)
   {
-    d = Vec3_GetDirection8(&e->posX, &o->posX, (struct Entity *) (&v));
+    d = Vec3_GetDirection8(&e->posX, &o->posX, &v);
     if (dir == d || dir == (d + 1 & 7) || dir == (d - 1 & 7))
     {
       d = Position_GetAngle(&e->posX, &o->posX);
@@ -53,10 +53,10 @@ struct Entity *Entity83_Spawn(struct Vec3 *arg0, struct Entity *arg1)
   }
   temp_r0->callback = Entity_DrawSprite2;
   temp_r0->onHit = Entity83_OnHit;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x81);
+  Sprite_InitEnemy(temp_r0->sprite, 0x81);
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetOffscreenShadow(temp_r0->sprite);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 4);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 4);
   Entity_SetHitboxSize(temp_r0, 0x10, 0x10);
   temp_r0->posX = arg0->x;
   temp_r0->posY = arg0->y;
@@ -152,14 +152,14 @@ s32 Entity83_TryHitOwner(struct Entity *arg0, struct Entity *arg1)
   if (temp_r2 * temp_r2 + temp_r0 * temp_r0 <= 0x3FF)
   {
     temp_r1 = arg0->stats;
-    temp_r5 = M2C_FIELD(temp_r1, s16 *, 0x1A);
-    M2C_FIELD(temp_r1, s16 *, 0x1A) = M2C_FIELD(arg1->stats, s16 *, 0x1A);
-    temp_r0_2 = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 3, 0)->type;
+    temp_r5 = *((s16 *) (&temp_r1->unk_1A));
+    *((s16 *) (&temp_r1->unk_1A)) = *((s16 *) (&arg1->stats->unk_1A));
+    temp_r0_2 = Battle_AttackNearest(arg0, arg0->unk_2D, 3, 0)->type;
     if (temp_r0_2 == 0x76 || temp_r0_2 == 0x89)
     {
       return 1;
     }
-    M2C_FIELD(arg0->stats, s16 *, 0x1A) = temp_r5;
+    *((s16 *) (&arg0->stats->unk_1A)) = temp_r5;
     goto block_5;
   }
   block_5:
@@ -179,7 +179,7 @@ void Entity83_Update(struct Entity *e)
   s32 n;
   struct Entity *t;
   struct Entity *o = ENTITY_DATA(e, Entity83Data)->unk_04;
-  if (M2C_FIELD(o, u16 *, 0) != 0x7603)
+  if (*((u16 *) (&o->active)) != 0x7603)
   {
     Entity83_State5(e);
     return;
@@ -199,17 +199,17 @@ void Entity83_Update(struct Entity *e)
   gEntity83StateTable[e->state](e);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&w))->posY = e->velZ + e->accelZ;
-  d = Direction_FromVelocity((struct Entity *) (&w));
-  Vec3_FromDirection(d, (struct Entity *) (&v), 16, 1);
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) += e->posX + M2C_FIELD((struct Entity *) (&w), s32 *, 0);
-  ((struct Entity *) (&v))->posY += e->posZ + ((struct Entity *) (&w))->posY;
-  r = CollisionMap_GetWallShapeAt(M2C_FIELD((struct Entity *) (&v), s32 *, 0), ((struct Entity *) (&v))->posY);
+  w.x = e->velX + e->accelX;
+  ((struct Entity *) &w)->posY = e->velZ + e->accelZ;
+  d = Direction_FromVelocity((struct Entity *) &w);
+  Vec3_FromDirection(d, (struct Entity *) &v, 16, 1);
+  v.x += e->posX + w.x;
+  ((struct Entity *) &v)->posY += e->posZ + ((struct Entity *) &w)->posY;
+  r = CollisionMap_GetWallShapeAt(v.x, ((struct Entity *) &v)->posY);
   if (r == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&w), s32 *, 0);
-    e->posZ += ((struct Entity *) (&w))->posY;
+    e->posX += w.x;
+    e->posZ += ((struct Entity *) &w)->posY;
     ENTITY_DATA(e, Entity83Data)->unk_08 &= ~1;
   }
   else
@@ -217,13 +217,13 @@ void Entity83_Update(struct Entity *e)
     ENTITY_DATA(e, Entity83Data)->unk_08 |= 1;
     if (ENTITY_DATA(e, Entity83Data)->unk_08 & 0x10000)
     {
-      M2C_FIELD((struct Entity *) (&v), s32 *, 0) >>= 8;
-      ((struct Entity *) (&v))->posY >>= 8;
-      d = ((u8 (*)(s32, s32, u32)) WallSlide_GetDirection)((struct Entity *) (&v), d, r);
+      v.x >>= 8;
+      ((struct Entity *) &v)->posY >>= 8;
+      d = ((u8 (*)(s32, s32, u32)) WallSlide_GetDirection)((struct Entity *) &v, d, r);
       n = Sqrt(e->velX * e->velX + e->velZ * e->velZ);
-      Vec3_FromDirection(d, (struct Entity *) (&u), n, 0x100);
-      e->velX = M2C_FIELD((struct Entity *) (&u), s32 *, 0);
-      e->velZ = ((struct Entity *) (&u))->posY;
+      Vec3_FromDirection(d, (struct Entity *) &u, n, 0x100);
+      e->velX = u.x;
+      e->velZ = ((struct Entity *) &u)->posY;
       Entity_PlaySoundIfOnScreen(e, 0x100);
     }
   }

@@ -1,20 +1,20 @@
 #include "global.h"
 
-void Entity3C_UpdateRecoilVelocity(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3)
+void Entity3C_UpdateRecoilVelocity(struct Vec3 *arg0, struct Entity *arg1, s32 arg2, s32 arg3)
 {
-  s32 v[3];
-  struct Entity *a = arg0;
-  struct Entity *b = arg1;
-  M2C_FIELD(a, s32 *, 0) += M2C_FIELD(b, s32 *, 0);
-  a->posX += b->posX;
-  a->posY += b->posY;
+  struct Vec3 v;
+  struct Vec3 *a = arg0;
+  struct Vec3 *b = arg1;
+  a->x += b->x;
+  a->y += b->y;
+  a->z += b->z;
   VecXZ_ClampAndDecelerate(b, 0x200, 3);
   if (arg3 == 2)
   {
-    Vec3_FromDirection(arg2, v, 2, 20);
-    M2C_FIELD(b, s32 *, 0) += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    b->posX += ((struct Entity *) v)->posX;
-    b->posY += ((struct Entity *) v)->posY;
+    Vec3_FromDirection(arg2, &v, 2, 20);
+    b->x += v.x;
+    b->y += ((struct Entity *) &v)->posX;
+    b->z += ((struct Entity *) &v)->posY;
   }
 }
 

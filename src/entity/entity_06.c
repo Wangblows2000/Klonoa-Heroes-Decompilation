@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity8C_SpawnRandomParticle(struct Entity *arg0, s32 arg1)
+struct Entity *Entity8C_SpawnRandomParticle(struct Vec3 *arg0, s32 arg1)
 {
   s32 a;
   s32 x;
@@ -11,11 +11,11 @@ struct Entity *Entity8C_SpawnRandomParticle(struct Entity *arg0, s32 arg1)
     return 0;
   }
   Sprite_ClearShadow(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, gEntity8CParticleAnims[Random_Next() % 5]);
+  Sprite_SetAnim(p->sprite, p->direction, gEntity8CParticleAnims[Random_Next() % 5]);
   Sprite_SetPriorityOffset(p->sprite, -3);
-  p->posX = M2C_FIELD(arg0, s32 *, 0);
-  p->posY = arg0->posX;
-  p->posZ = arg0->posY;
+  p->posX = arg0->x;
+  p->posY = arg0->y;
+  p->posZ = arg0->z;
   if (arg1 == 0)
   {
     a = Random_Next();
@@ -50,14 +50,14 @@ void Entity3E_BestiaryInit(struct Entity7CInfo *arg0)
   arg0->unk_20 = 0x200;
   arg0->unk_24 = 0;
   arg0->unk_28 = 0xD00;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 4), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 0, 0xA);
+  Sprite_InitEnemy(arg0->unk_04, 0x3E);
+  Sprite_SetAnim(arg0->unk_04, 0, 0xA);
   Sprite_SetPriorityOffset(arg0->unk_04, 0x20);
   arg0->unk_2C = 0xFFFFE300;
   arg0->unk_30 = 0;
   arg0->unk_34 = 0x900;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 8), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 8), 0, 7);
+  Sprite_InitEnemy(arg0->unk_08, 0x3E);
+  Sprite_SetAnim(arg0->unk_08, 0, 7);
   Sprite_SetPriorityOffset(arg0->unk_08, 0x20);
   arg0->unk_38 = 0x1F00;
   arg0->unk_3C = 0;
@@ -68,22 +68,22 @@ void Entity3E_BestiaryInit(struct Entity7CInfo *arg0)
 
 extern const s16 gSineTable_013D58[] __asm__("gSineTable");
 
-void Entity3E_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
+void Entity3E_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   Sprite_ReloadPalettes(arg0->unk_00, 0x3E);
-  M2C_FIELD((struct Entity *) pos, s32 *, 0) = arg0->unk_20 + M2C_FIELD(arg1, s32 *, 0);
-  ((struct Entity *) pos)->posX = arg0->unk_24 + arg1->posX;
-  ((struct Entity *) pos)->posY = arg0->unk_28 + arg1->posY;
-  Sprite_Draw(arg0->unk_00, pos, 0);
-  M2C_FIELD((struct Entity *) pos, s32 *, 0) = arg0->unk_2C + M2C_FIELD(arg1, s32 *, 0) + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
-  ((struct Entity *) pos)->posX = arg0->unk_30 + arg1->posX;
-  ((struct Entity *) pos)->posY = arg0->unk_34 + arg1->posY + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
-  Sprite_Draw(arg0->unk_04, pos, 0);
-  M2C_FIELD((struct Entity *) pos, s32 *, 0) = arg0->unk_38 + M2C_FIELD(arg1, s32 *, 0) + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
-  ((struct Entity *) pos)->posX = arg0->unk_3C + arg1->posX;
-  ((struct Entity *) pos)->posY = arg0->unk_40 + arg1->posY + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
-  Sprite_Draw(arg0->unk_08, pos, 0);
+  pos.x = arg0->unk_20 + arg1->x;
+  ((struct Entity *) &pos)->posX = arg0->unk_24 + arg1->y;
+  ((struct Entity *) &pos)->posY = arg0->unk_28 + arg1->z;
+  Sprite_Draw(arg0->unk_00, &pos, 0);
+  pos.x = arg0->unk_2C + arg1->x + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  ((struct Entity *) &pos)->posX = arg0->unk_30 + arg1->y;
+  ((struct Entity *) &pos)->posY = arg0->unk_34 + arg1->z + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  Sprite_Draw(arg0->unk_04, &pos, 0);
+  pos.x = arg0->unk_38 + arg1->x + ((gSineTable_013D58[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  ((struct Entity *) &pos)->posX = arg0->unk_3C + arg1->y;
+  ((struct Entity *) &pos)->posY = arg0->unk_40 + arg1->z + ((gSineTable_013D58[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013D58[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  Sprite_Draw(arg0->unk_08, &pos, 0);
   arg0->unk_84 += 1;
   arg0->unk_88 += 2;
 }
@@ -95,26 +95,26 @@ void Entity9A_BestiaryInit(struct Entity7CInfo *arg0)
   arg0->unk_20 = 0x500;
   arg0->unk_24 = 0;
   arg0->unk_28 = 0x900;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 4), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 0, 0xA);
+  Sprite_InitEnemy(arg0->unk_04, 0x3E);
+  Sprite_SetAnim(arg0->unk_04, 0, 0xA);
   Sprite_SetPriorityOffset(arg0->unk_04, 0x20);
   arg0->unk_2C = 0xFFFFDE00;
   arg0->unk_30 = 0;
   arg0->unk_34 = 0x600;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 8), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 8), 0, 7);
+  Sprite_InitEnemy(arg0->unk_08, 0x3E);
+  Sprite_SetAnim(arg0->unk_08, 0, 7);
   Sprite_SetPriorityOffset(arg0->unk_08, 0x20);
   arg0->unk_38 = 0x2500;
   arg0->unk_3C = 0;
   arg0->unk_40 = 0x1600;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 0xC), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0xC), 0, 0xD);
+  Sprite_InitEnemy(arg0->unk_0C, 0x3E);
+  Sprite_SetAnim(arg0->unk_0C, 0, 0xD);
   Sprite_SetPriorityOffset(arg0->unk_0C, -0x30);
   arg0->unk_44 = 0xFFFFFA00;
   arg0->unk_48 = 0;
   arg0->unk_4C = 0x1100;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 0x10), 0x3E);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x10), 0, 0xE);
+  Sprite_InitEnemy(arg0->unk_10, 0x3E);
+  Sprite_SetAnim(arg0->unk_10, 0, 0xE);
   Sprite_SetPriorityOffset(arg0->unk_10, -0x31);
   arg0->unk_50 = 0xFFFFF400;
   arg0->unk_54 = 0;
@@ -128,30 +128,30 @@ extern const s16 gSineTable_013F70[] __asm__("gSineTable");
 
 void Entity9A_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   s32 i;
-  Sprite_ReloadPalettes(M2C_FIELD(arg0, u8 **, 0), 0x3E);
-  pos[0] = M2C_FIELD(arg0, s32 *, 0x20) + ((s32 *) arg1)[0];
-  pos[1] = M2C_FIELD(arg0, s32 *, 0x24) + ((s32 *) arg1)[1];
-  pos[2] = M2C_FIELD(arg0, s32 *, 0x28) + ((s32 *) arg1)[2];
-  Sprite_Draw(M2C_FIELD(arg0, u8 **, 0), pos, 0);
-  pos[0] = M2C_FIELD(arg0, s32 *, 0x2C) + ((s32 *) arg1)[0] + ((gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x84) + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4) >> 6);
-  pos[1] = M2C_FIELD(arg0, s32 *, 0x30) + ((s32 *) arg1)[1];
-  pos[2] = M2C_FIELD(arg0, s32 *, 0x34) + ((s32 *) arg1)[2] + ((gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x88) & 0xFF] >> 4) >> 6);
-  Sprite_Draw(M2C_FIELD(arg0, u8 **, 4), pos, 0);
-  pos[0] = M2C_FIELD(arg0, s32 *, 0x38) + ((s32 *) arg1)[0] + ((gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x84) + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x88) + 0x40 & 0xFF] >> 4) >> 6);
-  pos[1] = M2C_FIELD(arg0, s32 *, 0x3C) + ((s32 *) arg1)[1];
-  pos[2] = M2C_FIELD(arg0, s32 *, 0x40) + ((s32 *) arg1)[2] + ((gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x84) & 0xFF] >> 4) * (gSineTable_013F70[M2C_FIELD(arg0, s32 *, 0x88) + 0x40 & 0xFF] >> 4) >> 6);
-  Sprite_Draw(M2C_FIELD(arg0, u8 **, 8), pos, 0);
-  M2C_FIELD(arg0, s32 *, 0x84) += 1;
-  M2C_FIELD(arg0, s32 *, 0x88) += 2;
-  Sprite_ReloadPalettes(M2C_FIELD(arg0, u8 **, 0xC), 0x59);
+  Sprite_ReloadPalettes(arg0->unk_00, 0x3E);
+  pos.x = arg0->unk_20 + ((s32 *) arg1)[0];
+  pos.y = arg0->unk_24 + ((s32 *) arg1)[1];
+  pos.z = arg0->unk_28 + ((s32 *) arg1)[2];
+  Sprite_Draw(arg0->unk_00, &pos, 0);
+  pos.x = arg0->unk_2C + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  pos.y = arg0->unk_30 + ((s32 *) arg1)[1];
+  pos.z = arg0->unk_34 + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 & 0xFF] >> 4) >> 6);
+  Sprite_Draw(arg0->unk_04, &pos, 0);
+  pos.x = arg0->unk_38 + ((s32 *) arg1)[0] + ((gSineTable_013F70[arg0->unk_84 + 0x40 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  pos.y = arg0->unk_3C + ((s32 *) arg1)[1];
+  pos.z = arg0->unk_40 + ((s32 *) arg1)[2] + ((gSineTable_013F70[arg0->unk_84 & 0xFF] >> 4) * (gSineTable_013F70[arg0->unk_88 + 0x40 & 0xFF] >> 4) >> 6);
+  Sprite_Draw(arg0->unk_08, &pos, 0);
+  arg0->unk_84 += 1;
+  arg0->unk_88 += 2;
+  Sprite_ReloadPalettes(arg0->unk_0C, 0x59);
   for (i = 3; i < 4; i++)
   {
-    pos[0] = ((S13F70_013F70 *) arg0)->v[i].x + ((s32 *) arg1)[0];
-    pos[1] = ((S13F70_013F70 *) arg0)->v[i].y + ((s32 *) arg1)[1];
-    pos[2] = ((S13F70_013F70 *) arg0)->v[i].z + ((s32 *) arg1)[2];
-    Sprite_Draw(((S13F70_013F70 *) arg0)->p[i], pos, 0);
+    pos.x = ((S13F70_013F70 *) arg0)->v[i].x + ((s32 *) arg1)[0];
+    pos.y = ((S13F70_013F70 *) arg0)->v[i].y + ((s32 *) arg1)[1];
+    pos.z = ((S13F70_013F70 *) arg0)->v[i].z + ((s32 *) arg1)[2];
+    Sprite_Draw(((S13F70_013F70 *) arg0)->p[i], &pos, 0);
   }
 
 }
@@ -205,7 +205,7 @@ struct Entity *Entity06_SpawnVariant(struct Entity *self, s32 arg1)
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 2);
   v2 = temp_r0->stats;
   v0 = ENTITY_DATA(temp_r0, Entity06Data);
-  v0->unk_08 = M2C_FIELD(v2, volatile s16 *, 0);
+  v0->unk_08 = v2->unk_00;
   temp_r0->state = 1;
   return temp_r0;
 }

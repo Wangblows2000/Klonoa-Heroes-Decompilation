@@ -211,7 +211,7 @@ void Entity36_State8(struct Entity *self, struct Entity36Info *data)
 void Entity36_State9(struct Entity *self, struct Entity36Info *data)
 {
   u8 *temp_r1;
-  temp_r1 = M2C_FIELD(data, void **, 8);
+  temp_r1 = data->unk_08;
   if (temp_r1 != 0)
   {
     M2C_FIELD(temp_r1, s32 *, 0x4C) = 0;
@@ -224,8 +224,8 @@ extern void (*const gEntity36States_0224F4[])(void *arg0, void *arg1) __asm__("g
 
 void Entity36_Update(struct Entity *e)
 {
-  s32 v[3];
-  s32 o[3];
+  struct Vec3 v;
+  struct Vec3 o;
   s32 d;
   struct Entity36Data *p = ENTITY_DATA(e, Entity36Data);
   struct Entity *q = Entity_CheckPlayerContact(e, 0, &d);
@@ -240,19 +240,19 @@ void Entity36_Update(struct Entity *e)
   gEntity36States_0224F4[e->state](e, p);
   if (e->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = e->velX + e->accelX;
-    ((struct Entity *) v)->posX = e->velY + e->accelY;
-    ((struct Entity *) v)->posY = e->velZ;
-    ((struct Entity *) v)->posY = ((struct Entity *) v)->posY + e->accelZ;
-    M2C_FIELD((struct Entity *) o, s32 *, 0) = 0;
-    ((struct Entity *) o)->posX = 0;
-    ((struct Entity *) o)->posY = 0;
-    d = Vec3_GetDirection8(o, v, o);
+    v.x = e->velX + e->accelX;
+    ((struct Entity *) &v)->posX = e->velY + e->accelY;
+    ((struct Entity *) &v)->posY = e->velZ;
+    ((struct Entity *) &v)->posY = ((struct Entity *) &v)->posY + e->accelZ;
+    o.x = 0;
+    ((struct Entity *) &o)->posX = 0;
+    ((struct Entity *) &o)->posY = 0;
+    d = Vec3_GetDirection8(&o, &v, &o);
     if (!MapCollision_TestDir(&e->posX, d))
     {
-      e->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      e->posY += ((struct Entity *) v)->posX;
-      e->posZ += ((struct Entity *) v)->posY;
+      e->posX += v.x;
+      e->posY += ((struct Entity *) &v)->posX;
+      e->posZ += ((struct Entity *) &v)->posY;
       p->unk_02 &= ~1;
     }
     else

@@ -2,14 +2,14 @@
 
 void Entity3F_BestiaryInit(struct Entity7CInfo *arg0)
 {
-  ((void (*)(s32, u8)) Sprite_InitEnemy)(M2C_FIELD(arg0, s32 *, 0), ((s32 (*)(u8)) EntityType_GetAnimFile)(0x3F));
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 4);
+  ((void (*)(s32, u8)) Sprite_InitEnemy)(arg0->unk_00, ((s32 (*)(u8)) EntityType_GetAnimFile)(0x3F));
+  Sprite_SetAnim(arg0->unk_00, 0, 4);
   arg0->unk_20 = 0;
   arg0->unk_24 = 0;
   arg0->unk_28 = 0;
   Sprite_SetPaletteOffsets(arg0->unk_04, 0, 0xAA);
   ((void (*)(u8 *, u8, s32)) Sprite_InitEnemyMinPalettes)(arg0->unk_04, ((s32 (*)(u8)) EntityType_GetAnimFile)(0xAA), 1);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 0, 1);
+  Sprite_SetAnim(arg0->unk_04, 0, 1);
   Sprite_SetPriorityOffset(arg0->unk_04, 1);
   arg0->unk_2C = 0;
   arg0->unk_30 = 0;
@@ -19,20 +19,20 @@ void Entity3F_BestiaryInit(struct Entity7CInfo *arg0)
   arg0->unk_88 = 1;
 }
 
-void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
+void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
 {
-  s32 pos[3];
-  M2C_FIELD((struct Entity *) pos, s32 *, 0) = M2C_FIELD(arg1, s32 *, 0) + arg0->unk_20;
-  ((struct Entity *) pos)->posX = arg1->posX + arg0->unk_24;
-  ((struct Entity *) pos)->posY = arg1->posY + arg0->unk_28;
+  struct Vec3 pos;
+  pos.x = arg1->x + arg0->unk_20;
+  ((struct Entity *) &pos)->posX = arg1->y + arg0->unk_24;
+  ((struct Entity *) &pos)->posY = arg1->z + arg0->unk_28;
   switch (arg0->unk_80)
   {
     case 0:
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 1, 2);
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 1, 1);
+      Sprite_SetAnim(arg0->unk_00, 1, 2);
+      Sprite_SetAnim(arg0->unk_04, 1, 1);
       arg0->unk_80 += 1;
     }
       break;
@@ -43,12 +43,12 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
       arg0->unk_80 += 1;
       arg0->unk_84 = 6;
       arg0->unk_88 = 0;
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 5);
+      Sprite_SetAnim(arg0->unk_00, 0, 5);
     }
       if (arg0->unk_00->unk_0C > 0)
     {
       Sprite_ReloadPalettes(arg0->unk_04, arg0->unk_04->unk_13);
-      Sprite_Draw(arg0->unk_04, pos, arg0->unk_88);
+      Sprite_Draw(arg0->unk_04, &pos, arg0->unk_88);
     }
       break;
 
@@ -60,7 +60,7 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
       {
         arg0->unk_80 += 1;
         arg0->unk_84 = 30;
-        Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 1, 4);
+        Sprite_SetAnim(arg0->unk_00, 1, 4);
       }
     }
       break;
@@ -76,27 +76,27 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
 
     case 4:
       arg0->unk_88 = 0;
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 4);
+      Sprite_SetAnim(arg0->unk_00, 0, 4);
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
       arg0->unk_80 += 1;
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 3);
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 0, 0);
+      Sprite_SetAnim(arg0->unk_00, 0, 3);
+      Sprite_SetAnim(arg0->unk_04, 0, 0);
     }
       break;
 
     case 5:
       if (Sprite_IsAnimDone(arg0->unk_00) != 0)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 0);
+      Sprite_SetAnim(arg0->unk_00, 0, 0);
       arg0->unk_80 += 1;
       arg0->unk_84 = 120;
     }
       if (arg0->unk_00->unk_0C > 3)
     {
       Sprite_ReloadPalettes(arg0->unk_04, arg0->unk_04->unk_13);
-      Sprite_Draw(arg0->unk_04, pos, arg0->unk_88);
+      Sprite_Draw(arg0->unk_04, &pos, arg0->unk_88);
     }
       break;
 
@@ -104,7 +104,7 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 1, 4);
+      Sprite_SetAnim(arg0->unk_00, 1, 4);
       arg0->unk_80 = 0;
       arg0->unk_84 = 120;
       arg0->unk_88 = 1;
@@ -114,7 +114,7 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Entity *arg1)
   }
 
   Sprite_ReloadPalettes(arg0->unk_00, arg0->unk_00->unk_13);
-  Sprite_Draw(arg0->unk_00, pos, arg0->unk_88);
+  Sprite_Draw(arg0->unk_00, &pos, arg0->unk_88);
 }
 
 void Entity3E_DrawScaledX(struct Entity *arg0)
@@ -132,7 +132,7 @@ void Entity3E_DrawScaledX(struct Entity *arg0)
   {
     ((void (*)(s16, s16, void *)) Affine_SetScale)(p->unk_0C, 0x100, m);
     c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-    Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), c, 0);
+    Sprite_SetAffine(arg0->sprite, c, 0);
     Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
   }
   else
@@ -165,7 +165,7 @@ struct Entity *Entity3E_SpawnVariant(struct Entity *arg0, s32 arg1)
   p->onHit = Entity3E_OnHit;
   Entity_SetHitboxSize(p, 0x18, 0x18);
   Sprite_SetShadowSize3(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0xB);
+  Sprite_SetAnim(p->sprite, p->direction, 0xB);
   p->flags |= 0x100;
   p->posY = 0x700;
   p->state = 1;

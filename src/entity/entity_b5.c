@@ -28,7 +28,7 @@ void sub_08024FF0(struct Entity *self, s32 arg1)
 
 s32 IsWorld10(void)
 {
-  if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC)) == 0xA)
+  if (((s8) ((u8) gGameState.unk_CC)) == 0xA)
   {
     return 1;
   }

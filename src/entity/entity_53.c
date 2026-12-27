@@ -1,8 +1,8 @@
 #include "global.h"
 
-struct Entity *Entity53_SpawnLobbed(struct Entity *arg0, struct Vec3 *arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s32 arg6, s32 arg7)
+struct Entity *Entity53_SpawnLobbed(struct Vec3 *arg0, struct Vec3 *arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, s32 arg6, s32 arg7)
 {
-  s32 d[3];
+  struct Vec3 d;
   s16 n;
   struct Entity53Stats *t;
   struct Entity *r;
@@ -12,19 +12,19 @@ struct Entity *Entity53_SpawnLobbed(struct Entity *arg0, struct Vec3 *arg1, s16 
     p->callback = Entity_DrawSprite2;
     p->onHit = Entity_OnHitNone;
     Sprite_SetShadow(p->sprite, 1);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 1);
+    Sprite_SetAnim(p->sprite, 0, 1);
     Entity_SetHitboxSize(p, 8, 0x10);
     p->flags &= 0xFF7FFFFF;
     p->flags |= 0x400000;
     n = (arg3 << 8) / gTimeScale;
-    M2C_FIELD((struct Entity *) d, s32 *, 0) = arg1->x - M2C_FIELD(arg0, s32 *, 0);
-    ((struct Entity *) d)->posY = arg1->z - arg0->posY;
-    VecXZ_ClampLength(d, 0x8000);
-    p->posX = M2C_FIELD(arg0, s32 *, 0);
-    p->posY = arg0->posX;
-    p->posZ = arg0->posY;
-    p->velX = M2C_FIELD((struct Entity *) d, s32 *, 0) / n;
-    p->velZ = ((struct Entity *) d)->posY / n;
+    d.x = arg1->x - arg0->x;
+    ((struct Entity *) &d)->posY = arg1->z - arg0->z;
+    VecXZ_ClampLength(&d, 0x8000);
+    p->posX = arg0->x;
+    p->posY = arg0->y;
+    p->posZ = arg0->z;
+    p->velX = d.x / n;
+    p->velZ = ((struct Entity *) &d)->posY / n;
     p->velY = (arg2 << 9) / (n / 2);
     p->accelY = p->velY / (n / 2);
     M2C_FIELD(p, s32 *, 0x48) = arg7;
@@ -41,7 +41,7 @@ struct Entity *Entity53_SpawnLobbed(struct Entity *arg0, struct Vec3 *arg1, s16 
   return r;
 }
 
-struct Entity *Entity53_SpawnLobbedByShooter(struct Entity *arg0, struct Vec3 *arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, struct Entity *arg6)
+struct Entity *Entity53_SpawnLobbedByShooter(struct Vec3 *arg0, struct Vec3 *arg1, s16 arg2, s16 arg3, u16 arg4, u16 arg5, struct Entity *arg6)
 {
   s16 n;
   s32 id;
@@ -74,7 +74,7 @@ struct Entity *Entity53_SpawnLobbedByShooter(struct Entity *arg0, struct Vec3 *a
     p->onHit = Entity_OnHitNone;
     Entity_SetHitboxSize(p, 8, 0x10);
     Sprite_SetShadow(p->sprite, 1);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+    Sprite_SetAnim(p->sprite, p->direction, 0);
     p->flags &= -0x800001;
     p->flags |= 0x400000;
     t = p->stats;
@@ -82,9 +82,9 @@ struct Entity *Entity53_SpawnLobbedByShooter(struct Entity *arg0, struct Vec3 *a
     t->unk_1A = arg5;
     p->flags |= arg6->flags & 0xE00;
     n = (arg3 << 8) / gTimeScale;
-    p->posX = M2C_FIELD(arg0, s32 *, 0);
-    p->posY = arg0->posX;
-    p->posZ = arg0->posY;
+    p->posX = arg0->x;
+    p->posY = arg0->y;
+    p->posZ = arg0->z;
     p->velX = (arg1->x - p->posX) / n;
     p->velZ = (arg1->z - p->posZ) / n;
     p->velY = (arg2 << 9) / (n / 2);
@@ -111,7 +111,7 @@ void Entity53_Update(struct Entity *self)
   {
     if (((u32) CollisionMap_GetWallTypeAt(self->posX, self->posZ)) > 1 && self->posY <= 0x7FF || self->posY < 0)
     {
-      Entity_SetHitboxSize(self, (s16) (ENTITY_DATA((struct Entity_old *) self, Entity53Data)->unk_04 >> 4), 32);
+      Entity_SetHitboxSize(self, (s16) (ENTITY_DATA((struct Entity *) self, Entity53Data)->unk_04 >> 4), 32);
       Entity_CheckPlayerContact(self, 1, 0);
     }
     else
@@ -120,7 +120,7 @@ void Entity53_Update(struct Entity *self)
     }
   }
   Entity_PlaySoundIfOnScreen(self, 0xB9);
-  Entity8A_Spawn(&self->posX, ENTITY_DATA((struct Entity_old *) self, Entity53Data)->unk_04);
+  Entity8A_Spawn(&self->posX, ENTITY_DATA((struct Entity *) self, Entity53Data)->unk_04);
   Entity50_Destroy(self);
   return;
   move:

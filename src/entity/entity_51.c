@@ -6,11 +6,11 @@ void Entity51_State0(struct Entity *None)
 
 extern u16 gSineTable_005550[] __asm__("gSineTable");
 
-void Entity51_SetOrbitPosition(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3)
+void Entity51_SetOrbitPosition(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2, s32 arg3)
 {
-  M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg1, s32 *, 0) + (((s16) gSineTable_005550[arg2 + 0x40 & 0xFF]) >> 4) * (arg3 >> 8);
-  arg0->posX = arg1->posX;
-  arg0->posY = arg1->posY + (((s16) gSineTable_005550[arg2 & 0xFF]) >> 4) * (arg3 >> 8);
+  arg0->x = arg1->x + (((s16) gSineTable_005550[arg2 + 0x40 & 0xFF]) >> 4) * (arg3 >> 8);
+  arg0->y = arg1->y;
+  arg0->z = arg1->z + (((s16) gSineTable_005550[arg2 & 0xFF]) >> 4) * (arg3 >> 8);
 }
 
 struct Entity *Entity51_Spawn(struct Entity *a, s32 b, s32 c, u16 d, u16 e)
@@ -23,13 +23,13 @@ struct Entity *Entity51_Spawn(struct Entity *a, s32 b, s32 c, u16 d, u16 e)
   {
     p->callback = Entity_DrawSprite2;
     Entity_SetHitboxSize(p, 4, 16);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 6);
+    Sprite_SetAnim(p->sprite, p->direction, 6);
     Sprite_SetShadow(p->sprite, 1);
     p->flags = p->flags & 0xFF7FFFFF | 0x400000;
     s = p->stats;
     z = 0;
     s->unk_14 = (s->unk_16 = d);
-    M2C_FIELD(s, u16 *, 0x1A) = e;
+    *((u16 *) (&s->unk_1A)) = e;
     p->flags |= a->flags & 0xE00;
     p->state = 1;
     p->direction = z;
@@ -125,7 +125,7 @@ void Entity51_State4(struct Entity *self)
   }
 }
 
-void Entity51_State5(struct Entity *self, struct Entity51Data_old *data)
+void Entity51_State5(struct Entity *self, struct Entity51Data *data)
 {
   StatsPool_Free(self->stats);
   Sprite_Free(self->sprite);

@@ -11,7 +11,7 @@ void GuntzShot11_HitUntilTimeout(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   M2C_FIELD(arg0, s32 *, 0x44) -= 1;
-  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) ((struct GameState *) (&gGameState))->unk_16C) & 7) && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -26,7 +26,7 @@ void GuntzShot11_StartEndAnim(struct Entity *arg0)
   struct LogoWork *v0;
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (1 == M2C_FIELD(arg0, s8 *, 0x2D))
+  if (1 == arg0->unk_2D)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -62,7 +62,7 @@ extern s32 (*const gGuntzShotSpawners_03DB10[])(void *arg0, s32 arg1, s32 arg2, 
 
 s32 GuntzShot_Spawn(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  u8 *p = M2C_FIELD(arg0->stats, u8 **, 4);
+  u8 *p = arg0->stats->unk_04;
   return gGuntzShotSpawners_03DB10[*p](arg0, arg1, arg2, arg3);
 }
 
@@ -105,7 +105,7 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   if (e->flags & 0x8000000)
     q = ((struct AccessoryStats *) e->stats)->unk_20;
   else
-    q = ((struct AccessoryStats *) ((struct GameState *) (&gGameState))->unk_134->stats)->unk_20;
+    q = ((struct AccessoryStats *) gGameState.unk_134->stats)->unk_20;
   m = 1 << a;
   if (!(m & q->f38))
     return v;
@@ -272,7 +272,7 @@ s32 Accessory_LoadEffects(struct Entity *e)
 
 void Player_RefreshAccessoryState(struct Entity *arg0)
 {
-  struct GameState *g = (u8 *) ((struct GameState *) (&gGameState));
+  struct GameState *g = (u8 *) (&gGameState);
   s32 v;
   g->unk_101 = 0;
   v = Accessory_ApplyEffect(arg0, 1, 1, 0);
@@ -292,7 +292,7 @@ s32 Accessory_CheckFlag101(void)
   struct GameState *v1;
   s32 v0;
   v0 = 1;
-  v1 = (struct GameState *) (&gGameState);
+  v1 = &gGameState;
   if (v1->unk_101 == v0)
   {
     return 0;
@@ -338,7 +338,7 @@ s32 Accessory_ShareExp(s32 *arg0)
     {
       continue;
     }
-    p = (struct Entity *) (&((Pc_03DFE8 *) (&gCharacterRecords))[i]);
+    p = (struct Entity *) (&((Pc_03DFE8 *) &gCharacterRecords)[i]);
     if (ENTITY_DATA(p, AccessoryData)->unk_06 < 0 && ENTITY_DATA(p, AccessoryData)->unk_08[5] < 0)
     {
       continue;
@@ -365,18 +365,18 @@ s32 Accessory_ShareExp(s32 *arg0)
 
 void TimeFreeze_BeginForSpecial(void)
 {
-  ((struct GameState *) (&gGameState))->unk_16B = 3 | ((struct GameState *) (&gGameState))->unk_16B;
+  gGameState.unk_16B = 3 | gGameState.unk_16B;
   Sound_FadeOutPlayers(0x2A0U, 1);
 }
 
 void TimeFreeze_EndForSpecial(void)
 {
   u8 temp_r0;
-  temp_r0 = 0xFD & ((struct GameState *) (&gGameState))->unk_16B;
-  ((struct GameState *) (&gGameState))->unk_16B = temp_r0;
+  temp_r0 = 0xFD & gGameState.unk_16B;
+  gGameState.unk_16B = temp_r0;
   if (temp_r0 == 1)
   {
-    ((struct GameState *) (&gGameState))->unk_16B = 0U;
+    gGameState.unk_16B = 0U;
     Sound_FadeInPlayers(0x2A0U, 1);
     return;
   }
@@ -385,18 +385,18 @@ void TimeFreeze_EndForSpecial(void)
 
 void TimeFreeze_BeginForItem(void)
 {
-  ((struct GameState *) (&gGameState))->unk_16B = 5 | ((struct GameState *) (&gGameState))->unk_16B;
+  gGameState.unk_16B = 5 | gGameState.unk_16B;
   Sound_FadeOutPlayers(0x282U, 1);
 }
 
 void TimeFreeze_EndForItem(void)
 {
   u8 temp_r0;
-  temp_r0 = 0xFB & ((struct GameState *) (&gGameState))->unk_16B;
-  ((struct GameState *) (&gGameState))->unk_16B = temp_r0;
+  temp_r0 = 0xFB & gGameState.unk_16B;
+  gGameState.unk_16B = temp_r0;
   if (temp_r0 == 1)
   {
-    ((struct GameState *) (&gGameState))->unk_16B = 0U;
+    gGameState.unk_16B = 0U;
     Sound_FadeInPlayers(0x282U, 1);
     return;
   }
@@ -405,10 +405,10 @@ void TimeFreeze_EndForItem(void)
 
 s32 Character_AddSpecialGauge(struct Entity *arg0, s32 arg1)
 {
-  M2C_FIELD(arg0, s16 *, 4) += arg1;
-  if (M2C_FIELD(arg0, s16 *, 4) > M2C_FIELD(arg0, s16 *, 6))
+  *((s16 *) (&arg0->posX)) += arg1;
+  if (*((s16 *) (&arg0->posX)) > M2C_FIELD(arg0, s16 *, 6))
   {
-    M2C_FIELD(arg0, s16 *, 4) = M2C_FIELD(arg0, s16 *, 6);
+    *((s16 *) (&arg0->posX)) = M2C_FIELD(arg0, s16 *, 6);
   }
 }
 
@@ -416,29 +416,29 @@ void Character_RefreshMaxHp(s32 arg0)
 {
   struct Entity *v0;
   v0 = arg0 * 0x6C + gCharacterRecords;
-  M2C_FIELD(v0, s16 *, 2) = Character_GetMaxHP();
+  *((s16 *) (&v0->state)) = Character_GetMaxHP();
 }
 
 struct S5_03E1AC { s16 a, b; u8 p2[0x6C - 4]; };
 
 s32 Character_AddHp(s32 arg0, s32 arg1)
 {
-  struct Entity *p = (struct Entity *) (&((struct S5_03E1AC *) (&gCharacterRecords))[arg0]);
-  if (M2C_FIELD(p, s16 *, 0) + arg1 > M2C_FIELD(p, s16 *, 2))
+  struct Entity *p = (struct Entity *) (&((struct S5_03E1AC *) &gCharacterRecords)[arg0]);
+  if (*((s16 *) (&p->active)) + arg1 > *((s16 *) (&p->state)))
   {
-    arg1 = M2C_FIELD(p, s16 *, 2) - M2C_FIELD(p, s16 *, 0);
-    M2C_FIELD(p, s16 *, 0) = M2C_FIELD(p, s16 *, 2);
+    arg1 = *((s16 *) (&p->state)) - *((s16 *) (&p->active));
+    *((s16 *) (&p->active)) = *((s16 *) (&p->state));
   }
   else
   {
-    if (M2C_FIELD(p, s16 *, 0) + arg1 < 0)
+    if (*((s16 *) (&p->active)) + arg1 < 0)
     {
-      arg1 = M2C_FIELD(p, s16 *, 0);
-      M2C_FIELD(p, s16 *, 0) = 0;
+      arg1 = *((s16 *) (&p->active));
+      *((s16 *) (&p->active)) = 0;
     }
     else
     {
-      M2C_FIELD(p, s16 *, 0) += arg1;
+      *((s16 *) (&p->active)) += arg1;
     }
   }
   return arg1;
@@ -458,22 +458,22 @@ s32 Character_AddHpPercent(struct Entity *p, s32 arg1)
       arg1 = -100;
     }
   }
-  d = M2C_FIELD(p, s16 *, 2) * arg1 / 100;
-  if (M2C_FIELD(p, s16 *, 0) + d > M2C_FIELD(p, s16 *, 2))
+  d = *((s16 *) (&p->state)) * arg1 / 100;
+  if (*((s16 *) (&p->active)) + d > *((s16 *) (&p->state)))
   {
-    d = M2C_FIELD(p, s16 *, 2) - M2C_FIELD(p, s16 *, 0);
-    M2C_FIELD(p, s16 *, 0) = M2C_FIELD(p, s16 *, 2);
+    d = *((s16 *) (&p->state)) - *((s16 *) (&p->active));
+    *((s16 *) (&p->active)) = *((s16 *) (&p->state));
   }
   else
   {
-    if (M2C_FIELD(p, s16 *, 0) + d < 0)
+    if (*((s16 *) (&p->active)) + d < 0)
     {
-      d = M2C_FIELD(p, s16 *, 0);
-      M2C_FIELD(p, s16 *, 0) = 0;
+      d = *((s16 *) (&p->active));
+      *((s16 *) (&p->active)) = 0;
     }
     else
     {
-      M2C_FIELD(p, s16 *, 0) += d;
+      *((s16 *) (&p->active)) += d;
     }
   }
   return d;
@@ -483,7 +483,7 @@ struct E31_03E238 { s16 a0, a2, a4, a6; u8 p8[9], id; u8 p12[2]; s16 a14; u8 p16
 
 s32 Character_UseItem(s32 arg0, u32 arg1)
 {
-  struct Entity *p = (struct Entity *) (&((struct E31_03E238 *) (&gCharacterRecords))[arg0]);
+  struct Entity *p = (struct Entity *) (&((struct E31_03E238 *) &gCharacterRecords)[arg0]);
   s32 o;
   switch (arg1)
   {
@@ -491,7 +491,7 @@ s32 Character_UseItem(s32 arg0, u32 arg1)
       return -1;
 
     case 1:
-      if (M2C_FIELD(p, s16 *, 0) != M2C_FIELD(p, s16 *, 2))
+      if (*((s16 *) (&p->active)) != *((s16 *) (&p->state)))
     {
       Character_AddHpPercent(p, 30);
       m4aSongNumStart(95);
@@ -500,7 +500,7 @@ s32 Character_UseItem(s32 arg0, u32 arg1)
       goto fail;
 
     case 2:
-      if (M2C_FIELD(p, s16 *, 0) != M2C_FIELD(p, s16 *, 2))
+      if (*((s16 *) (&p->active)) != *((s16 *) (&p->state)))
     {
       Character_AddHpPercent(p, 60);
       m4aSongNumStart(95);
@@ -509,7 +509,7 @@ s32 Character_UseItem(s32 arg0, u32 arg1)
       goto fail;
 
     case 3:
-      if (M2C_FIELD(p, s16 *, 0) != M2C_FIELD(p, s16 *, 2))
+      if (*((s16 *) (&p->active)) != *((s16 *) (&p->state)))
     {
       Character_AddHpPercent(p, 100);
       m4aSongNumStart(95);
@@ -518,7 +518,7 @@ s32 Character_UseItem(s32 arg0, u32 arg1)
       goto fail;
 
     case 4:
-      if (Party_HasSkill(M2C_FIELD(p, u8 *, 0x11), 3) && M2C_FIELD(p, s16 *, 4) != M2C_FIELD(p, s16 *, 6))
+      if (Party_HasSkill(M2C_FIELD(p, u8 *, 0x11), 3) && *((s16 *) (&p->posX)) != M2C_FIELD(p, s16 *, 6))
     {
       Character_AddSpecialGauge(p, 250);
       m4aSongNumStart(0x254);
@@ -633,7 +633,7 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 4:
-      if (!Party_HasSkill(M2C_FIELD(q, u8 *, 0x11), 3) || M2C_FIELD(q, s16 *, 4) == M2C_FIELD(q, s16 *, 6))
+      if (!Party_HasSkill(M2C_FIELD(q, u8 *, 0x11), 3) || *((s16 *) (&q->posX)) == M2C_FIELD(q, s16 *, 6))
       return;
       Player_AddSpecialGauge(e, 250);
       PlayerEffect_Spawn(1);
@@ -650,7 +650,7 @@ void Player_UseQuickItem(struct Entity *e)
     case 5:
       if (!(((s32) e->stats->unk_2C) & 0xE0000000))
       return;
-      M2C_FIELD(e->stats, s32 *, 0x2C) &= 0x1FFFFFFF;
+      *((s32 *) (&e->stats->unk_2C)) &= 0x1FFFFFFF;
       PlayerEffect_Spawn(3);
       m4aSongNumStart(96);
       if (!(((s32) e->stats->unk_2C) & 0x100))
@@ -694,9 +694,9 @@ struct G5_03E56C { u8 p[0xFE]; u16 mask; u8 q[0x40]; struct K5_03E56C k[4]; };
 
 void Player_HandleQuickItemInput(struct Entity *arg0)
 {
-  if ((*((struct G5_03E56C *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b & (*((struct G5_03E56C *) ((struct GameState *) (&gGameState)))).mask)
+  if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->unk_2C].b & (*((struct G5_03E56C *) (&gGameState))).mask)
   {
-    if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), u32 *, 0x2C) & 0x4000000)
+    if (((u32) arg0->stats->unk_2C) & 0x4000000)
     {
       m4aSongNumStart(124);
     }
@@ -707,7 +707,7 @@ void Player_HandleQuickItemInput(struct Entity *arg0)
   }
   else
   {
-    if ((*((struct G5_03E56C *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b & 4)
+    if ((*((struct G5_03E56C *) (&gGameState))).k[arg0->unk_2C].b & 4)
     {
       QuickItem_SelectNext();
     }
@@ -738,16 +738,16 @@ struct Entity *Entity_AllocWithStatsAndSprite(void)
 
 void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 {
-  s32 r = (u16) (((struct GameState *) (&gGameState))->unk_CC << 8 | ((struct GameState *) (&gGameState))->unk_CD);
-  s32 k = ((struct GameState *) (&gGameState))->unk_CC << 16 | ((struct GameState *) (&gGameState))->unk_CD << 8 | ((struct GameState *) (&gGameState))->unk_CE;
+  s32 r = (u16) (gGameState.unk_CC << 8 | gGameState.unk_CD);
+  s32 k = gGameState.unk_CC << 16 | gGameState.unk_CD << 8 | gGameState.unk_CE;
   if (k == 0x80102 || k == 0xA0802)
   {
     ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, 20, 16);
-    M2C_FIELD(e->stats, s32 *, 0x2C) |= 0x1C00;
+    *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
     Sprite_InitGameplay(e->sprite, a);
     Sprite_SetShadow(e->sprite, 4);
-    ((struct GameState *) (&gGameState))->unk_194 = 8;
-    ((struct GameState *) (&gGameState))->unk_195 = 10;
+    gGameState.unk_194 = 8;
+    gGameState.unk_195 = 10;
     TimeScale_SetSlow();
     return;
   }
@@ -769,17 +769,17 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 
     case 0x1001:
       ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, 20, 16);
-      M2C_FIELD(e->stats, s32 *, 0x2C) |= 0x1C00;
+      *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
       Sprite_InitGameplay(e->sprite, a);
       Sprite_SetShadow(e->sprite, 4);
-      ((struct GameState *) (&gGameState))->unk_194 = 7;
-      ((struct GameState *) (&gGameState))->unk_195 = 12;
+      gGameState.unk_194 = 7;
+      gGameState.unk_195 = 12;
       TimeScale_SetSlow();
       break;
 
     default:
       ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, b, c);
-      M2C_FIELD(e->stats, s32 *, 0x2C) &= ~0x1000;
+      *((s32 *) (&e->stats->unk_2C)) &= ~0x1000;
       Sprite_InitGameplay(e->sprite, e->type);
       Sprite_SetShadow(e->sprite, 3);
       TimeScale_SetNormal();
@@ -793,10 +793,10 @@ void Player_SetAnimByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
 {
   if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), (s8) ((u8) arg0->direction), arg2);
+    Sprite_SetAnim(arg0->sprite, (s8) ((u8) arg0->direction), arg2);
     return;
   }
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), (s8) ((u8) arg0->direction), arg1);
+  Sprite_SetAnim(arg0->sprite, (s8) ((u8) arg0->direction), arg1);
 }
 
 void Player_SetAnimAtDirFrameByMoveMode(struct Entity *arg0, s32 arg1, s32 arg2)
@@ -832,7 +832,7 @@ s32 Player_GetSlideDirAlongWall(struct Entity *e, u32 d)
   mx = e->posX >> 13;
   mz = e->posZ >> 13;
   n = d;
-  switch (M2C_FIELD(e, s8 *, 0x2E))
+  switch (e->unk_2E)
   {
     case 0:
 
@@ -1274,13 +1274,13 @@ struct S5_03ED4C { s16 a[0x36]; };
 void Characters_ResetStageGains(void)
 {
   s32 i;
-  struct GameState *g = (struct GameState *) (&gGameState);
+  struct GameState *g = &gGameState;
   for (i = 0; i < 3; i++)
   {
-    ((struct S5_03ED4C *) (&gCharacterRecords))[i].a[0x35] = 0;
+    ((struct S5_03ED4C *) &gCharacterRecords)[i].a[0x35] = 0;
   }
 
-  M2C_FIELD(g, s32 *, 0x164) = 0;
+  g->unk_164 = 0;
 }
 
 typedef struct { u8 p0[0x58]; u16 f58; u8 p5A[0x12]; } B6C_03ED80;
@@ -1397,10 +1397,10 @@ void Character_SetTotalStats(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   temp_r0 = v3 + 0x6C * v1;
   v2 = ((u8 *) temp_r0) + 0x1e;
   v0 = &temp_r0->velZ;
-  M2C_FIELD(v0, u16 *, 2) = arg2;
-  M2C_FIELD(temp_r0, s16 *, 0x1C) = arg3;
+  *((u16 *) (&v0->state)) = arg2;
+  *((s16 *) (&temp_r0->accelX)) = arg3;
   M2C_FIELD(v2, s16 *, 0x0) = arg4;
-  M2C_FIELD(temp_r0, s16 *, 0x20) = arg5;
+  *((s16 *) (&temp_r0->accelY)) = arg5;
 }
 
 struct S5_03EF2C { u8 pad[0x22]; s16 a, b, c, d; u8 p2[0x6C - 0x2A]; };
@@ -1421,7 +1421,7 @@ s16 Character_GetLevel(s32 arg0)
   u8 *v0;
   v0 = gCharacterRecords;
   v1 = arg0;
-  return M2C_FIELD((struct Entity *) (v0 + v1 * 0x6C), s16 *, 0x14);
+  return *((s16 *) (&((struct Entity *) (v0 + v1 * 0x6C))->velY));
 }
 
 s32 Character_CalcBaseMaxHp(s32 arg0, s32 arg1)
@@ -1447,41 +1447,41 @@ void Character_GetStageResults(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
 {
   struct Entity *temp_r6;
   temp_r6 = 0x6C * arg0 + gCharacterRecords;
-  M2C_FIELD(arg1, u16 *, 0) = M2C_FIELD(temp_r6, u16 *, 0);
+  M2C_FIELD(arg1, u16 *, 0) = *((u16 *) (&temp_r6->active));
   M2C_FIELD(arg2, s16 *, 0) = Character_GetMaxHP();
   if (((s32) ((s16) M2C_FIELD(arg1, u16 *, 0))) > ((s32) M2C_FIELD(arg2, s16 *, 0)))
   {
     M2C_FIELD(arg1, u16 *, 0) = M2C_FIELD(arg2, s16 *, 0);
   }
   M2C_FIELD(arg3, u16 *, 0) = ENTITY_DATA(temp_r6, CharacterData)->unk_26;
-  M2C_FIELD(arg4, s32 *, 0) = ((struct GameState *) (&gGameState))->unk_164;
+  M2C_FIELD(arg4, s32 *, 0) = gGameState.unk_164;
 }
 
 struct E31_03EFE4 { s16 a0, a2, a4, a6; u8 p8[12]; s16 a14, a16, a18; u8 p1a[0x22]; s32 a3c; u8 p40[0x28]; s16 a68; u8 p6a[2]; };
 
 s32 Character_GetSummary(s32 arg0, s16 *arg1, s16 *arg2, s32 *arg3)
 {
-  struct Entity *p = (struct Entity *) (&((struct E31_03EFE4 *) (&gCharacterRecords))[arg0]);
+  struct Entity *p = (struct Entity *) (&((struct E31_03EFE4 *) &gCharacterRecords)[arg0]);
   s32 old;
   s32 r;
-  *arg3 = ((struct GameState *) (&gGameState))->unk_160;
+  *arg3 = gGameState.unk_160;
   old = Party_GetActiveMember();
   Party_SetActiveMember(arg0);
-  *arg2 = (M2C_FIELD(p, s16 *, 2) = ((s16 (*)(void)) Character_GetMaxHP)());
+  *arg2 = (*((s16 *) (&p->state)) = ((s16 (*)(void)) Character_GetMaxHP)());
   Party_SetActiveMember(old);
-  if (M2C_FIELD(p, s16 *, 0) > M2C_FIELD(p, s16 *, 2))
+  if (*((s16 *) (&p->active)) > *((s16 *) (&p->state)))
   {
-    M2C_FIELD(p, s16 *, 0) = M2C_FIELD(p, s16 *, 2);
+    *((s16 *) (&p->active)) = *((s16 *) (&p->state));
   }
-  *arg1 = M2C_FIELD(p, s16 *, 0);
+  *arg1 = *((s16 *) (&p->active));
   if (Party_IsMemberAvailable(arg0) != 1)
   {
     *arg1 = -(*arg1);
-    r = -M2C_FIELD(p, s16 *, 0x14);
+    r = -(*((s16 *) (&p->velY)));
   }
   else
   {
-    r = M2C_FIELD(p, s16 *, 0x14);
+    r = *((s16 *) (&p->velY));
   }
   return r;
 }

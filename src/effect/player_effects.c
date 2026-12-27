@@ -7,7 +7,7 @@ void ScreenShake_Update(struct Entity *arg0)
   gScreenShakeFuncs_0385CC[arg0->state](arg0);
 }
 
-void PlayerWarp_Spawn(struct Entity *a, s32 b, s32 c, s32 d, s32 e)
+void PlayerWarp_Spawn(struct Vec3 *a, s32 b, s32 c, s32 d, s32 e)
 {
   struct Entity *p = Entity_Alloc();
   struct Sprite *s;
@@ -25,14 +25,14 @@ void PlayerWarp_Spawn(struct Entity *a, s32 b, s32 c, s32 d, s32 e)
     v = GameplayPack_GetFile(29);
     Sprite_InitFile(p->sprite, v);
     Sprite_SetAnim(p->sprite, p->direction, 1);
-    p->posX = M2C_FIELD(a, s32 *, 0);
-    p->posY = a->posX;
-    p->posZ = a->posY;
+    p->posX = a->x;
+    p->posY = a->y;
+    p->posZ = a->z;
     p->accelX = b << 8;
     p->accelY = c << 8;
     p->accelZ = d << 8;
     p->flags |= 0x100000;
-    q = ((struct GameState *) (&gGameState))->unk_134;
+    q = gGameState.unk_134;
     Player_CancelCharge(q);
     Player_ClearSpecialFlags(q);
     Sound_StopPlayers(0x2A4);
@@ -44,7 +44,7 @@ void PlayerWarp_Spawn(struct Entity *a, s32 b, s32 c, s32 d, s32 e)
 
 void PlayerWarp_Init(struct Entity *p)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   s32 dx;
   s32 dz;
   q->velX = 0;
@@ -67,19 +67,19 @@ void PlayerWarp_Init(struct Entity *p)
   else
     ENTITY_DATA(p, PlayerWarpData)->unk_08 = 0;
   ENTITY_DATA(p, PlayerWarpData)->unk_00 = 45;
-  if (ENTITY_DATA(p, PlayerWarpData)->unk_0C != 0 && ENTITY_DATA(p, PlayerWarpData)->unk_0C != ((struct GameState *) (&gGameState))->unk_196)
+  if (ENTITY_DATA(p, PlayerWarpData)->unk_0C != 0 && ENTITY_DATA(p, PlayerWarpData)->unk_0C != gGameState.unk_196)
   {
-    ((struct GameState *) (&gGameState))->unk_196 = ENTITY_DATA(p, PlayerWarpData)->unk_0C;
-    EnemyList_SpawnSection(((struct GameState *) (&gGameState))->unk_C8);
+    gGameState.unk_196 = ENTITY_DATA(p, PlayerWarpData)->unk_0C;
+    EnemyList_SpawnSection(gGameState.unk_C8);
   }
-  ((struct GameState *) (&gGameState))->unk_198 = p;
+  gGameState.unk_198 = p;
   m4aSongNumStart(109);
   p->state++;
 }
 
 void PlayerWarp_HidePlayer(struct Entity *arg0)
 {
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   s32 v = ENTITY_DATA(arg0, PlayerWarpData)->unk_00--;
   if (v == 0)
   {
@@ -92,8 +92,8 @@ void PlayerWarp_HidePlayer(struct Entity *arg0)
     {
       ENTITY_DATA(arg0, PlayerWarpData)->unk_04 = 120;
     }
-    ((s32 (*)(s32, s8, s32)) Sprite_SetAnim)(M2C_FIELD(arg0, s32 *, 0x34), (s8) ((u8) arg0->direction), 0);
-    M2C_FIELD(e->stats, s32 *, 44) |= 8;
+    ((s32 (*)(s32, s8, s32)) Sprite_SetAnim)(arg0->sprite, (s8) ((u8) arg0->direction), 0);
+    *((s32 *) (&e->stats->unk_2C)) |= 8;
     arg0->state++;
     m4aSongNumStart(110);
   }
@@ -101,7 +101,7 @@ void PlayerWarp_HidePlayer(struct Entity *arg0)
 
 void PlayerWarp_Travel(struct Entity *p)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   p->posX = (p->accelX - p->velX) * ENTITY_DATA(p, PlayerWarpData)->unk_00 / ENTITY_DATA(p, PlayerWarpData)->unk_04 + p->velX;
   p->posY = (p->accelY - p->velY) * ENTITY_DATA(p, PlayerWarpData)->unk_00 / ENTITY_DATA(p, PlayerWarpData)->unk_04 + p->velY;
   p->posZ = (p->accelZ - p->velZ) * ENTITY_DATA(p, PlayerWarpData)->unk_00 / ENTITY_DATA(p, PlayerWarpData)->unk_04 + p->velZ;
@@ -124,10 +124,10 @@ void PlayerWarp_Travel(struct Entity *p)
 void PlayerWarp_Arrive(struct Entity *arg0)
 {
   struct Entity *v0;
-  v0 = ((struct GameState *) (&gGameState))->unk_134;
-  M2C_FIELD(v0, volatile s32 *, 4) = arg0->accelX;
-  M2C_FIELD(v0, volatile s32 *, 8) = arg0->accelY;
-  M2C_FIELD(v0, volatile s32 *, 0xC) = arg0->accelZ;
+  v0 = gGameState.unk_134;
+  v0->posX = arg0->accelX;
+  v0->posY = arg0->accelY;
+  v0->posZ = arg0->accelZ;
   if (ENTITY_DATA(arg0, PlayerWarpData)->unk_00-- == 0)
   {
     arg0->state += 1;
@@ -140,15 +140,15 @@ void PlayerWarp_End(struct Entity *arg0)
 {
   struct Entity *v1;
   struct Entity *v0;
-  v1 = ((struct GameState *) (&gGameState))->unk_134;
+  v1 = gGameState.unk_134;
   v1->flags &= 0x7FFFFF7E;
   v0 = v1;
-  M2C_FIELD(v0->stats, s32 *, 0x2C) = 0xFFFFDFF7 & M2C_FIELD(v0->stats, s32 *, 0x2C);
-  ((struct GameState *) (&gGameState))->unk_134->posX = arg0->accelX;
+  v0->stats->unk_2C = 0xFFFFDFF7 & ((s32) v0->stats->unk_2C);
+  gGameState.unk_134->posX = arg0->accelX;
   v0->posY = arg0->accelY;
   v1->posZ = arg0->accelZ;
-  ((struct GameState *) (&gGameState))->unk_198 = v0;
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  gGameState.unk_198 = v0;
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -163,12 +163,12 @@ typedef struct { s16 f0, f2; u8 p4[0xC]; u16 f10, f12, f14, f16, f18; u8 p1A[6];
 
 void PaletteAnim_SpawnForStage(void)
 {
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
-  s32 a = ((struct GameState *) (&gGameState))->unk_CC << 8 | ((struct GameState *) (&gGameState))->unk_CD;
-  s32 b = ((struct GameState *) (&gGameState))->unk_CC << 16 | ((struct GameState *) (&gGameState))->unk_CD << 8 | ((struct GameState *) (&gGameState))->unk_CE;
+  struct Entity *e = gGameState.unk_134;
+  s32 a = gGameState.unk_CC << 8 | gGameState.unk_CD;
+  s32 b = gGameState.unk_CC << 16 | gGameState.unk_CD << 8 | gGameState.unk_CE;
   if (((St_038908 *) e->stats)->f2C & 0x1000)
   {
-    switch (((struct GameState *) (&gGameState))->unk_CC)
+    switch (gGameState.unk_CC)
     {
       case 2:
         PaletteAnim_Spawn(5);
@@ -188,7 +188,7 @@ void PaletteAnim_SpawnForStage(void)
       PaletteAnim_Spawn(18);
     return;
   }
-  switch (((struct GameState *) (&gGameState))->unk_CC)
+  switch (gGameState.unk_CC)
   {
     case 3:
       if (b != 0x30401)
@@ -205,7 +205,7 @@ void PaletteAnim_SpawnForStage(void)
 
     case 7:
       PaletteAnim_Spawn(17);
-      if (((struct GameState *) (&gGameState))->unk_CE != 10)
+      if (gGameState.unk_CE != 10)
       PaletteAnim_Spawn(15);
       break;
 
@@ -373,7 +373,7 @@ void PaletteAnim_Cycle(struct Entity *arg0)
   u32 v1;
   struct LogoWork *v0;
   v0 = ENTITY_DATA(arg0, PaletteAnimData)->unk_00;
-  v1 = (((u32) M2C_FIELD((struct GameState *) (&gGameState), volatile s32 *, 0x16C)) >> 4U) % ((u32) ENTITY_DATA(arg0, PaletteAnimData)->unk_08);
+  v1 = (((u32) gGameState.unk_16C) >> 4U) % ((u32) ENTITY_DATA(arg0, PaletteAnimData)->unk_08);
   ((s32 (*)(void *, s32, s32, u32, s32, s32)) Ct_LoadPaletteRange)(v0, ENTITY_DATA(arg0, PaletteAnimData)->unk_04, v1, 1U, 0, 1);
 }
 
@@ -404,7 +404,7 @@ void GaugeFlash_Spawn(void)
 
 void GaugeFlash_Cycle(struct Entity *arg0)
 {
-  Palette_SetColor(0xD6, Ct_GetPaletteColor(M2C_FIELD(ENTITY_DATA(arg0, GaugeFlashData), void **, 0), (((struct GameState *) (&gGameState))->unk_16C >> 1) % ((u32) ENTITY_DATA(arg0, GaugeFlashData)->unk_08), 6));
+  Palette_SetColor(0xD6, Ct_GetPaletteColor(ENTITY_DATA(arg0, GaugeFlashData)->unk_00, (gGameState.unk_16C >> 1) % ((u32) ENTITY_DATA(arg0, GaugeFlashData)->unk_08), 6));
   if (Player_GetSpecialGaugeSurplus() < 0)
   {
     arg0->state += 1;
@@ -414,7 +414,7 @@ void GaugeFlash_Cycle(struct Entity *arg0)
 void GaugeFlash_End(struct Entity *arg0)
 {
   s32 temp_r4;
-  temp_r4 = ((s8) ((struct GameState *) (&gGameState))->unk_105) * 2 + 2;
+  temp_r4 = ((s8) gGameState.unk_105) * 2 + 2;
   Palette_LoadSlot(0xD, 0, Ct_GetPalette(TpArchive_GetFile(GameplayPack_GetFile(0xF), temp_r4), 1));
   Entity_Clear(arg0);
 }
@@ -445,7 +445,7 @@ s32 CharSwitch_Start(s32 a)
   s32 n;
   s32 j;
   Key_038D44 *k;
-  e = (*((Gm_038D44 *) ((struct GameState *) (&gGameState)))).pl;
+  e = (*((Gm_038D44 *) &gGameState)).pl;
   if (((Ent_038D44 *) e)->st->f2C & 4)
   {
     if (Progress_IsFlag80Set() == 1)
@@ -545,13 +545,13 @@ s32 CharSwitch_Start(s32 a)
   }
 
   ((Ent_038D44 *) p)->flags |= 0x100000;
-  e = (*((Gm_038D44 *) ((struct GameState *) (&gGameState)))).pl;
+  e = (*((Gm_038D44 *) &gGameState)).pl;
   ((Ent_038D44 *) e)->flags |= 0x80000001;
   ((Ent_038D44 *) e)->st->f2C |= 0x2008;
   ((Ent_038D44 *) p)->x = ((Ent_038D44 *) e)->x;
   ((Ent_038D44 *) p)->y = ((Ent_038D44 *) e)->y;
   ((Ent_038D44 *) p)->z = ((Ent_038D44 *) e)->z;
-  k = (*((Gm_038D44 *) ((struct GameState *) (&gGameState)))).k;
+  k = (*((Gm_038D44 *) &gGameState)).k;
   k->a = 0;
   k->b = 0;
   k->c = 0;
@@ -563,14 +563,14 @@ void FreePlayerShots(struct Entity *arg0)
 {
   s32 var_r5;
   u8 *var_r4;
-  var_r4 = ((struct GameState *) (&gGameState))->unk_130;
+  var_r4 = gGameState.unk_130;
   var_r5 = 0x47;
   do
   {
     if (((struct Entity *) var_r4)->flags & 0x04000000)
     {
-      Sprite_Free(M2C_FIELD((struct Entity *) var_r4, u32 *, 0x34));
-      StatsPool_Free(M2C_FIELD((struct Entity *) var_r4, s32 *, 0x38));
+      Sprite_Free(((struct Entity *) var_r4)->sprite);
+      StatsPool_Free(((struct Entity *) var_r4)->stats);
       Entity_Clear(var_r4);
     }
     var_r5 -= 1;
@@ -586,7 +586,7 @@ void CharSwitch_Init(struct Entity *arg0)
 
 void CharSwitch_Apply(struct Entity *arg0)
 {
-  struct Entity *p = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *p = gGameState.unk_134;
   s32 f;
   p->flags &= 0x7FFFFFFE;
   ((St_039050 *) p->stats)->flags &= ~0x2008;
@@ -627,7 +627,7 @@ void CharSwitch_WaitAnim(struct Entity *arg0)
 
 void CharSwitch_Destroy(struct Entity *arg0)
 {
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -645,7 +645,7 @@ void PlayerEffect_Draw(struct Entity *arg0)
 
 void PlayerEffect_FollowPlayer(struct Entity *arg0)
 {
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   switch (ENTITY_DATA(arg0, PlayerEffectData)->unk_00)
   {
     case 0:
@@ -692,7 +692,7 @@ void PlayerEffect_Spawn(u32 k)
   p->callback = PlayerEffect_Draw;
   p->state = 0;
   p->sprite = s;
-  q = ((struct GameState *) (&gGameState))->unk_134;
+  q = gGameState.unk_134;
   p->posX = q->posX;
   p->posY = q->posY;
   p->posZ = q->posZ;
@@ -776,7 +776,7 @@ void PlayerEffect_Run(struct Entity *arg0)
 
 void PlayerEffect_Destroy(struct Entity *arg0)
 {
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -813,7 +813,7 @@ void ChargeEffect_Spawn(void)
       temp_r0->callback = ChargeEffect_Draw;
       temp_r0->state = 0;
       temp_r0->sprite = temp_r0_2;
-      temp_r4 = ((struct GameState *) (&gGameState))->unk_134;
+      temp_r4 = gGameState.unk_134;
       temp_r0->posX = temp_r4->posX;
       temp_r0->posY = temp_r4->posY;
       temp_r0->posZ = temp_r4->posZ + 0xFFFFFF00;
@@ -830,10 +830,10 @@ void ChargeEffect_Spawn(void)
 
 void ChargeEffect_Start(struct ChargeEffectInfo *arg0)
 {
-  if (((struct ChargeEffectStats *) ((struct GameState *) (&gGameState))->unk_134->stats)->unk_28 == 0x5A)
+  if (((struct ChargeEffectStats *) gGameState.unk_134->stats)->unk_28 == 0x5A)
   {
     m4aSongNumStart(0x39);
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), (s8) arg0->unk_2F, 0);
+    Sprite_SetAnim(arg0->unk_34, (s8) arg0->unk_2F, 0);
     arg0->unk_3C = ChargeEffect_Draw;
     arg0->unk_02 += 1;
   }
@@ -841,9 +841,9 @@ void ChargeEffect_Start(struct ChargeEffectInfo *arg0)
 
 void ChargeEffect_WaitFull(struct Entity *arg0)
 {
-  if (((struct ChargeEffectStats *) ((struct GameState *) (&gGameState))->unk_134->stats)->unk_28 == 2)
+  if (((struct ChargeEffectStats *) gGameState.unk_134->stats)->unk_28 == 2)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), (s8) ((u8) arg0->direction), 1);
+    Sprite_SetAnim(arg0->sprite, (s8) ((u8) arg0->direction), 1);
     Sound_StopPlayers(0x20);
     m4aSongNumStart(0x65);
     ENTITY_DATA(arg0, ChargeEffectData)->unk_00 = 0x1E;
@@ -866,7 +866,7 @@ void ChargeEffect_WaitSound(struct Entity *arg0)
 
 void ChargeEffect_WaitRelease(struct Entity *arg0)
 {
-  if (((struct ChargeEffectStats *) ((struct GameState *) (&gGameState))->unk_134->stats)->unk_2C & 0x100)
+  if (((struct ChargeEffectStats *) gGameState.unk_134->stats)->unk_2C & 0x100)
   {
     Sound_StopPlayers(0x20);
     arg0->state += 1;
@@ -877,9 +877,9 @@ void ChargeEffect_Destroy(struct Entity *arg0)
 {
   struct ChargeEffectStats *temp_r2;
   Sound_StopPlayers(0x20);
-  temp_r2 = ((struct GameState *) (&gGameState))->unk_134->stats;
+  temp_r2 = gGameState.unk_134->stats;
   temp_r2->unk_2C &= 0xFDFFFFFF;
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -889,7 +889,7 @@ s32 Player_GetSpecialGauge_039524(void *arg0) __asm__("Player_GetSpecialGauge");
 
 void ChargeEffect_Update(struct Entity *p)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState_039524))->unk_134;
+  struct Entity *q = ((struct GameState *) &gGameState_039524)->unk_134;
   struct ChargeEffectStats *st = q->stats;
   p->posX = q->posX;
   p->posY = q->posY;
@@ -927,7 +927,7 @@ void EnemyStopTimer_Draw(struct Entity *arg0)
 
 void EnemyStopTimer_UpdatePos(struct Entity *p)
 {
-  u32 t = ((struct GameState *) (&gGameState))->unk_16C << 2 & 0xFF;
+  u32 t = gGameState.unk_16C << 2 & 0xFF;
   s32 a;
   s32 b;
   s32 i;
@@ -952,7 +952,7 @@ void EnemyStopTimer_UpdatePos(struct Entity *p)
   }
   a = gSineTable[(i = t) + 64] / 512;
   b = gSineTable[i] / 512;
-  p->posX = ((struct GameState *) (&gGameState))->unk_E4 - (i = ENTITY_DATA(p, Vec2)->x * 150 / ENTITY_DATA(p, Vec2)->y) + a;
+  p->posX = gGameState.unk_E4 - (i = ENTITY_DATA(p, Vec2)->x * 150 / ENTITY_DATA(p, Vec2)->y) + a;
   p->posY = b + 130;
 }
 
@@ -970,7 +970,7 @@ void EnemyStopTimer_Spawn(void)
     p->callback = EnemyStopTimer_Draw;
     p->state = 0;
     p->sprite = s;
-    q = ((struct GameState *) (&gGameState))->unk_134;
+    q = gGameState.unk_134;
     EnemyStopTimer_UpdatePos(p);
     ENTITY_DATA(p, Vec2)->x = 300;
     ENTITY_DATA(p, Vec2)->y = (ENTITY_DATA(p, Vec2)->x = Accessory_ApplyEffect(q, 1, 4, 300));
@@ -985,7 +985,7 @@ void EnemyStopTimer_Spawn(void)
 void EnemyStopTimer_Start(struct Entity *arg0)
 {
   TimeFreeze_BeginForItem();
-  ((struct GameState *) (&gGameState))->unk_106 = 1;
+  gGameState.unk_106 = 1;
   EnemyStopTimer_UpdatePos(arg0);
   m4aSongNumStart(0x25E);
   arg0->state += 1;

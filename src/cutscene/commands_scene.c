@@ -5,7 +5,7 @@ s32 CutsceneCmd_AlphaFadeOut(struct LogoWork *arg0, struct CutsceneCmdInfo2 *arg
   gCutsceneCmdU16 = arg0->unk_B4;
   arg1->unk_198 |= 0x1000;
   Fader_StartOut(((u8 *) arg1) + 0x1D0, arg0->unk_B4->unk_02);
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -13,12 +13,12 @@ s32 CutsceneCmd_SetWinInLayers(struct LogoWork *arg0, s32 arg1)
 {
   u16 a;
   u16 v;
-  *((u16 **) (&gCutsceneCmdU16)) = arg0->unk_B4;
-  a = Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) (&gCutsceneCmdU16))))->unk_02);
+  *((u16 **) &gCutsceneCmdU16) = arg0->unk_B4;
+  a = Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) &gCutsceneCmdU16)))->unk_02);
   a &= 0x3F;
   a |= 0x20;
   v = LcdShadow_GetReg(arg1 + 0x334, 1);
-  if (((struct CutsceneCmdInfo *) (*((u16 **) (&gCutsceneCmdU16))))->unk_00 != 0x143)
+  if (((struct CutsceneCmdInfo *) (*((u16 **) &gCutsceneCmdU16)))->unk_00 != 0x143)
   {
     a |= v & 0x3F00;
   }
@@ -31,7 +31,7 @@ s32 CutsceneCmd_SetWinInLayers(struct LogoWork *arg0, s32 arg1)
   {
     LcdShadow_SetReg(((u8 *) arg1) + 0x334, 1, a);
   }
-  M2C_FIELD(arg0, u8 **, 0xB4) += 4;
+  *((u8 **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -40,8 +40,8 @@ s32 CutsceneCmd_SetWinOutLayers(struct LogoWork *arg0, s32 arg1)
   u16 v;
   u16 w;
   s32 x;
-  *((u16 **) (&gCutsceneCmdU16)) = arg0->unk_B4;
-  v = Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) (&gCutsceneCmdU16))))->unk_02);
+  *((u16 **) &gCutsceneCmdU16) = arg0->unk_B4;
+  v = Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) &gCutsceneCmdU16)))->unk_02);
   v &= 0x3F;
   v |= 0x20;
   w = LcdShadow_GetReg(arg1 + 0x334, 2);
@@ -50,7 +50,7 @@ s32 CutsceneCmd_SetWinOutLayers(struct LogoWork *arg0, s32 arg1)
   {
     LcdShadow_SetReg(arg1 + 0x334, 2, x);
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -61,8 +61,8 @@ s32 CutsceneCmd_StartPaletteEffect(struct LogoWork *arg0, struct CutsceneCmdInfo
   s32 a;
   s32 b;
   u16 c;
-  *((u8 **) (&gCutsceneCmdBytes)) = arg0->unk_B4;
-  n = M2C_FIELD((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))), u8 *, 2);
+  *((u8 **) &gCutsceneCmdBytes) = arg0->unk_B4;
+  n = *((u8 *) (&((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_02));
   p = 0;
   if (((s32 (*)(void *)) StoryActor_IsObjType)(arg0) != 0)
   {
@@ -77,40 +77,40 @@ s32 CutsceneCmd_StartPaletteEffect(struct LogoWork *arg0, struct CutsceneCmdInfo
       p = arg1->unk_30C + n * 32;
     }
   }
-  a = (u8) ((u16) ((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_06);
-  b = ((u16) ((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_06) >> 8;
+  a = (u8) ((u16) ((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_06);
+  b = ((u16) ((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_06) >> 8;
   if (p != 0)
   {
-    if (((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_00 == 0x158)
+    if (((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_00 == 0x158)
     {
-      c = ((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_04;
+      c = ((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_04;
     }
     else
     {
       c = 0x20;
     }
     arg1 = ((u8 *) arg1) + (n * 0x34 + 0x39C);
-    if (((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_00 == 0x159)
+    if (((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_00 == 0x159)
     {
-      PaletteFade_SetChannelMix(arg1, p, n, a, b, M2C_FIELD((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))), u8 *, 3));
+      PaletteFade_SetChannelMix(arg1, p, n, a, b, M2C_FIELD((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)), u8 *, 3));
     }
     else
     {
-      ((void (*)(u16 *, s32, u16, u8, s32, s32, s32)) PaletteFade_StartScale)(arg1, p, c, n, a, b, M2C_FIELD((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))), u8 *, 3));
-      if (((struct CutsceneCmdInfo *) (*((u8 **) (&gCutsceneCmdBytes))))->unk_00 == 0x157)
+      ((void (*)(u16 *, s32, u16, u8, s32, s32, s32)) PaletteFade_StartScale)(arg1, p, c, n, a, b, M2C_FIELD((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)), u8 *, 3));
+      if (((struct CutsceneCmdInfo *) (*((u8 **) &gCutsceneCmdBytes)))->unk_00 == 0x157)
       {
         arg1->unk_26 = 0;
       }
     }
   }
-  M2C_FIELD(arg0, u8 **, 0xB4) += 8;
+  *((u8 **) (&arg0->unk_B4)) += 8;
   return 1;
 }
 
 s32 CutsceneCmd_LoadBackground(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
 {
   gCutsceneCmdS16 = arg0->unk_B4;
-  arg1->unk_108 = M2C_FIELD(arg0->unk_B4, s16 *, 2);
+  arg1->unk_108 = (s16) arg0->unk_B4->unk_02;
   arg1->unk_E4 |= 2;
   arg0->unk_B4 = &arg0->unk_B4->unk_04;
   return 1;
@@ -177,9 +177,9 @@ s32 CutsceneCmd_LetterboxOut(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg
 s32 CutsceneCmd_LoadVignette(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
 {
   gCutsceneCmdU16 = arg0->unk_B4;
-  if (0 != StoryPicture_Decompress(arg0->unk_B4->unk_02, M2C_FIELD(arg1, s32 *, 0x2F0)))
+  if (0 != StoryPicture_Decompress(arg0->unk_B4->unk_02, arg1->unk_2F0))
   {
-    LcdShadow_SetBgGraphic(((u8 *) arg1) + 0x334, 2U, M2C_FIELD(arg1, s32 *, 0x2F0), 1);
+    LcdShadow_SetBgGraphic(((u8 *) arg1) + 0x334, 2U, arg1->unk_2F0, 1);
   }
   arg0->unk_B4 = &arg0->unk_B4->unk_04;
   return 1;
@@ -216,7 +216,7 @@ s32 CutsceneCmd_DrawVignetteMap(struct LogoWork *arg0, struct CutsceneCmdInfo3 *
     w = 0x94;
   }
   LcdShadow_LoadBgMap(((s32) q) + 0x334, q->unk_2EC, 2, 0, 29, w);
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -224,9 +224,9 @@ s32 CutsceneCmd_ShowVignetteLayer(struct LogoWork *arg0, s32 arg1)
 {
   u16 v;
   u16 w;
-  *((s16 **) (&gCutsceneCmdS16)) = arg0->unk_B4;
+  *((s16 **) &gCutsceneCmdS16) = arg0->unk_B4;
   w = (v = LcdShadow_GetReg(arg1 + 0x334, 0));
-  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16))))->unk_02) == 0)
+  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16)))->unk_02) == 0)
   {
     v |= 0x400;
   }
@@ -238,7 +238,7 @@ s32 CutsceneCmd_ShowVignetteLayer(struct LogoWork *arg0, s32 arg1)
   {
     LcdShadow_SetReg(arg1 + 0x334, 0, v);
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -264,8 +264,8 @@ s32 CutsceneCmd_BannerSlideOut(struct LogoWork *arg0, struct CutsceneCmdInfo3 *a
 
 s32 CutsceneCmd_ShowBanner(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
 {
-  *((s16 **) (&gCutsceneCmdS16)) = arg0->unk_B4;
-  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16))))->unk_02) == 0)
+  *((s16 **) &gCutsceneCmdS16) = arg0->unk_B4;
+  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16)))->unk_02) == 0)
   {
     arg1->unk_198 |= 0x800;
   }
@@ -273,7 +273,7 @@ s32 CutsceneCmd_ShowBanner(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
   {
     arg1->unk_198 &= ~0x800;
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -335,7 +335,7 @@ s32 Cutscene_GetSlotX(s32 arg0)
 s32 CutsceneCmd_SetSlotPosition(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
 {
   StoryCmd_ReadScalar(arg0, &arg0->unk_04, 4);
-  M2C_FIELD(arg0, s32 *, 0) = Cutscene_GetSlotX(arg1->unk_104) << 8;
+  *((s32 *) (&arg0->unk_00)) = Cutscene_GetSlotX(arg1->unk_104) << 8;
   return 1;
 }
 
@@ -402,7 +402,7 @@ s32 CutsceneCmd_ShowText(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1)
   }
   else
   {
-    arg0->unk_E0 = CutsceneContext_GetTextPointer(arg0, M2C_FIELD(gCutsceneCmdS16, s16 *, 2));
+    arg0->unk_E0 = CutsceneContext_GetTextPointer(arg0, (s16) gCutsceneCmdS16->unk_02);
   }
   arg0->unk_B4 = &arg0->unk_B4->unk_04;
   return 1;
@@ -413,14 +413,14 @@ s32 CutsceneCmd_ShowTextFromList(struct LogoWork *arg0, struct CutsceneCmdInfo3 
   s32 v0;
   struct LogoWork *temp_r0_2;
   gCutsceneCmdS16x2 = arg0->unk_B4;
-  temp_r0_2 = CutsceneContext_GetTextPointer(arg0, M2C_FIELD(arg0->unk_B4, s16 *, 2));
+  temp_r0_2 = CutsceneContext_GetTextPointer(arg0, (s16) arg0->unk_B4->unk_02);
   if (arg0->unk_BC == 5)
   {
     v0 = arg1->unk_318 - 1;
   }
   else
   {
-    v0 = M2C_FIELD(gCutsceneCmdS16x2, s16 *, 4);
+    v0 = (s16) gCutsceneCmdS16x2->unk_04;
   }
   temp_r0_2 = StoryArchive_GetFile(temp_r0_2, v0);
   if (temp_r0_2 != 0)
@@ -471,7 +471,7 @@ s32 CutsceneCmd_ShowPicture(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1
   }
   else
   {
-    temp_r0_2 = Cutscene_FindPictureSlot(arg1, M2C_FIELD(gCutsceneCmdS16, s16 *, 2));
+    temp_r0_2 = Cutscene_FindPictureSlot(arg1, gCutsceneCmdS16->unk_02);
     if (temp_r0_2 != -1)
     {
       arg0->unk_D0 = 8;
@@ -480,10 +480,10 @@ s32 CutsceneCmd_ShowPicture(struct LogoWork *arg0, struct CutsceneCmdInfo3 *arg1
       arg0->unk_DE = 0;
       if (arg1->unk_330[temp_r0_2] != ((s16) gCutsceneCmdS16->unk_02))
       {
-        temp_r0 = StorySelect_GetGraphic(M2C_FIELD(gCutsceneCmdS16, s16 *, 2));
+        temp_r0 = StorySelect_GetGraphic((s16) gCutsceneCmdS16->unk_02);
         if (temp_r0 != 0)
         {
-          arg1->unk_330[temp_r0_2] = M2C_FIELD(gCutsceneCmdS16, s16 *, 2);
+          arg1->unk_330[temp_r0_2] = gCutsceneCmdS16->unk_02;
           Graphic_LoadObj(temp_r0, (temp_r0_2 << 0xB) + 0x5E80, temp_r0_2 + 9, 0);
         }
       }
@@ -497,7 +497,7 @@ s32 CutsceneCmd_SetPictureFrame(struct LogoWork *arg0)
 {
   gCutsceneCmdU16 = arg0->unk_B4;
   arg0->unk_DE = arg0->unk_B4->unk_02;
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 

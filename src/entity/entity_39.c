@@ -4,18 +4,18 @@ void Entity39_Draw(struct Entity *e)
 {
   s32 x;
   s32 y;
-  y = (e->posZ >> 8) - (e->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
+  y = (e->posZ >> 8) - (e->posY >> 8) - gInput.unk_64;
   if (((u8) (e->direction - 3)) <= 2 && y < -20)
   {
-    x = (e->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-    y = (e->posZ >> 8) - ((struct Input *) (&gInput))->unk_64;
+    x = (e->posX >> 8) - gInput.unk_62;
+    y = (e->posZ >> 8) - gInput.unk_64;
     ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(e->sprite, e->direction, x, y);
   }
   else
     if (y < -48)
   {
-    x = (e->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-    y = (e->posZ >> 8) - ((struct Input *) (&gInput))->unk_64;
+    x = (e->posX >> 8) - gInput.unk_62;
+    y = (e->posZ >> 8) - gInput.unk_64;
     ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(e->sprite, e->direction, x, y);
   }
   else
@@ -176,7 +176,7 @@ void Entity39_State2_Sub4(struct Entity *self, struct Entity39Data *data)
     v.z = self->posZ;
     if (Entity70_Spawn(&v, self, data->unk_06 * 40))
     {
-      M2C_FIELD(data, u8 *, 8)++;
+      data->unk_08++;
       m4aSongNumStart(227);
     }
     if (--data->unk_06 == 0)
@@ -396,7 +396,7 @@ void Entity39_State2_Sub15(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State2_Sub16(struct Entity *self, struct Entity39Data *data)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (data->unk_02 & 1)
   {
     data->unk_00 = 0x3C;
@@ -409,14 +409,14 @@ void Entity39_State2_Sub16(struct Entity *self, struct Entity39Data *data)
   {
     if (data->unk_02 & 0x80)
     {
-      Vec3_FromDirection(self->direction + 4 & 7, v, 1, 0x10);
+      Vec3_FromDirection(self->direction + 4 & 7, &v, 1, 0x10);
     }
     else
     {
-      Vec3_FromDirection(self->direction, v, 1, 0x10);
+      Vec3_FromDirection(self->direction, &v, 1, 0x10);
     }
-    self->velX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->velZ += ((struct Entity *) v)->posY;
+    self->velX += v.x;
+    self->velZ += ((struct Entity *) &v)->posY;
     VecXZ_ClampLength(&self->velX, 0x400);
   }
 }
@@ -526,7 +526,7 @@ s32 Entity39_PlayDelayedSound(struct Entity *arg0)
   struct Entity *temp_r2;
   temp_r2 = ENTITY_DATA(arg0, Entity39Data)->unk_0C;
   v0 = 0x44;
-  if (M2C_FIELD(ENTITY_DATA(arg0, Entity39Data)->unk_0C, u16 *, 0) == 0x3903 && !(0x8000 & M2C_FIELD((struct Entity *) (((u8 *) temp_r2) + v0), u16 *, 2)))
+  if (*((u16 *) (&ENTITY_DATA(arg0, Entity39Data)->unk_0C->active)) == 0x3903 && !(0x8000 & M2C_FIELD((struct Entity *) (((u8 *) temp_r2) + v0), u16 *, 2)))
   {
     m4aSongNumStart(0xE4);
   }
@@ -535,28 +535,28 @@ s32 Entity39_PlayDelayedSound(struct Entity *arg0)
 
 void Entity39_State2(struct Entity *a, struct Entity39Data *b)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 d;
   struct Entity *p;
   Entity39_UpdateContactHit(a, b);
   gEntity39State2Funcs[a->substate](a, b);
   if (a->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = (((struct Entity *) v)->posX = (((struct Entity *) v)->posY = 0));
+    v.x = (((struct Entity *) &v)->posX = (((struct Entity *) &v)->posY = 0));
     if (a->velX || a->velZ)
     {
-      d = Vec3_GetDirection8(v, &a->velX, w);
-      M2C_FIELD((struct Entity *) w, s32 *, 0) = a->posX + M2C_FIELD((struct Entity *) w, s32 *, 0) * 32;
-      ((struct Entity *) w)->posY = a->posZ + ((struct Entity *) w)->posY * 32;
+      d = Vec3_GetDirection8(&v, &a->velX, &w);
+      w.x = a->posX + w.x * 32;
+      ((struct Entity *) &w)->posY = a->posZ + ((struct Entity *) &w)->posY * 32;
     }
     else
     {
       d = 0;
-      M2C_FIELD((struct Entity *) w, s32 *, 0) = a->posX;
-      ((struct Entity *) w)->posY = a->posZ;
+      w.x = a->posX;
+      ((struct Entity *) &w)->posY = a->posZ;
     }
-    if (MapCollision_TestDir(w, d) == 0)
+    if (MapCollision_TestDir(&w, d) == 0)
     {
       a->posX += a->velX;
       a->posZ += a->velZ;
@@ -626,7 +626,7 @@ void Entity39_State3_Sub3(struct Entity *self, struct Entity39Data *data)
     Sprite_InitEnemyMinPalettes(self->sprite, 0x39, 4);
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0xA);
     self->substate = 4;
-    Entity_InitStats(self, M2C_FIELD(self->stats, s32 *, 0x20), 0xA0);
+    Entity_InitStats(self, self->stats->unk_20, 0xA0);
     temp_r0 = EnemyStats_GetEntry(0, 0xA0);
     self->stats->unk_02 = temp_r0->unk_16;
     self->stats->unk_00 = temp_r0->unk_16;
@@ -719,13 +719,13 @@ void Entity39_State3_Sub8(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State3_Sub9(struct Entity *a, struct Entity39Data *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (b->unk_02 & 1)
   {
-    Vec3_FromDirection(Direction_FromVelocity(&a->velX), v, 24, 1);
-    M2C_FIELD((struct Entity *) v, s32 *, 0) += a->velX;
-    ((struct Entity *) v)->posY += a->velZ;
-    b->unk_04 = CollisionMap_ReflectAngle(&a->posX, v, b->unk_04);
+    Vec3_FromDirection(Direction_FromVelocity(&a->velX), &v, 24, 1);
+    v.x += a->velX;
+    ((struct Entity *) &v)->posY += a->velZ;
+    b->unk_04 = CollisionMap_ReflectAngle(&a->posX, &v, b->unk_04);
   }
   else
   {
@@ -961,7 +961,7 @@ void Entity39_State3_Sub18(struct Entity *self)
   }
   if (self->velX == 0)
   {
-    if (self->posZ >> 8 < ((struct GameState *) (&gGameState))->unk_0A / 2)
+    if (self->posZ >> 8 < gGameState.unk_0A / 2)
     {
       self->velZ = 0x400;
       Entity72_Spawn(self->posX >> 13, (self->posZ >> 13) - 1, 4);
@@ -1067,7 +1067,7 @@ void Entity39_State3_Sub22(struct Entity *self)
   }
   if (self->velZ == 0)
   {
-    if (self->posX >> 8 < ((s32) (((struct GameState *) (&gGameState))->unk_08 + (((u32) ((struct GameState *) (&gGameState))->unk_08) >> 0x1F))) >> 1)
+    if (self->posX >> 8 < ((s32) (gGameState.unk_08 + (((u32) gGameState.unk_08) >> 0x1F))) >> 1)
     {
       self->velX = 0x400;
     }
@@ -1098,7 +1098,7 @@ void Entity39_State3_Sub24(struct Entity *a, struct Entity39Data *b)
   struct Entity *t = Entity_FindPlayerInRadius(a, 0xB504);
   if (t)
   {
-    if (a->posX >> 8 > ((struct GameState *) (&gGameState))->unk_08 / 2)
+    if (a->posX >> 8 > gGameState.unk_08 / 2)
     {
       if (t->posZ < a->posZ)
       {
@@ -1123,9 +1123,9 @@ void Entity39_State3_Sub24(struct Entity *a, struct Entity39Data *b)
   }
   else
   {
-    if (a->posX >> 8 > ((struct GameState *) (&gGameState))->unk_08 / 2)
+    if (a->posX >> 8 > gGameState.unk_08 / 2)
     {
-      if (a->posZ >> 8 > ((struct GameState *) (&gGameState))->unk_0A / 2)
+      if (a->posZ >> 8 > gGameState.unk_0A / 2)
       {
         d = 3;
       }
@@ -1136,7 +1136,7 @@ void Entity39_State3_Sub24(struct Entity *a, struct Entity39Data *b)
     }
     else
     {
-      if (a->posZ >> 8 > ((struct GameState *) (&gGameState))->unk_0A / 2)
+      if (a->posZ >> 8 > gGameState.unk_0A / 2)
       {
         d = 5;
       }
@@ -1184,13 +1184,13 @@ void Entity39_State3_Sub28(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State3(struct Entity *a, struct Entity39Data *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   Entity39_UpdateContactHit(a, b);
   gEntity39State3Funcs[a->substate](a, b);
   if (a->active)
   {
-    Vec3_FromDirection(Direction_FromVelocity(&a->velX), v, 24, 1);
-    b->unk_0B = CollisionMap_GetWallTypeAt(a->posX + a->velX + M2C_FIELD((struct Entity *) v, s32 *, 0), a->posZ + a->velZ + ((struct Entity *) v)->posY);
+    Vec3_FromDirection(Direction_FromVelocity(&a->velX), &v, 24, 1);
+    b->unk_0B = CollisionMap_GetWallTypeAt(a->posX + a->velX + v.x, a->posZ + a->velZ + ((struct Entity *) &v)->posY);
     if (b->unk_02 & 16)
     {
       if (b->unk_0B != 2)
@@ -1206,8 +1206,8 @@ void Entity39_State3(struct Entity *a, struct Entity39Data *b)
       }
       if (a->velX || a->velZ)
       {
-        M2C_FIELD((struct Entity *) v, s32 *, 0) = (((struct Entity *) v)->posX = (((struct Entity *) v)->posY = 0));
-        b->unk_04 = Vec3_GetDirection8(v, &a->velX, v);
+        v.x = (((struct Entity *) &v)->posX = (((struct Entity *) &v)->posY = 0));
+        b->unk_04 = Vec3_GetDirection8(&v, &a->velX, &v);
       }
       if (b->unk_09 <= 0)
       {
@@ -1270,7 +1270,7 @@ void Entity39_State4_Sub2(struct Entity *self, struct Entity39Data *data)
 
 void Entity39_State4_Sub3(struct Entity *a, struct Entity39Data *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (--b->unk_00 <= 0)
   {
     Sound_StopSongIfCurrent(0x108);
@@ -1286,14 +1286,14 @@ void Entity39_State4_Sub3(struct Entity *a, struct Entity39Data *b)
     x += -0x1000;
     y = a->posX;
     y += x;
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = y;
-    ((struct Entity *) v)->posX = a->posY;
+    v.x = y;
+    ((struct Entity *) &v)->posX = a->posY;
     x = Random_Next() % 32 << 8;
     x += -0x1000;
     y = a->posZ;
     y += x;
-    ((struct Entity *) v)->posY = y;
-    Entity8A_Spawn(v, 0x100);
+    ((struct Entity *) &v)->posY = y;
+    Entity8A_Spawn(&v, 0x100);
   }
 }
 

@@ -2,7 +2,7 @@
 
 struct Entity *Entity7C_GetTopPart(void)
 {
-  return M2C_FIELD((struct Entity7CWork *) gSharedWork, s32 *, 0x24);
+  return ((struct Entity7CWork *) gSharedWork)->unk_20[1];
 }
 
 void Entity7D_LinkBelowTopPart(struct Entity *self)
@@ -18,7 +18,7 @@ void Entity7D_LinkBelowTopPart(struct Entity *self)
 
 void Entity7C_FollowPart(struct Entity *a, struct Entity *b, s32 c)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 x;
   s32 z;
   s32 y;
@@ -46,12 +46,12 @@ void Entity7C_FollowPart(struct Entity *a, struct Entity *b, s32 c)
     {
       a->posZ += a->velZ;
     }
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = b->posX - a->posX;
-    ((struct Entity *) v)->posY = b->posZ - a->posZ;
-    if (VecXZ_ClampLength(v, c) > c)
+    v.x = b->posX - a->posX;
+    ((struct Entity *) &v)->posY = b->posZ - a->posZ;
+    if (VecXZ_ClampLength(&v, c) > c)
     {
-      a->posX = b->posX - M2C_FIELD((struct Entity *) v, s32 *, 0);
-      a->posZ = b->posZ - ((struct Entity *) v)->posY;
+      a->posX = b->posX - v.x;
+      a->posZ = b->posZ - ((struct Entity *) &v)->posY;
     }
     a->posY += a->velY;
     a->velY -= 32;
@@ -97,9 +97,9 @@ struct Entity *Entity85_Spawn(struct Entity *a)
   {
     p->callback = Entity7D_DrawWithGauge;
     p->onHit = Entity_OnHitNone;
-    Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 127);
+    Sprite_InitEnemy(p->sprite, 127);
     Sprite_ClearShadow(p->sprite);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 1);
+    Sprite_SetAnim(p->sprite, p->direction, 1);
     Entity_SetHitboxSize(p, 8, 8);
     f = p->flags;
     f &= 0xFF7FFFFF;
@@ -134,6 +134,6 @@ void Entity85_Update(struct Entity *self)
   Entity7C_FollowPart(self, ENTITY_DATA(self, Entity85Data)->unk_00, 0x80);
   self->posZ = ENTITY_DATA(self, Entity85Data)->unk_00->posZ;
   p->unk_0E = (ArcTan2(ENTITY_DATA(self, Entity85Data)->unk_00->posX - self->posX, q->unk_0C) >> 8) - 0x40;
-  t = M2C_FIELD(ENTITY_DATA(self, Entity85Data)->unk_00, u8 *, 0x2F);
+  t = ENTITY_DATA(self, Entity85Data)->unk_00->direction;
   self->direction = t;
 }

@@ -10,7 +10,7 @@ void Entity46_BlockHomeTile(struct Entity *arg0)
     temp_r1 = temp_r0->unk_20;
     if (temp_r1 != 0)
     {
-      CollisionMap_SetTile(M2C_FIELD(temp_r1, s16 *, 4), M2C_FIELD(temp_r1, s16 *, 6), 1U);
+      CollisionMap_SetTile(*((s16 *) (&temp_r1->posX)), M2C_FIELD(temp_r1, s16 *, 6), 1U);
     }
   }
 }
@@ -25,7 +25,7 @@ void Entity46_ClearHomeTile(struct Entity *self)
     temp_r1 = temp_r0->unk_20;
     if (temp_r1 != 0)
     {
-      CollisionMap_SetTile(M2C_FIELD(temp_r1, s16 *, 4), M2C_FIELD(temp_r1, s16 *, 6), 0U);
+      CollisionMap_SetTile(*((s16 *) (&temp_r1->posX)), M2C_FIELD(temp_r1, s16 *, 6), 0U);
     }
   }
 }
@@ -222,7 +222,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
   r = 0;
   if (a->direction == 0 || a->direction == 4)
   {
-    g = (struct GameState *) (&gGameState);
+    g = &gGameState;
     t = g->unk_134;
     x = t->posX;
     if (x > 0)
@@ -245,7 +245,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
   }
   else
   {
-    g = (struct GameState *) (&gGameState);
+    g = &gGameState;
     t = g->unk_134;
     y = t->posX;
     if (y > 0)
@@ -278,7 +278,7 @@ struct Entity *Entity46_FindVisiblePlayer(struct Entity *self, struct Entity46Da
   }
   if (arg1->unk_08 != 0)
   {
-    if (M2C_FIELD(arg1->unk_08, u16 *, 0) != 0x4603)
+    if (*((u16 *) (&arg1->unk_08->active)) != 0x4603)
     {
       arg1->unk_08 = Entity46_FindOtherInSight(self, arg1->unk_04);
     }
@@ -344,7 +344,7 @@ void Entity46_State1(struct Entity *self)
 {
   struct Entity *temp_r1;
   temp_r1 = self->stats->unk_20;
-  self->posX = M2C_FIELD(temp_r1, s16 *, 4) << 8;
+  self->posX = *((s16 *) (&temp_r1->posX)) << 8;
   self->posY = ((s8) temp_r1->substate) << 8;
   self->posZ = M2C_FIELD(temp_r1, s16 *, 6) << 8;
   self->direction = temp_r1->posY & 6;
@@ -383,7 +383,7 @@ void Entity46_State4(struct Entity *self, struct Entity46Data *data)
   {
     m4aSongNumStart(0xC4);
     Game_GotoStageMode();
-    PlayerMask_Set(GetPlayerIndex(M2C_FIELD(data, s32 *, 0xC)), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
     data->unk_02 = 0xFFBF & data->unk_02;
     self->state = 1;
     return;
@@ -395,7 +395,7 @@ void Entity46_State5(struct Entity *self, struct Entity46Data *data)
 {
   if (0x40 & data->unk_02)
   {
-    PlayerMask_Set(GetPlayerIndex(M2C_FIELD(data, s32 *, 0xC)), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
   }
   Entity46_ClearHomeTile(self);
   Enemy_DropRewards(self, &self->posX, self->type);
@@ -432,7 +432,7 @@ void Entity46_Update(struct Entity *self)
   if (self->active != 0)
   {
     temp_r8->unk_00 = 0x14;
-    M2C_FIELD(temp_r8, s16 *, 0x2C) = 0;
+    *((s16 *) (&temp_r8->unk_2C)) = 0;
     if (!(0x8000 & temp_r5->unk_02) && self->flags & 0x80000)
     {
       Entity46_ClearHomeTile(self);

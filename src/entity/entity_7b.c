@@ -2,15 +2,15 @@
 
 void Entity7B_DrawRing(struct Entity *arg0)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 i;
   s16 *t;
-  ((struct Entity *) v)->posX = arg0->posY;
+  ((struct Entity *) &v)->posX = arg0->posY;
   for (i = 0, t = gSineTable; i < 256; i += 8)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->posX + (t[i + 64 & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 256;
-    ((struct Entity *) v)->posY = arg0->posZ + (t[i & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 384;
-    Sprite_Draw(arg0->sprite, v, 0);
+    v.x = arg0->posX + (t[i + 64 & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 256;
+    ((struct Entity *) &v)->posY = arg0->posZ + (t[i & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 384;
+    Sprite_Draw(arg0->sprite, &v, 0);
   }
 
 }
@@ -23,9 +23,9 @@ struct Entity *Entity7B_Spawn(struct Vec3 *arg0, s32 arg1)
     return 0;
   }
   p->callback = Entity7B_DrawRing;
-  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  Sprite_InitEnemy(p->sprite, 0x6D);
   Sprite_ClearShadow(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+  Sprite_SetAnim(p->sprite, p->direction, 2);
   Entity_SetHitboxSize(p, 4, 4);
   p->flags |= 0x100000;
   p->flags |= 0x20000;
@@ -47,7 +47,7 @@ struct Entity *Entity7B_Spawn(struct Vec3 *arg0, s32 arg1)
 
 void Entity7B_Update(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 d;
   s32 temp_r0_3;
   s32 temp_r0_4;
@@ -82,9 +82,9 @@ void Entity7B_Update(struct Entity *self)
           self->posX = temp_r0->posX;
           self->posY = temp_r0->posY;
           self->posZ = temp_r0->posZ;
-          if (Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0) != 0)
+          if (Battle_AttackNearest(self, self->unk_2D, 1, 0) != 0)
           {
-            Player_RequestKnockback(temp_r0, Vec3_GetDirection8(&self->velX, &temp_r0->posX, sp0), 2, 1);
+            Player_RequestKnockback(temp_r0, Vec3_GetDirection8(&self->velX, &temp_r0->posX, &sp0), 2, 1);
             self->state = 0U;
           }
           self->posX = self->velX;

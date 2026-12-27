@@ -42,7 +42,7 @@ struct Entity *Entity03_SpawnType(struct Entity *self, s32 arg1)
     p->onHit = Entity03_OnHit;
     Entity_SetHitboxSize(p, 16, 16);
     Sprite_SetShadowSize3(p->sprite);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+    Sprite_SetAnim(p->sprite, p->direction, 2);
     a = p->stats;
     q = ENTITY_DATA(p, Entity03Data);
     q->unk_08 = a->unk_00;

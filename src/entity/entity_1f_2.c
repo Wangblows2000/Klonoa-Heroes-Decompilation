@@ -6,9 +6,9 @@ void Entity1F_State0(struct Entity *None)
 
 s32 Entity1F_CheckPlayerInRange(struct Entity *arg0, struct Entity1FData *arg1)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r0;
-  struct Entity *temp_r5;
+  struct Vec3 *temp_r5;
   temp_r0 = Entity_FindTargetablePlayerInRadius(arg0, Entity_GetRange1(arg0));
   if (temp_r0 != 0)
   {
@@ -19,7 +19,7 @@ s32 Entity1F_CheckPlayerInRange(struct Entity *arg0, struct Entity1FData *arg1)
     temp_r5 = &temp_r0->posX;
     if (Entity_IsPointOutsideHomeRange(arg0, temp_r5) == 0)
     {
-      arg1->unk_04 = Vec3_GetDirection4(&arg0->posX, temp_r5, sp0);
+      arg1->unk_04 = Vec3_GetDirection4(&arg0->posX, temp_r5, &sp0);
       return 1;
     }
     goto block_5;
@@ -152,7 +152,7 @@ void Entity1F_State4(struct Entity *self, struct Entity1FData *data)
     }
     else
     {
-      if (--M2C_FIELD(data, s16 *, 0) <= 0)
+      if (--(*((s16 *) (&data->unk_00))) <= 0)
       {
         self->state = 1;
       }
@@ -160,7 +160,7 @@ void Entity1F_State4(struct Entity *self, struct Entity1FData *data)
       {
         if (((u16) data->unk_02) & 4)
         {
-          M2C_FIELD(data, u16 *, 2) |= 0x10;
+          data->unk_02 |= 0x10;
           self->state = 1;
         }
         else
@@ -178,18 +178,18 @@ void Entity1F_State4(struct Entity *self, struct Entity1FData *data)
   }
 }
 
-void Entity1F_State5(struct Entity_old *a, struct Entity1FData_old *b)
+void Entity1F_State5(struct Entity *a, struct Entity1FData *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 i;
   s32 x;
   s32 z;
   s32 k;
   s32 d;
   u8 *s = a->stats;
-  v[0] = a->posX;
-  v[1] = a->posY + 0x800;
-  v[2] = a->posZ;
+  v.x = a->posX;
+  v.y = a->posY + 0x800;
+  v.z = a->posZ;
   for (i = 0; i < 8; i++)
   {
     x = (Random_Next() & 0x7F) - 0x3F;
@@ -199,10 +199,10 @@ void Entity1F_State5(struct Entity_old *a, struct Entity1FData_old *b)
     {
       k = 16;
     }
-    v[0] = a->posX + (x << 8);
-    v[1] = a->posY;
-    v[2] = a->posZ + (z << 8);
-    ((void *(*)(void *a, void *b, s16 c, s16 d, s32 e, s32 f, void *g)) Entity53_SpawnLobbedByShooter)(((u8 *) a) + 4, v, k, k + 10, M2C_FIELD(s, s16 *, 20), M2C_FIELD(s, s16 *, 26), a);
+    v.x = a->posX + (x << 8);
+    v.y = a->posY;
+    v.z = a->posZ + (z << 8);
+    ((void *(*)(void *a, void *b, s16 c, s16 d, s32 e, s32 f, void *g)) Entity53_SpawnLobbedByShooter)(((u8 *) a) + 4, &v, k, k + 10, M2C_FIELD(s, s16 *, 20), M2C_FIELD(s, s16 *, 26), a);
   }
 
   d = a->direction;
@@ -259,18 +259,18 @@ void Entity1F_Update(struct Entity *e)
   gEntity1FStateFuncs[e->state](e, p);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&v))->posX = e->velY + e->accelY;
-  ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-  ((struct Entity *) (&w))->posX = 0;
-  ((struct Entity *) (&w))->posY = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  v.x = e->velX + e->accelX;
+  ((struct Entity *) &v)->posX = e->velY + e->accelY;
+  ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-    e->posY += ((struct Entity *) (&v))->posX;
-    e->posZ += ((struct Entity *) (&v))->posY;
+    e->posX += v.x;
+    e->posY += ((struct Entity *) &v)->posX;
+    e->posZ += ((struct Entity *) &v)->posY;
     p->unk_02 &= ~1;
   }
   else
@@ -292,11 +292,11 @@ void Entity1F_Update(struct Entity *e)
   if ((p->unk_02 & 0x8000) == 0)
   {
     st = e->stats;
-    if (M2C_FIELD(st, s16 *, 0x2C))
-      M2C_FIELD(st, s16 *, 0x2C)--;
+    if (*((s16 *) (&st->unk_2C)))
+      (*((s16 *) (&st->unk_2C)))--;
     if (st->unk_00 <= 0)
     {
-      M2C_FIELD(st, s16 *, 0x2C) = 0;
+      *((s16 *) (&st->unk_2C)) = 0;
       p->unk_02 &= 0x8000;
       e->state = 7;
     }

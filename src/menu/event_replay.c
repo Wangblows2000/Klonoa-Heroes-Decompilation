@@ -292,7 +292,7 @@ void EventReplay_StateInit(struct EventReplayInfo *g)
     g->unk_1E = v;
     g->unk_26 = ((Mn_020B60 *) g)->f640[((Mn_020B60 *) g)->f28[g->unk_1C]];
     EventReplay_DrawEventNames(g);
-    g->unk_1A = M2C_FIELD(g, s8 *, 0x1E);
+    g->unk_1A = g->unk_1E;
     g->unk_65C = 0xE8 - (g->unk_22 + 5) * 8 << 8;
     EventReplay_SetListWindowPosition(g->unk_65C >> 8, 0, (g->unk_22 + 5) * 8);
     g->unk_14 = 3;
@@ -341,13 +341,13 @@ void EventReplay_StateFadeInToEvents(struct EventReplayInfo *arg0)
 void EventReplay_StateMainMenu(struct EventReplayInfo *arg0)
 {
   s32 old = arg0->unk_17;
-  if (((struct Input *) (&gInput))->unk_0C & 0x40)
+  if (gInput.unk_0C & 0x40)
   {
     arg0->unk_17 -= 1;
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0C & 0x80)
+    if (gInput.unk_0C & 0x80)
     {
       arg0->unk_17 += 1;
     }
@@ -364,7 +364,7 @@ void EventReplay_StateMainMenu(struct EventReplayInfo *arg0)
   {
     m4aSongNumStart(0x78);
   }
-  if (((struct Input *) (&gInput))->unk_0A & 1)
+  if (gInput.unk_0A & 1)
   {
     if (arg0->unk_17 == 0)
     {
@@ -386,7 +386,7 @@ void EventReplay_StateMainMenu(struct EventReplayInfo *arg0)
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0A & 2)
+    if (gInput.unk_0A & 2)
     {
       arg0->unk_15 = 0;
       arg0->unk_14 = 9;
@@ -400,13 +400,13 @@ void EventReplay_StateSelectChapter(struct EventReplayInfo *p)
 {
   s32 old = p->unk_1C;
   s32 c;
-  if (((struct Input *) (&gInput))->unk_0C & 0x40)
+  if (gInput.unk_0C & 0x40)
   {
     p->unk_1C--;
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0C & 0x80)
+    if (gInput.unk_0C & 0x80)
     {
       p->unk_1C++;
     }
@@ -432,19 +432,19 @@ void EventReplay_StateSelectChapter(struct EventReplayInfo *p)
   {
     p->unk_1D = p->unk_1C;
   }
-  if (((struct Input *) (&gInput))->unk_0A & 1)
+  if (gInput.unk_0A & 1)
   {
     p->unk_26 = ((struct M5C_020E5C *) p)->f640[((struct M5C_020E5C *) p)->f28[c]][0];
     p->unk_1E = 0;
     p->unk_1F = 0;
     EventReplay_DrawEventNames(p);
-    p->unk_1A = M2C_FIELD(p, s8 *, 0x1E);
+    p->unk_1A = p->unk_1E;
     p->unk_14 = 6;
     m4aSongNumStart(0x79);
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0A & 2)
+    if (gInput.unk_0A & 2)
     {
       p->unk_14 = 4;
       m4aSongNumStart(0x26F);
@@ -485,12 +485,12 @@ void EventReplay_StateSlideListIn(struct EventReplayInfo *arg0)
 void EventReplay_StateSelectEvent(struct EventReplayInfo *arg0)
 {
   s32 var_r0;
-  if (0x40 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x40 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_1E - 1U;
     goto block_4;
   }
-  if (0x80 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x80 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_1E + 1;
     block_4:
@@ -513,7 +513,7 @@ void EventReplay_StateSelectEvent(struct EventReplayInfo *arg0)
   {
     arg0->unk_1F = arg0->unk_1E;
   }
-  if (1 & ((struct Input *) (&gInput))->unk_0A)
+  if (1 & gInput.unk_0A)
   {
     arg0->unk_14 = 0xA;
     m4aSongNumStart(0x79);
@@ -521,7 +521,7 @@ void EventReplay_StateSelectEvent(struct EventReplayInfo *arg0)
   }
   else
   {
-    if (2 & ((struct Input *) (&gInput))->unk_0A)
+    if (2 & gInput.unk_0A)
     {
       arg0->unk_14 = 8;
       m4aSongNumStart(0x26F);
@@ -617,12 +617,12 @@ void EventReplay_Init(s32 arg0)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  ((struct Input *) (&gInput))->unk_62 = 0;
-  ((struct Input *) (&gInput))->unk_64 = 0;
-  ((struct EventReplayWork *) gSharedWork)->unk_0C = ((struct GameState *) (&gGameState))->unk_E4;
-  ((struct EventReplayWork *) gSharedWork)->unk_0E = ((struct GameState *) (&gGameState))->unk_E6;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0U;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0U;
+  gInput.unk_62 = 0;
+  gInput.unk_64 = 0;
+  ((struct EventReplayWork *) gSharedWork)->unk_0C = gGameState.unk_E4;
+  ((struct EventReplayWork *) gSharedWork)->unk_0E = gGameState.unk_E6;
+  gGameState.unk_E4 = 0xF0U;
+  gGameState.unk_E6 = 0xA0U;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   EventReplay_InitBgControl();

@@ -46,36 +46,36 @@ void Entity6A_UpdateBgPosition(s32 arg0, s32 arg1)
   {
     x1 = 0;
   }
-  if (x1 > ((struct GameState *) (&gGameState))->unk_E4)
+  if (x1 > gGameState.unk_E4)
   {
-    x1 = ((struct GameState *) (&gGameState))->unk_E4;
+    x1 = gGameState.unk_E4;
   }
   x2 = arg0 + 0x80;
   if (x2 < 0)
   {
     x2 = 0;
   }
-  if (x2 > ((struct GameState *) (&gGameState))->unk_E4)
+  if (x2 > gGameState.unk_E4)
   {
-    x2 = ((struct GameState *) (&gGameState))->unk_E4;
+    x2 = gGameState.unk_E4;
   }
   y1 = arg1 - 0x80;
   if (y1 < 0)
   {
     y1 = 0;
   }
-  if (y1 > ((struct GameState *) (&gGameState))->unk_E6)
+  if (y1 > gGameState.unk_E6)
   {
-    y1 = ((struct GameState *) (&gGameState))->unk_E6;
+    y1 = gGameState.unk_E6;
   }
   y2 = arg1 + 0x80;
   if (y2 < 0)
   {
     y2 = 0;
   }
-  if (y2 > ((struct GameState *) (&gGameState))->unk_E6)
+  if (y2 > gGameState.unk_E6)
   {
-    y2 = ((struct GameState *) (&gGameState))->unk_E6;
+    y2 = gGameState.unk_E6;
   }
   IoRegs_Set(0x04000040, (x1 & 0xFF) << 8 | x2 & 0xFF);
   IoRegs_Set(0x04000044, (y1 & 0xFF) << 8 | y2 & 0xFF);
@@ -224,7 +224,7 @@ void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
   s32 r = 0;
   struct Entity6AData *q;
   struct Entity *p = data->unk_00;
-  if (M2C_FIELD(p, u16 *, 0) != 0x3C03 || ((q = ENTITY_DATA(p, Entity6AData), M2C_FIELD(q, s8 *, 5))) != 3)
+  if (*((u16 *) (&p->active)) != 0x3C03 || ((q = ENTITY_DATA(p, Entity6AData), M2C_FIELD(q, s8 *, 5))) != 3)
   {
     r = 1;
   }
@@ -265,6 +265,6 @@ void Entity6A_Update(struct Entity *self)
   if (self->active != 0)
   {
     temp_r3 = ENTITY_DATA(self, Entity6AData)->unk_00;
-    Entity6A_UpdateBgPosition((temp_r3->posX >> 8) - ((struct Input *) (&gInput))->unk_62, (temp_r3->posZ >> 8) - ((struct Input *) (&gInput))->unk_64);
+    Entity6A_UpdateBgPosition((temp_r3->posX >> 8) - gInput.unk_62, (temp_r3->posZ >> 8) - gInput.unk_64);
   }
 }

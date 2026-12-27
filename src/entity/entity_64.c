@@ -29,8 +29,8 @@ struct Entity *Entity6B_SpawnFromParent(struct Entity *arg0, struct Entity *arg1
   temp_r0->state = 2;
   temp_r0->substate = 4;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  M2C_FIELD(temp_r0->stats, u16 *, 2) = temp_r0_2->unk_16;
-  M2C_FIELD(temp_r0->stats, u16 *, 0) = temp_r0_2->unk_16;
+  temp_r0->stats->unk_02 = temp_r0_2->unk_16;
+  temp_r0->stats->unk_00 = temp_r0_2->unk_16;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -121,7 +121,7 @@ void Entity64_DrawScaled(struct Entity *arg0)
   {
     ((void (*)(s16, s16, void *)) Affine_SetScale)(ENTITY_DATA(arg0, Entity64Data)->unk_0C, ENTITY_DATA(arg0, Entity64Data)->unk_0C, m);
     c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-    Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), c, 0);
+    Sprite_SetAffine(arg0->sprite, c, 0);
     Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
   }
   else
@@ -130,7 +130,7 @@ void Entity64_DrawScaled(struct Entity *arg0)
   }
 }
 
-struct Entity *Entity64_SpawnProjectile(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
+struct Entity *Entity64_SpawnProjectile(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2)
 {
   struct Entity *temp_r0;
   if (arg2 == 1)
@@ -146,10 +146,10 @@ struct Entity *Entity64_SpawnProjectile(struct Entity *arg0, struct Vec3 *arg1, 
     return 0;
   }
   temp_r0->onHit = Entity_OnHitNone;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x64);
-  temp_r0->posX = M2C_FIELD(arg0, s32 *, 0);
-  temp_r0->posY = arg0->posX;
-  temp_r0->posZ = arg0->posY;
+  Sprite_InitEnemy(temp_r0->sprite, 0x64);
+  temp_r0->posX = arg0->x;
+  temp_r0->posY = arg0->y;
+  temp_r0->posZ = arg0->z;
   temp_r0->velX = arg1->x;
   temp_r0->velZ = arg1->z;
   temp_r0->direction = 0U;
@@ -159,7 +159,7 @@ struct Entity *Entity64_SpawnProjectile(struct Entity *arg0, struct Vec3 *arg1, 
   ENTITY_DATA(temp_r0, Entity64Data)->unk_0C = 0x100;
   if (arg2 == 1)
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
     Entity_SetHitboxSize(temp_r0, 0x10, 0x10);
     Sprite_SetShadow(temp_r0->sprite, 2);
     temp_r0->callback = Entity64_DrawScaled;
@@ -167,7 +167,7 @@ struct Entity *Entity64_SpawnProjectile(struct Entity *arg0, struct Vec3 *arg1, 
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 2);
     Entity_SetHitboxSize(temp_r0, 0x18, 0x10);
     Sprite_SetShadow(temp_r0->sprite, 2);
     temp_r0->callback = Entity_DrawSprite2;

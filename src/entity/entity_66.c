@@ -11,11 +11,11 @@ struct Entity *Entity66_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   }
   if (0x10 & EntityType_GetFlags(arg0->type))
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 7);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 7);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 6);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 6);
   }
   temp_r0->posX = arg0->posX;
   temp_r0->posY = arg0->posY;

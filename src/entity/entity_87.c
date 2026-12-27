@@ -10,9 +10,9 @@ struct Entity *Entity87_Spawn(struct Entity *arg0)
   }
   temp_r0->callback = Entity86_DrawGauge;
   temp_r0->onHit = Entity_OnHitNone;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x7E);
+  Sprite_InitEnemy(temp_r0->sprite, 0x7E);
   Sprite_ClearShadow(temp_r0->sprite);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 0);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 0);
   Entity_SetHitboxSize(temp_r0, 8, 8);
   temp_r0->flags |= 0x100;
   ENTITY_DATA(temp_r0, Entity87Data)->unk_00 = arg0;
@@ -35,7 +35,7 @@ void Entity87_State5(struct Entity *self)
   ENTITY_DATA(self, Entity87Data)->unk_08 = temp_r0;
   if (temp_r0 <= 0)
   {
-    (*((struct SharedWork *) (&gSharedWork))).unk_48 = 1;
+    (*((struct SharedWork *) &gSharedWork)).unk_48 = 1;
     self->state = 6;
   }
   var_r4 = gChainLinks;
@@ -52,8 +52,8 @@ extern u8 gSharedWork_003FA8[] __asm__("gSharedWork");
 
 void Entity87_Update(struct Entity *a)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 d;
   struct Entity *t;
   if (!(ENTITY_DATA(a, Entity87Data)->unk_0C & 0x8000) && !(M2C_FIELD(gSharedWork, u16 *, 2) & 0x8000))
@@ -71,18 +71,18 @@ void Entity87_Update(struct Entity *a)
   gEntity87StateFuncs_003FA8[a->state](a);
   if (a->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->velX + a->accelX;
-    ((struct Entity *) v)->posX = a->velY + a->accelY;
-    ((struct Entity *) v)->posY = a->velZ + a->accelZ;
-    M2C_FIELD((struct Entity *) w, s32 *, 0) = 0;
-    ((struct Entity *) w)->posX = 0;
-    ((struct Entity *) w)->posY = 0;
-    d = Vec3_GetDirection8(w, v, w);
+    v.x = a->velX + a->accelX;
+    ((struct Entity *) &v)->posX = a->velY + a->accelY;
+    ((struct Entity *) &v)->posY = a->velZ + a->accelZ;
+    w.x = 0;
+    ((struct Entity *) &w)->posX = 0;
+    ((struct Entity *) &w)->posY = 0;
+    d = Vec3_GetDirection8(&w, &v, &w);
     if (MapCollision_TestDir(&a->posX, d) == 0)
     {
-      a->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      a->posY += ((struct Entity *) v)->posX;
-      a->posZ += ((struct Entity *) v)->posY;
+      a->posX += v.x;
+      a->posY += ((struct Entity *) &v)->posX;
+      a->posZ += ((struct Entity *) &v)->posY;
       ENTITY_DATA(a, Entity87Data)->unk_0C &= ~1;
     }
     else

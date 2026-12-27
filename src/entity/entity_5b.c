@@ -11,10 +11,10 @@ struct Entity *Entity5B_Spawn(struct Entity *self)
     s = e->stats;
     e->active = 3;
     e->type = 91;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
-    e->posX = M2C_FIELD(self, s16 *, 4) << 8;
+    e->flags |= 0x100000;
+    e->flags |= 0x20000;
+    e->flags |= 0x80000000;
+    e->posX = *((s16 *) (&self->posX)) << 8;
     e->posY = ((s8) self->substate) << 8;
     e->posZ = M2C_FIELD(self, s16 *, 6) << 8;
     M2C_FIELD(e, s32 *, 0x44) = self->velX;

@@ -30,17 +30,17 @@ void sub_0804EA18(void)
 
 void Sound_RequestMode1(void)
 {
-  ((struct GameState *) (&gGameState))->unk_121 = 1;
+  gGameState.unk_121 = 1;
 }
 
 void Sound_RequestMode2(void)
 {
-  ((struct GameState *) (&gGameState))->unk_121 = 2;
+  gGameState.unk_121 = 2;
 }
 
 s32 Menu_CheckClearResult(void)
 {
-  if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_03)) == 6)
+  if (((s8) ((u8) gGameState.unk_03)) == 6)
   {
     return 0;
   }
@@ -49,23 +49,23 @@ s32 Menu_CheckClearResult(void)
 
 s8 Game_GetStageResult(void)
 {
-  return (s8) ((struct GameState *) (&gGameState))->unk_120;
+  return (s8) gGameState.unk_120;
 }
 
 void HBlankDma_SetBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 temp_r5;
-  ((struct GameState *) (&gGameState))->unk_188 = 1;
+  gGameState.unk_188 = 1;
   temp_r5 = arg3 * 4;
-  M2C_FIELD(temp_r5 + ((u8 *) ((struct GameState *) (&gGameState))->unk_170), s32 *, 0) = arg0;
-  M2C_FIELD(temp_r5 + ((u8 *) ((struct GameState *) (&gGameState))->unk_178), s32 *, 0) = arg1;
-  M2C_FIELD(temp_r5 + ((u8 *) ((struct GameState *) (&gGameState))->unk_180), s32 *, 0) = arg2;
-  ((struct GameState *) (&gGameState))->unk_189 = arg3;
+  M2C_FIELD(temp_r5 + ((u8 *) gGameState.unk_170), s32 *, 0) = arg0;
+  M2C_FIELD(temp_r5 + ((u8 *) gGameState.unk_178), s32 *, 0) = arg1;
+  M2C_FIELD(temp_r5 + ((u8 *) gGameState.unk_180), s32 *, 0) = arg2;
+  gGameState.unk_189 = arg3;
 }
 
 void HBlankDma_Disable(void)
 {
-  ((struct GameState *) (&gGameState))->unk_188 = 0;
+  gGameState.unk_188 = 0;
 }
 
 s32 Map_ExchangeLayerTilemap(s32 arg0, s32 arg1)
@@ -75,7 +75,7 @@ s32 Map_ExchangeLayerTilemap(s32 arg0, s32 arg1)
   struct GameState *v0;
   u8 *temp_r2;
   u32 temp_r0;
-  v0 = (struct GameState *) (&gGameState);
+  v0 = &gGameState;
   v1 = arg0;
   v2 = 0x10;
   temp_r2 = v1 * 0x24 + ((u32) (((u8 *) v0) + v2));
@@ -89,12 +89,12 @@ struct G4EA_04EAE8 { u8 p[0xD0]; volatile s8 fD0, fD1, fD2; u8 pD3[0x34]; s8 f10
 void Sound_PlayStageBgm(void)
 {
   s32 k;
-  if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f11F == 0)
+  if ((*((struct G4EA_04EAE8 *) &gGameState)).f11F == 0)
   {
     return;
   }
-  k = ((u8) (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).fD0) << 16 | ((u8) (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).fD1) << 8 | ((u8) (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).fD2);
-  switch ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).fD0)
+  k = ((u8) (*((struct G4EA_04EAE8 *) &gGameState)).fD0) << 16 | ((u8) (*((struct G4EA_04EAE8 *) &gGameState)).fD1) << 8 | ((u8) (*((struct G4EA_04EAE8 *) &gGameState)).fD2);
+  switch ((*((struct G4EA_04EAE8 *) &gGameState)).fD0)
   {
     case 1:
 
@@ -123,7 +123,7 @@ void Sound_PlayStageBgm(void)
         {
           if ((k & 0xFFFF00) == 0x10600)
           {
-            if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f107 == 0)
+            if ((*((struct G4EA_04EAE8 *) &gGameState)).f107 == 0)
             {
               m4aSongNumStart(0x199);
             }
@@ -197,7 +197,7 @@ void Sound_PlayStageBgm(void)
     {
       if (k == 0x50406)
       {
-        if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f107 == 0)
+        if ((*((struct G4EA_04EAE8 *) &gGameState)).f107 == 0)
         {
           if (Sound_CheckSongPlaying(400) < 0)
           {
@@ -207,7 +207,7 @@ void Sound_PlayStageBgm(void)
       }
       else
       {
-        if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f11F != 0xFF || (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f107 == 1)
+        if ((*((struct G4EA_04EAE8 *) &gGameState)).f11F != 0xFF || (*((struct G4EA_04EAE8 *) &gGameState)).f107 == 1)
         {
           m4aSongNumStart(5);
         }
@@ -244,7 +244,7 @@ void Sound_PlayStageBgm(void)
     }
     else
     {
-      if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f11F != 0xFF || (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f107 == 1)
+      if ((*((struct G4EA_04EAE8 *) &gGameState)).f11F != 0xFF || (*((struct G4EA_04EAE8 *) &gGameState)).f107 == 1)
       {
         m4aSongNumStart(7);
       }
@@ -256,7 +256,7 @@ void Sound_PlayStageBgm(void)
       break;
 
     case 10:
-      switch ((s8) (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).fD1)
+      switch ((s8) (*((struct G4EA_04EAE8 *) &gGameState)).fD1)
     {
       case 1:
 
@@ -288,16 +288,16 @@ void Sound_PlayStageBgm(void)
 
   }
 
-  if ((*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f11F == 0xFF)
+  if ((*((struct G4EA_04EAE8 *) &gGameState)).f11F == 0xFF)
   {
-    (*((struct G4EA_04EAE8 *) ((struct GameState *) (&gGameState)))).f11F = 0;
+    (*((struct G4EA_04EAE8 *) &gGameState)).f11F = 0;
   }
 }
 
 void Sound_FadeOutPlayers(u32 a, s32 b)
 {
   s32 i;
-  ((struct GameState *) (&gGameState))->unk_108 = a;
+  gGameState.unk_108 = a;
   for (i = 0; i < 32; i++)
   {
     if (a & 1)
@@ -319,7 +319,7 @@ void Sound_FadeOutPlayers(u32 a, s32 b)
 void Sound_FadeInPlayers(u32 a, s32 b)
 {
   s32 i;
-  ((struct GameState *) (&gGameState))->unk_108 = 0;
+  gGameState.unk_108 = 0;
   for (i = 0; i < 32; i++)
   {
     if (a & 1)
@@ -380,11 +380,11 @@ s32 Money_Add(s32 arg0)
   s32 temp_r1;
   s32 var_r3;
   var_r3 = arg0;
-  temp_r1 = ((struct GameState *) (&gGameState))->unk_160 + var_r3;
+  temp_r1 = gGameState.unk_160 + var_r3;
   if (temp_r1 > 0x98967F)
   {
-    var_r3 = 0x98967F - ((struct GameState *) (&gGameState))->unk_160;
-    ((struct GameState *) (&gGameState))->unk_160 = 0x98967F;
+    var_r3 = 0x98967F - gGameState.unk_160;
+    gGameState.unk_160 = 0x98967F;
   }
   else
   {
@@ -394,7 +394,7 @@ s32 Money_Add(s32 arg0)
     }
     else
     {
-      ((struct GameState *) (&gGameState))->unk_160 = temp_r1;
+      gGameState.unk_160 = temp_r1;
     }
   }
   return var_r3;
@@ -402,79 +402,85 @@ s32 Money_Add(s32 arg0)
 
 s32 Money_Get(void)
 {
-  return ((struct GameState *) (&gGameState))->unk_160;
+  return gGameState.unk_160;
 }
 
 void Game_RequestMapChange(s32 a, s32 b)
 {
   if (b == 1)
   {
-    ((struct GameState *) (&gGameState))->unk_D0 = M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0xCC);
-    ((struct GameState *) (&gGameState))->unk_D1 = M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0xCD);
-    ((struct GameState *) (&gGameState))->unk_D2 = 0;
-    ((struct GameState *) (&gGameState))->unk_D3 = 0;
-    ((struct GameState *) (&gGameState))->unk_D4 = b;
-    ((struct GameState *) (&gGameState))->unk_D5 = 2;
+    gGameState.unk_D0 = gGameState.unk_CC;
+    gGameState.unk_D1 = gGameState.unk_CD;
+    gGameState.unk_D2 = 0;
+    gGameState.unk_D3 = 0;
+    gGameState.unk_D4 = b;
+    gGameState.unk_D5 = 2;
   }
   else
   {
-    ((struct GameState *) (&gGameState))->unk_D0 = M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0xCC);
-    ((struct GameState *) (&gGameState))->unk_D1 = M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0xCD);
-    ((struct GameState *) (&gGameState))->unk_D2 = ((u8) ((struct GameState *) (&gGameState))->unk_CE) + 1;
-    ((struct GameState *) (&gGameState))->unk_D3 = a;
-    ((struct GameState *) (&gGameState))->unk_D4 = 1;
-    ((struct GameState *) (&gGameState))->unk_D5 = b;
+    gGameState.unk_D0 = gGameState.unk_CC;
+    gGameState.unk_D1 = gGameState.unk_CD;
+    gGameState.unk_D2 = ((u8) gGameState.unk_CE) + 1;
+    gGameState.unk_D3 = a;
+    gGameState.unk_D4 = 1;
+    gGameState.unk_D5 = b;
   }
 }
 
 extern u8 gGameState_04EF40[] __asm__("gGameState");
 
-s32 Game_EnterStage(s32 a, s32 b, s32 c) { s32 v; if (MapPack_FindMap(a, b, 1, &v)) { gGameState_04EF40[0xD0] = a; gGameState_04EF40[0xD1] = b; gGameState_04EF40[0xD2] = 1; gGameState_04EF40[0xD3] = 1; Characters_ResetStageGains(); gGameState_04EF40[0] = 2; gGameState_04EF40[1] = 0; Sound_StopPlayers(0x2A4); return 0; } return -1; }
+s32 Game_EnterStage(s32 a, s32 b, s32 c)
+{
+  s32 v; if (MapPack_FindMap(a, b, 1, &v)) { gGameState_04EF40[0xD0] = a; gGameState_04EF40[0xD1] = b; gGameState_04EF40[0xD2] = 1; gGameState_04EF40[0xD3] = 1; Characters_ResetStageGains(); gGameState_04EF40[0] = 2; gGameState_04EF40[1] = 0; Sound_StopPlayers(0x2A4); return 0; } return -1;
+}
 
 extern u8 gGameState_04EF94[] __asm__("gGameState");
 
-s32 Game_EnterMap(s32 a, s32 b, s32 c, s32 d, s32 e) { s32 v; if (MapPack_FindMap(a, b, 1, &v) != 0) { gGameState_04EF94[0xD0] = a; gGameState_04EF94[0xD1] = b; gGameState_04EF94[0xD2] = c; gGameState_04EF94[0xD3] = d; Characters_ResetStageGains(); if (a == 10) gGameState_04EF94[0xD6] = 1; gGameState_04EF94[3] = 1; gGameState_04EF94[0] = 2; gGameState_04EF94[1] = 0; return 0; } return -1; }
+s32 Game_EnterMap(s32 a, s32 b, s32 c, s32 d, s32 e)
+{
+  s32 v; if (MapPack_FindMap(a, b, 1, &v) != 0) { gGameState_04EF94[0xD0] = a; gGameState_04EF94[0xD1] = b; gGameState_04EF94[0xD2] = c; gGameState_04EF94[0xD3] = d; Characters_ResetStageGains(); if (a == 10) gGameState_04EF94[0xD6] = 1; gGameState_04EF94[3] = 1; gGameState_04EF94[0] = 2; gGameState_04EF94[1] = 0; return 0; } return -1;
+}
 
 s32 Game_GetCurrentStage(void)
 {
-  return (gGameState.unk_CC << 8) | gGameState.unk_CD;
+  return ((u8) ((struct GameState *) &gGameState)->unk_CC << 8) | (u8) ((struct GameState *) &gGameState)->unk_CD;
 }
 
 void Game_GotoMode13(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 0xD;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0xD;
+  gGameState.unk_01 = 0;
   m4aMPlayAllStop();
   Sound_StopPlayers(0x2A4);
-  ((struct GameState *) (&gGameState))->unk_CC = 0;
-  ((struct GameState *) (&gGameState))->unk_D6 = 1;
+  gGameState.unk_CC = 0;
+  gGameState.unk_D6 = 1;
 }
 
 void Game_ReturnToWorldMap(void)
 {
-  if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC)) == 0xA)
+  if (((s8) ((u8) gGameState.unk_CC)) == 0xA)
   {
     Game_GotoMode13();
     return;
   }
-  ((struct GameState *) (&gGameState))->unk_00 = 1;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 1;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
 }
 
 void Game_OpenMenu(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 8;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
-  ((struct GameState *) (&gGameState))->unk_03 = 2;
+  gGameState.unk_00 = 8;
+  gGameState.unk_01 = 0;
+  gGameState.unk_03 = 2;
   Sound_StopPlayers(0x2A4);
 }
 
 void Game_OpenSaveMenu(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 8;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
-  ((struct GameState *) (&gGameState))->unk_03 = 4;
+  gGameState.unk_00 = 8;
+  gGameState.unk_01 = 0;
+  gGameState.unk_03 = 4;
   m4aMPlayAllStop();
 }
 
@@ -482,7 +488,10 @@ struct S_04F0AC { u8 f[8]; volatile u16 a, b; };
 extern u8 gInput_04F0AC[] __asm__("gInput");
 extern u8 gGameState_04F0AC[] __asm__("gGameState");
 
-void Game_CheckBootKeyCombo(void) { u16 a, b; Keys_Update(); a = (*(struct S_04F0AC *) &gInput_04F0AC).a; b = (*(struct S_04F0AC *) &gInput_04F0AC).b; if ((a & 0x313) == 0x313) { gGameState_04F0AC[0] = 8; gGameState_04F0AC[1] = 0; gGameState_04F0AC[3] = 5; m4aMPlayAllStop(); } }
+void Game_CheckBootKeyCombo(void)
+{
+  u16 a, b; Keys_Update(); a = (*(struct S_04F0AC *) &gInput_04F0AC).a; b = (*(struct S_04F0AC *) &gInput_04F0AC).b; if ((a & 0x313) == 0x313) { gGameState_04F0AC[0] = 8; gGameState_04F0AC[1] = 0; gGameState_04F0AC[3] = 5; m4aMPlayAllStop(); }
+}
 
 void Game_OpenMenuSubmode7(void)
 {
@@ -494,7 +503,7 @@ void Game_OpenMenuSubmode7(void)
 
 s32 Game_CheckMenuSubmode6(void)
 {
-  if (6 == ((struct GameState *) (&gGameState))->unk_03)
+  if (6 == gGameState.unk_03)
   {
     return 0;
   }
@@ -506,10 +515,10 @@ s32 Game_CheckMenuSubmode6(void)
 
 s32 Game_CheckInMenu(void)
 {
-  s32 m = ((struct GameState *) (&gGameState))->unk_00;
+  s32 m = gGameState.unk_00;
   if (m == 4 || m == 8)
   {
-    switch (((struct GameState *) (&gGameState))->unk_03)
+    switch (gGameState.unk_03)
     {
       case 0:
 
@@ -608,45 +617,45 @@ void Game_LeaveMenu(void)
 
 void Game_StartEventCutscene(s32 arg0, s32 arg1, s32 arg2)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 0x10;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0x10;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
-  ((struct GameState *) (&gGameState))->unk_D7 = arg0;
-  ((struct GameState *) (&gGameState))->unk_03 = arg1;
-  ((struct GameState *) (&gGameState))->unk_D6 = 1;
+  gGameState.unk_D7 = arg0;
+  gGameState.unk_03 = arg1;
+  gGameState.unk_D6 = 1;
 }
 
 void Game_StartMode18(struct GameInfo *arg0)
 {
-  ((struct GameState *) (&gGameState))->unk_1A0 = arg0->unk_00;
-  ((struct GameState *) (&gGameState))->unk_1A1 = arg0->unk_01;
-  ((struct GameState *) (&gGameState))->unk_1A2 = arg0->unk_02;
-  ((struct GameState *) (&gGameState))->unk_1A3 = arg0->unk_03;
-  ((struct GameState *) (&gGameState))->unk_107 = 0;
-  ((struct GameState *) (&gGameState))->unk_D6 = 1;
-  ((struct GameState *) (&gGameState))->unk_00 = 0x12;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_1A0 = arg0->unk_00;
+  gGameState.unk_1A1 = arg0->unk_01;
+  gGameState.unk_1A2 = arg0->unk_02;
+  gGameState.unk_1A3 = arg0->unk_03;
+  gGameState.unk_107 = 0;
+  gGameState.unk_D6 = 1;
+  gGameState.unk_00 = 0x12;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
 }
 
 void Game_StartCutscene(s32 arg0, s32 arg1, s32 arg2)
 {
-  ((struct GameState *) (&gGameState))->unk_D6 = arg2;
-  ((struct GameState *) (&gGameState))->unk_D7 = arg1;
-  ((struct GameState *) (&gGameState))->unk_00 = arg0;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_D6 = arg2;
+  gGameState.unk_D7 = arg1;
+  gGameState.unk_00 = arg0;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x800007FF);
 }
 
 void Game_EndCutscene(void)
 {
-  if (((struct GameState *) (&gGameState))->unk_00 == 0x10)
+  if (gGameState.unk_00 == 0x10)
   {
     ScreenTransition_Start(6, 1, 2);
     return;
   }
-  ((struct GameState *) (&gGameState))->unk_00 = (u8) ((struct GameState *) (&gGameState))->unk_D6;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = (u8) gGameState.unk_D6;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
 }
 
@@ -686,15 +695,15 @@ s32 Game_RunMapCommand(u8 *arg0)
       return Game_EnterStage(a, m, 0);
 
     case 'Z':
-      (*((struct G4F3_04F394 *) (&gGameState))).fD6 = 1;
-      (*((struct G4F3_04F394 *) (&gGameState))).f0 = 11;
-      (*((struct G4F3_04F394 *) (&gGameState))).f1 = 0;
+      (*((struct G4F3_04F394 *) &gGameState)).fD6 = 1;
+      (*((struct G4F3_04F394 *) &gGameState)).f0 = 11;
+      (*((struct G4F3_04F394 *) &gGameState)).f1 = 0;
       break;
 
     case 'B':
-      (*((struct G4F3_04F394 *) (&gGameState))).fD6 = 1;
-      (*((struct G4F3_04F394 *) (&gGameState))).f0 = 12;
-      (*((struct G4F3_04F394 *) (&gGameState))).f1 = 0;
+      (*((struct G4F3_04F394 *) &gGameState)).fD6 = 1;
+      (*((struct G4F3_04F394 *) &gGameState)).f0 = 12;
+      (*((struct G4F3_04F394 *) &gGameState)).f1 = 0;
       break;
 
     case 'C':
@@ -712,22 +721,22 @@ s32 Game_RunMapCommand(u8 *arg0)
     }
     else
     {
-      (*((struct G4F3_04F394 *) (&gGameState))).fD6 = 1;
-      (*((struct G4F3_04F394 *) (&gGameState))).f0 = 14;
-      (*((struct G4F3_04F394 *) (&gGameState))).f1 = 0;
+      (*((struct G4F3_04F394 *) &gGameState)).fD6 = 1;
+      (*((struct G4F3_04F394 *) &gGameState)).f0 = 14;
+      (*((struct G4F3_04F394 *) &gGameState)).f1 = 0;
     }
       break;
 
     case 'P':
       a = b[1] - '0';
-      (*((struct G4F3_04F394 *) (&gGameState))).fD0 = a;
-      (*((struct G4F3_04F394 *) (&gGameState))).fD1 = 0;
+      (*((struct G4F3_04F394 *) &gGameState)).fD0 = a;
+      (*((struct G4F3_04F394 *) &gGameState)).fD1 = 0;
       n = b[2] - '0';
-      if (StoryScript_Get((s8) (*((struct G4F3_04F394 *) (&gGameState))).fD0, (s8) (*((struct G4F3_04F394 *) (&gGameState))).fD1, n) == 0)
+      if (StoryScript_Get((s8) (*((struct G4F3_04F394 *) &gGameState)).fD0, (s8) (*((struct G4F3_04F394 *) &gGameState)).fD1, n) == 0)
     {
       return -1;
     }
-      if (CutsceneFlags_CheckSeen((s8) (*((struct G4F3_04F394 *) (&gGameState))).fD0, (s8) (*((struct G4F3_04F394 *) (&gGameState))).fD1, n) > 0)
+      if (CutsceneFlags_CheckSeen((s8) (*((struct G4F3_04F394 *) &gGameState)).fD0, (s8) (*((struct G4F3_04F394 *) &gGameState)).fD1, n) > 0)
     {
       return -1;
     }
@@ -770,13 +779,13 @@ s32 Game_RunMapCommand(u8 *arg0)
       a = b[1] - '0';
       m = b[2] - '0';
       n = b[3] - '0';
-      (*((struct G4F3_04F394 *) (&gGameState))).fD0 = a;
-      (*((struct G4F3_04F394 *) (&gGameState))).fD1 = m;
-      if (CutsceneFlags_CheckSeen((s8) (*((struct G4F3_04F394 *) (&gGameState))).fD0, (s8) (*((struct G4F3_04F394 *) (&gGameState))).fD1, n) < 0)
+      (*((struct G4F3_04F394 *) &gGameState)).fD0 = a;
+      (*((struct G4F3_04F394 *) &gGameState)).fD1 = m;
+      if (CutsceneFlags_CheckSeen((s8) (*((struct G4F3_04F394 *) &gGameState)).fD0, (s8) (*((struct G4F3_04F394 *) &gGameState)).fD1, n) < 0)
     {
       return -1;
     }
-      (*((struct G4F3_04F394 *) (&gGameState))).f107 = 2;
+      (*((struct G4F3_04F394 *) &gGameState)).f107 = 2;
       Game_StartCutscene(10, n, 22);
       break;
 
@@ -796,31 +805,31 @@ void Game_FinishCutscene(void)
 void Game_GotoMode19(void)
 {
   Game_InitMode();
-  ((struct GameState *) (&gGameState))->unk_00 = 0x13;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0x13;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
 }
 
 void Game_SoftReset(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 0x15;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0x15;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x800007FF);
 }
 
 void Game_GotoMode11(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 0xB;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0xB;
+  gGameState.unk_01 = 0;
 }
 
 void Game_StartEnding(void)
 {
-  ((struct GameState *) (&gGameState))->unk_121 = 1;
-  ((struct GameState *) (&gGameState))->unk_D0 = 8;
-  ((struct GameState *) (&gGameState))->unk_D1 = 0;
+  gGameState.unk_121 = 1;
+  gGameState.unk_D0 = 8;
+  gGameState.unk_D1 = 0;
   Game_StartCutscene(0xA, 1, 8);
-  ((struct GameState *) (&gGameState))->unk_03 = 6;
+  gGameState.unk_03 = 6;
   Progress_SetEnding();
   m4aMPlayAllStop();
 }

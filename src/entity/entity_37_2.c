@@ -30,7 +30,7 @@ struct Entity *Entity37_FindTarget(struct Entity *self)
   n = 0;
   while (0 != (p = Collision_NextByCategory(self, &self->posX, &r, 5, &n)))
   {
-    if (1 >= ((u8) (v1 = M2C_FIELD(p, volatile u8 *, 1) - 1)))
+    if (1 >= ((u8) (v1 = p->type - 1)))
     {
       if (!(p->flags & 1U))
       {
@@ -44,12 +44,12 @@ struct Entity *Entity37_FindTarget(struct Entity *self)
 
 s32 Entity37_GetTargetDirection(struct Entity *self, struct Entity37Data *data)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r1;
   temp_r1 = data->unk_08;
   if (temp_r1->active == 5 && ((u32) ((u8) (temp_r1->type - 1))) <= 1U)
   {
-    return Vec3_GetDirection4(&self->posX, &temp_r1->posX, sp0);
+    return Vec3_GetDirection4(&self->posX, &temp_r1->posX, &sp0);
   }
   return -1;
 }
@@ -166,7 +166,7 @@ void Entity37_State1(struct Entity *self, struct Entity37Data *data)
         data->unk_04 = Entity37_GetTargetDirection(self, data);
         if (data->unk_04 == -1)
         {
-          M2C_FIELD(data, s16 *, 2) &= ~0x40;
+          *((s16 *) (&data->unk_02)) &= ~0x40;
           data->unk_04 = Random_Next() & 6;
         }
       }
@@ -308,7 +308,7 @@ void Entity37_State5(struct Entity *self, struct Entity37Data *data)
   }
   else
   {
-    M2C_FIELD(data, s16 *, 2) &= ~0x40;
+    *((s16 *) (&data->unk_02)) &= ~0x40;
     self->state = 1;
   }
 }
@@ -330,8 +330,8 @@ void Entity37_State6(struct Entity *self, struct Entity37Data *data)
       temp_r4->accelY = -0x22;
       temp_r4->velZ = (self->posZ - temp_r4->posZ) / 60;
       temp_r4->accelZ = temp_r5;
-      M2C_FIELD(ENTITY_DATA(temp_r4, Entity37Data), s32 *, 0) = 3;
-      M2C_FIELD(ENTITY_DATA(data->unk_08, Entity37Data), s32 *, 4) = (0x3F & Random_Next()) + 0x1A4;
+      *((s32 *) (&ENTITY_DATA(temp_r4, Entity37Data)->unk_00)) = 3;
+      *((s32 *) (&ENTITY_DATA(data->unk_08, Entity37Data)->unk_04)) = (0x3F & Random_Next()) + 0x1A4;
       ENTITY_DATA(data->unk_08, Entity37Data)->unk_08 = 1;
       Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
       data->unk_02 = 0x80 | data->unk_02;
@@ -359,7 +359,7 @@ void Entity37_State7(struct Entity *self, struct Entity37Data *data)
       if (dx * dx + dz * dz <= 0xFF)
       {
         Entity_PlaySoundIfOnScreen(self, 0xC3);
-        M2C_FIELD(ENTITY_DATA(data->unk_08, Entity37Data), s32 *, 4) = 0;
+        *((s32 *) (&ENTITY_DATA(data->unk_08, Entity37Data)->unk_04)) = 0;
       }
       else
       {
@@ -378,21 +378,21 @@ void Entity37_State7(struct Entity *self, struct Entity37Data *data)
 
 void Entity37_State8(struct Entity *self, struct Entity37Data *data)
 {
-  if (0x80 & ((struct Entity37Data_old *) data)->unk_02)
+  if (0x80 & ((struct Entity37Data *) data)->unk_02)
   {
-    M2C_FIELD(((struct Entity37Data_old *) data)->unk_08, s32 *, 0x44) = 3;
-    M2C_FIELD(((struct Entity37Data_old *) data)->unk_08, s32 *, 0x48) = (0x3F & Random_Next()) + 0x1A4;
-    M2C_FIELD(((struct Entity37Data_old *) data)->unk_08, s32 *, 0x4C) = 1;
-    M2C_FIELD(((struct Entity37Data_old *) data)->unk_08, s32 *, 0x30) = M2C_FIELD(((struct Entity37Data_old *) data)->unk_08, s32 *, 0x30) & ~1;
+    M2C_FIELD(((struct Entity37Data *) data)->unk_08, s32 *, 0x44) = 3;
+    M2C_FIELD(((struct Entity37Data *) data)->unk_08, s32 *, 0x48) = (0x3F & Random_Next()) + 0x1A4;
+    M2C_FIELD(((struct Entity37Data *) data)->unk_08, s32 *, 0x4C) = 1;
+    ((struct Entity37Data *) data)->unk_08->flags = ((struct Entity37Data *) data)->unk_08->flags & ~1;
   }
-  Enemy_DropRewards(self, &self->posX, ((struct Entity_old *) self)->type);
+  Enemy_DropRewards(self, &self->posX, ((struct Entity *) self)->type);
   Entity_Destroy(self);
 }
 
 void Entity37_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   struct Entity *r;
   struct Entity37Data *q = ENTITY_DATA(self, Entity37Data);
@@ -411,7 +411,7 @@ void Entity37_Update(struct Entity *self)
     }
     else
     {
-      M2C_FIELD(q, s16 *, 2) &= ~0x20;
+      *((s16 *) (&q->unk_02)) &= ~0x20;
     }
   }
   gEntity37StateFuncs[self->state](self, q);
@@ -419,23 +419,23 @@ void Entity37_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
-  ((struct Entity *) z)->posX = 0;
-  ((struct Entity *) z)->posY = 0;
-  tmp = Vec3_GetDirection8(z, v, z);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) (&v))->posX = self->velY + self->accelY;
+  ((struct Entity *) (&v))->posY = self->velZ + self->accelZ;
+  z.x = 0;
+  ((struct Entity *) (&z))->posX = 0;
+  ((struct Entity *) (&z))->posY = 0;
+  tmp = Vec3_GetDirection8(&z, &v, &z);
   if (MapCollision_TestDir(&self->posX, tmp) == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
-    M2C_FIELD(q, s16 *, 2) &= ~1;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) (&v))->posX;
+    self->posZ += ((struct Entity *) (&v))->posY;
+    *((s16 *) (&q->unk_02)) &= ~1;
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) |= 1;
+    q->unk_02 |= 1;
   }
   Vec3_DecayByTimeScale(&self->accelX, 0x20);
   if (Entity_IsOutsideHomeRange(self, 0) != 0)
@@ -444,7 +444,7 @@ void Entity37_Update(struct Entity *self)
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) &= ~2;
+    *((s16 *) (&q->unk_02)) &= ~2;
   }
   if (!(q->unk_02 & 2))
   {

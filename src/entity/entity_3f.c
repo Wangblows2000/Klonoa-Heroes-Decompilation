@@ -3,8 +3,8 @@
 struct Entity3FData *Entity3F_GetParentData(struct Entity3FInfo *arg0)
 {
   struct Entity *temp_r1;
-  temp_r1 = ((struct Entity3FData_old *) arg0)->unk_08;
-  if (M2C_FIELD(temp_r1, u8 *, 0) == 3 && M2C_FIELD(temp_r1, u8 *, 1) == 0x3F)
+  temp_r1 = ((struct Entity3FData *) arg0)->unk_08;
+  if (temp_r1->active == 3 && M2C_FIELD(temp_r1, u8 *, 1) == 0x3F)
   {
     return ENTITY_DATA(temp_r1, Entity3FData);
   }
@@ -13,7 +13,7 @@ struct Entity3FData *Entity3F_GetParentData(struct Entity3FInfo *arg0)
 
 void Entity3F_ShootAtPlayer(struct Entity *self, struct Entity3FInfo *data, s32 arg2, s32 arg3)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   struct Vec3 v;
   s32 a = Entity_GetAngleToPlayer(self);
   if (data->unk_02 & 0x2000)
@@ -25,10 +25,10 @@ void Entity3F_ShootAtPlayer(struct Entity *self, struct Entity3FInfo *data, s32 
   v.x = (gSineTable[a + 0x40 & 0xFF] >> 4) * arg2 / 256;
   v.z = (gSineTable[a & 0xFF] >> 4) * arg2 / 256;
   v.y = 0;
-  M2C_FIELD((struct Entity *) pos, s32 *, 0) = self->posX;
-  ((struct Entity *) pos)->posX = self->posY + 0x700;
-  ((struct Entity *) pos)->posY = self->posZ;
-  Entity64_SpawnProjectile(pos, &v, arg3);
+  pos.x = self->posX;
+  ((struct Entity *) &pos)->posX = self->posY + 0x700;
+  ((struct Entity *) &pos)->posY = self->posZ;
+  Entity64_SpawnProjectile(&pos, &v, arg3);
 }
 
 void Entity3F_State1_Sub1(struct Entity *self, struct Entity3FInfo *data)
@@ -61,7 +61,7 @@ void Entity3F_DrawScaledX(struct Entity *arg0)
       s32 t;
       ((void (*)(s32, s32, void *)) Affine_SetScale)(v, 0x100, m);
       t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), t, 0);
+      Sprite_SetAffine(arg0->sprite, t, 0);
       Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
     }
     else
@@ -107,7 +107,7 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FInfo *data)
   {
     do
     {
-      v0 = M2C_FIELD(t, s16 *, 4) + Random_Next() % (t->posY * 2) - t->posY;
+      v0 = *((s16 *) (&t->posX)) + Random_Next() % (t->posY * 2) - t->posY;
       pos.x = v0 << 8;
       pos.y = 0;
       v3 = M2C_FIELD(t, s16 *, 6) + Random_Next() % (2 * t->posY);
@@ -124,8 +124,8 @@ void Entity3F_State2_Sub3(struct Entity *self, struct Entity3FInfo *data)
     }
     else
     {
-      Entity6B_SpawnFromParent(M2C_FIELD(s, s32 *, 0x20), self, &pos, data->unk_06);
-      M2C_FIELD(data, u8 *, 6) += 1;
+      Entity6B_SpawnFromParent(s->unk_20, self, &pos, data->unk_06);
+      data->unk_06 += 1;
     }
     i++;
   }
@@ -253,7 +253,7 @@ void Entity3F_State2_Sub8(struct Entity *self, struct Entity3FInfo *data)
 {
   u16 temp_r0;
   struct Entity *temp_r0_2;
-  if (M2C_FIELD(self->sprite, u16 *, 0xC) == 1)
+  if (*((u16 *) (&self->sprite->unk_0C)) == 1)
   {
     EntityAA_SpawnAttached(self, 1, 0);
   }
@@ -264,7 +264,7 @@ void Entity3F_State2_Sub8(struct Entity *self, struct Entity3FInfo *data)
   {
     Entity_SetAttackRecord(self, 4);
     self->flags |= 0x800;
-    temp_r0_2 = Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
     if (temp_r0_2 != 0)
     {
       Player_Knockback(temp_r0_2, (s8) ((u8) self->direction), 1, 1);
@@ -452,7 +452,7 @@ void Entity3F_State2_Sub20(struct Entity *self, struct Entity3FInfo *data)
     self->callback = Entity_DrawSprite;
     Sprite_Resume(self->sprite);
     data->unk_02 = 0x7FFF & data->unk_02;
-    M2C_FIELD(ENTITY_DATA(self->stats->unk_24, Entity3FData), s32 *, 4) = 0;
+    *((s32 *) (&ENTITY_DATA(self->stats->unk_24, Entity3FData)->unk_04)) = 0;
     EntityAA_SpawnAttached(self, 4, 0);
   }
 }
@@ -571,7 +571,7 @@ void Entity3F_State3_Sub1(struct Entity *self, struct Entity3FInfo *data)
 {
   data->unk_02 = 0x7FFF & data->unk_02;
   data->unk_05 = 0;
-  data->unk_08 = Entity3F_SpawnChildState3(M2C_FIELD(self->stats, s32 *, 0x20), self);
+  data->unk_08 = Entity3F_SpawnChildState3(self->stats->unk_20, self);
   self->substate = 2;
 }
 
@@ -580,7 +580,7 @@ void Entity3F_State3_Sub2(struct Entity *self, struct Entity3FInfo *data)
   struct Entity *q = self->stats->unk_20;
   do
   {
-    self->accelX = M2C_FIELD(q, s16 *, 4) + Random_Next() % q->posY - q->posY / 2 << 8;
+    self->accelX = *((s16 *) (&q->posX)) + Random_Next() % q->posY - q->posY / 2 << 8;
     self->accelY = 0;
     self->accelZ = M2C_FIELD(q, s16 *, 6) + Random_Next() % q->posY - q->posY / 2 << 8;
   }
@@ -743,7 +743,7 @@ extern const s16 gSineTable_0100A0[] __asm__("gSineTable");
 
 void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FInfo *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   struct Vec3 vel;
   s32 a;
   s32 lim;
@@ -766,10 +766,10 @@ void Entity3F_State3_Sub10(struct Entity *self, struct Entity3FInfo *data)
         vel.x = (gSineTable_0100A0[a + 0x40 & 0xFF] >> 4) * 2;
         vel.z = (gSineTable_0100A0[a & 0xFF] >> 4) * 2;
         vel.y = 0;
-        M2C_FIELD((struct Entity *) pos, s32 *, 0) = self->posX;
-        ((struct Entity *) pos)->posX = self->posY + 0x700;
-        ((struct Entity *) pos)->posY = self->posZ;
-        Entity64_SpawnProjectile(pos, &vel, 1);
+        pos.x = self->posX;
+        ((struct Entity *) &pos)->posX = self->posY + 0x700;
+        ((struct Entity *) &pos)->posY = self->posZ;
+        Entity64_SpawnProjectile(&pos, &vel, 1);
       }
 
     }
@@ -1174,7 +1174,7 @@ extern const s16 gSineTable_010904[] __asm__("gSineTable");
 
 void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   struct Vec3 vel;
   s32 a;
   s32 r;
@@ -1222,7 +1222,7 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
     self->velX = t->unk_34 + (gSineTable_010904[a + 0x40 & 0xFF] >> 4) * r / 256 - self->posX;
     self->velZ = t->unk_3C + (gSineTable_010904[a & 0xFF] >> 4) * r / 256 - self->posZ;
     VecXZ_ClampAndDecelerate(&self->velX, 0x300, 1);
-    self->direction = Vec3_GetDirection8(&self->posX, &t->unk_34, pos);
+    self->direction = Vec3_GetDirection8(&self->posX, &t->unk_34, &pos);
     data->unk_00 -= 1;
     if (data->unk_00 == 0)
     {
@@ -1230,10 +1230,10 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
       vel.x = (gSineTable_010904[a + 0x40 & 0xFF] >> 4) * 3;
       vel.z = (gSineTable_010904[a & 0xFF] >> 4) * 3;
       vel.y = 0;
-      M2C_FIELD((struct Entity *) pos, s32 *, 0) = self->posX;
-      ((struct Entity *) pos)->posX = self->posY + 0x700;
-      ((struct Entity *) pos)->posY = self->posZ;
-      Entity64_SpawnProjectile(pos, &vel, 0);
+      pos.x = self->posX;
+      ((struct Entity *) &pos)->posX = self->posY + 0x700;
+      ((struct Entity *) &pos)->posY = self->posZ;
+      Entity64_SpawnProjectile(&pos, &vel, 0);
       m4aSongNumStart(0xE2);
     }
     if (Sprite_IsAnimDone(self->sprite) != 0)
@@ -1261,7 +1261,7 @@ void Entity3F_State4_Sub7(struct Entity *self, struct Entity3FInfo *data)
 
 void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FInfo *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   struct Vec3 vel;
   s32 i;
   s32 a;
@@ -1274,22 +1274,22 @@ void Entity3F_State4_Sub8(struct Entity *self, struct Entity3FInfo *data)
       vel.x = (gSineTable[a + 0x40 & 0xFF] >> 4) * 2;
       vel.z = (gSineTable[a & 0xFF] >> 4) * 2;
       vel.y = 0;
-      M2C_FIELD((struct Entity *) pos, s32 *, 0) = self->posX;
-      ((struct Entity *) pos)->posX = self->posY + 0x700;
-      ((struct Entity *) pos)->posY = self->posZ;
-      Entity64_SpawnProjectile(pos, &vel, 0);
+      pos.x = self->posX;
+      ((struct Entity *) &pos)->posX = self->posY + 0x700;
+      ((struct Entity *) &pos)->posY = self->posZ;
+      Entity64_SpawnProjectile(&pos, &vel, 0);
     }
 
     m4aSongNumStart(0xE2);
     Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
-    self->direction = Vec3_GetDirection8(&self->posX, &data->unk_08->stats->unk_34, pos);
+    self->direction = Vec3_GetDirection8(&self->posX, &data->unk_08->stats->unk_34, &pos);
     self->substate += 1;
   }
 }
 
 void Entity3F_State4_Sub9(struct Entity *self, struct Entity3FInfo *data)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     Sprite_SetAnim(self->sprite, self->direction, 0);
@@ -1306,7 +1306,7 @@ void Entity3F_State4_Sub9(struct Entity *self, struct Entity3FInfo *data)
     }
   }
   Entity3F_MoveOnCircle(self, data, 0x20, 0x40);
-  self->direction = Vec3_GetDirection8(&self->posX, ((s32) data->unk_08->stats) + 0x34, sp0);
+  self->direction = Vec3_GetDirection8(&self->posX, ((s32) data->unk_08->stats) + 0x34, &sp0);
 }
 
 void Entity3F_State4_Sub10(struct Entity *self, struct Entity3FInfo *data)
@@ -1401,7 +1401,7 @@ void Entity3F_State5_Sub1(struct Entity *self, struct Entity3FInfo *data)
 
 void Entity3F_State5_Sub2(struct Entity *self, struct Entity3FInfo *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   s32 a;
   s32 b;
   if (--data->unk_00 <= 0)
@@ -1417,14 +1417,14 @@ void Entity3F_State5_Sub2(struct Entity *self, struct Entity3FInfo *data)
     a += -0x1000;
     b = self->posX;
     b += a;
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) = b;
-    ((struct Entity *) pos)->posX = self->posY;
+    pos.x = b;
+    ((struct Entity *) &pos)->posX = self->posY;
     a = Random_Next() % 32 << 8;
     a += -0x1000;
     b = self->posZ;
     b += a;
-    ((struct Entity *) pos)->posY = b;
-    Entity8A_Spawn(pos, 0x100);
+    ((struct Entity *) &pos)->posY = b;
+    Entity8A_Spawn(&pos, 0x100);
   }
 }
 
@@ -1577,9 +1577,9 @@ void Entity3F_Update(struct Entity *self)
     {
       p->unk_02 &= 0xFFFD;
     }
-    if (M2C_FIELD(self->stats, s16 *, 0x2C))
+    if (*((s16 *) (&self->stats->unk_2C)))
     {
-      M2C_FIELD(self->stats, s16 *, 0x2C)--;
+      (*((s16 *) (&self->stats->unk_2C)))--;
     }
   }
 }

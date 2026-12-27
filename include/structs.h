@@ -401,7 +401,11 @@ struct Entity {
     /* 0x1C */ s32 accelX;
     /* 0x20 */ s32 accelY;
     /* 0x24 */ s32 accelZ;
-    /* 0x28 */ u8 pad_28[0x7];
+    /* 0x28 */ s16 unk_28;
+    /* 0x2A */ s16 unk_2A;
+    /* 0x2C */ s8 unk_2C;
+    /* 0x2D */ s8 unk_2D;
+    /* 0x2E */ s8 unk_2E;
     /* 0x2F */ s8 direction;
     /* 0x30 */ s32 flags;
     /* 0x34 */ struct Sprite *sprite;
@@ -1187,9 +1191,10 @@ struct Entity06Stats {
 };
 
 struct Entity09Data {
-    /* 0x00 */ u8 pad_00[0x2];
+    /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 pad_04[0x2];
+    /* 0x04 */ s8 unk_04;
+    /* 0x05 */ u8 pad_05[0x1];
     /* 0x06 */ s8 unk_06;
     /* 0x07 */ u8 pad_07[0x1];
     /* 0x08 */ s32 *unk_08;
@@ -1376,7 +1381,7 @@ struct Entity27Stats {
 };
 
 struct Entity2AData {
-    /* 0x00 */ u8 pad_00[0x2];
+    /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ s16 unk_04;
     /* 0x06 */ s16 unk_06;
@@ -4251,164 +4256,11 @@ struct WorldMapWork2 {
 };
 
 
-struct Entity_old;
-struct Entity01Data_old;
-struct Entity03Data_old;
-struct Entity06Data_old;
-struct Entity09Data_old;
-struct Entity0BData_old;
 struct Entity11Data;
-struct Entity14Data_old;
-struct Entity19Data_old;
-struct Entity1CData_old;
-struct Entity1FData_old;
-struct Entity21Data_old;
-struct Entity23Data_old;
-struct Entity26Data_old;
-struct Entity27Data_old;
-struct Entity2AData_old;
-struct Entity2DData_old;
-struct Entity31Data_old;
-struct Entity33Data_old;
-struct Entity35Data_old;
-struct Entity36Data_old;
-struct Entity37Data_old;
-struct Entity39Data_old;
-struct Entity3AData_old;
-struct Entity3BData_old;
-struct Entity3CData_old;
-struct Entity3DData_old;
-struct Entity3EData_old;
-struct Entity3FData_old;
-struct Entity46Data_old;
-struct Entity51Data_old;
-struct Entity57Data_old;
 struct Entity58Data;
 struct Entity5FData;
-struct Entity62Data_old;
-struct Entity6AData_old;
 struct Entity6DData;
-struct Entity70Data_old;
-struct Entity73Data_old;
-struct Entity74Data_old;
-struct Entity7AData_old;
-struct Entity7CData_old;
-struct Entity7DData_old;
-struct Entity80Data_old;
-struct Entity83Data_old;
-struct Entity86Data_old;
-struct Entity87Data_old;
 struct Entity88Data;
-struct Entity8BData_old;
-struct Entity8EData_old;
-struct Entity97Data_old;
-struct EntityA3Data_old;
-struct Sprite_old;
-struct Stats_old;
-struct Sprite_old;
-struct Stats_old;
-
-struct Entity_old {
-    /* 0x00 */ u8 active;
-    /* 0x01 */ u8 type;
-    /* 0x02 */ u8 state;
-    /* 0x03 */ u8 substate;
-    /* 0x04 */ s32 posX;
-    /* 0x08 */ s32 posY;
-    /* 0x0C */ s32 posZ;
-    /* 0x10 */ s32 velX;
-    /* 0x14 */ s32 velY;
-    /* 0x18 */ s32 velZ;
-    /* 0x1C */ s32 accelX;
-    /* 0x20 */ s32 accelY;
-    /* 0x24 */ s32 accelZ;
-    /* 0x28 */ u8 pad_28[0x7];
-    /* 0x2F */ s8 direction;
-    /* 0x30 */ s32 flags;
-    /* 0x34 */ struct Sprite_old *sprite;
-    /* 0x38 */ struct Stats_old *stats;
-    /* 0x3C */ void (*callback)();
-    /* 0x40 */ u8 pad_40[0x4];
-};
-
-struct Sprite_old {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ u8 unk_0C;
-    /* 0x0D */ s8 unk_0D;
-    /* 0x0E */ u8 pad_0E[0x2];
-    /* 0x10 */ s8 unk_10;
-    /* 0x11 */ u8 pad_11[0x1];
-    /* 0x12 */ u8 unk_12;
-    /* 0x13 */ s8 unk_13;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u8 pad_16[0x1];
-    /* 0x17 */ u8 unk_17;
-    /* 0x18 */ s8 unk_18;
-};
-
-struct Stats_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ u8 pad_08[0xC];
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ u8 pad_1C[0x4];
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ void *unk_24;
-    /* 0x28 */ u8 pad_28[0x4];
-    /* 0x2C */ s16 unk_2C;
-    /* 0x2E */ u8 pad_2E[0x2];
-    /* 0x30 */ u8 unk_30;
-    /* 0x31 */ u8 pad_31[0x3];
-    /* 0x34 */ s32 unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-};
-
-struct Entity01Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 pad_05[0x1];
-    /* 0x06 */ u8 unk_06;
-    /* 0x07 */ u8 pad_07[0x1];
-    /* 0x08 */ u8 *unk_08;
-};
-
-struct Entity03Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-};
-
-struct Entity06Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-};
-
-struct Entity09Data_old {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 pad_05[0x3];
-    /* 0x08 */ u8 *unk_08;
-};
-
-struct Entity0BData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u8 unk_0C;
-};
 
 struct Entity11Data {
     /* 0x00 */ s16 unk_00;
@@ -4420,242 +4272,8 @@ struct Entity11Data {
     /* 0x0C */ u8 *unk_0C;
 };
 
-struct Entity14Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 pad_0B[0x1];
-    /* 0x0C */ u8 *unk_0C;
-};
-
-struct Entity19Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-};
-
-struct Entity1CData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A;
-    /* 0x0B */ u8 pad_0B[0x1];
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u16 unk_0E;
-};
-
-struct Entity1FData_old {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-};
-
-struct Entity21Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u8 unk_0A;
-};
-
-struct Entity23Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 pad_05[0x1];
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u32 unk_08;
-};
-
-struct Entity26Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
-struct Entity27Data_old {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x4];
-    /* 0x0A */ s16 unk_0A;
-};
-
-struct Entity2AData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x4];
-    /* 0x0A */ s16 unk_0A;
-};
-
-struct Entity2DData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u8 pad_0A[0x2];
-    /* 0x0C */ u8 *unk_0C;
-};
-
-struct Entity31Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
-struct Entity33Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-};
-
-struct Entity35Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-};
-
-struct Entity36Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ s32 unk_08;
-};
-
-struct Entity37Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 pad_06[0x2];
-    /* 0x08 */ void *unk_08;
-};
-
-struct Entity39Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ u8 unk_06;
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ s8 unk_08;
-    /* 0x09 */ s8 unk_09;
-    /* 0x0A */ s8 unk_0A;
-    /* 0x0B */ s8 unk_0B;
-    /* 0x0C */ void *unk_0C;
-};
-
-struct Entity3AData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s8 unk_08;
-    /* 0x09 */ s8 unk_09;
-    /* 0x0A */ s8 unk_0A;
-    /* 0x0B */ s8 unk_0B;
-    /* 0x0C */ s8 unk_0C;
-    /* 0x0D */ s8 unk_0D;
-    /* 0x0E */ u8 pad_0E[0x2];
-    /* 0x10 */ void *unk_10;
-    /* 0x14 */ void *unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ u8 *unk_1C;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ u8 pad_24[0x8];
-    /* 0x2C */ void *unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u8 pad_34[0x200];
-    /* 0x234 */ void *unk_234;
-};
-
-struct Entity3BData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 pad_05[0x3];
-    /* 0x08 */ void *unk_08;
-};
-
-struct Entity3CData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ s8 unk_06;
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ u8 pad_0C[0x2];
-    /* 0x0E */ s16 unk_0E;
-};
-
-struct Entity3DData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u8 pad_02[0x2];
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ u32 unk_0C;
-};
-
-struct Entity3EData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ s8 unk_06;
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-};
-
-struct Entity3FData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ s8 unk_06;
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-};
-
-struct Entity46Data_old {
-    /* 0x00 */ u8 pad_00[0x2];
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
 struct Entity50Data {
     /* 0x00 */ s32 unk_00;
-};
-
-struct Entity51Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ void *unk_0C;
 };
 
 struct Entity53Data {
@@ -4663,17 +4281,6 @@ struct Entity53Data {
     /* 0x04 */ s32 unk_04;
 };
 
-
-struct Entity57Data_old {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 *unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u8 pad_0A[0x3];
-    /* 0x0D */ u8 unk_0D;
-    /* 0x0E */ s8 unk_0E;
-    /* 0x0F */ s8 unk_0F;
-};
 
 struct Entity58Data {
     /* 0x00 */ s16 unk_00;
@@ -4692,28 +4299,9 @@ struct Entity5FData {
     /* 0x08 */ s32 unk_08;
 };
 
-struct Entity62Data_old {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 pad_05[0x3];
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ u32 unk_0C;
-};
 
 
 
-
-
-struct Entity6AData_old {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s8 unk_0C;
-    /* 0x0D */ s8 unk_0D;
-    /* 0x0E */ u8 unk_0E;
-    /* 0x0F */ s8 unk_0F;
-};
 
 
 struct Entity6DData {
@@ -4721,132 +4309,25 @@ struct Entity6DData {
 };
 
 
-struct Entity70Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u8 pad_0A[0x2];
-    /* 0x0C */ u8 *unk_0C;
-};
-
-
-struct Entity73Data_old {
-    /* 0x00 */ u8 pad_00[0x4];
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ u8 unk_0C;
-    /* 0x0D */ u8 unk_0D;
-    /* 0x0E */ u8 unk_0E;
-    /* 0x0F */ u8 unk_0F;
-};
-
-struct Entity74Data_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
-};
 
 
 
-struct Entity7AData_old {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
-
-struct Entity7CData_old {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s8 unk_04;
-    /* 0x05 */ u8 pad_05[0x2];
-    /* 0x07 */ s8 unk_07;
-    /* 0x08 */ u8 pad_08[0xC];
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u8 pad_16[0x12];
-    /* 0x28 */ s32 unk_28;
-    /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ u8 pad_30[0x10];
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-};
-
-struct Entity7DData_old {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ u8 *unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-};
-
-
-struct Entity80Data_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-};
-
-
-struct Entity83Data_old {
-    /* 0x00 */ s32 unk_00;
-};
 
 
 
-struct Entity86Data_old {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
 
-struct Entity87Data_old {
-    /* 0x00 */ u8 pad_00[0x8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
 
 struct Entity88Data {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
 };
 
-struct Entity8BData_old {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
-
-struct Entity8EData_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ u8 pad_04[0x8];
-    /* 0x0C */ s32 unk_0C;
-};
 
 struct Entity96Data {
     /* 0x00 */ u8 pad_00[0x8];
     /* 0x08 */ s32 unk_08;
 };
 
-struct Entity97Data_old {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-};
-
-
-struct EntityA3Data_old {
-    /* 0x00 */ u8 pad_00[0x2];
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ u8 *unk_08;
-};
 
 struct EntityA9Data {
     /* 0x00 */ s32 unk_00;
@@ -4892,153 +4373,6 @@ struct SharedWork {
 
 
 
-struct GameState_old {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ s8 unk_01;
-    /* 0x02 */ s8 unk_02;
-    /* 0x03 */ s8 unk_03;
-    /* 0x04 */ u8 pad_04[0x4];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ u8 pad_0C[0xB4];
-    /* 0xC0 */ void *unk_C0;
-    /* 0xC4 */ u8 pad_C4[0x4];
-    /* 0xC8 */ u8 *unk_C8;
-    /* 0xCC */ u8 unk_CC;
-    /* 0xCD */ u8 unk_CD;
-    /* 0xCE */ u8 unk_CE;
-    /* 0xCF */ u8 unk_CF;
-    /* 0xD0 */ u8 unk_D0;
-    /* 0xD1 */ u8 unk_D1;
-    /* 0xD2 */ u8 unk_D2;
-    /* 0xD3 */ u8 unk_D3;
-    /* 0xD4 */ u8 unk_D4;
-    /* 0xD5 */ u8 unk_D5;
-    /* 0xD6 */ s8 unk_D6;
-    /* 0xD7 */ s8 unk_D7;
-    /* 0xD8 */ s16 unk_D8;
-    /* 0xDA */ u8 pad_DA[0xA];
-    /* 0xE4 */ s16 unk_E4;
-    /* 0xE6 */ s16 unk_E6;
-    /* 0xE8 */ u8 pad_E8[0xC];
-    /* 0xF4 */ s8 unk_F4;
-    /* 0xF5 */ s8 unk_F5;
-    /* 0xF6 */ u8 pad_F6[0x3];
-    /* 0xF9 */ s8 unk_F9;
-    /* 0xFA */ u8 unk_FA;
-    /* 0xFB */ u8 unk_FB;
-    /* 0xFC */ u16 unk_FC;
-    /* 0xFE */ u8 pad_FE[0x5];
-    /* 0x103 */ u8 unk_103;
-    /* 0x104 */ u8 unk_104;
-    /* 0x105 */ u8 unk_105;
-    /* 0x106 */ s8 unk_106;
-    /* 0x107 */ s8 unk_107;
-    /* 0x108 */ u32 unk_108;
-    /* 0x10C */ u8 *unk_10C;
-    /* 0x110 */ u8 pad_110[0xD];
-    /* 0x11D */ s8 unk_11D;
-    /* 0x11E */ s8 unk_11E;
-    /* 0x11F */ u8 unk_11F;
-    /* 0x120 */ u8 unk_120;
-    /* 0x121 */ s8 unk_121;
-    /* 0x122 */ s8 unk_122;
-    /* 0x123 */ s8 unk_123;
-    /* 0x124 */ s32 unk_124;
-    /* 0x128 */ u8 pad_128[0x4];
-    /* 0x12C */ s16 unk_12C;
-    /* 0x12E */ s16 unk_12E;
-    /* 0x130 */ void *unk_130;
-    /* 0x134 */ void *unk_134;
-    /* 0x138 */ u8 pad_138[0x20];
-    /* 0x158 */ s32 unk_158;
-    /* 0x15C */ u8 pad_15C[0x4];
-    /* 0x160 */ s32 unk_160;
-    /* 0x164 */ s32 unk_164;
-    /* 0x168 */ u8 unk_168;
-    /* 0x169 */ u8 unk_169;
-    /* 0x16A */ u8 unk_16A;
-    /* 0x16B */ u8 unk_16B;
-    /* 0x16C */ u32 unk_16C;
-    /* 0x170 */ u8 pad_170[0x18];
-    /* 0x188 */ s8 unk_188;
-    /* 0x189 */ s8 unk_189;
-    /* 0x18A */ u8 pad_18A[0x1];
-    /* 0x18B */ u8 unk_18B;
-    /* 0x18C */ s32 unk_18C;
-    /* 0x190 */ u8 pad_190[0x4];
-    /* 0x194 */ u8 unk_194;
-    /* 0x195 */ s8 unk_195;
-    /* 0x196 */ u8 unk_196;
-    /* 0x197 */ u8 pad_197[0x1];
-    /* 0x198 */ u8 *unk_198;
-    /* 0x19C */ void *unk_19C;
-    /* 0x1A0 */ u8 unk_1A0;
-    /* 0x1A1 */ u8 unk_1A1;
-    /* 0x1A2 */ u8 unk_1A2;
-    /* 0x1A3 */ u8 unk_1A3;
-};
-
-
-struct Input_old {
-    /* 0x00 */ s8 unk_00;
-    /* 0x01 */ s8 unk_01;
-    /* 0x02 */ s8 unk_02;
-    /* 0x03 */ s8 unk_03;
-    /* 0x04 */ u8 pad_04[0x1];
-    /* 0x05 */ s8 unk_05;
-    /* 0x06 */ u8 pad_06[0x4];
-    /* 0x0A */ volatile u16 unk_0A;
-    /* 0x0C */ volatile u16 unk_0C;
-    /* 0x0E */ u8 pad_0E[0x2];
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ u8 pad_14[0x24];
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ u8 pad_40[0x4];
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ volatile u16 unk_48;
-    /* 0x4A */ u8 pad_4A[0x6];
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ u8 pad_52[0x4];
-    /* 0x56 */ s16 unk_56;
-    /* 0x58 */ s16 unk_58;
-    /* 0x5A */ u8 pad_5A[0x8];
-    /* 0x62 */ s16 unk_62;
-    /* 0x64 */ s16 unk_64;
-};
-
-struct Menu_old {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ u8 pad_0C[0x4];
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ u8 pad_12[0x1EE];
-    /* 0x200 */ u16 unk_200;
-    /* 0x202 */ u8 pad_202[0x80];
-    /* 0x282 */ s16 unk_282;
-    /* 0x284 */ s16 unk_284;
-    /* 0x286 */ u8 pad_286[0x11C];
-    /* 0x3A2 */ u16 unk_3A2;
-    /* 0x3A4 */ u8 pad_3A4[0x82];
-    /* 0x426 */ u16 unk_426;
-    /* 0x428 */ u16 unk_428;
-    /* 0x42A */ s16 unk_42A;
-    /* 0x42C */ u8 pad_42C[0xC];
-    /* 0x438 */ s32 unk_438;
-    /* 0x43C */ s16 unk_43C;
-    /* 0x43E */ s16 unk_43E;
-};
-
-struct Shop_old {
-    /* 0x00 */ u8 pad_00[0x184];
-    /* 0x184 */ s32 unk_184;
-    /* 0x188 */ u8 pad_188[0x4];
-    /* 0x18C */ s32 unk_18C;
-};
 
 struct V3_006AF8 { s32 x, y, z; };
 struct S11EA0_011EA0 { s16 t; u16 f; u16 g; u8 a:4; u8 b:4; };

@@ -54,17 +54,17 @@ void Entity7A_State1(struct Entity *self)
 void Entity7A_State2(struct Entity *self)
 {
   struct Vec3 v;
-  s32 w[3];
-  struct Entity *p = ((struct Entity7AData_old *) ENTITY_DATA(self, Entity7AData))->unk_00;
-  ((s32 *) (&v))[0] = M2C_FIELD(p, s32 *, 0x4) + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData_old *) ENTITY_DATA(self, Entity7AData))->unk_04 + 0x40 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
-  ((s32 *) (&v))[1] = 0;
-  ((s32 *) (&v))[2] = M2C_FIELD(p, s32 *, 0xC) + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData_old *) ENTITY_DATA(self, Entity7AData))->unk_04 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
-  w[0] = ((s32 *) (&v))[0] - ((struct Entity_old *) self)->posX >> 3;
-  w[1] = 0;
-  w[2] = ((s32 *) (&v))[2] - ((struct Entity_old *) self)->posZ >> 3;
-  VecXZ_ClampLength(w, 0x200);
-  ((struct Entity_old *) self)->velX = w[0];
-  ((struct Entity_old *) self)->velZ = w[2];
+  struct Vec3 w;
+  struct Entity *p = ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_00;
+  ((s32 *) &v)[0] = p->posX + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 + 0x40 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
+  ((s32 *) &v)[1] = 0;
+  ((s32 *) &v)[2] = p->posZ + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
+  w.x = ((s32 *) &v)[0] - ((struct Entity *) self)->posX >> 3;
+  w.y = 0;
+  w.z = ((s32 *) &v)[2] - ((struct Entity *) self)->posZ >> 3;
+  VecXZ_ClampLength(&w, 0x200);
+  ((struct Entity *) self)->velX = w.x;
+  ((struct Entity *) self)->velZ = w.z;
 }
 
 void Entity7A_State3(struct Entity *self)
@@ -94,7 +94,7 @@ void Entity7A_Update(struct Entity *self)
   struct Entity *t;
   struct Stats *q;
   struct Entity *p = ENTITY_DATA(self, Entity7AData)->unk_00;
-  if (M2C_FIELD(p, u16 *, 0) != 0x7503)
+  if (*((u16 *) (&p->active)) != 0x7503)
   {
     StatsPool_Free(self->stats);
     Sprite_Free(self->sprite);
@@ -137,9 +137,9 @@ void Entity7A_Update(struct Entity *self)
   }
   self->direction = Entity_GetDirection8ToPlayer(self);
   q = self->stats;
-  if (M2C_FIELD(q, s16 *, 0x2C) != 0)
+  if (*((s16 *) (&q->unk_2C)) != 0)
   {
-    M2C_FIELD(q, s16 *, 0x2C) -= 1;
+    *((s16 *) (&q->unk_2C)) -= 1;
   }
   if (q->unk_00 <= 0)
   {

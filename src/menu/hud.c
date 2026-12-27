@@ -3,7 +3,7 @@
 void SpeechText_ShowForDuration(s32 arg0, s32 arg1)
 {
   struct Entity *temp_r0;
-  if (((s8) ((struct GameState *) (&gGameState))->unk_FA) != 0)
+  if (((s8) gGameState.unk_FA) != 0)
   {
     temp_r0 = Entity_Alloc();
     if (temp_r0 != 0)
@@ -14,18 +14,18 @@ void SpeechText_ShowForDuration(s32 arg0, s32 arg1)
       temp_r0->state = 1;
       ENTITY_DATA(temp_r0, Vec2)->x = arg0;
       ENTITY_DATA(temp_r0, Vec2)->y = arg1;
-      if (((struct GameState *) (&gGameState))->unk_10C != 0)
+      if (gGameState.unk_10C != 0)
       {
         SpeechText_ClearWindow();
       }
-      ((struct GameState *) (&gGameState))->unk_10C = temp_r0;
+      gGameState.unk_10C = temp_r0;
     }
   }
 }
 
 void SpeechText_Open(struct Entity *arg0)
 {
-  SpeechText_Draw(M2C_FIELD(ENTITY_DATA(arg0, Vec2), u32 *, 0));
+  SpeechText_Draw(ENTITY_DATA(arg0, Vec2)->x);
   arg0->state += 1;
 }
 
@@ -42,20 +42,20 @@ void SpeechText_Wait(struct Entity *arg0)
 
 void SpeechText_Close(struct Entity *arg0)
 {
-  if (((struct GameState *) (&gGameState))->unk_10C == arg0)
+  if (gGameState.unk_10C == arg0)
   {
-    if (((s8) ((struct GameState *) (&gGameState))->unk_123) == 0)
+    if (((s8) gGameState.unk_123) == 0)
     {
       SpeechText_ClearWindow();
     }
-    ((struct GameState *) (&gGameState))->unk_10C = 0;
+    gGameState.unk_10C = 0;
   }
   Entity_Clear(arg0);
 }
 
 void SpeechText_Update(struct Entity *arg0)
 {
-  if (((struct GameState *) (&gGameState))->unk_10C == arg0)
+  if (gGameState.unk_10C == arg0)
   {
     gSpeechTextStates[arg0->state](arg0);
     return;
@@ -70,8 +70,8 @@ void HudObject_Update(struct Entity *arg0)
 
 void Entity_SetHitboxSize(struct Entity *self, s32 arg1, s32 arg2)
 {
-  M2C_FIELD(self, s16 *, 0x28) = arg1;
-  M2C_FIELD(self, s16 *, 0x2A) = arg2;
+  self->unk_28 = arg1;
+  self->unk_2A = arg2;
 }
 
 s32 Sprite_DrawTenStepGauge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
@@ -92,7 +92,7 @@ s32 Sprite_DrawTenStepGauge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 void TileQueue_Reset(void)
 {
-  *((s16 *) (&gTileQueueLength)) = 0;
+  *((s16 *) &gTileQueueLength) = 0;
 }
 
 void TileQueue_Flush(void)
@@ -135,15 +135,15 @@ void TileQueue_PutTile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   s32 t = arg0 & 0x3FF;
   s32 n;
   u16 *b = gTileQueue;
-  b[*((volatile u16 *) (&gTileQueueLength))] = (arg3 << 11) + ofs;
-  n = *((volatile u16 *) (&gTileQueueLength)) + 1;
-  *((volatile u16 *) (&gTileQueueLength)) = n;
-  b[*((volatile u16 *) (&gTileQueueLength))] = arg4 << 12 | t;
+  b[*((volatile u16 *) &gTileQueueLength)] = (arg3 << 11) + ofs;
+  n = *((volatile u16 *) &gTileQueueLength) + 1;
+  *((volatile u16 *) &gTileQueueLength) = n;
+  b[*((volatile u16 *) &gTileQueueLength)] = arg4 << 12 | t;
   n++;
-  *((volatile u16 *) (&gTileQueueLength)) = n;
-  M2C_FIELD(b + *((volatile u16 *) (&gTileQueueLength)), s16 *, 0) = 0xFFFF;
+  *((volatile u16 *) &gTileQueueLength) = n;
+  M2C_FIELD(b + *((volatile u16 *) &gTileQueueLength), s16 *, 0) = 0xFFFF;
   n++;
-  *((volatile u16 *) (&gTileQueueLength)) = n;
+  *((volatile u16 *) &gTileQueueLength) = n;
 }
 
 void TileQueue_DrawNumber7(s32 n, s32 x, s32 y, s32 pal)
@@ -259,8 +259,8 @@ void Hud_DrawThreeSlotIcons(s32 arg0, s32 arg1, s32 arg2)
   s32 b;
   s32 t;
   s32 u;
-  a = ((struct GameState *) (&gGameState))->unk_168;
-  b = ((struct GameState *) (&gGameState))->unk_169;
+  a = gGameState.unk_168;
+  b = gGameState.unk_169;
   for (i = 0; i < 3; i++)
   {
     if (a != 0)
@@ -458,11 +458,11 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   if (w <= 3)
   {
-    gTileQueue[gTileQueueLength] = M2C_FIELD(arg0, s8 *, 0x2D) << 12 | base + w | flip;
+    gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | base + w | flip;
   }
   else
   {
-    gTileQueue[gTileQueueLength] = M2C_FIELD(arg0, s8 *, 0x2D) << 12 | b2 + 4 | flip;
+    gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + 4 | flip;
   }
   gTileQueueLength += step;
   rem = max - w;
@@ -474,18 +474,18 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       if (w > k)
       {
-        gTileQueue[gTileQueueLength] = M2C_FIELD(arg0, s8 *, 0x2D) << 12 | b2 + 18 | flip;
+        gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + 18 | flip;
       }
       else
       {
         if (w <= (lim = k - 8))
         {
-          gTileQueue[gTileQueueLength] = M2C_FIELD(arg0, s8 *, 0x2D) << 12 | base + 10 | flip;
+          gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | base + 10 | flip;
         }
         else
         {
           s32 ten = 10;
-          gTileQueue[gTileQueueLength] = M2C_FIELD(arg0, s8 *, 0x2D) << 12 | b2 + (w - lim + ten) | flip;
+          gTileQueue[gTileQueueLength] = arg0->unk_2D << 12 | b2 + (w - lim + ten) | flip;
         }
       }
       k += 8;
@@ -500,7 +500,7 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   b2 = 0x1E0;
   o = 9;
-  gTileQueue[gTileQueueLength] = flip | (M2C_FIELD(arg0, s8 *, 0x2D) << 12 | base - (k - o));
+  gTileQueue[gTileQueueLength] = flip | (arg0->unk_2D << 12 | base - (k - o));
   gTileQueueLength = end;
   gTileQueue[gTileQueueLength] = 0xFFFF;
   gTileQueueLength = next;
@@ -512,26 +512,26 @@ void EnemyGauge_Init(struct Entity *arg0)
   struct LogoWork *f;
   s32 x;
   s32 y;
-  if (((s8) ((struct GameState *) (&gGameState))->unk_123) == 1)
+  if (((s8) gGameState.unk_123) == 1)
   {
     return;
   }
   f = GameplayPack_GetFile(31);
   if (ENTITY_DATA(p, EnemyGaugeData)->unk_08 & 0x01000000)
   {
-    M2C_FIELD(p, s8 *, 0x2D) = 7;
+    p->unk_2D = 7;
   }
   else
   {
-    M2C_FIELD(p, s8 *, 0x2D) = 8;
+    p->unk_2D = 8;
   }
   if (ENTITY_DATA(p, EnemyGaugeData)->unk_08 & 0x02000000)
   {
-    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, M2C_FIELD(p, s8 *, 0x2D), 1, 1, 0, 1);
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 1, 1, 0, 1);
   }
   else
   {
-    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, M2C_FIELD(p, s8 *, 0x2D), 0, 1, 0, 1);
+    ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 0, 1, 0, 1);
   }
   Ct_LoadBgTiles(f, 0x7C00, 1);
   x = ENTITY_DATA(p, EnemyGaugeData)->unk_04 & 0xFFFF;
@@ -540,13 +540,13 @@ void EnemyGauge_Init(struct Entity *arg0)
   {
     f = GameplayPack_GetFile(33);
     Ct_LoadBgTiles(f, 0x7F00, 1);
-    Ct_DrawMapToScreenblock(f, 0x1F8, M2C_FIELD(p, s8 *, 0x2D), 7, x + ENTITY_DATA(p, EnemyGaugeData)->unk_0C - 2, y);
+    Ct_DrawMapToScreenblock(f, 0x1F8, p->unk_2D, 7, x + ENTITY_DATA(p, EnemyGaugeData)->unk_0C - 2, y);
   }
   else
   {
     f = GameplayPack_GetFile(32);
     Ct_LoadBgTiles(f, 0x7E80, 1);
-    Ct_DrawMapToScreenblock(f, 0x1F4, M2C_FIELD(p, s8 *, 0x2D), 7, x, y);
+    Ct_DrawMapToScreenblock(f, 0x1F4, p->unk_2D, 7, x, y);
   }
   p->state++;
 }
@@ -558,7 +558,7 @@ void EnemyGauge_Update(struct Entity *arg0)
   s32 a;
   s32 b;
   s32 d;
-  if (((s8) ((struct GameState *) (&gGameState))->unk_123) == 1)
+  if (((s8) gGameState.unk_123) == 1)
   {
     return;
   }
@@ -568,7 +568,7 @@ void EnemyGauge_Update(struct Entity *arg0)
     return;
   }
   t = s->stats;
-  a = M2C_FIELD(t, s16 *, 0);
+  a = *((s16 *) (&t->active));
   b = ENTITY_DATA(arg0, EnemyGaugeData)->unk_00;
   if (b == a)
   {
@@ -584,9 +584,9 @@ void EnemyGauge_Update(struct Entity *arg0)
     else
     {
       ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = b - d;
-      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 < M2C_FIELD(t, s16 *, 0))
+      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 < *((s16 *) (&t->active)))
       {
-        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = M2C_FIELD(t, s16 *, 0);
+        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = *((s16 *) (&t->active));
       }
     }
   }
@@ -600,9 +600,9 @@ void EnemyGauge_Update(struct Entity *arg0)
     else
     {
       ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = b + d;
-      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 > M2C_FIELD(t, s16 *, 2))
+      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 > *((s16 *) (&t->state)))
       {
-        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = M2C_FIELD(t, s16 *, 2);
+        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = *((s16 *) (&t->state));
       }
     }
   }
@@ -610,7 +610,7 @@ void EnemyGauge_Update(struct Entity *arg0)
   {
     ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = 0;
   }
-  ((void (*)(void *, s32, s32, s32, s32)) EnemyGauge_Draw)(arg0, ENTITY_DATA(arg0, EnemyGaugeData)->unk_0C, ENTITY_DATA(arg0, EnemyGaugeData)->unk_00, M2C_FIELD(t, s16 *, 2), 0);
+  ((void (*)(void *, s32, s32, s32, s32)) EnemyGauge_Draw)(arg0, ENTITY_DATA(arg0, EnemyGaugeData)->unk_0C, ENTITY_DATA(arg0, EnemyGaugeData)->unk_00, *((s16 *) (&t->state)), 0);
 }
 
 void EnemyGauge_Destroy(struct Entity *arg0)
@@ -688,7 +688,7 @@ void SpeechText_Draw(u32 arg0)
   struct LogoWork *temp_r4;
   struct LogoWork *temp_r0;
   temp_r0 = GameplayPack_GetFile(0x17);
-  if (arg0 <= ((u32) M2C_FIELD(temp_r0, s16 *, 4)))
+  if (arg0 <= ((u32) (*((s16 *) (&temp_r0->unk_04)))))
   {
     temp_r4 = ((u8 *) temp_r0) + M2C_FIELD(temp_r0, s16 *, 6) + M2C_FIELD(temp_r0, s16 *, 0xE) * arg0;
     SpeechText_DrawFrame(Text_GetLength(temp_r4));
@@ -714,7 +714,7 @@ void SpeechText_LoadGraphics(void)
 
 void Text_LoadPalette15(void)
 {
-  Ct_LoadOnePalette(gUnk_0828FD68 + ((u8 *) (&gUiPack)), 0xF, 0, 0);
+  Ct_LoadOnePalette(gUnk_0828FD68 + ((u8 *) &gUiPack), 0xF, 0, 0);
 }
 
 void InnText_ClearTiles(void)
@@ -777,7 +777,7 @@ s32 InnText_DrawStringColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return arg1;
   }
   p = GameplayPack_GetFile(23);
-  if (arg0 > M2C_FIELD(p, s16 *, 4))
+  if (arg0 > *((s16 *) (&p->unk_04)))
   {
     return arg1;
   }
@@ -856,7 +856,7 @@ s32 InnText_DrawNumberColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       if (arg2 == 2)
       {
-        *(p++) = M2C_FIELD(tbl, u16 *, 0x14);
+        *(p++) = *((u16 *) (&tbl->unk_14));
         n++;
       }
     }
@@ -929,7 +929,7 @@ s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
   n = 0;
   if (d == 0)
   {
-    buf[n] = M2C_FIELD(tbl, u16 *, 0x14);
+    buf[n] = *((u16 *) (&tbl->unk_14));
   }
   else
   {
@@ -1031,7 +1031,7 @@ s32 Text_DrawScrollingString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   struct LogoWork *f;
   struct LogoWork *str;
   f = GameplayPack_GetFile(0x17);
-  if (arg0 > M2C_FIELD(f, s16 *, 4))
+  if (arg0 > *((s16 *) (&f->unk_04)))
   {
     return arg1;
   }
@@ -1068,14 +1068,14 @@ s32 Text_DrawScrollingString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 void Inn_Draw(struct Entity *arg0)
 {
   s32 var_r2;
-  if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 1)
+  if (((s8) arg0->unk_2D) == 1)
   {
     var_r2 = 0x50;
     if (ENTITY_DATA(arg0, InnData)->unk_00 != 0)
     {
       var_r2 = 0x78;
     }
-    Menu_DrawCursor(0x100, 0xF, var_r2, 0x82, M2C_FIELD(ENTITY_DATA(arg0, InnData), s32 *, 4));
+    Menu_DrawCursor(0x100, 0xF, var_r2, 0x82, ENTITY_DATA(arg0, InnData)->unk_04);
   }
   Shop_DrawPortrait(0x4000U);
 }
@@ -1090,13 +1090,13 @@ void Inn_CreateHomeRest(void)
     temp_r0->active = 0xF;
     temp_r0->type = 1;
     temp_r0->callback = Inn_Draw;
-    M2C_FIELD(temp_r0, s8 *, 0x2D) = 0;
+    temp_r0->unk_2D = 0;
     temp_r0->state = 0x11;
     ENTITY_DATA(temp_r0, InnData)->unk_08 = 0x14;
     ENTITY_DATA(temp_r0, InnData)->unk_0C = 0;
     temp_r0->flags |= 0x100000;
     temp_r0->direction = 1;
-    M2C_FIELD(temp_r0, s8 *, 0x2E) = 0;
+    temp_r0->unk_2E = 0;
     Text_LoadPalette15();
   }
 }
@@ -1115,11 +1115,11 @@ void Inn_Create(struct InnInfo *arg0)
     p->active = 15;
     p->type = 1;
     p->callback = Inn_Draw;
-    M2C_FIELD(p, u8 *, 0x2D) = z;
+    p->unk_2D = z;
     t = arg0->unk_01 - '0';
     p->direction = t;
     t = arg0->unk_02 - '0';
-    M2C_FIELD(p, u8 *, 0x2E) = t;
+    p->unk_2E = t;
     if (arg0->unk_02 == '0')
     {
       p->state = 12;
@@ -1133,7 +1133,7 @@ void Inn_Create(struct InnInfo *arg0)
       p->state = z;
       ENTITY_DATA(p, InnData)->unk_08 = 7;
       a = p->direction - 1;
-      b = M2C_FIELD(p, s8 *, 0x2E) - 1;
+      b = p->unk_2E - 1;
       ENTITY_DATA(p, InnData)->unk_0C = gInnPrices_0424A0[a][b][0];
     }
     p->flags |= 0x100000;

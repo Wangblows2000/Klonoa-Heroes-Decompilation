@@ -221,18 +221,18 @@ void Entity21_Update(struct Entity *e)
   gEntity21StateFuncs[e->state](e, p);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&v))->posX = e->velY + e->accelY;
-  ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-  ((struct Entity *) (&w))->posX = 0;
-  ((struct Entity *) (&w))->posY = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  v.x = e->velX + e->accelX;
+  ((struct Entity *) &v)->posX = e->velY + e->accelY;
+  ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-    e->posY += ((struct Entity *) (&v))->posX;
-    e->posZ += ((struct Entity *) (&v))->posY;
+    e->posX += v.x;
+    e->posY += ((struct Entity *) &v)->posX;
+    e->posZ += ((struct Entity *) &v)->posY;
     p->unk_02 &= 0xFFFE;
   }
   else

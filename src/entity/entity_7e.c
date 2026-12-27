@@ -12,9 +12,9 @@ struct Entity *Entity7E_Spawn(struct Entity *arg0)
   }
   temp_r0->callback = Entity7D_DrawWithGauge;
   temp_r0->onHit = Entity_OnHitNone;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x7E);
+  Sprite_InitEnemy(temp_r0->sprite, 0x7E);
   Sprite_ClearShadow(temp_r0->sprite);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 2);
   Entity_SetHitboxSize(temp_r0, 0xC, 0x10);
   temp_r0->flags |= 0x100;
   temp_r4 = ENTITY_DATA(temp_r0, Entity7DData);
@@ -40,7 +40,7 @@ void Entity7E_Update(struct Entity *a)
   s32 v;
   struct Entity *t;
   struct Entity7DData *q = ENTITY_DATA(a, Entity7DData);
-  if (!(q->unk_0A & 0x8000) && !((*((struct SharedWork *) (&gSharedWork))).unk_02 & 0x8000))
+  if (!(q->unk_0A & 0x8000) && !((*((struct SharedWork *) &gSharedWork)).unk_02 & 0x8000))
   {
     t = Entity_CheckPlayerContact(a, (((u16) q->unk_0A) >> 2 & 1) == 0, &v);
     if (t)

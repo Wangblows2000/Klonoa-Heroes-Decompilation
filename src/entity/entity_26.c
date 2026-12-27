@@ -42,18 +42,18 @@ struct Entity *Entity26_Spawn(struct Entity *self)
 
 s32 Entity26_CheckPlayerInCardinalLine(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r0;
-  struct Entity *temp_r5;
-  struct Entity *temp_r6;
+  struct Vec3 *temp_r5;
+  struct Vec3 *temp_r6;
   temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0x28);
   if (temp_r0 != 0)
   {
     temp_r5 = &self->posX;
     temp_r6 = &temp_r0->posX;
-    if (!(1 & Vec3_GetDirection8(temp_r5, temp_r6, sp0)))
+    if (!(1 & Vec3_GetDirection8(temp_r5, temp_r6, &sp0)))
     {
-      ENTITY_DATA(self, Entity26Data)->unk_04 = Vec3_GetDirection4(temp_r5, temp_r6, sp0);
+      ENTITY_DATA(self, Entity26Data)->unk_04 = Vec3_GetDirection4(temp_r5, temp_r6, &sp0);
       return 1;
     }
   }
@@ -362,7 +362,7 @@ void Entity26_State14(struct Entity *self)
   if (temp_r0 == 0)
   {
     Entity_SetAttackRecord(self, 4);
-    Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    Battle_AttackNearest(self, self->unk_2D, 1, 0);
     m4aSongNumStart(0xAA);
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
@@ -440,13 +440,13 @@ void Entity26_State18(struct Entity *self)
 
 void Entity26_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   s32 old;
   s32 k;
   struct Entity *r;
-  struct Stats_old *t;
+  struct Stats *t;
   if (!(ENTITY_DATA(self, Entity26Data)->unk_08 & 0x8000))
   {
     r = Entity_CheckPlayerContact(self, 0, &tmp);
@@ -484,19 +484,19 @@ void Entity26_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  tmp = Direction_FromVelocity(v);
-  Vec3_FromDirection(tmp, z, 16, 1);
-  M2C_FIELD((struct Entity *) z, s32 *, 0) += self->posX + M2C_FIELD((struct Entity *) v, s32 *, 0);
-  ((struct Entity *) z)->posY += self->posZ + ((struct Entity *) v)->posY;
-  k = CollisionMap_GetWallShapeAt(M2C_FIELD((struct Entity *) z, s32 *, 0), ((struct Entity *) z)->posY);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  tmp = Direction_FromVelocity(&v);
+  Vec3_FromDirection(tmp, &z, 16, 1);
+  z.x += self->posX + v.x;
+  ((struct Entity *) &z)->posY += self->posZ + ((struct Entity *) &v)->posY;
+  k = CollisionMap_GetWallShapeAt(z.x, ((struct Entity *) &z)->posY);
   if (k == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) &v)->posX;
+    self->posZ += ((struct Entity *) &v)->posY;
     ENTITY_DATA(self, Entity26Data)->unk_08 &= ~1;
   }
   else
@@ -511,10 +511,10 @@ void Entity26_Update(struct Entity *self)
   {
     if (ENTITY_DATA(self, Entity26Data)->unk_08 & 1)
     {
-      M2C_FIELD((struct Entity *) z, s32 *, 0) >>= 8;
-      ((struct Entity *) z)->posX >>= 8;
-      ((struct Entity *) z)->posY >>= 8;
-      ENTITY_DATA(self, Entity26Data)->unk_04 = (u8) WallSlide_GetDirection((s32) z, ENTITY_DATA(self, Entity26Data)->unk_04, k);
+      z.x >>= 8;
+      ((struct Entity *) &z)->posX >>= 8;
+      ((struct Entity *) &z)->posY >>= 8;
+      ENTITY_DATA(self, Entity26Data)->unk_04 = (u8) WallSlide_GetDirection((s32) &z, ENTITY_DATA(self, Entity26Data)->unk_04, k);
       m4aSongNumStart(200);
     }
   }
@@ -529,13 +529,13 @@ void Entity26_Update(struct Entity *self)
   if (!(ENTITY_DATA(self, Entity26Data)->unk_08 & 0x8000))
   {
     t = self->stats;
-    if (t->unk_2C != 0)
+    if (M2C_FIELD(t, s16 *, 0x2C) != 0)
     {
-      t->unk_2C -= 1;
+      M2C_FIELD(t, s16 *, 0x2C) -= 1;
     }
     if (t->unk_00 <= 0)
     {
-      t->unk_2C = 0;
+      M2C_FIELD(t, s16 *, 0x2C) = 0;
       ENTITY_DATA(self, Entity26Data)->unk_08 |= 0x8000;
       self->state = 18;
     }

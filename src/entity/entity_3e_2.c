@@ -41,7 +41,7 @@ void Entity3E_State4(struct Entity *arg0, struct Entity3EData *arg1)
   }
   else
     arg1->unk_08 = 0;
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), arg0->direction, 3);
+  Sprite_SetAnim(arg0->sprite, arg0->direction, 3);
   arg0->velX = (arg0->velY = (arg0->velZ = 0));
   ((NibA_011B58 *) arg1)->a = 4;
   ((NibA_011B58 *) arg1)->b = 4;
@@ -172,7 +172,7 @@ void Entity3E_State12(struct Entity *self, struct Entity3EData *data)
 {
   struct Vec3 pos;
   struct Entity *t = self->stats->unk_20;
-  pos.x = M2C_FIELD(t, s16 *, 4) + Random_Next() % t->posY - t->posY / 2 << 8;
+  pos.x = *((s16 *) (&t->posX)) + Random_Next() % t->posY - t->posY / 2 << 8;
   pos.z = M2C_FIELD(t, s16 *, 6) + Random_Next() % t->posY - t->posY / 2 << 8;
   if (CollisionMap_GetWallTypeAt(pos.x, pos.z) == 0)
   {
@@ -377,7 +377,7 @@ void Entity3E_State20(struct Entity *arg0, struct Entity3EData *data)
     }
   }
 
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), arg0->direction, 1);
+  Sprite_SetAnim(arg0->sprite, arg0->direction, 1);
   data->unk_0A = 300;
   arg0->state = 21;
   m4aSongNumStart(218);
@@ -414,7 +414,7 @@ void Entity3E_State22(struct Entity *self, struct Entity3EData *data)
 
 void Entity3E_State23(struct Entity *self, struct Entity3EData *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   s32 a;
   s32 b;
   if (--data->unk_00 <= 0)
@@ -430,14 +430,14 @@ void Entity3E_State23(struct Entity *self, struct Entity3EData *data)
     a += -0x1000;
     b = self->posX;
     b += a;
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) = b;
-    ((struct Entity *) pos)->posX = self->posY;
+    pos.x = b;
+    ((struct Entity *) &pos)->posX = self->posY;
     a = Random_Next() % 32 << 8;
     a += -0x1000;
     b = self->posZ;
     b += a;
-    ((struct Entity *) pos)->posY = b;
-    Entity8A_Spawn(pos, 0x100);
+    ((struct Entity *) &pos)->posY = b;
+    Entity8A_Spawn(&pos, 0x100);
   }
 }
 
@@ -465,13 +465,13 @@ void Entity3E_State24(struct Entity *self)
 
 void Entity3E_FacePlayer(struct Entity *self, struct Entity3EData *arg1)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 dx;
   s32 dz;
   struct Entity *r = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (r != 0)
   {
-    self->direction = Vec3_GetDirection8(&self->posX, &r->posX, v);
+    self->direction = Vec3_GetDirection8(&self->posX, &r->posX, &v);
     dx = r->posX - self->posX;
     dz = r->posZ - self->posZ;
     arg1->unk_05 = ArcTan2(dx >> 8, dz >> 8) >> 8;
@@ -480,7 +480,7 @@ void Entity3E_FacePlayer(struct Entity *self, struct Entity3EData *arg1)
 
 void Entity3E_Update(struct Entity *self)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 tmp;
   struct Entity3EData *q = ENTITY_DATA(self, Entity3EData);
   struct Stats *t = self->stats;
@@ -508,10 +508,10 @@ void Entity3E_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  if (CollisionMap_MoveAndSlide(&self->posX, v) == 0)
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  if (CollisionMap_MoveAndSlide(&self->posX, &v) == 0)
   {
     q->unk_02 &= 0xFFFE;
   }

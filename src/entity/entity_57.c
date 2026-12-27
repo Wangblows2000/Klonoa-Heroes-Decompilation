@@ -57,7 +57,7 @@ void Entity57_State1_Sub3(struct Entity *self, struct Entity57Data *data)
   s32 y;
   s32 z;
   struct Stats *t;
-  self->direction = M2C_FIELD(data->unk_04, u8 *, 0x2F);
+  self->direction = data->unk_04->direction;
   a = M2C_FIELD(ENTITY_DATA(data->unk_04, Entity57Data), u8 *, 5);
   if (self->type == 0x57 || self->type == 0x9B)
   {
@@ -92,7 +92,7 @@ void Entity57_State1_Sub4(struct Entity *self, struct Entity57Data *data)
 void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
 {
   u8 v0;
-  s32 sp10[3];
+  struct Vec3 sp10;
   u8 temp_r0_2;
   struct Entity *temp_r0;
   struct Stats *temp_r1;
@@ -103,7 +103,7 @@ void Entity57_State1_Sub5(struct Entity *self, struct Entity57Data *data)
     temp_r1->unk_34 = temp_r0->posX;
     temp_r1->unk_38 = temp_r0->posY + 0x800;
     temp_r1->unk_3C = temp_r0->posZ;
-    self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, sp10);
+    self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp10);
     data->unk_00 = 0x20;
     self->substate = 6;
     temp_r0_2 = self->type;
@@ -127,9 +127,9 @@ void Entity57_State1_Sub6(struct Entity *self, struct Entity57Data *data)
   s32 sp8[1];
   s32 sp0[2];
   Vec3_FromDirection(((s8) ((u8) self->direction)) + 4 & 7, sp0, (s16) data->unk_00, 0x20);
-  self->velX = M2C_FIELD((struct Entity *) sp0, s32 *, 0);
+  self->velX = sp0[0];
   self->velY = 0x20;
-  self->velZ = ((struct
+  self->velZ = ((struct 
   {
     volatile s32 f;
   } *) sp8)->f;
@@ -188,12 +188,12 @@ void Entity57_State1_Sub8(struct Entity *self, struct Entity57Data *data)
 void Entity57_State1_Sub9(struct Entity *arg0, struct Entity57Data *data)
 {
   arg0->velX = (arg0->velY = (arg0->velZ = (arg0->accelX = (arg0->accelY = (arg0->accelZ = 0)))));
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), arg0->direction, 6);
+  Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   arg0->callback = 0;
   data->unk_00 = data->unk_0F * 60;
   arg0->substate = 0xA;
-  M2C_FIELD(arg0, u32 *, 0x30) |= 0x80000000;
-  M2C_FIELD(arg0, u32 *, 0x30) |= 0x100000;
+  arg0->flags |= 0x80000000;
+  arg0->flags |= 0x100000;
   arg0->stats->unk_00 = 1;
 }
 
@@ -208,7 +208,7 @@ void Entity57_State1_Sub10(struct Entity *self, struct Entity57Data *data)
   }
   if (((s32) ((s16) data->unk_00)) <= 0x3B)
   {
-    if (M2C_FIELD(ENTITY_DATA(self, Entity57Data), s32 *, 0) & 2)
+    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->unk_00)) & 2)
     {
       self->callback = 0;
     }
@@ -331,11 +331,11 @@ void Entity57_State1(struct Entity *arg0)
   {
     if (t->unk_00 <= 0)
     {
-      M2C_FIELD(t, s16 *, 0x2C) = 0;
+      *((s16 *) (&t->unk_2C)) = 0;
       arg0->substate = 9;
       q->unk_02 |= 0x8000;
     }
-    if (M2C_FIELD(t, s16 *, 0x2C) > 0)
-      M2C_FIELD(t, s16 *, 0x2C) -= 1;
+    if (*((s16 *) (&t->unk_2C)) > 0)
+      *((s16 *) (&t->unk_2C)) -= 1;
   }
 }

@@ -31,7 +31,7 @@ void Bestiary_DrawDescription(struct BestiaryWork *arg0, s32 arg1)
   u16 buf[4];
   s32 v;
   s32 n;
-  v = M2C_FIELD(Archive_GetFile(Archive_GetFile(arg0->unk_64, arg0->unk_08), 0), s32 *, 0);
+  v = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->unk_64, arg0->unk_08), 0)->unk_00));
   if (Bestiary_KillsUntilDescription(v) == 0)
   {
     arg0->unk_B4 += Text_DrawLinesToBg(13, 3, Archive_GetFile(Archive_GetFile(arg0->unk_64, arg1), 4), arg0->unk_180, 3, arg0->unk_B4, 17, arg0->unk_18, 7);
@@ -100,7 +100,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
   memcpy(s2, gBestiaryRankText2, 6);
   memcpy(s3, gBestiaryRankText3, 6);
   memcpy(s4, gBestiaryRankTextDefault, 6);
-  id = M2C_FIELD(Archive_GetFile(Archive_GetFile(arg0->unk_64, arg1), 0), s32 *, 0);
+  id = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->unk_64, arg1), 0)->unk_00));
   e = EnemyStats_GetEntry(0, id);
   switch (id)
   {
@@ -125,11 +125,11 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
     case 154:
 
     case 160:
-      v = M2C_FIELD(e, s16 *, 0x16);
+      v = (s16) e->unk_16;
       break;
 
     default:
-      v = M2C_FIELD(e, s16 *, 0);
+      v = (s16) e->unk_00;
       break;
 
   }
@@ -140,7 +140,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
     if (id == 61 && KillCount_Get(141) != 0)
     {
       e = EnemyStats_GetEntry(0, 141);
-      v = M2C_FIELD(e, s16 *, 0x16);
+      v = (s16) e->unk_16;
     }
     switch (e->unk_08)
     {
@@ -166,7 +166,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
     FormatDecimalAscii(v, 5, (s32) buf);
     Text_DrawAsciiSprites(buf, 56, y);
     y += 8;
-    FormatDecimalAscii(M2C_FIELD(e, s16 *, 2), 5, (s32) buf);
+    FormatDecimalAscii((s16) e->unk_02, 5, (s32) buf);
     Text_DrawAsciiSprites(buf, 56, y);
     y += 8;
     FormatDecimalAscii(e->unk_04, 5, (s32) buf);
@@ -273,7 +273,7 @@ void Bestiary_UpdateFade(struct BestiaryWork *arg0)
       arg0->unk_07 = 0U;
       arg0->unk_1E = 0;
     }
-      Bestiary_SetFadeLevel(M2C_FIELD(arg0, s8 *, 7));
+      Bestiary_SetFadeLevel((s8) arg0->unk_07);
       return;
 
     case 2:
@@ -284,7 +284,7 @@ void Bestiary_UpdateFade(struct BestiaryWork *arg0)
       arg0->unk_07 = 0x10U;
       arg0->unk_1E = 0;
     }
-      Bestiary_SetFadeLevel(M2C_FIELD(arg0, s8 *, 7));
+      Bestiary_SetFadeLevel((s8) arg0->unk_07);
       return;
 
   }
@@ -307,7 +307,7 @@ void Bestiary_StateInit(struct BestiaryWork *s)
   u32 y;
   s->unk_60 = Archive_GetFile(gMenuPack, 3);
   s->unk_64 = gDecompressionBuffer;
-  BytePair_Decompress(Archive_GetFile(gMenuPack, 4), M2C_FIELD(s, s32 *, 0x64));
+  BytePair_Decompress(Archive_GetFile(gMenuPack, 4), s->unk_64);
   s->unk_0E = Archive_GetFileCount(s->unk_64);
   s->unk_10 = s->unk_0E / 6;
   s->unk_54 = Sprite_Alloc();
@@ -331,9 +331,9 @@ void Bestiary_StateInit(struct BestiaryWork *s)
   s->unk_B8 += Bg_LoadGraphic(Archive_GetFile(s->unk_60, 0), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->unk_B8, x, 0);
   s->unk_B8 += Bg_LoadGraphic(Archive_GetFile(s->unk_60, 6), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->unk_B8, y, 0);
   r = Archive_GetFile(gMenuPack, 5);
-  s->unk_68[0] = M2C_FIELD(r, u16 *, 0x18);
-  s->unk_68[1] = M2C_FIELD(r, u16 *, 0x18);
-  s->unk_68[2] = M2C_FIELD(r, u16 *, 0x18);
+  s->unk_68[0] = *((u16 *) (&r->unk_18));
+  s->unk_68[1] = *((u16 *) (&r->unk_18));
+  s->unk_68[2] = *((u16 *) (&r->unk_18));
   s->unk_68[3] = 0xFFFF;
   s->unk_68[4] = Archive_GetFile(s->unk_60, 11)->unk_00;
   ScrollArrow_LoadGraphics(0x39C, 15);
@@ -352,22 +352,22 @@ void Bestiary_StateInit(struct BestiaryWork *s)
 
 void Bestiary_DrawGridSprites(struct BestiaryWork *arg0)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 (*temp_r2)(void *, s32 *);
-  M2C_FIELD((struct Entity *) sp0, s32 *, 0) = arg0->unk_24 + arg0->unk_30;
-  ((struct Entity *) sp0)->posX = arg0->unk_28;
-  ((struct Entity *) sp0)->posY = arg0->unk_2C + arg0->unk_38;
+  sp0.x = arg0->unk_24 + arg0->unk_30;
+  ((struct Entity *) &sp0)->posX = arg0->unk_28;
+  ((struct Entity *) &sp0)->posY = arg0->unk_2C + arg0->unk_38;
   if (arg0->unk_72 != 0)
   {
     Sprite_ReloadPalettes(arg0->unk_54, arg0->unk_72);
-    Sprite_Draw(arg0->unk_54, sp0, arg0->unk_20);
+    Sprite_Draw(arg0->unk_54, &sp0, arg0->unk_20);
   }
   else
   {
     temp_r2 = arg0->unk_1200;
     if (temp_r2 != 0)
     {
-      temp_r2(arg0->unk_1204, sp0);
+      temp_r2(arg0->unk_1204, &sp0);
     }
   }
   Sprite_DrawBlend(arg0->unk_58, &arg0->unk_48, arg0->unk_21);
@@ -383,20 +383,20 @@ void Bestiary_DrawDetailSprites(struct BestiaryWork *arg0)
 {
   struct V3_027374 v;
   void (*f)(void *, void *);
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = arg0->unk_24 + arg0->unk_3C;
-  ((struct Entity *) (&v))->posX = arg0->unk_28;
-  ((struct Entity *) (&v))->posY = arg0->unk_2C + arg0->unk_44;
+  v.x = arg0->unk_24 + arg0->unk_3C;
+  ((struct Entity *) &v)->posX = arg0->unk_28;
+  ((struct Entity *) &v)->posY = arg0->unk_2C + arg0->unk_44;
   if (arg0->unk_72 != 0)
   {
     Sprite_ReloadPalettes(arg0->unk_54, arg0->unk_72);
-    Sprite_Draw(arg0->unk_54, (struct Entity *) (&v), arg0->unk_20);
+    Sprite_Draw(arg0->unk_54, (struct Entity *) &v, arg0->unk_20);
   }
   else
   {
     f = arg0->unk_1200;
     if (f)
     {
-      f(arg0->unk_1204, (struct Entity *) (&v));
+      f(arg0->unk_1204, (struct Entity *) &v);
     }
   }
   Bestiary_DrawStats(arg0, arg0->unk_08);
@@ -453,7 +453,7 @@ void Bestiary_StateShowGrid(struct BestiaryWork *arg0)
 
 void Bestiary_StateGrid(struct BestiaryWork *a)
 {
-  if (((struct Input *) (&gInput))->unk_0C & 0x100)
+  if (gInput.unk_0C & 0x100)
   {
     if (++a->unk_0A >= a->unk_10)
     {
@@ -462,7 +462,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0C & 0x200)
+    if (gInput.unk_0C & 0x200)
     {
       if (--a->unk_0A < 0)
       {
@@ -470,7 +470,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
       }
     }
   }
-  if (((struct Input *) (&gInput))->unk_0C & 0x40)
+  if (gInput.unk_0C & 0x40)
   {
     if (a->unk_0C > 2)
     {
@@ -479,7 +479,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0C & 0x80)
+    if (gInput.unk_0C & 0x80)
     {
       if (a->unk_0C <= 2)
       {
@@ -488,7 +488,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0C & 0x20)
+      if (gInput.unk_0C & 0x20)
       {
         if (a->unk_0C != 0 && a->unk_0C != 3)
         {
@@ -497,7 +497,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
       }
       else
       {
-        if (((struct Input *) (&gInput))->unk_0C & 0x10)
+        if (gInput.unk_0C & 0x10)
         {
           if (a->unk_0C != 2 && a->unk_0C != 5)
           {
@@ -514,9 +514,9 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
   }
   a->unk_0A = a->unk_08 / 6;
   a->unk_0C = a->unk_08 % 6;
-  if (((struct Input *) (&gInput))->unk_0A & 1)
+  if (gInput.unk_0A & 1)
   {
-    if (KillCount_Get(M2C_FIELD(Archive_GetFile(Archive_GetFile(a->unk_64, a->unk_08), 0), s32 *, 0)) != 0)
+    if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(a->unk_64, a->unk_08), 0)->unk_00))) != 0)
     {
       a->unk_04 = 10;
       m4aSongNumStart(121);
@@ -524,7 +524,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0A & 10)
+    if (gInput.unk_0A & 10)
     {
       a->unk_07 = 0;
       a->unk_1E = 2;
@@ -596,14 +596,14 @@ void Bestiary_StateOpenDetail(struct BestiaryWork *arg0)
 void Bestiary_StateDetail(struct BestiaryWork *s)
 {
   s32 i;
-  if (((struct Input *) (&gInput))->unk_0C & 0x20 || ((struct Input *) (&gInput))->unk_0C & 0x200)
+  if (gInput.unk_0C & 0x20 || gInput.unk_0C & 0x200)
   {
     s->unk_08--;
     if (s->unk_08 < 0)
       s->unk_08 = s->unk_0E - 1;
     for (i = 0; i < s->unk_0E; i++)
     {
-      if (KillCount_Get(M2C_FIELD(Archive_GetFile(Archive_GetFile(s->unk_64, s->unk_08), 0), s32 *, 0)) == 0)
+      if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(s->unk_64, s->unk_08), 0)->unk_00))) == 0)
       {
         s->unk_08--;
         if (s->unk_08 < 0)
@@ -613,14 +613,14 @@ void Bestiary_StateDetail(struct BestiaryWork *s)
 
   }
   else
-    if (((struct Input *) (&gInput))->unk_0C & 0x10 || ((struct Input *) (&gInput))->unk_0C & 0x100)
+    if (gInput.unk_0C & 0x10 || gInput.unk_0C & 0x100)
   {
     s->unk_08++;
     if (s->unk_08 >= s->unk_0E)
       s->unk_08 = 0;
     for (i = 0; i < s->unk_0E; i++)
     {
-      if (KillCount_Get(M2C_FIELD(Archive_GetFile(Archive_GetFile(s->unk_64, s->unk_08), 0), s32 *, 0)) == 0)
+      if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(s->unk_64, s->unk_08), 0)->unk_00))) == 0)
       {
         s->unk_08++;
         if (s->unk_08 >= s->unk_0E)
@@ -630,12 +630,12 @@ void Bestiary_StateDetail(struct BestiaryWork *s)
 
   }
   else
-    if (((struct Input *) (&gInput))->unk_0C & 0x40)
+    if (gInput.unk_0C & 0x40)
   {
     s->unk_18--;
   }
   else
-    if (((struct Input *) (&gInput))->unk_0C & 0x80)
+    if (gInput.unk_0C & 0x80)
   {
     s->unk_18++;
   }
@@ -643,13 +643,13 @@ void Bestiary_StateDetail(struct BestiaryWork *s)
     s->unk_18 = s->unk_1A - 7;
   if (s->unk_18 < 0)
     s->unk_18 = 0;
-  if (((struct Input *) (&gInput))->unk_0A & 2)
+  if (gInput.unk_0A & 2)
   {
     s->unk_04 = 12;
     m4aSongNumStart(0x26F);
   }
   else
-    if (((struct Input *) (&gInput))->unk_0A & 8)
+    if (gInput.unk_0A & 8)
   {
     s->unk_07 = 0;
     s->unk_1E = 2;
@@ -756,12 +756,12 @@ void Bestiary_Init(void)
   Bg_ClearTileAndMap(-1U, 0x1FU);
   Bestiary_LoadFontAndDigits();
   Stage_LoadCommonObjPalettes();
-  ((struct Input *) (&gInput))->unk_62 = z;
-  ((struct Input *) (&gInput))->unk_64 = z;
-  g->unk_00 = ((struct GameState *) (&gGameState))->unk_E4;
-  g->unk_02 = ((struct GameState *) (&gGameState))->unk_E6;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0U;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0U;
+  gInput.unk_62 = z;
+  gInput.unk_64 = z;
+  g->unk_00 = gGameState.unk_E4;
+  g->unk_02 = gGameState.unk_E6;
+  gGameState.unk_E4 = 0xF0U;
+  gGameState.unk_E6 = 0xA0U;
   EnemyPalette_Reset();
   Bestiary_SetBgControl();
   IoRegs_Set(0x04000000, 0x60U);
@@ -785,7 +785,7 @@ void Bestiary_Update(void)
 struct V3_027B50 { s32 x, y, z; };
 extern struct V3_027B50 gDirectionVectors_027B50[] __asm__("gDirectionVectors");
 
-void Vec3_FromDirection(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3)
+void Vec3_FromDirection(s32 arg0, struct Vec3 *arg1, s32 arg2, s32 arg3)
 {
   struct Entity *o = arg1;
   if (arg3 == 0)
@@ -843,7 +843,10 @@ struct Tb_027C28 { void (*f)(void *); s32 a; u8 c; u8 d:3; u8 e:5; };
 extern struct Tb_027C28 gEntityTypes_027C28[] __asm__("gEntityTypes");
 extern u8 gGameState_027C28[] __asm__("gGameState");
 
-void Entity_CallUpdate(void *arg0) { if (!(M2C_FIELD(arg0, s32 *, 0x30) & 0x80)) gEntityTypes_027C28[M2C_FIELD(arg0, u8 *, 1)].f(arg0); gGameState_027C28[0xF0]++; }
+void Entity_CallUpdate(void *arg0)
+{
+  if (!(M2C_FIELD(arg0, s32 *, 0x30) & 0x80)) gEntityTypes_027C28[M2C_FIELD(arg0, u8 *, 1)].f(arg0); gGameState_027C28[0xF0]++;
+}
 
 void Placement_SpawnEffect8B(s32 arg0)
 {
@@ -917,7 +920,7 @@ struct WorldMapWork2 *WorldMapPack_FindFile(s32 arg0, s32 arg1)
   {
     if (arg0 == p->a && arg1 == p->b)
     {
-      return ((u8 *) ((struct T16_027D24 *) (&gUnk_082F9870))) + p->d;
+      return ((u8 *) ((struct T16_027D24 *) &gUnk_082F9870)) + p->d;
     }
   }
 

@@ -136,14 +136,14 @@ void Entity2A_State2(struct Entity *self, struct Entity2AInfo5 *data)
   }
 }
 
-void Entity2A_State3(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State3(struct Entity *self, struct Entity2AData *data)
 {
   struct Sprite *v0;
   Vec3_FromDirection(self->direction, &self->velX, 1, 3);
   Vec3_ScaleXZByTimeScale(&self->velX);
   data->unk_00 = (Random_Next() & 0x3F) + 0x3C;
   self->state = 4;
-  v0 = M2C_FIELD(self, s32 *, 0x34);
+  v0 = self->sprite;
   Sprite_SetAnim(v0, self->direction, 2);
 }
 
@@ -183,7 +183,7 @@ void Entity2A_State4(struct Entity *self, struct Entity2AInfo4 *data)
   }
 }
 
-void Entity2A_State5(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State5(struct Entity *self, struct Entity2AData *data)
 {
   self->velZ = 0;
   self->velY = 0;
@@ -208,7 +208,7 @@ void Entity2A_State6(struct Entity *self, struct Entity2AInfo6 *data)
   }
 }
 
-void Entity2A_State7(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State7(struct Entity *self, struct Entity2AData *data)
 {
   self->velZ = 0;
   self->velY = 0;
@@ -218,7 +218,7 @@ void Entity2A_State7(struct Entity *self, struct Entity2AData_old *data)
   self->state = 8;
 }
 
-void Entity2A_State8(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State8(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
   temp_r0 = ((u16) data->unk_00) - 1;
@@ -233,7 +233,7 @@ void Entity2A_State8(struct Entity *self, struct Entity2AData_old *data)
   }
 }
 
-void Entity2A_State9(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State9(struct Entity *self, struct Entity2AData *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 5);
   self->velZ = 0;
@@ -245,7 +245,7 @@ void Entity2A_State9(struct Entity *self, struct Entity2AData_old *data)
   self->substate = 0xA;
 }
 
-void Entity2A_State10(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State10(struct Entity *self, struct Entity2AData *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 8);
   data->unk_00 = ScaleDurationByTimeScale(0x1E);
@@ -253,7 +253,7 @@ void Entity2A_State10(struct Entity *self, struct Entity2AData_old *data)
   data->unk_02 = 0x200 | data->unk_02;
 }
 
-void Entity2A_State11(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State11(struct Entity *self, struct Entity2AData *data)
 {
   s32 temp_r0;
   temp_r0 = ((u16) data->unk_00) - 1;
@@ -268,7 +268,7 @@ void Entity2A_State11(struct Entity *self, struct Entity2AData_old *data)
   }
 }
 
-void Entity2A_State12(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State12(struct Entity *self, struct Entity2AData *data)
 {
   s32 var_r0;
   s32 temp_r0;
@@ -288,7 +288,7 @@ void Entity2A_State12(struct Entity *self, struct Entity2AData_old *data)
   }
 }
 
-void Entity2A_State13(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State13(struct Entity *self, struct Entity2AData *data)
 {
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 5);
   data->unk_00 = 4;
@@ -318,7 +318,7 @@ void Entity2A_State14(struct Entity *self, struct Entity2AInfo3 *data)
   }
 }
 
-void Entity2A_State15(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State15(struct Entity *self, struct Entity2AData *data)
 {
   self->state = 0x10;
   self->velZ = 0;
@@ -365,10 +365,10 @@ void Entity2A_State16(struct Entity *self, struct Entity2AInfo2 *data)
   }
 }
 
-void Entity2A_State17(struct Entity *self, struct Entity2AData_old *data)
+void Entity2A_State17(struct Entity *self, struct Entity2AData *data)
 {
   s8 temp_r4;
-  if (0 >= (M2C_FIELD(data, u16 *, 0) -= 1) << 0x10 || ((temp_r4 = self->direction, temp_r4 != Entity_GetDirection8ToPlayer(self))))
+  if (0 >= (data->unk_00 -= 1) << 0x10 || ((temp_r4 = self->direction, temp_r4 != Entity_GetDirection8ToPlayer(self))))
   {
     self->state = self->substate;
   }
@@ -384,8 +384,8 @@ extern void (*const gEntity2AStateFuncs_00CD68[])(u8 *arg0, u8 *arg1) __asm__("g
 
 void Entity2A_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   s32 f;
   s32 k;
@@ -430,19 +430,19 @@ void Entity2A_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  tmp = Direction_FromVelocity(v);
-  Vec3_FromDirection(tmp, z, 16, 1);
-  M2C_FIELD((struct Entity *) z, s32 *, 0) += self->posX + M2C_FIELD((struct Entity *) v, s32 *, 0);
-  ((struct Entity *) z)->posY += self->posZ + ((struct Entity *) v)->posY;
-  k = CollisionMap_GetWallShapeAt(M2C_FIELD((struct Entity *) z, s32 *, 0), ((struct Entity *) z)->posY);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  tmp = Direction_FromVelocity(&v);
+  Vec3_FromDirection(tmp, &z, 16, 1);
+  z.x += self->posX + v.x;
+  ((struct Entity *) &z)->posY += self->posZ + ((struct Entity *) &v)->posY;
+  k = CollisionMap_GetWallShapeAt(z.x, ((struct Entity *) &z)->posY);
   if (k == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) &v)->posX;
+    self->posZ += ((struct Entity *) &v)->posY;
     q->unk_02 &= 0xFFFE;
   }
   else
@@ -450,10 +450,10 @@ void Entity2A_Update(struct Entity *self)
     q->unk_02 |= 1;
     if (q->unk_02 & 0x400)
     {
-      M2C_FIELD((struct Entity *) z, s32 *, 0) >>= 8;
-      ((struct Entity *) z)->posX >>= 8;
-      ((struct Entity *) z)->posY >>= 8;
-      q->unk_04 = (u8) WallSlide_GetDirection((s32) z, q->unk_04, k);
+      z.x >>= 8;
+      ((struct Entity *) &z)->posX >>= 8;
+      ((struct Entity *) &z)->posY >>= 8;
+      q->unk_04 = (u8) WallSlide_GetDirection((s32) &z, q->unk_04, k);
       m4aSongNumStart(200);
     }
   }

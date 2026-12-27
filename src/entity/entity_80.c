@@ -23,14 +23,14 @@ struct Entity *Entity80_Spawn(struct Vec3 *a)
     return 0;
   }
   p->onHit = Entity80_OnHit;
-  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 128);
+  Sprite_InitEnemy(p->sprite, 128);
   Sprite_ClearShadow(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+  Sprite_SetAnim(p->sprite, p->direction, 2);
   Entity_SetHitboxSize(p, 8, 8);
   p->posX = a->x;
   p->posY = a->y;
   p->posZ = a->z;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+  Sprite_SetAnim(p->sprite, p->direction, 0);
   Sprite_Stop(p->sprite);
   f = p->flags;
   f &= 0xFF7FFFFF;
@@ -38,11 +38,11 @@ struct Entity *Entity80_Spawn(struct Vec3 *a)
   f |= 0x20000;
   f |= 0x80000000;
   p->flags = f;
-  if (Random_Next() % 3 == 0 && (*((struct SharedWork *) (&gSharedWork))).unk_18 <= 5)
+  if (Random_Next() % 3 == 0 && (*((struct SharedWork *) &gSharedWork)).unk_18 <= 5)
   {
     ENTITY_DATA(p, Entity80Data)->unk_00 = 120;
     p->state = 2;
-    (*((struct SharedWork *) (&gSharedWork))).unk_18++;
+    (*((struct SharedWork *) &gSharedWork)).unk_18++;
   }
   else
   {
@@ -103,7 +103,7 @@ void Entity80_State3(struct Entity *self)
   {
     Sprite_Stop(self->sprite);
   }
-  if (M2C_FIELD(self->sprite, u16 *, 0xC) == 4)
+  if (*((u16 *) (&self->sprite->unk_0C)) == 4)
   {
     self->velY = 0x100;
     self->accelY = -0x10;
@@ -252,9 +252,9 @@ void Entity80_State11(struct Entity *self)
       self->state = 12;
       M2C_FIELD(gSharedWork, u16 *, 0x18)--;
       ENTITY_DATA(self, Entity80Data)->unk_00 = 120;
-      M2C_FIELD(self, u32 *, 0x30) |= 0x100000;
-      M2C_FIELD(self, u32 *, 0x30) |= 0x20000;
-      M2C_FIELD(self, u32 *, 0x30) |= 0x80000000;
+      self->flags |= 0x100000;
+      self->flags |= 0x20000;
+      self->flags |= 0x80000000;
     }
   }
 }
@@ -309,16 +309,16 @@ void Entity80_Update(struct Entity *e)
     return;
   if (ENTITY_DATA(e, Entity80Data)->unk_08 & 0x100)
   {
-    M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-    ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-    M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-    ((struct Entity *) (&w))->posX = 0;
-    ((struct Entity *) (&w))->posY = 0;
-    d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+    v.x = e->velX + e->accelX;
+    ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+    w.x = 0;
+    ((struct Entity *) &w)->posX = 0;
+    ((struct Entity *) &w)->posY = 0;
+    d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
     if (MapCollision_TestDir(&e->posX, d) == 0)
     {
-      e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-      e->posZ += ((struct Entity *) (&v))->posY;
+      e->posX += v.x;
+      e->posZ += ((struct Entity *) &v)->posY;
       ENTITY_DATA(e, Entity80Data)->unk_08 &= ~1;
     }
     else
@@ -328,8 +328,8 @@ void Entity80_Update(struct Entity *e)
     VecXZ_ClampAndDecelerate(&e->accelX, 0x800, 0x20);
     if ((ENTITY_DATA(e, Entity80Data)->unk_08 & 0x8000) == 0)
     {
-      if (M2C_FIELD(st, s16 *, 0x2C))
-        M2C_FIELD(st, s16 *, 0x2C)--;
+      if (*((s16 *) (&st->unk_2C)))
+        (*((s16 *) (&st->unk_2C)))--;
       if (ENTITY_DATA(e, Entity80Data)->unk_0C <= 0 && e->posY == 0)
         st->unk_00 = 0;
       if (st->unk_00 <= 0)
@@ -337,7 +337,7 @@ void Entity80_Update(struct Entity *e)
         e->velX = (e->velY = (e->velZ = 0));
         e->accelX = (e->accelY = (e->accelZ = 0));
         Sprite_SetAnim(e->sprite, e->direction, 4);
-        M2C_FIELD(st, s16 *, 0x2C) = 0;
+        *((s16 *) (&st->unk_2C)) = 0;
         e->state = 11;
         ENTITY_DATA(e, Entity80Data)->unk_08 |= 0x8000;
       }
@@ -350,7 +350,7 @@ void Entity80_Update(struct Entity *e)
     {
       e->accelX = (e->accelY = (e->accelZ = 0));
       Sprite_SetAnim(e->sprite, e->direction, 4);
-      M2C_FIELD(st, s16 *, 0x2C) = 0;
+      *((s16 *) (&st->unk_2C)) = 0;
       e->state = 11;
       ENTITY_DATA(e, Entity80Data)->unk_08 |= 0x8000;
     }

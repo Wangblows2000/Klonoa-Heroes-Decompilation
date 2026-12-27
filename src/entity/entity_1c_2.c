@@ -6,7 +6,7 @@ void Entity1C_State0(struct Entity *None)
 
 extern s32 gEntity1CJumpOffsets_01FE04[][2] __asm__("gEntity1CJumpOffsets");
 
-void Entity1C_SetJumpVelocity(s32 arg0, struct Entity *arg1, s32 arg2)
+void Entity1C_SetJumpVelocity(s32 arg0, struct Vec3 *arg1, s32 arg2)
 {
   arg0 >>= 1;
   ((s32 *) arg1)[0] = gEntity1CJumpOffsets_01FE04[arg0][0] / arg2;
@@ -119,14 +119,14 @@ void Entity1C_State3(struct Entity *e, struct Entity1CData *p)
       }
     }
 
-    M2C_FIELD((struct Entity *) (&v), s32 *, 0) = x << 8;
-    ((struct Entity *) (&v))->posX = 0;
-    ((struct Entity *) (&v))->posY = z << 8;
-    if (Entity_IsPointOutsideHomeRange(e, (struct Entity *) (&v)))
+    v.x = x << 8;
+    ((struct Entity *) &v)->posX = 0;
+    ((struct Entity *) &v)->posY = z << 8;
+    if (Entity_IsPointOutsideHomeRange(e, (struct Entity *) &v))
       p->unk_08 |= 1 << p->unk_09;
     p->unk_09++;
     if (p->unk_09 > 3)
-      M2C_FIELD(p, u16 *, 2) |= 0x20;
+      p->unk_02 |= 0x20;
   }
   if (--p->unk_00 <= 0 && ((u16) p->unk_02) & 0x20)
     e->state = 2;
@@ -148,7 +148,7 @@ void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
   }
   if (p != 0 && Entity_IsPointOutsideHomeRange(self, &p->posX) == 0)
   {
-    M2C_FIELD(data, u16 *, 2) |= 0x10;
+    data->unk_02 |= 0x10;
   }
   else
   {
@@ -165,7 +165,7 @@ void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
       data->unk_04 = Entity_GetDirection4ToPlayer(self);
       if (MapCollision_TestDir(&self->posX, data->unk_04) != 0)
       {
-        M2C_FIELD(data, u16 *, 2) |= 1;
+        data->unk_02 |= 1;
       }
     }
     else
@@ -193,7 +193,7 @@ void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
   }
   else
   {
-    M2C_FIELD(data, u16 *, 2) |= 0x40;
+    data->unk_02 |= 0x40;
   }
   self->state = 4;
   data->unk_00 = 4;
@@ -300,18 +300,18 @@ void Entity1C_Update(struct Entity *e)
   gEntity1CStateTable[e->state](e, p);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&v))->posX = 0;
-  ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-  ((struct Entity *) (&w))->posX = 0;
-  ((struct Entity *) (&w))->posY = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  v.x = e->velX + e->accelX;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-    e->posY += ((struct Entity *) (&v))->posX;
-    e->posZ += ((struct Entity *) (&v))->posY;
+    e->posX += v.x;
+    e->posY += ((struct Entity *) &v)->posX;
+    e->posZ += ((struct Entity *) &v)->posY;
     p->unk_02 &= ~1;
   }
   else

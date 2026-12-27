@@ -33,7 +33,7 @@ void Entity5F_State1(struct Entity *self)
       ENTITY_DATA(self, Vec3)->y = self->direction - 2 & 6;
     }
     var_r5 = var_r2;
-    if (ENTITY_DATA(self, Vec3)->z & 4 && Entity_IsPlayerInDirection(self, M2C_FIELD(ENTITY_DATA(self, Vec3), u32 *, 4)) != 0)
+    if (ENTITY_DATA(self, Vec3)->z & 4 && Entity_IsPlayerInDirection(self, ENTITY_DATA(self, Vec3)->y) != 0)
     {
       ENTITY_DATA(self, Vec3)->y = ((u32) ENTITY_DATA(self, Vec3)->y) + 4 & 6;
     }
@@ -58,7 +58,7 @@ void Entity5F_State1(struct Entity *self)
     }
     var_r5 = &self->direction;
   }
-  temp_r0 = ((s32 (*)(s32, s32, s32)) Entity_PickOpenDirection4)(M2C_FIELD(var_r5, s8 *, 0), M2C_FIELD(ENTITY_DATA(self, Vec3), u32 *, 4), &self->posX);
+  temp_r0 = ((s32 (*)(s32, s32, s32)) Entity_PickOpenDirection4)(M2C_FIELD(var_r5, s8 *, 0), ENTITY_DATA(self, Vec3)->y, &self->posX);
   ENTITY_DATA(self, Vec3)->y = temp_r0;
   if (temp_r0 != M2C_FIELD(var_r5, s8 *, 0))
   {
@@ -148,8 +148,8 @@ extern void (*const gEntity5FStates_021FC0[])(void *arg0) __asm__("gEntity5FStat
 
 void Entity5F_Update(struct Entity *e)
 {
-  s32 v[3];
-  s32 o[3];
+  struct Vec3 v;
+  struct Vec3 o;
   s32 d;
   struct Entity *q;
   q = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Vec3)->z) >> 3 & 1) == 0, &d);
@@ -160,55 +160,55 @@ void Entity5F_Update(struct Entity *e)
     {
       Entity_SetKnockbackScaled(e, d + 4 & 7, 2, 1);
     }
-    M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 8;
+    ENTITY_DATA(e, Vec3)->z |= 8;
   }
   else
   {
-    M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) &= ~8;
+    ENTITY_DATA(e, Vec3)->z &= ~8;
   }
   gEntity5FStates_021FC0[e->state](e);
   if (e->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = e->velX + e->accelX;
-    ((struct Entity *) v)->posX = e->velY + e->accelY;
-    ((struct Entity *) v)->posY = e->velZ + e->accelZ;
-    M2C_FIELD((struct Entity *) o, s32 *, 0) = 0;
-    ((struct Entity *) o)->posX = 0;
-    ((struct Entity *) o)->posY = 0;
-    d = Vec3_GetDirection8(o, v, o);
+    v.x = e->velX + e->accelX;
+    ((struct Entity *) &v)->posX = e->velY + e->accelY;
+    ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+    o.x = 0;
+    ((struct Entity *) &o)->posX = 0;
+    ((struct Entity *) &o)->posY = 0;
+    d = Vec3_GetDirection8(&o, &v, &o);
     if (!MapCollision_TestDir(&e->posX, d))
     {
-      e->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      e->posY += ((struct Entity *) v)->posX;
-      e->posZ += ((struct Entity *) v)->posY;
-      M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) &= ~1;
+      e->posX += v.x;
+      e->posY += ((struct Entity *) &v)->posX;
+      e->posZ += ((struct Entity *) &v)->posY;
+      ENTITY_DATA(e, Vec3)->z &= ~1;
     }
     else
     {
-      M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 1;
+      ENTITY_DATA(e, Vec3)->z |= 1;
     }
     Vec3_DecayByTimeScale(&e->accelX, 0x20);
     if (!(((u32) ENTITY_DATA(e, Vec3)->z) & 4))
     {
       if (Entity_FindPlayerInRange1(e))
       {
-        M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 4;
+        ENTITY_DATA(e, Vec3)->z |= 4;
       }
     }
     else
     {
       if (!Entity_FindPlayerInRange2(e))
       {
-        M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) &= ~4;
+        ENTITY_DATA(e, Vec3)->z &= ~4;
       }
     }
     if (Entity_IsOutsideHomeRange(e, ((u32) ENTITY_DATA(e, Vec3)->z) & 2))
     {
-      M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 2;
+      ENTITY_DATA(e, Vec3)->z |= 2;
     }
     else
     {
-      M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) &= ~2;
+      ENTITY_DATA(e, Vec3)->z &= ~2;
     }
     if (!(((u32) ENTITY_DATA(e, Vec3)->z) & 0x8000))
     {
@@ -220,12 +220,12 @@ void Entity5F_Update(struct Entity *e)
       if (s->f0 <= 0)
       {
         s->f2C = 0;
-        M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 0x8000;
+        ENTITY_DATA(e, Vec3)->z |= 0x8000;
         e->state = 5;
       }
       if (e->flags & 0x80000)
       {
-        M2C_FIELD(ENTITY_DATA(e, Vec3), u32 *, 8) |= 0x8000;
+        ENTITY_DATA(e, Vec3)->z |= 0x8000;
         Entity97_SpawnOrRemove(e);
       }
     }

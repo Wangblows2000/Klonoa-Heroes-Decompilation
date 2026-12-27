@@ -1,6 +1,6 @@
 #include "global.h"
 
-void Entity_PredictPlayerPosClamped(struct Entity *self, struct Entity *arg1, s32 arg2)
+void Entity_PredictPlayerPosClamped(struct Entity *self, struct Vec3 *arg1, s32 arg2)
 {
   s32 dx;
   s32 dz;
@@ -8,24 +8,24 @@ void Entity_PredictPlayerPosClamped(struct Entity *self, struct Entity *arg1, s3
   struct Entity *p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
   if (p != 0)
   {
-    M2C_FIELD(arg1, s32 *, 0) = p->posX + p->velX * 0x50;
-    arg1->posY = p->posZ + p->velZ * 0x50;
+    arg1->x = p->posX + p->velX * 0x50;
+    arg1->z = p->posZ + p->velZ * 0x50;
   }
   else
   {
-    M2C_FIELD(arg1, s32 *, 0) = self->posX;
-    arg1->posY = self->posZ;
+    arg1->x = self->posX;
+    arg1->z = self->posZ;
   }
-  dx = M2C_FIELD(arg1, s32 *, 0) - self->posX >> 8;
-  dz = arg1->posY - self->posZ >> 8;
+  dx = arg1->x - self->posX >> 8;
+  dz = arg1->z - self->posZ >> 8;
   d = Sqrt(dx * dx + dz * dz);
   if (d > arg2)
   {
     dx = arg2 * dx / d;
     dz = arg2 * dz / d;
-    M2C_FIELD(arg1, s32 *, 0) = self->posX + (dx << 8);
-    arg1->posX = p->posY;
-    arg1->posY = self->posZ + (dz << 8);
+    arg1->x = self->posX + (dx << 8);
+    arg1->y = p->posY;
+    arg1->z = self->posZ + (dz << 8);
   }
 }
 

@@ -88,12 +88,12 @@ s32 Fader_IsOut(struct FaderInfo *arg0)
 
 void SceneSelect_Clear(void)
 {
-  *((s32 *) (&gSceneSelection)) = 0;
+  *((s32 *) &gSceneSelection) = 0;
 }
 
 u16 SceneSelect_GetWorld(void)
 {
-  return M2C_FIELD((u8 *) (&gSceneSelection), u16 *, 2);
+  return M2C_FIELD((u8 *) &gSceneSelection, u16 *, 2);
 }
 
 u32 SceneSelect_GetStage(void)
@@ -103,7 +103,7 @@ u32 SceneSelect_GetStage(void)
 
 u8 SceneSelect_GetScene(void)
 {
-  return *((u8 *) (&gSceneSelection));
+  return *((u8 *) &gSceneSelection);
 }
 
 void SceneSelect_HandleInput(struct LogoWork *arg0)
@@ -657,11 +657,11 @@ void CutsceneMode_Init(void)
   gUnk_03000072 = 0;
   h = gDecompressionBuffer;
   gCutsceneWorkSize = Story_InitWork(h);
-  *((Hd_0341F4 **) (&gCutsceneWork)) = h;
+  *((Hd_0341F4 **) &gCutsceneWork) = h;
   h = gCutsceneWorkSize + ((u8 *) h);
   gCutsceneWorkSize = Story_AllocBuffers(h);
   Story_InitVideo(1, 1);
-  StoryBg_Load(0, 1, ((struct LogoWork *) (*((Hd_0341F4 **) (&gCutsceneWork))))->unk_10, ((struct LogoWork *) (*((Hd_0341F4 **) (&gCutsceneWork))))->unk_14, M2C_FIELD((struct LogoWork *) (*((Hd_0341F4 **) (&gCutsceneWork))), s32 *, 0x1C), &b, &c, &a, 0);
+  StoryBg_Load(0, 1, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_10, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_14, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_1C, &b, &c, &a, 0);
 }
 
 void CutsceneMode_StateNop(void)

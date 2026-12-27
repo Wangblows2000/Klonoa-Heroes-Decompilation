@@ -11,14 +11,14 @@ void Entity19_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
   arg1->velZ = 0;
   arg1->velY = 0;
   arg1->velX = 0;
-  Sprite_SetAnim(M2C_FIELD(arg1, s32 *, 0x34), arg1->direction, 1);
+  Sprite_SetAnim(arg1->sprite, arg1->direction, 1);
 }
 
 s32 Entity19_FindPlayerInHome(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   u8 *temp_r2;
-  struct Entity *temp_r5;
+  struct Vec3 *temp_r5;
   struct Entity *var_r0;
   temp_r2 = ((struct Entity19Stats *) self->stats)->unk_20;
   if (ENTITY_DATA(self, Entity19Data)->unk_08 & 4)
@@ -34,7 +34,7 @@ s32 Entity19_FindPlayerInHome(struct Entity *self)
     temp_r5 = &var_r0->posX;
     if (Entity_IsPointOutsideHomeRange(self, temp_r5) == 0)
     {
-      ENTITY_DATA(self, Entity19Data)->unk_04 = Vec3_GetDirection8(&self->posX, temp_r5, sp0);
+      ENTITY_DATA(self, Entity19Data)->unk_04 = Vec3_GetDirection8(&self->posX, temp_r5, &sp0);
       return 1;
     }
   }

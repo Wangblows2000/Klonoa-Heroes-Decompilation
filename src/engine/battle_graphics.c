@@ -29,7 +29,7 @@ void Guntz_Update(struct Entity *a)
   }
   Player_ApplyMovement(a);
   if (!(((s32) a->stats->unk_2C) & 0x8000))
-    Map_RunTriggerAt(((struct GameState *) (&gGameState))->unk_C0, &a->posX);
+    Map_RunTriggerAt(gGameState.unk_C0, &a->posX);
   if (a->state != 5)
     Guntz_CheckDeath(a);
 }
@@ -308,30 +308,36 @@ s32 Battle_CalcEnemyHitPlayer(struct Entity *self, struct Entity *arg1, s32 arg2
 
 extern V3_04DC98 *gAttackOriginOffsets_04DC98[] __asm__("gAttackOriginOffsets");
 
-void Battle_GetAttackOrigin(struct Entity *a, struct Entity *o)
+void Battle_GetAttackOrigin(struct Entity *a, struct Vec3 *o)
 {
   s32 i = ((u8 *) ((struct BattleStats *) a->stats)->unk_04)[1];
   V3_04DC98 *t = gAttackOriginOffsets_04DC98[i];
   if (((u32) a->flags) & 0x8000000 && ((struct BattleStats *) a->stats)->unk_2C & 0x1000)
   {
-    M2C_FIELD(o, s32 *, 0) = a->posX + ((struct Vec3 *) (&t[a->direction + 8]))->x;
-    o->posX = a->posY + ((struct Vec3 *) (&t[a->direction + 8]))->y;
-    o->posY = a->posZ + ((struct Vec3 *) (&t[a->direction + 8]))->z;
+    o->x = a->posX + ((struct Vec3 *) (&t[a->direction + 8]))->x;
+    o->y = a->posY + ((struct Vec3 *) (&t[a->direction + 8]))->y;
+    o->z = a->posZ + ((struct Vec3 *) (&t[a->direction + 8]))->z;
   }
   else
   {
-    M2C_FIELD(o, s32 *, 0) = a->posX + ((struct Vec3 *) (&t[a->direction]))->x;
-    o->posX = a->posY + ((struct Vec3 *) (&t[a->direction]))->y;
-    o->posY = a->posZ + ((struct Vec3 *) (&t[a->direction]))->z;
+    o->x = a->posX + ((struct Vec3 *) (&t[a->direction]))->x;
+    o->y = a->posY + ((struct Vec3 *) (&t[a->direction]))->y;
+    o->z = a->posZ + ((struct Vec3 *) (&t[a->direction]))->z;
   }
 }
 
 E_04DD50 *Battle_FindNearestTargetByCategory(E_04DD50 *a, s32 b)
 {
   V3_04DD50 v;
-  struct { u32 a:16, b:16; } w;
-  E_04DD50 *r, *e;
-  s32 best, t;
+  struct
+  {
+    u32 a : 16;
+    u32 b : 16;
+  } w;
+  E_04DD50 *r;
+  E_04DD50 *e;
+  s32 best;
+  s32 t;
   u32 i;
   u16 *p = a->s->p4;
   w.a = p[6];
@@ -339,22 +345,35 @@ E_04DD50 *Battle_FindNearestTargetByCategory(E_04DD50 *a, s32 b)
   Battle_GetAttackOrigin(a, &v);
   best = 0x1000000;
   r = 0;
-  e = M2C_FIELD(((u8 *) &gGameState), E_04DD50 **, 0x130);
-  for (i = 0; i < 72; i++, e++) {
-    if (e->active == b && e != a) {
-      t = Collision_CylinderDistSq((u8 *)&v, (u8 *)&w, (u8 *)&e->x, (u8 *)&e->f28);
-      if (t < best) { best = t; r = e; }
+  e = gGameState.unk_130;
+  for (i = 0; i < 72; i++, e++)
+  {
+    if (e->active == b && e != a)
+    {
+      t = Collision_CylinderDistSq((u8 *) &v, (u8 *) &w, (u8 *) (&e->x), (u8 *) (&e->f28));
+      if (t < best)
+      {
+        best = t;
+        r = e;
+      }
     }
   }
+
   return r;
 }
 
 void *Battle_FindNearestTargetByFlags(E_04DDDC *a, s32 b)
 {
   V3_04DDDC v;
-  struct { u32 a:16, b:16; } w;
-  E_04DDDC *r, *e;
-  s32 best, t;
+  struct
+  {
+    u32 a : 16;
+    u32 b : 16;
+  } w;
+  E_04DDDC *r;
+  E_04DDDC *e;
+  s32 best;
+  s32 t;
   u32 i;
   u16 *p = a->s->p4;
   w.a = p[6];
@@ -362,13 +381,20 @@ void *Battle_FindNearestTargetByFlags(E_04DDDC *a, s32 b)
   Battle_GetAttackOrigin(a, &v);
   best = 0x1000000;
   r = 0;
-  e = M2C_FIELD(((u8 *) &gGameState), E_04DDDC **, 0x130);
-  for (i = 0; i < 72; i++, e++) {
-    if ((e->fl & b) && e != a) {
-      t = Collision_CylinderDistSq((u8 *)&v, (u8 *)&w, (u8 *)&e->x, (u8 *)&e->f28);
-      if (t < best) { best = t; r = e; }
+  e = gGameState.unk_130;
+  for (i = 0; i < 72; i++, e++)
+  {
+    if (e->fl & b && e != a)
+    {
+      t = Collision_CylinderDistSq((u8 *) &v, (u8 *) &w, (u8 *) (&e->x), (u8 *) (&e->f28));
+      if (t < best)
+      {
+        best = t;
+        r = e;
+      }
     }
   }
+
   return r;
 }
 
@@ -383,15 +409,15 @@ struct Entity *Battle_ResolveHit(struct Entity *arg0, struct Entity *arg1, s32 a
   {
     return 0;
   }
-  pl = ((struct GameState *) (&gGameState))->unk_134;
+  pl = gGameState.unk_134;
   st = pl->stats;
   if (arg0->active == 1)
   {
     ret = Battle_CalcPlayerHitEnemy(arg0, arg1, arg2);
     if (ret != 0)
     {
-      d = ((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg0->posX, &arg1->posX, (struct Entity *) (&v));
-      if (((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg1->posX, &pl->posX, (struct Entity *) (&v)) == d)
+      d = ((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg0->posX, &arg1->posX, &v);
+      if (((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg1->posX, &pl->posX, &v) == d)
       {
         d = d + 4 & 7;
       }
@@ -444,9 +470,9 @@ struct Entity *Battle_ResolveHit(struct Entity *arg0, struct Entity *arg1, s32 a
     {
       ((void (*)(struct Pos3_04DE6C *, u32)) HitParticles_SpawnBurst)(&arg1->posX, 3);
       m4aSongNumStart(0x68);
-      if ((((struct GameState *) (&gGameState))->unk_18B++ & 7) == 0)
+      if ((gGameState.unk_18B++ & 7) == 0)
       {
-        Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 10);
+        Character_PlayVoice(gGameState.unk_158, 10);
         SpeechText_Show(((s8) st->unk_27) * 16 + 17);
       }
     }
@@ -456,7 +482,7 @@ struct Entity *Battle_ResolveHit(struct Entity *arg0, struct Entity *arg1, s32 a
     ret = Battle_CalcEnemyHitPlayer(arg0, arg1, 0);
     if (ret != 0)
     {
-      d = ((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg0->posX, &arg1->posX, (struct Entity *) (&v));
+      d = ((s32 (*)(struct Pos3_04DE6C *a, struct Pos3_04DE6C *b, struct Pos3_04DE6C *o)) Vec3_GetDirection8)(&arg0->posX, &arg1->posX, &v);
       Player_Knockback(arg1, d, ret & 3, 1);
       if (ret & 2)
       {
@@ -478,9 +504,9 @@ struct Entity *Battle_ResolveHit(struct Entity *arg0, struct Entity *arg1, s32 a
     {
       ((void (*)(struct Pos3_04DE6C *, u32)) HitParticles_SpawnBurst)(&arg1->posX, 2);
       m4aSongNumStart(0x61);
-      if ((((struct GameState *) (&gGameState))->unk_18B++ & 7) == 0)
+      if ((gGameState.unk_18B++ & 7) == 0)
       {
-        Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 11);
+        Character_PlayVoice(gGameState.unk_158, 11);
         SpeechText_Show(((s8) st->unk_27) * 16 + 16);
       }
     }
@@ -533,37 +559,51 @@ struct Entity *Battle_AttackNearest(struct Entity *self, s32 arg1, s32 arg2, s32
 E_04E124 *Battle_NextTargetInRange(E_04E124 *a, s32 b, u32 *c)
 {
   V3_04E124 v;
-  struct { u32 a:16, b:16; } w;
+  struct
+  {
+    u32 a : 16;
+    u32 b : 16;
+  } w;
   E_04E124 *e;
   u32 i;
   u16 *p;
-  if (*c > 71) return 0;
+  if (*c > 71)
+    return 0;
   p = a->s->p4;
   w.a = p[6];
   w.b = p[7];
   Battle_GetAttackOrigin(a, &v);
-  e = M2C_FIELD(((u8 *) &gGameState), E_04E124 **, 0x130) + *c;
-  for (i = *c; i < 72; i++, e++) {
+  e = M2C_FIELD((u8 *) (&gGameState), E_04E124 **, 0x130) + *c;
+  for (i = *c; i < 72; i++, e++)
+  {
     (*c)++;
-    if ((e->fl & b) && e != a && Collision_CylinderDistSq((u8 *)&v, (u8 *)&w, (u8 *)&e->x, (u8 *)&e->f28) != 0x1000000) return e;
+    if (e->fl & b && e != a && Collision_CylinderDistSq((u8 *) (&v), (u8 *) (&w), (u8 *) (&e->x), (u8 *) (&e->f28)) != 0x1000000)
+      return e;
   }
+
   return 0;
 }
 
 E_04E1C8 *Battle_TestTargetAtIndex(E_04E1C8 *a, s32 b, u32 *c)
 {
   V3_04E1C8 v;
-  struct { u32 a:16, b:16; } w;
+  struct
+  {
+    u32 a : 16;
+    u32 b : 16;
+  } w;
   E_04E1C8 *e;
   u16 *p;
-  if (*c > 71) *c = 0;
+  if (*c > 71)
+    *c = 0;
   p = a->s->p4;
   w.a = p[6];
   w.b = p[7];
   Battle_GetAttackOrigin(a, &v);
-  e = M2C_FIELD(((u8 *) &gGameState), E_04E1C8 **, 0x130) + *c;
+  e = M2C_FIELD((u8 *) (&gGameState), E_04E1C8 **, 0x130) + *c;
   (*c)++;
-  if (!(e->fl & b) || e == a || Collision_CylinderDistSq((u8 *)&v, (u8 *)&w, (u8 *)&e->x, (u8 *)&e->f28) == 0x1000000) return 0;
+  if (!(e->fl & b) || e == a || Collision_CylinderDistSq((u8 *) (&v), (u8 *) (&w), (u8 *) (&e->x), (u8 *) (&e->f28)) == 0x1000000)
+    return 0;
   return e;
 }
 
@@ -645,12 +685,12 @@ s16 EnemyStats_GetHp(s32 arg0)
   v1 = gEnemyStats;
   v0 = M2C_FIELD(v1, s32 *, 8) + v1;
   v2 = 0x30 * arg0;
-  return M2C_FIELD((struct EnemyStatsInfo *) (v0 + v2), s16 *, 0);
+  return ((struct EnemyStatsInfo *) (v0 + v2))->unk_00;
 }
 
 extern s32 gEnemyStats_04E360[] __asm__("gEnemyStats");
 
-void Enemy_DropRewards(struct Entity *a, struct Entity *b, s32 c)
+void Enemy_DropRewards(struct Entity *a, struct Vec3 *b, s32 c)
 {
   LT_04E360 *p = gEnemyStats_04E360[2] + ((s32) gEnemyStats_04E360);
   u8 *q;
@@ -658,7 +698,7 @@ void Enemy_DropRewards(struct Entity *a, struct Entity *b, s32 c)
   s32 t;
   s16 r;
   p += c;
-  q = M2C_FIELD(a->stats, u8 **, 32);
+  q = a->stats->unk_20;
   Map_SpawnSectionRewards(a, q);
   if (((u8) (q[24] - 1)) <= 1)
   {
@@ -780,17 +820,17 @@ s32 BytePair_Decompress(u32 *arg0, s32 arg1)
 
 s16 Ct_GetWidth(struct LogoWork *arg0)
 {
-  return M2C_FIELD(arg0, s16 *, 2);
+  return arg0->unk_02;
 }
 
 s16 Ct_GetHeight(struct LogoWork *arg0)
 {
-  return M2C_FIELD(arg0, s16 *, 4);
+  return *((s16 *) (&arg0->unk_04));
 }
 
 s16 Ct_GetTileSetWidth(struct LogoWork *arg0)
 {
-  return M2C_FIELD(arg0, s16 *, 0xC);
+  return *((s16 *) (&arg0->unk_0C));
 }
 
 s16 Ct_GetTileSetHeight(u8 *arg0)
@@ -841,16 +881,16 @@ s32 Ct_LoadBgTiles(struct LogoWork *a, u32 b, s32 c)
   if (c)
   {
     volatile struct D_04E594 *d = 0x40000D4;
-    d->s = ((u8 *) a) + M2C_FIELD(a, s32 *, 20);
+    d->s = ((u8 *) a) + a->unk_14;
     d->d = b;
-    d->c = M2C_FIELD(a, s32 *, 16) / 4 | 0x84000000;
+    d->c = a->unk_10 / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + M2C_FIELD(a, s32 *, 20), b, M2C_FIELD(a, s32 *, 16) / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->unk_14, b, a->unk_10 / 4 & 0x1FFFFF | 0x4000000);
   }
-  return M2C_FIELD(a, s32 *, 16);
+  return a->unk_10;
 }
 
 struct D_04E5EC { u32 s, d, c; };
@@ -861,16 +901,16 @@ s32 Ct_LoadObjTiles(struct LogoWork *a, u32 b, s32 c)
   if (c)
   {
     volatile struct D_04E5EC *d = 0x40000D4;
-    d->s = ((u8 *) a) + M2C_FIELD(a, s32 *, 20);
+    d->s = ((u8 *) a) + a->unk_14;
     d->d = b;
-    d->c = M2C_FIELD(a, s32 *, 16) / 4 | 0x84000000;
+    d->c = a->unk_10 / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + M2C_FIELD(a, s32 *, 20), b, M2C_FIELD(a, s32 *, 16) / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->unk_14, b, a->unk_10 / 4 & 0x1FFFFF | 0x4000000);
   }
-  return M2C_FIELD(a, s32 *, 16);
+  return a->unk_10;
 }
 
 s32 Ct_LoadBgTilesShiftPalette(struct LogoWork *a, u32 b, s32 c, s32 d)
@@ -887,7 +927,7 @@ s32 Ct_LoadBgTilesShiftPalette(struct LogoWork *a, u32 b, s32 c, s32 d)
   c <<= 4;
   for (i = 0; i < a->unk_10; i += 4)
   {
-    *(p++) = M2C_FIELD((struct LogoWork *) q, u8 *, 0) + c & 0xFF | (M2C_FIELD((struct LogoWork *) q, u8 *, 1) + c & 0xFF) << 8 | (M2C_FIELD((struct LogoWork *) q, u8 *, 2) + c & 0xFF) << 16 | (M2C_FIELD((struct LogoWork *) q, u8 *, 3) + c & 0xFF) << 24;
+    *(p++) = *((u8 *) (&((struct LogoWork *) q)->unk_00)) + c & 0xFF | (M2C_FIELD((struct LogoWork *) q, u8 *, 1) + c & 0xFF) << 8 | (*((u8 *) (&((struct LogoWork *) q)->unk_02)) + c & 0xFF) << 16 | (M2C_FIELD((struct LogoWork *) q, u8 *, 3) + c & 0xFF) << 24;
     q += 4;
   }
 
@@ -910,17 +950,17 @@ s32 Ct_LoadBgTilesShiftPaletteKeep0(struct LogoWork *a, s32 b, s32 c)
   for (i = 0; i < a->unk_10; i += 4)
   {
     v = 0;
-    if (M2C_FIELD((struct LogoWork *) p, u8 *, 0))
+    if (*((u8 *) (&((struct LogoWork *) p)->unk_00)))
     {
-      v = M2C_FIELD((struct LogoWork *) p, u8 *, 0) + c & 0xFF;
+      v = *((u8 *) (&((struct LogoWork *) p)->unk_00)) + c & 0xFF;
     }
     if (M2C_FIELD((struct LogoWork *) p, u8 *, 1))
     {
       v |= (M2C_FIELD((struct LogoWork *) p, u8 *, 1) + c & 0xFF) << 8;
     }
-    if (M2C_FIELD((struct LogoWork *) p, u8 *, 2))
+    if (*((u8 *) (&((struct LogoWork *) p)->unk_02)))
     {
-      v |= (M2C_FIELD((struct LogoWork *) p, u8 *, 2) + c & 0xFF) << 16;
+      v |= (*((u8 *) (&((struct LogoWork *) p)->unk_02)) + c & 0xFF) << 16;
     }
     if (M2C_FIELD((struct LogoWork *) p, u8 *, 3))
     {
@@ -940,16 +980,16 @@ s32 Ct_CopyMap(struct CtInfo2 *a, void *b, s32 c)
   if (c)
   {
     volatile struct D_04E710 *d = 0x40000D4;
-    d->s = ((u8 *) a) + M2C_FIELD(a, s32 *, 28);
+    d->s = ((u8 *) a) + a->unk_1C;
     d->d = b;
-    d->c = M2C_FIELD(a, s32 *, 24) / 4 | 0x84000000;
+    d->c = a->unk_18 / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + M2C_FIELD(a, s32 *, 28), b, M2C_FIELD(a, s32 *, 24) / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->unk_1C, b, a->unk_18 / 4 & 0x1FFFFF | 0x4000000);
   }
-  return M2C_FIELD(a, s32 *, 24);
+  return a->unk_18;
 }
 
 s32 Ct_DrawMapToScreenblock(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
@@ -969,7 +1009,7 @@ s32 Ct_DrawMapToScreenblock(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3,
   arg4 &= 0x1F;
   arg5 &= 0x1F;
   w = ((s16) m->unk_02) / 8;
-  h = M2C_FIELD(m, s16 *, 4) / 8;
+  h = *((s16 *) (&m->unk_04)) / 8;
   arg3 &= 0x1F;
   t = arg3 << 11;
   arg4 = arg4 * 2 + 0x06000000;
@@ -1003,7 +1043,7 @@ s32 Ct_DrawMapToVram(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 ret;
   s = ((u8 *) m) + ((s32) m->unk_1C);
   w = ((s16) m->unk_02) / 8;
-  h = M2C_FIELD(m, s16 *, 4) / 8;
+  h = *((s16 *) (&m->unk_04)) / 8;
   s = ((u8 *) m) + ((s32) m->unk_1C);
   arg3 += 0x06000000;
   i = 0;

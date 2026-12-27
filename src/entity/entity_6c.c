@@ -2,10 +2,10 @@
 
 void Entity6C_Draw(struct Entity *a)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 t;
-  s32 y = (a->posZ >> 8) - (a->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
-  if (y <= ((struct GameState *) (&gGameState))->unk_E6 + 64)
+  s32 y = (a->posZ >> 8) - (a->posY >> 8) - gInput.unk_64;
+  if (y <= gGameState.unk_E6 + 64)
   {
     t = y - 32;
     if (t > 32)
@@ -16,16 +16,16 @@ void Entity6C_Draw(struct Entity *a)
     {
       Sprite_SetPriorityOffset(a->sprite, -32);
     }
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_00 << 8);
-    ((struct Entity *) v)->posX = a->posY;
-    ((struct Entity *) v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_01 << 8);
-    Sprite_SetAnim(M2C_FIELD(a, s32 *, 0x34), 0, 3);
-    Sprite_DrawWithMargin(a->sprite, v, 0, 96);
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_02 << 8);
-    ((struct Entity *) v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_03 << 8);
-    Sprite_SetAnim(M2C_FIELD(a, s32 *, 0x34), 0, 2);
-    Sprite_DrawWithMargin(a->sprite, v, 0, 96);
-    if (y <= ((struct GameState *) (&gGameState))->unk_E6)
+    v.x = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_00 << 8);
+    ((struct Entity *) &v)->posX = a->posY;
+    ((struct Entity *) &v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_01 << 8);
+    Sprite_SetAnim(a->sprite, 0, 3);
+    Sprite_DrawWithMargin(a->sprite, &v, 0, 96);
+    v.x = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_02 << 8);
+    ((struct Entity *) &v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_03 << 8);
+    Sprite_SetAnim(a->sprite, 0, 2);
+    Sprite_DrawWithMargin(a->sprite, &v, 0, 96);
+    if (y <= gGameState.unk_E6)
     {
       t = y + 32;
       if (t > 32)
@@ -36,14 +36,14 @@ void Entity6C_Draw(struct Entity *a)
       {
         Sprite_SetPriorityOffset(a->sprite, -32);
       }
-      M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_04 << 8);
-      ((struct Entity *) v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_05 << 8);
-      Sprite_SetAnim(M2C_FIELD(a, s32 *, 0x34), 0, 1);
-      Sprite_DrawWithMargin(a->sprite, v, 0, 96);
-      M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_06 << 8);
-      ((struct Entity *) v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_07 << 8);
-      Sprite_SetAnim(M2C_FIELD(a, s32 *, 0x34), 0, 0);
-      Sprite_DrawWithMargin(a->sprite, v, 0, 96);
+      v.x = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_04 << 8);
+      ((struct Entity *) &v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_05 << 8);
+      Sprite_SetAnim(a->sprite, 0, 1);
+      Sprite_DrawWithMargin(a->sprite, &v, 0, 96);
+      v.x = a->posX + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_06 << 8);
+      ((struct Entity *) &v)->posY = a->posZ + (((struct Entity6CPartOffsets *) gEntity6CPartOffsets)->unk_07 << 8);
+      Sprite_SetAnim(a->sprite, 0, 0);
+      Sprite_DrawWithMargin(a->sprite, &v, 0, 96);
     }
   }
 }
@@ -72,7 +72,7 @@ struct Entity *Entity6C_SpawnForParent(struct Entity *arg0, s32 arg1, s32 arg2)
       p->onHit = Entity_OnHitNone;
       Sprite_SetPaletteOffsets(s, arg1, 0x6C);
       Sprite_InitEnemyMinPalettes(p->sprite, 0x6C, 1);
-      Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 3);
+      Sprite_SetAnim(p->sprite, p->direction, 3);
       p->posX = arg0->posX;
       p->posY = arg0->posY;
       p->posZ = arg0->posZ;
@@ -110,7 +110,7 @@ void Entity6C_CyclePalette(struct Sprite *arg0)
 
 void Entity6C_Update(struct Entity *a)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 x;
   s32 z;
   struct Entity *t;
@@ -130,35 +130,35 @@ void Entity6C_Update(struct Entity *a)
     t = Entity_FindTargetablePlayerInRadius(a, 64);
     if (t)
     {
-      M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX - t->posX;
-      ((struct Entity *) v)->posX = 0;
-      ((struct Entity *) v)->posY = a->posZ - t->posZ;
-      if (((struct Entity *) v)->posY < 0)
+      v.x = a->posX - t->posX;
+      ((struct Entity *) &v)->posX = 0;
+      ((struct Entity *) &v)->posY = a->posZ - t->posZ;
+      if (((struct Entity *) &v)->posY < 0)
       {
-        s32 x = M2C_FIELD((struct Entity *) v, s32 *, 0) >> 8;
-        s32 z = ((struct Entity *) v)->posY >> 8;
+        s32 x = v.x >> 8;
+        s32 z = ((struct Entity *) &v)->posY >> 8;
         if (x * x + z * z * 256 / 125 <= 0xFFF)
         {
-          Vec3_Normalize(v);
-          M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD((struct Entity *) v, s32 *, 0) * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
-          ((struct Entity *) v)->posY = ((struct Entity *) v)->posY * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
-          Player_RequestCarry(t, v);
+          Vec3_Normalize(&v);
+          v.x = v.x * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
+          ((struct Entity *) &v)->posY = ((struct Entity *) &v)->posY * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
+          Player_RequestCarry(t, &v);
         }
       }
       else
       {
-        Vec3_Normalize(v);
-        M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD((struct Entity *) v, s32 *, 0) * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
-        ((struct Entity *) v)->posY = ((struct Entity *) v)->posY * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
-        Player_RequestCarry(t, v);
+        Vec3_Normalize(&v);
+        v.x = v.x * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
+        ((struct Entity *) &v)->posY = ((struct Entity *) &v)->posY * ENTITY_DATA(a, Entity6CData)->unk_04 / 100;
+        Player_RequestCarry(t, &v);
       }
     }
   }
-  x = (a->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-  if (x >= -64 && x <= ((struct GameState *) (&gGameState))->unk_E4 + 64)
+  x = (a->posX >> 8) - gInput.unk_62;
+  if (x >= -64 && x <= gGameState.unk_E4 + 64)
   {
-    x = (a->posZ >> 8) - (a->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
-    if (x >= -64 && x <= ((struct GameState *) (&gGameState))->unk_E6 + 64)
+    x = (a->posZ >> 8) - (a->posY >> 8) - gInput.unk_64;
+    if (x >= -64 && x <= gGameState.unk_E6 + 64)
     {
       if (--ENTITY_DATA(a, Entity6CData)->unk_08 <= 0)
       {

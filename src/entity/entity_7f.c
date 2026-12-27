@@ -11,9 +11,9 @@ struct Entity *Entity7F_Spawn(struct Entity *a)
   {
     p->callback = Entity_DrawSprite2;
     p->onHit = Entity_OnHitNone;
-    Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 127);
+    Sprite_InitEnemy(p->sprite, 127);
     Sprite_ClearShadow(p->sprite);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+    Sprite_SetAnim(p->sprite, p->direction, 0);
     Entity_SetHitboxSize(p, 16, 16);
     f = p->flags;
     f |= 0x100000;

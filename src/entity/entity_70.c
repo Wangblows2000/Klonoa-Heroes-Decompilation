@@ -5,8 +5,8 @@ void FloorGrid_SetupDisplay(void)
   IoRegs_Set(0x0400000C, 0x1F0EU);
   IoRegs_Set(0x04000050, 0xA44U);
   IoRegs_Set(0x04000052, 0x1010U);
-  IoRegs_Set(0x04000040, (u16) ((struct GameState *) (&gGameState))->unk_E4);
-  IoRegs_Set(0x04000044, (u16) ((struct GameState *) (&gGameState))->unk_E6);
+  IoRegs_Set(0x04000040, (u16) gGameState.unk_E4);
+  IoRegs_Set(0x04000044, (u16) gGameState.unk_E6);
   IoRegs_Set(0x04000048, 0xFF00 & IoRegs_Get(0x04000048) | 0x3F);
   IoRegs_Set(0x0400004A, 0xFF00 & IoRegs_Get(0x0400004A) | 0x1B);
   IoRegs_Set(0x04000000, 0x9FFF & IoRegs_Get(0x04000000) | 0x2000);
@@ -17,9 +17,9 @@ void FloorGrid_Init(void)
   struct Vec2 *g = (struct Vec2 *) gSharedWork;
   struct MapLayers *h = &gMapLayers;
   struct FloorGridInfo *d;
-  g->x = M2C_FIELD(h, u32 *, 8);
+  g->x = h->unk_08;
   d = 0x040000D4;
-  d->unk_00 = M2C_FIELD(g, u32 *, 0);
+  d->unk_00 = g->x;
   d->unk_04 = ((u8 *) g) + 8;
   d->unk_08 = 0x84000040;
   d->unk_08;
@@ -41,7 +41,7 @@ void FloorGrid_Reset(void)
 {
   struct Vec2 *g = (struct Vec2 *) gSharedWork;
   struct FloorGridInfo2 *d = 0x040000D4;
-  d->unk_00 = M2C_FIELD(g, u32 *, 0);
+  d->unk_00 = g->x;
   d->unk_04 = ((u8 *) g) + 8;
   d->unk_08 = 0x84000040;
   d->unk_08;
@@ -107,7 +107,7 @@ struct Entity *Entity70_Spawn(struct Vec3 *a, struct Entity *b, s32 c)
   }
   Entity_SetHitboxSize(p, 10, 16);
   Sprite_SetShadow(p->sprite, 2);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 3);
+  Sprite_SetAnim(p->sprite, p->direction, 3);
   p->accelX = (p->posX = a->x);
   p->accelY = (p->posY = a->y);
   p->accelZ = (p->posZ = a->z);
@@ -160,7 +160,7 @@ void Entity70_State1(struct Entity *a, struct Entity70Data *b)
     }
   }
   b->unk_04 += d;
-  M2C_FIELD(b, s16 *, 8) += -0x200;
+  *((s16 *) (&b->unk_08)) += -0x200;
   {
     s32 n;
     tab = gSineTable;
@@ -220,7 +220,7 @@ void Entity70_State4(struct Entity *self, struct Entity70Data *data)
 {
   struct Entity *temp_r1;
   temp_r1 = data->unk_0C;
-  M2C_FIELD(ENTITY_DATA(temp_r1, Entity70Data), u8 *, 8) -= 1;
+  *((u8 *) (&ENTITY_DATA(temp_r1, Entity70Data)->unk_08)) -= 1;
   if (((s32) self->stats->unk_00) <= 0)
   {
     if (IsWorld10() == 0)
@@ -266,9 +266,9 @@ void Entity70_Update(struct Entity *p)
     if (!(q->unk_02 & 0x8000))
     {
       struct Stats *s = p->stats;
-      if (M2C_FIELD(s, s16 *, 0x2C))
+      if (*((s16 *) (&s->unk_2C)))
       {
-        M2C_FIELD(s, s16 *, 0x2C)--;
+        (*((s16 *) (&s->unk_2C)))--;
       }
       if (s->unk_00 <= 0)
       {

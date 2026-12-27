@@ -6,10 +6,10 @@ void WorldMap_InitObjects(struct WorldMapWork *b, u32 size)
 {
   struct WorldMapInfo6 *g;
   struct WorldMapInfo2 *p;
-  ((struct WorldMapInfo2 *) (*((G3_027D60 **) (&gWorldMapObjects))))->unk_30 = b;
+  ((struct WorldMapInfo2 *) (*((G3_027D60 **) &gWorldMapObjects)))->unk_30 = b;
   CpuFastSet(WorldMapPack_FindFile(0x504A424F, 0), b, 0x200);
   p = ((u8 *) b) + 0x800;
-  *((G3_027D60 **) (&gWorldMapObjects)) = p;
+  *((G3_027D60 **) &gWorldMapObjects) = p;
   p = ((u8 *) b) + 0x834;
   g = ((u8 *) b) + 0x800;
   g->unk_20[0] = p;
@@ -29,7 +29,7 @@ void WorldMap_InitObjects(struct WorldMapWork *b, u32 size)
   g->unk_1C = 0;
   g->unk_1E = 0x200;
   WorldMap_LoadObject(0, 0, 0);
-  Palette_Load(15, 1, 1, ((struct WorldMapInfo2 *) (*((G3_027D60 **) (&gWorldMapObjects))))->unk_30);
+  Palette_Load(15, 1, 1, ((struct WorldMapInfo2 *) (*((G3_027D60 **) &gWorldMapObjects)))->unk_30);
 }
 
 typedef struct { s32 id; s16 x, y, a, b; u16 c; u8 e, f; } E16_027E00;
@@ -55,7 +55,7 @@ void WorldMap_LoadObject(s32 arg0, u16 arg1, u16 arg2)
     p = WorldMapPack_FindFile(0x344A424F, arg0);
     e = (struct WorldMapInfo7 *) (&gWorldMapObjects->unk_24[gWorldMapObjects->unk_14]);
     e->unk_00 = arg0;
-    e->unk_04 = arg1 - (M2C_FIELD(p, u8 *, 0) >> 1);
+    e->unk_04 = arg1 - (*((u8 *) (&p->unk_00)) >> 1);
     e->unk_06 = arg2 - (M2C_FIELD(p, u8 *, 1) >> 1);
     e->unk_08 = p->unk_02 << 8;
     e->unk_0A = p->unk_03 << 8;
@@ -199,12 +199,12 @@ void WorldMap_LightenObjectPalettes(s32 arg0)
   s32 i;
   s32 j;
   u16 *p;
-  struct E_0281C0 *e = ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) (&gWorldMapObjects))))->unk_24;
-  for (i = 0; i < ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) (&gWorldMapObjects))))->unk_14; i++, e++)
+  struct E_0281C0 *e = ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) &gWorldMapObjects)))->unk_24;
+  for (i = 0; i < ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) &gWorldMapObjects)))->unk_14; i++, e++)
   {
     if (((u32) (((struct WorldMapInfo10 *) e)->unk_00 - 40)) < 80)
     {
-      p = ((u16 (*)[0x10]) ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) (&gWorldMapObjects))))->unk_30)[((struct WorldMapInfo10 *) e)->unk_0E];
+      p = ((u16 (*)[0x10]) ((struct WorldMapInfo2 *) (*((struct G_0281C0 **) &gWorldMapObjects)))->unk_30)[((struct WorldMapInfo10 *) e)->unk_0E];
       if (*p != 0xFFFF)
       {
         *p = 0xFFFF;
@@ -227,7 +227,7 @@ void WorldMapSave_Reset(void)
 s32 WorldMapSave_Write(struct SaveInfo4 *arg0)
 {
   arg0->unk_00 = 0x44534D41;
-  M2C_FIELD(arg0, s32 *, 4) = gWorldMapProgress;
+  *((s32 *) (&arg0->unk_04)) = gWorldMapProgress;
   return 0x10;
 }
 
@@ -235,7 +235,7 @@ s32 WorldMapSave_Read(struct SaveWork *arg0)
 {
   if (((s32) arg0->unk_00) == 0x44534D41)
   {
-    gWorldMapProgress = M2C_FIELD(arg0, s32 *, 4);
+    gWorldMapProgress = *((s32 *) (&arg0->unk_04));
   }
   else
   {
@@ -477,15 +477,15 @@ void WorldMap_AdvanceProgress(void)
 
   }
 
-  ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B = gWorldMapProgress >> 8;
-  ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102C = gWorldMapProgress;
+  ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B = gWorldMapProgress >> 8;
+  ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102C = gWorldMapProgress;
   if (Progress_IsPostGame())
   {
     if (!(gWorldMapProgress & 0x20000000))
     {
       gWorldMapProgress = gWorldMapProgress & 0xFFFF0000 | 0x20000101;
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B = 1;
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102C = 1;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B = 1;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102C = 1;
     }
     if (next <= 0xA00FFFF)
     {
@@ -495,52 +495,52 @@ void WorldMap_AdvanceProgress(void)
   if (next > 0xA000000)
   {
     gWorldMapProgress = gWorldMapProgress & 0xF000FFFF | next;
-    if (((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B <= (next >> 16 & 15))
+    if (((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B <= (next >> 16 & 15))
     {
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 17;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 17;
     }
     else
     {
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 16;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 16;
     }
-    ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102E = 0;
+    ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102E = 0;
   }
   else
   {
     if ((gWorldMapProgress & 0xFFF0000) < next)
     {
-      if (((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B < (next >> 24 & 15))
+      if (((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B < (next >> 24 & 15))
       {
-        ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 16;
+        ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 16;
       }
       else
       {
-        if (((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B > (next >> 24 & 15))
+        if (((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B > (next >> 24 & 15))
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 0;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 0;
         }
         else
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = (gWorldMapProgress >> 16) + 1;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = (gWorldMapProgress >> 16) + 1;
         }
       }
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102E = 120;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102E = 120;
       if ((gWorldMapProgress & 0xF000000) < (next & 0xF000000))
       {
         gWorldMapProgress |= 0xC0000000;
       }
       if ((gWorldMapProgress & 0xFFF0000) == 0x3020000)
       {
-        ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102C = 8;
+        ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102C = 8;
         if (next == 0x3030000)
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 3;
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102E = 0;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 3;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102E = 0;
         }
         else
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 4;
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102E = 120;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 4;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102E = 120;
         }
       }
       gWorldMapProgress = gWorldMapProgress & 0xF000FFFF | next;
@@ -548,22 +548,22 @@ void WorldMap_AdvanceProgress(void)
     else
     {
       gWorldMapProgress = gWorldMapProgress & 0xF000FFFF | next;
-      if (((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B < (next >> 24 & 15))
+      if (((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B < (next >> 24 & 15))
       {
-        ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 16;
+        ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 16;
       }
       else
       {
-        if (((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102B > (next >> 24 & 15))
+        if (((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102B > (next >> 24 & 15))
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = 0;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = 0;
         }
         else
         {
-          ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102D = gWorldMapProgress >> 16;
+          ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102D = gWorldMapProgress >> 16;
         }
       }
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_102E = 0;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_102E = 0;
     }
   }
   gWorldMapFinishedStage = id;
@@ -571,26 +571,26 @@ void WorldMap_AdvanceProgress(void)
   gUnk_03000014 = 0;
   if ((gWorldMapProgress & 0xFFF0000) == 0x3020000 && Progress_CheckStageCleared(3, 1) == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_1F14 = 1;
+    ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_1F14 = 1;
   }
   else
   {
     if ((gWorldMapProgress & 0xFFF0000) == 0x7020000 || (gWorldMapProgress & 0xFFF0000) == 0x7030000)
     {
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_1F14 = 1;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_1F14 = 1;
     }
     else
     {
-      ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_1F14 = 0;
+      ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_1F14 = 0;
     }
   }
   if (CutsceneFlags_CheckSeen(6, 2, 0) >= 0 && Progress_IsPostGame() == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_1F04 |= 16;
+    ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_1F04 |= 16;
   }
   if (CutsceneFlags_CheckSeen(7, 0, 1) >= 0 && Progress_IsPostGame() == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_028288 **) (&gWorldMapWork))))->unk_1F04 |= 32;
+    ((struct WorldMapWork *) (*((struct W_028288 **) &gWorldMapWork)))->unk_1F04 |= 32;
   }
 }
 
@@ -640,11 +640,11 @@ void WorldMap_Exit(void)
   if (gWorldMapWork->unk_1F04 & 2)
   {
     gWorldMapWork->unk_1F04 ^= 2;
-    ((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 = ((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 & 0xFFFF0000 | gWorldMapWork->unk_1F0C;
+    ((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 = ((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 & 0xFFFF0000 | gWorldMapWork->unk_1F0C;
   }
   else
   {
-    ((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 = ((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 & 0xFFFF0000 | gWorldMapWork->unk_102B << 8 & 0xFF00 | gWorldMapWork->unk_102C & 0xFF;
+    ((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 = ((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 & 0xFFFF0000 | gWorldMapWork->unk_102B << 8 & 0xFF00 | gWorldMapWork->unk_102C & 0xFF;
   }
   switch (k)
   {
@@ -709,9 +709,9 @@ void WorldMap_Exit(void)
       {
         u8 c = p->unk_02;
         if (c == '0')
-          p->unk_01 = (((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 >> 24 & 15) + 0x30;
+          p->unk_01 = (((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 >> 24 & 15) + 0x30;
         if (c == '1')
-          p->unk_01 = (((struct WorldMapProgress *) (&gWorldMapProgress))->unk_00 >> 24 & 15) + 0x2F;
+          p->unk_01 = (((struct WorldMapProgress *) &gWorldMapProgress)->unk_00 >> 24 & 15) + 0x2F;
       }
     }
       if (k == 2 && n == 9)
@@ -975,7 +975,7 @@ void WorldMap_UpdateNotice(void)
   if (gWorldMapWork->unk_102F > 0)
   {
     gWorldMapWork->unk_1080 = 0x7400;
-    Sprite_DrawAffine(M2C_FIELD(gWorldMapWork, s32 *, 0x1074), &gWorldMapWork->unk_1078, n);
+    Sprite_DrawAffine(gWorldMapWork->unk_1074, &gWorldMapWork->unk_1078, n);
     WorldMap_BlockInput();
   }
 }
@@ -1079,7 +1079,7 @@ void WorldMap_InitStatusPanel(void)
     d->unk_08;
   }
   ;
-  p = WorldMapPack_FindFile(0x57304742, ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_102B);
+  p = WorldMapPack_FindFile(0x57304742, ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_102B);
   dst = (h->unk_0C << 5) + 0x06008000;
   n = h->unk_0D << 5;
   {
@@ -1091,9 +1091,9 @@ void WorldMap_InitStatusPanel(void)
     d->unk_08;
   }
   ;
-  ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1040 = (((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1041 = 0);
-  ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_103F = 0;
-  p = WorldMapPack_FindFile(0x56304742, ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1040);
+  ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1040 = (((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1041 = 0);
+  ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_103F = 0;
+  p = WorldMapPack_FindFile(0x56304742, ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1040);
   dst = (h->unk_0E << 5) + 0x06008000;
   n = h->unk_0F;
   {
@@ -1111,7 +1111,7 @@ void WorldMap_InitStatusPanel(void)
     u32 s_ = p;
     struct WorldMapInfo5 *d = 0x040000D4;
     d->unk_00 = s_;
-    d->unk_04 = ((u8 *) (*((struct W_029188 **) (&gWorldMapWork)))) + 0x1008;
+    d->unk_04 = ((u8 *) (*((struct W_029188 **) &gWorldMapWork))) + 0x1008;
     d->unk_08 = 0x20 / 4 | 0x84000000;
     d->unk_08;
   }
@@ -1138,29 +1138,29 @@ void WorldMap_InitStatusPanel(void)
   a = Character_GetSummary(0, &cur, &max, &tot);
   if (cur == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F11 = 0;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F11 = 0;
   }
   else
   {
     if (cur == max)
     {
-      ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F11 = 1;
+      ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F11 = 1;
     }
     else
     {
       if (cur > ((s16) (max / 10)))
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F11 = 2;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F11 = 2;
       }
       else
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F11 = 3;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F11 = 3;
       }
     }
   }
   if (Character_GetAilmentMask(0))
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F11 = 4;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F11 = 4;
   }
   c = cur;
   if (c > 0)
@@ -1174,29 +1174,29 @@ void WorldMap_InitStatusPanel(void)
   a = Character_GetSummary(1, &cur, &max, &tot);
   if (cur == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F12 = 0;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F12 = 0;
   }
   else
   {
     if (cur == max)
     {
-      ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F12 = 1;
+      ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F12 = 1;
     }
     else
     {
       if (cur > ((s16) (max / 10)))
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F12 = 2;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F12 = 2;
       }
       else
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F12 = 3;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F12 = 3;
       }
     }
   }
   if (Character_GetAilmentMask(1))
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F12 = 4;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F12 = 4;
   }
   c = cur;
   if (c > 0)
@@ -1210,29 +1210,29 @@ void WorldMap_InitStatusPanel(void)
   a = Character_GetSummary(2, &cur, &max, &tot);
   if (cur == 0)
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F13 = 0;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F13 = 0;
   }
   else
   {
     if (cur == max)
     {
-      ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F13 = 1;
+      ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F13 = 1;
     }
     else
     {
       if (cur > ((s16) (max / 10)))
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F13 = 2;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F13 = 2;
       }
       else
       {
-        ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F13 = 3;
+        ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F13 = 3;
       }
     }
   }
   if (Character_GetAilmentMask(2))
   {
-    ((struct WorldMapWork *) (*((struct W_029188 **) (&gWorldMapWork))))->unk_1F13 = 4;
+    ((struct WorldMapWork *) (*((struct W_029188 **) &gWorldMapWork)))->unk_1F13 = 4;
   }
   c = cur;
   if (c > 0)
@@ -1249,12 +1249,12 @@ void WorldMap_InitStatusPanel(void)
 void WorldMap_UpdateMenuInput(void)
 {
   s8 temp_r1;
-  temp_r1 = ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10;
+  temp_r1 = ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10;
   if (temp_r1 == 0)
   {
-    if (8 & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1002)
+    if (8 & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1002)
     {
-      ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = 1;
+      ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = 1;
       m4aSongNumStart(0x276);
     }
   }
@@ -1262,43 +1262,43 @@ void WorldMap_UpdateMenuInput(void)
   {
     if (((s32) temp_r1) <= 4)
     {
-      if (1 & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1002)
+      if (1 & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1002)
       {
-        WorldMap_RequestExit(((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 + 0xA, 0);
+        WorldMap_RequestExit(((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 + 0xA, 0);
         m4aSongNumStart(0x79);
       }
-      if (0x40 & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1004 && ((s32) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10) > 1)
+      if (0x40 & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1004 && ((s32) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10) > 1)
       {
-        ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = ((u8) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10) - 1;
+        ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = ((u8) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10) - 1;
         m4aSongNumStart(0x78);
       }
-      if (0x80 & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1004 && ((s32) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10) <= 3)
+      if (0x80 & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1004 && ((s32) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10) <= 3)
       {
-        ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = ((u8) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10) + 1;
+        ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = ((u8) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10) + 1;
         m4aSongNumStart(0x78);
       }
-      if (0xA & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1002)
+      if (0xA & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1002)
       {
-        ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = 0;
+        ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = 0;
         WorldMap_BlockInput();
         m4aSongNumStart(0x26F);
       }
     }
     else
     {
-      if (3 & ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1002)
+      if (3 & ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1002)
       {
-        ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = 0;
+        ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = 0;
         WorldMap_BlockInput();
         m4aSongNumStart(0x26F);
       }
     }
   }
-  if (((s32) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10) > 7)
+  if (((s32) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10) > 7)
   {
-    ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10 = 0;
+    ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10 = 0;
   }
-  if (((s8) ((u8) ((struct WorldMapWork *) (*((void **) (&gWorldMapWork))))->unk_1F10)) != 0)
+  if (((s8) ((u8) ((struct WorldMapWork *) (*((void **) &gWorldMapWork)))->unk_1F10)) != 0)
   {
     WorldMap_BlockInput();
   }
@@ -1321,7 +1321,7 @@ void WorldMap_UpdateStatusPanel(void)
   h = WorldMapPack_FindFile(0x42304742, 0);
   dst = 0x0600D940;
   n = 0x440;
-  k = ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F10;
+  k = ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F10;
   switch (k)
   {
     case 0:
@@ -1396,7 +1396,7 @@ void WorldMap_UpdateStatusPanel(void)
   }
 
   memcpy(t, gWorldMapStatusColors, 30);
-  if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F11 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103E & 16)
+  if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F11 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103E & 16)
   {
     Palette_SetColor(250, ((struct WorldMapInfo8 *) t)->unk_18);
     Palette_SetColor(251, ((struct WorldMapInfo8 *) t)->unk_1A);
@@ -1404,11 +1404,11 @@ void WorldMap_UpdateStatusPanel(void)
   }
   else
   {
-    Palette_SetColor(250, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F11 & 3][0]);
-    Palette_SetColor(251, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F11 & 3][1]);
-    Palette_SetColor(252, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F11 & 3][2]);
+    Palette_SetColor(250, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F11 & 3][0]);
+    Palette_SetColor(251, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F11 & 3][1]);
+    Palette_SetColor(252, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F11 & 3][2]);
   }
-  if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F12 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103E & 16)
+  if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F12 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103E & 16)
   {
     Palette_SetColor(247, ((struct WorldMapInfo8 *) t)->unk_18);
     Palette_SetColor(248, ((struct WorldMapInfo8 *) t)->unk_1A);
@@ -1416,11 +1416,11 @@ void WorldMap_UpdateStatusPanel(void)
   }
   else
   {
-    Palette_SetColor(247, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F12 & 3][0]);
-    Palette_SetColor(248, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F12 & 3][1]);
-    Palette_SetColor(249, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F12 & 3][2]);
+    Palette_SetColor(247, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F12 & 3][0]);
+    Palette_SetColor(248, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F12 & 3][1]);
+    Palette_SetColor(249, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F12 & 3][2]);
   }
-  if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F13 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103E & 16)
+  if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F13 & 4 && ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103E & 16)
   {
     Palette_SetColor(253, ((struct WorldMapInfo8 *) t)->unk_18);
     Palette_SetColor(254, ((struct WorldMapInfo8 *) t)->unk_1A);
@@ -1428,64 +1428,64 @@ void WorldMap_UpdateStatusPanel(void)
   }
   else
   {
-    Palette_SetColor(253, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F13 & 3][0]);
-    Palette_SetColor(254, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F13 & 3][1]);
-    Palette_SetColor(255, t[((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1F13 & 3][2]);
+    Palette_SetColor(253, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F13 & 3][0]);
+    Palette_SetColor(254, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F13 & 3][1]);
+    Palette_SetColor(255, t[((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1F13 & 3][2]);
   }
-  if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F == 0)
+  if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F == 0)
   {
-    if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 != ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1041)
+    if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 != ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1041)
     {
-      ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F = (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_102B == 0) ? (24) : (10);
+      ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F = (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_102B == 0) ? (24) : (10);
     }
   }
   else
   {
-    ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F--;
-    if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_102B == 0)
+    ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F--;
+    if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_102B == 0)
     {
-      if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F > 20)
+      if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F > 20)
       {
-        ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 120;
+        ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 120;
       }
       else
       {
-        if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F > 16)
+        if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F > 16)
         {
-          ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 121;
+          ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 121;
         }
         else
         {
-          if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F > 8)
+          if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F > 8)
           {
-            ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 122;
+            ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 122;
           }
           else
           {
-            ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 0;
+            ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 0;
           }
         }
       }
     }
     else
     {
-      if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F > 4)
+      if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F > 4)
       {
-        ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 120;
+        ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 120;
       }
       else
       {
-        ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = 121;
+        ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = 121;
       }
     }
-    if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_103F == 0)
+    if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_103F == 0)
     {
-      ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040 = ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1041;
+      ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040 = ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1041;
     }
   }
-  if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_102A == 0)
+  if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_102A == 0)
   {
-    u32 s_ = WorldMapPack_FindFile(0x57304742, ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040);
+    u32 s_ = WorldMapPack_FindFile(0x57304742, ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040);
     u32 t_ = (h->unk_0C << 5) + 0x06008000;
     s32 n_ = h->unk_0D;
     struct WorldMapInfo3 *d = 0x040000D4;
@@ -1496,9 +1496,9 @@ void WorldMap_UpdateStatusPanel(void)
   }
   else
   {
-    if (((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_102A > 0)
+    if (((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_102A > 0)
     {
-      u32 s_ = WorldMapPack_FindFile(0x56304742, ((struct WorldMapWork *) (*((struct W_029720 **) (&gWorldMapWork))))->unk_1040);
+      u32 s_ = WorldMapPack_FindFile(0x56304742, ((struct WorldMapWork *) (*((struct W_029720 **) &gWorldMapWork)))->unk_1040);
       u32 t_ = (h->unk_0E << 5) + 0x06008000;
       s32 n_ = h->unk_0F;
       struct WorldMapInfo3 *d = 0x040000D4;
@@ -1516,7 +1516,7 @@ void WorldMap_Init(void)
 {
   struct Sprite *temp_r0;
   u8 *g;
-  M2C_FIELD((struct Input *) (&gInput), s8 *, 3) = 1;
+  gInput.unk_00[3] = 1;
   gWorldMapWork = (struct WorldMapWork *) gSharedWork;
   gWorldMapWork->unk_102A = 0xFE;
   gWorldMapWork->unk_1F10 = 0;
@@ -1544,10 +1544,10 @@ void WorldMap_Init(void)
   gWorldMapWork->unk_1068 = 0x7800;
   gWorldMapWork->unk_106C = 0;
   gWorldMapWork->unk_1070 = 0x6E00;
-  ((struct Input *) (&gInput))->unk_62 = 0;
-  ((struct Input *) (&gInput))->unk_64 = 0;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0;
+  gInput.unk_62 = 0;
+  gInput.unk_64 = 0;
+  gGameState.unk_E4 = 0xF0;
+  gGameState.unk_E6 = 0xA0;
   IoRegs_Set(0x04000000, 0x1161U);
   WorldMap_InitStatusPanel();
   gWorldMapWork->unk_1504 = 0;
@@ -1599,7 +1599,7 @@ void WorldMap_Update(void)
     if (gWorldMapWork->unk_102E > 0)
     gWorldMapWork->unk_102E -= 2;
   else
-    if (gWorldMapWork->unk_102D < 16 && gWorldMapWork->unk_102D < M2C_FIELD((struct WorldMapProgress *) (&gWorldMapProgress_029D30), u8 *, 2))
+    if (gWorldMapWork->unk_102D < 16 && gWorldMapWork->unk_102D < gWorldMapProgress_029D30.b[2])
   {
     gWorldMapWork->unk_102D++;
     gWorldMapWork->unk_102E = 120;
@@ -1638,15 +1638,15 @@ void WorldMap_Update(void)
     case -1:
       HBlankDma_SetBuffer(0, 0, 0, 0);
       HBlankDma_SetBuffer(0, 0, 0, 1);
-      if (((struct Input *) (&gInput_029D30))->unk_0A & 0x20)
+      if (((struct Input *) &gInput_029D30)->unk_0A & 0x20)
       gWorldMapWork->unk_102B--;
-      if (((struct Input *) (&gInput_029D30))->unk_0A & 0x10)
+      if (((struct Input *) &gInput_029D30)->unk_0A & 0x10)
       gWorldMapWork->unk_102B++;
       if (gWorldMapWork->unk_102B < 0)
       gWorldMapWork->unk_102B = 0;
       if (gWorldMapWork->unk_102B > 8)
       gWorldMapWork->unk_102B = 8;
-      if (((struct Input *) (&gInput_029D30))->unk_0A & 1)
+      if (((struct Input *) &gInput_029D30)->unk_0A & 1)
       WorldMap_RequestExit(0, 0);
       sub_0804EA04(gWorldMapWork->unk_102B, 112, 152);
       break;
@@ -1832,7 +1832,7 @@ void WorldMap_InitOverview(void)
     }
   }
 
-  gWorldMapWork->unk_103C = M2C_FIELD((struct WorldMapInfo *) (&((K520_02A520 *) k)[i]), s16 *, 2) * 2;
+  gWorldMapWork->unk_103C = ((K520_02A520 *) k)[i].f2 * 2;
   IoRegs_Set(0x04000000, 0x1561);
   IoRegs_Set(0x0400000C, 0xBE02);
   w = WorldMapPack_FindFile(0x50414D57, 1);
@@ -2077,7 +2077,7 @@ void WorldMap_InitOverview2(void)
     }
   }
 
-  gWorldMapWork->unk_103C = M2C_FIELD((struct WorldMapInfo *) (&((Ar_02AF70 *) t)[i]), s16 *, 2) * 2 - 0x100;
+  gWorldMapWork->unk_103C = ((Ar_02AF70 *) t)[i].f2 * 2 - 0x100;
   IoRegs_Set(0x4000000, 0x1761);
   IoRegs_Set(0x400000A, 0xF07);
   IoRegs_Set(0x4000014, 8);
@@ -2230,7 +2230,7 @@ void WorldMap_UpdateOverview2(void)
     }
     if (a < lim || ((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_00 != 8 && ((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_00 != 0 || ((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_00 == 8 && a == lim && gWorldMapWork->unk_102E == 0 || ((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_00 == 0 && a == lim && b >= gWorldMapWork->unk_102E)
     {
-      ang = M2C_FIELD((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]), s16 *, 2) - gWorldMapWork->unk_103C / 2;
+      ang = ((Ar_02B200 *) p)[cnt].f2 - gWorldMapWork->unk_103C / 2;
       {
         s32 ox = gWorldMapWork->unk_1032;
         h = ((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_04;
@@ -2272,7 +2272,7 @@ void WorldMap_UpdateOverview2(void)
     }
     if (((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]))->unk_06 == gWorldMapWork->unk_102C && gWorldMapWork->unk_102C > 0)
     {
-      t = M2C_FIELD((struct WorldMapInfo *) (&((Ar_02B200 *) p)[cnt]), s16 *, 2) * 2 - 256;
+      t = ((Ar_02B200 *) p)[cnt].f2 * 2 - 256;
       if (t < gWorldMapWork->unk_103C)
         gWorldMapWork->unk_103C--;
       if (t > gWorldMapWork->unk_103C)
@@ -2503,25 +2503,25 @@ void WorldMap_StreamAreaTiles(void)
   s16 v;
   s16 w;
   s16 pos;
-  x = (((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1032 >> 4) - 4;
-  y = (((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1034 - 2 >> 3) - 14;
+  x = (((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1032 >> 4) - 4;
+  y = (((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1034 - 2 >> 3) - 14;
   if (x < 0)
     x = 0;
   if (y < 0)
     y = 0;
-  if (((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1029)
+  if (((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1029)
   {
-    slots = ((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1084;
+    slots = ((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1084;
     map = 0x600F000;
     vram = 0x6004000;
-    src = ((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1060;
+    src = ((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1060;
   }
   else
   {
-    slots = ((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1184;
+    slots = ((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1184;
     map = 0x600E000;
     vram = 0x6000000;
-    src = ((struct WorldMapWork *) (*((Gn_02BE7C **) (&gWorldMapWork))))->unk_1060;
+    src = ((struct WorldMapWork *) (*((Gn_02BE7C **) &gWorldMapWork)))->unk_1060;
   }
   tmp = 0;
   CpuFastSet(&tmp, map, 0x1000400);
@@ -3068,7 +3068,7 @@ void StoryDebug_Draw(u8 *arg0)
 
 struct LogoWork *Story_GetFont(void)
 {
-  return gUnk_0828FD60 + ((u8 *) (&gUiPack));
+  return gUnk_0828FD60 + ((u8 *) &gUiPack);
 }
 
 void LcdShadow_Clear(s32 arg0)
@@ -3171,7 +3171,7 @@ void LcdShadow_LoadBgMap(s32 arg0, s32 arg1, u32 arg2, u8 arg3, s32 arg4, s32 ar
     p = arg0 + 0x28 + arg2 * 16;
     if (p->unk_0C != 0)
     {
-      ((void (*)(s32, s32, s32, s32, s32, s32)) Graphic_CopyMap)(M2C_FIELD(p, s32 *, 4), arg1, arg5, arg3, 0, 0);
+      ((void (*)(s32, s32, s32, s32, s32, s32)) Graphic_CopyMap)(p->unk_04, arg1, arg5, arg3, 0, 0);
       ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(arg1, ((s32 (*)(u8 *)) Ct_GetHeight)(p->unk_04) << 3, arg4 << 11);
       ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p->unk_04, arg3, 0, 1);
       if (arg3 == 0 && ((struct LogoWork *) ((void *(*)(void *)) Ct_GetPalettes)(p->unk_04))->unk_00 != 0)

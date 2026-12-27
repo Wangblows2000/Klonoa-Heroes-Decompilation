@@ -19,14 +19,14 @@ struct Entity *Entity67_SpawnOnTarget(struct Entity *arg0, s32 arg1)
     return 0;
   }
   temp_r0->callback = Entity67_Draw;
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 6);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 6);
   temp_r0->posX = arg0->posX;
   temp_r0->posY = arg0->posY;
   temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
   ENTITY_DATA(temp_r0, Entity67Data)->unk_00 = (s16) temp_r0_2->unk_16;
   ENTITY_DATA(temp_r0, Entity67Data)->unk_04 = arg0;
-  temp_r1 = M2C_FIELD(temp_r0_2, s16 *, 0x16);
+  temp_r1 = temp_r0_2->unk_16;
   ENTITY_DATA(temp_r0, Entity67Data)->unk_08 = temp_r1;
   ENTITY_DATA(temp_r0, Entity67Data)->unk_0C = temp_r0_2->unk_1E;
   if (((s32) temp_r1) < 0)

@@ -39,21 +39,21 @@ void Entity62_SetAnimation(struct Entity *a, s32 n)
   if (n == 1)
   {
     q->unk_02 |= 0x1000;
-    Sprite_SetAnim(M2C_FIELD(q, s32 *, 0xC), a->direction, 2);
+    Sprite_SetAnim(q->unk_0C, a->direction, 2);
   }
   else
   {
     if (n == 3)
     {
       q->unk_02 |= 0x1000;
-      Sprite_SetAnim(M2C_FIELD(q, s32 *, 0xC), a->direction, 4);
+      Sprite_SetAnim(q->unk_0C, a->direction, 4);
     }
     else
     {
       if (n == 5)
       {
         q->unk_02 |= 0x1000;
-        Sprite_SetAnim(M2C_FIELD(q, s32 *, 0xC), a->direction, 6);
+        Sprite_SetAnim(q->unk_0C, a->direction, 6);
       }
       else
       {
@@ -85,7 +85,7 @@ struct Entity *Entity62_FindMarkerById(struct Entity *self, s32 arg1)
   struct Entity *r;
   while ((r = ((void *(*)(s32, s32, s32 *, s32, s32, s32 *)) Collision_NextByType)(self, &self->posX, &a, 3, 0x5B, &b)) != 0)
   {
-    if (M2C_FIELD(ENTITY_DATA(r, Entity62Data), s32 *, 0) == arg1)
+    if (*((s32 *) (&ENTITY_DATA(r, Entity62Data)->unk_00)) == arg1)
     {
       return r;
     }
@@ -141,7 +141,7 @@ void Entity62_State1(struct Entity *e, struct Entity62Data *p)
     t = Entity62_FindAlignedPlayer(e);
     if (t)
     {
-      p->unk_04 = Vec3_GetDirection4(&e->posX, &t->posX, (struct Entity *) (&v));
+      p->unk_04 = Vec3_GetDirection4(&e->posX, &t->posX, &v);
       Entity62_SetAnimation(e, 8);
       p->unk_00 = 4;
       e->state = 13;
@@ -182,7 +182,7 @@ typedef struct { s32 v[4][2]; } T8_005D08;
 
 void Entity62_State2(struct Entity *arg0)
 {
-  T8_005D08 t = *((const T8_005D08 *) (&gEntity62DirectionVelocities));
+  T8_005D08 t = *((const T8_005D08 *) &gEntity62DirectionVelocities);
   s32 d = arg0->direction >> 1;
   Entity62_SetAnimation(arg0, 7);
   arg0->velX = t.v[d][0];
@@ -316,7 +316,7 @@ void Entity62_State6(struct Entity *self, struct Entity62Data *data)
 
 void Entity62_State7(struct Entity *self, struct Entity62Data *data)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 var_r0;
   struct Entity *temp_r0;
   struct Entity *temp_r1;
@@ -339,7 +339,7 @@ void Entity62_State7(struct Entity *self, struct Entity62Data *data)
   self->accelZ = var_r0;
   Entity62_SetAnimation(self, 3);
   Entity62_SetAnimationStopped(self, 1);
-  data->unk_04 = Vec3_GetDirection4(&self->posX, &self->accelX, sp0);
+  data->unk_04 = Vec3_GetDirection4(&self->posX, &self->accelX, &sp0);
   self->direction = data->unk_04;
   data->unk_02 = 0x200 | data->unk_02;
   self->state = 8;
@@ -419,7 +419,7 @@ void Entity62_State10(struct Entity *self, struct Entity62Data *data)
 
 void Entity62_State11(struct Entity *self, struct Entity62Data *data)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 temp_r0;
   s32 temp_r1;
   u8 *temp_r1_2;
@@ -444,7 +444,7 @@ void Entity62_State11(struct Entity *self, struct Entity62Data *data)
     self->accelY = M2C_FIELD(temp_r1_2, s8 *, 3) << 8;
     self->accelZ = M2C_FIELD(temp_r1_2, s16 *, 6) << 8;
     data->unk_00 = 0;
-    self->direction = Vec3_GetDirection4(&self->posX, &self->accelX, sp0);
+    self->direction = Vec3_GetDirection4(&self->posX, &self->accelX, &sp0);
     self->state = 0xC;
   }
 }
@@ -453,7 +453,7 @@ void Entity62_State12(struct Entity *a, struct Entity62Data *b)
 {
   if (((s16) b->unk_00) <= 0x2FF)
   {
-    M2C_FIELD(b, s16 *, 0) += 8;
+    b->unk_00 += 8;
   }
   a->velX = a->accelX - a->posX >> 5;
   a->velZ = a->accelZ - a->posZ >> 5;
@@ -509,7 +509,7 @@ void Entity62_State15(struct Entity *self, struct Entity62Data *data)
   {
     PlayerMask_Set(GetPlayerIndex(data->unk_08), 0, 0);
   }
-  temp_r0 = M2C_FIELD(data, u32 *, 0xC);
+  temp_r0 = data->unk_0C;
   if (temp_r0 != 0)
   {
     Sprite_Free(temp_r0);
@@ -541,7 +541,7 @@ void Entity62_Update(struct Entity *e)
         p->unk_08 = t;
         p->unk_02 |= 0x100;
         Player_SetAttachedEntity(e);
-        M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
+        e->flags |= 0x80000000;
       }
     }
     else
@@ -555,17 +555,17 @@ void Entity62_Update(struct Entity *e)
   gEntity62StateFuncs[e->state](e, p);
   if ((p->unk_02 & 0x200) == 0)
   {
-    M2C_FIELD((struct Entity *) (&w), s32 *, 0) = e->velX + e->accelX;
-    ((struct Entity *) (&w))->posX = 0;
-    ((struct Entity *) (&w))->posY = e->velZ + e->accelZ;
-    M2C_FIELD((struct Entity *) (&v), s32 *, 0) = 0;
-    ((struct Entity *) (&v))->posX = 0;
-    ((struct Entity *) (&v))->posY = 0;
-    d = Vec3_GetDirection8((struct Entity *) (&v), (struct Entity *) (&w), (struct Entity *) (&v));
+    w.x = e->velX + e->accelX;
+    ((struct Entity *) &w)->posX = 0;
+    ((struct Entity *) &w)->posY = e->velZ + e->accelZ;
+    v.x = 0;
+    ((struct Entity *) &v)->posX = 0;
+    ((struct Entity *) &v)->posY = 0;
+    d = Vec3_GetDirection8((struct Entity *) &v, (struct Entity *) &w, (struct Entity *) &v);
     if (MapCollision_TestDir(&e->posX, d) == 0)
     {
-      e->posX += M2C_FIELD((struct Entity *) (&w), s32 *, 0);
-      e->posZ += ((struct Entity *) (&w))->posY;
+      e->posX += w.x;
+      e->posZ += ((struct Entity *) &w)->posY;
       p->unk_02 &= 0xFFFE;
     }
     else

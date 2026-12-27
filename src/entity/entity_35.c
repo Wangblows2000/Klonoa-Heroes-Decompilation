@@ -14,13 +14,13 @@ void CycleSpritePalette(struct Sprite *arg0)
 
 void Entity3APartsPreview_Init(struct Entity7CInfo *arg0)
 {
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 0), 0x78);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0), 0, 1);
+  Sprite_InitEnemy(arg0->unk_00, 0x78);
+  Sprite_SetAnim(arg0->unk_00, 0, 1);
   arg0->unk_20 = 0xFFFFF500;
   arg0->unk_24 = 0;
   arg0->unk_28 = 0xC00;
-  Sprite_InitEnemy(M2C_FIELD(arg0, s32 *, 4), 0x77);
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 4), 0, 1);
+  Sprite_InitEnemy(arg0->unk_04, 0x77);
+  Sprite_SetAnim(arg0->unk_04, 0, 1);
   arg0->unk_2C = 0x900;
   arg0->unk_30 = 0;
   arg0->unk_34 = 0xC00;
@@ -40,7 +40,7 @@ void Entity3APartsPreview_Draw(struct Entity7CInfo *g, struct Entity *a)
     v.x = ((Gv_01D8E8 *) g)->v[i].x + ((V3_01D8E8 *) a)->x;
     v.y = ((Gv_01D8E8 *) g)->v[i].y + ((V3_01D8E8 *) a)->y;
     v.z = ((Gv_01D8E8 *) g)->v[i].z + ((V3_01D8E8 *) a)->z;
-    Sprite_Draw(*(p++), (struct Entity *) (&v), 0);
+    Sprite_Draw(*(p++), &v, 0);
   }
 
   if (--((Gv_01D8E8 *) g)->f88 <= 0)
@@ -111,28 +111,28 @@ struct Entity *Entity35_PullPlayers(struct Entity *e)
   r *= r;
   for (i = 0; i < 3; i++)
   {
-    t = ((Gm_01DA20 *) ((u8 *) ((struct GameState *) (&gGameState))))->pl[i];
-    if (PlayerMask_Test(i, 0) == 0 && t->posX > 0 && t->posZ > 0 && ((struct Entity35Stats *) t->stats)->unk_00 > 0 && e->direction == Vec3_GetDirection4(&e->posX, &t->posX, (struct Entity *) (&v)))
+    t = ((Gm_01DA20 *) ((u8 *) &gGameState))->pl[i];
+    if (PlayerMask_Test(i, 0) == 0 && t->posX > 0 && t->posZ > 0 && ((struct Entity35Stats *) t->stats)->unk_00 > 0 && e->direction == Vec3_GetDirection4(&e->posX, &t->posX, (struct Entity *) &v))
     {
-      dx = e->posX + ((s32 (*)[2]) (&gEntity35PullOffsets))[e->direction >> 1][0] - t->posX >> 8;
-      dz = e->posZ + ((s32 (*)[2]) (&gEntity35PullOffsets))[e->direction >> 1][1] - t->posZ >> 8;
+      dx = e->posX + ((s32 (*)[2]) &gEntity35PullOffsets)[e->direction >> 1][0] - t->posX >> 8;
+      dz = e->posZ + ((s32 (*)[2]) &gEntity35PullOffsets)[e->direction >> 1][1] - t->posZ >> 8;
       d = dx * dx + dz * dz;
       lim = 100;
       if (d < lim)
       {
-        M2C_FIELD((struct Entity *) (&v), s32 *, 0) = 0;
-        ((struct Entity *) (&v))->posX = 0;
-        ((struct Entity *) (&v))->posY = 0;
-        Player_RequestPush(t, (struct Entity *) (&v));
+        v.x = 0;
+        ((struct Entity *) &v)->posX = 0;
+        ((struct Entity *) &v)->posY = 0;
+        Player_RequestPush(t, (struct Entity *) &v);
         return t;
       }
       if (d < r)
       {
         a = ArcTan2(dx, dz) >> 8;
-        M2C_FIELD((struct Entity *) (&v), s32 *, 0) = gSineTable[a + 0x40 & 0xFF] >> 4;
-        ((struct Entity *) (&v))->posX = 0;
-        ((struct Entity *) (&v))->posY = gSineTable[a & 0xFF] >> 4;
-        Player_RequestPush(t, (struct Entity *) (&v));
+        v.x = gSineTable[a + 0x40 & 0xFF] >> 4;
+        ((struct Entity *) &v)->posX = 0;
+        ((struct Entity *) &v)->posY = gSineTable[a & 0xFF] >> 4;
+        Player_RequestPush(t, (struct Entity *) &v);
       }
     }
   }

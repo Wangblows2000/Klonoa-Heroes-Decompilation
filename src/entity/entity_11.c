@@ -4,10 +4,10 @@ s32 Entity11_IsPlayerInRange(struct Entity *arg0, struct Entity *arg1)
 {
   s32 var_r1;
   u8 *temp_r1;
-  if (!(8 & M2C_FIELD(arg1, u16 *, 2)))
+  if (!(8 & *((u16 *) (&arg1->state))))
   {
     temp_r1 = ((struct Entity11Stats *) arg0->stats)->unk_20;
-    if (4 & M2C_FIELD(arg1, u16 *, 2))
+    if (4 & *((u16 *) (&arg1->state)))
     {
       var_r1 = M2C_FIELD(temp_r1, s32 *, 0x10);
     }
@@ -30,7 +30,7 @@ s32 Entity11_IsPlayerInRange(struct Entity *arg0, struct Entity *arg1)
 s32 Entity11_IsPlayerAligned(struct Entity *self, struct Entity *data)
 {
   struct Entity *temp_r0;
-  if (!(8 & M2C_FIELD(data, u16 *, 2)))
+  if (!(8 & *((u16 *) (&data->state))))
   {
     temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0x40);
     if (temp_r0 != 0 && Entity_IsPointOutsideHomeRange(self, &temp_r0->posX) == 0 && PlayerMask_Test(GetPlayerIndex(temp_r0), 0) == 0 && (((u32) (self->posX - temp_r0->posX + 0x7FF)) <= 0xFFEU || ((u32) (self->posZ - temp_r0->posZ + 0x7FF)) <= 0xFFEU))
@@ -45,7 +45,7 @@ void Entity11_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity *v0;
   v0 = ENTITY_DATA(arg1, Entity);
-  if (0x20 & M2C_FIELD(v0, u16 *, 2))
+  if (0x20 & *((u16 *) (&v0->state)))
   {
   }
   else
@@ -72,7 +72,7 @@ s16 Entity11_GetParam1E(struct Entity *self)
   u16 var_r1;
   struct EnemyStatsInfo *temp_r0;
   temp_r0 = EnemyStats_GetEntry(0, self->type);
-  var_r1 = M2C_FIELD(temp_r0, u16 *, 0x1E);
+  var_r1 = temp_r0->unk_1E;
   if (((s32) ((s16) ((u16) temp_r0->unk_1E))) <= 0)
   {
     var_r1 = 0x258;

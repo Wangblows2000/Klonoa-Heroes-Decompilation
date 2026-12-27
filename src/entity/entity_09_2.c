@@ -23,7 +23,7 @@ struct Entity *Entity09_SpawnNextForm(struct Entity *self, struct Entity09Info *
   return var_r0;
 }
 
-void Entity09_State16(struct Entity *self, struct Entity09Data_old *data)
+void Entity09_State16(struct Entity *self, struct Entity09Data *data)
 {
   self->velZ = 0;
   self->velY = 0;
@@ -134,7 +134,7 @@ void Entity09_Update(struct Entity *e)
   w.x = 0;
   w.y = 0;
   w.z = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  d = Vec3_GetDirection8(&w, &v, &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
     ((Ent_00059C *) e)->x += v.x;

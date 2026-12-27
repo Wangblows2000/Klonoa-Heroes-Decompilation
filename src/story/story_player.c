@@ -2,7 +2,7 @@
 
 s32 Story_InitWork(struct LogoWork *arg0)
 {
-  *((s32 *) (&gStoryWork)) = arg0;
+  *((s32 *) &gStoryWork) = arg0;
   memset(arg0, 0, 0x40U);
   return 0x40;
 }
@@ -10,7 +10,7 @@ s32 Story_InitWork(struct LogoWork *arg0)
 s32 Story_AllocBuffers(struct LogoWork *arg0)
 {
   s32 o;
-  struct LogoWork *p = *((s32 **) (&gStoryWork));
+  struct LogoWork *p = *((s32 **) &gStoryWork);
   if (p == 0)
   {
     return 0;
@@ -21,7 +21,7 @@ s32 Story_AllocBuffers(struct LogoWork *arg0)
   {
     o = AlignUp(o, 16);
   }
-  M2C_FIELD(p, s32 *, 0) = ((s32) arg0) + o;
+  *((s32 *) (&p->unk_00)) = ((s32) arg0) + o;
   o += 0x5C;
   if (o & 15)
   {
@@ -83,15 +83,15 @@ void Story_Start(s32 arg0)
       temp_r5 = gStoryWork->unk_08;
       if (temp_r5 != 0)
       {
-        ((void (*)(void *, s32, s32, s32, s32)) Cutscene_Init)(temp_r5, temp_r1, gStoryScript, M2C_FIELD(gStoryWork, s32 *, 0), 0);
+        ((void (*)(void *, s32, s32, s32, s32)) Cutscene_Init)(temp_r5, temp_r1, gStoryScript, *((s32 *) (&gStoryWork->unk_00)), 0);
         temp_r5->unk_2E4 = gStoryWork->unk_10;
         temp_r5->unk_2E8 = gStoryWork->unk_14;
         temp_r5->unk_2EC = gStoryWork->unk_18;
         temp_r5->unk_2F0 = gStoryWork->unk_1C;
         temp_r5->unk_308 = gStoryWork->unk_24;
         temp_r5->unk_30C = gStoryWork->unk_28;
-        ((struct StoryTextInfo *) M2C_FIELD(gStoryWork, s32 *, 0))->unk_59 = 0;
-        temp_r5_2 = M2C_FIELD(gStoryWork, s32 *, 0);
+        ((struct StoryTextInfo *) (*((s32 *) (&gStoryWork->unk_00))))->unk_59 = 0;
+        temp_r5_2 = *((s32 *) (&gStoryWork->unk_00));
         temp_r6 = gStoryWork->unk_04;
         temp_r4 = Story_GetFontPalettes();
         ((void (*)(void *, s32, s32, s32)) StoryText_Init)(temp_r5_2, temp_r6, temp_r4, Story_GetFontPaletteCount());
@@ -119,7 +119,7 @@ s32 Story_UpdateScene(void)
   struct StoryTextInfo *temp_r4;
   struct LogoWork *temp_r5;
   temp_r5 = gStoryWork->unk_08;
-  temp_r4 = M2C_FIELD(gStoryWork, void **, 0);
+  temp_r4 = *((void **) (&gStoryWork->unk_00));
   temp_r2 = temp_r5->unk_E4 & 0x20;
   if (temp_r2 == 0)
   {
@@ -142,7 +142,7 @@ s32 Story_UpdateScene(void)
 void Story_DrawScene(s32 arg0)
 {
   struct LogoWork *a = gStoryWork->unk_08;
-  struct StoryTextInfo *b = M2C_FIELD(gStoryWork, void **, 0);
+  struct StoryTextInfo *b = *((void **) (&gStoryWork->unk_00));
   if (arg0 == 0)
   {
     StoryText_Draw(b);
@@ -161,7 +161,7 @@ s32 StoryPrompt_UpdateScene(void)
   struct StoryTextInfo *temp_r4;
   struct LogoWork *temp_r5;
   temp_r5 = gStoryWork->unk_08;
-  temp_r4 = M2C_FIELD(gStoryWork, void **, 0);
+  temp_r4 = *((void **) (&gStoryWork->unk_00));
   temp_r2 = temp_r5->unk_E4 & 0x20;
   if (temp_r2 == 0)
   {
@@ -187,7 +187,7 @@ void StoryPrompt_DrawScene(s32 arg0)
   struct LogoWork *temp_r4;
   struct StoryTextInfo *temp_r5;
   temp_r4 = gStoryWork->unk_08;
-  temp_r5 = M2C_FIELD(gStoryWork, void **, 0);
+  temp_r5 = *((void **) (&gStoryWork->unk_00));
   if (arg0 == 0)
   {
     StoryText_Draw(temp_r5);
@@ -208,7 +208,7 @@ s32 StorySelect_UpdateScene(void)
   struct StoryTextInfo *temp_r3;
   struct LogoWork *temp_r4;
   temp_r4 = gStoryWork->unk_08;
-  temp_r3 = M2C_FIELD(gStoryWork, void **, 0);
+  temp_r3 = *((void **) (&gStoryWork->unk_00));
   temp_r2 = temp_r4->unk_E4 & 0x20;
   if (temp_r2 == 0)
   {
@@ -250,7 +250,7 @@ struct Cm_02D18C { struct V2_02D18C a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; }
 void Motion2D_Clear(struct LogoWork *arg0)
 {
   struct LogoWork *p = arg0;
-  M2C_FIELD(p, s32 *, 0) = 0;
+  *((s32 *) (&p->unk_00)) = 0;
   p->unk_04 = 0;
   p->unk_08 = 0;
   p->unk_0C = 0;
@@ -274,7 +274,7 @@ void Motion2D_Integrate(struct LogoWork *arg0)
   arg0->unk_08 = temp_r3;
   temp_r2 = arg0->unk_0C + arg0->unk_14;
   arg0->unk_0C = temp_r2;
-  M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) + temp_r3;
+  *((s32 *) (&arg0->unk_00)) = *((s32 *) (&arg0->unk_00)) + temp_r3;
   arg0->unk_04 = arg0->unk_04 + temp_r2;
 }
 
@@ -288,12 +288,12 @@ void Ease_Evaluate(struct EaseInfo *arg0, struct LogoWork *arg1, struct LogoWork
   s32 n;
   if (arg0->unk_0C == 0)
   {
-    ((struct Vec2 *) (&r))->x = M2C_FIELD(arg2, s32 *, 0) * arg3;
-    ((struct Vec2 *) (&r))->y = arg2->unk_04 * arg3;
-    ((struct Vec2 *) (&r))->x /= arg0->unk_10;
-    ((struct Vec2 *) (&r))->y /= arg0->unk_10;
-    ((struct Vec2 *) (&r))->x += arg0->unk_00;
-    ((struct Vec2 *) (&r))->y += arg0->unk_04;
+    ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * arg3;
+    ((struct Vec2 *) &r)->y = arg2->unk_04 * arg3;
+    ((struct Vec2 *) &r)->x /= arg0->unk_10;
+    ((struct Vec2 *) &r)->y /= arg0->unk_10;
+    ((struct Vec2 *) &r)->x += arg0->unk_00;
+    ((struct Vec2 *) &r)->y += arg0->unk_04;
   }
   else
   {
@@ -301,33 +301,33 @@ void Ease_Evaluate(struct EaseInfo *arg0, struct LogoWork *arg1, struct LogoWork
     {
       n = arg0->unk_0E + arg0->unk_0C * arg3 / arg0->unk_10;
       k = n * n - arg0->unk_0E * arg0->unk_0E;
-      ((struct Vec2 *) (&r))->x = M2C_FIELD(arg2, s32 *, 0) * k;
-      ((struct Vec2 *) (&r))->y = arg2->unk_04 * k;
-      ((struct Vec2 *) (&r))->x /= arg0->unk_14;
-      ((struct Vec2 *) (&r))->y /= arg0->unk_14;
-      ((struct Vec2 *) (&r))->x += arg0->unk_00;
-      ((struct Vec2 *) (&r))->y += arg0->unk_04;
+      ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
+      ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
+      ((struct Vec2 *) &r)->x /= arg0->unk_14;
+      ((struct Vec2 *) &r)->y /= arg0->unk_14;
+      ((struct Vec2 *) &r)->x += arg0->unk_00;
+      ((struct Vec2 *) &r)->y += arg0->unk_04;
     }
     else
     {
       n = arg0->unk_0E + arg0->unk_0C * arg3 / arg0->unk_10;
       n = n * -n;
       k = n + arg0->unk_0E * arg0->unk_0E;
-      ((struct Vec2 *) (&r))->x = M2C_FIELD(arg2, s32 *, 0) * k;
-      ((struct Vec2 *) (&r))->y = arg2->unk_04 * k;
-      ((struct Vec2 *) (&r))->x /= -arg0->unk_14;
-      ((struct Vec2 *) (&r))->y /= -arg0->unk_14;
-      ((struct Vec2 *) (&r))->x += arg0->unk_00;
-      ((struct Vec2 *) (&r))->y += arg0->unk_04;
+      ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
+      ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
+      ((struct Vec2 *) &r)->x /= -arg0->unk_14;
+      ((struct Vec2 *) &r)->y /= -arg0->unk_14;
+      ((struct Vec2 *) &r)->x += arg0->unk_00;
+      ((struct Vec2 *) &r)->y += arg0->unk_04;
     }
   }
   if (arg0->unk_0A & 1)
   {
-    M2C_FIELD(arg1, s32 *, 0) = ((struct Vec2 *) (&r))->x;
+    *((s32 *) (&arg1->unk_00)) = ((struct Vec2 *) &r)->x;
   }
   if (arg0->unk_0A & 2)
   {
-    arg1->unk_04 = ((struct Vec2 *) (&r))->y;
+    arg1->unk_04 = ((struct Vec2 *) &r)->y;
   }
 }
 
@@ -345,7 +345,7 @@ void Motion2D_Update(struct LogoWork *arg0)
   {
     temp_r0 = ((s32) arg0->unk_08) + arg0->unk_10;
     arg0->unk_08 = temp_r0;
-    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) + temp_r0;
+    *((s32 *) (&arg0->unk_00)) = *((s32 *) (&arg0->unk_00)) + temp_r0;
   }
   if (!(2 & arg0->unk_32))
   {
@@ -388,12 +388,12 @@ void Motion1D_Update(struct Motion1DInfo *arg0)
   }
   else
   {
-    M2C_FIELD((struct LogoWork *) (&a), s32 *, 0) = arg0->unk_00;
-    ((struct LogoWork *) (&a))->unk_04 = M2C_FIELD((struct LogoWork *) (&a), s32 *, 0);
-    M2C_FIELD((struct LogoWork *) (&b), s32 *, 0) = arg0->unk_04;
-    ((struct LogoWork *) (&b))->unk_04 = M2C_FIELD((struct LogoWork *) (&b), s32 *, 0);
-    Ease_Evaluate(((u8 *) arg0) + 24, (struct LogoWork *) (&a), (struct LogoWork *) (&b), arg0->unk_28 - arg0->unk_14);
-    arg0->unk_00 = M2C_FIELD((struct LogoWork *) (&a), s32 *, 0);
+    a.x = arg0->unk_00;
+    ((struct LogoWork *) &a)->unk_04 = a.x;
+    b.x = arg0->unk_04;
+    ((struct LogoWork *) &b)->unk_04 = b.x;
+    Ease_Evaluate(((u8 *) arg0) + 24, (struct LogoWork *) &a, (struct LogoWork *) &b, arg0->unk_28 - arg0->unk_14);
+    arg0->unk_00 = a.x;
   }
 }
 
@@ -414,10 +414,10 @@ struct LogoWork *StoryArchive_GetFile(struct LogoWork *arg0, u32 arg1)
 {
   u32 o;
   struct LogoWork *q;
-  if (arg0 != 0 && M2C_FIELD(arg0, u32 *, 0) > arg1)
+  if (arg0 != 0 && *((u32 *) (&arg0->unk_00)) > arg1)
   {
     q = ((u8 *) arg0) + arg1 * 4;
-    o = M2C_FIELD(q, u32 *, 4);
+    o = q->unk_04;
     if (o != 0)
     {
       return o + ((u32) arg0);
@@ -432,7 +432,7 @@ s32 Archive_GetCount(struct LogoWork *arg0)
   {
     return 0;
   }
-  return M2C_FIELD(arg0, s32 *, 0);
+  return *((s32 *) (&arg0->unk_00));
 }
 
 void Story_LoadWindowGraphic(u16 arg0, u8 arg1)
@@ -663,7 +663,7 @@ void Graphic_CopyTiles8bpp(struct LogoWork *arg0, u8 *arg1, s32 arg2)
         k <<= 4;
         for (i = 0; i < n; i++)
         {
-          *arg1 = k + M2C_FIELD((struct LogoWork *) s, u8 *, 0);
+          *arg1 = k + *((u8 *) (&((struct LogoWork *) s)->unk_00));
           arg1++;
           s++;
         }

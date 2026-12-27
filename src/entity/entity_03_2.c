@@ -240,8 +240,8 @@ void Entity03_State11(struct Entity *self)
 
 void Entity03_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 d;
   struct Entity *t;
   struct Entity03Data *q = ENTITY_DATA(self, Entity03Data);
@@ -268,16 +268,16 @@ void Entity03_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  M2C_FIELD((struct Entity *) w, s32 *, 0) = 0;
-  ((struct Entity *) w)->posX = 0;
-  ((struct Entity *) w)->posY = 0;
-  d = Vec3_GetDirection8(w, v, w);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8(&w, &v, &w);
   if (MapCollision_TestDir(&self->posX, d) == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posZ += ((struct Entity *) &v)->posY;
     q->unk_02 &= ~1;
   }
   else

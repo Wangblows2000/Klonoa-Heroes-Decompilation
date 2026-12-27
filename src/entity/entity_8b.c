@@ -11,7 +11,7 @@ void Entity8B_DrawScaled(struct Entity *arg0)
       s32 t;
       Affine_SetScale(s, 0x100, m);
       t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), t, 0);
+      Sprite_SetAffine(arg0->sprite, t, 0);
       Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
     }
     else
@@ -25,11 +25,11 @@ s32 Placement_IsOnScreen(struct Entity *arg0)
 {
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r1 = M2C_FIELD(arg0, s16 *, 4) - ((struct Input *) (&gInput))->unk_62;
-  if (temp_r1 >= -0x30 && temp_r1 <= ((struct GameState *) (&gGameState))->unk_E4 + 0x30)
+  temp_r1 = *((s16 *) (&arg0->posX)) - gInput.unk_62;
+  if (temp_r1 >= -0x30 && temp_r1 <= gGameState.unk_E4 + 0x30)
   {
-    temp_r1_2 = M2C_FIELD(arg0, s16 *, 6) - ((struct Input *) (&gInput))->unk_64;
-    if (temp_r1_2 >= -0x30 && temp_r1_2 <= ((struct GameState *) (&gGameState))->unk_E6 + 0x30)
+    temp_r1_2 = M2C_FIELD(arg0, s16 *, 6) - gInput.unk_64;
+    if (temp_r1_2 >= -0x30 && temp_r1_2 <= gGameState.unk_E6 + 0x30)
     {
       return 1;
     }
@@ -43,14 +43,14 @@ struct Entity *Entity8B_SpawnFromPlacement(struct Entity *arg0)
   struct Entity *temp_r0;
   if (Placement_IsOnScreen(arg0) != 0)
   {
-    temp_r0_2 = M2C_FIELD(arg0, s16 *, 0);
+    temp_r0_2 = *((s16 *) (&arg0->active));
     if (temp_r0_2 != 0x46 && temp_r0_2 != 0x23 && temp_r0_2 != 0x24 && temp_r0_2 != 0x25 && temp_r0_2 != 0x33 && temp_r0_2 != 0x34)
     {
       temp_r0 = Entity_CreateEffect(0x8B, 0x8B);
       if (temp_r0 != 0)
       {
         temp_r0->callback = Entity8B_DrawScaled;
-        temp_r0->posX = M2C_FIELD(arg0, s16 *, 4) << 8;
+        temp_r0->posX = *((s16 *) (&arg0->posX)) << 8;
         temp_r0->posY = ((s8) arg0->substate) << 8;
         temp_r0->posZ = M2C_FIELD(arg0, s16 *, 6) << 8;
         ENTITY_DATA(temp_r0, Entity8BData)->unk_04 = 0;
@@ -100,8 +100,8 @@ void Entity8B_State2(struct Entity *self)
     self->accelY = -8;
     self->state = 3;
     r->posY = y;
-    M2C_FIELD(r, u32 *, 0x30) |= 0x80;
-    M2C_FIELD(r, u32 *, 0x30) |= 0x80000000;
+    r->flags |= 0x80;
+    r->flags |= 0x80000000;
     if (ENTITY_DATA(self, Entity8BData)->unk_04)
     {
       *((u8 **) ENTITY_DATA(self, Entity8BData)->unk_04) = r;

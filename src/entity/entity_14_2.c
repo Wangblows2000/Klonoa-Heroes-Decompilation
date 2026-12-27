@@ -187,8 +187,8 @@ void Entity14_State5(struct Entity *self, struct Entity2DData *data)
 
 void Entity14_State6(struct Entity *self, struct Entity2DData *data)
 {
-  s32 pos[3];
-  s32 tmp[3];
+  struct Vec3 pos;
+  struct Vec3 tmp;
   struct Entity *p;
   Sprite_SetAnim(self->sprite, self->direction, data->unk_0C->unk_00);
   self->velX = 0;
@@ -203,24 +203,24 @@ void Entity14_State6(struct Entity *self, struct Entity2DData *data)
   }
   if (((u16) data->unk_02) & 0x80)
   {
-    Entity_PredictPlayerPosClamped(self, pos, Entity_GetRange1(self));
+    Entity_PredictPlayerPosClamped(self, &pos, Entity_GetRange1(self));
   }
   else
   {
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) = p->posX;
-    ((struct Entity *) pos)->posX = p->posY;
-    ((struct Entity *) pos)->posY = p->posZ;
+    pos.x = p->posX;
+    ((struct Entity *) &pos)->posX = p->posY;
+    ((struct Entity *) &pos)->posY = p->posZ;
   }
-  data->unk_04 = M2C_FIELD((struct Entity *) pos, s32 *, 0) >> 8;
-  data->unk_06 = ((struct Entity *) pos)->posX >> 8;
-  data->unk_08 = ((struct Entity *) pos)->posY >> 8;
-  data->unk_0A = Vec3_GetDirection8(&self->posX, pos, tmp);
+  data->unk_04 = pos.x >> 8;
+  data->unk_06 = ((struct Entity *) &pos)->posX >> 8;
+  data->unk_08 = ((struct Entity *) &pos)->posY >> 8;
+  data->unk_0A = Vec3_GetDirection8(&self->posX, &pos, &tmp);
 }
 
 void Entity14_State7(struct Entity *self, struct Entity2DData *data)
 {
-  s32 tmp[3];
-  s32 pos[3];
+  struct Vec3 tmp;
+  struct Vec3 pos;
   if (self->direction == data->unk_0A)
   {
     Sprite_SetAnim(self->sprite, self->direction, data->unk_0C->unk_02);
@@ -230,11 +230,11 @@ void Entity14_State7(struct Entity *self, struct Entity2DData *data)
   }
   if (((u16) data->unk_02) & 0x80)
   {
-    Entity_PredictPlayerPosClamped(self, pos, Entity_GetRange1(self));
-    data->unk_0A = Vec3_GetDirection8(&self->posX, pos, tmp);
-    data->unk_04 = M2C_FIELD((struct Entity *) pos, s32 *, 0) >> 8;
-    data->unk_06 = ((struct Entity *) pos)->posX >> 8;
-    data->unk_08 = ((struct Entity *) pos)->posY >> 8;
+    Entity_PredictPlayerPosClamped(self, &pos, Entity_GetRange1(self));
+    data->unk_0A = Vec3_GetDirection8(&self->posX, &pos, &tmp);
+    data->unk_04 = pos.x >> 8;
+    data->unk_06 = ((struct Entity *) &pos)->posX >> 8;
+    data->unk_08 = ((struct Entity *) &pos)->posY >> 8;
   }
   if (--data->unk_00 < 0)
   {
@@ -245,7 +245,7 @@ void Entity14_State7(struct Entity *self, struct Entity2DData *data)
 
 void Entity14_State8(struct Entity *self, struct Entity14Info *data)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   struct Vec3 dst;
   struct EnemyStatsInfo *t;
   u8 a;
@@ -267,18 +267,18 @@ void Entity14_State8(struct Entity *self, struct Entity14Info *data)
   }
   if (k != 0)
   {
-    Vec3_FromDirection(self->direction, pos, 8, 1);
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) += self->posX;
-    ((struct Entity *) pos)->posX += 0x800;
-    ((struct Entity *) pos)->posX += self->posY;
-    ((struct Entity *) pos)->posY += self->posZ;
+    Vec3_FromDirection(self->direction, &pos, 8, 1);
+    pos.x += self->posX;
+    ((struct Entity *) &pos)->posX += 0x800;
+    ((struct Entity *) &pos)->posX += self->posY;
+    ((struct Entity *) &pos)->posY += self->posZ;
     t = EnemyStats_GetEntry(0, self->type);
     if (((u16) data->unk_02) & 0x100)
     {
       dst.x = data->unk_04 << 8;
       dst.y = data->unk_06 << 8;
       dst.z = data->unk_08 << 8;
-      ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32)) Entity53_SpawnLobbed)(pos, &dst, 32, 60, M2C_FIELD(t, s16 *, 0x16), t->unk_1E, self->flags & 0xE00, 0x180);
+      ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32)) Entity53_SpawnLobbed)(&pos, &dst, 32, 60, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00, 0x180);
     }
     else
     {
@@ -290,7 +290,7 @@ void Entity14_State8(struct Entity *self, struct Entity14Info *data)
       {
         a = Direction_ToAngle(self->direction);
       }
-      ((void *(*)(void *, s32, s32, s32, s32)) Entity50_SpawnAtAngle)(pos, a, M2C_FIELD(t, s16 *, 0x16), t->unk_1E, self->flags & 0xE00);
+      ((void *(*)(void *, s32, s32, s32, s32)) Entity50_SpawnAtAngle)(&pos, a, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00);
     }
     Entity_PlaySoundIfOnScreen(self, 0xAC);
   }
@@ -331,8 +331,8 @@ void Entity14_State10(struct Entity *self)
 
 void Entity14_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   struct Entity *r;
   struct Entity14Data *q = ENTITY_DATA(self, Entity14Data);
@@ -354,18 +354,18 @@ void Entity14_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
-  ((struct Entity *) z)->posX = 0;
-  ((struct Entity *) z)->posY = 0;
-  tmp = Vec3_GetDirection8(z, v, z);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  z.x = 0;
+  ((struct Entity *) &z)->posX = 0;
+  ((struct Entity *) &z)->posY = 0;
+  tmp = Vec3_GetDirection8(&z, &v, &z);
   if (MapCollision_TestDir(&self->posX, tmp) == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) &v)->posX;
+    self->posZ += ((struct Entity *) &v)->posY;
     q->unk_02 &= ~1;
   }
   else
@@ -377,12 +377,12 @@ void Entity14_Update(struct Entity *self)
   {
     if (Entity14_IsPlayerInRange(self) != 0)
     {
-      M2C_FIELD(q, u16 *, 2) |= 4;
+      q->unk_02 |= 4;
     }
   }
   if (Entity_FindTargetablePlayerInRadius(self, Entity_GetRange2(self)) != 0)
   {
-    M2C_FIELD(q, u16 *, 2) |= 8;
+    q->unk_02 |= 8;
   }
   else
   {
@@ -390,7 +390,7 @@ void Entity14_Update(struct Entity *self)
   }
   if (Entity_IsOutsideHomeRange(self, q->unk_02 & 2) != 0)
   {
-    M2C_FIELD(q, u16 *, 2) |= 2;
+    q->unk_02 |= 2;
   }
   else
   {

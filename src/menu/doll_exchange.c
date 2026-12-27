@@ -37,7 +37,7 @@ s32 DollExchange_GivePrize(s32 arg0)
 void DollExchange_LoadFontPalettes(void)
 {
   struct LogoWork *temp_r4;
-  temp_r4 = gUnk_0828FD60 + (((u8 *) (&gUnk_0828FD60)) - 0x40);
+  temp_r4 = gUnk_0828FD60 + (((u8 *) &gUnk_0828FD60) - 0x40);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r4, 1, 0, 0);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r4, 1, 1, 0);
   Palette_SetColor(0, 0x3FBE);
@@ -221,7 +221,7 @@ void DollExchange_StateInit(struct DollExchangeInfo *arg0)
   s32 m;
   struct LogoWork *p;
   arg0->unk_00 = (u32) gDecompressionBuffer;
-  BytePair_Decompress(Archive_GetFile(gMenuPack, 9), M2C_FIELD(arg0, s32 *, 0));
+  BytePair_Decompress(Archive_GetFile(gMenuPack, 9), arg0->unk_00);
   arg0->unk_04 = Archive_GetFile(arg0->unk_00, 4);
   DollExchange_LoadFontPalettes();
   TopicMenu_LoadBackground(3, 32, 31, 7, ((u8 *) arg0) + 0x19C4);
@@ -266,7 +266,7 @@ void DollExchange_StateFadeIn(struct DollExchangeInfo *arg0)
 
 void DollExchange_StateWaitB(struct DollExchangeInfo *arg0)
 {
-  if (2 & M2C_FIELD((struct Input *) (&gInput), u16 *, 0xC))
+  if (2 & gInput.unk_0C)
   {
     arg0->unk_09 = 0;
     arg0->unk_08 = 6;
@@ -300,25 +300,25 @@ void DollExchange_StateChoice(struct DollExchangeInfo *arg0)
   s32 temp_r6;
   s32 temp_r0_2;
   temp_r6 = arg0->unk_45D;
-  if (0x40 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x40 & gInput.unk_0C)
   {
     arg0->unk_45D = ((u8) arg0->unk_45D) - 1;
   }
   else
   {
-    if (((struct Input *) (&gInput))->unk_0C & 0x80)
+    if (gInput.unk_0C & 0x80)
     {
       arg0->unk_45D = ((u8) arg0->unk_45D) + 1;
     }
     else
     {
-      if (2 & ((struct Input *) (&gInput))->unk_0A)
+      if (2 & gInput.unk_0A)
       {
         v0 = arg0->unk_464;
         arg0->unk_08 = M2C_FIELD(v0, volatile u8 *, 2);
         goto block_8;
       }
-      if (1 & ((struct Input *) (&gInput))->unk_0A)
+      if (1 & gInput.unk_0A)
       {
         arg0->unk_08 = M2C_FIELD(arg0->unk_464 + temp_r6, u8 *, 0);
         if (arg0->unk_45D == 2)
@@ -400,12 +400,12 @@ void DollExchange_StateFarewell(struct DollExchangeInfo *arg0)
   struct LogoWork *h;
   struct StoryTextInfo *q;
   DollExchange_ShowPortrait(arg0->unk_18, ((u8 *) arg0) + 0x418);
-  for (i = 0; ((s16 (*)[4]) (&gDollPrizeTable))[i][0] != -1 && arg0->unk_45B >= ((s16 (*)[4]) (&gDollPrizeTable))[i][0]; i++)
+  for (i = 0; ((s16 (*)[4]) &gDollPrizeTable)[i][0] != -1 && arg0->unk_45B >= ((s16 (*)[4]) &gDollPrizeTable)[i][0]; i++)
   {
     ;
   }
 
-  if (((s16 (*)[4]) (&gDollPrizeTable))[i][0] == -1)
+  if (((s16 (*)[4]) &gDollPrizeTable)[i][0] == -1)
   {
     DollExchange_ShowMessage(arg0, 10, 6);
   }
@@ -413,7 +413,7 @@ void DollExchange_StateFarewell(struct DollExchangeInfo *arg0)
   {
     g = ((u8 *) arg0) + 0x19C4;
     h = ((u8 *) arg0) + 0x1BC4;
-    n = ((s16 (*)[4]) (&gDollPrizeTable))[i][0] - arg0->unk_45A;
+    n = ((s16 (*)[4]) &gDollPrizeTable)[i][0] - arg0->unk_45A;
     if (n < 10)
     {
       Text_FormatNumber(n, 1, (s32) a);
@@ -502,12 +502,12 @@ struct T80884_0159F8 { s16 v; s16 p[3]; };
 void DollExchange_StateCheckPrize(struct DollExchangeInfo *arg0)
 {
   s32 i;
-  for (i = 0; ((struct T80884_0159F8 *) (&gDollPrizeTable))[i].v != -1 && arg0->unk_45B >= ((struct T80884_0159F8 *) (&gDollPrizeTable))[i].v; i++)
+  for (i = 0; ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && arg0->unk_45B >= ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v; i++)
   {
     ;
   }
 
-  if (((struct T80884_0159F8 *) (&gDollPrizeTable))[i].v != -1 && ((struct T80884_0159F8 *) (&gDollPrizeTable))[i].v <= arg0->unk_45A)
+  if (((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v <= arg0->unk_45A)
   {
     arg0->unk_0B = i;
     arg0->unk_08 = 16;
@@ -567,9 +567,9 @@ void DollExchange_StateGivePrize(struct DollExchangeInfo *arg0)
     arg0->unk_08 = 0xF;
     return;
   }
-  DollExchange_GetCategoryName(M2C_FIELD(arg0, s32 *, 4), sp0, arg0->unk_0B * 8 + gDollPrizeItemIds);
+  DollExchange_GetCategoryName(arg0->unk_04, sp0, arg0->unk_0B * 8 + gDollPrizeItemIds);
   temp_r5 = ((u8 *) arg0) + 0x19C4;
-  Text_ReplaceChar(Archive_GetFile(M2C_FIELD(arg0, s32 *, 4), 5), arg0->unk_460, sp0, temp_r5);
+  Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 5), arg0->unk_460, sp0, temp_r5);
   temp_r4 = ((u8 *) arg0) + 0x468;
   StoryText_SetString(temp_r4, temp_r5);
   StoryText_Resume(temp_r4);
@@ -622,12 +622,12 @@ void DollExchange_Open(void)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  ((struct Input *) (&gInput))->unk_62 = 0;
-  ((struct Input *) (&gInput))->unk_64 = 0;
-  g->unk_0C = ((struct GameState *) (&gGameState))->unk_E4;
-  g->unk_10 = ((struct GameState *) (&gGameState))->unk_E6;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0;
+  gInput.unk_62 = 0;
+  gInput.unk_64 = 0;
+  g->unk_0C = gGameState.unk_E4;
+  g->unk_10 = gGameState.unk_E6;
+  gGameState.unk_E4 = 0xF0;
+  gGameState.unk_E6 = 0xA0;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   DollExchange_SetupBgControl();
@@ -684,7 +684,7 @@ struct Entity *Entity3B_SpawnByChance(struct Entity *self, s32 arg1)
       p->onHit = Entity3B_OnHit;
       Entity_SetHitboxSize(p, 8, 0x10);
       Sprite_SetShadowSize3(p->sprite);
-      Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+      Sprite_SetAnim(p->sprite, p->direction, 2);
       p->direction = Random_Next() & 6;
       p->state = 1;
       q = ENTITY_DATA(p, Entity3BData);

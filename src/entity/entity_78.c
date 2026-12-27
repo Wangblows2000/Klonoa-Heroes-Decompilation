@@ -11,9 +11,9 @@ struct Entity *Entity78_Spawn(struct Entity *self)
   }
   temp_r0->callback = Entity_DrawSprite2;
   temp_r0->onHit = Entity3A_NoHitReaction;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x78);
+  Sprite_InitEnemy(temp_r0->sprite, 0x78);
   Sprite_ClearShadow(temp_r0->sprite);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 0);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 0);
   Entity_SetHitboxSize(temp_r0, 0x10, 0x10);
   temp_r0->flags |= 0x100;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);

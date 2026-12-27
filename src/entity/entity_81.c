@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity81_SpawnType(s32 arg0, struct Entity *pos, s32 arg2)
+struct Entity *Entity81_SpawnType(s32 arg0, struct Vec3 *pos, s32 arg2)
 {
   struct Entity *e;
   s32 a;
@@ -12,9 +12,9 @@ struct Entity *Entity81_SpawnType(s32 arg0, struct Entity *pos, s32 arg2)
   e->callback = Entity_DrawSprite2;
   Sprite_InitEnemy(e->sprite, 0x81);
   Sprite_SetShadow(e->sprite, 1);
-  e->posX = M2C_FIELD(pos, s32 *, 0);
-  e->posY = pos->posX;
-  e->posZ = pos->posY;
+  e->posX = pos->x;
+  e->posY = pos->y;
+  e->posZ = pos->z;
   a = Direction_ToAngle(arg2) + Random_Next() % 64;
   r = a - 0x20;
   s = (Random_Next() & 0x100) + 0x200;
@@ -28,7 +28,7 @@ struct Entity *Entity81_SpawnType(s32 arg0, struct Entity *pos, s32 arg2)
   return e;
 }
 
-struct Entity *Entity81_Spawn(struct Entity *arg0, s32 arg1)
+struct Entity *Entity81_Spawn(struct Vec3 *arg0, s32 arg1)
 {
   struct Entity *temp_r0;
   temp_r0 = Entity81_SpawnType(0x81, arg0, arg1);
@@ -38,12 +38,12 @@ struct Entity *Entity81_Spawn(struct Entity *arg0, s32 arg1)
   }
   if ((7 & Random_Next()) <= 3)
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
     Entity_SetHitboxSize(temp_r0, 8, 8);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 0);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 0);
     Entity_SetHitboxSize(temp_r0, 4, 8);
   }
   return temp_r0;

@@ -14,9 +14,9 @@ struct Entity *Entity72_Spawn(s32 arg0, s32 arg1, s32 arg2)
     Entity_Clear(e);
     e->active = 3;
     e->type = 114;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
+    e->flags |= 0x100000;
+    e->flags |= 0x20000;
+    e->flags |= 0x80000000;
     ENTITY_DATA(e, Entity72Data)->unk_00 = arg0;
     ENTITY_DATA(e, Entity72Data)->unk_04 = arg1;
     ENTITY_DATA(e, Entity72Data)->unk_08 = arg2;

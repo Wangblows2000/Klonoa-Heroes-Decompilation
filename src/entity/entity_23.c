@@ -46,15 +46,15 @@ struct Entity *Entity23_SpawnVariant(struct Entity *self, s32 arg1)
   }
   Entity_SetHitboxSize(p, 8, 16);
   Sprite_SetShadowSize3(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+  Sprite_SetAnim(p->sprite, p->direction, 2);
   q = ENTITY_DATA(p, Entity23Data);
   q->unk_08 = ((s32 (*)(u8 *)) Pickup_CreateOverlaySprite)(p);
   q->unk_00 = 0;
   q->unk_06 = ((struct Entity23Stats *) p->stats)->unk_00;
   q->unk_02 |= 0x80;
-  M2C_FIELD(p, u32 *, 0x30) |= 0x100000;
-  M2C_FIELD(p, u32 *, 0x30) |= 0x20000;
-  M2C_FIELD(p, u32 *, 0x30) |= 0x80000000;
+  p->flags |= 0x100000;
+  p->flags |= 0x20000;
+  p->flags |= 0x80000000;
   p->direction = 0;
   p->state = 4;
   return p;

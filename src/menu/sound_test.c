@@ -37,7 +37,7 @@ void PressStart_CreateLetters(struct Entity *arg0)
 
 void TitleSpark_Draw(struct Entity *arg0)
 {
-  Oam_AddPriority(ENTITY_DATA(arg0, TitleSparkData)->unk_0C + (ENTITY_DATA(arg0, TitleSparkData)->unk_08 >> 2 & 3), (s8) M2C_FIELD(arg0, u8 *, 0x2D), arg0->posX >> 8, arg0->posY >> 8, 0, 0);
+  Oam_AddPriority(ENTITY_DATA(arg0, TitleSparkData)->unk_0C + (ENTITY_DATA(arg0, TitleSparkData)->unk_08 >> 2 & 3), (s8) arg0->unk_2D, arg0->posX >> 8, arg0->posY >> 8, 0, 0);
 }
 
 void TitleSpark_Create(s32 arg0)
@@ -58,10 +58,10 @@ void TitleSpark_Create(s32 arg0)
     temp_r0->state = 0;
     ENTITY_DATA(temp_r0, TitleSparkData)->unk_08 = 3 & Random_Next();
     ENTITY_DATA(temp_r0, TitleSparkData)->unk_0C = 0x118;
-    M2C_FIELD(temp_r0, s8 *, 0x2D) = Random_Next() & 0xF;
-    if (M2C_FIELD(temp_r0, s8 *, 0x2D) == 0xF)
+    temp_r0->unk_2D = Random_Next() & 0xF;
+    if (temp_r0->unk_2D == 0xF)
     {
-      M2C_FIELD(temp_r0, s8 *, 0x2D) = 0;
+      temp_r0->unk_2D = 0;
     }
     temp_r0->posX = 0x7500;
     new_var = 0x1E;
@@ -71,7 +71,7 @@ void TitleSpark_Create(s32 arg0)
     new_var2 = &gSineTable;
     temp_r2 = 0xFF & temp_r4;
     temp_r0->velX = M2C_FIELD((temp_r2 + 0x40 << 1) + new_var2, s16 *, 0) * temp_r0_3 >> 0xB;
-    temp_r0->velY = temp_r0_3 * *((s16 *) (((s8 *) (temp_r2 * 2 + ((u8 *) (&gSineTable)))) - -0)) >> 0xB;
+    temp_r0->velY = temp_r0_3 * *((s16 *) (((s8 *) (temp_r2 * 2 + ((u8 *) &gSineTable))) - -0)) >> 0xB;
     if (arg0 == 0)
     {
       ENTITY_DATA(temp_r0, TitleSparkData)->unk_00 = (0x1F & Random_Next()) + 0x32;
@@ -251,7 +251,7 @@ void SoundTest_Draw(struct Entity *arg0)
   {
     if (q->unk_04 == 1 && (q->unk_18 == 0 || q->unk_18 > 0x3C))
     {
-      v = ((struct Input *) (&gInput))->unk_48;
+      v = gInput.unk_48;
       if (q->unk_1A == 1)
       {
         v = v * 2 / 3;
@@ -313,7 +313,7 @@ void SoundTest_Create(void)
         d[2] = 0x85000007;
         d[2];
       }
-      M2C_FIELD(s, s32 *, 0) = z;
+      *((s32 *) (&s->unk_00)) = z;
       s->unk_04 = z;
       s->unk_08 = z;
       s->unk_0C = z;
@@ -326,7 +326,7 @@ void SoundTest_Create(void)
       ENTITY_DATA(p, SoundTestData)->unk_0C = gSharedWork;
       p->stats->unk_20 = z;
       p->stats->unk_24 = z;
-      M2C_FIELD(p->stats, s32 *, 0x28) = z;
+      *((s32 *) (&p->stats->unk_28)) = z;
       p->stats->unk_2C = z;
       p->flags |= 0x100000;
       s->unk_1A = 0;
@@ -342,7 +342,7 @@ void SoundTest_ResetPlayOrder(struct Entity *arg0)
   u8 *var_r0;
   s32 var_r1;
   v1 = arg0->stats;
-  v0 = M2C_FIELD(ENTITY_DATA(arg0, SoundTestData), s32 *, 0xC);
+  v0 = ENTITY_DATA(arg0, SoundTestData)->unk_0C;
   var_r1 = 0x25U;
   var_r0 = v0 + 0x96;
   do
@@ -405,7 +405,7 @@ void SoundTest_Stop(struct Entity *arg0)
   temp_r4 = arg0->stats;
   Sound_StopPlayers(0x800007FF);
   temp_r4->unk_04 = 0;
-  M2C_FIELD(temp_r4, s32 *, 0) = 0;
+  *((s32 *) (&temp_r4->unk_00)) = 0;
   temp_r4->unk_1B = 0;
   temp_r4->unk_18 = 0;
   Sound_RequestMode2();
@@ -418,20 +418,20 @@ extern void m4aSongNumStart_043AFC(u16 arg0) __asm__("m4aSongNumStart");
 
 void SoundTest_Play(struct Entity *arg0)
 {
-  struct Stats *p = M2C_FIELD(arg0, u8 **, 0x38);
-  if (M2C_FIELD(p, s16 *, 0x18) == 0)
+  struct Stats *p = arg0->stats;
+  if (p->unk_18 == 0)
   {
     SoundTest_Stop(arg0);
-    if (gSoundTestTracks_043AFC[M2C_FIELD(p, s32 *, 0xC)].a == 17)
+    if (gSoundTestTracks_043AFC[p->unk_0C].a == 17)
     {
       Sound_RequestMode1();
       ((u8 *) p)[0x1A] = 1;
     }
-    m4aSongNumStart_043AFC(gSoundTestTracks_043AFC[M2C_FIELD(p, s32 *, 0xC)].a);
-    M2C_FIELD(p, s32 *, 0) = 0;
-    M2C_FIELD(p, s32 *, 4) = 1;
+    m4aSongNumStart_043AFC(gSoundTestTracks_043AFC[p->unk_0C].a);
+    *((s32 *) (&p->unk_00)) = 0;
+    p->unk_04 = 1;
     ((u8 *) p)[0x1B] = 0;
-    M2C_FIELD(p, s16 *, 0x18) = 0;
+    p->unk_18 = 0;
   }
 }
 
@@ -537,7 +537,7 @@ void SoundTest_UpdatePlayback(struct Entity *arg0)
         }
         else
         {
-          if (s->unk_04 == 1 && M2C_FIELD(s, s32 *, 0) == gSoundTestTracks_043BEC[s->unk_0C][1])
+          if (s->unk_04 == 1 && *((s32 *) (&s->unk_00)) == gSoundTestTracks_043BEC[s->unk_0C][1])
           {
             if (s->unk_08 + 1 < ENTITY_DATA(arg0, SoundTestData)->unk_08)
             {
@@ -548,7 +548,7 @@ void SoundTest_UpdatePlayback(struct Entity *arg0)
             }
             else
             {
-              t = M2C_FIELD(s, s16 *, 0x14);
+              t = (s16) s->unk_14;
               if (t == 0)
               {
                 SoundTest_StartTrackFade(arg0, 1);
@@ -572,13 +572,13 @@ void SoundTest_UpdatePlayback(struct Entity *arg0)
   }
   if (!(((s32) s->unk_2C) & 0x8000))
   {
-    if (((struct Input *) (&gInput_043BEC))->unk_0A & 0x200)
+    if (((struct Input *) &gInput_043BEC)->unk_0A & 0x200)
     {
       SoundTest_ChangeTrack(arg0, -1);
     }
     else
     {
-      if (((struct Input *) (&gInput_043BEC))->unk_0A & 0x100)
+      if (((struct Input *) &gInput_043BEC)->unk_0A & 0x100)
       {
         SoundTest_ChangeTrack(arg0, 1);
       }
@@ -679,7 +679,7 @@ void SoundTest_StateInit(struct Entity *arg0)
 {
   s32 temp_r5;
   struct Stats *temp_r4;
-  temp_r5 = M2C_FIELD(ENTITY_DATA(arg0, SoundTestData), s32 *, 0xC);
+  temp_r5 = ENTITY_DATA(arg0, SoundTestData)->unk_0C;
   temp_r4 = arg0->stats;
   SoundTest_ResetPlayOrder(arg0);
   SoundTest_ApplyPlayOrder(arg0);
@@ -699,9 +699,9 @@ void SoundTest_StateMain(struct Entity *arg0)
   struct Stats *q = p;
   s32 t;
   SoundTest_DrawButtons(arg0);
-  if (((struct Input *) (&gInput))->unk_08 & 4)
+  if (gInput.unk_08 & 4)
   {
-    if (((struct Input *) (&gInput))->unk_0A & 4)
+    if (gInput.unk_0A & 4)
     {
       p->unk_10 = 0;
     }
@@ -712,13 +712,13 @@ void SoundTest_StateMain(struct Entity *arg0)
       {
         p->unk_10 = 0;
         p->unk_12 = 1;
-        M2C_FIELD(p, s32 *, 0x2C) |= 0x8000;
+        *((s32 *) (&p->unk_2C)) |= 0x8000;
       }
       else
       {
         p->unk_10 = 0;
         p->unk_12 = 0;
-        M2C_FIELD(p, s32 *, 0x2C) &= ~0x8000;
+        *((s32 *) (&p->unk_2C)) &= ~0x8000;
       }
     }
   }
@@ -727,12 +727,12 @@ void SoundTest_StateMain(struct Entity *arg0)
   {
     q->unk_1B = -13;
   }
-  if (q->unk_04 == 1 && q->unk_18 == 0 && M2C_FIELD(q, s32 *, 0) >= 150 && M2C_FIELD(q, s32 *, 0) % 20 == 0)
+  if (q->unk_04 == 1 && q->unk_18 == 0 && *((s32 *) (&q->unk_00)) >= 150 && *((s32 *) (&q->unk_00)) % 20 == 0)
   {
     q->unk_1B++;
   }
-  Text_DrawNumber2ZeroPadded(M2C_FIELD(q, s32 *, 0) / 3600, 0x10, 4, 0, 0x41, 0x1B, 0xF, 1);
-  Text_DrawNumber2ZeroPadded(M2C_FIELD(q, s32 *, 0) % 3600 / 60, 0x13, 4, 0, 0x42, 0x1B, 0xF, 1);
+  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->unk_00)) / 3600, 0x10, 4, 0, 0x41, 0x1B, 0xF, 1);
+  Text_DrawNumber2ZeroPadded(*((s32 *) (&q->unk_00)) % 3600 / 60, 0x13, 4, 0, 0x42, 0x1B, 0xF, 1);
   ((void (*)(struct E24_043F5C *)) SoundTest_UpdatePlayback)(arg0);
   if (q->unk_12 == 1)
   {
@@ -741,7 +741,7 @@ void SoundTest_StateMain(struct Entity *arg0)
   switch ((u32) p->unk_20)
   {
     case 0:
-      if (((struct Input *) (&gInput))->unk_0A & 1)
+      if (gInput.unk_0A & 1)
     {
       switch ((s32) p->unk_24)
       {
@@ -770,9 +770,9 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0C & 0x10)
+      if (gInput.unk_0C & 0x10)
       {
-        M2C_FIELD(p, s32 *, 0x24)++;
+        (*((s32 *) (&p->unk_24)))++;
         if (((s32) p->unk_24) > 3)
         {
           p->unk_24 = 3;
@@ -784,9 +784,9 @@ void SoundTest_StateMain(struct Entity *arg0)
       }
       else
       {
-        if (((struct Input *) (&gInput))->unk_0C & 0x20)
+        if (gInput.unk_0C & 0x20)
         {
-          M2C_FIELD(p, s32 *, 0x24)--;
+          (*((s32 *) (&p->unk_24)))--;
           if (((s32) p->unk_24) < 0)
           {
             p->unk_24 = 0;
@@ -798,7 +798,7 @@ void SoundTest_StateMain(struct Entity *arg0)
         }
         else
         {
-          if (((struct Input *) (&gInput))->unk_0A & 10)
+          if (gInput.unk_0A & 10)
           {
             p->unk_20 = 1;
             p->unk_24 = 0;
@@ -811,7 +811,7 @@ void SoundTest_StateMain(struct Entity *arg0)
       break;
 
     case 1:
-      if (((struct Input *) (&gInput))->unk_0A & 1)
+      if (gInput.unk_0A & 1)
     {
       switch ((s32) p->unk_24)
       {
@@ -861,9 +861,9 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0C & 0x80)
+      if (gInput.unk_0C & 0x80)
       {
-        M2C_FIELD(p, s32 *, 0x24)++;
+        (*((s32 *) (&p->unk_24)))++;
         if (((s32) p->unk_24) > 5)
         {
           p->unk_24 = 5;
@@ -874,9 +874,9 @@ void SoundTest_StateMain(struct Entity *arg0)
         }
       }
     }
-      if (((struct Input *) (&gInput))->unk_0C & 0x40)
+      if (gInput.unk_0C & 0x40)
     {
-      M2C_FIELD(p, s32 *, 0x24)--;
+      (*((s32 *) (&p->unk_24)))--;
       if (((s32) p->unk_24) < 0)
       {
         p->unk_24 = 0;
@@ -888,7 +888,7 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0A & 10)
+      if (gInput.unk_0A & 10)
       {
         p->unk_20 = 0;
         p->unk_24 = 0;
@@ -899,22 +899,22 @@ void SoundTest_StateMain(struct Entity *arg0)
       break;
 
     case 2:
-      if (((struct Input *) (&gInput))->unk_0A & 1)
+      if (gInput.unk_0A & 1)
     {
-      q->unk_14 = M2C_FIELD(p, s32 *, 0x24);
+      q->unk_14 = p->unk_24;
       m4aSongNumStart(0x79);
       switch ((s16) q->unk_14)
       {
         case 0:
-          M2C_FIELD(p, s32 *, 0x2C) &= ~0x800;
+          *((s32 *) (&p->unk_2C)) &= ~0x800;
           break;
 
         case 1:
-          M2C_FIELD(p, s32 *, 0x2C) |= 0x800;
+          *((s32 *) (&p->unk_2C)) |= 0x800;
           break;
 
         case 2:
-          M2C_FIELD(p, s32 *, 0x2C) |= 0x800;
+          *((s32 *) (&p->unk_2C)) |= 0x800;
           break;
 
       }
@@ -922,9 +922,9 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0C & 0x40)
+      if (gInput.unk_0C & 0x40)
       {
-        M2C_FIELD(p, s32 *, 0x24)--;
+        (*((s32 *) (&p->unk_24)))--;
         if (((s32) p->unk_24) < 0)
         {
           p->unk_24 = 0;
@@ -936,9 +936,9 @@ void SoundTest_StateMain(struct Entity *arg0)
       }
       else
       {
-        if (((struct Input *) (&gInput))->unk_0C & 0x80)
+        if (gInput.unk_0C & 0x80)
         {
-          M2C_FIELD(p, s32 *, 0x24)++;
+          (*((s32 *) (&p->unk_24)))++;
           if (((s32) p->unk_24) > 2)
           {
             p->unk_24 = 2;
@@ -950,7 +950,7 @@ void SoundTest_StateMain(struct Entity *arg0)
         }
         else
         {
-          if (((struct Input *) (&gInput))->unk_0A & 2)
+          if (gInput.unk_0A & 2)
           {
             p->unk_20 = 1;
             p->unk_24 = 0;
@@ -967,7 +967,7 @@ void SoundTest_StateMain(struct Entity *arg0)
       break;
 
     case 4:
-      if (((struct Input *) (&gInput))->unk_0A & 1)
+      if (gInput.unk_0A & 1)
     {
       switch ((s32) p->unk_24)
       {
@@ -993,7 +993,7 @@ void SoundTest_StateMain(struct Entity *arg0)
     }
     else
     {
-      if (((struct Input *) (&gInput))->unk_0C & 0x40)
+      if (gInput.unk_0C & 0x40)
       {
         if (p->unk_24 != 0)
         {
@@ -1003,7 +1003,7 @@ void SoundTest_StateMain(struct Entity *arg0)
       }
       else
       {
-        if (((struct Input *) (&gInput))->unk_0C & 0x80)
+        if (gInput.unk_0C & 0x80)
         {
           if (p->unk_24 != 1)
           {
@@ -1013,7 +1013,7 @@ void SoundTest_StateMain(struct Entity *arg0)
         }
         else
         {
-          if (((struct Input *) (&gInput))->unk_0A & 2)
+          if (gInput.unk_0A & 2)
           {
             p->unk_20 = 1;
             p->unk_24 = 0;
@@ -1048,7 +1048,7 @@ void SoundTest_StateProgramInit(struct Entity *arg0)
 
   ENTITY_DATA(arg0, SoundTestData)->unk_00 = 0;
   ENTITY_DATA(arg0, SoundTestData)->unk_04 = 0;
-  M2C_FIELD(s, s32 *, 0x28) = 0;
+  *((s32 *) (&s->unk_28)) = 0;
   Tilemap_ClearScreenBlock(26);
   Tilemap_ClearScreenBlock(29);
   Tilemap_ClearScreenBlock(27);
@@ -1066,7 +1066,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
   s32 i;
   s32 n;
   s32 m = 38;
-  if ((*((struct K24_04452C *) ((struct Input *) (&gInput)))).fC & 0x40)
+  if ((*((struct K24_04452C *) &gInput)).fC & 0x40)
   {
     for (i = 0; i < m; i++)
     {
@@ -1088,7 +1088,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
   }
   else
   {
-    if ((*((struct K24_04452C *) ((struct Input *) (&gInput)))).fC & 0x80)
+    if ((*((struct K24_04452C *) &gInput)).fC & 0x80)
     {
       for (i = 0; i < m; i++)
       {
@@ -1110,7 +1110,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
     }
     else
     {
-      if ((*((struct K24_04452C *) ((struct Input *) (&gInput)))).fA & 2)
+      if ((*((struct K24_04452C *) &gInput)).fA & 2)
       {
         ((struct S24_04452C *) p)->f20 = 0;
         ((struct S24_04452C *) p)->f24 = 0;
@@ -1126,7 +1126,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
       }
       else
       {
-        if ((*((struct K24_04452C *) ((struct Input *) (&gInput)))).fA & 0x100)
+        if ((*((struct K24_04452C *) &gInput)).fA & 0x100)
         {
           ((struct S24_04452C *) p)->f20 = 0;
           ((struct S24_04452C *) p)->f24 = 0;
@@ -1156,7 +1156,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
         }
         else
         {
-          if (((struct E24_04452C *) arg0)->f44 < 38 && ((struct E24_04452C *) arg0)->f48 < 38 && (*((struct K24_04452C *) ((struct Input *) (&gInput)))).fA & 1)
+          if (((struct E24_04452C *) arg0)->f44 < 38 && ((struct E24_04452C *) arg0)->f48 < 38 && (*((struct K24_04452C *) &gInput)).fA & 1)
           {
             b[((struct E24_04452C *) arg0)->f48 + 76] = ((struct E24_04452C *) arg0)->f44;
             b[((struct E24_04452C *) arg0)->f44 + 114] = 1;
@@ -1199,7 +1199,7 @@ void SoundTest_StateProgram(struct Entity *arg0)
 
 void SoundTest_StateDestroy(struct Entity *arg0)
 {
-  StatsPool_Free(M2C_FIELD(arg0, s32 *, 0x38));
+  StatsPool_Free(arg0->stats);
   Entity_Clear(arg0);
 }
 
@@ -1209,7 +1209,7 @@ void SoundTest_Update(struct Entity *arg0)
   temp_r1 = arg0->stats;
   if (temp_r1->unk_04 == 1)
   {
-    M2C_FIELD(temp_r1, s32 *, 0) += 1;
+    *((s32 *) (&temp_r1->unk_00)) += 1;
   }
   gSoundTestStates[arg0->state](arg0);
   Random_Next();
@@ -1218,7 +1218,7 @@ void SoundTest_Update(struct Entity *arg0)
 void ScreenTransition_Start(s32 arg0, s32 arg1, s32 arg2)
 {
   struct Entity *temp_r0;
-  if (((s8) ((struct GameState *) (&gGameState))->unk_FB) != 1)
+  if (((s8) gGameState.unk_FB) != 1)
   {
     temp_r0 = Entity_Alloc();
     if (temp_r0 != 0)
@@ -1236,7 +1236,7 @@ void ScreenTransition_Start(s32 arg0, s32 arg1, s32 arg2)
       {
         Sound_FadeOutPlayers(0x800007FFU, arg2);
       }
-      ((struct GameState *) (&gGameState))->unk_FB = 1U;
+      gGameState.unk_FB = 1U;
       temp_r0->flags |= 0x100000;
     }
   }
@@ -1297,12 +1297,12 @@ void ScreenTransition_StateChangeMode(struct Entity *arg0)
       break;
 
     case 1:
-      M2C_FIELD((struct GameState *) gGameState_0449E0, u8 *, 0)++;
+      ((struct GameState *) gGameState_0449E0)->unk_00++;
       ((struct GameState *) gGameState_0449E0)->unk_01 = 0;
       break;
 
     case 2:
-      M2C_FIELD((struct GameState *) gGameState_0449E0, u8 *, 1)++;
+      ((struct GameState *) gGameState_0449E0)->unk_01++;
       break;
 
     case 3:
@@ -1318,7 +1318,7 @@ void ScreenTransition_StateChangeMode(struct Entity *arg0)
       break;
 
     case 6:
-      ((struct GameState *) gGameState_0449E0)->unk_00 = M2C_FIELD((struct GameState *) gGameState_0449E0, u8 *, 0xD6);
+      ((struct GameState *) gGameState_0449E0)->unk_00 = ((struct GameState *) gGameState_0449E0)->unk_D6;
       ((struct GameState *) gGameState_0449E0)->unk_01 = 0;
       break;
 
@@ -1335,7 +1335,7 @@ void ScreenTransition_Update(struct Entity *arg0)
 void Logo_LoadGraphics(void)
 {
   struct LogoWork *temp_r0;
-  ((struct GameState *) (&gGameState))->unk_121 = 1;
+  gGameState.unk_121 = 1;
   temp_r0 = GameplayPack_GetFile(0x18);
   BytePair_Decompress(((void *(*)(void *, s32)) TpArchive_GetFile)(temp_r0, 0x1F), (s32) gDecompressionBuffer);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(gDecompressionBuffer, 0xE, 0, 1);
@@ -1406,13 +1406,13 @@ void Logo_StateFadeIn(struct Entity *arg0)
     ENTITY_DATA(arg0, Vec2)->y = 120;
     if (++arg0->state > 5)
     {
-      if (((struct Input *) (&gInput))->unk_08 & ~0x300 && ((struct Input *) (&gInput))->unk_08 & 0x200)
+      if (gInput.unk_08 & ~0x300 && gInput.unk_08 & 0x200)
       {
         Character_PlayVoice(1, 17);
       }
       else
       {
-        if (((struct Input *) (&gInput))->unk_08 & ~0x300 && ((struct Input *) (&gInput))->unk_08 & 0x100)
+        if (gInput.unk_08 & ~0x300 && gInput.unk_08 & 0x100)
         {
           Character_PlayVoice(2, 17);
         }
@@ -1488,7 +1488,7 @@ void Logo_StateGoToTitle(void)
 
 void Logo_Update(struct Entity *arg0)
 {
-  if (M2C_FIELD((struct Input *) (&gInput), u16 *, 0xA) & 3)
+  if (gInput.unk_0A & 3)
   {
     if (arg0->state <= 5U)
     {

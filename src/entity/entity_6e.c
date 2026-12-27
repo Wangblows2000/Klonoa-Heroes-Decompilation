@@ -18,8 +18,8 @@ void Entity6E_DrawFloor(void)
   u8 *tb = gFloorGridFlags;
   u8 *g;
   p = Archive_GetFile(gMenuPack, 0);
-  sx = (*((Sc_00A344 *) ((struct Input *) (&gInput)))).x >> 5;
-  y = (*((Sc_00A344 *) ((struct Input *) (&gInput)))).y >> 5;
+  sx = (*((Sc_00A344 *) &gInput)).x >> 5;
+  y = (*((Sc_00A344 *) &gInput)).y >> 5;
   g = gSharedWork;
   off = (((s32 *) g)[1] >> 1) * 8;
   for (i = 0; i < 6; i++, y++)
@@ -46,8 +46,8 @@ void Entity6E_DrawFloor(void)
   }
 
   VramQueue_AddVram(g + 0x208, 0x600, 0xF800);
-  IoRegs_Set(0x4000018, (*((Sc_00A344 *) ((struct Input *) (&gInput)))).x & 31);
-  IoRegs_Set(0x400001A, (*((Sc_00A344 *) ((struct Input *) (&gInput)))).y & 31);
+  IoRegs_Set(0x4000018, (*((Sc_00A344 *) &gInput)).x & 31);
+  IoRegs_Set(0x400001A, (*((Sc_00A344 *) &gInput)).y & 31);
 }
 
 struct Entity *Entity6E_Spawn(struct Entity *self)
@@ -62,9 +62,9 @@ struct Entity *Entity6E_Spawn(struct Entity *self)
     e->active = 3;
     e->type = 110;
     e->callback = Entity6E_DrawFloor;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
+    e->flags |= 0x100000;
+    e->flags |= 0x20000;
+    e->flags |= 0x80000000;
     ENTITY_DATA(e, Entity6EData)->unk_00 = 1;
     ENTITY_DATA(e, Entity6EData)->unk_04 = self;
     ENTITY_DATA(e, Entity6EData)->unk_08 = z;

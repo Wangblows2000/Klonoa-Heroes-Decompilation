@@ -4,7 +4,7 @@ void Entity59_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   Entity_SetKnockback(arg1, arg2, 3, 1);
   arg1->stats->unk_00 = 1;
-  M2C_FIELD(arg1->stats, s16 *, 0x2C) = 0;
+  *((s16 *) (&arg1->stats->unk_2C)) = 0;
 }
 
 struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32 arg2, s32 arg3)
@@ -27,7 +27,7 @@ struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32
   }
   p->callback = Entity_DrawSprite2;
   p->onHit = Entity59_OnHit;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, t[arg2]);
+  Sprite_SetAnim(p->sprite, 0, t[arg2]);
   p->flags |= 0x100000;
   p->flags |= 0x20000;
   p->flags |= 0x80000000;
@@ -68,7 +68,7 @@ struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32
   ENTITY_DATA(p, Entity59Data)->unk_00 = self;
   ENTITY_DATA(p, Entity59Data)->unk_04 = arg1;
   p->stats->unk_00 = 1;
-  M2C_FIELD(p->stats, s16 *, 0x2C) = 0;
+  *((s16 *) (&p->stats->unk_2C)) = 0;
   if (arg2 != 0)
   {
     Entity59_SpawnChain(self, p, arg2 - 1, arg3);
@@ -83,7 +83,7 @@ struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32
 void Entity59_Update(struct Entity *self)
 {
   struct Vec3 v;
-  s32 d[3];
+  struct Vec3 d;
   s32 tmp;
   s32 k;
   struct Entity *a = ENTITY_DATA(self, Entity59Data)->unk_00;
@@ -109,12 +109,12 @@ void Entity59_Update(struct Entity *self)
   v.z = self->velZ + self->accelZ;
   self->posX += (b->posX - self->posX) / 32 + v.x;
   self->posZ += (b->posZ - self->posZ) / 32 + v.z;
-  M2C_FIELD((struct Entity *) d, s32 *, 0) = b->posX - self->posX;
-  ((struct Entity *) d)->posY = b->posZ - self->posZ;
-  if (VecXZ_ClampLength(d, 0x1000) > 0x1000)
+  d.x = b->posX - self->posX;
+  ((struct Entity *) &d)->posY = b->posZ - self->posZ;
+  if (VecXZ_ClampLength(&d, 0x1000) > 0x1000)
   {
-    self->posX = b->posX - M2C_FIELD((struct Entity *) d, s32 *, 0);
-    self->posZ = b->posZ - ((struct Entity *) d)->posY;
+    self->posX = b->posX - d.x;
+    self->posZ = b->posZ - ((struct Entity *) &d)->posY;
   }
   VecXZ_ClampAndDecelerate(&self->accelX, 0x800, 0x20);
   k = 0;

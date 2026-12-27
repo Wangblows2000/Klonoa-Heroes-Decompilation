@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity6D_Spawn(struct Vec3 *arg0, struct Entity *arg1, s32 arg2)
+struct Entity *Entity6D_Spawn(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2)
 {
   struct Entity *p = Entity_CreateEnemy(0x6D, 0);
   if (p == 0)
@@ -8,16 +8,16 @@ struct Entity *Entity6D_Spawn(struct Vec3 *arg0, struct Entity *arg1, s32 arg2)
     return 0;
   }
   p->callback = Entity_DrawSprite2;
-  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 0x6D);
+  Sprite_InitEnemy(p->sprite, 0x6D);
   Sprite_ClearShadow(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+  Sprite_SetAnim(p->sprite, p->direction, 0);
   Entity_SetHitboxSize(p, 0x10, 0x20);
   p->posX = arg0->x;
   p->posY = arg0->y + 0x1000;
   p->posZ = arg0->z;
-  p->velX = M2C_FIELD(arg1, s32 *, 0);
+  p->velX = arg1->x;
   p->velY = 0xA000;
-  p->velZ = arg1->posY;
+  p->velZ = arg1->z;
   ENTITY_DATA(p, Vec2)->x = arg2;
   ENTITY_DATA(p, Vec2)->y = 0;
   p->flags |= 0x100000;
@@ -61,7 +61,7 @@ void Entity6D_State2(struct Entity *self)
 
 void Entity6D_State3(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 temp_r0;
   struct Entity *temp_r0_2;
   temp_r0 = self->posY + 0xFFFFE000;
@@ -69,10 +69,10 @@ void Entity6D_State3(struct Entity *self)
   if (temp_r0 <= 0x20)
   {
     self->posY = 0;
-    temp_r0_2 = Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    temp_r0_2 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
     if (temp_r0_2 != 0)
     {
-      Player_RequestKnockback(temp_r0_2, Vec3_GetDirection8(&self->posX, &temp_r0_2->posX, sp0), 2, 1);
+      Player_RequestKnockback(temp_r0_2, Vec3_GetDirection8(&self->posX, &temp_r0_2->posX, &sp0), 2, 1);
     }
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
     m4aSongNumStart(0xF0);

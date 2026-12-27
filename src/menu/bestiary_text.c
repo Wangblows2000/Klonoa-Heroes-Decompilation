@@ -25,10 +25,10 @@ void KillCount_Increment(u32 arg0)
   {
     return;
   }
-  if (((u8 *) ((struct MapFlags *) (&gGlobalVars))) && ((u8 *) ((struct MapFlags *) (&gGlobalVars))) && ((u8 *) ((struct MapFlags *) (&gGlobalVars))))
+  if (((u8 *) ((struct MapFlags *) &gGlobalVars)) && ((u8 *) ((struct MapFlags *) &gGlobalVars)) && ((u8 *) ((struct MapFlags *) &gGlobalVars)))
   {
   }
-  temp_r4 = v0 * 2 + ((u8 *) ((struct MapFlags *) (&gGlobalVars)));
+  temp_r4 = v0 * 2 + ((u8 *) ((struct MapFlags *) &gGlobalVars));
   temp_r5 = M2C_FIELD(temp_r4, s16 *, 0);
   if (((s32) M2C_FIELD(temp_r4, s16 *, 0)) <= 0x270E)
   {
@@ -40,7 +40,7 @@ void KillCount_Increment(u32 arg0)
   }
   if (temp_r5 == 0)
   {
-    temp_r2_2 = v0 * 2 + ((u8 *) ((struct MapFlags *) (&gGlobalVars)));
+    temp_r2_2 = v0 * 2 + ((u8 *) ((struct MapFlags *) &gGlobalVars));
     M2C_FIELD(temp_r2_2, s16 *, 0) |= -0x8000;
   }
 }
@@ -119,7 +119,7 @@ s32 KillCount_TakeNewFlags(void)
   s32 r = 0;
   s32 i;
   struct MapFlags *t;
-  for (i = 0, t = (u8 *) ((struct MapFlags *) (&gGlobalVars)); i < 0xAA; i++)
+  for (i = 0, t = (u8 *) ((struct MapFlags *) &gGlobalVars); i < 0xAA; i++)
   {
     if (i == 0x8D)
     {
@@ -459,7 +459,7 @@ void Text_FormatNumber(s32 arg0, s32 arg1, struct LogoWork *arg2)
   {
     for (i = 0; i < arg1 - 1; i++)
     {
-      ((u16 *) arg2)[i] = M2C_FIELD(t, u16 *, 0x14);
+      ((u16 *) arg2)[i] = *((u16 *) (&t->unk_14));
     }
 
     ((u16 *) arg2)[i] = t->unk_00;
@@ -476,7 +476,7 @@ void Text_FormatNumber(s32 arg0, s32 arg1, struct LogoWork *arg2)
     }
     else
     {
-      ((u16 *) arg2)[i] = M2C_FIELD(t, u16 *, 0x14);
+      ((u16 *) arg2)[i] = *((u16 *) (&t->unk_14));
     }
     i++;
     j = i;
@@ -494,7 +494,7 @@ u16 Text_GetSymbol0(void)
 
 u16 Text_GetSymbol10(void)
 {
-  return M2C_FIELD(Archive_GetFile(gMenuPack, 5), u16 *, 0x14);
+  return *((u16 *) (&Archive_GetFile(gMenuPack, 5)->unk_14));
 }
 
 u16 Text_GetSymbol13(void)
@@ -504,7 +504,7 @@ u16 Text_GetSymbol13(void)
 
 u16 Text_GetSymbol14(void)
 {
-  return M2C_FIELD(Archive_GetFile(gMenuPack, 5), u16 *, 0x1C);
+  return *((u16 *) (&Archive_GetFile(gMenuPack, 5)->unk_1C));
 }
 
 u16 Text_GetSymbol15(void)
@@ -514,7 +514,7 @@ u16 Text_GetSymbol15(void)
 
 u16 Text_GetSymbol16(void)
 {
-  return M2C_FIELD(Archive_GetFile(gMenuPack, 5), u16 *, 0x20);
+  return *((u16 *) (&Archive_GetFile(gMenuPack, 5)->unk_20));
 }
 
 u16 Text_GetSymbol17(void)
@@ -903,7 +903,7 @@ void Bestiary_LoadPagePicture(struct BestiaryWork *arg0, s32 arg1, s32 arg2)
   u8 *p;
   memcpy(&t, gBestiaryPicturePositions, 12);
   n = arg1 * 6 + arg2;
-  v = M2C_FIELD(Archive_GetFile(Archive_GetFile(arg0->unk_64, n), 0), s32 *, 0);
+  v = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->unk_64, n), 0)->unk_00));
   if (n < arg0->unk_0E)
   {
     if (KillCount_Get(v) != 0)
@@ -1226,8 +1226,8 @@ void Bestiary_LoadEntry(struct BestiaryWork *p, s32 arg1, s32 arg2)
   struct LogoWork *str;
   struct LogoWork *kind;
   s16 *cur;
-  id = M2C_FIELD(Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 0), s32 *, 0);
-  cost = M2C_FIELD(Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 1), s32 *, 0);
+  id = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 0)->unk_00));
+  cost = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 1)->unk_00));
   str = Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 2);
   kind = Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 4);
   if (arg2 == 0)

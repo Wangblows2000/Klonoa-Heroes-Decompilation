@@ -44,57 +44,57 @@ void Hud_Init(void)
   s32 t;
   p = GameplayPack_GetFile(16);
   Ct_DrawMapToScreenblock(p, 0x40, 0xF, 7, 0x16, 0);
-  p = ((s32 (*)(s32)) Hud_LoadFrame)((s8) ((struct GameState *) (&gGameState))->unk_105);
+  p = ((s32 (*)(s32)) Hud_LoadFrame)((s8) gGameState.unk_105);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, 12, 0, 1);
-  t = ((s32 (*)(s32 a)) Inventory_GetItemCount)(((struct GameState *) (&gGameState))->unk_16A);
+  t = ((s32 (*)(s32 a)) Inventory_GetItemCount)(gGameState.unk_16A);
   if (t == 0)
   {
-    ((struct GameState *) (&gGameState))->unk_16A = t;
+    gGameState.unk_16A = t;
     ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, 0, 9);
   }
   else
   {
-    ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, ((struct GameState *) (&gGameState))->unk_16A, 9);
+    ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, gGameState.unk_16A, 9);
   }
 }
 
 void Game_GotoStageMode(void)
 {
   Inventory_DiscardNewItems();
-  ((struct GameState *) (&gGameState))->unk_00 = 5;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 5;
+  gGameState.unk_01 = 0;
   Sound_StopPlayers(0x2A4);
 }
 
 void GameModeStageIntro_Main(void)
 {
   struct LogoWork *r;
-  ((struct GameState *) (&gGameState))->unk_107 = 0;
-  if (((s8) ((struct GameState *) (&gGameState))->unk_D2) != 1)
+  gGameState.unk_107 = 0;
+  if (((s8) gGameState.unk_D2) != 1)
   {
-    ((struct GameState *) (&gGameState))->unk_00++;
-    ((struct GameState *) (&gGameState))->unk_01 = 0;
+    gGameState.unk_00++;
+    gGameState.unk_01 = 0;
     return;
   }
   else
   {
-    if (CutsceneFlags_CheckSeen(M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD0), M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD1), 0) > 0)
+    if (CutsceneFlags_CheckSeen((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, 0) > 0)
     {
-      ((struct GameState *) (&gGameState))->unk_00++;
-      ((struct GameState *) (&gGameState))->unk_01 = 0;
+      gGameState.unk_00++;
+      gGameState.unk_01 = 0;
     }
     else
     {
-      r = StoryScript_Get(M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD0), M2C_FIELD((struct GameState *) (&gGameState), s8 *, 0xD1), 0);
+      r = StoryScript_Get((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, 0);
       if (r == 0)
       {
-        ((struct GameState *) (&gGameState))->unk_00++;
-        ((struct GameState *) (&gGameState))->unk_01 = r;
+        gGameState.unk_00++;
+        gGameState.unk_01 = r;
       }
       else
       {
-        Game_StartCutscene(10, 0, ((struct GameState *) (&gGameState))->unk_00 + 1);
-        ((struct GameState *) (&gGameState))->unk_107 = 1;
+        Game_StartCutscene(10, 0, gGameState.unk_00 + 1);
+        gGameState.unk_107 = 1;
       }
     }
   }
@@ -102,39 +102,39 @@ void GameModeStageIntro_Main(void)
 
 void GameModeStageSetup_Main(void)
 {
-  ((struct GameState *) (&gGameState))->unk_108 = 0;
-  ((struct GameState *) (&gGameState))->unk_122 = 0;
+  gGameState.unk_108 = 0;
+  gGameState.unk_122 = 0;
   Video_ClearVramAndPalette();
   sub_0804E9FC();
-  ((struct GameState *) (&gGameState))->unk_158 = Party_GetActiveMember();
-  if (((s8) ((struct GameState *) (&gGameState))->unk_D2) == 1)
+  gGameState.unk_158 = Party_GetActiveMember();
+  if (((s8) gGameState.unk_D2) == 1)
   {
-    ((struct GameState *) (&gGameState))->unk_120 = 0;
+    gGameState.unk_120 = 0;
   }
   else
   {
-    ((struct GameState *) (&gGameState))->unk_120 = 1;
+    gGameState.unk_120 = 1;
   }
   if (Progress_Get() == 0x01010000)
   {
-    ((struct GameState *) (&gGameState))->unk_00 = 5U;
-    ((struct GameState *) (&gGameState))->unk_01 = 0;
-    ((struct GameState *) (&gGameState))->unk_158 = 0;
+    gGameState.unk_00 = 5U;
+    gGameState.unk_01 = 0;
+    gGameState.unk_158 = 0;
     Party_SetActiveMember(0);
   }
   else
   {
-    ((struct GameState *) (&gGameState))->unk_00 = ((u8) ((struct GameState *) (&gGameState))->unk_00) + 1;
-    ((struct GameState *) (&gGameState))->unk_01 = 0;
-    ((struct GameState *) (&gGameState))->unk_03 = 1;
+    gGameState.unk_00 = ((u8) gGameState.unk_00) + 1;
+    gGameState.unk_01 = 0;
+    gGameState.unk_03 = 1;
   }
-  ((struct GameState *) (&gGameState))->unk_11F = 1;
-  Party_SetupForStage((s8) ((struct GameState *) (&gGameState))->unk_D0, (s8) ((struct GameState *) (&gGameState))->unk_D1);
+  gGameState.unk_11F = 1;
+  Party_SetupForStage((s8) gGameState.unk_D0, (s8) gGameState.unk_D1);
 }
 
 void Stage_SelectTitleForMap(void)
 {
-  switch (((struct GameState *) (&gGameState))->unk_D0 << 16 | ((struct GameState *) (&gGameState))->unk_D1 << 8 | ((struct GameState *) (&gGameState))->unk_D2)
+  switch (gGameState.unk_D0 << 16 | gGameState.unk_D1 << 8 | gGameState.unk_D2)
   {
     case 0x30507:
 
@@ -171,19 +171,19 @@ void Stage_SelectTitleForMap(void)
     case 0xA0601:
 
     case 0xA0701:
-      ((struct GameState *) (&gGameState))->unk_11F = 2;
+      gGameState.unk_11F = 2;
       break;
 
     case 0x80102:
 
     case 0xA0802:
-      ((struct GameState *) (&gGameState))->unk_11F = 3;
+      gGameState.unk_11F = 3;
       break;
 
     case 0x80103:
 
     case 0xA0803:
-      ((struct GameState *) (&gGameState))->unk_11F = 4;
+      gGameState.unk_11F = 4;
       break;
 
   }
@@ -195,23 +195,23 @@ void Stage_SelectTitleForMap(void)
 void GameModeStage_Init(void)
 {
   BossKill_ClearPending();
-  ((struct GameState *) (&gGameState))->unk_164 = 0;
-  ((struct GameState *) (&gGameState))->unk_16B = 0;
-  ((struct GameState *) (&gGameState))->unk_168 = 0;
-  ((struct GameState *) (&gGameState))->unk_169 = 0;
+  gGameState.unk_164 = 0;
+  gGameState.unk_16B = 0;
+  gGameState.unk_168 = 0;
+  gGameState.unk_169 = 0;
   Shadow_EnableBlend();
-  ((struct GameState *) (&gGameState))->unk_104 = 0;
-  ((struct GameState *) (&gGameState))->unk_103 = 0;
-  ((struct GameState *) (&gGameState))->unk_106 = 0;
-  ((struct GameState *) (&gGameState))->unk_19C = 0;
-  ((struct GameState *) (&gGameState))->unk_158 = Party_GetActiveMember();
+  gGameState.unk_104 = 0;
+  gGameState.unk_103 = 0;
+  gGameState.unk_106 = 0;
+  gGameState.unk_19C = 0;
+  gGameState.unk_158 = Party_GetActiveMember();
   Game_ResetGraphics();
-  ((struct GameState *) (&gGameState))->unk_F6 = 0x5F60;
-  Camera_InitView((struct GameState *) (&gGameState));
+  gGameState.unk_F6 = 0x5F60;
+  Camera_InitView(&gGameState);
   EnemyPalette_Reset();
-  ((struct GameState *) (&gGameState))->unk_194 = 12;
-  ((struct GameState *) (&gGameState))->unk_195 = 8;
-  Stage_LoadCommonObjGraphics(((struct GameState *) (&gGameState))->unk_CD);
+  gGameState.unk_194 = 12;
+  gGameState.unk_195 = 8;
+  Stage_LoadCommonObjGraphics(gGameState.unk_CD);
   Hud_Init();
   Map_Load();
   PaletteAnim_SpawnForStage();
@@ -228,19 +228,19 @@ void GameModeStage_Init(void)
   IoRegs_Set(0x400004A, 1);
   *((volatile u16 *) 0x4000200) = 0x2003;
   IoRegs_Set(0x4000004, 24);
-  Party_SetActiveMember(((struct GameState *) (&gGameState))->unk_158);
-  ((struct GameState *) (&gGameState))->unk_16C = 0;
-  M2C_FIELD((struct GameState *) (&gGameState), u8 *, 1)++;
+  Party_SetActiveMember(gGameState.unk_158);
+  gGameState.unk_16C = 0;
+  gGameState.unk_01++;
   asm("swi 0x2");
   Camera_CenterOnTarget();
-  Map_UpdateScroll(((u8 *) ((struct GameState *) (&gGameState))) + 12, ((struct Input *) (&gInput))->unk_62, ((struct Input *) (&gInput))->unk_64);
-  if (((struct GameState *) (&gGameState))->unk_108 != 0)
+  Map_UpdateScroll(((u8 *) &gGameState) + 12, gInput.unk_62, gInput.unk_64);
+  if (gGameState.unk_108 != 0)
   {
-    Sound_FadeInPlayers(((struct GameState *) (&gGameState))->unk_108, 3);
+    Sound_FadeInPlayers(gGameState.unk_108, 3);
   }
   DelayedVoice_Spawn();
   asm("swi 0x2");
-  IoRegs_Set(0x4000000, ((struct GameState *) (&gGameState))->unk_F6);
+  IoRegs_Set(0x4000000, gGameState.unk_F6);
   Stage_SelectTitleForMap();
   Sound_PlayStageBgm();
   PauseMenu_Create();
@@ -248,9 +248,9 @@ void GameModeStage_Init(void)
 
 void Stage_CheckMapChangeRequest(void)
 {
-  if (((struct GameState *) (&gGameState))->unk_D4 == 1)
+  if (gGameState.unk_D4 == 1)
   {
-    ((struct GameState *) (&gGameState))->unk_D4 = 0U;
+    gGameState.unk_D4 = 0U;
     ScreenTransition_Spawn(0);
   }
 }
@@ -260,34 +260,34 @@ typedef struct { u8 p[8]; volatile u16 cur, new, rep, rel; } KS_050724;
 
 void GameModeStage_Main(void)
 {
-  s32 i = (*((GG_050724 *) ((struct GameState *) (&gGameState)))).a[237];
-  (*((GG_050724 *) ((struct GameState *) (&gGameState)))).k[i].a = (*((KS_050724 *) ((struct Input *) (&gInput)))).cur;
-  (*((GG_050724 *) ((struct GameState *) (&gGameState)))).k[i].b = (*((KS_050724 *) ((struct Input *) (&gInput)))).new;
-  (*((GG_050724 *) ((struct GameState *) (&gGameState)))).k[i].c = (*((KS_050724 *) ((struct Input *) (&gInput)))).rep;
-  (*((GG_050724 *) ((struct GameState *) (&gGameState)))).k[i].d = (*((KS_050724 *) ((struct Input *) (&gInput)))).rel;
-  if ((*((KS_050724 *) ((struct Input *) (&gInput)))).p[1] == 0 && (*((KS_050724 *) ((struct Input *) (&gInput)))).new & 8)
-    (*((KS_050724 *) ((struct Input *) (&gInput)))).p[0] = (*((KS_050724 *) ((struct Input *) (&gInput)))).p[0] + 1 & 1;
+  s32 i = (*((GG_050724 *) &gGameState)).a[237];
+  (*((GG_050724 *) &gGameState)).k[i].a = (*((KS_050724 *) &gInput)).cur;
+  (*((GG_050724 *) &gGameState)).k[i].b = (*((KS_050724 *) &gInput)).new;
+  (*((GG_050724 *) &gGameState)).k[i].c = (*((KS_050724 *) &gInput)).rep;
+  (*((GG_050724 *) &gGameState)).k[i].d = (*((KS_050724 *) &gInput)).rel;
+  if ((*((KS_050724 *) &gInput)).p[1] == 0 && (*((KS_050724 *) &gInput)).new & 8)
+    (*((KS_050724 *) &gInput)).p[0] = (*((KS_050724 *) &gInput)).p[0] + 1 & 1;
   VramQueue_Reset();
   TileQueue_Reset();
-  if ((*((KS_050724 *) ((struct Input *) (&gInput)))).p[0] == 0)
+  if ((*((KS_050724 *) &gInput)).p[0] == 0)
   {
-    M2C_FIELD((struct GameState *) (&gGameState), u8 *, 240) = 0;
-    if (M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0x16B) == 0)
+    gGameState.unk_F0 = 0;
+    if (gGameState.unk_16B == 0)
       Entity_UpdateAll();
     else
       Entity_UpdateFrozen();
     Camera_CenterOnTarget();
-    M2C_FIELD((struct GameState *) (&gGameState), u8 *, 241) = M2C_FIELD((struct GameState *) (&gGameState), u8 *, 240);
-    M2C_FIELD((struct GameState *) (&gGameState), s32 *, 0x16C) += 1;
+    gGameState.unk_F1 = gGameState.unk_F0;
+    gGameState.unk_16C += 1;
   }
   else
     Entity_UpdatePaused();
-  if (M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0x16B) == 0)
+  if (gGameState.unk_16B == 0)
     Entity_DrawAll();
   else
     Entity_DrawFrozen();
   Stage_CheckMapChangeRequest();
-  Map_UpdateScroll(&gMapLayers, M2C_FIELD((struct Input *) (&gInput), s16 *, 98), M2C_FIELD((struct Input *) (&gInput), s16 *, 100));
+  Map_UpdateScroll(&gMapLayers, gInput.unk_62, gInput.unk_64);
   Random_Next();
 }
 
@@ -296,20 +296,20 @@ void GameModeStageOutro_Main(void)
   s32 n;
   struct LogoWork *r;
   s32 v;
-  ((struct GameState *) (&gGameState))->unk_107 = 0;
-  switch (((struct GameState *) (&gGameState))->unk_D5)
+  gGameState.unk_107 = 0;
+  switch (gGameState.unk_D5)
   {
     case 2 ... 6:
-      if (M2C_FIELD((struct GameState *) (&gGameState), u16 *, 0xD2) == 0)
+      if (*((u16 *) (&gGameState.unk_D2)) == 0)
     {
       n = 1;
       Progress_AdvanceStage();
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_D5 == 2)
+      if (gGameState.unk_D5 == 2)
     {
       n = 2;
-      switch ((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC))
+      switch ((s8) ((u8) gGameState.unk_CC))
       {
         case 1:
 
@@ -318,103 +318,103 @@ void GameModeStageOutro_Main(void)
         case 4:
 
         case 6:
-          ((struct GameState *) (&gGameState))->unk_11F = 2;
+          gGameState.unk_11F = 2;
           break;
 
         case 5:
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+          gGameState.unk_11F = 0xFF;
           break;
 
         case 7:
-          if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 1)
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+          if (((s8) ((u8) gGameState.unk_CD)) == 1)
+          gGameState.unk_11F = 0xFF;
         else
-          ((struct GameState *) (&gGameState))->unk_11F = 2;
+          gGameState.unk_11F = 2;
           break;
 
         case 3:
-          if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 5)
-          ((struct GameState *) (&gGameState))->unk_11F = 2;
+          if (((s8) ((u8) gGameState.unk_CD)) == 5)
+          gGameState.unk_11F = 2;
         else
-          if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 4)
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+          if (((s8) ((u8) gGameState.unk_CD)) == 4)
+          gGameState.unk_11F = 0xFF;
         else
-          ((struct GameState *) (&gGameState))->unk_11F = 2;
+          gGameState.unk_11F = 2;
           break;
 
       }
 
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_D5 == 3)
+      if (gGameState.unk_D5 == 3)
     {
       n = 3;
-      v = (s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC);
+      v = (s8) ((u8) gGameState.unk_CC);
       if (v == 5)
-        ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+        gGameState.unk_11F = 0xFF;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 1)
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.unk_CD)) == 1)
+          gGameState.unk_11F = 0xFF;
       }
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_D5 == 4)
+      if (gGameState.unk_D5 == 4)
     {
       n = 4;
-      v = (s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC);
+      v = (s8) ((u8) gGameState.unk_CC);
       if (v == 5)
-        ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+        gGameState.unk_11F = 0xFF;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 1)
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.unk_CD)) == 1)
+          gGameState.unk_11F = 0xFF;
       }
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_D5 == 5)
+      if (gGameState.unk_D5 == 5)
     {
       n = 5;
-      v = (s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC);
+      v = (s8) ((u8) gGameState.unk_CC);
       if (v == 5)
-        ((struct GameState *) (&gGameState))->unk_11F = 2;
+        gGameState.unk_11F = 2;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD)) == 1)
-          ((struct GameState *) (&gGameState))->unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.unk_CD)) == 1)
+          gGameState.unk_11F = 0xFF;
       }
     }
     else
     {
       n = 2;
     }
-      if (CutsceneFlags_CheckSeen((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC), (s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD), n) > 0)
+      if (CutsceneFlags_CheckSeen((s8) ((u8) gGameState.unk_CC), (s8) ((u8) gGameState.unk_CD), n) > 0)
     {
-      M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0)++;
-      ((struct GameState *) (&gGameState))->unk_01 = 0;
+      gGameState.unk_00++;
+      gGameState.unk_01 = 0;
       return;
     }
-      if (((struct GameState *) (&gGameState))->unk_11F == 2)
+      if (gGameState.unk_11F == 2)
       Sound_StopPlayers(0x2A6);
-      r = StoryScript_Get((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC), (s8) ((u8) ((struct GameState *) (&gGameState))->unk_CD), n);
+      r = StoryScript_Get((s8) ((u8) gGameState.unk_CC), (s8) ((u8) gGameState.unk_CD), n);
       if (r == 0)
     {
-      M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0)++;
-      ((struct GameState *) (&gGameState))->unk_01 = 0;
+      gGameState.unk_00++;
+      gGameState.unk_01 = 0;
     }
     else
     {
-      Game_StartCutscene(10, n, ((s8) ((u8) ((struct GameState *) (&gGameState))->unk_00)) + 1);
-      ((struct GameState *) (&gGameState))->unk_107 = 1;
+      Game_StartCutscene(10, n, ((s8) ((u8) gGameState.unk_00)) + 1);
+      gGameState.unk_107 = 1;
     }
       break;
 
     default:
-      M2C_FIELD((struct GameState *) (&gGameState), u8 *, 0)++;
-      ((struct GameState *) (&gGameState))->unk_01 = 0;
+      gGameState.unk_00++;
+      gGameState.unk_01 = 0;
       break;
 
   }
@@ -436,7 +436,7 @@ void GameModeStageExit_Main(void)
     MapFlags_Sync(1);
   ((struct GameState *) gGameState_050A24)->unk_D4 = 0;
   ((struct GameState *) gGameState_050A24)->unk_120 = 1;
-  if (M2C_FIELD((struct GameState *) gGameState_050A24, u16 *, 0xD2) == 0)
+  if (*((u16 *) (&((struct GameState *) gGameState_050A24)->unk_D2)) == 0)
   {
     ((struct GameState *) gGameState_050A24)->unk_D0 = 0;
     ((struct GameState *) gGameState_050A24)->unk_120 = 2;
@@ -459,7 +459,7 @@ void GameModeStageExit_Main(void)
   {
     Progress_TryStart3030000();
     ((struct GameState *) gGameState_050A24)->unk_03 = 1;
-    M2C_FIELD((struct GameState *) gGameState_050A24, u8 *, 0)++;
+    ((struct GameState *) gGameState_050A24)->unk_00++;
     ((struct GameState *) gGameState_050A24)->unk_01 = 0;
   }
 }
@@ -469,7 +469,7 @@ void GameModeStageNext_Init(void)
   struct GameState *g;
   s32 z;
   IoRegs_Set(0x4000000, 0);
-  g = (struct GameState *) (&gGameState);
+  g = &gGameState;
   {
     u8 *q = &g->unk_D4;
     z = 0;
@@ -484,7 +484,7 @@ void GameModeStageNext_Init(void)
   switch (g->unk_D5)
   {
     case 2 ... 6:
-      if (M2C_FIELD(g, u16 *, 0xD2) == 0)
+      if (*((u16 *) (&g->unk_D2)) == 0)
     {
       Party_RestoreAfterStage();
       if (g->unk_CC == 10)
@@ -514,17 +514,17 @@ void GameModeStageNext_Init(void)
 void GameModeStageNext_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  ((struct GameState *) (&gGameState))->unk_00 = 0;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
+  gGameState.unk_00 = 0;
+  gGameState.unk_01 = 0;
 }
 
 void Game_InitMode(void)
 {
-  ((struct GameState *) (&gGameState))->unk_00 = 0x15;
-  ((struct GameState *) (&gGameState))->unk_01 = 0;
-  ((struct GameState *) (&gGameState))->unk_02 = 0;
-  ((struct GameState *) (&gGameState))->unk_D6 = 0;
-  ((struct GameState *) (&gGameState))->unk_121 = 0;
+  gGameState.unk_00 = 0x15;
+  gGameState.unk_01 = 0;
+  gGameState.unk_02 = 0;
+  gGameState.unk_D6 = 0;
+  gGameState.unk_121 = 0;
 }
 
 extern s8 gGameState_050BC0[] __asm__("gGameState");
@@ -535,7 +535,7 @@ void Game_RunMode(void)
   gGameModeFuncs_050BC0[((struct GameState *) gGameState_050BC0)->unk_00][((struct GameState *) gGameState_050BC0)->unk_01]();
 }
 
-s32 Collision_CylinderDistSq(struct Entity *arg0, struct BattleInfo *arg1, struct Entity *arg2, struct BattleInfo *arg3)
+s32 Collision_CylinderDistSq(struct Vec3 *arg0, struct BattleInfo *arg1, struct Vec3 *arg2, struct BattleInfo *arg3)
 {
   s32 temp_r0;
   s32 temp_r1;
@@ -543,12 +543,12 @@ s32 Collision_CylinderDistSq(struct Entity *arg0, struct BattleInfo *arg1, struc
   s32 temp_r2_2;
   s32 temp_r2_3;
   s32 temp_r3;
-  temp_r3 = arg2->posX >> 8;
-  temp_r2_2 = arg0->posX >> 8;
+  temp_r3 = arg2->y >> 8;
+  temp_r2_2 = arg0->y >> 8;
   if (temp_r2_2 + arg1->unk_02 >= temp_r3 && temp_r2_2 <= temp_r3 + arg3->unk_02)
   {
-    temp_r2_3 = (M2C_FIELD(arg2, s32 *, 0) >> 8) - (M2C_FIELD(arg0, s32 *, 0) >> 8);
-    temp_r1 = (arg2->posY >> 8) - (arg0->posY >> 8);
+    temp_r2_3 = (arg2->x >> 8) - (arg0->x >> 8);
+    temp_r1 = (arg2->z >> 8) - (arg0->z >> 8);
     temp_r2 = temp_r2_3 * temp_r2_3 + temp_r1 * temp_r1;
     temp_r0 = arg1->unk_00 + arg3->unk_00;
     if (temp_r2 <= temp_r0 * temp_r0)
@@ -559,7 +559,7 @@ s32 Collision_CylinderDistSq(struct Entity *arg0, struct BattleInfo *arg1, struc
   return 0x01000000;
 }
 
-struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Entity *arg1, struct BattleInfo *arg2, s32 arg3)
+struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Vec3 *arg1, struct BattleInfo *arg2, s32 arg3)
 {
   s32 temp_r0;
   s32 var_r6;
@@ -568,7 +568,7 @@ struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Entit
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r4 = ((struct GameState *) (&gGameState))->unk_130;
+  var_r4 = gGameState.unk_130;
   var_r5 = 0;
   do
   {
@@ -588,7 +588,7 @@ struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Entit
   return var_r7;
 }
 
-struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Entity *arg1, struct BattleInfo *arg2, s32 arg3, s32 arg4)
+struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Vec3 *arg1, struct BattleInfo *arg2, s32 arg3, s32 arg4)
 {
   s32 temp_r0;
   s32 var_r6;
@@ -597,7 +597,7 @@ struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Entity *a
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r4 = ((struct GameState *) (&gGameState))->unk_130;
+  var_r4 = gGameState.unk_130;
   var_r5 = 0;
   do
   {
@@ -628,7 +628,7 @@ struct Entity *Entity_FindNearestByCategory(struct Entity *arg0, s32 arg1)
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r3 = ((struct GameState *) (&gGameState))->unk_130;
+  var_r3 = gGameState.unk_130;
   var_r5 = 0;
   do
   {
@@ -650,17 +650,17 @@ struct Entity *Entity_FindNearestByCategory(struct Entity *arg0, s32 arg1)
   return var_r7;
 }
 
-struct Entity *Collision_NextByCategory(struct Entity *a, struct Entity *b, struct BattleInfo *c, s32 d, s32 *n)
+struct Entity *Collision_NextByCategory(struct Entity *a, struct Vec3 *b, struct BattleInfo *c, s32 d, s32 *n)
 {
   E_050D8C *e;
   u32 i;
   i = *n;
   if (((s32) i) > 71)
     return 0;
-  e = ((E_050D8C *) ((struct GameState *) (&gGameState))->unk_130) + i;
+  e = ((E_050D8C *) gGameState.unk_130) + i;
   for (; i < 72; i++, e++)
   {
-    if (((struct Entity *) e)->active == d && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &M2C_FIELD((struct Entity *) e, s32 *, 0x28)) != 0x1000000)
+    if (((struct Entity *) e)->active == d && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
     {
       *n = i + 1;
       return e;
@@ -670,17 +670,17 @@ struct Entity *Collision_NextByCategory(struct Entity *a, struct Entity *b, stru
   return 0;
 }
 
-struct Entity *Collision_NextByType(struct Entity *a, struct Entity *b, struct BattleInfo *c, s32 d, s32 t, s32 *n)
+struct Entity *Collision_NextByType(struct Entity *a, struct Vec3 *b, struct BattleInfo *c, s32 d, s32 t, s32 *n)
 {
   E_050E04 *e;
   u32 i;
   i = *n;
   if (((s32) i) > 71)
     return 0;
-  e = ((E_050E04 *) ((struct GameState *) (&gGameState))->unk_130) + i;
+  e = ((E_050E04 *) gGameState.unk_130) + i;
   for (; i < 72; i++, e++)
   {
-    if (((struct Entity *) e)->active == d && ((struct Entity *) e)->type == t && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &M2C_FIELD((struct Entity *) e, s32 *, 0x28)) != 0x1000000)
+    if (((struct Entity *) e)->active == d && ((struct Entity *) e)->type == t && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
     {
       *n = i + 1;
       return e;
@@ -928,7 +928,7 @@ s32 TileCollision_Test(u32 a, struct Entity *b, s32 c, s32 d, s32 e)
 extern V3_05113C gDirectionOffsets_05113C[] __asm__("gDirectionOffsets");
 s32 TileCollision_TestWithEffect_05113C(u32 k, s32 b, V3_05113C *c, s32 d, s32 e) __asm__("TileCollision_TestWithEffect");
 
-s32 MapCollision_TestPoint(struct Entity *a, struct Entity *b, u32 c, s32 *o)
+s32 MapCollision_TestPoint(struct Entity *a, struct Vec3 *b, u32 c, s32 *o)
 {
   struct Vec3 v;
   s32 x;
@@ -940,47 +940,47 @@ s32 MapCollision_TestPoint(struct Entity *a, struct Entity *b, u32 c, s32 *o)
   p = ((MS_05113C *) m)->p;
   if (c <= 7)
   {
-    (*((V3_05113C *) (&v))).x = ((V3_05113C *) b)->x + gDirectionOffsets_05113C[c].x >> 8;
-    (*((V3_05113C *) (&v))).y = ((V3_05113C *) b)->y >> 8;
-    (*((V3_05113C *) (&v))).z = ((V3_05113C *) b)->z + gDirectionOffsets_05113C[c].z >> 8;
+    (*((V3_05113C *) &v)).x = ((V3_05113C *) b)->x + gDirectionOffsets_05113C[c].x >> 8;
+    (*((V3_05113C *) &v)).y = ((V3_05113C *) b)->y >> 8;
+    (*((V3_05113C *) &v)).z = ((V3_05113C *) b)->z + gDirectionOffsets_05113C[c].z >> 8;
   }
   else
   {
-    (*((V3_05113C *) (&v))).x = ((V3_05113C *) b)->x >> 8;
-    (*((V3_05113C *) (&v))).y = ((V3_05113C *) b)->y >> 8;
-    (*((V3_05113C *) (&v))).z = ((V3_05113C *) b)->z >> 8;
+    (*((V3_05113C *) &v)).x = ((V3_05113C *) b)->x >> 8;
+    (*((V3_05113C *) &v)).y = ((V3_05113C *) b)->y >> 8;
+    (*((V3_05113C *) &v)).z = ((V3_05113C *) b)->z >> 8;
   }
-  if ((*((V3_05113C *) (&v))).x < 0 || (*((V3_05113C *) (&v))).x >= ((MS_05113C *) m)->w || (*((V3_05113C *) (&v))).z < 0 || (*((V3_05113C *) (&v))).z >= ((MS_05113C *) m)->h)
+  if ((*((V3_05113C *) &v)).x < 0 || (*((V3_05113C *) &v)).x >= ((MS_05113C *) m)->w || (*((V3_05113C *) &v)).z < 0 || (*((V3_05113C *) &v)).z >= ((MS_05113C *) m)->h)
     return 1;
-  x = (*((V3_05113C *) (&v))).x >> 5;
-  z = (*((V3_05113C *) (&v))).z >> 5;
+  x = (*((V3_05113C *) &v)).x >> 5;
+  z = (*((V3_05113C *) &v)).z >> 5;
   *o = p[x + (((MS_05113C *) m)->w >> 5) * z];
   return TileCollision_TestWithEffect(*o, a, &v, x, z);
 }
 
-s32 MapCollision_TestDir(struct Entity *arg0, s32 arg1)
+s32 MapCollision_TestDir(struct Vec3 *arg0, s32 arg1)
 {
   s32 sp0;
   return MapCollision_TestPoint(0, arg0, arg1, &sp0);
 }
 
-s32 MapCollision_TestDirGetTile(struct Entity *arg0, s32 arg1, s32 arg2)
+s32 MapCollision_TestDirGetTile(struct Vec3 *arg0, s32 arg1, s32 arg2)
 {
   return MapCollision_TestPoint(0, arg0, arg1, arg2);
 }
 
-s32 MapCollision_TestEntityGetTile(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3)
+s32 MapCollision_TestEntityGetTile(struct Entity *arg0, struct Vec3 *arg1, s32 arg2, s32 arg3)
 {
   return MapCollision_TestPoint(arg0, arg1, 8U, arg3);
 }
 
-s32 MapCollision_TestEntity(struct Entity *arg0, struct Entity *arg1)
+s32 MapCollision_TestEntity(struct Entity *arg0, struct Vec3 *arg1)
 {
   s32 sp0;
   return MapCollision_TestPoint(arg0, arg1, 8U, &sp0);
 }
 
-s32 MapCollision_TestDirHigh(struct Entity *arg0, s32 arg1)
+s32 MapCollision_TestDirHigh(struct Vec3 *arg0, s32 arg1)
 {
   s32 sp0;
   s32 var_r0;
@@ -996,10 +996,10 @@ extern VV_05125C gDirectionVectors2_05125C[] __asm__("gDirectionVectors2");
 s32 TileCollision_Test_05125C() __asm__("TileCollision_Test");
 s32 Vec3_GetDirection8_05125C() __asm__("Vec3_GetDirection8");
 
-s32 MapCollision_TestMove3Way(struct Entity *a, struct Entity *p, struct Entity *v)
+s32 MapCollision_TestMove3Way(struct Entity *a, struct Vec3 *p, struct Vec3 *v)
 {
-  s32 r = M2C_FIELD(a, s16 *, 40);
-  u8 *map = M2C_FIELD((u8 *) (&gMapLayers), u8 **, 8);
+  s32 r = a->unk_28;
+  u8 *map = gMapLayers.unk_08;
   VV_05125C n;
   struct Vec3 t;
   VV_05125C o;
@@ -1012,28 +1012,28 @@ s32 MapCollision_TestMove3Way(struct Entity *a, struct Entity *p, struct Entity 
   n.x = ((VV_05125C *) p)->x + ((VV_05125C *) v)->x;
   n.y = ((VV_05125C *) p)->y;
   n.z = ((VV_05125C *) p)->z + ((VV_05125C *) v)->z;
-  dir = Vec3_GetDirection8(p, (struct Entity *) (&n), (struct Entity *) (&o));
+  dir = Vec3_GetDirection8(p, &n, &o);
   dir = dir - 1 & 7;
-  (*((VV_05125C *) (&t))).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
-  (*((VV_05125C *) (&t))).y = n.y >> 8;
-  (*((VV_05125C *) (&t))).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
-  x = (*((VV_05125C *) (&t))).x >> 5;
-  y = (*((VV_05125C *) (&t))).z >> 5;
-  f = TileCollision_Test(map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y], a, &t, x, y);
+  (*((VV_05125C *) &t)).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
+  (*((VV_05125C *) &t)).y = n.y >> 8;
+  (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
+  x = (*((VV_05125C *) &t)).x >> 5;
+  y = (*((VV_05125C *) &t)).z >> 5;
+  f = TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
   dir = dir + 1 & 7;
-  (*((VV_05125C *) (&t))).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
-  (*((VV_05125C *) (&t))).y = n.y >> 8;
-  (*((VV_05125C *) (&t))).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
-  x = (*((VV_05125C *) (&t))).x >> 5;
-  y = (*((VV_05125C *) (&t))).z >> 5;
-  f |= TileCollision_Test(map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y], a, &t, x, y);
+  (*((VV_05125C *) &t)).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
+  (*((VV_05125C *) &t)).y = n.y >> 8;
+  (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
+  x = (*((VV_05125C *) &t)).x >> 5;
+  y = (*((VV_05125C *) &t)).z >> 5;
+  f |= TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
   dir = dir + 1 & 7;
-  (*((VV_05125C *) (&t))).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
-  (*((VV_05125C *) (&t))).y = n.y >> 8;
-  (*((VV_05125C *) (&t))).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
-  x = (*((VV_05125C *) (&t))).x >> 5;
-  y = (*((VV_05125C *) (&t))).z >> 5;
-  f |= TileCollision_Test(map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y], a, &t, x, y);
+  (*((VV_05125C *) &t)).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
+  (*((VV_05125C *) &t)).y = n.y >> 8;
+  (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
+  x = (*((VV_05125C *) &t)).x >> 5;
+  y = (*((VV_05125C *) &t)).z >> 5;
+  f |= TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
   return f;
 }
 
@@ -1041,7 +1041,7 @@ extern MS_0513C8 gMapLayers_0513C8 __asm__("gMapLayers");
 extern V3_0513C8 gDirectionVectors2_0513C8[] __asm__("gDirectionVectors2");
 s32 TileCollision_Test_0513C8(u32 k, E_0513C8 *b, V3_0513C8 *c, s32 d, s32 e) __asm__("TileCollision_Test");
 
-s32 MapCollision_TestMove(struct Entity *a, struct Entity *b, struct Entity *c)
+s32 MapCollision_TestMove(struct Entity *a, struct Vec3 *b, struct Vec3 *c)
 {
   V3_0513C8 n;
   struct Vec3 v;
@@ -1053,8 +1053,8 @@ s32 MapCollision_TestMove(struct Entity *a, struct Entity *b, struct Entity *c)
   s32 z;
   s32 k;
   u8 *p;
-  r = M2C_FIELD(a, s16 *, 0x28);
-  p = (*((MS_0513C8 *) (&gMapLayers))).p;
+  r = a->unk_28;
+  p = (*((MS_0513C8 *) &gMapLayers)).p;
   if (!p)
   {
     return 0;
@@ -1064,13 +1064,13 @@ s32 MapCollision_TestMove(struct Entity *a, struct Entity *b, struct Entity *c)
     n.x = ((V3_0513C8 *) b)->x + ((V3_0513C8 *) c)->x;
     n.y = ((V3_0513C8 *) b)->y;
     n.z = ((V3_0513C8 *) b)->z + ((V3_0513C8 *) c)->z;
-    d = Vec3_GetDirection8(b, (struct Entity *) (&n), (struct Entity *) (&o));
-    (*((V3_0513C8 *) (&v))).x = n.x + gDirectionVectors2_0513C8[d].x * r >> 8;
-    (*((V3_0513C8 *) (&v))).y = n.y >> 8;
-    (*((V3_0513C8 *) (&v))).z = n.z + gDirectionVectors2_0513C8[d].z * r >> 8;
-    x = (*((V3_0513C8 *) (&v))).x >> 5;
-    z = (*((V3_0513C8 *) (&v))).z >> 5;
-    k = p[x + ((*((MS_0513C8 *) (&gMapLayers))).w >> 5) * z];
+    d = Vec3_GetDirection8(b, &n, &o);
+    (*((V3_0513C8 *) &v)).x = n.x + gDirectionVectors2_0513C8[d].x * r >> 8;
+    (*((V3_0513C8 *) &v)).y = n.y >> 8;
+    (*((V3_0513C8 *) &v)).z = n.z + gDirectionVectors2_0513C8[d].z * r >> 8;
+    x = (*((V3_0513C8 *) &v)).x >> 5;
+    z = (*((V3_0513C8 *) &v)).z >> 5;
+    k = p[x + ((*((MS_0513C8 *) &gMapLayers)).w >> 5) * z];
     ret = TileCollision_Test(k, a, &v, x, z);
     ((E_0513C8 *) a)->f2E = k;
     return ret;
@@ -1081,10 +1081,10 @@ extern VV_051470 gDirectionVectors2_051470[] __asm__("gDirectionVectors2");
 s32 TileCollision_Test_051470() __asm__("TileCollision_Test");
 s32 Vec3_GetDirection8_051470() __asm__("Vec3_GetDirection8");
 
-s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Entity *p, struct Entity *v, s32 *px, s32 *py, s32 *pd)
+s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *v, s32 *px, s32 *py, s32 *pd)
 {
-  s32 r = M2C_FIELD(a, s16 *, 40);
-  u8 *map = M2C_FIELD((u8 *) (&gMapLayers), u8 **, 8);
+  s32 r = a->unk_28;
+  u8 *map = gMapLayers.unk_08;
   VV_051470 n;
   struct Vec3 t;
   VV_051470 o;
@@ -1097,41 +1097,41 @@ s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Entity *p, struct Enti
   n.x = ((VV_051470 *) p)->x + ((VV_051470 *) v)->x;
   n.y = ((VV_051470 *) p)->y;
   n.z = ((VV_051470 *) p)->z + ((VV_051470 *) v)->z;
-  dir = Vec3_GetDirection8(p, (struct Entity *) (&n), (struct Entity *) (&o));
+  dir = Vec3_GetDirection8(p, &n, &o);
   dir = dir - 1 & 7;
   *pd = dir;
-  (*((VV_051470 *) (&t))).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
-  (*((VV_051470 *) (&t))).y = n.y >> 8;
-  (*((VV_051470 *) (&t))).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
-  x = (*((VV_051470 *) (&t))).x >> 5;
-  y = (*((VV_051470 *) (&t))).z >> 5;
+  (*((VV_051470 *) &t)).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
+  (*((VV_051470 *) &t)).y = n.y >> 8;
+  (*((VV_051470 *) &t)).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
+  x = (*((VV_051470 *) &t)).x >> 5;
+  y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
   if (TileCollision_Test(k, a, &t, x, y) == 1)
     return 1;
   dir = dir + 2 & 7;
   *pd = dir;
-  (*((VV_051470 *) (&t))).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
-  (*((VV_051470 *) (&t))).y = n.y >> 8;
-  (*((VV_051470 *) (&t))).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
-  x = (*((VV_051470 *) (&t))).x >> 5;
-  y = (*((VV_051470 *) (&t))).z >> 5;
+  (*((VV_051470 *) &t)).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
+  (*((VV_051470 *) &t)).y = n.y >> 8;
+  (*((VV_051470 *) &t)).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
+  x = (*((VV_051470 *) &t)).x >> 5;
+  y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
   if (TileCollision_Test(k, a, &t, x, y) == 1)
     return 1;
   dir = dir - 1 & 7;
   *pd = dir;
-  (*((VV_051470 *) (&t))).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
-  (*((VV_051470 *) (&t))).y = n.y >> 8;
-  (*((VV_051470 *) (&t))).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
-  x = (*((VV_051470 *) (&t))).x >> 5;
-  y = (*((VV_051470 *) (&t))).z >> 5;
+  (*((VV_051470 *) &t)).x = n.x + gDirectionVectors2_051470[dir].x * r >> 8;
+  (*((VV_051470 *) &t)).y = n.y >> 8;
+  (*((VV_051470 *) &t)).z = n.z + gDirectionVectors2_051470[dir].z * r >> 8;
+  x = (*((VV_051470 *) &t)).x >> 5;
+  y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (M2C_FIELD((u8 *) (&gMapLayers), s16 *, 16) >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
   return TileCollision_Test(k, a, &t, x, y);
 }
 
@@ -1165,10 +1165,10 @@ void AgbMain(void)
   Intr_WaitVBlank();
   Game_CheckBootKeyCombo();
   Intr_WaitVBlank();
-  ((struct GameState *) (&gGameState))->unk_F8 = 0;
-  ((struct GameState *) (&gGameState))->unk_110 = 0;
-  f = &((struct GameState *) (&gGameState))->unk_FB;
-  v = &(*((VV_051610 *) (&gUnk_03005FA8)));
+  gGameState.unk_F8 = 0;
+  gGameState.unk_110 = 0;
+  f = &gGameState.unk_FB;
+  v = &(*((VV_051610 *) &gUnk_03005FA8));
   q = &v->c;
   while (1)
   {
@@ -1260,7 +1260,7 @@ void Map_LoadBaseLayer(struct MapLayers *arg0, struct MapInfo *arg1)
 
 void Map_FillCollision(s32 x, s32 y, s32 w, s32 h, s32 v)
 {
-  u8 *p = M2C_FIELD(&gMapLayers, u8 **, 8);
+  u8 *p = gMapLayers.unk_08;
   s16 mw = gMapLayers.unk_10 / 32;
   s16 mh = gMapLayers.unk_12 / 32;
   s32 i;
@@ -1316,23 +1316,23 @@ u8 *Map_LoadLayers(struct MapLayers *b, u8 *h)
       IoRegs_Set(reg, q->unk_2E | 8 | pr << 8);
       gUnk_03003766 |= 0x100 << i;
       pr--;
-      ((struct GameState *) (&gGameState))->unk_11D = 1;
+      gGameState.unk_11D = 1;
     }
   }
 
   if (b->unk_08)
   {
-    ((struct GameState *) (&gGameState))->unk_08 = b->unk_10;
-    ((struct GameState *) (&gGameState))->unk_0A = b->unk_12;
+    gGameState.unk_08 = b->unk_10;
+    gGameState.unk_0A = b->unk_12;
   }
   else
   {
     for (i = 1; i < 4; i++)
     {
-      if (((struct GameState *) (&gGameState))->unk_08 < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10 || ((struct GameState *) (&gGameState))->unk_0A < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12)
+      if (gGameState.unk_08 < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10 || gGameState.unk_0A < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12)
       {
-        ((struct GameState *) (&gGameState))->unk_08 = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10;
-        ((struct GameState *) (&gGameState))->unk_0A = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12;
+        gGameState.unk_08 = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10;
+        gGameState.unk_0A = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12;
       }
     }
 
@@ -1376,42 +1376,42 @@ void BgScroll_GetAutoOffset(u32 d, s32 t, s32 *px, s32 *py)
   {
     case 0:
       *px = 0;
-      *py = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
+      *py = 255 - (gGameState.unk_16C >> k & 255);
       break;
 
     case 1:
-      *px = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
-      *py = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
+      *px = gGameState.unk_16C >> k & 255;
+      *py = 255 - (gGameState.unk_16C >> k & 255);
       break;
 
     case 2:
-      *px = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
+      *px = gGameState.unk_16C >> k & 255;
       *py = 0;
       break;
 
     case 3:
-      *px = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
-      *py = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
+      *px = gGameState.unk_16C >> k & 255;
+      *py = gGameState.unk_16C >> k & 255;
       break;
 
     case 4:
       *px = 0;
-      *py = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
+      *py = gGameState.unk_16C >> k & 255;
       break;
 
     case 5:
-      *px = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
-      *py = ((struct GameState *) (&gGameState))->unk_16C >> k & 255;
+      *px = 255 - (gGameState.unk_16C >> k & 255);
+      *py = gGameState.unk_16C >> k & 255;
       break;
 
     case 6:
-      *px = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
+      *px = 255 - (gGameState.unk_16C >> k & 255);
       *py = 0;
       break;
 
     case 7:
-      *px = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
-      *py = 255 - (((struct GameState *) (&gGameState))->unk_16C >> k & 255);
+      *px = 255 - (gGameState.unk_16C >> k & 255);
+      *py = 255 - (gGameState.unk_16C >> k & 255);
       break;
 
   }
@@ -1492,7 +1492,7 @@ void BgScroll_FixedBlend(struct BgScrollInfo *arg0)
 {
   arg0->unk_20 = 0;
   arg0->unk_22 = 0;
-  IoRegs_Set(0x04000052, (u16) (((s8) ((struct GameState *) (&gGameState))->unk_195) << 8 | ((s8) ((struct GameState *) (&gGameState))->unk_194)));
+  IoRegs_Set(0x04000052, (u16) (((s8) gGameState.unk_195) << 8 | ((s8) gGameState.unk_194)));
   IoRegs_Set(0x04000048, 0x3F00U);
 }
 
@@ -1512,9 +1512,9 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
   unsigned int new_var;
   u32 t;
   s32 mode = arg0->unk_1A;
-  flag = ((struct GameState *) (&gGameState))->unk_189 + 1 & 1;
+  flag = gGameState.unk_189 + 1 & 1;
   buf = gHBlankDmaBuffers + flag * 0x400;
-  ((struct GameState *) (&gGameState))->unk_18A = arg1;
+  gGameState.unk_18A = arg1;
   start = 0;
   end = 160;
   switch (mode)
@@ -1529,7 +1529,7 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
     case 1:
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
       y = arg3 >> 1;
       y &= 0xFF;
       buf[i - start] = x | y << 16;
@@ -1540,8 +1540,8 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
     case 2:
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (arg3 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       buf[i - start] = x | y << 16;
     }
 
@@ -1551,7 +1551,7 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       BgScroll_GetAutoOffset(arg0->unk_18, arg0->unk_17, &px, &py);
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) + px & 0x1FF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) + px & 0x1FF;
       y = (arg3 >> 1) + py & 0xFF;
       x += px;
       y += py;
@@ -1564,8 +1564,8 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       BgScroll_GetAutoOffset(arg0->unk_18, arg0->unk_17, &px, &py);
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (arg3 >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       x += px;
       y += py;
       buf[i - start] = x | y << 16;
@@ -1579,7 +1579,7 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       for (i = start; i < end; i++)
     {
       new_var = arg2;
-      x = (new_var >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      x = (new_var >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
       y = arg3 >> 1;
       y &= 0xFF;
       buf[i - start] = x | y << 16;
@@ -1592,8 +1592,8 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       cy = 96;
       for (i = start; i < end; i++)
     {
-      x = (cx >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (cy >> 1) + (gSineTable[(i + (((struct GameState *) (&gGameState))->unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (cx >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (cy >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       buf[i - start] = x | y << 16;
     }
 
@@ -1689,14 +1689,14 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
   s32 cy;
   u32 i;
   u32 j;
-  ((struct GameState *) (&gGameState_052250))->unk_18C++;
-  cx = M2C_FIELD((struct GameState *) (&gGameState_052250), u16 *, 0xE4);
-  cy = M2C_FIELD((struct GameState *) (&gGameState_052250), u16 *, 0xE6);
+  ((struct GameState *) &gGameState_052250)->unk_18C++;
+  cx = gGameState_052250.fE4;
+  cy = gGameState_052250.fE6;
   x = x;
   y = y;
-  x = x + ((struct GameState *) (&gGameState_052250))->unk_12C;
-  y = y + ((struct GameState *) (&gGameState_052250))->unk_12E;
-  if (((u8) ((struct GameState *) (&gGameState_052250))->unk_11D) == 0)
+  x = x + ((struct GameState *) &gGameState_052250)->unk_12C;
+  y = y + ((struct GameState *) &gGameState_052250)->unk_12E;
+  if (((u8) ((struct GameState *) &gGameState_052250)->unk_11D) == 0)
   {
     return x << 16 | y;
   }
@@ -1770,6 +1770,6 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
     }
   }
 
-  ((struct GameState *) (&gGameState_052250))->unk_11C = 1;
+  ((struct GameState *) &gGameState_052250)->unk_11C = 1;
   return x << 16 | y;
 }

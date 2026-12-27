@@ -1,8 +1,8 @@
 #include "global.h"
 
-struct Entity *Entity56_Spawn(struct Entity *a, struct Entity *b, s32 c)
+struct Entity *Entity56_Spawn(struct Vec3 *a, struct Vec3 *b, s32 c)
 {
-  s32 v[3];
+  struct Vec3 v;
   struct Entity *p;
   if (c == 61)
   {
@@ -17,22 +17,22 @@ struct Entity *Entity56_Spawn(struct Entity *a, struct Entity *b, s32 c)
     return 0;
   }
   p->callback = Entity_DrawSprite2;
-  Sprite_InitEnemy(M2C_FIELD(p, s32 *, 0x34), 86);
+  Sprite_InitEnemy(p->sprite, 86);
   Entity_SetHitboxSize(p, 8, 8);
   Sprite_SetShadow(p->sprite, 1);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 2);
+  Sprite_SetAnim(p->sprite, p->direction, 2);
   p->flags = p->flags & 0xFF7FFFFF | 0x400000;
-  p->posX = M2C_FIELD(a, s32 *, 0);
-  p->posY = a->posX;
-  p->posZ = a->posY;
-  p->velX = M2C_FIELD(b, s32 *, 0);
-  p->velY = b->posX;
-  p->velZ = b->posY;
-  p->accelX = M2C_FIELD(a, s32 *, 0);
-  p->accelY = a->posX;
-  p->accelZ = a->posY;
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = (((struct Entity *) v)->posX = (((struct Entity *) v)->posY = 0));
-  p->direction = Vec3_GetDirection8(v, &p->velX, v);
+  p->posX = a->x;
+  p->posY = a->y;
+  p->posZ = a->z;
+  p->velX = b->x;
+  p->velY = b->y;
+  p->velZ = b->z;
+  p->accelX = a->x;
+  p->accelY = a->y;
+  p->accelZ = a->z;
+  v.x = (((struct Entity *) &v)->posX = (((struct Entity *) &v)->posY = 0));
+  p->direction = Vec3_GetDirection8(&v, &p->velX, &v);
   M2C_FIELD(p, s32 *, 0x44) = 8;
   if (IsWorld10())
   {

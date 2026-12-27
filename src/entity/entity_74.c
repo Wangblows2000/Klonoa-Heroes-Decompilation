@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity74_Spawn(struct Entity *a, struct Entity *b, s32 c)
+struct Entity *Entity74_Spawn(struct Vec3 *a, struct Entity *b, s32 c)
 {
   struct Entity74Data *q;
   s32 n;
@@ -11,11 +11,11 @@ struct Entity *Entity74_Spawn(struct Entity *a, struct Entity *b, s32 c)
   }
   Entity_SetHitboxSize(p, 16, 16);
   Sprite_SetShadow(p->sprite, 2);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 1);
+  Sprite_SetAnim(p->sprite, p->direction, 1);
   q = ENTITY_DATA(p, Entity74Data);
-  p->posX = M2C_FIELD(a, s32 *, 0);
-  p->posY = a->posX + 0x400;
-  p->posZ = a->posY;
+  p->posX = a->x;
+  p->posY = a->y + 0x400;
+  p->posZ = a->z;
   p->direction = Entity_GetDirection8ToPlayer(p);
   n = Entity_GetAngleToPlayer(p);
   if (c & 1)
@@ -218,7 +218,7 @@ void Entity74_State6(struct Entity *self, struct Entity74Data *data)
     temp_r5->unk_07 = 0;
     PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
   }
-  M2C_FIELD(temp_r5, u8 *, 8) -= 1;
+  *((u8 *) (&temp_r5->unk_08)) -= 1;
   if (((s32) self->stats->unk_00) <= 0)
   {
     if (IsWorld10() == 0)
@@ -234,8 +234,8 @@ void Entity74_State6(struct Entity *self, struct Entity74Data *data)
 
 void Entity74_Update(struct Entity *a)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 d;
   struct Entity *t;
   struct Entity74Data *o;
@@ -257,7 +257,7 @@ void Entity74_Update(struct Entity *a)
           q->unk_0C = t;
           q->unk_02 |= 0x800;
           a->state = 4;
-          Battle_AttackNearest(a, M2C_FIELD(a, s8 *, 0x2D), 1, 0);
+          Battle_AttackNearest(a, a->unk_2D, 1, 0);
           m4aSongNumStart(229);
         }
       }
@@ -270,18 +270,18 @@ void Entity74_Update(struct Entity *a)
   gEntity74StateFuncs[a->state](a, q);
   if (a->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->velX + a->accelX;
-    ((struct Entity *) v)->posX = a->velY + a->accelY;
-    ((struct Entity *) v)->posY = a->velZ + a->accelZ;
-    M2C_FIELD((struct Entity *) w, s32 *, 0) = 0;
-    ((struct Entity *) w)->posX = 0;
-    ((struct Entity *) w)->posY = 0;
-    d = Vec3_GetDirection8(w, v, w);
+    v.x = a->velX + a->accelX;
+    ((struct Entity *) &v)->posX = a->velY + a->accelY;
+    ((struct Entity *) &v)->posY = a->velZ + a->accelZ;
+    w.x = 0;
+    ((struct Entity *) &w)->posX = 0;
+    ((struct Entity *) &w)->posY = 0;
+    d = Vec3_GetDirection8(&w, &v, &w);
     if (MapCollision_TestDir(&a->posX, d) == 0)
     {
-      a->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      a->posY += ((struct Entity *) v)->posX;
-      a->posZ += ((struct Entity *) v)->posY;
+      a->posX += v.x;
+      a->posY += ((struct Entity *) &v)->posX;
+      a->posZ += ((struct Entity *) &v)->posY;
       q->unk_02 &= 0xFFFE;
     }
     else
@@ -295,9 +295,9 @@ void Entity74_Update(struct Entity *a)
     if (!(q->unk_02 & 0x8000))
     {
       struct Stats *s = a->stats;
-      if (M2C_FIELD(s, s16 *, 0x2C))
+      if (*((s16 *) (&s->unk_2C)))
       {
-        M2C_FIELD(s, s16 *, 0x2C)--;
+        (*((s16 *) (&s->unk_2C)))--;
       }
       if (s->unk_00 <= 0)
       {

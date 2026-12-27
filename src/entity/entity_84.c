@@ -14,11 +14,11 @@ struct Entity *Entity84_SpawnCameraFollower(struct Entity *arg0, struct Entity *
     p->flags |= 0x20000;
     p->flags |= 0x80000000;
     ENTITY_DATA(p, Entity84Data)->unk_00 = arg0;
-    ENTITY_DATA(p, Entity84Data)->unk_04 = M2C_FIELD((struct GameState *) (&gGameState), s32 *, 0x198);
+    ENTITY_DATA(p, Entity84Data)->unk_04 = gGameState.unk_198;
     p->posX = arg1->posX;
     p->posY = arg1->posY;
     p->posZ = arg1->posZ;
-    ((struct GameState *) (&gGameState))->unk_198 = p;
+    gGameState.unk_198 = p;
     r = p;
   }
   else
@@ -89,7 +89,7 @@ void Entity84_Update(struct Entity *self)
     }
 
     default:
-      ((struct GameState *) (&gGameState))->unk_198 = q;
+      gGameState.unk_198 = q;
       Entity_Clear(self);
       break;
 

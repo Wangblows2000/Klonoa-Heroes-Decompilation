@@ -48,7 +48,7 @@ struct Entity *Entity0B_SpawnType(struct Entity *self, s32 arg1, s32 arg2)
   }
 
   p->state = 1;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, gEntity0BAnimIds_016CA4[q->unk_0C][0]);
+  Sprite_SetAnim(p->sprite, p->direction, gEntity0BAnimIds_016CA4[q->unk_0C][0]);
   return p;
 }
 

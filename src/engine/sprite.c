@@ -2,17 +2,17 @@
 
 struct LogoWork *GameplayPack_GetFile(s32 arg0)
 {
-  return gGameplayPackPtr + M2C_FIELD((struct LogoWork *) (arg0 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))), s32 *, 0);
+  return gGameplayPackPtr + *((s32 *) (&((struct LogoWork *) (arg0 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))))->unk_00));
 }
 
 struct LogoWork *EnemyAnimPack_GetFile(s32 arg0)
 {
-  return gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg0 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
+  return gEnemyAnimationsPackPtr + *((s32 *) (&((struct LogoWork *) (arg0 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
 }
 
 struct LogoWork *TpArchive_GetFile(struct LogoWork *arg0, s32 arg1)
 {
-  return ((u8 *) arg0) + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (((u8 *) arg0) + ((s32) arg0->unk_08))), s32 *, 0);
+  return ((u8 *) arg0) + *((s32 *) (&((struct LogoWork *) (arg1 * 4 + (((u8 *) arg0) + ((s32) arg0->unk_08))))->unk_00));
 }
 
 void Sprite_InitPool(void)
@@ -49,10 +49,10 @@ struct Sprite *Sprite_Alloc(void)
       t = 0;
       d = 0x40000D4;
       d[0] = &t;
-      d[1] = (u32) ((u8 (*)[28]) (&gSprites))[i];
+      d[1] = (u32) ((u8 (*)[28]) &gSprites)[i];
       d[2] = 0x85000007;
       d[2];
-      return ((u8 (*)[28]) (&gSprites))[i];
+      return ((u8 (*)[28]) &gSprites)[i];
     }
   }
 
@@ -175,12 +175,12 @@ void Sprite_ClearFlag400(u8 *arg0)
 
 void Shadow_EnableBlend(void)
 {
-  ((struct GameState *) (&gGameState))->unk_11E = 1;
+  gGameState.unk_11E = 1;
 }
 
 void Shadow_DisableBlend(void)
 {
-  ((struct GameState *) (&gGameState))->unk_11E = 0;
+  gGameState.unk_11E = 0;
 }
 
 void Sprite_SetOffscreenShadow(struct Sprite *arg0)
@@ -210,7 +210,7 @@ void Sprite_ClearShadow(struct Sprite *arg0)
 
 void Shadow_Draw(s32 x, s32 y, u32 k)
 {
-  if (((u8) ((struct GameState *) (&gGameState))->unk_11E) == 1)
+  if (((u8) gGameState.unk_11E) == 1)
   {
     switch (k)
     {
@@ -287,12 +287,12 @@ void Sprite_UpdateFramePtr(struct Sprite *arg0, s32 arg1)
 {
   struct LogoWork *v0;
   v0 = ((void *) arg0->unk_04) + arg0->unk_04->unk_04;
-  arg0->unk_08 = ((void *) arg0->unk_04) + M2C_FIELD((struct LogoWork *) (arg0->unk_0C * 4 + ((void *) v0)), s32 *, 0);
+  arg0->unk_08 = ((void *) arg0->unk_04) + *((s32 *) (&((struct LogoWork *) (arg0->unk_0C * 4 + ((void *) v0)))->unk_00));
 }
 
 s32 Sprite_IsAnimDone(struct Sprite *arg0)
 {
-  if (0x80 & arg0->unk_14 && arg0->unk_0D == ((s8) M2C_FIELD(arg0->unk_08, u8 *, 2)) - 1)
+  if (0x80 & arg0->unk_14 && arg0->unk_0D == ((s8) (*((u8 *) (&arg0->unk_08->unk_02)))) - 1)
   {
     return 1;
   }
@@ -310,14 +310,14 @@ s32 Sprite_FrameChanged(struct Sprite *arg0)
 
 s32 Sprite_SetAffine(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  *((s16 *) (&gSpriteAffineAttr1)) = arg1 << 9;
+  *((s16 *) &gSpriteAffineAttr1) = arg1 << 9;
   if (arg2)
   {
-    *((s16 *) (&gSpriteAffineAttr0)) = 0x300;
+    *((s16 *) &gSpriteAffineAttr0) = 0x300;
   }
   else
   {
-    *((s16 *) (&gSpriteAffineAttr0)) = 0x100;
+    *((s16 *) &gSpriteAffineAttr0) = 0x100;
   }
 }
 
@@ -334,7 +334,7 @@ void Sprite_LoadPalette(struct Sprite *arg0, s32 arg1)
   struct LogoWork *temp_r2;
   struct LogoWork *temp_r2_2;
   temp_r2 = arg0->unk_08;
-  v0 = M2C_FIELD((struct LogoWork *) (((u8 *) temp_r2) + ((u32) temp_r2->unk_04)), u8 *, 8);
+  v0 = *((u8 *) (&((struct LogoWork *) (((u8 *) temp_r2) + ((u32) temp_r2->unk_04)))->unk_08));
   v2 = v0 >> 4;
   temp_r2_2 = arg0->unk_00;
   v1 = ((s32) temp_r2_2->unk_08) + ((u8 *) temp_r2_2) + (v2 << 5);
@@ -369,7 +369,7 @@ void SpritePart_PaletteFixed(struct Sprite *arg0, struct LogoWork *arg1)
 void SpritePart_PaletteAllocated(struct Sprite *p, struct LogoWork *o)
 {
   s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->unk_17);
-  s32 t = (M2C_FIELD(o, u8 *, 8) >> 4) + p->unk_16;
+  s32 t = (*((u8 *) (&o->unk_08)) >> 4) + p->unk_16;
   s32 i;
   if (p->unk_11 == 0U)
   {
@@ -431,11 +431,11 @@ void SpritePart_PaletteLoad(struct Sprite *arg0, struct LogoWork *arg1)
   }
   if (v == 1)
   {
-    n = (M2C_FIELD(arg1, u8 *, 8) >> 4) + arg0->unk_16 + arg0->unk_17;
+    n = (*((u8 *) (&arg1->unk_08)) >> 4) + arg0->unk_16 + arg0->unk_17;
   }
   else
   {
-    n = M2C_FIELD(arg1, u8 *, 8) >> 4;
+    n = *((u8 *) (&arg1->unk_08)) >> 4;
   }
   p = arg0->unk_00;
   Palette_LoadSlot(v, 1, ((u8 *) p) + ((s32) p->unk_08) + n * 32);
@@ -455,13 +455,13 @@ void SpritePart_ApplyPalette(struct Sprite *arg0, struct LogoWork *arg1)
   {
     t = v;
   }
-  if (M2C_FIELD(arg1, u8 *, 8) & 0x80)
+  if (*((u8 *) (&arg1->unk_08)) & 0x80)
   {
     SpritePart_PaletteLoad(arg0, arg1);
   }
   else
   {
-    gUnk_08251390[M2C_FIELD(arg1, u8 *, 8) & 0xF](arg0, arg1);
+    gUnk_08251390[*((u8 *) (&arg1->unk_08)) & 0xF](arg0, arg1);
     v = t;
   }
 }
@@ -486,10 +486,10 @@ void Sprite_AllocPalettes(struct Sprite *arg0, s32 arg1)
   p = ((u8 *) h) + h->unk_04;
   for (i = 0; i < ((s8) M2C_FIELD(arg0->unk_08, u8 *, 3)); i++, p += 16)
   {
-    if ((M2C_FIELD((struct LogoWork *) p, u8 *, 8) & 15) == 1)
+    if ((*((u8 *) (&((struct LogoWork *) p)->unk_08)) & 15) == 1)
     {
-      s32 k = (M2C_FIELD((struct LogoWork *) p, u8 *, 8) >> 4 & 15) + arg0->unk_16;
-      s32 q = M2C_FIELD(arg0, s32 *, 0);
+      s32 k = (*((u8 *) (&((struct LogoWork *) p)->unk_08)) >> 4 & 15) + arg0->unk_16;
+      s32 q = arg0->unk_00;
       q += (s32) ((struct LogoWork *) q)->unk_08;
       q += k * 32;
       EnemyPalette_Load(arg0->unk_17, q, n);
@@ -516,9 +516,9 @@ void Sprite_AllocPalettesMin(struct Sprite *p, s32 b, u32 c)
   o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
   for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
   {
-    if ((M2C_FIELD((struct LogoWork *) o, u8 *, 8) & 15) == 1)
+    if ((*((u8 *) (&((struct LogoWork *) o)->unk_08)) & 15) == 1)
     {
-      t = (M2C_FIELD((struct LogoWork *) o, u8 *, 8) >> 4 & 15) + p->unk_16;
+      t = (*((u8 *) (&((struct LogoWork *) o)->unk_08)) >> 4 & 15) + p->unk_16;
       q = ((u8 *) p->unk_00) + ((s32) p->unk_00->unk_08);
       q += t * 32;
       s = q;
@@ -562,10 +562,10 @@ void Sprite_ReloadPalettes(struct Sprite *p, s32 b)
 
   for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
   {
-    if ((M2C_FIELD((struct LogoWork *) o, u8 *, 8) & 15) == 1)
+    if ((*((u8 *) (&((struct LogoWork *) o)->unk_08)) & 15) == 1)
     {
       f = 1;
-      t = (M2C_FIELD((struct LogoWork *) o, u8 *, 8) >> 4 & 15) + p->unk_16;
+      t = (*((u8 *) (&((struct LogoWork *) o)->unk_08)) >> 4 & 15) + p->unk_16;
       for (j = 0; j < 8 && gSpritePaletteMap[j] != 0xFF; j++)
       {
         if (gSpritePaletteMap[j] == t)
@@ -626,7 +626,7 @@ void Sprite_InitEnemyAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
   {
     arg0->unk_17 = arg1;
   }
-  arg0->unk_00 = gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_00 = gEnemyAnimationsPackPtr + *((s32 *) (&((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
   arg0->unk_13 = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
   Sprite_AllocPalettes(arg0, arg0->unk_17);
@@ -638,7 +638,7 @@ void Sprite_InitEnemyMinPalettes(struct Sprite *arg0, s32 arg1, s32 arg2)
   {
     arg0->unk_17 = arg1;
   }
-  arg0->unk_00 = gEnemyAnimationsPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_00 = gEnemyAnimationsPackPtr + *((s32 *) (&((struct LogoWork *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
   arg0->unk_13 = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, 0U, 0);
   Sprite_AllocPalettesMin(arg0, arg0->unk_17, arg2);
@@ -651,7 +651,7 @@ void Sprite_InitEnemy(struct Sprite *arg0, s32 arg1)
 
 void Sprite_InitGameplayAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  arg0->unk_00 = gGameplayPackPtr + M2C_FIELD((struct LogoWork *) (arg1 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))), s32 *, 0);
+  arg0->unk_00 = gGameplayPackPtr + *((s32 *) (&((struct LogoWork *) (arg1 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))))->unk_00));
   arg0->unk_13 = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
 }

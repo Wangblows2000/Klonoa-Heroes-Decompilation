@@ -40,12 +40,12 @@ void Entity23_State3(struct Entity *arg0, struct Entity23Data *data)
 {
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), arg0->direction, 2);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 2);
     arg0->state = 4;
     data->unk_06 = ((struct Entity23Stats *) arg0->stats)->unk_00;
-    M2C_FIELD(arg0, u32 *, 0x30) |= 0x100000;
-    M2C_FIELD(arg0, u32 *, 0x30) |= 0x20000;
-    M2C_FIELD(arg0, u32 *, 0x30) |= 0x80000000;
+    arg0->flags |= 0x100000;
+    arg0->flags |= 0x20000;
+    arg0->flags |= 0x80000000;
     data->unk_02 |= 0x80;
   }
 }
@@ -205,7 +205,7 @@ void Entity23_State9(struct Entity *self, struct Entity23Data *data)
 
 void Entity23_State10(struct Entity *self, struct Entity23Data *data)
 {
-  M2C_FIELD(data, u16 *, 0) -= 1;
+  data->unk_00 -= 1;
   if (Entity_FindTargetablePlayerInRadius(self, 0x18))
   {
     self->state = 13;
@@ -263,13 +263,13 @@ void Entity23_State11(struct Entity *self, struct Entity23Data *data)
 void Entity23_State12(struct Entity *self, struct Entity23Data *data)
 {
   u32 temp_r4;
-  M2C_FIELD(data, u16 *, 0) -= 1;
+  data->unk_00 -= 1;
   if (((s16) ((u16) data->unk_00)) == 0x10)
   {
     temp_r4 = self->direction;
     self->direction = Entity_GetDirection8ToPlayer(self);
     Entity_SetAttackRecord(self, 9);
-    Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    Battle_AttackNearest(self, self->unk_2D, 1, 0);
     m4aSongNumStart(0xC1);
     self->direction = temp_r4;
     Entity_ResetAttackRecord(self);
@@ -310,10 +310,10 @@ void Entity23_State14(struct Entity *self, struct Entity23Data *data)
 
 void Entity23_State15(struct Entity *self, struct Entity23Data *data)
 {
-  M2C_FIELD(data, u16 *, 0) -= 1;
+  data->unk_00 -= 1;
   if (((s16) ((u16) data->unk_00)) == 8)
   {
-    if (Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0) != 0 && Entity_GetHomeRange(self) > 8)
+    if (Battle_AttackNearest(self, self->unk_2D, 1, 0) != 0 && Entity_GetHomeRange(self) > 8)
     {
       Entity_SetKnockbackScaled(self, self->direction + 4 & 7, 2, 1);
     }
@@ -329,7 +329,7 @@ void Entity23_State15(struct Entity *self, struct Entity23Data *data)
 void Entity23_State16(struct Entity *self, struct Entity23Data *data)
 {
   u32 temp_r0;
-  temp_r0 = M2C_FIELD(data, u32 *, 8);
+  temp_r0 = data->unk_08;
   if (temp_r0 != 0)
   {
     Sprite_Free(temp_r0);
@@ -341,8 +341,8 @@ void Entity23_State16(struct Entity *self, struct Entity23Data *data)
 
 void Entity23_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   struct Entity *r;
   struct Entity23Stats *t;
@@ -364,18 +364,18 @@ void Entity23_Update(struct Entity *self)
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
-  ((struct Entity *) z)->posX = 0;
-  ((struct Entity *) z)->posY = 0;
-  tmp = Vec3_GetDirection8(z, v, z);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) &v)->posX = self->velY + self->accelY;
+  ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+  z.x = 0;
+  ((struct Entity *) &z)->posX = 0;
+  ((struct Entity *) &z)->posY = 0;
+  tmp = Vec3_GetDirection8(&z, &v, &z);
   if (MapCollision_TestDir(&self->posX, tmp) == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) &v)->posX;
+    self->posZ += ((struct Entity *) &v)->posY;
     q->unk_02 &= 0xFFFE;
   }
   else
@@ -432,7 +432,7 @@ void Entity23_Update(struct Entity *self)
       q->unk_02 |= 0x8000;
       if (q->unk_08 != 0)
       {
-        Sprite_Free(M2C_FIELD(q, u32 *, 8));
+        Sprite_Free(q->unk_08);
         q->unk_08 = 0;
       }
       Entity97_SpawnOrRemove(self);

@@ -6,15 +6,15 @@ void Entity86_DrawGauge(struct Entity *arg0)
   s32 temp_r4;
   struct Stats *temp_r2;
   temp_r2 = arg0->stats;
-  if (M2C_FIELD(temp_r2, s16 *, 0x2C) != 0)
+  if (*((s16 *) (&temp_r2->unk_2C)) != 0)
   {
-    temp_r4 = (arg0->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-    if (temp_r4 > -0x20 && temp_r4 < ((struct GameState *) (&gGameState))->unk_E4 + 0x20)
+    temp_r4 = (arg0->posX >> 8) - gInput.unk_62;
+    if (temp_r4 > -0x20 && temp_r4 < gGameState.unk_E4 + 0x20)
     {
-      temp_r3 = (arg0->posZ >> 8) - (arg0->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
-      if (temp_r3 > -0x20 && temp_r3 < ((struct GameState *) (&gGameState))->unk_E6 + 0x20)
+      temp_r3 = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.unk_64;
+      if (temp_r3 > -0x20 && temp_r3 < gGameState.unk_E6 + 0x20)
       {
-        Sprite_DrawTenStepGauge(temp_r2->unk_00, temp_r2->unk_02, temp_r4, temp_r3 - 0x10, (s8) M2C_FIELD(temp_r2, u8 *, 0x30));
+        Sprite_DrawTenStepGauge(temp_r2->unk_00, temp_r2->unk_02, temp_r4, temp_r3 - 0x10, (s8) (*((u8 *) (&temp_r2->unk_30))));
       }
     }
   }
@@ -180,7 +180,7 @@ void Entity86_State3(struct Entity *e)
     q = (struct ChainLinkInfo *) (&(*((Gu_003904 *) ((struct Entity86Work *) gSharedWork))).l[i]);
     o = ((void *(*)(void *, void *, u8)) ChainLink_Init)(q, o, a);
     if (i != 7)
-      M2C_FIELD(q, E54_003904 **, 0x48) = &((*((Gu_003904 *) ((struct Entity86Work *) gSharedWork))).l + 1)[i];
+      *((struct E54_s003904 **) (&q->unk_04[68])) = &((*((Gu_003904 *) ((struct Entity86Work *) gSharedWork))).l + 1)[i];
   }
 
   ENTITY_DATA(e, Entity86Data)->unk_04 = (s32) (*((Gu_003904 *) ((struct Entity86Work *) gSharedWork))).l;
@@ -301,7 +301,7 @@ struct D3_003BD0 { u8 pad[0x4C]; struct E3_003BD0 arr[8]; };
 
 void Entity86_State9(struct Entity *a)
 {
-  s32 t = ((struct Entity86Data_old *) ENTITY_DATA(a, Entity86Data))->unk_08;
+  s32 t = ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->unk_08;
   s32 i = t / 3;
   if (i < 8)
   {
@@ -317,24 +317,24 @@ void Entity86_State9(struct Entity *a)
     struct Entity86Work *g = (struct Entity86Work *) gSharedWork;
     if (((u8 *) a)[1] == 0x86)
     {
-      M2C_FIELD(g, s32 *, 0x40) = 0;
-      M2C_FIELD(g, s8 *, 7) &= ~4;
+      g->unk_40 = 0;
+      g->unk_07 &= ~4;
     }
     else
     {
-      M2C_FIELD(g, s32 *, 0x44) = 0;
-      M2C_FIELD(g, s8 *, 7) &= ~8;
+      g->unk_44 = 0;
+      g->unk_07 &= ~8;
     }
-    M2C_FIELD(g, u8 *, 5) = 1;
+    g->unk_05 = 1;
     if (IsWorld10() == 0)
     {
       Enemy_DropRewards(a, &a->posX, ((u8 *) a)[1]);
     }
-    StatsPool_Free(((struct Entity_old *) a)->stats);
-    Sprite_Free(((struct Entity_old *) a)->sprite);
+    StatsPool_Free(((struct Entity *) a)->stats);
+    Sprite_Free(((struct Entity *) a)->sprite);
     Entity_Clear(a);
   }
-  ((struct Entity86Data_old *) ENTITY_DATA(a, Entity86Data))->unk_08 += 1;
+  ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->unk_08 += 1;
 }
 
 void Entity86_State10(struct Entity *self)
@@ -369,9 +369,9 @@ struct Entity *Entity86_Spawn(struct Entity *arg0)
   }
   temp_r0->callback = Entity86_DrawGauge;
   temp_r0->onHit = Entity_OnHitNone;
-  Sprite_InitEnemy(M2C_FIELD(temp_r0, s32 *, 0x34), 0x7D);
+  Sprite_InitEnemy(temp_r0->sprite, 0x7D);
   Sprite_ClearShadow(temp_r0->sprite);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   Entity_SetHitboxSize(temp_r0, 8, 8);
   temp_r0->flags |= 0x100;
   ENTITY_DATA(temp_r0, Entity86Data)->unk_00 = arg0;
@@ -415,8 +415,8 @@ extern u8 gSharedWork_003D9C[] __asm__("gSharedWork");
 
 void Entity86_Update(struct Entity *a)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 d;
   struct Entity *t;
   if (!(ENTITY_DATA(a, Entity86Data)->unk_0C & 0x8000) && !(((struct Entity86Work *) gSharedWork)->unk_02 & 0x8000))
@@ -434,18 +434,18 @@ void Entity86_Update(struct Entity *a)
   gEntity86StateFuncs_003D9C[a->state](a);
   if (a->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = a->velX + a->accelX;
-    ((struct Entity *) v)->posX = a->velY + a->accelY;
-    ((struct Entity *) v)->posY = a->velZ + a->accelZ;
-    M2C_FIELD((struct Entity *) w, s32 *, 0) = 0;
-    ((struct Entity *) w)->posX = 0;
-    ((struct Entity *) w)->posY = 0;
-    d = Vec3_GetDirection8(w, v, w);
+    v.x = a->velX + a->accelX;
+    ((struct Entity *) &v)->posX = a->velY + a->accelY;
+    ((struct Entity *) &v)->posY = a->velZ + a->accelZ;
+    w.x = 0;
+    ((struct Entity *) &w)->posX = 0;
+    ((struct Entity *) &w)->posY = 0;
+    d = Vec3_GetDirection8(&w, &v, &w);
     if (MapCollision_TestDir(&a->posX, d) == 0)
     {
-      a->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      a->posY += ((struct Entity *) v)->posX;
-      a->posZ += ((struct Entity *) v)->posY;
+      a->posX += v.x;
+      a->posY += ((struct Entity *) &v)->posX;
+      a->posZ += ((struct Entity *) &v)->posY;
       ENTITY_DATA(a, Entity86Data)->unk_0C &= ~1;
     }
     else
@@ -454,11 +454,11 @@ void Entity86_Update(struct Entity *a)
     if (!(ENTITY_DATA(a, Entity86Data)->unk_0C & 0x8000))
     {
       struct Stats *s = a->stats;
-      if (M2C_FIELD(s, s16 *, 0x2C))
-        M2C_FIELD(s, s16 *, 0x2C)--;
+      if (*((s16 *) (&s->unk_2C)))
+        (*((s16 *) (&s->unk_2C)))--;
       if (s->unk_00 <= 0)
       {
-        M2C_FIELD(s, s16 *, 0x2C) = 0;
+        *((s16 *) (&s->unk_2C)) = 0;
         ENTITY_DATA(a, Entity86Data)->unk_0C |= 0x8000;
         if (((u8) ((struct Entity86Work *) gSharedWork)->unk_07) & 4)
           a->state = 8;

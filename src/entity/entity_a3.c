@@ -47,13 +47,13 @@ void EntityA3_State0(struct Entity *None)
 
 void EntityA3_State1(struct Entity *a, struct EntityA3Data *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (b->unk_02 & 1)
   {
-    Vec3_FromDirection(Direction_FromVelocity(&a->velX), v, 24, 1);
-    M2C_FIELD((struct Entity *) v, s32 *, 0) += a->velX;
-    ((struct Entity *) v)->posY += a->velZ;
-    b->unk_04 = CollisionMap_ReflectAngle(&a->posX, v, b->unk_04);
+    Vec3_FromDirection(Direction_FromVelocity(&a->velX), &v, 24, 1);
+    v.x += a->velX;
+    ((struct Entity *) &v)->posY += a->velZ;
+    b->unk_04 = CollisionMap_ReflectAngle(&a->posX, &v, b->unk_04);
   }
   else
   {
@@ -104,9 +104,9 @@ void EntityA3_State3(struct Entity *self, struct EntityA3Data *data)
 
 void EntityA3_Update(struct Entity *a)
 {
-  s32 v[3];
+  struct Vec3 v;
   struct EntityA3Data *q = ENTITY_DATA(a, EntityA3Data);
-  if (M2C_FIELD(q->unk_08, u16 *, 0) != 0x3903)
+  if (*((u16 *) (&q->unk_08->active)) != 0x3903)
   {
     StatsPool_Free(a->stats);
     Sprite_Free(a->sprite);
@@ -126,8 +126,8 @@ void EntityA3_Update(struct Entity *a)
   {
     if (!(q->unk_02 & 0x200))
     {
-      Vec3_FromDirection(Direction_FromVelocity(&a->velX), v, 24, 1);
-      if (CollisionMap_GetWallTypeAt(a->posX + a->velX + M2C_FIELD((struct Entity *) v, s32 *, 0), a->posZ + a->velZ + ((struct Entity *) v)->posY) == 0)
+      Vec3_FromDirection(Direction_FromVelocity(&a->velX), &v, 24, 1);
+      if (CollisionMap_GetWallTypeAt(a->posX + a->velX + v.x, a->posZ + a->velZ + ((struct Entity *) &v)->posY) == 0)
       {
         a->posX += a->velX;
         a->posZ += a->velZ;

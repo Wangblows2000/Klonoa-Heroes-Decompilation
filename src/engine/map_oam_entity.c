@@ -20,7 +20,7 @@ void Map_FlushScroll(BGS_0523F4 *a)
     return;
   p = 0x4000010;
   q = 0x4000012;
-  if (((struct GameState *) (&gGameState))->unk_11C == 1)
+  if (gGameState.unk_11C == 1)
   {
     for (i = 0; i < 4; i++, a++, p += 4, q += 4)
     {
@@ -39,7 +39,7 @@ void Map_FlushScroll(BGS_0523F4 *a)
       }
     }
 
-    ((struct GameState *) (&gGameState))->unk_11C = 0;
+    gGameState.unk_11C = 0;
   }
 }
 
@@ -48,9 +48,9 @@ struct S_0524AC { u8 a, b, c, d; u8 e[12]; };
 s32 MapPack_GetMapRecord(struct MapFlags *a, u32 b)
 {
   struct MapPackInfo *h = gMapPack;
-  struct MapPackInfo2 *p = ((u8 *) h) + M2C_FIELD(h, s32 *, 8);
+  struct MapPackInfo2 *p = ((u8 *) h) + h->unk_08;
   struct S_0524AC *q;
-  if (b >= M2C_FIELD(h, u32 *, 4))
+  if (b >= h->unk_04)
   {
     return -1;
   }
@@ -93,25 +93,25 @@ s32 MapPack_FindMap(s32 a, s32 b, s32 c, s32 *d)
 void Map_Load(void)
 {
   s32 n = 0;
-  struct MapPackInfo *base = *((u8 **) (&gMapPack));
+  struct MapPackInfo *base = *((u8 **) &gMapPack);
   s32 fl;
   s32 off;
   u8 *p;
   void *r;
   struct MapInfo5 *q;
   volatile u32 *d;
-  off = MapPack_FindMap((s8) ((struct GameState *) (&gGameState))->unk_D0, (s8) ((struct GameState *) (&gGameState))->unk_D1, (s8) ((struct GameState *) (&gGameState))->unk_D2, &fl);
+  off = MapPack_FindMap((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, (s8) gGameState.unk_D2, &fl);
   if (off)
   {
-    if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC)) == 0)
+    if (((s8) ((u8) gGameState.unk_CC)) == 0)
     {
       n = 1;
     }
-    ((struct GameState *) (&gGameState))->unk_CC = ((struct GameState *) (&gGameState))->unk_D0;
-    ((struct GameState *) (&gGameState))->unk_CD = ((struct GameState *) (&gGameState))->unk_D1;
-    ((struct GameState *) (&gGameState))->unk_CE = ((struct GameState *) (&gGameState))->unk_D2;
-    ((struct GameState *) (&gGameState))->unk_CF = ((struct GameState *) (&gGameState))->unk_D3;
-    ((struct GameState *) (&gGameState))->unk_D4 = 0;
+    gGameState.unk_CC = gGameState.unk_D0;
+    gGameState.unk_CD = gGameState.unk_D1;
+    gGameState.unk_CE = gGameState.unk_D2;
+    gGameState.unk_CF = gGameState.unk_D3;
+    gGameState.unk_D4 = 0;
     if (fl == 0)
     {
       d = 0x40000D4;
@@ -138,9 +138,9 @@ void Map_Load(void)
 
 void Map_SetDestination(s32 arg0, s32 arg1, s32 arg2)
 {
-  ((struct GameState *) (&gGameState))->unk_D0 = arg0;
-  ((struct GameState *) (&gGameState))->unk_D1 = arg1;
-  ((struct GameState *) (&gGameState))->unk_D2 = arg2;
+  gGameState.unk_D0 = arg0;
+  gGameState.unk_D1 = arg1;
+  gGameState.unk_D2 = arg2;
 }
 
 s32 StatsPool_Reset(void)
@@ -171,7 +171,7 @@ struct Stats *StatsPool_Alloc(void)
     if (gStatsUsed[i] == 0)
     {
       gStatsUsed[i] = 1;
-      return (struct Stats *) (&((struct T_052684 *) (&gStatsPool))[i]);
+      return (struct Stats *) (&((struct T_052684 *) &gStatsPool)[i]);
     }
   }
 
@@ -190,7 +190,7 @@ struct Stats *StatsPool_Free(struct Stats *a)
   }
   else
   {
-    i = (((u32) a) - ((u32) ((struct T_0526B4 *) (&gStatsPool)))) / 72;
+    i = (((u32) a) - ((u32) ((struct T_0526B4 *) &gStatsPool))) / 72;
     if (i < 72)
     {
       gStatsUsed[i] = 0;
@@ -529,7 +529,7 @@ void Oam_CopyToHardware(void)
 
 void VramQueue_Reset(void)
 {
-  *((s16 *) (&gVramQueueCount)) = 0;
+  *((s16 *) &gVramQueueCount) = 0;
   gObjTileCacheCount = 0;
   gObjTileDest = 0x06010000;
   gObjTilesUsed = 0;
@@ -672,7 +672,7 @@ s32 Entity_Clear(struct Entity *self)
 s32 EntityPool_Reset(void)
 {
   s32 sp0;
-  ((struct GameState *) (&gGameState))->unk_130 = gEntities;
+  gGameState.unk_130 = gEntities;
   sp0 = 0;
   ((struct
   {
@@ -721,7 +721,7 @@ void Entity_UpdateAll(void)
   s32 var_r5;
   u8 *var_r4;
   var_r4 = gEntities;
-  ((struct GameState *) (&gGameState))->unk_124 = 0;
+  gGameState.unk_124 = 0;
   var_r5 = 0x48;
   do
   {
@@ -859,14 +859,14 @@ s32 Entity_CountByType(s32 arg0, s32 arg1)
   return var_r1;
 }
 
-s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
+s32 Vec3_GetDirection8(struct Vec3 *a, struct Vec3 *b, struct Vec3 *o)
 {
-  s32 dx = M2C_FIELD(b, s32 *, 0) - M2C_FIELD(a, s32 *, 0);
-  s32 dz = b->posY - a->posY;
+  s32 dx = b->x - a->x;
+  s32 dz = b->z - a->z;
   s32 r;
-  M2C_FIELD(o, s32 *, 0) = 0;
-  o->posX = 0;
-  o->posY = 0;
+  o->x = 0;
+  o->y = 0;
+  o->z = 0;
   if (dx < 0)
   {
     if (dz < 0)
@@ -878,13 +878,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dx > dz * 2)
         {
           r = 2;
-          M2C_FIELD(o, s32 *, 0) = -256;
+          o->x = -256;
         }
         else
         {
           r = 3;
-          M2C_FIELD(o, s32 *, 0) = -181;
-          o->posY = -181;
+          o->x = -181;
+          o->z = -181;
         }
       }
       else
@@ -892,13 +892,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dz > dx * 2)
         {
           r = 4;
-          o->posY = -256;
+          o->z = -256;
         }
         else
         {
           r = 3;
-          M2C_FIELD(o, s32 *, 0) = -181;
-          o->posY = -181;
+          o->x = -181;
+          o->z = -181;
         }
       }
     }
@@ -910,13 +910,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dx > dz * 2)
         {
           r = 2;
-          M2C_FIELD(o, s32 *, 0) = -256;
+          o->x = -256;
         }
         else
         {
           r = 1;
-          M2C_FIELD(o, s32 *, 0) = -181;
-          o->posY = 181;
+          o->x = -181;
+          o->z = 181;
         }
       }
       else
@@ -924,13 +924,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dz > dx * 2)
         {
           r = 0;
-          o->posY = 256;
+          o->z = 256;
         }
         else
         {
           r = 1;
-          M2C_FIELD(o, s32 *, 0) = -181;
-          o->posY = 181;
+          o->x = -181;
+          o->z = 181;
         }
       }
     }
@@ -945,13 +945,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dx > dz * 2)
         {
           r = 6;
-          M2C_FIELD(o, s32 *, 0) = 256;
+          o->x = 256;
         }
         else
         {
           r = 5;
-          M2C_FIELD(o, s32 *, 0) = 181;
-          o->posY = -181;
+          o->x = 181;
+          o->z = -181;
         }
       }
       else
@@ -959,13 +959,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dz > dx * 2)
         {
           r = 4;
-          o->posY = -256;
+          o->z = -256;
         }
         else
         {
           r = 5;
-          M2C_FIELD(o, s32 *, 0) = 181;
-          o->posY = -181;
+          o->x = 181;
+          o->z = -181;
         }
       }
     }
@@ -976,13 +976,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dx > dz * 2)
         {
           r = 6;
-          M2C_FIELD(o, s32 *, 0) = 256;
+          o->x = 256;
         }
         else
         {
           r = 7;
-          M2C_FIELD(o, s32 *, 0) = 181;
-          o->posY = 181;
+          o->x = 181;
+          o->z = 181;
         }
       }
       else
@@ -990,13 +990,13 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
         if (dz > dx * 2)
         {
           r = 0;
-          o->posY = 256;
+          o->z = 256;
         }
         else
         {
           r = 7;
-          M2C_FIELD(o, s32 *, 0) = 181;
-          o->posY = 181;
+          o->x = 181;
+          o->z = 181;
         }
       }
     }
@@ -1004,14 +1004,14 @@ s32 Vec3_GetDirection8(struct Entity *a, struct Entity *b, struct Entity *o)
   return r;
 }
 
-s32 Vec3_GetDirection4(struct Entity *a, struct Entity *b, struct Entity *o)
+s32 Vec3_GetDirection4(struct Vec3 *a, struct Vec3 *b, struct Vec3 *o)
 {
-  s32 dx = M2C_FIELD(b, s32 *, 0) - M2C_FIELD(a, s32 *, 0);
-  s32 dz = b->posY - a->posY;
+  s32 dx = b->x - a->x;
+  s32 dz = b->z - a->z;
   s32 r;
-  M2C_FIELD(o, s32 *, 0) = 0;
-  o->posX = 0;
-  o->posY = 0;
+  o->x = 0;
+  o->y = 0;
+  o->z = 0;
   if (dx < 0)
   {
     if (dz < 0)
@@ -1019,12 +1019,12 @@ s32 Vec3_GetDirection4(struct Entity *a, struct Entity *b, struct Entity *o)
       if (-dx > -dz)
       {
         r = 2;
-        M2C_FIELD(o, s32 *, 0) = -256;
+        o->x = -256;
       }
       else
       {
         r = 4;
-        o->posY = -256;
+        o->z = -256;
       }
     }
     else
@@ -1032,12 +1032,12 @@ s32 Vec3_GetDirection4(struct Entity *a, struct Entity *b, struct Entity *o)
       if (-dx > dz)
       {
         r = 2;
-        M2C_FIELD(o, s32 *, 0) = -256;
+        o->x = -256;
       }
       else
       {
         r = 0;
-        o->posY = 256;
+        o->z = 256;
       }
     }
   }
@@ -1048,12 +1048,12 @@ s32 Vec3_GetDirection4(struct Entity *a, struct Entity *b, struct Entity *o)
       if (dx > -dz)
       {
         r = 6;
-        M2C_FIELD(o, s32 *, 0) = 256;
+        o->x = 256;
       }
       else
       {
         r = 4;
-        o->posY = -256;
+        o->z = -256;
       }
     }
     else
@@ -1061,12 +1061,12 @@ s32 Vec3_GetDirection4(struct Entity *a, struct Entity *b, struct Entity *o)
       if (dx > dz)
       {
         r = 6;
-        M2C_FIELD(o, s32 *, 0) = 256;
+        o->x = 256;
       }
       else
       {
         r = 0;
-        o->posY = 256;
+        o->z = 256;
       }
     }
   }

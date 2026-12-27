@@ -9,16 +9,16 @@ struct Entity *EntityA1_SpawnTargetShake(struct Entity *arg0, s32 arg1, s32 arg2
     Entity_Clear(e);
     e->active = 3;
     e->type = 161;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x100000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x20000;
-    M2C_FIELD(e, u32 *, 0x30) |= 0x80000000;
-    ENTITY_DATA(e, EntityA1Data)->unk_00 = M2C_FIELD((struct GameState *) (&gGameState), s32 *, 0x198);
+    e->flags |= 0x100000;
+    e->flags |= 0x20000;
+    e->flags |= 0x80000000;
+    ENTITY_DATA(e, EntityA1Data)->unk_00 = gGameState.unk_198;
     ENTITY_DATA(e, EntityA1Data)->unk_04 = arg1;
     ENTITY_DATA(e, EntityA1Data)->unk_08 = arg2;
     e->posX = arg0->posX;
     e->posY = arg0->posY;
     e->posZ = arg0->posZ;
-    ((struct GameState *) (&gGameState))->unk_198 = e;
+    gGameState.unk_198 = e;
     r = e;
   }
   else
@@ -55,6 +55,6 @@ void EntityA1_Update(struct Entity *self)
     self->posZ = temp_r6->posZ - (var_r1 << 8);
     return;
   }
-  ((struct GameState *) (&gGameState))->unk_198 = temp_r6;
+  gGameState.unk_198 = temp_r6;
   Entity_Clear(self);
 }

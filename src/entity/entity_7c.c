@@ -12,11 +12,11 @@ void Entity7D_DrawWithGauge(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (M2C_FIELD(p, s16 *, 0x2C))
+    if (*((s16 *) (&p->unk_2C)))
     {
       s32 x = r & 0x1FF;
       s32 y = (((u32) r) >> 16 & 0xFF) - (arg0->posY >> 8);
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 16, M2C_FIELD(p, s8 *, 0x30));
+      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 16, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -65,9 +65,9 @@ void Entity7C_SetAnimation(struct Entity *self, s32 arg1)
   s32 k;
   s32 t;
   struct Entity7CWork *g = (struct Entity7CWork *) gSharedWork;
-  if (M2C_FIELD(g, s32 *, 0x40) == 0)
+  if (*((s32 *) (&g->unk_40)) == 0)
   {
-    t = M2C_FIELD(g, s32 *, 0x44);
+    t = g->unk_40[1];
     k = 1;
     if (t == 0)
     {
@@ -76,7 +76,7 @@ void Entity7C_SetAnimation(struct Entity *self, s32 arg1)
   }
   else
   {
-    t = M2C_FIELD(g, s32 *, 0x44);
+    t = g->unk_40[1];
     k = 0;
     if (t == 0)
     {
@@ -221,19 +221,19 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
     }
 
   }
-  if (M2C_FIELD(b, s32 *, 0x28) == 0)
+  if (b->unk_20[2] == 0)
   {
     b->unk_07 &= ~1;
   }
-  if (M2C_FIELD(b, s32 *, 0x2C) == 0)
+  if (b->unk_20[3] == 0)
   {
     b->unk_07 &= ~2;
   }
-  if (M2C_FIELD(b, s32 *, 0x40) == 0)
+  if (*((s32 *) (&b->unk_40)) == 0)
   {
     b->unk_07 &= ~4;
   }
-  if (M2C_FIELD(b, s32 *, 0x44) == 0)
+  if (b->unk_40[1] == 0)
   {
     b->unk_07 &= ~8;
   }
@@ -263,15 +263,15 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
 
 void Entity7C_State3(struct Entity *self, struct Entity7CWork *data)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 i;
   data->unk_04 = Random_Next() & 6;
   for (i = 0; i < 4; i++)
   {
-    Vec3_FromDirection(data->unk_04, v, 100, 1);
-    M2C_FIELD((struct Entity *) v, s32 *, 0) += self->posX;
-    ((struct Entity *) v)->posY += self->posZ;
-    if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) v, s32 *, 0), ((struct Entity *) v)->posY) == 0)
+    Vec3_FromDirection(data->unk_04, &v, 100, 1);
+    v.x += self->posX;
+    ((struct Entity *) &v)->posY += self->posZ;
+    if (CollisionMap_GetWallTypeAt(v.x, ((struct Entity *) &v)->posY) == 0)
     {
       break;
     }
@@ -288,7 +288,7 @@ void Entity7C_State3(struct Entity *self, struct Entity7CWork *data)
 
 void Entity7C_State4(struct Entity *self, struct Entity7CWork *data)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (--data->unk_00 <= 0 || data->unk_02 & 1)
   {
     self->velX = 0;
@@ -301,10 +301,10 @@ void Entity7C_State4(struct Entity *self, struct Entity7CWork *data)
     Sound_StopSongIfCurrent(209);
     return;
   }
-  Vec3_FromDirection(data->unk_04, v, 48, 1);
-  M2C_FIELD((struct Entity *) v, s32 *, 0) += self->posX;
-  ((struct Entity *) v)->posY += self->posZ;
-  if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) v, s32 *, 0), ((struct Entity *) v)->posY))
+  Vec3_FromDirection(data->unk_04, &v, 48, 1);
+  v.x += self->posX;
+  ((struct Entity *) &v)->posY += self->posZ;
+  if (CollisionMap_GetWallTypeAt(v.x, ((struct Entity *) &v)->posY))
   {
     self->velX = 0;
     self->velY = 0;
@@ -374,7 +374,7 @@ void Entity7C_State8(struct Entity *self, struct Entity7CWork *data)
 
 void Entity7C_State9(struct Entity *a, struct Entity7CWork *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   if (--b->unk_00 <= 0)
   {
     Sound_StopSongIfCurrent(0x108);
@@ -390,14 +390,14 @@ void Entity7C_State9(struct Entity *a, struct Entity7CWork *b)
     x += -0x1000;
     y = a->posX;
     y += x;
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = y;
-    ((struct Entity *) v)->posX = a->posY;
+    v.x = y;
+    ((struct Entity *) &v)->posX = a->posY;
     x = Random_Next() % 32 << 8;
     x += -0x1000;
     y = a->posZ;
     y += x;
-    ((struct Entity *) v)->posY = y;
-    Entity8A_Spawn(v, 0x100);
+    ((struct Entity *) &v)->posY = y;
+    Entity8A_Spawn(&v, 0x100);
   }
 }
 
@@ -425,11 +425,11 @@ void Entity7C_State10(struct Entity *a)
         Entity8A_Spawn(&t->posX, 0x100);
         if (t->stats)
         {
-          StatsPool_Free(M2C_FIELD(t, s32 *, 0x38));
+          StatsPool_Free(t->stats);
         }
         if (t->sprite)
         {
-          Sprite_Free(M2C_FIELD(t, s32 *, 0x34));
+          Sprite_Free(t->sprite);
         }
         Entity_Clear(t);
       }
@@ -438,7 +438,7 @@ void Entity7C_State10(struct Entity *a)
         ENTITY_DATA(t, Entity7CData)->unk_00 = 0;
         Sprite_SetShadowSize3(t->sprite);
         t->stats->unk_00 = 0;
-        M2C_FIELD(t->stats, s16 *, 0x2C) = 0;
+        *((s16 *) (&t->stats->unk_2C)) = 0;
       }
     }
     ((struct Entity7CWork *) gSharedWork)->unk_20[i] = 0;
@@ -452,11 +452,11 @@ void Entity7C_State10(struct Entity *a)
       Entity8A_Spawn(&t->posX, 0x100);
       if (t->stats)
       {
-        StatsPool_Free(M2C_FIELD(t, s32 *, 0x38));
+        StatsPool_Free(t->stats);
       }
       if (t->sprite)
       {
-        Sprite_Free(M2C_FIELD(t, s32 *, 0x34));
+        Sprite_Free(t->sprite);
       }
       Entity_Clear(t);
     }
@@ -525,11 +525,11 @@ void Entity7C_Update(struct Entity *e)
   v.y = ((Ent_0023A0 *) e)->vy + ((Ent_0023A0 *) e)->ay;
   v.z = ((Ent_0023A0 *) e)->vz + ((Ent_0023A0 *) e)->az;
   w.x = (w.y = (w.z = 0));
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  d = Vec3_GetDirection8(&w, &v, &w);
   w.x = (w.x << 4) + ((Ent_0023A0 *) e)->x;
   w.y = (w.y << 4) + ((Ent_0023A0 *) e)->y;
   w.z = (w.z << 4) + ((Ent_0023A0 *) e)->z;
-  if (MapCollision_TestDir((struct Entity *) (&w), d) == 0)
+  if (MapCollision_TestDir(&w, d) == 0)
   {
     ((Ent_0023A0 *) e)->x += v.x;
     ((Ent_0023A0 *) e)->z += v.z;
@@ -554,37 +554,37 @@ void Entity7C_Update(struct Entity *e)
   }
   if (((Gp_0023A0 *) p)->f8 + 0x1000 < ((Ent_0023A0 *) e)->x || ((Gp_0023A0 *) p)->f8 - 0x1000 > ((Ent_0023A0 *) e)->x || ((Gp_0023A0 *) p)->f10 + 0x1000 < ((Ent_0023A0 *) e)->z || ((Gp_0023A0 *) p)->f10 - 0x1000 > ((Ent_0023A0 *) e)->z)
   {
-    (*((V3_0023A0 *) (&u))).x = ((Ent_0023A0 *) e)->x;
-    (*((V3_0023A0 *) (&u))).y = ((Ent_0023A0 *) e)->y;
-    (*((V3_0023A0 *) (&u))).z = ((Ent_0023A0 *) e)->z;
+    (*((V3_0023A0 *) &u)).x = ((Ent_0023A0 *) e)->x;
+    (*((V3_0023A0 *) &u)).y = ((Ent_0023A0 *) e)->y;
+    (*((V3_0023A0 *) &u)).z = ((Ent_0023A0 *) e)->z;
     switch (d)
     {
       case 0:
         if (((Gp_0023A0 *) p)->f16 & 1)
-        (*((V3_0023A0 *) (&u))).x += 0x800;
+        (*((V3_0023A0 *) &u)).x += 0x800;
       else
-        (*((V3_0023A0 *) (&u))).x -= 0x800;
+        (*((V3_0023A0 *) &u)).x -= 0x800;
         break;
 
       case 2:
         if (((Gp_0023A0 *) p)->f16 & 1)
-        (*((V3_0023A0 *) (&u))).z += 0x800;
+        (*((V3_0023A0 *) &u)).z += 0x800;
       else
-        (*((V3_0023A0 *) (&u))).z -= 0x800;
+        (*((V3_0023A0 *) &u)).z -= 0x800;
         break;
 
       case 4:
         if (((Gp_0023A0 *) p)->f16 & 1)
-        (*((V3_0023A0 *) (&u))).x -= 0x800;
+        (*((V3_0023A0 *) &u)).x -= 0x800;
       else
-        (*((V3_0023A0 *) (&u))).x += 0x800;
+        (*((V3_0023A0 *) &u)).x += 0x800;
         break;
 
       case 6:
         if (((Gp_0023A0 *) p)->f16 & 1)
-        (*((V3_0023A0 *) (&u))).z -= 0x800;
+        (*((V3_0023A0 *) &u)).z -= 0x800;
       else
-        (*((V3_0023A0 *) (&u))).z += 0x800;
+        (*((V3_0023A0 *) &u)).z += 0x800;
         break;
 
     }

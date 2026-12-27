@@ -2,7 +2,7 @@
 
 s32 MapTrigger_None(void)
 {
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   struct MapTriggerStats *s = e->stats;
   s->unk_2C &= ~0x40;
   if (s->unk_2C & 0x80)
@@ -18,8 +18,8 @@ extern u8 gGameState_03C2E0[] __asm__("gGameState");
 s32 MapTrigger_Exit(struct MapTriggerInfo2 *arg0)
 {
   struct Entity *e = ((struct GameState *) gGameState_03C2E0)->unk_134;
-  ((struct GameState *) gGameState_03C2E0)->unk_D0 = M2C_FIELD((struct GameState *) gGameState_03C2E0, u8 *, 0xCC);
-  ((struct GameState *) gGameState_03C2E0)->unk_D1 = M2C_FIELD((struct GameState *) gGameState_03C2E0, u8 *, 0xCD);
+  ((struct GameState *) gGameState_03C2E0)->unk_D0 = ((struct GameState *) gGameState_03C2E0)->unk_CC;
+  ((struct GameState *) gGameState_03C2E0)->unk_D1 = ((struct GameState *) gGameState_03C2E0)->unk_CD;
   ((struct GameState *) gGameState_03C2E0)->unk_D2 = arg0->unk_09;
   ((struct GameState *) gGameState_03C2E0)->unk_D3 = arg0->unk_0A;
   ((struct GameState *) gGameState_03C2E0)->unk_D4 = 1;
@@ -30,20 +30,20 @@ s32 MapTrigger_Exit(struct MapTriggerInfo2 *arg0)
 
 s32 MapTrigger_Warp(struct MapTriggerInfo2 *arg0)
 {
-  struct Entity *p = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *p = gGameState.unk_134;
   struct MapInfo4 *m;
   MapObj_03C330 *o;
   s32 i;
   if (!(((struct MapTriggerStats *) p->stats)->unk_2C & 0x40))
   {
-    m = ((struct GameState *) (&gGameState))->unk_C0;
+    m = gGameState.unk_C0;
     o = ((u8 *) m) + m->unk_1C;
     for (i = 0; i < m->unk_16; i++, o++)
     {
       if (((struct MapTriggerInfo *) o)->unk_00 == 4 && o != arg0 && ((struct MapTriggerInfo *) o)->unk_0A == arg0->unk_0A)
       {
         PlayerWarp_Spawn(&p->posX, ((struct MapTriggerInfo *) o)->unk_02, ((struct MapTriggerInfo *) o)->unk_04, ((struct MapTriggerInfo *) o)->unk_06, ((struct MapTriggerInfo *) o)->unk_0B);
-        if (arg0->unk_0B != ((struct MapTriggerInfo *) o)->unk_0B && arg0->unk_0B != 0 && ((struct GameState *) (&gGameState))->unk_196 != 0xFF)
+        if (arg0->unk_0B != ((struct MapTriggerInfo *) o)->unk_0B && arg0->unk_0B != 0 && gGameState.unk_196 != 0xFF)
           SectionClear_Spawn(arg0->unk_0B);
         ((struct MapTriggerStats *) p->stats)->unk_2C |= 0x40;
       }
@@ -54,7 +54,7 @@ s32 MapTrigger_Warp(struct MapTriggerInfo2 *arg0)
 
 s32 MapTrigger_Push(struct MapTriggerInfo2 *o)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   s32 t;
   if (q->posY > 0)
     return 0;
@@ -113,21 +113,21 @@ s32 MapTrigger_Push(struct MapTriggerInfo2 *o)
 
 s32 MapTrigger_SetSection(struct MapTriggerInfo2 *arg0)
 {
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   struct MapTriggerStats *s;
   if (arg0->unk_08 == 0)
   {
-    if (((struct GameState *) (&gGameState))->unk_196 != 0xFF)
+    if (gGameState.unk_196 != 0xFF)
     {
       SectionClear_Spawn(arg0->unk_09);
     }
   }
   else
   {
-    if (arg0->unk_08 != ((struct GameState *) (&gGameState))->unk_196)
+    if (arg0->unk_08 != gGameState.unk_196)
     {
-      ((struct GameState *) (&gGameState))->unk_196 = arg0->unk_08;
-      SectionSpawner_Start(((struct GameState *) (&gGameState))->unk_C8);
+      gGameState.unk_196 = arg0->unk_08;
+      SectionSpawner_Start(gGameState.unk_C8);
     }
   }
   s = e->stats;
@@ -141,7 +141,7 @@ s32 MapTrigger_SetSection(struct MapTriggerInfo2 *arg0)
 
 s32 MapTrigger_HalfCell(struct MapTriggerInfo2 *o)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   struct MapTriggerStats *st = q->stats;
   s32 r = 0;
   s32 t;
@@ -195,7 +195,7 @@ s32 MapTrigger_HalfCell(struct MapTriggerInfo2 *o)
 
 s32 MapTrigger_CharacterWarp(struct MapTriggerInfo2 *arg0)
 {
-  struct Entity *p = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *p = gGameState.unk_134;
   struct MapTriggerStats *st = p->stats;
   struct MapInfo4 *m;
   MapObj_03C5E4 *o;
@@ -205,7 +205,7 @@ s32 MapTrigger_CharacterWarp(struct MapTriggerInfo2 *arg0)
     if (!(st->unk_2C & 0x100))
     if (!(st->unk_2C & 0x40))
   {
-    m = ((struct GameState *) (&gGameState))->unk_C0;
+    m = gGameState.unk_C0;
     o = ((u8 *) m) + m->unk_1C;
     if (arg0->unk_08 == 0)
       n = ((struct MapTriggerStats *) p->stats)->unk_27 + 1;
@@ -216,7 +216,7 @@ s32 MapTrigger_CharacterWarp(struct MapTriggerInfo2 *arg0)
       if (((struct MapTriggerInfo *) o)->unk_00 == 14 && o != arg0 && ((struct MapTriggerInfo *) o)->unk_09 == arg0->unk_09 && ((struct MapTriggerInfo *) o)->unk_08 == n)
       {
         PlayerWarp_Spawn(&p->posX, ((struct MapTriggerInfo *) o)->unk_02, ((struct MapTriggerInfo *) o)->unk_04, ((struct MapTriggerInfo *) o)->unk_06, ((struct MapTriggerInfo *) o)->unk_0A);
-        if (arg0->unk_0A != ((struct MapTriggerInfo *) o)->unk_0A && arg0->unk_0A != 0 && ((struct GameState *) (&gGameState))->unk_196 != 0xFF)
+        if (arg0->unk_0A != ((struct MapTriggerInfo *) o)->unk_0A && arg0->unk_0A != 0 && gGameState.unk_196 != 0xFF)
           SectionClear_Spawn(arg0->unk_0A);
         ((struct MapTriggerStats *) p->stats)->unk_2C |= 0x40;
       }
@@ -228,7 +228,7 @@ s32 MapTrigger_CharacterWarp(struct MapTriggerInfo2 *arg0)
 
 extern void (*const gMapTriggerFuncs_03C6C4[])(void *arg0, void *arg1, s32 arg2, s32 arg3) __asm__("gMapTriggerFuncs");
 
-s32 Map_RunTriggerAt(struct MapInfo4 *m, struct Entity *b)
+s32 Map_RunTriggerAt(struct MapInfo4 *m, struct Vec3 *b)
 {
   struct MapTriggerInfo *t;
   struct MapTriggerInfo *o;
@@ -245,29 +245,29 @@ s32 Map_RunTriggerAt(struct MapInfo4 *m, struct Entity *b)
   o = ((u8 *) m) + m->unk_1C;
   w = m->unk_10 / 32;
   h = m->unk_12 / 32;
-  v.x = M2C_FIELD(b, s32 *, 0) >> 8;
-  v.y = b->posX >> 8;
-  v.z = b->posY >> 8;
-  x = M2C_FIELD(b, s32 *, 0) >> 13;
-  z = b->posY >> 13;
+  v.x = b->x >> 8;
+  v.y = b->y >> 8;
+  v.z = b->z >> 8;
+  x = b->x >> 13;
+  z = b->z >> 13;
   q = &((MapObj_03C6C4 *) o)[((u8 *) t)[w * z + x]];
   gMapTriggerFuncs_03C6C4[q->f0](q, &v, x << 5, z << 5);
   return q->f0;
 }
 
-void PlayerShot_GetMuzzlePos(struct Entity *arg0, struct PlayerShotInfo2 *arg1, struct Entity *arg2)
+void PlayerShot_GetMuzzlePos(struct Entity *arg0, struct PlayerShotInfo2 *arg1, struct Vec3 *arg2)
 {
   u8 *v0;
   v0 = gShotMuzzleOffsets;
-  M2C_FIELD(arg2, s32 *, 0) = arg1->unk_04 + ((u32) ((struct Vec3 *) (arg1->unk_2F * 0xC + v0))->x) & 0xFFFFFF00;
-  arg2->posY = arg1->unk_0C + M2C_FIELD(arg1->unk_2F * 0xC + (gShotMuzzleOffsets + 8), s32 *, 0) & 0xFFFFFF00;
+  arg2->x = arg1->unk_04 + ((u32) ((struct Vec3 *) (arg1->unk_2F * 0xC + v0))->x) & 0xFFFFFF00;
+  arg2->z = arg1->unk_0C + M2C_FIELD(arg1->unk_2F * 0xC + (gShotMuzzleOffsets + 8), s32 *, 0) & 0xFFFFFF00;
 }
 
 void PlayerShot_Destroy(struct Entity *arg0)
 {
   if (arg0->type == 6)
   {
-    struct Stats *s = ((struct GameState *) (&gGameState))->unk_134->stats;
+    struct Stats *s = gGameState.unk_134->stats;
     if (((s8) M2C_FIELD(s, u8 *, 0x27)) == 1)
     {
       s8 *p = &M2C_FIELD(s, u8 *, 0x26);
@@ -283,8 +283,8 @@ void PlayerShot_Destroy(struct Entity *arg0)
         }
       }
     }
-    Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
-    StatsPool_Free(M2C_FIELD(arg0, s32 *, 0x38));
+    Sprite_Free(arg0->sprite);
+    StatsPool_Free(arg0->stats);
     ((void (*)(u8 *)) Entity_Clear)(arg0);
   }
 }
@@ -299,7 +299,7 @@ void PlayerShot_DrawAffine(struct Entity *arg0)
 {
   s32 v0;
   v0 = Oam_AllocAffineScaleRotate(0x80, 0x80, 0);
-  Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), v0, 0);
+  Sprite_SetAffine(arg0->sprite, v0, 0);
   Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
 }
 
@@ -337,7 +337,7 @@ struct Entity *PlayerShot_Alloc(struct PlayerShotInfo2 *a, s32 b)
   p->active = 1;
   p->type = 6;
   p->callback = PlayerShot_Draw;
-  M2C_FIELD(p, s8 *, 0x2D) = b;
+  p->unk_2D = b;
   ENTITY_DATA(p, PlayerShotData)->unk_0C = a;
   st = p->stats;
   t = a->unk_38;
@@ -349,7 +349,7 @@ struct Entity *PlayerShot_Alloc(struct PlayerShotInfo2 *a, s32 b)
   st->unk_14 = t->unk_14;
   st->unk_16 = t->unk_16;
   st->unk_18 = t->unk_18;
-  M2C_FIELD(st, u16 *, 0x1A) = t->unk_1A;
+  *((u16 *) (&st->unk_1A)) = t->unk_1A;
   st->unk_20 = t->unk_20;
   p->flags |= 0x4000000;
   return p;
@@ -407,7 +407,7 @@ void Bullet_Fly(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   M2C_FIELD(arg0, s32 *, 0x44) -= 1;
-  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) ((struct GameState *) (&gGameState))->unk_16C) & 7) && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -433,7 +433,7 @@ void Bullet_Impact(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   v0 = GameplayPack_GetFile(0x2EU);
   Sprite_InitFile(arg0->sprite, v0);
-  if (M2C_FIELD(arg0, s8 *, 0x2D) == 1)
+  if (arg0->unk_2D == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -519,7 +519,7 @@ void Bazooka_Fly(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   ENTITY_DATA(arg0, Vec3)->x -= 1;
-  if (Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if (Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -541,7 +541,7 @@ void Bazooka_Explode(struct Entity *arg0)
   st->f4 = gBazookaExplosionAttackData;
   v = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v);
-  if (M2C_FIELD(arg0, s8 *, 0x2D) == 1)
+  if (arg0->unk_2D == 1)
     Sprite_SetAnim(arg0->sprite, 0, 6);
   else
     Sprite_SetAnim(arg0->sprite, 0, 5);
@@ -557,9 +557,9 @@ void Bazooka_ExplodeUpdate(struct Entity *arg0)
   s32 t;
   if (ENTITY_DATA(arg0, Vec3)->y != 0 && ENTITY_DATA(arg0, Vec3)->x < 0x48)
   {
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
-    Battle_AttackNext(arg0, t = M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, t = arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   t = ENTITY_DATA(arg0, Vec3)->x;
   if (t == 0)
@@ -646,7 +646,7 @@ s32 Mpod_SpawnThree(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 void Mpod_Launch(struct Entity *arg0)
 {
   s32 temp_r0;
-  if ((((struct MpodStats *) arg0->stats)->unk_2C & 7) == (((s32) ((struct GameState *) (&gGameState))->unk_16C) & 7) && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if ((((struct MpodStats *) arg0->stats)->unk_2C & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     Mpod_SetImpact(arg0);
     return;
@@ -676,7 +676,7 @@ void Mpod_Hover(struct Entity *arg0)
   {
     Sprite_Stop(arg0->sprite);
   }
-  if ((((struct MpodStats *) arg0->stats)->unk_2C & 7) == (((s32) ((struct GameState *) (&gGameState))->unk_16C) & 7) && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if ((((struct MpodStats *) arg0->stats)->unk_2C & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     Mpod_SetImpact(arg0);
     return;
@@ -710,7 +710,7 @@ void Mpod_Fly(struct Entity *arg0)
   struct MpodStats *temp_r5;
   temp_r5 = arg0->stats;
   ENTITY_DATA(arg0, Vec3)->x -= 1;
-  if ((temp_r5->unk_2C & 7) == (((s32) ((struct GameState *) (&gGameState))->unk_16C) & 7) && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  if ((temp_r5->unk_2C & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     temp_r5->unk_00 = 0;
   }
@@ -731,7 +731,7 @@ void Mpod_Impact(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (M2C_FIELD(arg0, s8 *, 0x2D) == 1)
+  if (arg0->unk_2D == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -826,7 +826,7 @@ void Flame_Fly(struct Entity *p)
   int new_var;
   s32 q;
   V3_03D38C v;
-  T16_03D38C t = *((T16_03D38C *) (&gUnk_080696D8));
+  T16_03D38C t = *((T16_03D38C *) &gUnk_080696D8);
   struct PlayerShotInfo2 *o = ENTITY_DATA(p, FlameData)->unk_0C;
   struct FlameStats *st = p->stats;
   s32 r;
@@ -835,17 +835,17 @@ void Flame_Fly(struct Entity *p)
   s32 k;
   s32 c;
   s32 s;
-  if (ENTITY_DATA(p, FlameData)->unk_08 != 0 && (st->unk_2C & 7) == (((struct GameState *) (&gGameState))->unk_16C & 7))
+  if (ENTITY_DATA(p, FlameData)->unk_08 != 0 && (st->unk_2C & 7) == (gGameState.unk_16C & 7))
   {
-    if (Battle_AttackNearest(p, M2C_FIELD(p, s8 *, 0x2D), 0xC00000, 0) != 0)
+    if (Battle_AttackNearest(p, p->unk_2D, 0xC00000, 0) != 0)
     {
       st->unk_00 = 0;
     }
   }
-  PlayerShot_GetMuzzlePos(p, o, (struct Entity *) (&v));
+  PlayerShot_GetMuzzlePos(p, o, &v);
   q = ENTITY_DATA(p, FlameData)->unk_04 << 4;
   r = gSineTable[q & 0xFF] * 2 / t.a[ENTITY_DATA(p, FlameData)->unk_00 >> 1];
-  n = ENTITY_DATA(p, FlameData)->unk_00 * ((V3_03D38C *) (&gUnk_08069678))[0].z;
+  n = ENTITY_DATA(p, FlameData)->unk_00 * ((V3_03D38C *) &gUnk_08069678)[0].z;
   a = 0x100 - (p->direction << 5) & 0xFF;
   c = gSineTable[a + 64];
   new_var = c * r;
@@ -889,12 +889,12 @@ void Laser_Draw(struct Entity *arg0)
     v++;
     v <<= 6;
     r = ((s32 (*)(s32, s32, s32)) Oam_AllocAffineScaleRotate)(256, v, a);
-    Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), r, 1);
+    Sprite_SetAffine(arg0->sprite, r, 1);
   }
   else
   {
     r = ((s32 (*)(s32, s32, s32)) Oam_AllocAffineScaleRotate)(256, 512, a);
-    Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), r, 1);
+    Sprite_SetAffine(arg0->sprite, r, 1);
   }
   Sprite_DrawAffine(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
 }
@@ -1068,7 +1068,7 @@ void ScatterBomb_Explode(struct Entity *arg0)
   M2C_FIELD(temp_r4, s32 **, 4) = gScatterBombExplosionAttackData;
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
-  if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 1)
+  if (((s8) arg0->unk_2D) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 6);
   }
@@ -1085,7 +1085,7 @@ void ScatterBomb_ExplodeUpdate(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {

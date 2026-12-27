@@ -57,14 +57,14 @@ void Entity7D_State2(struct Entity *a, struct Entity7DData *b)
   Sprite_SetShadow(a->sprite, 2);
   Sprite_SetPriorityOffset(a->sprite, 0);
   b->unk_0E = 0;
-  M2C_FIELD(b, u16 *, 0xA) |= 0x100;
+  b->unk_0A |= 0x100;
   a->state++;
   m4aSongNumStart(213);
 }
 
 void Entity7D_State3(struct Entity *a, struct Entity7DData *b)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 d;
   s32 k;
   if (b->unk_08 > 0)
@@ -97,10 +97,10 @@ void Entity7D_State3(struct Entity *a, struct Entity7DData *b)
       }
     }
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = 0;
-  ((struct Entity *) v)->posX = 0;
-  ((struct Entity *) v)->posY = 0;
-  d = Vec3_GetDirection8(v, &a->velX, v);
+  v.x = 0;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = 0;
+  d = Vec3_GetDirection8(&v, &a->velX, &v);
   if (MapCollision_TestDir(&a->posX, d) == 0)
   {
     a->posX += a->velX;

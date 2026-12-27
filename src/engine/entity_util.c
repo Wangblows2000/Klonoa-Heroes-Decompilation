@@ -38,7 +38,7 @@ struct Entity *Entity_FindTargetablePlayerInRadius(struct Entity *self, s32 arg1
   s32 d = arg1 * arg1;
   s32 x = self->posX >> 8;
   s32 z = self->posZ >> 8;
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   if (Entity_IsAlivePlayer(e) && !(((u32) e->flags) & 1) && !(((u32) e->stats->unk_2C) & 0xF0000))
   {
     s32 dx = (e->posX >> 8) - x;
@@ -57,7 +57,7 @@ struct Entity *Entity_FindPlayerInRadius(struct Entity *self, s32 arg1)
   s32 d = arg1 * arg1;
   s32 x = self->posX >> 8;
   s32 z = self->posZ >> 8;
-  struct Entity *e = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *e = gGameState.unk_134;
   if (Entity_IsAlivePlayer(e))
   {
     s32 dx = (e->posX >> 8) - x;
@@ -75,7 +75,7 @@ s32 Entity_GetPlayerDistanceSquared(u8 *arg0)
   s32 temp_r1;
   s32 temp_r2;
   struct Entity *temp_r4;
-  temp_r4 = ((struct GameState *) (&gGameState))->unk_134;
+  temp_r4 = gGameState.unk_134;
   if (Entity_IsAlivePlayer(temp_r4) != 0)
   {
     temp_r2 = temp_r4->posX - M2C_FIELD(arg0, s32 *, 4) >> 8;
@@ -98,24 +98,24 @@ u8 Direction_ToAngle(s32 arg0)
 
 s32 Entity_GetDirection8ToPlayer(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r0;
   temp_r0 = Entity_FindPlayerInRadius(self, 0xB504);
   if (temp_r0 != 0)
   {
-    return Vec3_GetDirection8(&self->posX, &temp_r0->posX, sp0);
+    return Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
   }
   return 0;
 }
 
 s32 Entity_GetDirection4ToPlayer(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r0;
   temp_r0 = Entity_FindPlayerInRadius(self, 0xB504);
   if (temp_r0)
   {
-    return Vec3_GetDirection4(&self->posX, &temp_r0->posX, sp0);
+    return Vec3_GetDirection4(&self->posX, &temp_r0->posX, &sp0);
   }
   return 0;
 }
@@ -369,7 +369,7 @@ u8 WallSlide_DiagonalTopLeft(struct Vec3 *arg0, s32 arg1)
 
 extern s32 (*const gWallSlideFuncs_006ACC[])(s32 arg0, s32 arg1) __asm__("gWallSlideFuncs");
 
-s32 WallSlide_GetDirection(struct Entity *arg0, s32 arg1, u32 arg2)
+s32 WallSlide_GetDirection(struct Vec3 *arg0, s32 arg1, u32 arg2)
 {
   if (arg2 > 15)
   {
@@ -380,12 +380,12 @@ s32 WallSlide_GetDirection(struct Entity *arg0, s32 arg1, u32 arg2)
 
 extern struct V3_006AF8 gDirectionOffsets_006AF8[] __asm__("gDirectionOffsets");
 
-s32 CollisionMap_IsAheadOutside(struct Entity *arg0, s32 arg1)
+s32 CollisionMap_IsAheadOutside(struct Vec3 *arg0, s32 arg1)
 {
   struct MapLayers *g = &gMapLayers;
   s32 x = ((struct V3_006AF8 *) arg0)->x + gDirectionOffsets_006AF8[arg1].x >> 8;
   s32 z = ((struct V3_006AF8 *) arg0)->z + gDirectionOffsets_006AF8[arg1].z >> 8;
-  if (x <= 0 || x >= M2C_FIELD(g, s16 *, 0x10) || z <= 0 || z >= M2C_FIELD(g, s16 *, 0x12))
+  if (x <= 0 || x >= g->unk_10 || z <= 0 || z >= g->unk_12)
   {
     return 1;
   }
@@ -424,9 +424,9 @@ void Affine_SetScale(s16 arg0, s16 arg1, struct EntityA2Info *arg2)
   ((s16 *) arg2)[3] = 0x10000 / arg1;
 }
 
-u32 Position_GetAngle(struct Entity *arg0, struct Entity *arg1)
+u32 Position_GetAngle(struct Vec3 *arg0, struct Vec3 *arg1)
 {
-  return ((u32) (ArcTan2((s16) (M2C_FIELD(arg1, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0) << 8 >> 0x10), (s16) (arg1->posY - arg0->posY << 8 >> 0x10)) << 0x10)) >> 0x18;
+  return ((u32) (ArcTan2((s16) (arg1->x - arg0->x << 8 >> 0x10), (s16) (arg1->z - arg0->z << 8 >> 0x10)) << 0x10)) >> 0x18;
 }
 
 s32 WallShape_Open(void)
@@ -623,7 +623,7 @@ s32 CollisionMap_GetWallTypeAt(s32 arg0, s32 arg1)
   return ((s32 (*)()) M2C_FIELD((((u32) (CollisionMap_GetWallTile(arg0 >> 8, arg1 >> 8) << 0x18)) >> 0x16) + ((u8 *) sp0), s32 (**)(s32, s32), 0))(arg0, arg1);
 }
 
-s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
+s32 CollisionMap_SweepHighWalls(struct Vec3 *a, struct Vec3 *b)
 {
   u8 t[16][4];
   u8 m[16];
@@ -635,10 +635,10 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
   s32 c;
   memcpy(t, gHighWallShapeEdges, 64);
   memcpy(m, gHighWallTileShapes, 16);
-  x = M2C_FIELD(a, s32 *, 0) & 0x1FFF;
-  z = a->posY & 0x1FFF;
-  nx = x + M2C_FIELD(b, s32 *, 0);
-  nz = z + b->posY;
+  x = a->x & 0x1FFF;
+  z = a->z & 0x1FFF;
+  nx = x + b->x;
+  nz = z + b->z;
   if (nx < 0)
   {
     if (nz < 0)
@@ -670,13 +670,13 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
     else
       k = 8;
   }
-  c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, a->posY >> 8)];
+  c = m[CollisionMap_GetWallTile(a->x >> 8, a->z >> 8)];
   switch (k)
   {
     case 0:
       if (t[c][0])
       return c;
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2])
       return c;
       break;
@@ -686,13 +686,13 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x + z > 0x1FFF)
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2] || t[c][1])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3] || t[c][0])
         return c;
     }
@@ -701,7 +701,7 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
     case 2:
       if (t[c][1])
       return c;
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3])
       return c;
       break;
@@ -711,13 +711,13 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x - z <= 0)
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3] || t[c][2])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0] || t[c][1])
         return c;
     }
@@ -726,7 +726,7 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
     case 4:
       if (t[c][2])
       return c;
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0])
       return c;
       break;
@@ -736,13 +736,13 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x + z <= 0x2000)
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0] || t[c][3])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1] || t[c][2])
         return c;
     }
@@ -751,7 +751,7 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
     case 6:
       if (t[c][3])
       return c;
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1])
       return c;
       break;
@@ -761,13 +761,13 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x - z >= 0)
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1] || t[c][0])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2] || t[c][3])
         return c;
     }
@@ -782,12 +782,12 @@ s32 CollisionMap_SweepHighWalls(struct Entity *a, struct Entity *b)
 
   }
 
-  nx = M2C_FIELD(a, s32 *, 0) + M2C_FIELD(b, s32 *, 0);
-  nz = a->posY + b->posY;
+  nx = a->x + b->x;
+  nz = a->z + b->z;
   return m[CollisionMap_GetWallTile(nx >> 8, nz >> 8)];
 }
 
-s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
+s32 CollisionMap_SweepAllWalls(struct Vec3 *a, struct Vec3 *b)
 {
   u8 t[16][4];
   u8 m[16];
@@ -799,10 +799,10 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
   s32 c;
   memcpy(t, gAllWallShapeEdges, 64);
   memcpy(m, gAllWallTileShapes, 16);
-  x = M2C_FIELD(a, s32 *, 0) & 0x1FFF;
-  z = a->posY & 0x1FFF;
-  nx = x + M2C_FIELD(b, s32 *, 0);
-  nz = z + b->posY;
+  x = a->x & 0x1FFF;
+  z = a->z & 0x1FFF;
+  nx = x + b->x;
+  nz = z + b->z;
   if (nx < 0)
   {
     if (nz < 0)
@@ -834,13 +834,13 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
     else
       k = 8;
   }
-  c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, a->posY >> 8)];
+  c = m[CollisionMap_GetWallTile(a->x >> 8, a->z >> 8)];
   switch (k)
   {
     case 0:
       if (t[c][0])
       return c;
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2])
       return c;
       break;
@@ -850,13 +850,13 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x + z > 0x1FFF)
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2] || t[c][1])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3] || t[c][0])
         return c;
     }
@@ -865,7 +865,7 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
     case 2:
       if (t[c][1])
       return c;
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3])
       return c;
       break;
@@ -875,13 +875,13 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x - z <= 0)
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) - 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) - 32, a->z >> 8)];
       if (t[c][3] || t[c][2])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0] || t[c][1])
         return c;
     }
@@ -890,7 +890,7 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
     case 4:
       if (t[c][2])
       return c;
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0])
       return c;
       break;
@@ -900,13 +900,13 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x + z <= 0x2000)
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) - 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) - 32)];
       if (t[c][0] || t[c][3])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1] || t[c][2])
         return c;
     }
@@ -915,7 +915,7 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
     case 6:
       if (t[c][3])
       return c;
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1])
       return c;
       break;
@@ -925,13 +925,13 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
       return c;
       if (x - z >= 0)
     {
-      c = m[CollisionMap_GetWallTile((M2C_FIELD(a, s32 *, 0) >> 8) + 32, a->posY >> 8)];
+      c = m[CollisionMap_GetWallTile((a->x >> 8) + 32, a->z >> 8)];
       if (t[c][1] || t[c][0])
         return c;
     }
     else
     {
-      c = m[CollisionMap_GetWallTile(M2C_FIELD(a, s32 *, 0) >> 8, (a->posY >> 8) + 32)];
+      c = m[CollisionMap_GetWallTile(a->x >> 8, (a->z >> 8) + 32)];
       if (t[c][2] || t[c][3])
         return c;
     }
@@ -946,32 +946,32 @@ s32 CollisionMap_SweepAllWalls(struct Entity *a, struct Entity *b)
 
   }
 
-  nx = M2C_FIELD(a, s32 *, 0) + M2C_FIELD(b, s32 *, 0);
-  nz = a->posY + b->posY;
+  nx = a->x + b->x;
+  nz = a->z + b->z;
   return m[CollisionMap_GetWallTile(nx >> 8, nz >> 8)];
 }
 
-s32 CollisionMap_MoveAndSlide(struct Entity *p, struct Entity *v)
+s32 CollisionMap_MoveAndSlide(struct Vec3 *p, struct Vec3 *v)
 {
   struct Vec3 t;
   s32 c;
   s32 r;
-  t.x = M2C_FIELD(p, s32 *, 0) + M2C_FIELD(v, s32 *, 0);
-  t.y = p->posX + v->posX;
-  t.z = p->posY + v->posY;
+  t.x = p->x + v->x;
+  t.y = p->y + v->y;
+  t.z = p->z + v->z;
   c = CollisionMap_SweepHighWalls(p, v);
   if (c == 0)
     goto done;
   if (c == 1)
   {
     l1:
-    t.x = M2C_FIELD(p, s32 *, 0);
+    t.x = p->x;
 
-    t.z = p->posY + v->posY;
+    t.z = p->z + v->z;
     if (CollisionMap_GetWallShapeAt(t.x, t.z) == 0)
       goto done;
-    t.x = M2C_FIELD(p, s32 *, 0) + M2C_FIELD(v, s32 *, 0);
-    t.z = p->posY;
+    t.x = p->x + v->x;
+    t.z = p->z;
     r = CollisionMap_GetWallShapeAt(t.x, t.z);
     if (r)
       return r;
@@ -981,13 +981,13 @@ s32 CollisionMap_MoveAndSlide(struct Entity *p, struct Entity *v)
   {
     s32 h;
     s32 k;
-    k = M2C_FIELD(v, s32 *, 0) + v->posY;
+    k = v->x + v->z;
     if (k <= 0)
       goto l1;
     k++;
     h = k / 2;
-    t.x = M2C_FIELD(p, s32 *, 0) + (M2C_FIELD(v, s32 *, 0) - h);
-    t.z = p->posY + (v->posY - h);
+    t.x = p->x + (v->x - h);
+    t.z = p->z + (v->z - h);
     r = CollisionMap_GetWallShapeAt(t.x, t.z);
     if (r)
       return r;
@@ -997,13 +997,13 @@ s32 CollisionMap_MoveAndSlide(struct Entity *p, struct Entity *v)
   {
     s32 h;
     s32 k;
-    k = v->posY - M2C_FIELD(v, s32 *, 0);
+    k = v->z - v->x;
     if (k <= 0)
       goto l1;
     k++;
     h = k / 2;
-    t.x = M2C_FIELD(p, s32 *, 0) + (M2C_FIELD(v, s32 *, 0) + h);
-    t.z = p->posY + (v->posY - h);
+    t.x = p->x + (v->x + h);
+    t.z = p->z + (v->z - h);
     r = CollisionMap_GetWallShapeAt(t.x, t.z);
     if (r)
       return r;
@@ -1013,13 +1013,13 @@ s32 CollisionMap_MoveAndSlide(struct Entity *p, struct Entity *v)
   {
     s32 h;
     s32 k;
-    k = M2C_FIELD(v, s32 *, 0) - v->posY;
+    k = v->x - v->z;
     if (k <= 0)
       goto l1;
     k++;
     h = k / 2;
-    t.x = M2C_FIELD(p, s32 *, 0) + (M2C_FIELD(v, s32 *, 0) - h);
-    t.z = p->posY + (v->posY + h);
+    t.x = p->x + (v->x - h);
+    t.z = p->z + (v->z + h);
     r = CollisionMap_GetWallShapeAt(t.x, t.z);
     if (r)
       return r;
@@ -1028,26 +1028,26 @@ s32 CollisionMap_MoveAndSlide(struct Entity *p, struct Entity *v)
   {
     s32 h;
     s32 k;
-    k = -M2C_FIELD(v, s32 *, 0) - v->posY;
+    k = -v->x - v->z;
     if (k <= 0)
       goto l1;
     k++;
     h = k / 2;
-    t.x = M2C_FIELD(p, s32 *, 0) + (M2C_FIELD(v, s32 *, 0) + h);
-    t.z = p->posY + (v->posY + h);
+    t.x = p->x + (v->x + h);
+    t.z = p->z + (v->z + h);
     r = CollisionMap_GetWallShapeAt(t.x, t.z);
     if (r)
       return r;
   }
   done:
-  M2C_FIELD(p, s32 *, 0) = t.x;
+  p->x = t.x;
 
-  p->posX = t.y;
-  p->posY = t.z;
+  p->y = t.y;
+  p->z = t.z;
   return c;
 }
 
-u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
+u8 CollisionMap_ReflectAngle(struct Vec3 *arg0, struct Vec3 *arg1, u8 arg2)
 {
   struct Vec3 v;
   s32 a;
@@ -1055,13 +1055,13 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
   a = CollisionMap_SweepAllWalls(arg0, arg1);
   if (a != 0)
   {
-    y = arg1->posY;
+    y = arg1->z;
     if (a == 1)
     {
       probe:
-      v.x = M2C_FIELD(arg0, s32 *, 0);
+      v.x = arg0->x;
 
-      v.z = arg0->posY + y;
+      v.z = arg0->z + y;
       a = CollisionMap_GetWallShapeAt(v.x, v.z);
       a = (a) ? (64) : (0);
     }
@@ -1069,7 +1069,7 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
     {
       if (a == 2)
       {
-        if (M2C_FIELD(arg1, s32 *, 0) + y <= 0)
+        if (arg1->x + y <= 0)
         {
           goto probe;
         }
@@ -1079,7 +1079,7 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
       {
         if (a == 3)
         {
-          if (y - M2C_FIELD(arg1, s32 *, 0) <= 0)
+          if (y - arg1->x <= 0)
           {
             goto probe;
           }
@@ -1089,7 +1089,7 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
         {
           if (a == 4)
           {
-            if (M2C_FIELD(arg1, s32 *, 0) - y <= 0)
+            if (arg1->x - y <= 0)
             {
               goto probe;
             }
@@ -1097,7 +1097,7 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
           }
           else
           {
-            if (-M2C_FIELD(arg1, s32 *, 0) - y <= 0)
+            if (-arg1->x - y <= 0)
             {
               goto probe;
             }
@@ -1111,39 +1111,39 @@ u8 CollisionMap_ReflectAngle(struct Entity *arg0, struct Entity *arg1, u8 arg2)
   return arg2;
 }
 
-u16 Vec3_Normalize(struct Entity *arg0)
+u16 Vec3_Normalize(struct Vec3 *arg0)
 {
   s32 temp_r0;
   s32 temp_r1;
   s32 temp_r2;
   u16 temp_r4;
-  temp_r0 = M2C_FIELD(arg0, s32 *, 0) >> 8;
-  temp_r1 = arg0->posX >> 8;
-  temp_r2 = arg0->posY >> 8;
+  temp_r0 = arg0->x >> 8;
+  temp_r1 = arg0->y >> 8;
+  temp_r2 = arg0->z >> 8;
   temp_r4 = Sqrt(temp_r0 * temp_r0 + temp_r1 * temp_r1 + temp_r2 * temp_r2);
-  M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) / ((s32) temp_r4);
-  arg0->posX = arg0->posX / ((s32) temp_r4);
-  arg0->posY = arg0->posY / ((s32) temp_r4);
+  arg0->x = arg0->x / ((s32) temp_r4);
+  arg0->y = arg0->y / ((s32) temp_r4);
+  arg0->z = arg0->z / ((s32) temp_r4);
   return temp_r4;
 }
 
-s32 VecXZ_ClampLength(struct Entity *arg0, s32 arg1)
+s32 VecXZ_ClampLength(struct Vec3 *arg0, s32 arg1)
 {
   s32 d;
   s32 c;
   s32 a;
-  a = M2C_FIELD(arg0, s32 *, 0);
+  a = arg0->x;
   if (0 > a)
   {
     a = -a;
   }
-  if (arg0->posY < 0)
+  if (arg0->z < 0)
   {
-    c = -arg0->posY;
+    c = -arg0->z;
   }
   else
   {
-    c = arg0->posY;
+    c = arg0->z;
   }
   if (a < c)
   {
@@ -1155,25 +1155,25 @@ s32 VecXZ_ClampLength(struct Entity *arg0, s32 arg1)
   }
   if (arg1 < d)
   {
-    M2C_FIELD(arg0, s32 *, 0) = arg1 * M2C_FIELD(arg0, s32 *, 0) / d;
-    arg0->posY = arg0->posY * arg1 / d;
+    arg0->x = arg1 * arg0->x / d;
+    arg0->z = arg0->z * arg1 / d;
   }
   return d;
 }
 
-s32 VecXZ_ClampAndDecelerate(struct Entity *v, s32 lim, s32 dec)
+s32 VecXZ_ClampAndDecelerate(struct Vec3 *v, s32 lim, s32 dec)
 {
   s32 b;
   s32 a;
   s32 v0;
   s32 d;
   s32 t;
-  a = M2C_FIELD(v, s32 *, 0);
+  a = v->x;
   if (a < 0)
   {
     a = -a;
   }
-  b = v->posY;
+  b = v->z;
   if (b < 0)
   {
     b = -b;
@@ -1188,23 +1188,23 @@ s32 VecXZ_ClampAndDecelerate(struct Entity *v, s32 lim, s32 dec)
   }
   if (d > lim)
   {
-    M2C_FIELD(v, s32 *, 0) = M2C_FIELD(v, s32 *, 0) * lim / d;
-    v0 = v->posY * lim;
-    v->posY = v0 / d;
+    v->x = v->x * lim / d;
+    v0 = v->z * lim;
+    v->z = v0 / d;
   }
   else
   {
     if (d > dec)
     {
-      a = M2C_FIELD(v, s32 *, 0) * dec / d;
-      b = v->posY * dec / d;
-      M2C_FIELD(v, s32 *, 0) -= a;
-      v->posY -= b;
+      a = v->x * dec / d;
+      b = v->z * dec / d;
+      v->x -= a;
+      v->z -= b;
     }
     else
     {
       d = 0;
-      v->posY = (M2C_FIELD(v, s32 *, 0) = d);
+      v->z = (v->x = d);
     }
   }
   return d;
@@ -1345,15 +1345,15 @@ void Graphics_LoadPaletteCycled(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 a
   Palette_LoadSlot(arg1, 0, b);
 }
 
-s32 Direction_FromVelocity(struct Entity *arg0)
+s32 Direction_FromVelocity(struct Vec3 *arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
   s32 temp_r1;
-  temp_r1 = M2C_FIELD(arg0, s32 *, 0);
+  temp_r1 = arg0->x;
   if (temp_r1 > 0)
   {
-    temp_r0 = M2C_FIELD(arg0, s32 *, 8);
+    temp_r0 = arg0->z;
     if (temp_r0 > 0)
     {
       return 7;
@@ -1366,7 +1366,7 @@ s32 Direction_FromVelocity(struct Entity *arg0)
   }
   if (0 > temp_r1)
   {
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 8);
+    temp_r0_2 = arg0->z;
     if (temp_r0_2 > 0)
     {
       return 1;
@@ -1377,7 +1377,7 @@ s32 Direction_FromVelocity(struct Entity *arg0)
     }
     return 2;
   }
-  if (M2C_FIELD(arg0, s32 *, 8) > 0 || M2C_FIELD(arg0, s32 *, 8) >= 0)
+  if (arg0->z > 0 || M2C_FIELD(arg0, s32 *, 8) >= 0)
   {
     return 0;
   }
@@ -1398,17 +1398,17 @@ void Entity8A_Draw(struct Entity *arg0)
     t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
     if (M2C_FIELD(arg0, s32 *, 0x44) & 0xF00)
     {
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), t, 1);
+      Sprite_SetAffine(arg0->sprite, t, 1);
     }
     else
     {
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), t, 0);
+      Sprite_SetAffine(arg0->sprite, t, 0);
     }
     Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
   }
 }
 
-struct Entity *Entity8A_Spawn(struct Entity *arg0, s32 arg1)
+struct Entity *Entity8A_Spawn(struct Vec3 *arg0, s32 arg1)
 {
   struct Entity *temp_r0;
   temp_r0 = Entity_CreateEffect(0x8A, 0x8A);
@@ -1419,9 +1419,9 @@ struct Entity *Entity8A_Spawn(struct Entity *arg0, s32 arg1)
   temp_r0->callback = Entity8A_Draw;
   Sprite_SetPriorityOffset(temp_r0->sprite, 8);
   M2C_FIELD(temp_r0, s32 *, 0x44) = arg1;
-  temp_r0->posX = M2C_FIELD(arg0, s32 *, 0);
-  temp_r0->posY = arg0->posX;
-  temp_r0->posZ = arg0->posY;
+  temp_r0->posX = arg0->x;
+  temp_r0->posY = arg0->y;
+  temp_r0->posZ = arg0->z;
   temp_r0->state = 0;
   return temp_r0;
 }
@@ -1446,7 +1446,7 @@ struct Entity *Entity8A_SpawnWithVelocity(struct Vec3 *arg0, struct Vec3 *arg1, 
   return temp_r0;
 }
 
-struct Entity *Entity8A_SpawnWithAccel(struct Entity *arg0, struct Entity *arg1, struct Vec3 *arg2, s32 arg3)
+struct Entity *Entity8A_SpawnWithAccel(struct Vec3 *arg0, struct Vec3 *arg1, struct Vec3 *arg2, s32 arg3)
 {
   struct Entity *temp_r0;
   temp_r0 = Entity_CreateEffect(0x8A, 0x8A);
@@ -1457,12 +1457,12 @@ struct Entity *Entity8A_SpawnWithAccel(struct Entity *arg0, struct Entity *arg1,
   temp_r0->callback = Entity8A_Draw;
   Sprite_SetPriorityOffset(temp_r0->sprite, 8);
   M2C_FIELD(temp_r0, s32 *, 0x44) = arg3;
-  temp_r0->posX = M2C_FIELD(arg0, s32 *, 0);
-  temp_r0->posY = arg0->posX;
-  temp_r0->posZ = arg0->posY;
-  temp_r0->velX = M2C_FIELD(arg1, s32 *, 0);
-  temp_r0->velY = arg1->posX;
-  temp_r0->velZ = arg1->posY;
+  temp_r0->posX = arg0->x;
+  temp_r0->posY = arg0->y;
+  temp_r0->posZ = arg0->z;
+  temp_r0->velX = arg1->x;
+  temp_r0->velY = arg1->y;
+  temp_r0->velZ = arg1->z;
   temp_r0->accelX = arg2->x;
   temp_r0->accelY = arg2->y;
   temp_r0->accelZ = arg2->z;

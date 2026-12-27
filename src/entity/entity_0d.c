@@ -2,8 +2,8 @@
 
 void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   struct Entity *r;
   struct Entity0BStats *t;
@@ -25,23 +25,23 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   {
     return;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-  ((struct Entity *) v)->posX = self->velY + self->accelY;
-  ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-  M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
-  ((struct Entity *) z)->posX = 0;
-  ((struct Entity *) z)->posY = 0;
-  tmp = Vec3_GetDirection8(z, v, z);
+  v.x = self->velX + self->accelX;
+  ((struct Entity *) (&v))->posX = self->velY + self->accelY;
+  ((struct Entity *) (&v))->posY = self->velZ + self->accelZ;
+  z.x = 0;
+  ((struct Entity *) (&z))->posX = 0;
+  ((struct Entity *) (&z))->posY = 0;
+  tmp = Vec3_GetDirection8(&z, &v, &z);
   if (MapCollision_TestDir(&self->posX, tmp) == 0)
   {
-    self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-    self->posY += ((struct Entity *) v)->posX;
-    self->posZ += ((struct Entity *) v)->posY;
-    M2C_FIELD(q, s16 *, 2) &= ~1;
+    self->posX += v.x;
+    self->posY += ((struct Entity *) (&v))->posX;
+    self->posZ += ((struct Entity *) (&v))->posY;
+    *((s16 *) (&q->unk_02)) &= ~1;
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) |= 1;
+    q->unk_02 |= 1;
   }
   Vec3_DecayByTimeScale(&self->accelX, 0x20);
   if (((u8) (self->type - 13)) > 1 && self->type != 66 || (r = Entity_FindTargetablePlayerInRadius(self, 0xB504)) != 0 && Entity_IsPointOutsideHomeRange(self, &r->posX) == 0)
@@ -58,7 +58,7 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) &= ~2;
+    *((s16 *) (&q->unk_02)) &= ~2;
   }
   if (Entity0B_IsPlayerInRange(self) != 0)
   {
@@ -66,7 +66,7 @@ void Entity0B_UpdateCommon(struct Entity *self, void (**arg1)(u8 *, u8 *))
   }
   else
   {
-    M2C_FIELD(q, s16 *, 2) &= ~4;
+    *((s16 *) (&q->unk_02)) &= ~4;
   }
   if (!(((s16) q->unk_02) & 0x8000))
   {

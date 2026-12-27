@@ -234,7 +234,7 @@ void Entity3B_State6(struct Entity *self, struct Entity3BData *data)
   temp_r1 = data->unk_08;
   if (temp_r1 != 0)
   {
-    M2C_FIELD(ENTITY_DATA(temp_r1, Entity3BData), s32 *, 0) = 1;
+    *((s32 *) (&ENTITY_DATA(temp_r1, Entity3BData)->unk_00)) = 1;
   }
   Entity_Destroy(self);
 }
@@ -245,7 +245,7 @@ void Entity3B_State7(struct Entity *self, struct Entity3BData *data)
   temp_r1 = data->unk_08;
   if (temp_r1 != 0)
   {
-    M2C_FIELD(ENTITY_DATA(temp_r1, Entity3BData), s32 *, 0) = 1;
+    *((s32 *) (&ENTITY_DATA(temp_r1, Entity3BData)->unk_00)) = 1;
   }
   Enemy_DropRewards(self, &self->posX, self->type);
   Entity_Destroy(self);
@@ -253,8 +253,8 @@ void Entity3B_State7(struct Entity *self, struct Entity3BData *data)
 
 void Entity3B_Update(struct Entity *self)
 {
-  s32 v[3];
-  s32 z[3];
+  struct Vec3 v;
+  struct Vec3 z;
   s32 tmp;
   struct Entity *r;
   struct Entity3BStats *t;
@@ -278,18 +278,18 @@ void Entity3B_Update(struct Entity *self)
   }
   if (!(q->unk_02 & 0x400))
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = self->velX + self->accelX;
-    ((struct Entity *) v)->posX = self->velY + self->accelY;
-    ((struct Entity *) v)->posY = self->velZ + self->accelZ;
-    M2C_FIELD((struct Entity *) z, s32 *, 0) = 0;
-    ((struct Entity *) z)->posX = 0;
-    ((struct Entity *) z)->posY = 0;
-    tmp = Vec3_GetDirection8(z, v, z);
+    v.x = self->velX + self->accelX;
+    ((struct Entity *) &v)->posX = self->velY + self->accelY;
+    ((struct Entity *) &v)->posY = self->velZ + self->accelZ;
+    z.x = 0;
+    ((struct Entity *) &z)->posX = 0;
+    ((struct Entity *) &z)->posY = 0;
+    tmp = Vec3_GetDirection8(&z, &v, &z);
     if (MapCollision_TestDir(&self->posX, tmp) == 0)
     {
-      self->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      self->posY += ((struct Entity *) v)->posX;
-      self->posZ += ((struct Entity *) v)->posY;
+      self->posX += v.x;
+      self->posY += ((struct Entity *) &v)->posX;
+      self->posZ += ((struct Entity *) &v)->posY;
       q->unk_02 &= 0xFFFE;
     }
     else

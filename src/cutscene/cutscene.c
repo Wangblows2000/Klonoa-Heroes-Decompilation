@@ -82,7 +82,7 @@ void *Cutscene_FindContextById(struct StoryCmdInfo *arg0, s16 arg1)
   s32 var_r4;
   u8 *var_r3;
   var_r4 = 0;
-  var_r3 = M2C_FIELD(arg0, void **, 0x100);
+  var_r3 = arg0->unk_100;
   while (var_r4 <= 0xF)
   {
     if (M2C_FIELD(var_r3, u32 *, 0xB0) != 0 && M2C_FIELD(var_r3 + 0xbc, s16 *, 0x0) == arg1)
@@ -196,17 +196,17 @@ void Cutscene_Init(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
     Motion2D_Clear(temp_r4);
     temp_r5 = ((u8 *) arg0) + 0x218;
     Motion2D_Clear(temp_r5);
-    M2C_FIELD(temp_r4, s32 *, 0) = 0;
+    *((s32 *) (&temp_r4->unk_00)) = 0;
     temp_r4->unk_04 = 0;
-    M2C_FIELD(temp_r5, s32 *, 0) = 0xF000;
+    *((s32 *) (&temp_r5->unk_00)) = 0xF000;
     temp_r5->unk_04 = 0xA000;
     temp_r5_2 = ((u8 *) arg0) + 0x258;
     Motion2D_Clear(temp_r5_2);
     temp_r4_2 = ((u8 *) arg0) + 0x298;
     Motion2D_Clear(temp_r4_2);
-    M2C_FIELD(temp_r5_2, s32 *, 0) = 0;
+    *((s32 *) (&temp_r5_2->unk_00)) = 0;
     temp_r5_2->unk_04 = 0;
-    M2C_FIELD(temp_r4_2, s32 *, 0) = 0xF000;
+    *((s32 *) (&temp_r4_2->unk_00)) = 0xF000;
     temp_r4_2->unk_04 = 0xA000;
     arg0->unk_1AC = 6;
     Cutscene_InitLcdRegs(arg0->unk_334);
@@ -235,7 +235,7 @@ void CutsceneMover_TickTimer(struct LogoWork *arg0)
       temp_r1 = arg0->unk_20;
       if (temp_r1 & 2)
       {
-        M2C_FIELD(arg0, s32 *, 0) = arg0->unk_18;
+        *((s32 *) (&arg0->unk_00)) = arg0->unk_18;
         arg0->unk_20 = temp_r1 ^ 2;
       }
       temp_r1_2 = arg0->unk_20;
@@ -300,15 +300,15 @@ void CutsceneContext_RunScript(struct LogoWork *arg0, struct LogoWork *arg1)
 void Cutscene_ClampScale(struct LogoWork *arg0)
 {
   s32 max = 0x200;
-  if (M2C_FIELD(arg0, s32 *, 0) > max)
+  if (*((s32 *) (&arg0->unk_00)) > max)
   {
-    M2C_FIELD(arg0, s32 *, 0) = max;
+    *((s32 *) (&arg0->unk_00)) = max;
   }
   else
   {
-    if (M2C_FIELD(arg0, s32 *, 0) < 0)
+    if (*((s32 *) (&arg0->unk_00)) < 0)
     {
-      M2C_FIELD(arg0, s32 *, 0) = 0;
+      *((s32 *) (&arg0->unk_00)) = 0;
     }
   }
   if (arg0->unk_04 > max)
@@ -733,14 +733,14 @@ s32 CutsceneSprite_DrawText(struct CutsceneSpriteInfo *a, struct LogoWork *b, u3
     a->unk_B0 &= ~8;
     if (a->unk_E0 != 0)
     {
-      a->unk_D4 = StoryText_BufferString(M2C_FIELD(b, s32 *, 0x194), a->unk_E0, a->unk_D8, a->unk_D3);
+      a->unk_D4 = StoryText_BufferString(b->unk_194, a->unk_E0, a->unk_D8, a->unk_D3);
       n = 1;
     }
     else
     {
       if (b->unk_320 != 0)
       {
-        a->unk_E0 = StoryArchive_GetFile(M2C_FIELD(b, s32 *, 0x320), a->unk_C0);
+        a->unk_E0 = StoryArchive_GetFile(b->unk_320, a->unk_C0);
         if (5 == a->unk_BC)
         {
           t = SceneViewed_GetStageMask(b->unk_318, b->unk_31E);
@@ -751,7 +751,7 @@ s32 CutsceneSprite_DrawText(struct CutsceneSpriteInfo *a, struct LogoWork *b, u3
         }
         if (a->unk_E0 != 0)
         {
-          a->unk_D4 = StoryText_BufferString(M2C_FIELD(b, s32 *, 0x194), a->unk_E0, a->unk_D8, a->unk_D3);
+          a->unk_D4 = StoryText_BufferString(b->unk_194, a->unk_E0, a->unk_D8, a->unk_D3);
           n++;
         }
       }
@@ -852,7 +852,7 @@ void Cutscene_UpdateWindowRegs(struct LogoWork *a, s32 b, s32 c, struct LogoWork
       }
     }
   }
-  t = M2C_FIELD(d, s32 *, 0) >> 8;
+  t = *((s32 *) (&d->unk_00)) >> 8;
   if (t < 0)
   {
     t = 0;
@@ -865,7 +865,7 @@ void Cutscene_UpdateWindowRegs(struct LogoWork *a, s32 b, s32 c, struct LogoWork
     }
   }
   x0 = t;
-  t = M2C_FIELD(e, s32 *, 0) >> 8;
+  t = *((s32 *) (&e->unk_00)) >> 8;
   if (t < 0)
   {
     t = 0;
@@ -1156,7 +1156,7 @@ void Cutscene_Draw(struct LogoWork *arg0, s32 arg1, s32 arg2)
   if (arg0->unk_E4 & 2)
   {
     arg0->unk_E4 &= ~2;
-    StoryBg_Load(arg0->unk_108, arg2, arg0->unk_2E4, arg0->unk_2E8, M2C_FIELD(arg0, s32 *, 0x2F0), &arg0->unk_300, &arg0->unk_304, &arg0->unk_2F4, arg0->unk_30C);
+    StoryBg_Load(arg0->unk_108, arg2, arg0->unk_2E4, arg0->unk_2E8, arg0->unk_2F0, &arg0->unk_300, &arg0->unk_304, &arg0->unk_2F4, arg0->unk_30C);
     StoryObj_Load(arg0->unk_1A8, arg2, arg0->unk_308);
   }
   else
@@ -1171,7 +1171,7 @@ void Cutscene_Draw(struct LogoWork *arg0, s32 arg1, s32 arg2)
     switch (arg0->unk_2DA)
     {
       case 0:
-        StoryBg_DecompressPart0(arg0->unk_108, M2C_FIELD(arg0, s32 *, 0x2F0), &arg0->unk_2F4);
+        StoryBg_DecompressPart0(arg0->unk_108, arg0->unk_2F0, &arg0->unk_2F4);
         break;
 
       case 1:
@@ -1180,7 +1180,7 @@ void Cutscene_Draw(struct LogoWork *arg0, s32 arg1, s32 arg2)
         break;
 
       case 2:
-        StoryBg_UploadPart0(arg0->unk_108, arg0->unk_2E4, M2C_FIELD(arg0, s32 *, 0x2F0));
+        StoryBg_UploadPart0(arg0->unk_108, arg0->unk_2E4, arg0->unk_2F0);
         break;
 
       case 3:
@@ -1189,7 +1189,7 @@ void Cutscene_Draw(struct LogoWork *arg0, s32 arg1, s32 arg2)
         break;
 
       case 4:
-        StoryBg_BuildMap(arg0->unk_108, arg0->unk_2E8, M2C_FIELD(arg0, s32 *, 0x2F0), &arg0->unk_2F4, arg0->unk_30C);
+        StoryBg_BuildMap(arg0->unk_108, arg0->unk_2E8, arg0->unk_2F0, &arg0->unk_2F4, arg0->unk_30C);
         Cutscene_UpdateBg0ColorMode((Big_033168 *) arg0, arg0->unk_2F0);
         StoryObj_Load(arg0->unk_1A8, arg2, arg0->unk_308);
         if (((u8) arg0->unk_1AC) != 6)
@@ -1211,19 +1211,19 @@ void Cutscene_Draw(struct LogoWork *arg0, s32 arg1, s32 arg2)
     switch (arg0->unk_2DA)
     {
       case 0:
-        StoryPicture2_Load(arg0->unk_108, M2C_FIELD(arg0, s32 *, 0x2F0));
+        StoryPicture2_Load(arg0->unk_108, arg0->unk_2F0);
         break;
 
       case 2:
-        StoryPicture2_QueueSlice(arg0->unk_108, arg0->unk_2E4, 0, 2, M2C_FIELD(arg0, s32 *, 0x2F0));
+        StoryPicture2_QueueSlice(arg0->unk_108, arg0->unk_2E4, 0, 2, arg0->unk_2F0);
         break;
 
       case 3:
-        StoryPicture2_QueueSlice(arg0->unk_108, arg0->unk_2E4, 1, 2, M2C_FIELD(arg0, s32 *, 0x2F0));
+        StoryPicture2_QueueSlice(arg0->unk_108, arg0->unk_2E4, 1, 2, arg0->unk_2F0);
         break;
 
       case 4:
-        StoryPicture2_ShowMap(arg0->unk_108, arg0->unk_2E8, M2C_FIELD(arg0, s32 *, 0x2F0));
+        StoryPicture2_ShowMap(arg0->unk_108, arg0->unk_2E8, arg0->unk_2F0);
         Cutscene_UpdateBg0ColorMode((Big_033168 *) arg0, arg0->unk_2F0);
         break;
 

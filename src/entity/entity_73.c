@@ -35,9 +35,9 @@ void Entity73_SetScrollAndWindow(s32 i, s32 x, s32 y)
     {
       x0 = 0;
     }
-    if (x0 > ((struct GameState *) (&gGameState_00B254))->unk_E4)
+    if (x0 > ((struct GameState *) &gGameState_00B254)->unk_E4)
     {
-      x0 = ((struct GameState *) (&gGameState_00B254))->unk_E4;
+      x0 = ((struct GameState *) &gGameState_00B254)->unk_E4;
     }
     k = x + 0x100;
     x1 = k - gEntity73FrameCentres_00B254[i][0];
@@ -45,9 +45,9 @@ void Entity73_SetScrollAndWindow(s32 i, s32 x, s32 y)
     {
       x1 = 0;
     }
-    if (x1 > ((struct GameState *) (&gGameState_00B254))->unk_E4)
+    if (x1 > ((struct GameState *) &gGameState_00B254)->unk_E4)
     {
-      x1 = ((struct GameState *) (&gGameState_00B254))->unk_E4;
+      x1 = ((struct GameState *) &gGameState_00B254)->unk_E4;
     }
   }
   {
@@ -57,9 +57,9 @@ void Entity73_SetScrollAndWindow(s32 i, s32 x, s32 y)
     {
       y0 = 0;
     }
-    if (y0 > ((struct GameState *) (&gGameState_00B254))->unk_E6)
+    if (y0 > ((struct GameState *) &gGameState_00B254)->unk_E6)
     {
-      y0 = ((struct GameState *) (&gGameState_00B254))->unk_E6;
+      y0 = ((struct GameState *) &gGameState_00B254)->unk_E6;
     }
     k = y + 0x100;
     y1 = k - gEntity73FrameCentres_00B254[i][1];
@@ -67,9 +67,9 @@ void Entity73_SetScrollAndWindow(s32 i, s32 x, s32 y)
     {
       y1 = 0;
     }
-    if (y1 > ((struct GameState *) (&gGameState_00B254))->unk_E6)
+    if (y1 > ((struct GameState *) &gGameState_00B254)->unk_E6)
     {
-      y1 = ((struct GameState *) (&gGameState_00B254))->unk_E6;
+      y1 = ((struct GameState *) &gGameState_00B254)->unk_E6;
     }
   }
   IoRegs_Set(0x4000040, (x0 & 0xFF) << 8 | x1 & 0xFF);
@@ -80,9 +80,9 @@ void Entity73_UpdateScrollFromParent(struct Entity *arg0)
 {
   struct Entity73Data *p = ENTITY_DATA(arg0, Entity73Data);
   struct Entity *q = ENTITY_DATA(arg0, Entity73Data)->unk_00;
-  s32 x = (q->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-  s32 y = (q->posZ >> 8) - ((struct Input *) (&gInput))->unk_64;
-  Entity73_SetScrollAndWindow(M2C_FIELD(p, s8 *, 0xD), x, y);
+  s32 x = (q->posX >> 8) - gInput.unk_62;
+  s32 y = (q->posZ >> 8) - gInput.unk_64;
+  Entity73_SetScrollAndWindow((s8) p->unk_0D, x, y);
 }
 
 struct Entity *Entity73_SpawnFromParent(struct Entity *a)
@@ -271,7 +271,7 @@ void Entity73_State9(struct Entity *self, struct Entity73Data *data)
       self->posX = (u32) temp_r0_3->posX;
       self->posY = temp_r0_3->posY;
       self->posZ = temp_r0_3->posZ;
-      Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+      Battle_AttackNearest(self, self->unk_2D, 1, 0);
     }
   }
 }

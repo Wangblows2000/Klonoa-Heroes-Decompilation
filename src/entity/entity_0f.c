@@ -19,7 +19,7 @@ s32 Entity0D_SpawnEffectOnTwoTargets(struct Entity *self, s32 arg1)
   do
   {
     p = Collision_NextByCategory(self, &self->posX, &k, 3, &z);
-    if (p != 0 && p->flags & 0x800000 && M2C_FIELD(p->stats, s16 *, 0) > 0)
+    if (p != 0 && p->flags & 0x800000 && p->stats->unk_00 > 0)
     {
       for (i = 0; i < 2; i++)
       {
@@ -50,7 +50,7 @@ s32 Entity0D_SpawnEffectOnTwoTargets(struct Entity *self, s32 arg1)
 
 s32 Entity0D_ApplyEffectToTarget(struct Entity *arg0)
 {
-  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity66_SpawnOnTarget(arg0, 0xD) != 0)
+  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity66_SpawnOnTarget(arg0, 0xD) != 0)
   {
     return 1;
   }
@@ -59,7 +59,7 @@ s32 Entity0D_ApplyEffectToTarget(struct Entity *arg0)
 
 s32 Entity0E_ApplyEffectToTarget(struct Entity *arg0)
 {
-  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity66_SpawnOnTarget(arg0, 0xE) != 0)
+  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity66_SpawnOnTarget(arg0, 0xE) != 0)
   {
     return 1;
   }
@@ -68,7 +68,7 @@ s32 Entity0E_ApplyEffectToTarget(struct Entity *arg0)
 
 s32 Entity42_ApplyEffectToTarget(struct Entity *arg0)
 {
-  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity66_SpawnOnTarget(arg0, 0x42) != 0)
+  if (((u32) arg0->type) > 0x4FU || !(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity66_SpawnOnTarget(arg0, 0x42) != 0)
   {
     return 1;
   }

@@ -40,7 +40,7 @@ s32 TopicMenu_BuildUnlockedBits(s32 arg0, u8 *arg1)
   s32 c;
   u32 v;
   p = Archive_GetFile(Archive_GetFile(gMenuPack, 8), 5);
-  n = M2C_FIELD(p, s32 *, 0);
+  n = *((s32 *) (&p->unk_00));
   c = 0;
   for (i = 0; i < n; i++)
   {
@@ -336,7 +336,7 @@ void TopicMenu_DrawDetailText(struct TopicMenuWork *arg0, s32 arg1)
   x = (20 - x) / 2;
   b = ((u8 *) arg0) + 0x848;
   *h += ((s32 (*)(s32 a, s32 b, u16 *c, void *d, s32 e, s32 f, s32 g)) Text_DrawToBg)(x, 0, t, b, z, *h, k = 17);
-  *h += ((s32 (*)(s32 a, s32 b, void *c, void *d, s32 e, s32 f, s32 g, s32 h, s32 i)) Text_DrawLinesToBg)(0, 4, Archive_GetFile(Archive_GetFile(arg0->unk_04, arg1), 1), b, z, *h, k, M2C_FIELD(arg0, s8 *, 0xD), 6);
+  *h += ((s32 (*)(s32 a, s32 b, void *c, void *d, s32 e, s32 f, s32 g, s32 h, s32 i)) Text_DrawLinesToBg)(0, 4, Archive_GetFile(Archive_GetFile(arg0->unk_04, arg1), 1), b, z, *h, k, (s8) arg0->unk_0D, 6);
   ((u16 (*)(void *a, s32 b, s32 c)) VramQueue_AddVram)(b, 0x400, 0x3800);
 }
 
@@ -362,16 +362,16 @@ void TopicMenu_SetFadeLevel(s32 arg0)
 void TopicMenu_UpdateCursorSprite(struct TopicMenuWork *arg0)
 {
   struct Vec3 v;
-  s32 w[3];
+  struct Vec3 w;
   s32 *p;
   s32 *q;
   v.x = arg0->unk_20 + 0xB400;
   v.z = arg0->unk_24 + 0x1400;
-  M2C_FIELD((struct Entity *) w, s32 *, 0) = v.x - arg0->unk_104C >> 4;
-  ((struct Entity *) w)->posY = v.z - arg0->unk_1054 >> 4;
-  VecXZ_ClampLength(w, 0x100);
-  arg0->unk_104C += M2C_FIELD((struct Entity *) w, s32 *, 0);
-  arg0->unk_1054 += ((struct Entity *) w)->posY;
+  w.x = v.x - arg0->unk_104C >> 4;
+  ((struct Entity *) &w)->posY = v.z - arg0->unk_1054 >> 4;
+  VecXZ_ClampLength(&w, 0x100);
+  arg0->unk_104C += w.x;
+  arg0->unk_1054 += ((struct Entity *) &w)->posY;
   Sprite_DrawBlend(arg0->unk_1048, &arg0->unk_104C, arg0->unk_1058);
 }
 
@@ -509,36 +509,36 @@ void TopicMenu_StateFadeIn(struct TopicMenuWork *arg0)
 void TopicMenu_StateList(struct TopicMenuWork *arg0)
 {
   u32 var_r0;
-  if (0x40 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x40 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_09 + 1;
     goto block_8;
   }
-  if (0x80 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x80 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_09 - 1;
     goto block_8;
   }
-  if (0x20 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x20 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_09 - 6;
     goto block_8;
   }
-  if (0x10 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x10 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_09 + 6;
     block_8:
     arg0->unk_09 = var_r0;
 
   }
-  if (0xA & ((struct Input *) (&gInput))->unk_0A)
+  if (0xA & gInput.unk_0A)
   {
     arg0->unk_08 += 4;
     m4aSongNumStart(0x26F);
   }
   else
   {
-    if (1 & ((struct Input *) (&gInput))->unk_0A)
+    if (1 & gInput.unk_0A)
     {
       arg0->unk_08 += 1;
       m4aSongNumStart(0x79);
@@ -591,33 +591,33 @@ void TopicMenu_StateOpenDetail(struct TopicMenuWork *arg0)
   }
   arg0->unk_0F = arg0->unk_0D;
   TopicMenu_SetDetailWindowPos(arg0, arg0->unk_20 >> 8, arg0->unk_24 >> 8);
-  TopicMenu_DrawListTitles(arg0, M2C_FIELD(arg0, s8 *, 9), arg0->unk_0A);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
   TopicMenu_UpdateCursorSprite(arg0);
 }
 
 void TopicMenu_StateDetail(struct TopicMenuWork *arg0)
 {
   u32 var_r0;
-  if (0x40 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x40 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_0D - 1;
     goto block_4;
   }
-  if (0x80 & ((struct Input *) (&gInput))->unk_0C)
+  if (0x80 & gInput.unk_0C)
   {
     var_r0 = arg0->unk_0D + 1;
     block_4:
     arg0->unk_0D = var_r0;
 
   }
-  if (2 & ((struct Input *) (&gInput))->unk_0A)
+  if (2 & gInput.unk_0A)
   {
     arg0->unk_08 += 1;
     m4aSongNumStart(0x26F);
   }
   else
   {
-    if (8 & ((struct Input *) (&gInput))->unk_0A)
+    if (8 & gInput.unk_0A)
     {
       arg0->unk_08 += 2;
       m4aSongNumStart(0x26F);
@@ -720,12 +720,12 @@ void TopicMenu_Init(void)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  ((struct Input *) (&gInput))->unk_62 = 0;
-  ((struct Input *) (&gInput))->unk_64 = 0;
-  ((struct TopicMenuWork *) gSharedWork)->unk_18 = ((struct GameState *) (&gGameState))->unk_E4;
-  ((struct TopicMenuWork *) gSharedWork)->unk_1A = ((struct GameState *) (&gGameState))->unk_E6;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0U;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0U;
+  gInput.unk_62 = 0;
+  gInput.unk_64 = 0;
+  ((struct TopicMenuWork *) gSharedWork)->unk_18 = gGameState.unk_E4;
+  ((struct TopicMenuWork *) gSharedWork)->unk_1A = gGameState.unk_E6;
+  gGameState.unk_E4 = 0xF0U;
+  gGameState.unk_E6 = 0xA0U;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   TopicMenu_SetBgControl();
@@ -783,14 +783,14 @@ void BossTimer_Save(void)
 {
   u32 v0;
   v0 = gBossState.unk_0C;
-  ((struct MapFlags *) (&gGlobalVars))->unk_178 = v0;
-  ((struct MapFlags *) (&gGlobalVars))->unk_17A = gBossState.unk_0C >> 0x10;
+  ((struct MapFlags *) &gGlobalVars)->unk_178 = v0;
+  ((struct MapFlags *) &gGlobalVars)->unk_17A = gBossState.unk_0C >> 0x10;
 }
 
 void BossTimer_Load(void)
 {
   s32 v0;
-  v0 = ((struct MapFlags *) (&gGlobalVars))->unk_178 + (((struct MapFlags *) (&gGlobalVars))->unk_17A << 0x10);
+  v0 = ((struct MapFlags *) &gGlobalVars)->unk_178 + (((struct MapFlags *) &gGlobalVars)->unk_17A << 0x10);
   gBossState.unk_0C = v0;
 }
 
@@ -810,7 +810,7 @@ void BossTimer_Resume(void)
 void BossTimer_Stop(void)
 {
   u32 temp_r0;
-  temp_r0 = gBossState.unk_0C + (((s32) ((struct GameState *) (&gGameState))->unk_16C) - gBossState.unk_08);
+  temp_r0 = gBossState.unk_0C + (((s32) gGameState.unk_16C) - gBossState.unk_08);
   gBossState.unk_0C = temp_r0;
   if (temp_r0 > 0x57E3FU)
   {
@@ -825,10 +825,10 @@ void Entity_ApplyPlacement(struct Entity *arg0, struct Entity *arg1)
   struct EnemyStatsInfo *temp_r2;
   if (arg1 != 0)
   {
-    arg0->posX = M2C_FIELD(arg1, s16 *, 4) << 8;
+    arg0->posX = *((s16 *) (&arg1->posX)) << 8;
     arg0->posY = ((s8) arg1->substate) << 8;
     arg0->posZ = M2C_FIELD(arg1, s16 *, 6) << 8;
-    temp_r2 = EnemyStats_GetEntry(0, M2C_FIELD(arg1, s16 *, 0));
+    temp_r2 = EnemyStats_GetEntry(0, *((s16 *) (&arg1->active)));
     if (arg1->posY == 0x64)
     {
       arg1->posY = temp_r2->unk_20;
@@ -846,9 +846,9 @@ void Entity_ApplyPlacement(struct Entity *arg0, struct Entity *arg1)
     {
       M2C_FIELD(arg1, s16 *, 0x1E) = temp_r2->unk_00;
     }
-    if (((s32) M2C_FIELD(arg1, s16 *, 0x1C)) < 0)
+    if (((s32) (*((s16 *) (&arg1->accelX)))) < 0)
     {
-      M2C_FIELD(arg1, s16 *, 0x1C) = 0;
+      *((s16 *) (&arg1->accelX)) = 0;
     }
   }
 }
@@ -882,7 +882,7 @@ void Entity_ScaleStatsPercent(struct Entity *self, s32 arg1)
   temp_r4->unk_14 = ScalePercentClamped((s16) temp_r4->unk_14, arg1);
   temp_r4->unk_16 = ScalePercentClamped((s16) temp_r4->unk_16, arg1);
   temp_r4->unk_18 = ScalePercentClamped(temp_r4->unk_18, arg1);
-  M2C_FIELD(temp_r4, s16 *, 0x1A) = ScalePercentClamped(M2C_FIELD(temp_r4, s16 *, 0x1A), arg1);
+  *((s16 *) (&temp_r4->unk_1A)) = ScalePercentClamped(*((s16 *) (&temp_r4->unk_1A)), arg1);
 }
 
 void Entity_SetAttackRecord(struct Entity *self, s32 arg1)
@@ -917,19 +917,19 @@ void Entity_ReloadStatsKeepHp(struct Entity *arg0)
 
 struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg2)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 d;
   struct Entity *r = 0;
-  struct Entity *p = Entity_FindTargetablePlayerInRadius(self, M2C_FIELD(self, s16 *, 0x28));
+  struct Entity *p = Entity_FindTargetablePlayerInRadius(self, self->unk_28);
   if (p)
   {
     s32 a = self->posY >> 8;
     s32 b = p->posY >> 8;
-    if (a + M2C_FIELD(self, s16 *, 0x2A) < b || a > b + M2C_FIELD(p, s16 *, 0x2A))
+    if (a + self->unk_2A < b || a > b + p->unk_2A)
     {
       return 0;
     }
-    d = Vec3_GetDirection8(&self->posX, &p->posX, v);
+    d = Vec3_GetDirection8(&self->posX, &p->posX, &v);
     if (arg2)
     {
       *arg2 = d;
@@ -938,7 +938,7 @@ struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg
     {
       s32 o = self->direction;
       self->direction = d;
-      Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+      Battle_AttackNearest(self, self->unk_2D, 1, 0);
       self->direction = o;
     }
     r = p;
@@ -948,40 +948,40 @@ struct Entity *Entity_CheckPlayerContact(struct Entity *self, s32 arg1, s32 *arg
 
 s32 Entity_GetDirectionToHome(struct Entity *self)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   struct Entity *p = self->stats->unk_20;
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD(p, s16 *, 4) << 8;
-  ((struct Entity *) v)->posX = 0;
-  ((struct Entity *) v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
-  return Vec3_GetDirection8(&self->posX, v, w);
+  v.x = *((s16 *) (&p->posX)) << 8;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
+  return Vec3_GetDirection8(&self->posX, &v, &w);
 }
 
 s32 Entity_GetDirectionToHome4(struct Entity *self)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   struct Entity *p = self->stats->unk_20;
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD(p, s16 *, 4) << 8;
-  ((struct Entity *) v)->posX = 0;
-  ((struct Entity *) v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
-  return Vec3_GetDirection4(&self->posX, v, w);
+  v.x = *((s16 *) (&p->posX)) << 8;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
+  return Vec3_GetDirection4(&self->posX, &v, &w);
 }
 
 s32 Entity_GetAngleToHome(struct Entity *self)
 {
-  s32 v[3];
+  struct Vec3 v;
   struct Entity *p = self->stats->unk_20;
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = M2C_FIELD(p, s16 *, 4) << 8;
-  ((struct Entity *) v)->posX = 0;
-  ((struct Entity *) v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
-  return Position_GetAngle(&self->posX, v);
+  v.x = *((s16 *) (&p->posX)) << 8;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = M2C_FIELD(p, s16 *, 6) << 8;
+  return Position_GetAngle(&self->posX, &v);
 }
 
-s32 Entity_PickOpenDirection8(s32 arg0, s32 arg1, struct Entity *arg2)
+s32 Entity_PickOpenDirection8(s32 arg0, s32 arg1, struct Vec3 *arg2)
 {
   s8 t[16];
-  s32 v[3];
+  struct Vec3 v;
   s8 *p;
   s32 i;
   s32 d;
@@ -999,11 +999,11 @@ s32 Entity_PickOpenDirection8(s32 arg0, s32 arg1, struct Entity *arg2)
     d = arg1 + p[i] & 7;
     if (CollisionMap_IsAheadOutside(arg2, d) == 0)
     {
-      Vec3_FromDirection(d, v, 8, 1);
-      M2C_FIELD((struct Entity *) v, s32 *, 0) += M2C_FIELD(arg2, s32 *, 0);
-      ((struct Entity *) v)->posX += arg2->posX;
-      ((struct Entity *) v)->posY += arg2->posY;
-      if (MapCollision_TestDir((s32) v, d) == 0)
+      Vec3_FromDirection(d, &v, 8, 1);
+      v.x += arg2->x;
+      ((struct Entity *) &v)->posX += arg2->y;
+      ((struct Entity *) &v)->posY += arg2->z;
+      if (MapCollision_TestDir((s32) &v, d) == 0)
       {
         return d;
       }
@@ -1013,10 +1013,10 @@ s32 Entity_PickOpenDirection8(s32 arg0, s32 arg1, struct Entity *arg2)
   return arg1;
 }
 
-s32 Entity_PickOpenDirection4(s32 arg0, s32 arg1, struct Entity *arg2)
+s32 Entity_PickOpenDirection4(s32 arg0, s32 arg1, struct Vec3 *arg2)
 {
   s8 t[8];
-  s32 v[3];
+  struct Vec3 v;
   s8 *p;
   s32 i;
   s32 d;
@@ -1034,11 +1034,11 @@ s32 Entity_PickOpenDirection4(s32 arg0, s32 arg1, struct Entity *arg2)
     d = arg1 + p[i] & 6;
     if (CollisionMap_IsAheadOutside(arg2, d) == 0)
     {
-      Vec3_FromDirection(d, v, 8, 1);
-      M2C_FIELD((struct Entity *) v, s32 *, 0) += M2C_FIELD(arg2, s32 *, 0);
-      ((struct Entity *) v)->posX += arg2->posX;
-      ((struct Entity *) v)->posY += arg2->posY;
-      if (MapCollision_TestDir((s32) v, d) == 0)
+      Vec3_FromDirection(d, &v, 8, 1);
+      v.x += arg2->x;
+      ((struct Entity *) &v)->posX += arg2->y;
+      ((struct Entity *) &v)->posY += arg2->z;
+      if (MapCollision_TestDir((s32) &v, d) == 0)
       {
         return d;
       }
@@ -1048,35 +1048,35 @@ s32 Entity_PickOpenDirection4(s32 arg0, s32 arg1, struct Entity *arg2)
   return arg1;
 }
 
-s32 IsPointInDirection4(struct Entity *arg0, struct Entity *arg1, s32 arg2)
+s32 IsPointInDirection4(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2)
 {
-  struct Entity *a = arg0;
-  struct Entity *b = arg1;
+  struct Vec3 *a = arg0;
+  struct Vec3 *b = arg1;
   switch (arg2)
   {
     case 0:
-      if (b->posY - a->posY < 0)
+      if (b->z - a->z < 0)
     {
       return 1;
     }
       break;
 
     case 2:
-      if (M2C_FIELD(b, s32 *, 0) - M2C_FIELD(a, s32 *, 0) > 0)
+      if (b->x - a->x > 0)
     {
       return 1;
     }
       break;
 
     case 4:
-      if (b->posY - a->posY > 0)
+      if (b->z - a->z > 0)
     {
       return 1;
     }
       break;
 
     case 6:
-      if (M2C_FIELD(b, s32 *, 0) - M2C_FIELD(a, s32 *, 0) < 0)
+      if (b->x - a->x < 0)
     {
       return 1;
     }
@@ -1126,14 +1126,14 @@ s32 Entity_IsOutsideHomeRange(struct Entity *self, s32 arg1)
   return 0;
 }
 
-s32 Entity_IsPointOutsideHomeRange(struct Entity *self, struct Entity *arg1)
+s32 Entity_IsPointOutsideHomeRange(struct Entity *self, struct Vec3 *arg1)
 {
   s32 temp_r0;
   s32 temp_r2;
   struct Entity *temp_r3;
   temp_r3 = self->stats->unk_20;
-  temp_r2 = (M2C_FIELD(arg1, s32 *, 0) >> 8) - M2C_FIELD(temp_r3, s16 *, 4);
-  temp_r0 = (arg1->posY >> 8) - M2C_FIELD(temp_r3, s16 *, 6);
+  temp_r2 = (arg1->x >> 8) - *((s16 *) (&temp_r3->posX));
+  temp_r0 = (arg1->z >> 8) - M2C_FIELD(temp_r3, s16 *, 6);
   if (temp_r2 * temp_r2 + temp_r0 * temp_r0 - temp_r3->posY * temp_r3->posY > 0)
   {
     return 1;
@@ -1175,7 +1175,7 @@ s32 GetPlayerIndex(struct Entity *arg0)
   }
   for (i = 0; i < 3; i++)
   {
-    if (arg0 == ((struct PlayerInfo4 *) (((u8 *) ((struct GameState *) (&gGameState))) + i * 4))->unk_134)
+    if (arg0 == ((struct PlayerInfo4 *) (((u8 *) &gGameState) + i * 4))->unk_134)
     {
       return i;
     }
@@ -1352,7 +1352,7 @@ struct Entity *Entity_CreateEnemyFixedAnim(s32 arg0, struct Entity *arg1)
   }
   new_var4 = EnemyAnimPack_GetFile(EntityType_GetAnimFile(arg0));
   Sprite_InitFile(new_var->sprite, new_var4);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), new_var->direction, 0);
+  Sprite_SetAnim(p->sprite, new_var->direction, 0);
   Sprite_ClearShadow(p->sprite);
   return new_var;
 }
@@ -1423,7 +1423,7 @@ struct Entity *Entity_CreateEffectAnim(s32 arg0, s32 arg1)
     }
     Sprite_InitFile(p->sprite, v);
   }
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+  Sprite_SetAnim(p->sprite, p->direction, 0);
   Sprite_ClearShadow(p->sprite);
   p->flags |= 0x100000;
   p->flags |= 0x20000;
@@ -1437,12 +1437,12 @@ void Entity_DrawWithHpBar(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (M2C_FIELD(p, s16 *, 0x2C) != 0)
+    if (*((s16 *) (&p->unk_2C)) != 0)
     {
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 30, M2C_FIELD(p, s8 *, 0x30));
+      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 30, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -1453,12 +1453,12 @@ void Entity_DrawWithHpBarHigh(struct Entity *arg0)
   if (r < 0)
   {
     struct Stats *p = arg0->stats;
-    if (M2C_FIELD(p, s16 *, 0x2C) != 0)
+    if (*((s16 *) (&p->unk_2C)) != 0)
     {
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 32, M2C_FIELD(p, s8 *, 0x30));
+      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 32, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -1499,11 +1499,11 @@ void Entity_PlaySoundIfOnScreen(struct Entity *self, s32 arg1)
 {
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r1 = (self->posX >> 8) - ((struct Input *) (&gInput))->unk_62;
-  if (temp_r1 >= -0x20 && temp_r1 <= ((struct GameState *) (&gGameState))->unk_E4 + 0x20)
+  temp_r1 = (self->posX >> 8) - gInput.unk_62;
+  if (temp_r1 >= -0x20 && temp_r1 <= gGameState.unk_E4 + 0x20)
   {
-    temp_r1_2 = (self->posZ >> 8) - (self->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
-    if (temp_r1_2 >= -0x20 && temp_r1_2 <= ((struct GameState *) (&gGameState))->unk_E6 + 0x20)
+    temp_r1_2 = (self->posZ >> 8) - (self->posY >> 8) - gInput.unk_64;
+    if (temp_r1_2 >= -0x20 && temp_r1_2 <= gGameState.unk_E6 + 0x20)
     {
       m4aSongNumStart((u16) arg1);
     }
@@ -1520,31 +1520,31 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
   s8 temp_r0_4;
   struct Entity *temp_r0_5;
   struct Entity *temp_r1;
-  M2C_FIELD(arg1, s8 *, 8) = 0;
+  arg1->unk_04[4] = 0;
   arg0->direction = 0;
   temp_r1 = arg1->unk_00;
   if (temp_r1->active != 3 || temp_r1->type != arg1->unk_04[5] || ENTITY_DATA(arg0, Entity6FData)->unk_0C != 0)
   {
-    Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+    Sprite_Free(arg0->sprite);
     Entity_Clear(arg0);
     return;
   }
   temp_r5 = temp_r1->posX >> 8;
   temp_r6 = temp_r1->posZ - temp_r1->posY >> 8;
-  if (temp_r5 < ((struct Input *) (&gInput))->unk_62 - M2C_FIELD(arg1, s8 *, 7) || temp_r5 > ((struct Input *) (&gInput))->unk_62 + ((struct GameState *) (&gGameState))->unk_E4 + M2C_FIELD(arg1, s8 *, 6) || temp_r6 < ((struct Input *) (&gInput))->unk_64 - M2C_FIELD(arg1, s8 *, 5) || temp_r6 > ((struct Input *) (&gInput))->unk_64 + ((struct GameState *) (&gGameState))->unk_E6 + M2C_FIELD(arg1, s8 *, 4))
+  if (temp_r5 < gInput.unk_62 - ((s8) arg1->unk_04[3]) || temp_r5 > gInput.unk_62 + gGameState.unk_E4 + ((s8) arg1->unk_04[2]) || temp_r6 < gInput.unk_64 - ((s8) arg1->unk_04[1]) || temp_r6 > gInput.unk_64 + gGameState.unk_E6 + *((s8 *) (&arg1->unk_04)))
   {
-    M2C_FIELD(arg1, s8 *, 8) = 1;
+    arg1->unk_04[4] = 1;
   }
-  if (M2C_FIELD(arg1, s8 *, 8) != 0)
+  if (((s8) arg1->unk_04[4]) != 0)
   {
-    if (temp_r5 < ((s32) ((struct Input *) (&gInput))->unk_62))
+    if (temp_r5 < ((s32) gInput.unk_62))
     {
-      arg0->posX = ((struct Input *) (&gInput))->unk_62 + 8 << 8;
+      arg0->posX = gInput.unk_62 + 8 << 8;
       arg0->direction = 2;
     }
     else
     {
-      temp_r0 = ((struct Input *) (&gInput))->unk_62 + ((struct GameState *) (&gGameState))->unk_E4;
+      temp_r0 = gInput.unk_62 + gGameState.unk_E4;
       if (temp_r5 > temp_r0)
       {
         arg0->posX = temp_r0 - 8 << 8;
@@ -1555,9 +1555,9 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
         arg0->posX = arg1->unk_00->posX;
       }
     }
-    if (temp_r6 < ((s32) ((struct Input *) (&gInput))->unk_64))
+    if (temp_r6 < ((s32) gInput.unk_64))
     {
-      arg0->posZ = ((struct Input *) (&gInput))->unk_64 + 8 << 8;
+      arg0->posZ = gInput.unk_64 + 8 << 8;
       temp_r0_2 = arg0->direction;
       if (temp_r0_2 == 2)
       {
@@ -1572,7 +1572,7 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
       arg0->direction = 4;
       return;
     }
-    temp_r0_3 = ((struct Input *) (&gInput))->unk_64 + ((struct GameState *) (&gGameState))->unk_E6;
+    temp_r0_3 = gInput.unk_64 + gGameState.unk_E6;
     if (temp_r6 > temp_r0_3)
     {
       arg0->posZ = temp_r0_3 - 8 << 8;
@@ -1600,7 +1600,7 @@ void Entity6F_Draw(struct Entity *arg0)
   struct Entity6FData *temp_r5;
   temp_r5 = ENTITY_DATA(arg0, Entity6FData);
   Entity6F_UpdatePosition(arg0, temp_r5);
-  if (arg0->active != 0 && M2C_FIELD(temp_r5, s8 *, 8) != 0)
+  if (arg0->active != 0 && ((s8) temp_r5->unk_04[4]) != 0)
   {
     Sprite_DrawBlend(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
   }

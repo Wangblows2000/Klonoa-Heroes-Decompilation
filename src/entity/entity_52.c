@@ -33,7 +33,7 @@ struct Entity *Entity52_Spawn(struct Entity *arg0, u16 arg1, u16 arg2)
   p->onHit = Entity_OnHitNone;
   Entity_SetHitboxSize(p, 8, 8);
   Sprite_SetShadowSize3(p->sprite);
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
+  Sprite_SetAnim(p->sprite, p->direction, 0);
   p->flags &= ~0x800000;
   p->flags |= 0x400000;
   p->posX = arg0->posX;

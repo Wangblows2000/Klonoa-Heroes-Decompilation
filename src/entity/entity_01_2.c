@@ -97,7 +97,7 @@ void Entity01_State2(struct Entity *self, struct Entity01Info *data)
 
 void Entity01_State3(struct Entity *self, struct Entity01Info *data)
 {
-  if ((M2C_FIELD(data, u16 *, 0) -= 1) << 0x10 <= 0)
+  if ((data->unk_00 -= 1) << 0x10 <= 0)
   {
     self->state = 1;
   }
@@ -283,7 +283,7 @@ void Entity01_State10(struct Entity *self, struct Entity01Info *data)
   data->unk_00 = temp_r0;
   if (temp_r0 << 0x10 == 0)
   {
-    Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    Battle_AttackNearest(self, self->unk_2D, 1, 0);
     Entity_PlaySoundIfOnScreen(self, 0xAA);
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
@@ -468,18 +468,18 @@ void Entity01_Update(struct Entity *e)
   gEntity01StateTable[e->state](e, p);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&v))->posX = e->velY + e->accelY;
-  ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-  ((struct Entity *) (&w))->posX = 0;
-  ((struct Entity *) (&w))->posY = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  v.x = e->velX + e->accelX;
+  ((struct Entity *) &v)->posX = e->velY + e->accelY;
+  ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-    e->posY += ((struct Entity *) (&v))->posX;
-    e->posZ += ((struct Entity *) (&v))->posY;
+    e->posX += v.x;
+    e->posY += ((struct Entity *) &v)->posX;
+    e->posZ += ((struct Entity *) &v)->posY;
     p->unk_02 &= 0xFFFE;
   }
   else
@@ -494,12 +494,12 @@ void Entity01_Update(struct Entity *e)
   if ((p->unk_02 & 0x8000) == 0)
   {
     st = e->stats;
-    if (M2C_FIELD(st, s16 *, 0x2C))
-      M2C_FIELD(st, s16 *, 0x2C)--;
+    if (*((s16 *) (&st->unk_2C)))
+      (*((s16 *) (&st->unk_2C)))--;
     if (st->unk_00 <= 0)
     {
       e->state = 16;
-      M2C_FIELD(st, s16 *, 0x2C) = 0;
+      *((s16 *) (&st->unk_2C)) = 0;
       p->unk_02 |= 0x8000;
     }
     if (((u32) e->flags) & 0x80000)

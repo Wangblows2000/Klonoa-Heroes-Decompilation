@@ -14,9 +14,9 @@ void EnemyStopTimer_Countdown(struct Entity *arg0)
 void EnemyStopTimer_End(struct Entity *arg0)
 {
   TimeFreeze_EndForItem();
-  ((struct GameState *) (&gGameState))->unk_106 = 0;
+  gGameState.unk_106 = 0;
   Sound_StopSongIfCurrent(0x25E);
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -45,7 +45,7 @@ void ScreenTransition_Spawn(s32 arg0)
       case 0:
 
       default:
-        M2C_FIELD((struct GameState *) gGameState_039798, u8 *, 0)++;
+        ((struct GameState *) gGameState_039798)->unk_00++;
         ((struct GameState *) gGameState_039798)->unk_01 = 0;
         break;
 
@@ -80,7 +80,7 @@ void ScreenTransition_Spawn(s32 arg0)
     }
 
     ENTITY_DATA(p, ScreenTransitionData)->unk_00 = 0;
-    M2C_FIELD(p, s8 *, 0x2D) = arg0;
+    p->unk_2D = arg0;
     ((struct Input *) gInput_039798)->unk_00[1] = 1;
     ((struct GameState *) gGameState_039798)->unk_123 = 1;
     p->flags |= 0x100000;
@@ -98,12 +98,12 @@ void ScreenTransition_Begin(struct Entity *arg0)
   s8 var_r0;
   Portrait_ShowTimed(0, 0xA, -3);
   Bg_ClearTilemapRows(7);
-  Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 8);
+  Character_PlayVoice(gGameState.unk_158, 8);
   arg0->state += 1;
-  if (M2C_FIELD(arg0, s8 *, 0x2D) == 0)
+  if (arg0->unk_2D == 0)
   {
-    var_r1 = &((struct GameState *) (&gGameState))->unk_103;
-    if (((struct GameState *) (&gGameState))->unk_103 == 1)
+    var_r1 = &gGameState.unk_103;
+    if (gGameState.unk_103 == 1)
     {
       var_r0 = 2;
     }
@@ -114,7 +114,7 @@ void ScreenTransition_Begin(struct Entity *arg0)
   }
   else
   {
-    var_r1 = &((struct GameState *) (&gGameState))->unk_103;
+    var_r1 = &gGameState.unk_103;
     block_4:
     var_r0 = 3;
 
@@ -128,10 +128,10 @@ void ScreenTransition_WaitDoor(struct Entity *p)
 {
   s32 n;
   s32 s;
-  if (((struct GameState *) (&gGameState))->unk_103 == 3)
+  if (gGameState.unk_103 == 3)
   {
-    ((struct GameState *) (&gGameState))->unk_11D = 0;
-    s = ((struct GameState *) (&gGameState))->unk_D5;
+    gGameState.unk_11D = 0;
+    s = gGameState.unk_D5;
     switch (s)
     {
       case 2:
@@ -143,13 +143,14 @@ void ScreenTransition_WaitDoor(struct Entity *p)
       case 5:
 
       case 6:
-        if (M2C_FIELD((struct GameState *) (&gGameState), u16 *, 0xD2) == 0)
+        if (*((u16 *) (&gGameState.unk_D2)) == 0)
         n = 1;
       else
         n = F7_0398B4(s);
         e:
-      if (CutsceneFlags_CheckSeen(((struct GameState *) (&gGameState))->unk_CC, ((struct GameState *) (&gGameState))->unk_CD, n) <= 0)
+      if (CutsceneFlags_CheckSeen(gGameState.unk_CC, gGameState.unk_CD, n) <= 0)
         Sound_FadeOutPlayers(0x800007F7, 2);
+
 
     }
 
@@ -160,7 +161,7 @@ void ScreenTransition_WaitDoor(struct Entity *p)
 void ScreenTransition_Animate(struct Entity *p)
 {
   u8 *d = gUnk_0202B000;
-  struct LogoWork *o = TpArchive_GetFile(M2C_FIELD(ENTITY_DATA(p, ScreenTransitionData), s32 *, 0xC), ENTITY_DATA(p, ScreenTransitionData)->unk_08);
+  struct LogoWork *o = TpArchive_GetFile(ENTITY_DATA(p, ScreenTransitionData)->unk_0C, ENTITY_DATA(p, ScreenTransitionData)->unk_08);
   struct LogoWork *q;
   s32 i;
   s32 a;
@@ -190,17 +191,17 @@ void ScreenTransition_End(struct Entity *arg0)
 {
   s8 temp_r0;
   Sound_StopPlayers(0x2A4);
-  if ((temp_r0 = M2C_FIELD(arg0, s8 *, 0x2D)) == 0 || temp_r0 != 1)
+  if ((temp_r0 = arg0->unk_2D) == 0 || temp_r0 != 1)
   {
-    ((struct GameState *) (&gGameState))->unk_00 = ((u8) ((struct GameState *) (&gGameState))->unk_00) + 1;
-    ((struct GameState *) (&gGameState))->unk_01 = 0;
+    gGameState.unk_00 = ((u8) gGameState.unk_00) + 1;
+    gGameState.unk_01 = 0;
   }
   else
   {
     Game_ReturnToWorldMap();
   }
-  M2C_FIELD((struct Input *) (&gInput), s8 *, 1) = 0;
-  ((struct GameState *) (&gGameState))->unk_123 = 0;
+  gInput.unk_00[1] = 0;
+  gGameState.unk_123 = 0;
   Entity_Clear(arg0);
 }
 
@@ -218,7 +219,7 @@ void EnemyList_SpawnSectionNow(struct EnemyListInfo2 *a)
   o = ((u8 *) a) + a->unk_0C;
   for (i = 0; i < a->unk_02; i++)
   {
-    if (((struct EnemyListInfo *) o)->unk_02 == ((struct GameState *) (&gGameState))->unk_196 && (((struct EnemyListInfo *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182))
+    if (((struct EnemyListInfo *) o)->unk_02 == gGameState.unk_196 && (((struct EnemyListInfo *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182))
     {
       if (((struct EnemyListInfo *) o)->unk_1E == 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182)
         ((struct EnemyListInfo *) o)->unk_1E = 0;
@@ -249,7 +250,7 @@ void SectionSpawner_Start(struct EnemyListInfo2 *arg0)
       temp_r0->state = 0;
       v0 = ((u8 *) arg0) + arg0->unk_0C;
       ENTITY_DATA(temp_r0, SectionSpawnerData)->unk_00 = 0;
-      ENTITY_DATA(temp_r0, SectionSpawnerData)->unk_04 = ((struct GameState *) (&gGameState))->unk_196;
+      ENTITY_DATA(temp_r0, SectionSpawnerData)->unk_04 = gGameState.unk_196;
       ENTITY_DATA(temp_r0, SectionSpawnerData)->unk_08 = arg0->unk_02;
       ENTITY_DATA(temp_r0, SectionSpawnerData)->unk_0C = v0;
       temp_r0->flags |= 0x100000;
@@ -262,13 +263,13 @@ void SectionSpawner_SpawnNext(struct Entity *p)
   Rc_039B18 *o;
   s32 i;
   s32 n;
-  if (ENTITY_DATA(p, SectionSpawnerData)->unk_04 == ((struct GameState *) (&gGameState))->unk_196)
+  if (ENTITY_DATA(p, SectionSpawnerData)->unk_04 == gGameState.unk_196)
   {
     n = 0;
     o = ENTITY_DATA(p, SectionSpawnerData)->unk_0C;
     for (i = ENTITY_DATA(p, SectionSpawnerData)->unk_00; i < ENTITY_DATA(p, SectionSpawnerData)->unk_08; i++)
     {
-      if (((struct EnemyListInfo *) o)->unk_02 == ((struct GameState *) (&gGameState))->unk_196 && (((struct EnemyListInfo *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182))
+      if (((struct EnemyListInfo *) o)->unk_02 == gGameState.unk_196 && (((struct EnemyListInfo *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182))
       {
         if (((struct EnemyListInfo *) o)->unk_1E == 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182)
           ((struct EnemyListInfo *) o)->unk_1E = 0;
@@ -323,7 +324,7 @@ void DelayedVoice_Wait(struct Entity *arg0)
 {
   s32 temp_r0;
   u8 *temp_r5;
-  temp_r5 = ((struct GameState *) (&gGameState))->unk_134->stats;
+  temp_r5 = gGameState.unk_134->stats;
   temp_r0 = ((struct
   {
     u8 pad[0x44];
@@ -335,7 +336,7 @@ void DelayedVoice_Wait(struct Entity *arg0)
     s32 f;
   } *) arg0)->f-- == 0)
   {
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 7);
+    Character_PlayVoice(gGameState.unk_158, 7);
     SpeechText_Show(((s8) ((struct
     {
       u8 pad[0x27];
@@ -388,7 +389,7 @@ void DelayedMapExit_Wait(struct Entity *arg0)
 
 void DelayedMapExit_End(struct Entity *arg0)
 {
-  Player_CancelCharge(((struct GameState *) (&gGameState))->unk_134);
+  Player_CancelCharge(gGameState.unk_134);
   Game_RequestMapChange(1, ENTITY_DATA(arg0, Vec2)->y);
   Entity_Clear(arg0);
 }
@@ -411,20 +412,20 @@ typedef struct { s32 x, y, z; } V3_039D24;
 
 void TimeUp_SpawnRandomExplosion(void)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   V3_039D24 v;
   s32 a;
   s32 s;
   s32 t;
   a = Random_Next() & 0xFF;
   s = (Random_Next() & 15) + 16 << 8;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = q->posX + (s * gSineTable[(a & 0xFF) + 64] >> 11);
-  ((struct Entity *) (&v))->posX = q->posY;
-  ((struct Entity *) (&v))->posY = q->posZ + (s * gSineTable[a & 0xFF] >> 11);
-  t = ((((struct GameState *) (&gGameState))->unk_16C & 31) << 4) + 128;
+  v.x = q->posX + (s * gSineTable[(a & 0xFF) + 64] >> 11);
+  ((struct Entity *) &v)->posX = q->posY;
+  ((struct Entity *) &v)->posY = q->posZ + (s * gSineTable[a & 0xFF] >> 11);
+  t = ((gGameState.unk_16C & 31) << 4) + 128;
   if (t > 512)
     t = 512;
-  Entity8A_Spawn((struct Entity *) (&v), t);
+  Entity8A_Spawn((struct Entity *) &v, t);
 }
 
 void LockedDoor_SetAnimForWorld(struct Entity *p, s32 k)
@@ -438,7 +439,7 @@ void LockedDoor_SetAnimForWorld(struct Entity *p, s32 k)
       break;
 
     case 2:
-      if (((struct GameState *) (&gGameState))->unk_CC == 2 && (((struct GameState *) (&gGameState))->unk_CD == 3 || ((struct GameState *) (&gGameState))->unk_CD == 4))
+      if (gGameState.unk_CC == 2 && (gGameState.unk_CD == 3 || gGameState.unk_CD == 4))
     {
       p->direction += 2;
       ENTITY_DATA(p, LockedDoorData)->unk_08 = 1;
@@ -446,7 +447,7 @@ void LockedDoor_SetAnimForWorld(struct Entity *p, s32 k)
       p->posZ -= 0x1000;
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_CC == 10 && ((struct GameState *) (&gGameState))->unk_CD == 2)
+      if (gGameState.unk_CC == 10 && gGameState.unk_CD == 2)
     {
       p->direction += 2;
       ENTITY_DATA(p, LockedDoorData)->unk_08 = 1;
@@ -454,7 +455,7 @@ void LockedDoor_SetAnimForWorld(struct Entity *p, s32 k)
       p->posZ -= 0x1000;
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_CC == 12)
+      if (gGameState.unk_CC == 12)
     {
       p->direction += 2;
       ENTITY_DATA(p, LockedDoorData)->unk_08 = 1;
@@ -476,18 +477,18 @@ void LockedDoor_SetAnimForWorld(struct Entity *p, s32 k)
       break;
 
     case 5:
-      if (((struct GameState *) (&gGameState))->unk_CC == 15)
+      if (gGameState.unk_CC == 15)
     {
-      if (((struct GameState *) (&gGameState))->unk_CE > 2)
+      if (gGameState.unk_CE > 2)
         p->direction += 2;
     }
     else
-      if (((struct GameState *) (&gGameState))->unk_CC == 10)
+      if (gGameState.unk_CC == 10)
     {
       p->direction += 2;
     }
     else
-      if (!(((struct GameState *) (&gGameState))->unk_CD & 1))
+      if (!(gGameState.unk_CD & 1))
     {
       p->direction += 2;
     }
@@ -545,18 +546,18 @@ void LockedDoor_Spawn(struct PickupInfo *o, s32 x, s32 y, s32 z, s32 e)
   ENTITY_DATA(p, LockedDoorData)->unk_0C = a;
   p->direction = b;
   ENTITY_DATA(p, LockedDoorData)->unk_04 = p->direction;
-  M2C_FIELD(p, s8 *, 0x2D) = c;
+  p->unk_2D = c;
   v = GameplayPack_GetFile(38);
   Sprite_InitFile(p->sprite, v);
-  if (((struct GameState *) (&gGameState))->unk_CC <= 9)
-    LockedDoor_SetAnimForWorld(p, ((struct GameState *) (&gGameState))->unk_CC);
+  if (gGameState.unk_CC <= 9)
+    LockedDoor_SetAnimForWorld(p, gGameState.unk_CC);
   else
-    if (((struct GameState *) (&gGameState))->unk_CC > 10)
-    LockedDoor_SetAnimForWorld(p, ((struct GameState *) (&gGameState))->unk_CC - 10);
+    if (gGameState.unk_CC > 10)
+    LockedDoor_SetAnimForWorld(p, gGameState.unk_CC - 10);
   else
-    LockedDoor_SetAnimForWorld(p, ((struct GameState *) (&gGameState))->unk_CD);
+    LockedDoor_SetAnimForWorld(p, gGameState.unk_CD);
   Sprite_LoadPalette(p->sprite, 6);
-  q = ((struct GameState *) (&gGameState))->unk_134;
+  q = gGameState.unk_134;
   ENTITY_DATA(p, LockedDoorData)->unk_00 = 0x2800;
   if (ENTITY_DATA(p, LockedDoorData)->unk_08 == 1)
     ENTITY_DATA(p, LockedDoorData)->unk_00 |= 0x1400;
@@ -569,7 +570,7 @@ void LockedDoor_SetCollision(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, LockedDoorData)->unk_08 == 1)
   {
-    if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 0)
+    if (((s8) arg0->unk_2D) == 0)
     {
       Map_FillCollision(arg0->posX + 0xFFFFF000, arg0->posZ, 2, 1, 6);
     }
@@ -587,7 +588,7 @@ void LockedDoor_SetCollision(struct Entity *arg0)
 
 void LockedDoor_CheckUnlock(struct Entity *p)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   s32 dx = q->posX - p->posX;
   s32 d;
   s32 dz = q->posZ - p->posZ;
@@ -596,22 +597,22 @@ void LockedDoor_CheckUnlock(struct Entity *p)
   if (dz < 0)
     dz = -dz;
   d = dx + dz;
-  if (d < ENTITY_DATA(p, LockedDoorData)->unk_00 && ((struct Input *) (&gInput))->unk_0A & 3)
+  if (d < ENTITY_DATA(p, LockedDoorData)->unk_00 && gInput.unk_0A & 3)
   {
     switch (ENTITY_DATA(p, LockedDoorData)->unk_04)
     {
       case 0:
-        if (((struct GameState *) (&gGameState))->unk_168 != 0)
+        if (gGameState.unk_168 != 0)
       {
-        ((struct GameState *) (&gGameState))->unk_168--;
+        gGameState.unk_168--;
         p->state++;
       }
         break;
 
       case 1:
-        if (((struct GameState *) (&gGameState))->unk_169 != 0)
+        if (gGameState.unk_169 != 0)
       {
-        ((struct GameState *) (&gGameState))->unk_169--;
+        gGameState.unk_169--;
         p->state++;
       }
         break;
@@ -628,7 +629,7 @@ void LockedDoor_Open(struct Entity *arg0)
   m4aSongNumStart(0x6C);
   if (ENTITY_DATA(arg0, LockedDoorData)->unk_08 == 1)
   {
-    temp_r2 = M2C_FIELD(arg0, s8 *, 0x2D);
+    temp_r2 = arg0->unk_2D;
     if (temp_r2 == 0)
     {
       Map_FillCollision(arg0->posX + 0xFFFFF000, arg0->posZ, 2, 1, temp_r2);
@@ -657,7 +658,7 @@ void LockedDoor_Open(struct Entity *arg0)
   }
 
   Hud_DrawThreeSlotIcons(0x17, 0x12, 7);
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -679,22 +680,22 @@ void SectionClear_Spawn(s32 arg0)
     temp_r0->type = 2;
     temp_r0->callback = 0;
     temp_r0->state = 0;
-    ENTITY_DATA(temp_r0, Vec2)->x = ((struct GameState *) (&gGameState))->unk_196;
+    ENTITY_DATA(temp_r0, Vec2)->x = gGameState.unk_196;
     ENTITY_DATA(temp_r0, Vec2)->y = arg0;
-    ((struct GameState *) (&gGameState))->unk_196 = 0xFFU;
+    gGameState.unk_196 = 0xFFU;
     temp_r0->flags |= 0x100000;
   }
 }
 
 void SectionClear_MarkEnemies(struct Entity *arg0)
 {
-  u8 *e = ((struct GameState *) (&gGameState))->unk_130;
+  u8 *e = gGameState.unk_130;
   s32 i;
   for (i = 0; i < 72; i++, e += 84)
   {
     if (((struct Entity *) e)->flags & 0x800000)
     {
-      if (M2C_FIELD(M2C_FIELD(((struct Entity *) e)->stats, u8 **, 32), s8 *, 2) == ENTITY_DATA(arg0, Vec2)->x)
+      if (((s8) ((struct Entity *) e)->stats->unk_20->state) == ENTITY_DATA(arg0, Vec2)->x)
       {
         ((struct Entity *) e)->flags |= 0x80000;
       }
@@ -730,10 +731,10 @@ void ObjectPickup_Draw(struct Entity *arg0)
 void Pickup_SetKeyAnimForWorld(struct Entity *p)
 {
   s32 k;
-  if (((struct GameState *) (&gGameState))->unk_CC == 10)
-    k = ((struct GameState *) (&gGameState))->unk_CD;
+  if (gGameState.unk_CC == 10)
+    k = gGameState.unk_CD;
   else
-    k = ((struct GameState *) (&gGameState))->unk_CC;
+    k = gGameState.unk_CC;
   switch (k)
   {
     default:
@@ -743,10 +744,10 @@ void Pickup_SetKeyAnimForWorld(struct Entity *p)
       break;
 
     case 2:
-      if (((struct GameState *) (&gGameState))->unk_CC == 10)
+      if (gGameState.unk_CC == 10)
       p->direction += 2;
     else
-      if (((struct GameState *) (&gGameState))->unk_CD == 3 || ((struct GameState *) (&gGameState))->unk_CD == 4)
+      if (gGameState.unk_CD == 3 || gGameState.unk_CD == 4)
       p->direction += 2;
       Sprite_SetAnim(p->sprite, p->direction, 1);
       break;
@@ -769,16 +770,16 @@ void Pickup_SetKeyAnimForWorld(struct Entity *p)
       break;
 
     case 5:
-      if (((struct GameState *) (&gGameState))->unk_CC == 10)
+      if (gGameState.unk_CC == 10)
       p->direction += 2;
     else
-      if (!(((struct GameState *) (&gGameState))->unk_CD & 1))
+      if (!(gGameState.unk_CD & 1))
       p->direction += 2;
       Sprite_SetAnim(p->sprite, p->direction, 4);
       break;
 
     case 15:
-      if (((struct GameState *) (&gGameState))->unk_CE > 2)
+      if (gGameState.unk_CE > 2)
       p->direction += 2;
       Sprite_SetAnim(p->sprite, p->direction, 4);
       break;
@@ -814,7 +815,7 @@ struct Sprite *Pickup_CreateOverlaySprite(struct Entity *arg0)
 
 void Pickup_SpawnSectionReward(struct Entity *a, struct MapTriggerInfo *o, s32 b, s32 c)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   struct Sprite *s;
   struct LogoWork *v;
   s16 r;
@@ -833,7 +834,7 @@ void Pickup_SpawnSectionReward(struct Entity *a, struct MapTriggerInfo *o, s32 b
   p->callback = ObjectPickup_Draw;
   p->state = 0;
   p->substate = b;
-  M2C_FIELD(p, s8 *, 0x2C) = c;
+  p->unk_2C = c;
   p->flags |= 1;
   p->sprite = s;
   p->stats = Pickup_CreateOverlaySprite(p);
@@ -897,12 +898,12 @@ void Pickup_SpawnSectionReward(struct Entity *a, struct MapTriggerInfo *o, s32 b
   p->flags |= 0x100000;
 }
 
-void Pickup_SpawnEnemyDrop(struct Entity *a, s32 b)
+void Pickup_SpawnEnemyDrop(struct Vec3 *a, s32 b)
 {
   struct Sprite *v1;
   u16 v0;
   u8 buf[8];
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   struct Sprite *s;
   struct LogoWork *v;
   s16 r;
@@ -932,9 +933,9 @@ void Pickup_SpawnEnemyDrop(struct Entity *a, s32 b)
   }
   else
   {
-    p->posX = M2C_FIELD(a, s32 *, 0);
-    p->posY = a->posX;
-    p->posZ = a->posY;
+    p->posX = a->x;
+    p->posY = a->y;
+    p->posZ = a->z;
   }
   r = 0xFF & Random_Next();
   p->velX = gSineTable[r + 64] * 16 >> 8;
@@ -957,9 +958,9 @@ void Pickup_SpawnEnemyDrop(struct Entity *a, s32 b)
   p->flags |= 0x100000;
 }
 
-void Pickup_SpawnKeyDrop(struct Entity *a, s32 b, s32 c)
+void Pickup_SpawnKeyDrop(struct Vec3 *a, s32 b, s32 c)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   struct Entity *p;
   struct Sprite *s;
   s32 k = 3;
@@ -1003,9 +1004,9 @@ void Pickup_SpawnKeyDrop(struct Entity *a, s32 b, s32 c)
   }
   else
   {
-    p->posX = M2C_FIELD(a, s32 *, 0);
-    p->posY = a->posX;
-    p->posZ = a->posY;
+    p->posX = a->x;
+    p->posY = a->y;
+    p->posZ = a->z;
   }
   ENTITY_DATA(p, PickupData)->unk_08 = p->posY;
   p->velY = 0x100;
@@ -1166,7 +1167,7 @@ void Pickup_SpawnPlaced(struct PickupInfo *o, s32 b)
 
 s32 Pickup_CheckPlayerNear(struct Entity *p)
 {
-  struct Entity *q = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *q = gGameState.unk_134;
   s32 dx = q->posX - p->posX;
   s32 dz = q->posZ - p->posZ;
   s32 r;

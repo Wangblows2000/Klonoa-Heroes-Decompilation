@@ -2,7 +2,7 @@
 
 void Entity31_State1(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 v;
   s32 d;
   struct Entity *t;
@@ -66,7 +66,7 @@ void Entity31_State1(struct Entity *self)
     {
       if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x10)
       {
-        d = Vec3_GetDirection4(&self->posX, &t->posX, sp0);
+        d = Vec3_GetDirection4(&self->posX, &t->posX, &sp0);
       }
       else
       {
@@ -182,10 +182,10 @@ void Entity31_State4(struct Entity *self)
 
 void Entity31_State5(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   struct Entity *temp_r0;
   self->flags &= 0x7FFFFFFF;
-  if (M2C_FIELD(self->sprite, u16 *, 0xC) == 4)
+  if (*((u16 *) (&self->sprite->unk_0C)) == 4)
   {
     m4aSongNumStart(0xBB);
   }
@@ -194,8 +194,8 @@ void Entity31_State5(struct Entity *self)
     temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0xB504);
     if (temp_r0 != 0)
     {
-      self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, sp0);
-      Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+      self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
+      Battle_AttackNearest(self, self->unk_2D, 1, 0);
       self->direction = 0;
     }
     Sprite_SetAnim(self->sprite, self->direction, 9);
@@ -206,7 +206,7 @@ void Entity31_State5(struct Entity *self)
 
 void Entity31_State6(struct Entity *self)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 temp_r0_2;
   struct Entity *temp_r0;
   if (Sprite_IsAnimDone(self->sprite) != 0)
@@ -214,8 +214,8 @@ void Entity31_State6(struct Entity *self)
     temp_r0 = Entity_FindTargetablePlayerInRadius(self, 0xB504);
     if (temp_r0 != 0)
     {
-      self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, sp0);
-      Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+      self->direction = Vec3_GetDirection8(&self->posX, &temp_r0->posX, &sp0);
+      Battle_AttackNearest(self, self->unk_2D, 1, 0);
       self->direction = 0U;
     }
     temp_r0_2 = ENTITY_DATA(self, Entity31Data)->unk_0C - 1;
@@ -265,15 +265,15 @@ extern void (*const gEntity31StateTable_021824[])(void * arg0) __asm__("gEntity3
 
 void Entity31_Update(struct Entity *self)
 {
-  s32 v[3];
+  struct Vec3 v;
   struct Entity31Stats *t;
   gEntity31StateTable_021824[self->state](self);
   if (self->active != 0)
   {
-    Vec3_FromDirection(Direction_FromVelocity(&self->velX), v, 0x10, 1);
-    M2C_FIELD((struct Entity *) v, s32 *, 0) += self->posX + self->velX;
-    ((struct Entity *) v)->posY += self->posZ + self->velZ;
-    if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) v, s32 *, 0), ((struct Entity *) v)->posY) == 0)
+    Vec3_FromDirection(Direction_FromVelocity(&self->velX), &v, 0x10, 1);
+    v.x += self->posX + self->velX;
+    ((struct Entity *) &v)->posY += self->posZ + self->velZ;
+    if (CollisionMap_GetWallTypeAt(v.x, ((struct Entity *) &v)->posY) == 0)
     {
       self->posX += self->velX;
       self->posY += self->velY;

@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity55_Spawn(struct Entity *self, struct Entity *arg1, s32 arg2)
+struct Entity *Entity55_Spawn(struct Entity *self, struct Vec3 *arg1, s32 arg2)
 {
   s32 r;
   struct Stats *q;
@@ -13,9 +13,9 @@ struct Entity *Entity55_Spawn(struct Entity *self, struct Entity *arg1, s32 arg2
   p->onHit = Entity_OnHitNone;
   Entity_SetHitboxSize(p, 0x10, 0x10);
   Sprite_ClearShadow(p->sprite);
-  p->posX = M2C_FIELD(arg1, s32 *, 0);
-  p->posY = arg1->posX;
-  p->posZ = arg1->posY;
+  p->posX = arg1->x;
+  p->posY = arg1->y;
+  p->posZ = arg1->z;
   p->direction = 0;
   ENTITY_DATA(p, Entity55Data)->unk_00 = 0x708;
   ENTITY_DATA(p, Entity55Data)->unk_04 = (Random_Next() % 40 + 0x50) * 2 | 0x07D00000;
@@ -27,13 +27,13 @@ struct Entity *Entity55_Spawn(struct Entity *self, struct Entity *arg1, s32 arg2
   p->velZ = (gSineTable[arg2 & 0xFF] >> 4) * r / 0x100;
   if (Random_Next() & 1)
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 4);
-    M2C_FIELD(p->stats, s8 *, 0x30) = 1;
+    Sprite_SetAnim(p->sprite, p->direction, 4);
+    *((s8 *) (&p->stats->unk_30)) = 1;
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 0);
-    M2C_FIELD(p->stats, s8 *, 0x30) = 2;
+    Sprite_SetAnim(p->sprite, p->direction, 0);
+    *((s8 *) (&p->stats->unk_30)) = 2;
   }
   q = p->stats;
   if (!(Random_Next() & 3))
@@ -74,7 +74,7 @@ void Entity55_Update(struct Entity *e)
   VecXZ_ClampAndDecelerate(&e->velX, 0x200, 3);
   if ((ENTITY_DATA(e, Entity55Data)->unk_08 & 0x100) == 0 && st->unk_00 <= st->unk_02 >> 1)
   {
-    if (M2C_FIELD(st, s8 *, 0x30) == 1)
+    if (*((s8 *) (&st->unk_30)) == 1)
       Sprite_SetAnim(e->sprite, e->direction, 5);
     else
       Sprite_SetAnim(e->sprite, e->direction, 7);
@@ -83,7 +83,7 @@ void Entity55_Update(struct Entity *e)
     ENTITY_DATA(e, Entity55Data)->unk_08 |= 0x100;
   }
   o = ENTITY_DATA(e, Entity55Data)->unk_0C;
-  if ((M2C_FIELD(o, u32 *, 0) & 0xFFFF) != 0x3C03 || o->stats->unk_00 <= 0)
+  if ((*((u32 *) (&o->active)) & 0xFFFF) != 0x3C03 || o->stats->unk_00 <= 0)
     goto zero;
   q = ENTITY_DATA(o, Entity55Data);
   switch (M2C_FIELD(q, s8 *, 5))
@@ -103,10 +103,10 @@ void Entity55_Update(struct Entity *e)
       k = ENTITY_DATA(e, Entity55Data)->unk_04;
       m = k & 0xFFFF;
       k >>= 16;
-      Vec3_FromDirection(M2C_FIELD(q, s8 *, 4), (struct Entity *) (&v), m, k);
-      e->velX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-      e->velY += ((struct Entity *) (&v))->posX;
-      e->velZ += ((struct Entity *) (&v))->posY;
+      Vec3_FromDirection(*((s8 *) (&q->unk_04)), (struct Entity *) &v, m, k);
+      e->velX += v.x;
+      e->velY += ((struct Entity *) &v)->posX;
+      e->velZ += ((struct Entity *) &v)->posY;
       break;
 
   }

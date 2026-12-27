@@ -452,7 +452,7 @@ s32 StoryText_ProcessCharacter(struct StoryTextInfo *a)
   if (!(a->unk_10->unk_00 & 0x8000))
   {
     StoryText_AppendGlyph(a, a->unk_10->unk_00);
-    M2C_FIELD(a, u16 **, 0x10)++;
+    (*((u16 **) (&a->unk_10)))++;
     if (a->unk_18 & 0x202000)
       r = 1;
     else
@@ -480,58 +480,58 @@ s32 StoryText_ProcessCharacter(struct StoryTextInfo *a)
         break;
 
       case 0xFFF9:
-        M2C_FIELD(a, u16 **, 0x10) += 2;
+        *((u16 **) (&a->unk_10)) += 2;
         r++;
         break;
 
       case 0xFFFC:
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         if (a->unk_46 < 3)
       {
         a->unk_44 |= 1 << a->unk_46;
         a->unk_48[a->unk_46] = a->unk_10->unk_00;
         a->unk_46++;
       }
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         a->unk_58 = 1;
         if (a->unk_18 & 0x202000)
         r++;
         break;
 
       case 0xFFF8:
-        M2C_FIELD(a, u16 **, 0x10) += 2;
+        *((u16 **) (&a->unk_10)) += 2;
         r++;
         break;
 
       case 0xFFF5:
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         if (a->unk_18 & 0x202000)
         r++;
       else
         a->unk_00 += a->unk_10->unk_00;
 
       case 0xFFFA:
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         break;
 
       case 0xFFF4:
         a->unk_00 = a->unk_10->unk_02;
         a->unk_02 = a->unk_10->unk_02;
-        M2C_FIELD(a, u16 **, 0x10) += 2;
+        *((u16 **) (&a->unk_10)) += 2;
         r++;
         break;
 
       case 0xFFF2:
         a->unk_00 = 5;
         a->unk_02 = 5;
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         r++;
         break;
 
       case 0xFFF3:
-        M2C_FIELD(a, u16 **, 0x10) += 2;
+        *((u16 **) (&a->unk_10)) += 2;
         if (a->unk_10->unk_00 == 0xFFF0)
-        M2C_FIELD(a, u16 **, 0x10) += 2;
+        *((u16 **) (&a->unk_10)) += 2;
         r++;
         break;
 
@@ -540,7 +540,7 @@ s32 StoryText_ProcessCharacter(struct StoryTextInfo *a)
       case 0xFFFB:
 
       case 0xFFFD:
-        M2C_FIELD(a, u16 **, 0x10)++;
+        (*((u16 **) (&a->unk_10)))++;
         r++;
         break;
 
@@ -615,7 +615,7 @@ void StoryText_StateClearBox(struct StoryTextInfo *arg0)
 {
   s32 temp_r0;
   StoryText_ResetPage(arg0);
-  temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
+  temp_r0 = arg0->unk_14;
   arg0->unk_10 = temp_r0;
   arg0->unk_0C = temp_r0;
   arg0->unk_1C = 3;
@@ -764,11 +764,11 @@ void PaletteFade_ApplyScale(struct PaletteFadeInfo *arg0, u16 arg1)
   {
     c = 0x100;
   }
-  if (arg1 < M2C_FIELD(arg0, u16 *, 0x24))
+  if (arg1 < arg0->unk_24)
   {
-    a = a * arg1 / M2C_FIELD(arg0, u16 *, 0x24);
-    b = b * arg1 / M2C_FIELD(arg0, u16 *, 0x24);
-    c = c * arg1 / M2C_FIELD(arg0, u16 *, 0x24);
+    a = a * arg1 / arg0->unk_24;
+    b = b * arg1 / arg0->unk_24;
+    c = c * arg1 / arg0->unk_24;
   }
   for (i = 0; i < 16; i++)
   {
@@ -951,7 +951,7 @@ s32 StoryActor_IsObjType(struct LogoWork *arg0)
   s16 temp_r0;
   v0 = arg0;
   v1 = 5;
-  if (8 >= (temp_r0 = M2C_FIELD(v0, u16 *, 0xD0)) && temp_r0 >= v1)
+  if (8 >= (temp_r0 = v0->unk_D0) && temp_r0 >= v1)
   {
     return 1;
   }
@@ -997,12 +997,12 @@ s32 StoryCmd_Call(struct LogoWork *arg0)
   if (p->unk_B8 == 0)
   {
     p->unk_B8 = &p->unk_B4->unk_04;
-    *((s16 **) (&gCutsceneCmdS16)) = p->unk_B4;
-    M2C_FIELD(p, s16 **, 0xB4) += ((s16) p->unk_B4->unk_02) * 2;
+    *((s16 **) &gCutsceneCmdS16) = p->unk_B4;
+    *((s16 **) (&p->unk_B4)) += ((s16) p->unk_B4->unk_02) * 2;
   }
   else
   {
-    M2C_FIELD(p, s16 **, 0xB4) += 2;
+    *((s16 **) (&p->unk_B4)) += 2;
   }
   return 1;
 }
@@ -1010,7 +1010,7 @@ s32 StoryCmd_Call(struct LogoWork *arg0)
 s32 StoryCmd_Return(struct LogoWork *arg0)
 {
   s32 temp_r1;
-  temp_r1 = M2C_FIELD(arg0, s32 *, 0xB8);
+  temp_r1 = arg0->unk_B8;
   if (temp_r1 != 0)
   {
     arg0->unk_B4 = temp_r1;
@@ -1059,7 +1059,7 @@ s32 StoryCmd_ChangeFlags(struct LogoWork *p, struct StoryCmdInfo *q)
   {
     Cutscene_ApplyDeferredFlags(p, gUnk_03000048);
   }
-  M2C_FIELD(p, s16 **, 0xB4) += 6;
+  *((s16 **) (&p->unk_B4)) += 6;
   return 1;
 }
 
@@ -1109,7 +1109,7 @@ s32 StoryCmd_StartText(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 
 s32 StoryCmd_WaitText(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
-  *((s32 *) (&gCutsceneCmdS16)) = M2C_FIELD(arg0, s32 *, 0xB4);
+  *((s32 *) &gCutsceneCmdS16) = arg0->unk_B4;
   arg1->unk_E4 = (arg1->unk_E4 | 8) & 0xFFFBFFFF;
   arg0->unk_B4 = ((s32) arg0->unk_B4) + 4;
   return 1;
@@ -1147,8 +1147,8 @@ void Story_ReloadWindowGraphic(struct StoryCmdInfo *arg0)
 s32 StoryCmd_FadeInWindow(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   u16 w;
-  *((s16 **) (&gCutsceneCmdS16)) = arg0->unk_B4;
-  arg1->unk_1A2 = M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16))), s16 *, 2);
+  *((s16 **) &gCutsceneCmdS16) = arg0->unk_B4;
+  arg1->unk_1A2 = ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16)))->unk_02;
   arg1->unk_1A0 = 0;
   arg1->unk_198 |= 8;
   arg1->unk_198 &= ~0x10;
@@ -1159,7 +1159,7 @@ s32 StoryCmd_FadeInWindow(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
     LcdShadow_SetReg(((u8 *) arg1) + 0x334, 0, w);
   }
   Story_ReloadWindowGraphic(arg1);
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -1233,9 +1233,9 @@ s32 StoryCmd_SetWindowVisible(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   u16 v;
   u16 w;
-  *((s16 **) (&gCutsceneCmdS16)) = arg0->unk_B4;
+  *((s16 **) &gCutsceneCmdS16) = arg0->unk_B4;
   w = (v = LcdShadow_GetReg(((s32) arg1) + 0x334, 0));
-  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16))))->unk_02) == 0)
+  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16)))->unk_02) == 0)
   {
     v |= 0x800;
     Story_ReloadWindowGraphic(arg1);
@@ -1248,30 +1248,30 @@ s32 StoryCmd_SetWindowVisible(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
   {
     LcdShadow_SetReg(((s32) arg1) + 0x334, 0, v);
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
 s32 StoryCmd_SetTextSkip(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   gCutsceneCmdS16 = arg0->unk_B4;
-  StoryText_SetSkipEnabled(arg1->unk_194, M2C_FIELD(arg0->unk_B4, s16 *, 2));
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  StoryText_SetSkipEnabled(arg1->unk_194, (s16) arg0->unk_B4->unk_02);
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
 s32 StoryCmd_SetTextFixedPosition(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   gCutsceneCmdS16 = arg0->unk_B4;
-  StoryText_SetFixedPosition(arg1->unk_194, M2C_FIELD(arg0->unk_B4, s16 *, 2));
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  StoryText_SetFixedPosition(arg1->unk_194, (s16) arg0->unk_B4->unk_02);
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
 s32 StoryCmd_SetTextY(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   gCutsceneCmdS16 = arg0->unk_B4;
-  StoryText_SetY(arg1->unk_194, M2C_FIELD(arg0->unk_B4, s16 *, 2));
+  StoryText_SetY(arg1->unk_194, (s16) arg0->unk_B4->unk_02);
   arg0->unk_B4 = &arg0->unk_B4->unk_04;
   return 1;
 }
@@ -1280,7 +1280,7 @@ s32 StoryCmd_SetTextX(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   s16 v0;
   gCutsceneCmdS16 = arg0->unk_B4;
-  v0 = M2C_FIELD(arg0->unk_B4, s16 *, 2);
+  v0 = arg0->unk_B4->unk_02;
   StoryText_SetX(arg1->unk_194, v0);
   arg0->unk_B4 = &arg0->unk_B4->unk_04;
   return 1;
@@ -1297,30 +1297,30 @@ s32 StoryCmd_SetTextHidden(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 s32 StoryCmd_SetTextPalette(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   s16 v;
-  *((s16 **) (&gCutsceneCmdS16)) = arg0->unk_B4;
-  v = M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16))), s16 *, 2);
+  *((s16 **) &gCutsceneCmdS16) = arg0->unk_B4;
+  v = ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16)))->unk_02;
   if (v == 9)
   {
     v = 3;
   }
   ((void (*)(u8 *, s16)) StoryText_SetPalette)(arg1->unk_194, v);
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
 s32 StoryCmd_SetDuration(struct LogoWork *arg0)
 {
   struct LogoWork *p = arg0;
-  *((s16 **) (&gCutsceneCmdS16x2)) = p->unk_B4;
-  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_02) == 3)
+  *((s16 **) &gCutsceneCmdS16x2) = p->unk_B4;
+  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_02) == 3)
   {
-    p->unk_C4 = M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))), s16 *, 4);
+    p->unk_C4 = (s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_04;
   }
   else
   {
     p->unk_C4 = 0;
   }
-  M2C_FIELD(p, s16 **, 0xB4) += 4;
+  *((s16 **) (&p->unk_B4)) += 4;
   return 1;
 }
 
@@ -1329,7 +1329,7 @@ s32 StoryCmd_EndScene(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
   gCutsceneCmdS16 = arg0->unk_B4;
   if (!(arg1->unk_E4 & 0x80))
   {
-    Cutscene_SetEndFlag(arg1, M2C_FIELD(arg0->unk_B4, s16 *, 2));
+    Cutscene_SetEndFlag(arg1, (s16) arg0->unk_B4->unk_02);
   }
   return 0;
 }
@@ -1337,30 +1337,30 @@ s32 StoryCmd_EndScene(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 s32 StoryCmd_Loop(struct LogoWork *arg0)
 {
   struct LogoWork *p = arg0;
-  struct CutsceneCmdInfo *q = *((s16 **) (&gCutsceneCmdS16x2)) = p->unk_B4;
+  struct CutsceneCmdInfo *q = *((s16 **) &gCutsceneCmdS16x2) = p->unk_B4;
   if (((s16) q->unk_02) < 2)
   {
     if (p->unk_CC[(s16) q->unk_02] == 0)
     {
-      p->unk_CC[(s16) q->unk_02] = M2C_FIELD(q, s16 *, 4);
-      M2C_FIELD(p, s16 **, 0xB4) += q->unk_06 * 2;
+      p->unk_CC[(s16) q->unk_02] = q->unk_04;
+      *((s16 **) (&p->unk_B4)) += q->unk_06 * 2;
     }
     else
     {
       p->unk_CC[(s16) q->unk_02]--;
       if (p->unk_CC[(s16) q->unk_02] == 0)
       {
-        M2C_FIELD(p, s16 **, 0xB4) += 4;
+        *((s16 **) (&p->unk_B4)) += 4;
       }
       else
       {
-        M2C_FIELD(p, s16 **, 0xB4) += q->unk_06 * 2;
+        *((s16 **) (&p->unk_B4)) += q->unk_06 * 2;
       }
     }
   }
   else
   {
-    M2C_FIELD(p, s16 **, 0xB4) += 4;
+    *((s16 **) (&p->unk_B4)) += 4;
   }
   return 1;
 }
@@ -1372,12 +1372,12 @@ s32 StoryCmd_ResetScene(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
     if (arg0->unk_194->unk_18 & 0x400000)
     {
       arg0->unk_194->unk_18 &= ~0x400000;
-      StoryText_ResetPageWrapper(M2C_FIELD(arg0, s32 *, 0x194));
+      StoryText_ResetPageWrapper(arg0->unk_194);
     }
     Cutscene_ResetContexts(arg0, 1);
     arg0->unk_E4 &= 0xFFFF;
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -1385,7 +1385,7 @@ s32 StoryCmd_SetGraphic(struct LogoWork *arg0)
 {
   gCutsceneCmdS16 = arg0->unk_B4;
   arg0->unk_BE = arg0->unk_B4->unk_02;
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -1408,7 +1408,7 @@ void Vec2_SetFixed(struct LogoWork *arg0, s16 arg1, s16 arg2, s32 arg3)
       w >>= arg3;
     }
   }
-  M2C_FIELD(arg0, s32 *, 0) = v;
+  *((s32 *) (&arg0->unk_00)) = v;
   arg0->unk_04 = w;
 }
 
@@ -1434,15 +1434,15 @@ void SetFixed(struct Motion1DInfo *arg0, s16 arg1, s32 arg2)
 void StoryCmd_ReadVec2(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2)
 {
   gCutsceneCmdS16x2 = arg0->unk_B4;
-  Vec2_SetFixed(arg1, M2C_FIELD(arg0->unk_B4, s16 *, 2), M2C_FIELD(arg0->unk_B4, s16 *, 4), arg2);
-  M2C_FIELD(arg0, void **, 0xB4) += 8;
+  Vec2_SetFixed(arg1, arg0->unk_B4->unk_02, arg0->unk_B4->unk_04, arg2);
+  *((void **) (&arg0->unk_B4)) += 8;
 }
 
 void StoryCmd_ReadScalar(struct LogoWork *arg0, struct Motion1DInfo *arg1, s32 arg2)
 {
   struct CutsceneCmdInfo *v0;
   gCutsceneCmdS16 = arg0->unk_B4;
-  SetFixed(arg1, M2C_FIELD(arg0->unk_B4, s16 *, 2), arg2);
+  SetFixed(arg1, arg0->unk_B4->unk_02, arg2);
   v0 = arg0->unk_B4;
   arg0->unk_B4 = &v0->unk_04;
 }
@@ -1455,7 +1455,7 @@ s32 StoryCmd_SetPosition(struct LogoWork *arg0)
 
 s32 Vec2_IsZero(struct LogoWork *arg0)
 {
-  if (M2C_FIELD(arg0, s32 *, 0) == 0 && arg0->unk_04 == 0)
+  if (*((s32 *) (&arg0->unk_00)) == 0 && arg0->unk_04 == 0)
   {
     return 1;
   }
@@ -1493,15 +1493,15 @@ s32 StoryCmd_SetAcceleration(struct LogoWork *arg0)
 void StoryCmd_ReadEasedVec2(struct LogoWork *arg0, struct LogoWork *arg1)
 {
   gCutsceneCmdBytes = arg0->unk_B4;
-  Vec2_SetFixed(arg1, M2C_FIELD(arg0->unk_B4, s16 *, 4), arg0->unk_B4->unk_06, 4);
-  M2C_FIELD(arg0, void **, 0xB4) += 8;
+  Vec2_SetFixed(arg1, arg0->unk_B4->unk_04, arg0->unk_B4->unk_06, 4);
+  *((void **) (&arg0->unk_B4)) += 8;
 }
 
 void StoryCmd_ReadEasedVec2Axis(struct LogoWork *arg0, struct LogoWork *arg1)
 {
   gUnk_0300004C = arg0->unk_B4;
-  Vec2_SetFixed(arg1, M2C_FIELD(arg0->unk_B4, s16 *, 4), arg0->unk_B4->unk_06, 4);
-  M2C_FIELD(arg0, void **, 0xB4) += 0xC;
+  Vec2_SetFixed(arg1, arg0->unk_B4->unk_04, arg0->unk_B4->unk_06, 4);
+  *((void **) (&arg0->unk_B4)) += 0xC;
   gCutsceneCmdBytes = gUnk_0300004C;
 }
 
@@ -1526,7 +1526,7 @@ void Ease_Init(struct EaseInfo *p, struct LogoWork *arg1, struct LogoWork *q, s3
   p->unk_0C = arg5 - arg4;
   p->unk_0E = arg4;
   p->unk_14 = arg5 * arg5 - arg4 * arg4;
-  if (M2C_FIELD(q, s32 *, 0))
+  if (*((s32 *) (&q->unk_00)))
   {
     p->unk_0A = 1;
   }
@@ -1545,16 +1545,16 @@ s32 Vec2_ClampScale(struct LogoWork *arg0)
   struct LogoWork *p = arg0;
   s32 m = 0x200;
   s32 n = 0;
-  if (M2C_FIELD(p, s32 *, 0) < 0)
+  if (*((s32 *) (&p->unk_00)) < 0)
   {
-    M2C_FIELD(p, s32 *, 0) = 0;
+    *((s32 *) (&p->unk_00)) = 0;
     n = 1;
   }
   else
   {
-    if (M2C_FIELD(p, s32 *, 0) > m)
+    if (*((s32 *) (&p->unk_00)) > m)
     {
-      M2C_FIELD(p, s32 *, 0) = m;
+      *((s32 *) (&p->unk_00)) = m;
       n = 1;
     }
   }
@@ -1578,7 +1578,7 @@ void Motion2D_SetLinearAxis(struct LogoWork *arg0, struct LogoWork *arg1, s32 ar
 {
   s16 temp_r5;
   s16 var_r0;
-  temp_r5 = M2C_FIELD(gUnk_0300004C, s16 *, 8);
+  temp_r5 = *((s16 *) (&gUnk_0300004C->unk_08));
   if (temp_r5 == 0)
   {
     arg1->unk_0C = arg0->unk_04 / arg2;
@@ -1587,7 +1587,7 @@ void Motion2D_SetLinearAxis(struct LogoWork *arg0, struct LogoWork *arg1, s32 ar
   }
   else
   {
-    arg1->unk_08 = M2C_FIELD(arg0, s32 *, 0) / arg2;
+    arg1->unk_08 = *((s32 *) (&arg0->unk_00)) / arg2;
     arg1->unk_10 = 0;
     var_r0 = 2;
   }
@@ -1612,16 +1612,16 @@ void Motion2D_StartMoveBy(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2
     Motion2D_Stop(arg1);
     return;
   }
-  arg1->unk_18 = M2C_FIELD(arg1, s32 *, 0) + ((s32) arg1->unk_08);
+  arg1->unk_18 = *((s32 *) (&arg1->unk_00)) + ((s32) arg1->unk_08);
   arg1->unk_1C = arg1->unk_04 + arg1->unk_0C;
   if (arg2 != 0 && Vec2_ClampScale(&arg1->unk_18) != 0)
   {
-    arg1->unk_08 = arg1->unk_18 - M2C_FIELD(arg1, s32 *, 0);
+    arg1->unk_08 = arg1->unk_18 - *((s32 *) (&arg1->unk_00));
     arg1->unk_0C = ((s32) arg1->unk_1C) - arg1->unk_04;
   }
   sp8 = M2C_FIELD(arg1, Pt_02FF00 *, 8);
   Motion2D_SetTarget(arg1, arg0->unk_C4);
-  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->unk_C4, M2C_FIELD(gCutsceneCmdBytes, u8 *, 2), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->unk_C4, *((u8 *) (&gCutsceneCmdBytes->unk_02)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct LogoWork *) (&sp8), arg1, arg0->unk_C4);
@@ -1652,11 +1652,11 @@ void Motion2D_StartMoveTo(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2
     Motion2D_Stop(arg1);
     return;
   }
-  arg1->unk_08 = arg1->unk_18 - M2C_FIELD(arg1, s32 *, 0);
+  arg1->unk_08 = arg1->unk_18 - *((s32 *) (&arg1->unk_00));
   arg1->unk_0C = ((s32) arg1->unk_1C) - arg1->unk_04;
   spC = M2C_FIELD(arg1, Pt_02FFBC *, 8);
   Motion2D_SetTarget(arg1, temp_r2);
-  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->unk_C4, M2C_FIELD(gCutsceneCmdBytes, u8 *, 2), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->unk_28, arg1, &arg1->unk_08, arg0->unk_C4, *((u8 *) (&gCutsceneCmdBytes->unk_02)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct LogoWork *) (&spC), arg1, arg0->unk_C4);
@@ -1672,17 +1672,17 @@ void Motion1D_InitEase(struct LogoWork *arg0, struct Motion1DInfo *arg1)
   struct Motion1DInfo *p = arg1;
   s32 t = p->unk_14 = arg0->unk_C4;
   p->unk_10 |= 1;
-  M2C_FIELD((struct LogoWork *) (&a), s32 *, 0) = p->unk_04;
-  ((struct LogoWork *) (&a))->unk_04 = M2C_FIELD((struct LogoWork *) (&a), s32 *, 0);
-  M2C_FIELD((struct LogoWork *) (&b), s32 *, 0) = p->unk_00;
-  ((struct LogoWork *) (&b))->unk_04 = M2C_FIELD((struct LogoWork *) (&b), s32 *, 0);
-  Ease_Init(((s32 *) p) + 6, (struct LogoWork *) (&b), (struct LogoWork *) (&a), t, M2C_FIELD(gCutsceneCmdBytes, u8 *, 2), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  a.x = p->unk_04;
+  ((struct LogoWork *) &a)->unk_04 = a.x;
+  b.x = p->unk_00;
+  ((struct LogoWork *) &b)->unk_04 = b.x;
+  Ease_Init(((s32 *) p) + 6, (struct LogoWork *) &b, (struct LogoWork *) &a, t, *((u8 *) (&gCutsceneCmdBytes->unk_02)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
 }
 
 void Motion1D_StartMoveBy(struct LogoWork *arg0, struct Motion1DInfo *arg1)
 {
   gCutsceneCmdBytes = arg0->unk_B4;
-  SetFixed(&arg1->unk_04, M2C_FIELD(arg0->unk_B4, s16 *, 4), 4);
+  SetFixed(&arg1->unk_04, arg0->unk_B4->unk_04, 4);
   arg0->unk_B4 = &arg0->unk_B4->unk_08;
   if (arg0->unk_C4 == 0)
   {
@@ -1696,7 +1696,7 @@ void Motion1D_StartMoveBy(struct LogoWork *arg0, struct Motion1DInfo *arg1)
 void Motion1D_StartMoveTo(struct LogoWork *arg0, struct Motion1DInfo *arg1)
 {
   gCutsceneCmdBytes = arg0->unk_B4;
-  SetFixed(&arg1->unk_0C, M2C_FIELD(arg0->unk_B4, s16 *, 4), 4);
+  SetFixed(&arg1->unk_0C, arg0->unk_B4->unk_04, 4);
   arg0->unk_B4 = &arg0->unk_B4->unk_08;
   if (arg0->unk_C4 == 0)
   {
@@ -1725,18 +1725,18 @@ s32 StoryCmd_SetPositionFromActor(struct LogoWork *arg0, struct StoryCmdInfo *ar
 {
   struct V2_030170 v;
   struct V2_030170 *r;
-  *((s16 **) (&gCutsceneCmdS16x2)) = arg0->unk_B4;
-  *((struct V2_030170 **) (&gUnk_03003088)) = arg0;
-  Motion2D_Clear(*((struct V2_030170 **) (&gUnk_03003088)));
-  r = Cutscene_FindContextById(arg1, M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))), s16 *, 2));
+  *((s16 **) &gCutsceneCmdS16x2) = arg0->unk_B4;
+  *((struct V2_030170 **) &gUnk_03003088) = arg0;
+  Motion2D_Clear(*((struct V2_030170 **) &gUnk_03003088));
+  r = Cutscene_FindContextById(arg1, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_02);
   if (r)
   {
-    *(*((struct V2_030170 **) (&gUnk_03003088))) = *r;
-    Vec2_SetFixed((struct LogoWork *) (&v), M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))), s16 *, 4), ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_06, 4);
-    M2C_FIELD((struct LogoWork *) (*((struct V2_030170 **) (&gUnk_03003088))), s32 *, 0) += M2C_FIELD((struct LogoWork *) (&v), s32 *, 0);
-    ((struct LogoWork *) (*((struct V2_030170 **) (&gUnk_03003088))))->unk_04 += ((struct LogoWork *) (&v))->unk_04;
+    *(*((struct V2_030170 **) &gUnk_03003088)) = *r;
+    Vec2_SetFixed((struct LogoWork *) &v, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_04, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_06, 4);
+    (*((struct V2_030170 **) &gUnk_03003088))->x += v.x;
+    ((struct LogoWork *) (*((struct V2_030170 **) &gUnk_03003088)))->unk_04 += ((struct LogoWork *) &v)->unk_04;
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 8;
+  *((s32 *) (&arg0->unk_B4)) += 8;
   return 1;
 }
 
@@ -1793,19 +1793,19 @@ s32 StoryCmd_SetScaleFromActor(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   struct V2_03028C v;
   struct V2_03028C *r;
-  *((s16 **) (&gCutsceneCmdS16x2)) = arg0->unk_B4;
-  *((struct V2_03028C **) (&gUnk_03003088)) = &arg0->unk_40;
-  Motion2D_Clear(*((struct V2_03028C **) (&gUnk_03003088)));
-  r = Cutscene_FindContextById(arg1, M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))), s16 *, 2));
+  *((s16 **) &gCutsceneCmdS16x2) = arg0->unk_B4;
+  *((struct V2_03028C **) &gUnk_03003088) = &arg0->unk_40;
+  Motion2D_Clear(*((struct V2_03028C **) &gUnk_03003088));
+  r = Cutscene_FindContextById(arg1, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_02);
   if (r)
   {
-    *(*((struct V2_03028C **) (&gUnk_03003088))) = r[8];
-    Vec2_SetFixed((struct LogoWork *) (&v), M2C_FIELD((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))), s16 *, 4), ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_06, 4);
-    M2C_FIELD((struct LogoWork *) (*((struct V2_03028C **) (&gUnk_03003088))), s32 *, 0) += M2C_FIELD((struct LogoWork *) (&v), s32 *, 0);
-    ((struct LogoWork *) (*((struct V2_03028C **) (&gUnk_03003088))))->unk_04 += ((struct LogoWork *) (&v))->unk_04;
-    Vec2_ClampScale(*((struct V2_03028C **) (&gUnk_03003088)));
+    *(*((struct V2_03028C **) &gUnk_03003088)) = r[8];
+    Vec2_SetFixed((struct LogoWork *) &v, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_04, ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_06, 4);
+    (*((struct V2_03028C **) &gUnk_03003088))->x += v.x;
+    ((struct LogoWork *) (*((struct V2_03028C **) &gUnk_03003088)))->unk_04 += ((struct LogoWork *) &v)->unk_04;
+    Vec2_ClampScale(*((struct V2_03028C **) &gUnk_03003088));
   }
-  M2C_FIELD(arg0, s32 *, 0xB4) += 8;
+  *((s32 *) (&arg0->unk_B4)) += 8;
   return 1;
 }
 
@@ -1868,14 +1868,14 @@ s32 StoryCmd_SetRotationFromActor(struct LogoWork *arg0, struct StoryCmdInfo *ar
   s32 sp0;
   u8 *temp_r0_2;
   gCutsceneCmdS16x2 = arg0->unk_B4;
-  *((s32 **) (&gUnk_03000050)) = ((u8 *) arg0) + 0x80;
+  *((s32 **) &gUnk_03000050) = ((u8 *) arg0) + 0x80;
   Motion1D_Clear(((u8 *) arg0) + 0x80);
-  temp_r0_2 = Cutscene_FindContextById(arg1, M2C_FIELD(gCutsceneCmdS16x2, s16 *, 2));
+  temp_r0_2 = Cutscene_FindContextById(arg1, gCutsceneCmdS16x2->unk_02);
   if (temp_r0_2 != 0)
   {
-    ((struct Motion1DInfo *) (*((s32 **) (&gUnk_03000050))))->unk_00 = M2C_FIELD(temp_r0_2, s32 *, 0x80);
-    SetFixed(&sp0, M2C_FIELD(gCutsceneCmdS16x2, s16 *, 4), 4);
-    ((struct Motion1DInfo *) (*((s32 **) (&gUnk_03000050))))->unk_00 += sp0;
+    ((struct Motion1DInfo *) (*((s32 **) &gUnk_03000050)))->unk_00 = M2C_FIELD(temp_r0_2, s32 *, 0x80);
+    SetFixed(&sp0, gCutsceneCmdS16x2->unk_04, 4);
+    ((struct Motion1DInfo *) (*((s32 **) &gUnk_03000050)))->unk_00 += sp0;
   }
   arg0->unk_B4 = &arg0->unk_B4->unk_08;
   return 1U;
@@ -1904,7 +1904,7 @@ s32 StoryCmd_SetVarA(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
   {
     StoryText_SetHidden(arg1->unk_194, 0);
   }
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -1920,24 +1920,24 @@ s32 StoryCmd_JumpIfVarA(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   s32 v;
   u32 t;
-  *((s16 **) (&gCutsceneCmdS16x2)) = arg0->unk_B4;
+  *((s16 **) &gCutsceneCmdS16x2) = arg0->unk_B4;
   t = arg1->unk_310;
   v = 0;
-  if (t == ((u16) ((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_04)))
+  if (t == ((u16) ((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_04)))
   {
     v = 1;
   }
-  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_02) == 1)
+  if (((s16) ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_02) == 1)
   {
     v ^= 1;
   }
   if (v)
   {
-    arg0->unk_B4 = *((s16 **) (&gCutsceneCmdS16x2)) + ((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_06 * 2;
+    arg0->unk_B4 = *((s16 **) &gCutsceneCmdS16x2) + ((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_06 * 2;
   }
   else
   {
-    arg0->unk_B4 = &((struct CutsceneCmdInfo *) (*((s16 **) (&gCutsceneCmdS16x2))))->unk_08;
+    arg0->unk_B4 = &((struct CutsceneCmdInfo *) (*((s16 **) &gCutsceneCmdS16x2)))->unk_08;
   }
   return 1;
 }
@@ -1955,7 +1955,7 @@ s32 StoryCmd_JumpIfVarB(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
   {
     var_r1 = 0;
   }
-  temp_r0 = M2C_FIELD(arg0->unk_B4, s16 *, 2);
+  temp_r0 = arg0->unk_B4->unk_02;
   if (temp_r0 == 1)
   {
     var_r1 ^= temp_r0;
@@ -1983,7 +1983,7 @@ s32 StoryCmd_SetMainJumpTarget(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 s32 StoryCmd_JumpMainToTarget(struct LogoWork *arg0, struct StoryCmdInfo *arg1)
 {
   s32 temp_r2;
-  temp_r2 = M2C_FIELD(arg1, s32 *, 0x314);
+  temp_r2 = arg1->unk_314;
   if (temp_r2 != 0)
   {
     arg1->unk_B4 = temp_r2;
@@ -2018,7 +2018,7 @@ s32 StoryCmd_JumpIfEventFlag(struct LogoWork *arg0)
   s32 var_r0;
   gCutsceneCmdS16x2 = arg0->unk_B4;
   var_r0 = StoryCondition_Check(arg0->unk_B4->unk_04);
-  temp_r1 = M2C_FIELD(gCutsceneCmdS16x2, s16 *, 2);
+  temp_r1 = (s16) gCutsceneCmdS16x2->unk_02;
   if (temp_r1 == 1)
   {
     var_r0 ^= temp_r1;
@@ -2067,7 +2067,7 @@ s32 StoryCmd_SetActorLayer(struct LogoWork *arg0)
 
   }
 
-  M2C_FIELD(arg0, u8 **, 0xB4) += 4;
+  *((u8 **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -2082,7 +2082,7 @@ s32 StoryCmd_SetActorObj(struct LogoWork *arg0)
   v0->unk_BC = temp_r2->unk_02;
   v0->unk_D2 = 1;
   v0->unk_D3 = 0;
-  M2C_FIELD(v0, void **, 0xB4) += 4;
+  *((void **) (&v0->unk_B4)) += 4;
   return 1;
 }
 
@@ -2092,7 +2092,7 @@ s32 StoryCmd_SetActorByteD2(struct LogoWork *arg0)
   gCutsceneCmdS16 = arg0->unk_B4;
   v0 = arg0->unk_B4;
   arg0->unk_D2 = v0->unk_02;
-  M2C_FIELD(arg0, void **, 0xB4) += 4;
+  *((void **) (&arg0->unk_B4)) += 4;
   return 1;
 }
 
@@ -2102,13 +2102,13 @@ s32 StoryCmd_SetActorSlot(struct LogoWork *arg0)
   gCutsceneCmdS16 = arg0->unk_B4;
   arg0->unk_D3 = arg0->unk_B4->unk_02;
   v0 = 4;
-  M2C_FIELD(arg0, void **, 0xB4) += v0;
+  *((void **) (&arg0->unk_B4)) += v0;
   return 1;
 }
 
 s32 StoryCmd_NoopA(struct LogoWork *arg0)
 {
-  *((s32 *) (&gCutsceneCmdU16)) = M2C_FIELD(arg0, s32 *, 0xB4);
+  *((s32 *) &gCutsceneCmdU16) = arg0->unk_B4;
   arg0->unk_B4 = ((s32) arg0->unk_B4) + 4;
   return 1;
 }
@@ -2128,11 +2128,11 @@ s32 StoryCmd_NoopC(struct LogoWork *arg0)
 s32 StoryCmd_SetVisibleLayers(struct LogoWork *arg0, s32 arg1)
 {
   u16 v;
-  *((u16 **) (&gCutsceneCmdU16)) = arg0->unk_B4;
+  *((u16 **) &gCutsceneCmdU16) = arg0->unk_B4;
   v = LcdShadow_GetReg(arg1 + 0x334, 0);
   v &= 0xE0FF;
-  v |= Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) (&gCutsceneCmdU16))))->unk_02) << 8;
+  v |= Story_ConvertLayerMask(((struct CutsceneCmdInfo *) (*((u16 **) &gCutsceneCmdU16)))->unk_02) << 8;
   LcdShadow_SetReg(arg1 + 0x334, 0, v);
-  M2C_FIELD(arg0, s32 *, 0xB4) += 4;
+  *((s32 *) (&arg0->unk_B4)) += 4;
   return 1;
 }

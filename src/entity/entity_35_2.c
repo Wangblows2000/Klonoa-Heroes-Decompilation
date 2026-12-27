@@ -62,7 +62,7 @@ void Entity35_State1(struct Entity *self)
       }
     }
   }
-  ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_PickOpenDirection4(self->direction, M2C_FIELD(ENTITY_DATA(self, Entity35Data), s32 *, 4), &self->posX);
+  ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_PickOpenDirection4(self->direction, ENTITY_DATA(self, Entity35Data)->unk_04, &self->posX);
   if (((s32) ENTITY_DATA(self, Entity35Data)->unk_04) != self->direction)
   {
     Sprite_SetAnim(self->sprite, self->direction, 3);
@@ -91,7 +91,7 @@ void Entity35_State2(struct Entity *self)
   if (temp_r0 == 0)
   {
     ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
-    self->direction = Direction_StepToward(M2C_FIELD(ENTITY_DATA(self, Entity35Data), s32 *, 4), self->direction);
+    self->direction = Direction_StepToward(ENTITY_DATA(self, Entity35Data)->unk_04, self->direction);
   }
 }
 
@@ -152,7 +152,7 @@ void Entity35_State6(struct Entity *self)
 {
   s32 temp_r0;
   s32 temp_r3;
-  if (self->direction == (temp_r3 = M2C_FIELD(ENTITY_DATA(self, Entity35Data), s32 *, 4)))
+  if (self->direction == (temp_r3 = ENTITY_DATA(self, Entity35Data)->unk_04))
   {
     self->state = 7;
     ENTITY_DATA(self, Entity35Data)->unk_00 = 0xB4;
@@ -258,7 +258,7 @@ void Entity35_State8(struct Entity *self)
     v.x = self->posX;
     v.y = self->posY;
     v.z = self->posZ;
-    Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    Battle_AttackNearest(self, self->unk_2D, 1, 0);
     self->posX = v.x;
     self->posY = v.y;
     self->posZ = v.z;
@@ -275,7 +275,7 @@ void Entity35_State9(struct Entity *self)
 {
   s32 temp_r0;
   struct Entity *temp_r6;
-  temp_r6 = M2C_FIELD(ENTITY_DATA(self, Entity35Data), s32 *, 4);
+  temp_r6 = ENTITY_DATA(self, Entity35Data)->unk_04;
   temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
   ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
   if (temp_r0 == 0x28)
@@ -323,7 +323,7 @@ void Entity35_State11(struct Entity *self)
   Entity35_ReleaseSound();
   if (ENTITY_DATA(self, Entity35Data)->unk_08 & 0x20)
   {
-    temp_r4 = M2C_FIELD(ENTITY_DATA(self, Entity35Data), s32 *, 4);
+    temp_r4 = ENTITY_DATA(self, Entity35Data)->unk_04;
     PlayerMask_Set(GetPlayerIndex(temp_r4), 0, 0);
     Player_SwitchToLowestHpCharacterWrapper(temp_r4, 0);
     Player_ReleaseLock(temp_r4);
@@ -356,18 +356,18 @@ void Entity35_Update(struct Entity *e)
   gEntity35StateTable_01E0D4[e->state](e);
   if (e->active == 0)
     return;
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
-  ((struct Entity *) (&v))->posX = e->velY + e->accelY;
-  ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) = 0;
-  ((struct Entity *) (&w))->posX = 0;
-  ((struct Entity *) (&w))->posY = 0;
-  d = Vec3_GetDirection8((struct Entity *) (&w), (struct Entity *) (&v), (struct Entity *) (&w));
+  v.x = e->velX + e->accelX;
+  ((struct Entity *) &v)->posX = e->velY + e->accelY;
+  ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+  w.x = 0;
+  ((struct Entity *) &w)->posX = 0;
+  ((struct Entity *) &w)->posY = 0;
+  d = Vec3_GetDirection8((struct Entity *) &w, (struct Entity *) &v, (struct Entity *) &w);
   if (MapCollision_TestDir(&e->posX, d) == 0)
   {
-    e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
-    e->posY += ((struct Entity *) (&v))->posX;
-    e->posZ += ((struct Entity *) (&v))->posY;
+    e->posX += v.x;
+    e->posY += ((struct Entity *) &v)->posX;
+    e->posZ += ((struct Entity *) &v)->posY;
     ENTITY_DATA(e, Entity35Data)->unk_08 &= ~1;
   }
   else

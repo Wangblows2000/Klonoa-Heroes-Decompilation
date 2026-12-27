@@ -12,11 +12,11 @@ struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   }
   if (0x10 & EntityType_GetFlags(arg0->type))
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 2);
   }
   temp_r0->posX = arg0->posX;
   temp_r0->posY = arg0->posY;
@@ -24,7 +24,7 @@ struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
   ENTITY_DATA(temp_r0, Entity65Data)->unk_00 = (s16) temp_r0_2->unk_16;
   ENTITY_DATA(temp_r0, Entity65Data)->unk_04 = arg0;
-  temp_r1 = M2C_FIELD(temp_r0_2, s16 *, 0x16);
+  temp_r1 = temp_r0_2->unk_16;
   ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = temp_r1;
   ENTITY_DATA(temp_r0, Entity65Data)->unk_0C = temp_r0_2->unk_1E;
   if (((s32) temp_r1) < 0)
@@ -46,11 +46,11 @@ struct Entity *Entity65_SpawnWithAmount(struct Entity *self, s32 arg1, s32 arg2)
   }
   if (0x10 & EntityType_GetFlags(self->type))
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 1);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 2);
+    Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 2);
   }
   temp_r0->posX = self->posX;
   temp_r0->posY = self->posY;
@@ -99,7 +99,7 @@ void Entity65_Update(struct Entity *self)
           }
           else
           {
-            temp_r6->unk_00 = M2C_FIELD(temp_r6, u16 *, 2);
+            temp_r6->unk_00 = temp_r6->unk_02;
           }
         }
         temp_r6->unk_2C = 0x78;

@@ -20,28 +20,28 @@ void Entity_SetKnockbackScaled(struct Entity *self, s32 arg1, s32 arg2, s32 arg3
   Vec3_FromDirection(arg1, &self->accelX, v0, v2);
 }
 
-void Vec3_DecayByTimeScale(struct Entity *arg0, s32 arg1)
+void Vec3_DecayByTimeScale(struct Vec3 *arg0, s32 arg1)
 {
   arg1 = arg1 * gTimeScaleFriction / 0x100;
   VecXZ_ClampAndDecelerate(arg0, 0x800, arg1);
 }
 
-void Vec3_ScaleXZByTimeScale(struct Entity *arg0)
+void Vec3_ScaleXZByTimeScale(struct Vec3 *arg0)
 {
   s32 var_r0;
   s32 var_r0_2;
-  var_r0 = M2C_FIELD(arg0, s32 *, 0) * gTimeScale;
+  var_r0 = arg0->x * gTimeScale;
   if (var_r0 < 0)
   {
     var_r0 += 0xFF;
   }
-  M2C_FIELD(arg0, s32 *, 0) = var_r0 >> 8;
-  var_r0_2 = arg0->posY * gTimeScale;
+  arg0->x = var_r0 >> 8;
+  var_r0_2 = arg0->z * gTimeScale;
   if (var_r0_2 < 0)
   {
     var_r0_2 += 0xFF;
   }
-  arg0->posY = var_r0_2 >> 8;
+  arg0->z = var_r0_2 >> 8;
 }
 
 s32 ScaleByTimeScale(s32 arg0)
@@ -106,7 +106,7 @@ s32 Entity_GetRange2(struct Entity *self)
   return self->stats->unk_20->velX;
 }
 
-struct Entity *Entity8C_Spawn(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, struct Entity *arg6, s32 arg7)
+struct Entity *Entity8C_Spawn(struct Vec3 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, struct Entity *arg6, s32 arg7)
 {
   struct Entity *temp_r0;
   temp_r0 = Entity_CreateEffectAnim(arg2, arg3);
@@ -128,14 +128,14 @@ struct Entity *Entity8C_Spawn(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3,
   {
     ENTITY_DATA(temp_r0, Entity8CData)->unk_0C = -1;
   }
-  temp_r0->posX = M2C_FIELD(arg0, s32 *, 0);
-  temp_r0->posY = arg0->posX;
-  temp_r0->posZ = arg0->posY;
+  temp_r0->posX = arg0->x;
+  temp_r0->posY = arg0->y;
+  temp_r0->posZ = arg0->z;
   if (ENTITY_DATA(temp_r0, Entity8CData)->unk_08 != 0)
   {
-    temp_r0->velX = M2C_FIELD(arg0, s32 *, 0) - arg6->posX;
-    temp_r0->velY = arg0->posX - arg6->posY;
-    temp_r0->velZ = arg0->posY - arg6->posZ;
+    temp_r0->velX = arg0->x - arg6->posX;
+    temp_r0->velY = arg0->y - arg6->posY;
+    temp_r0->velZ = arg0->z - arg6->posZ;
   }
   return temp_r0;
 }

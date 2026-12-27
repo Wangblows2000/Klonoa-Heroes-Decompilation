@@ -108,7 +108,7 @@ s32 Entity0B_ApplyHealToTarget(struct Entity *arg0)
 
 s32 Entity0C_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity65_SpawnOnTarget(arg0, 0xC) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0xC) != 0)
   {
     return 1;
   }
@@ -117,7 +117,7 @@ s32 Entity0C_ApplyHealToTarget(struct Entity *arg0)
 
 s32 Entity41_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity65_SpawnOnTarget(arg0, 0x41) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0x41) != 0)
   {
     return 1;
   }
@@ -126,7 +126,7 @@ s32 Entity41_ApplyHealToTarget(struct Entity *arg0)
 
 s32 EntityA8_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) M2C_FIELD(arg0->stats, s16 *, 0)) <= 0 || Entity65_SpawnOnTarget(arg0, 0xA8) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) arg0->stats->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0xA8) != 0)
   {
     return 1;
   }
@@ -162,7 +162,7 @@ void TimeAttack_SetCourseCleared(s32 arg0)
 
 s32 TimeAttack_UpdateBestTime(s32 arg0)
 {
-  struct MapFlags *t = (u8 *) ((struct MapFlags *) (&gGlobalVars));
+  struct MapFlags *t = (u8 *) ((struct MapFlags *) &gGlobalVars);
   u8 *p = arg0 + gTimeAttackRecordOffsets;
   s32 i = *p;
   s16 *q = &((s16 *) t)[i];
@@ -183,7 +183,7 @@ s32 TimeAttack_UpdateBestTime(s32 arg0)
 
 s32 TimeAttack_GetBestTime(s32 arg0)
 {
-  struct MapFlags *t = (u8 *) ((struct MapFlags *) (&gGlobalVars));
+  struct MapFlags *t = (u8 *) ((struct MapFlags *) &gGlobalVars);
   u8 *p = arg0 + gTimeAttackRecordOffsets;
   s32 i = *p;
   s32 a = ((s16 *) t)[i];
@@ -193,13 +193,13 @@ s32 TimeAttack_GetBestTime(s32 arg0)
 
 void TimeAttack_SaveMenuState(s32 arg0)
 {
-  ((struct MapFlags *) (&gGlobalVars))->unk_174 = arg0;
-  ((struct MapFlags *) (&gGlobalVars))->unk_176 = ((u32) arg0) >> 0x10;
+  ((struct MapFlags *) &gGlobalVars)->unk_174 = arg0;
+  ((struct MapFlags *) &gGlobalVars)->unk_176 = ((u32) arg0) >> 0x10;
 }
 
 s32 TimeAttack_LoadMenuState(void)
 {
-  return ((struct MapFlags *) (&gGlobalVars))->unk_174 + (((struct MapFlags *) (&gGlobalVars))->unk_176 << 0x10);
+  return ((struct MapFlags *) &gGlobalVars)->unk_174 + (((struct MapFlags *) &gGlobalVars)->unk_176 << 0x10);
 }
 
 void TimeAttack_SetFadeLevel(s32 arg0)
@@ -508,7 +508,7 @@ void TimeAttack_StateInit(struct TimeAttackInfo2 *arg0)
   s32 v;
   s32 w;
   arg0->unk_00 = (u32) gDecompressionBuffer;
-  BytePair_Decompress(Archive_GetFile(gMenuPack, 10), M2C_FIELD(arg0, s32 *, 0));
+  BytePair_Decompress(Archive_GetFile(gMenuPack, 10), arg0->unk_00);
   arg0->unk_04 = Archive_GetFile(arg0->unk_00, 4);
   TopicMenu_LoadBackground(3, 32, 31, 7, ((u8 *) arg0) + 0x19D4);
   n = 32;
@@ -539,7 +539,7 @@ void TimeAttack_StateInit(struct TimeAttackInfo2 *arg0)
     }
 
     if (arg0->unk_0A < ((s8) arg0->unk_460))
-      arg0->unk_460 = M2C_FIELD(arg0, u8 *, 0xA);
+      arg0->unk_460 = arg0->unk_0A;
     if (arg0->unk_0A >= ((s8) arg0->unk_460) + 4)
       arg0->unk_460 = ((u8) arg0->unk_0A) - 3;
     if (w != KillCount_Get(gTimeAttackCourseCounterIds[arg0->unk_0B]))
@@ -588,24 +588,24 @@ void TimeAttack_StateSelectSimple(struct TimeAttackInfo6 *arg0)
   s32 temp_r0;
   s32 var_r0;
   s32 var_r0_2;
-  if (0x40 & M2C_FIELD((u8 *) ((struct Input *) (&gInput)), u16 *, 0xA))
+  if (0x40 & gInput.unk_0A)
   {
-    var_r0 = M2C_FIELD(arg0, u8 *, 0xA) - 1;
+    var_r0 = arg0->unk_0A - 1;
     goto block_4;
   }
-  if (0x80 & M2C_FIELD(&((struct Input *) (&gInput))->unk_08, u16 *, 0x2))
+  if (0x80 & M2C_FIELD(&gInput.unk_08, u16 *, 0x2))
   {
-    var_r0 = M2C_FIELD(arg0, u8 *, 0xA) + 1;
+    var_r0 = arg0->unk_0A + 1;
     block_4:
-    M2C_FIELD(arg0, u8 *, 0xA) = var_r0;
+    arg0->unk_0A = var_r0;
 
   }
-  if (2 & M2C_FIELD((u8 *) ((struct Input *) (&gInput)), u16 *, 0xC))
+  if (2 & gInput.unk_0C)
   {
-    M2C_FIELD(arg0, s8 *, 9) = (M2C_FIELD(arg0, s8 *, 0x463) = 0);
-    M2C_FIELD(arg0, s8 *, 8) = 0x12;
+    arg0->unk_09 = (arg0->unk_463 = 0);
+    arg0->unk_08 = 0x12;
   }
-  temp_r0 = M2C_FIELD(arg0, s8 *, 0xA);
+  temp_r0 = (s8) arg0->unk_0A;
   v0 = temp_r0 < 0;
   if (v0)
   {
@@ -616,10 +616,10 @@ void TimeAttack_StateSelectSimple(struct TimeAttackInfo6 *arg0)
   {
     var_r0_2 = 7;
     block_11:
-    M2C_FIELD(arg0, u8 *, 0xA) = var_r0_2;
+    arg0->unk_0A = var_r0_2;
 
   }
-  M2C_FIELD(arg0, u8 *, 0xB) = M2C_FIELD(&arg0->unk_08, u8 *, 0x2);
+  arg0->unk_0B = M2C_FIELD(&arg0->unk_08, u8 *, 0x2);
 }
 
 void TimeAttack_StateMessage(u8 *arg0)
@@ -651,13 +651,13 @@ void TimeAttack_StateChoice(struct TimeAttackInfo4 *arg0)
   s32 old = arg0->unk_45D;
   if (((struct Input *) gInput_0187E4)->unk_0C & 0x40)
   {
-    M2C_FIELD(arg0, u8 *, 0x45D) -= 1;
+    arg0->unk_45D -= 1;
   }
   else
   {
     if (((struct Input *) gInput_0187E4)->unk_0C & 0x80)
     {
-      M2C_FIELD(arg0, u8 *, 0x45D) += 1;
+      arg0->unk_45D += 1;
     }
     else
     {
@@ -750,10 +750,10 @@ void TimeAttack_StateSelectCourse(struct TimeAttackInfo *arg0)
   u16 buf[8];
   s32 old = arg0->unk_0A;
   if (((struct Input *) gInput_018988)->unk_0C & 0x40)
-    M2C_FIELD(arg0, u8 *, 0xA) -= 1;
+    arg0->unk_0A -= 1;
   else
     if (((struct Input *) gInput_018988)->unk_0C & 0x80)
-    M2C_FIELD(arg0, u8 *, 0xA) += 1;
+    arg0->unk_0A += 1;
   if (arg0->unk_0A >= arg0->unk_45F)
     arg0->unk_0A = ((u8) arg0->unk_45F) - 1;
   if (arg0->unk_0A < 0)
@@ -761,7 +761,7 @@ void TimeAttack_StateSelectCourse(struct TimeAttackInfo *arg0)
   if (old != arg0->unk_0A)
     m4aSongNumStart(0x78);
   if (arg0->unk_0A < arg0->unk_460)
-    arg0->unk_460 = M2C_FIELD(arg0, u8 *, 0xA);
+    arg0->unk_460 = arg0->unk_0A;
   if (arg0->unk_0A >= arg0->unk_460 + 4)
     arg0->unk_460 = ((u8) arg0->unk_0A) - 3;
   arg0->unk_0B = arg0->unk_468[arg0->unk_0A];
@@ -802,13 +802,13 @@ void TimeAttack_StateConfirmCourse(struct TimeAttackInfo3 *arg0)
   s32 old = arg0->unk_45D;
   if (((struct Input *) gInput_018AEC)->unk_0C & 0x40)
   {
-    M2C_FIELD(arg0, u8 *, 0x45D) -= 1;
+    arg0->unk_45D -= 1;
   }
   else
   {
     if (((struct Input *) gInput_018AEC)->unk_0C & 0x80)
     {
-      M2C_FIELD(arg0, u8 *, 0x45D) += 1;
+      arg0->unk_45D += 1;
     }
   }
   if (arg0->unk_45D <= 0)
@@ -967,12 +967,12 @@ void TimeAttack_Init(s32 arg0)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  ((struct Input *) (&gInput))->unk_62 = 0;
-  ((struct Input *) (&gInput))->unk_64 = 0;
-  g->unk_0C = ((struct GameState *) (&gGameState))->unk_E4;
-  g->unk_0E = ((struct GameState *) (&gGameState))->unk_E6;
-  ((struct GameState *) (&gGameState))->unk_E4 = 0xF0;
-  ((struct GameState *) (&gGameState))->unk_E6 = 0xA0;
+  gInput.unk_62 = 0;
+  gInput.unk_64 = 0;
+  g->unk_0C = gGameState.unk_E4;
+  g->unk_0E = gGameState.unk_E6;
+  gGameState.unk_E4 = 0xF0;
+  gGameState.unk_E6 = 0xA0;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   TimeAttack_InitBgControl();
@@ -1037,14 +1037,14 @@ struct Entity *Entity01_SpawnType(struct Entity *self, s32 arg1)
     temp_r0->onHit = Entity01_OnHitKnockback;
   }
   Entity_SetHitboxSize(temp_r0, 8, 0x10);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), 3);
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 3);
   Sprite_SetShadowSize3(temp_r0->sprite);
   temp_r2 = ENTITY_DATA(temp_r0, Entity01Data);
   temp_r2->unk_08 = gEntity01AnimIds;
-  temp_r1 = M2C_FIELD(self, u16 *, 0x1C);
+  temp_r1 = *((u16 *) (&self->accelX));
   if (((u32) ((u16) (temp_r1 - 1))) > 1U && ((temp_r0_2 = temp_r1, temp_r0_2 != 0x40)) && temp_r0_2 != 0xA4 && temp_r0_2 != 9 && temp_r0_2 != 0xA)
   {
-    M2C_FIELD(self, u16 *, 0x1C) = arg1;
+    *((u16 *) (&self->accelX)) = arg1;
     var_r0 = 1;
   }
   else
@@ -1052,6 +1052,6 @@ struct Entity *Entity01_SpawnType(struct Entity *self, s32 arg1)
     var_r0 = 2;
   }
   temp_r0->state = var_r0;
-  temp_r2->unk_06 = M2C_FIELD(self, u16 *, 0x1C);
+  temp_r2->unk_06 = *((u16 *) (&self->accelX));
   return temp_r0;
 }

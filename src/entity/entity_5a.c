@@ -2,10 +2,10 @@
 
 extern const s16 gSineTable_013870[] __asm__("gSineTable");
 
-struct Entity *Entity5A_SpawnProjectile(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+struct Entity *Entity5A_SpawnProjectile(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
   struct Vec3 pos;
-  s32 tmp[3];
+  struct Vec3 tmp;
   s32 y;
   s32 y2;
   s32 dx;
@@ -26,14 +26,14 @@ struct Entity *Entity5A_SpawnProjectile(struct Entity *arg0, struct Entity *arg1
   }
   p->callback = Entity_DrawSprite2;
   p->onHit = Entity_OnHitNone;
-  Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 1);
+  Sprite_SetAnim(p->sprite, p->direction, 1);
   Sprite_SetShadow(p->sprite, 2);
   Entity_SetHitboxSize(p, 16, 16);
   p->flags &= 0xFF7FFFFF;
   p->flags |= 0x400000;
-  p->posX = M2C_FIELD(arg0, s32 *, 0);
-  p->posY = arg0->posX;
-  p->posZ = arg0->posY;
+  p->posX = arg0->x;
+  p->posY = arg0->y;
+  p->posZ = arg0->z;
   p->substate = arg2;
   pos.x = (pos.y = (pos.z = 0));
   if (arg2 != 0)
@@ -41,24 +41,24 @@ struct Entity *Entity5A_SpawnProjectile(struct Entity *arg0, struct Entity *arg1
     ENTITY_DATA(p, Vec3)->z = arg4;
     p->velX = (gSineTable_013870[arg3 + 0x40 & 0xFF] >> 4) * 3 >> 1;
     p->velZ = (gSineTable_013870[arg3 & 0xFF] >> 4) * 3 >> 1;
-    y = arg0->posX;
+    y = arg0->y;
     y -= 0x300;
-    p->velY = (arg1->posX - y) / 20;
+    p->velY = (arg1->y - y) / 20;
     ENTITY_DATA(p, Vec3)->x = 40;
     p->direction = ((arg4 + 16 & 0xFF) >> 5) + 6 & 7;
   }
   else
   {
-    dx = M2C_FIELD(arg1, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0) >> 8;
-    dz = arg1->posY - arg0->posY >> 8;
+    dx = arg1->x - arg0->x >> 8;
+    dz = arg1->z - arg0->z >> 8;
     d = Sqrt(dx * dx + dz * dz);
     p->velX = dx * 0x180 / d;
     p->velZ = dz * 0x180 / d;
-    y2 = arg0->posX;
+    y2 = arg0->y;
     y2 -= 0x300;
-    p->velY = (arg1->posX - y2 << 8) / ((d << 16) / 0x180);
+    p->velY = (arg1->y - y2 << 8) / ((d << 16) / 0x180);
     ENTITY_DATA(p, Vec3)->x = 240;
-    p->direction = Vec3_GetDirection8(arg0, arg1, tmp);
+    p->direction = Vec3_GetDirection8(arg0, arg1, &tmp);
   }
   if (IsWorld10() != 0)
   {
@@ -71,7 +71,7 @@ extern const s16 gSineTable_013A10[] __asm__("gSineTable");
 
 void Entity5A_Update(struct Entity *self)
 {
-  s32 pos[3];
+  struct Vec3 pos;
   if (!(ENTITY_DATA(self, Vec3)->y & 0x8000) && Entity_CheckPlayerContact(self, 1, 0) != 0)
   {
     ENTITY_DATA(self, Vec3)->y |= 0x8001;
@@ -81,11 +81,11 @@ void Entity5A_Update(struct Entity *self)
   }
   if (!(ENTITY_DATA(self, Vec3)->y & 1))
   {
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) = (((struct Entity *) pos)->posX = (((struct Entity *) pos)->posY = 0));
-    Vec3_GetDirection8(pos, &self->velX, pos);
-    M2C_FIELD((struct Entity *) pos, s32 *, 0) += self->posX;
-    ((struct Entity *) pos)->posY += self->posZ;
-    if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) pos, s32 *, 0), ((struct Entity *) pos)->posY) == 2)
+    pos.x = (((struct Entity *) &pos)->posX = (((struct Entity *) &pos)->posY = 0));
+    Vec3_GetDirection8(&pos, &self->velX, &pos);
+    pos.x += self->posX;
+    ((struct Entity *) &pos)->posY += self->posZ;
+    if (CollisionMap_GetWallTypeAt(pos.x, ((struct Entity *) &pos)->posY) == 2)
     {
       self->velX = (self->velY = (self->velZ = 0));
       ENTITY_DATA(self, Vec3)->y |= 0x8001;

@@ -112,8 +112,8 @@ extern void (*const gEntity19States_021BF4[])(void *arg0) __asm__("gEntity19Stat
 
 void Entity19_Update(struct Entity *e)
 {
-  s32 v[3];
-  s32 o[3];
+  struct Vec3 v;
+  struct Vec3 o;
   s32 d;
   if (!(((u32) ENTITY_DATA(e, Entity19Data)->unk_08) & 0x8000))
   {
@@ -126,33 +126,33 @@ void Entity19_Update(struct Entity *e)
         ENTITY_DATA(e, Entity19Data)->unk_0C = 0x10;
         ENTITY_DATA(e, Entity19Data)->unk_00 = 0x14;
       }
-      M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) |= 8;
+      ENTITY_DATA(e, Entity19Data)->unk_08 |= 8;
     }
     else
     {
-      M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) &= ~8;
+      ENTITY_DATA(e, Entity19Data)->unk_08 &= ~8;
     }
   }
   gEntity19States_021BF4[e->state](e);
   if (e->active)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = e->velX + e->accelX;
-    ((struct Entity *) v)->posX = e->velY + e->accelY;
-    ((struct Entity *) v)->posY = e->velZ + e->accelZ;
-    M2C_FIELD((struct Entity *) o, s32 *, 0) = 0;
-    ((struct Entity *) o)->posX = 0;
-    ((struct Entity *) o)->posY = 0;
-    d = Vec3_GetDirection8(o, v, o);
+    v.x = e->velX + e->accelX;
+    ((struct Entity *) &v)->posX = e->velY + e->accelY;
+    ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
+    o.x = 0;
+    ((struct Entity *) &o)->posX = 0;
+    ((struct Entity *) &o)->posY = 0;
+    d = Vec3_GetDirection8(&o, &v, &o);
     if (!MapCollision_TestDir(&e->posX, d))
     {
-      e->posX += M2C_FIELD((struct Entity *) v, s32 *, 0);
-      e->posY += ((struct Entity *) v)->posX;
-      e->posZ += ((struct Entity *) v)->posY;
-      M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) &= ~1;
+      e->posX += v.x;
+      e->posY += ((struct Entity *) &v)->posX;
+      e->posZ += ((struct Entity *) &v)->posY;
+      ENTITY_DATA(e, Entity19Data)->unk_08 &= ~1;
     }
     else
     {
-      M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) |= 1;
+      ENTITY_DATA(e, Entity19Data)->unk_08 |= 1;
     }
     Vec3_DecayByTimeScale(&e->accelX, 0x20);
     if (!(((u32) ENTITY_DATA(e, Entity19Data)->unk_08) & 0x8000))
@@ -165,12 +165,12 @@ void Entity19_Update(struct Entity *e)
       if (s->unk_00 <= 0)
       {
         s->unk_2C = 0;
-        M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) |= 0x8000;
+        ENTITY_DATA(e, Entity19Data)->unk_08 |= 0x8000;
         e->state = 4;
       }
       if (e->flags & 0x80000)
       {
-        M2C_FIELD(ENTITY_DATA(e, Entity19Data), u32 *, 8) |= 0x8000;
+        ENTITY_DATA(e, Entity19Data)->unk_08 |= 0x8000;
         Entity97_SpawnOrRemove(e);
       }
     }

@@ -17,8 +17,8 @@ struct Entity *Entity0A_Spawn(struct Entity *a)
     e->state = 2;
     p = ENTITY_DATA(e, Entity0AData);
     p->unk_08 = gEntity0AAnimations;
-    M2C_FIELD(a, s16 *, 0x1C) = 10;
-    p->unk_06 = M2C_FIELD(a, s16 *, 0x1C);
+    *((s16 *) (&a->accelX)) = 10;
+    p->unk_06 = *((s16 *) (&a->accelX));
     r = e;
   }
   else

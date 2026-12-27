@@ -27,7 +27,7 @@ void InnScreen_Init(struct InnInfo *arg0)
   }
   Shop_LoadBackground(temp_r5, 0x1C, 1, 0x100, 6);
   TownBg_Load(arg0, 0xE, 0, 0x1D, 0x1C, 0xA, 1, 1, 0, 0, gSharedWork);
-  if (((s8) ((u8) ((struct GameState *) (&gGameState))->unk_107)) == 0)
+  if (((s8) ((u8) gGameState.unk_107)) == 0)
   {
     Inn_Create(arg0);
     Inn_SetupBgRegs();
@@ -325,7 +325,7 @@ void Player_CollectPickup(struct Entity *arg0, struct Entity *arg1)
     }
 
       v = Accessory_ApplyEffect(a, 5, 0, v);
-      ((struct GameState *) (&gGameState))->unk_164 += v;
+      gGameState.unk_164 += v;
       v = Money_Add(v);
       if (b->direction <= 2)
     {
@@ -367,7 +367,7 @@ void Player_CollectPickup(struct Entity *arg0, struct Entity *arg1)
       Accessory_ShareExp(&v);
       v = Accessory_ApplyEffect(a, 4, 0, v);
       M2C_FIELD(s, u16 *, 0x16) += v;
-      M2C_FIELD(ENTITY_DATA(s, PlayerData), u16 *, 0x26) += v;
+      ENTITY_DATA(s, PlayerData)->unk_26 += v;
       m4aSongNumStart(92);
       Player_CheckLevelUp(a);
       break;
@@ -376,7 +376,7 @@ void Player_CollectPickup(struct Entity *arg0, struct Entity *arg1)
 
 }
 
-void Pickup_Scatter(struct Entity *arg0, s32 arg1, s32 arg2, u32 arg3)
+void Pickup_Scatter(struct Vec3 *arg0, s32 arg1, s32 arg2, u32 arg3)
 {
   struct Vec3 v;
   u32 i;
@@ -392,9 +392,9 @@ void Pickup_Scatter(struct Entity *arg0, s32 arg1, s32 arg2, u32 arg3)
     b = (Random_Next() & 3) + 3;
     c = (Random_Next() & 3) + 2;
     d = (Random_Next() & 7) + i & 7;
-    v.x = ((s32 (*)[3]) (&gPickupScatterVectors))[d][0] * one * a / div;
+    v.x = ((s32 (*)[3]) &gPickupScatterVectors)[d][0] * one * a / div;
     v.y = (b << 9) / div;
-    v.z = ((s32 (*)[3]) (&gPickupScatterVectors))[d][2] * one * c / div;
+    v.z = ((s32 (*)[3]) &gPickupScatterVectors)[d][2] * one * c / div;
     if (arg2 > 4)
     {
       arg2 = 0;
@@ -411,7 +411,7 @@ void Pickup_Scatter(struct Entity *arg0, s32 arg1, s32 arg2, u32 arg3)
 
 }
 
-void ExpOrb_Scatter(struct Entity *arg0, s32 arg1)
+void ExpOrb_Scatter(struct Vec3 *arg0, s32 arg1)
 {
   Pickup_Scatter(arg0, 0, 0, arg1);
 }
@@ -420,13 +420,13 @@ void Pickup_Draw(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, PickupData)->unk_08 != 0)
   {
-    Sprite_DrawPartWithTile(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction), ENTITY_DATA(arg0, PickupData)->unk_0C, 5, (s8) M2C_FIELD(arg0, u8 *, 0x2D));
+    Sprite_DrawPartWithTile(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction), ENTITY_DATA(arg0, PickupData)->unk_0C, 5, (s8) arg0->unk_2D);
   }
 }
 
-void Coin_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
+void Coin_Spawn(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2)
 {
-  struct Entity *pl = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *pl = gGameState.unk_134;
   struct Entity *p;
   struct Sprite *spr;
   p = Entity_Alloc();
@@ -449,9 +449,9 @@ void Coin_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
   }
   else
   {
-    p->posX = M2C_FIELD(arg0, s32 *, 0);
-    p->posY = arg0->posX;
-    p->posZ = arg0->posY;
+    p->posX = arg0->x;
+    p->posY = arg0->y;
+    p->posZ = arg0->z;
   }
   p->velX = arg1->x;
   p->velY = arg1->y;
@@ -459,7 +459,7 @@ void Coin_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
   p->accelY = -16;
   ENTITY_DATA(p, CoinData)->unk_00 = 3;
   ENTITY_DATA(p, CoinData)->unk_08 = 1;
-  M2C_FIELD(p, s8 *, 0x2D) = 0;
+  p->unk_2D = 0;
   Sprite_InitGameplay(p->sprite, 8);
   Sprite_SetAnim(p->sprite, p->direction, 0);
   p->direction = arg2;
@@ -504,7 +504,7 @@ void Coin_StateBounce(struct Entity *arg0)
   s32 temp_r1;
   u32 temp_r0_2;
   struct Entity *temp_r5;
-  temp_r5 = ((struct GameState *) (&gGameState))->unk_134;
+  temp_r5 = gGameState.unk_134;
   if (arg0->posY < 0)
   {
     if (MapCollision_TestDir(&arg0->posX, 8) != 0)
@@ -523,7 +523,7 @@ void Coin_StateBounce(struct Entity *arg0)
         arg0->velY = temp_r1;
         arg0->velZ = temp_r1;
         arg0->accelY = temp_r1;
-        if (M2C_FIELD(temp_r5->stats, s32 *, 0x2C) & 0x400)
+        if (((s32) temp_r5->stats->unk_2C) & 0x400)
         {
           arg0->state = 2;
         }
@@ -539,7 +539,7 @@ void Coin_StateBounce(struct Entity *arg0)
 
 void Coin_StateHomeToPlayer(struct Entity *arg0)
 {
-  struct Entity *p = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *p = gGameState.unk_134;
   if (((u32) arg0->flags) & 1)
   {
     arg0->state = 1;
@@ -554,7 +554,7 @@ void Coin_StateHomeToPlayer(struct Entity *arg0)
 
 void Coin_StateDestroy(struct Entity *arg0)
 {
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -563,17 +563,17 @@ extern u8 gGameState_045A84[] __asm__("gGameState");
 
 void Coin_Update(struct Entity *arg0)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   gCoinStates_045A84[arg0->state](arg0);
   if (arg0->active == 0)
     return;
   if (arg0->state != 2)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->posX + arg0->velX;
-    ((struct Entity *) v)->posX = arg0->posY + arg0->velY;
-    ((struct Entity *) v)->posY = arg0->posZ + arg0->velZ;
-    if (MapCollision_TestDir(v, Vec3_GetDirection8(&arg0->posX, v, w)))
+    v.x = arg0->posX + arg0->velX;
+    ((struct Entity *) &v)->posX = arg0->posY + arg0->velY;
+    ((struct Entity *) &v)->posY = arg0->posZ + arg0->velZ;
+    if (MapCollision_TestDir(&v, Vec3_GetDirection8(&arg0->posX, &v, &w)))
     {
       arg0->velX = -arg0->velX;
       arg0->velZ = -arg0->velZ;
@@ -591,7 +591,7 @@ void Coin_Update(struct Entity *arg0)
     if (ENTITY_DATA(arg0, CoinData)->unk_04 < 90)
     {
       if (ENTITY_DATA(arg0, CoinData)->unk_04 != 0)
-        M2C_FIELD(arg0, u8 *, 0x2D) = 1;
+        arg0->unk_2D = 1;
       ENTITY_DATA(arg0, CoinData)->unk_08 = ENTITY_DATA(arg0, CoinData)->unk_04 >> 2 & 1;
     }
   }
@@ -599,9 +599,9 @@ void Coin_Update(struct Entity *arg0)
     arg0->state = 3;
 }
 
-void ExpOrb_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
+void ExpOrb_Spawn(struct Vec3 *arg0, struct Vec3 *arg1, s32 arg2)
 {
-  struct Entity *pl = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *pl = gGameState.unk_134;
   struct Entity *p;
   struct Sprite *spr;
   p = Entity_Alloc();
@@ -624,9 +624,9 @@ void ExpOrb_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
   }
   else
   {
-    p->posX = M2C_FIELD(arg0, s32 *, 0);
-    p->posY = arg0->posX;
-    p->posZ = arg0->posY;
+    p->posX = arg0->x;
+    p->posY = arg0->y;
+    p->posZ = arg0->z;
   }
   p->velX = arg1->x;
   p->velY = arg1->y;
@@ -634,7 +634,7 @@ void ExpOrb_Spawn(struct Entity *arg0, struct Vec3 *arg1, s32 arg2)
   p->accelY = -16;
   ENTITY_DATA(p, ExpOrbData)->unk_00 = 3;
   ENTITY_DATA(p, ExpOrbData)->unk_08 = 1;
-  M2C_FIELD(p, s8 *, 0x2D) = 0;
+  p->unk_2D = 0;
   Sprite_InitGameplay(p->sprite, 8);
   Sprite_SetShadow(p->sprite, 1);
   Sprite_SetAnim(p->sprite, p->direction, 1);
@@ -680,7 +680,7 @@ void ExpOrb_StateBounce(struct Entity *arg0)
   s32 temp_r1;
   u32 temp_r0_2;
   struct Entity *temp_r5;
-  temp_r5 = ((struct GameState *) (&gGameState))->unk_134;
+  temp_r5 = gGameState.unk_134;
   if (arg0->posY < 0)
   {
     if (MapCollision_TestDir(&arg0->posX, 8) != 0)
@@ -699,7 +699,7 @@ void ExpOrb_StateBounce(struct Entity *arg0)
         arg0->velY = temp_r1;
         arg0->velZ = temp_r1;
         arg0->accelY = temp_r1;
-        if (M2C_FIELD(temp_r5->stats, s32 *, 0x2C) & 0x800)
+        if (((s32) temp_r5->stats->unk_2C) & 0x800)
         {
           arg0->state = 2;
         }
@@ -715,7 +715,7 @@ void ExpOrb_StateBounce(struct Entity *arg0)
 
 void ExpOrb_StateHomeToPlayer(struct Entity *arg0)
 {
-  struct Entity *p = ((struct GameState *) (&gGameState))->unk_134;
+  struct Entity *p = gGameState.unk_134;
   if (((u32) arg0->flags) & 1)
   {
     arg0->state = 1;
@@ -730,7 +730,7 @@ void ExpOrb_StateHomeToPlayer(struct Entity *arg0)
 
 void ExpOrb_StateDestroy(struct Entity *arg0)
 {
-  Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
+  Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
 }
 
@@ -739,17 +739,17 @@ extern u8 gGameState_045D84[] __asm__("gGameState");
 
 void ExpOrb_Update(struct Entity *arg0)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   gExpOrbStates_045D84[arg0->state](arg0);
   if (arg0->active == 0)
     return;
   if (arg0->state != 2)
   {
-    M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->posX + arg0->velX;
-    ((struct Entity *) v)->posX = arg0->posY + arg0->velY;
-    ((struct Entity *) v)->posY = arg0->posZ + arg0->velZ;
-    if (MapCollision_TestDir(v, Vec3_GetDirection8(&arg0->posX, v, w)))
+    v.x = arg0->posX + arg0->velX;
+    ((struct Entity *) &v)->posX = arg0->posY + arg0->velY;
+    ((struct Entity *) &v)->posY = arg0->posZ + arg0->velZ;
+    if (MapCollision_TestDir(&v, Vec3_GetDirection8(&arg0->posX, &v, &w)))
     {
       arg0->velX = -arg0->velX;
       arg0->velZ = -arg0->velZ;
@@ -767,7 +767,7 @@ void ExpOrb_Update(struct Entity *arg0)
     if (ENTITY_DATA(arg0, ExpOrbData)->unk_04 < 90)
     {
       if (ENTITY_DATA(arg0, ExpOrbData)->unk_04 != 0)
-        M2C_FIELD(arg0, u8 *, 0x2D) = 1;
+        arg0->unk_2D = 1;
       ENTITY_DATA(arg0, ExpOrbData)->unk_08 = ENTITY_DATA(arg0, ExpOrbData)->unk_04 >> 2 & 1;
     }
   }
@@ -783,17 +783,17 @@ void Pickup_Update(struct Entity *arg0)
 void Klonoa_SwitchIn(struct Entity *arg0)
 {
   struct Stats *temp_r4;
-  Player_SwapToCharacterRecord(arg0, M2C_FIELD(arg0, s8 *, 0x2C), 0);
+  Player_SwapToCharacterRecord(arg0, arg0->unk_2C, 0);
   arg0->type = 1U;
   arg0->callback = Player_Draw;
   arg0->state = 2;
   arg0->substate = 0;
   temp_r4 = arg0->stats;
-  M2C_FIELD(arg0, s8 *, 0x2C) = M2C_FIELD(temp_r4, u8 *, 0x25);
+  arg0->unk_2C = M2C_FIELD(temp_r4, u8 *, 0x25);
   Player_CancelCharge(arg0);
   M2C_FIELD(temp_r4, s8 *, 0x26) = 0;
   Entity_SetHitboxSize(arg0, 8, 0x10);
-  Sprite_InitGameplay(M2C_FIELD(arg0, s32 *, 0x34), arg0->type);
+  Sprite_InitGameplay(arg0->sprite, arg0->type);
   Sprite_SetShadow(arg0->sprite, 3);
   Portrait_LoadDefault(1);
   Player_SetupMoveModeForMap(arg0, 0x12, 8, 0x10);
@@ -824,7 +824,7 @@ struct Entity *Klonoa_Create(s32 x, s32 y, s32 z, s32 a3, s32 dir)
     p->posX = x << 8;
     p->posY = y << 8;
     p->posZ = z << 8;
-    M2C_FIELD(p, s8 *, 0x2E) = 0;
+    p->unk_2E = 0;
     p->direction = dir;
     p->stats = StatsPool_Alloc();
     p->sprite = Sprite_Alloc();
@@ -837,7 +837,7 @@ struct Entity *Klonoa_Create(s32 x, s32 y, s32 z, s32 a3, s32 dir)
       d[2] = 0x85000012;
       d[2];
     }
-    M2C_FIELD(p, s8 *, 0x2C) = a3;
+    p->unk_2C = a3;
     M2C_FIELD(s, s8 *, 0x25) = a3;
     M2C_FIELD(s, s8 *, 0x27) = 0;
     s->unk_28 = 0;
@@ -848,21 +848,21 @@ struct Entity *Klonoa_Create(s32 x, s32 y, s32 z, s32 a3, s32 dir)
     Player_SelectAttackTable(p, v * 36 + ((s32) gKlonoaAttacks), 0, ((s32) gKlonoaAttacks) + 0x264);
     Player_LoadFromCharacterRecord(p, M2C_FIELD(s, u8 *, 0x25), M2C_FIELD(s, s8 *, 0x27));
     Entity_SetHitboxSize(p, 8, 16);
-    Sprite_InitGameplay(M2C_FIELD(p, s32 *, 0x34), p->type);
+    Sprite_InitGameplay(p->sprite, p->type);
     Sprite_SetShadow(p->sprite, 3);
     p->flags |= 0x8000000;
     Accessory_LoadEffects(p);
     Player_SetupMoveModeForMap(p, 18, 8, 16);
-    if (((struct GameState *) (&gGameState))->unk_158 != M2C_FIELD(s, s8 *, 0x27))
+    if (gGameState.unk_158 != M2C_FIELD(s, s8 *, 0x27))
     {
       Entity_Clear(p);
       p = 0;
     }
     else
     {
-      ((struct GX *) ((u8 *) ((struct GameState *) (&gGameState))))->p[M2C_FIELD(s, u8 *, 0x25)] = p;
+      ((struct GX *) ((u8 *) &gGameState))->p[M2C_FIELD(s, u8 *, 0x25)] = p;
       Portrait_LoadDefault(1);
-      ((struct GameState *) (&gGameState))->unk_198 = p;
+      gGameState.unk_198 = p;
       Player_RefreshAccessoryState(p);
     }
   }
@@ -898,7 +898,7 @@ s32 Klonoa_CheckAttackInput(struct Entity *arg0)
   s32 r = 0;
   if (0 == M2C_FIELD(s, s8 *, 0x26))
   {
-    s32 k = (*((struct G5_0460BC *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
+    s32 k = (*((struct G5_0460BC *) &gGameState)).k[arg0->unk_2C].b;
     if (!(k & 3))
     {
     }
@@ -916,7 +916,7 @@ s32 Klonoa_CheckAttackInput(struct Entity *arg0)
       }
       Inventory_GetEquippedWeaponCode(v, M2C_FIELD(s, s8 *, 0x27));
       a = Item_GetParam(v, 0U);
-      Sprite_SetPaletteVariant(M2C_FIELD(arg0, void **, 0x34), a, M2C_FIELD(arg0, s8 *, 0x2D));
+      Sprite_SetPaletteVariant(arg0->sprite, a, arg0->unk_2D);
       r = 1;
     }
   }
@@ -927,8 +927,8 @@ s32 Klonoa_CheckAttackInput(struct Entity *arg0)
 s32 Klonoa_CheckComboInput(struct Entity *arg0)
 {
   struct GameState *v0;
-  v0 = (struct GameState *) (&gGameState);
-  if (3 & ((struct PlayerInfo4 *) ((M2C_FIELD(arg0, s8 *, 0x2C) << 3) + ((u8 *) v0)))->unk_142)
+  v0 = &gGameState;
+  if (3 & ((struct PlayerInfo4 *) ((arg0->unk_2C << 3) + ((u8 *) v0)))->unk_142)
   {
     Player_TryStartCharge(arg0);
     return 1;
@@ -960,8 +960,8 @@ void Klonoa_IdleInit(struct Entity *arg0)
 void Klonoa_IdleUpdate(struct Entity *arg0)
 {
   s32 z;
-  struct GameState *g = (struct GameState *) (&gGameState);
-  if (0xF0 & ((struct PlayerInfo4 *) (M2C_FIELD(arg0, s8 *, 0x2C) * 8 + ((u8 *) g)))->unk_140)
+  struct GameState *g = &gGameState;
+  if (0xF0 & ((struct PlayerInfo4 *) (arg0->unk_2C * 8 + ((u8 *) g)))->unk_140)
   {
     z = 0;
     arg0->state = 3;
@@ -973,7 +973,7 @@ void Klonoa_IdleUpdate(struct Entity *arg0)
     arg0->state = 4;
     arg0->substate = z;
   }
-  if (((struct PlayerInfo4 *) (M2C_FIELD(arg0, s8 *, 0x2C) * 8 + ((u8 *) g)))->unk_142 & g->unk_FC && g->unk_F2 == 0)
+  if (((struct PlayerInfo4 *) (arg0->unk_2C * 8 + ((u8 *) g)))->unk_142 & g->unk_FC && g->unk_F2 == 0)
   {
     CharSwitch_Start(0);
   }
@@ -996,8 +996,8 @@ void Klonoa_WalkInit(struct Entity *arg0)
   struct GameState *v0;
   u16 temp_r4;
   u32 temp_r0;
-  v0 = (struct GameState *) (&gGameState);
-  temp_r4 = 0xF0 & M2C_FIELD((struct PlayerInfo4 *) (8 * ((s8) M2C_FIELD(arg0, u8 *, 0x2C)) + ((u8 *) v0)), volatile s16 *, 0x140);
+  v0 = &gGameState;
+  temp_r4 = 0xF0 & ((struct PlayerInfo4 *) (8 * ((s8) arg0->unk_2C) + ((u8 *) v0)))->unk_140;
   Player_SetAnimByMoveMode(arg0, 0x1F, 0xA);
   temp_r0 = DPad_ToDir8(temp_r4);
   arg0->direction = temp_r0;
@@ -1010,8 +1010,8 @@ s32 Klonoa_MoveByInput(struct Entity *arg0)
   struct GameState *v0;
   u16 temp_r1;
   u16 temp_r4;
-  v0 = (struct GameState *) (&gGameState);
-  temp_r1 = ((struct PlayerInfo4 *) (((u8 *) v0) + (M2C_FIELD(arg0, s8 *, 0x2C) << 3)))->unk_140 & 0xF0U;
+  v0 = &gGameState;
+  temp_r1 = ((struct PlayerInfo4 *) (((u8 *) v0) + (arg0->unk_2C << 3)))->unk_140 & 0xF0U;
   if (temp_r1 != 0)
   {
     temp_r4 = DPad_ToDir8(temp_r1);
@@ -1042,8 +1042,8 @@ void Klonoa_WalkUpdate(struct Entity *arg0)
   }
   if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    struct GameState *g = (struct GameState *) (&gGameState);
-    if (((struct PlayerInfo4 *) (M2C_FIELD(arg0, s8 *, 0x2C) * 8 + ((u8 *) g)))->unk_142 & g->unk_FC && g->unk_F2 == 0)
+    struct GameState *g = &gGameState;
+    if (((struct PlayerInfo4 *) (arg0->unk_2C * 8 + ((u8 *) g)))->unk_142 & g->unk_FC && g->unk_F2 == 0)
     {
       CharSwitch_Start(0);
     }
@@ -1062,14 +1062,14 @@ struct G5_0463B8 { u8 p[0x140]; struct K5_0463B8 k[4]; };
 
 void Klonoa_StartAttack16(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0463B8 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
+  (*((struct G5_0463B8 *) &gGameState)).k[arg0->unk_2C].b;
   if (arg1)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 7);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 7);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   }
   ((u8 *) arg0)[3] = 35;
 }
@@ -1079,20 +1079,20 @@ struct G5_04640C { u8 p[0x140]; struct K5_04640C k[4]; };
 
 void Klonoa_StartAttack14(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_04640C *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_04640C *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 0);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 0);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 7);
+      Sprite_SwitchAnim(arg0->sprite, arg0->direction, 7);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
     }
   }
   ((u8 *) arg0)[3] = 30;
@@ -1103,20 +1103,20 @@ struct G5_046484 { u8 p[0x140]; struct K5_046484 k[4]; };
 
 void Klonoa_StartAttack15(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_046484 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_046484 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 0);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 0);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 7);
+      Sprite_SwitchAnim(arg0->sprite, arg0->direction, 7);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
     }
   }
   ((u8 *) arg0)[3] = 33;
@@ -1127,20 +1127,20 @@ struct G5_0464FC { u8 p[0x140]; struct K5_0464FC k[4]; };
 
 void Klonoa_StartAttack11(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0464FC *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_0464FC *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 0);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 0);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 3);
+      Sprite_SwitchAnim(arg0->sprite, arg0->direction, 3);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 2);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 2);
     }
   }
   ((u8 *) arg0)[3] = 22;
@@ -1151,20 +1151,20 @@ struct G5_046574 { u8 p[0x140]; struct K5_046574 k[4]; };
 
 void Klonoa_StartAttack9(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_046574 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_046574 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 0);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 0);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 7);
+      Sprite_SwitchAnim(arg0->sprite, arg0->direction, 7);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
     }
   }
   ((u8 *) arg0)[3] = 17;
@@ -1175,14 +1175,14 @@ struct G5_0465EC { u8 p[0x140]; struct K5_0465EC k[4]; };
 
 void Klonoa_StartAttack10(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0465EC *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
+  (*((struct G5_0465EC *) &gGameState)).k[arg0->unk_2C].b;
   if (arg1)
   {
-    Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 5);
+    Sprite_SwitchAnim(arg0->sprite, arg0->direction, 5);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 4);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 4);
   }
   ((u8 *) arg0)[3] = 20;
 }
@@ -1192,20 +1192,20 @@ struct G5_046640 { u8 p[0x140]; struct K5_046640 k[4]; };
 
 void Klonoa_StartAttack12(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_046640 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_046640 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 5);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 5);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 21);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 21);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 20);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 20);
     }
   }
   ((u8 *) arg0)[3] = 24;
@@ -1216,20 +1216,20 @@ struct G5_0466B8 { u8 p[0x140]; struct K5_0466B8 k[4]; };
 
 void Klonoa_StartAttack13(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0466B8 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_0466B8 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 5);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 5);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 21);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 21);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 20);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 20);
     }
   }
   ((u8 *) arg0)[3] = 26;
@@ -1240,11 +1240,11 @@ struct G5_046730 { u8 p[0x140]; struct K5_046730 k[4]; };
 
 void Klonoa_StartAttack8(struct Entity *arg0)
 {
-  (*((struct G5_046730 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
+  (*((struct G5_046730 *) &gGameState)).k[arg0->unk_2C].b;
   Player_SetAnimAtDirFrameByMoveMode(arg0, 12, 1);
-  Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+  Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   ((u8 *) arg0)[3] = 12;
-  M2C_FIELD(arg0, u32 *, 0x30) |= 0x2000000;
+  arg0->flags |= 0x2000000;
 }
 
 struct K5_046780 { u16 a; volatile u16 b; u16 c, d; };
@@ -1252,17 +1252,17 @@ struct G5_046780 { u8 p[0x140]; struct K5_046780 k[4]; };
 
 void Klonoa_StartAttack7(struct Entity *arg0)
 {
-  (*((struct G5_046780 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_046780 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 2);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 2);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 13);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 13);
   }
   ((u8 *) arg0)[3] = 9;
-  M2C_FIELD(arg0, s32 *, 0x30) |= 0x2000000;
+  arg0->flags |= 0x2000000;
 }
 
 struct K5_0467E8 { u16 a; volatile u16 b; u16 c, d; };
@@ -1270,20 +1270,20 @@ struct G5_0467E8 { u8 p[0x140]; struct K5_0467E8 k[4]; };
 
 void Klonoa_StartAttack5(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0467E8 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_0467E8 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 9);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 9);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 30);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 30);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 29);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 29);
     }
   }
   ((u8 *) arg0)[3] = 4;
@@ -1294,20 +1294,20 @@ struct G5_046860 { u8 p[0x140]; struct K5_046860 k[4]; };
 
 void Klonoa_StartAttack6(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_046860 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_046860 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 8);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 8);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 28);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 28);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 27);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 27);
     }
   }
   ((u8 *) arg0)[3] = 6;
@@ -1318,20 +1318,20 @@ struct G5_0468D8 { u8 p[0x140]; struct K5_0468D8 k[4]; };
 
 void Klonoa_StartAttack4(struct Entity *arg0, u16 arg1)
 {
-  (*((struct G5_0468D8 *) ((struct GameState *) (&gGameState)))).k[M2C_FIELD(arg0, s8 *, 0x2C)].b;
-  if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0x2C) & 0x1000)
+  (*((struct G5_0468D8 *) (&gGameState))).k[arg0->unk_2C].b;
+  if (((s32) arg0->stats->unk_2C) & 0x1000)
   {
-    Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 6);
+    Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   }
   else
   {
     if (arg1)
     {
-      Sprite_SwitchAnim(M2C_FIELD(arg0, void **, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 25);
+      Sprite_SwitchAnim(arg0->sprite, arg0->direction, 25);
     }
     else
     {
-      Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s8 *, 0x2F), 24);
+      Sprite_SetAnim(arg0->sprite, arg0->direction, 24);
     }
   }
   ((u8 *) arg0)[3] = 1;
@@ -1399,7 +1399,7 @@ void Klonoa_Attack4Init(struct Entity *arg0)
   ENTITY_DATA(arg0, PlayerData)->unk_08 = 0;
   ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, M2C_FIELD(arg0, s8 *, 0x2D), 4);
+  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D, 4);
   m4aSongNumStart(0x32);
 }
 
@@ -1407,7 +1407,7 @@ void Klonoa_Attack4Combo(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
   s32 a;
-  M2C_FIELD(s, u16 *, 0x2A)++;
+  s->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -1444,7 +1444,7 @@ void Klonoa_Attack4Recover(struct Entity *arg0)
 {
   s32 a;
   s32 t;
-  M2C_FIELD(arg0->stats, u16 *, 0x2A)++;
+  arg0->stats->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -1496,40 +1496,40 @@ void Klonoa_Attack7Init(struct Entity *arg0)
 
 void Klonoa_Attack7Swing(struct Entity *arg0)
 {
-  s32 sp0[3];
+  struct Vec3 sp0;
   s32 spC;
   s32 temp_r0;
   struct Stats *temp_r5;
-  temp_r5 = M2C_FIELD(arg0, void **, 0x38);
-  M2C_FIELD(temp_r5, u16 *, 0x2A) += 1;
-  temp_r0 = ((s32 (*)(void *)) Sprite_GetFrame)(M2C_FIELD(arg0, void **, 0x34));
-  if (temp_r0 > 1 && M2C_FIELD(arg0, s32 *, 0x4C) == 0 && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+  temp_r5 = arg0->stats;
+  temp_r5->unk_2A += 1;
+  temp_r0 = ((s32 (*)(void *)) Sprite_GetFrame)(arg0->sprite);
+  if (temp_r0 > 1 && M2C_FIELD(arg0, s32 *, 0x4C) == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     M2C_FIELD(arg0, s32 *, 0x4C) = 1;
   }
-  if (M2C_FIELD(arg0, s32 *, 0x48) == 0 && temp_r0 == Sprite_GetLastFrame(M2C_FIELD(arg0, void **, 0x34)) - 2)
+  if (M2C_FIELD(arg0, s32 *, 0x48) == 0 && temp_r0 == Sprite_GetLastFrame(arg0->sprite) - 2)
   {
     m4aSongNumStart(0x34);
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
-    Battle_GetAttackOrigin(arg0, sp0);
-    MapCollision_TestEntityGetTile(arg0, (u8 *) sp0, 8, &spC);
+    Battle_GetAttackOrigin(arg0, &sp0);
+    MapCollision_TestEntityGetTile(arg0, (u8 *) &sp0, 8, &spC);
     if (((u32) (spC - 6)) <= 9U)
     {
-      DefeatEffect_Spawn(sp0);
+      DefeatEffect_Spawn(&sp0);
     }
   }
-  if (Sprite_IsAnimDone(M2C_FIELD(arg0, void **, 0x34)) != 0)
+  if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
     ((u8 *) arg0)[2] = 2;
     ((u8 *) arg0)[3] = 0;
     return;
   }
-  if (((s32) ((s16) M2C_FIELD(temp_r5, u16 *, 0x2A))) <= 0xE && Klonoa_CheckComboInput(arg0) != 0)
+  if (((s32) ((s16) temp_r5->unk_2A)) <= 0xE && Klonoa_CheckComboInput(arg0) != 0)
   {
-    M2C_FIELD(arg0, s32 **, 0x50) = M2C_FIELD(temp_r5, s32 **, 4);
-    M2C_FIELD(temp_r5, s32 **, 4) = gKlonoaAttack8Data;
+    M2C_FIELD(arg0, s32 **, 0x50) = temp_r5->unk_04;
+    temp_r5->unk_04 = gKlonoaAttack8Data;
     Klonoa_StartAttack(arg0, 0U);
-    M2C_FIELD(temp_r5, s32 **, 4) = M2C_FIELD(arg0, s32 **, 0x50);
+    temp_r5->unk_04 = M2C_FIELD(arg0, s32 **, 0x50);
   }
 }
 
@@ -1566,7 +1566,7 @@ void Klonoa_Attack8Spin(struct Entity *arg0)
   {
     ENTITY_DATA(arg0, PlayerData)->unk_0C = temp_r7->unk_04;
     temp_r7->unk_04 = gKlonoaAttack8Data;
-    if (Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0) != 0)
+    if (Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
     {
       ENTITY_DATA(arg0, PlayerData)->unk_08 = 1;
     }
@@ -1600,7 +1600,7 @@ void Klonoa_Attack8Slam(struct Entity *arg0)
 {
   s32 r = ((s32 (*)(void *)) Sprite_GetFrame)(arg0->sprite);
   Klonoa_MoveDuringAttack(arg0);
-  if (r > 1 && ENTITY_DATA(arg0, PlayerData)->unk_08 == 0 && Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0))
+  if (r > 1 && ENTITY_DATA(arg0, PlayerData)->unk_08 == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0))
   {
     ENTITY_DATA(arg0, PlayerData)->unk_08 = 1;
   }
@@ -1626,7 +1626,7 @@ void Klonoa_Attack8Slam(struct Entity *arg0)
 
 void Klonoa_Attack8Recover(struct Entity *arg0)
 {
-  s32 t = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)--;
+  s32 t = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
   if (t == 0)
   {
     Sprite_Resume(arg0->sprite);
@@ -1647,13 +1647,13 @@ void Klonoa_Attack5Update(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
   s32 a;
-  M2C_FIELD(s, u16 *, 0x2A)++;
+  s->unk_2A++;
   Sprite_GetFrame(arg0->sprite);
   if (!(((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) & 7))
   {
-    Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)++;
+  (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (Sprite_IsAnimDone(arg0->sprite))
   {
@@ -1733,7 +1733,7 @@ void Klonoa_Attack6Spin(struct Entity *arg0)
   {
     temp_r4 = temp_r6->unk_04;
     temp_r6->unk_04 = gKlonoaAttack6Data;
-    temp_r0 = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    temp_r0 = Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
     temp_r6->unk_04 = temp_r4;
     if (temp_r0 != 0)
     {
@@ -1760,7 +1760,7 @@ void Klonoa_Attack6Slide(struct Entity *arg0)
     struct Stats *s = arg0->stats;
     struct GuntzState6Attack *o = s->unk_04;
     s->unk_04 = gKlonoaAttack6Data;
-    Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
     s->unk_04 = o;
   }
   if (ENTITY_DATA(arg0, PlayerData)->unk_04)
@@ -1785,7 +1785,7 @@ void Klonoa_Attack6Slide(struct Entity *arg0)
   t = ENTITY_DATA(arg0, PlayerData)->unk_08--;
   if (t == 0)
   {
-    v = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0);
+    v = ENTITY_DATA(arg0, PlayerData)->unk_00;
     arg0->direction = v;
     Sprite_Resume(arg0->sprite);
     arg0->posY = t;
@@ -1818,11 +1818,11 @@ void Klonoa_Attack12Update(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
   s32 a;
-  M2C_FIELD(s, u16 *, 0x2A)++;
-  M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)++;
+  s->unk_2A++;
+  (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))++;
   if (((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) % 12 == 0)
   {
-    struct Entity *r = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0xC00000, 0);
+    struct Entity *r = Battle_AttackNearest(arg0, arg0->unk_2D, 0xC00000, 0);
     if (r && r->flags & 0x400000)
     {
       m4aSongNumStart(0x38);
@@ -1891,7 +1891,7 @@ void Klonoa_Attack13Init(struct Entity *arg0)
   ENTITY_DATA(arg0, PlayerData)->unk_04 = 0x18;
   arg0->substate += 1;
   m4aSongNumStart(0x22B);
-  temp_r0 = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0xC00000, 0);
+  temp_r0 = Battle_AttackNearest(arg0, arg0->unk_2D, 0xC00000, 0);
   if (temp_r0 != 0 && temp_r0->flags & 0x400000)
   {
     m4aSongNumStart(0x38);
@@ -1906,7 +1906,7 @@ void Klonoa_Attack13Spin(struct Entity *arg0)
   {
     if (!(1 & ((u8) arg0->direction)))
     {
-      struct Entity *r = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0xC00000, 0);
+      struct Entity *r = Battle_AttackNearest(arg0, arg0->unk_2D, 0xC00000, 0);
       if (r && r->flags & 0x400000)
       {
         m4aSongNumStart(0x38);
@@ -1959,7 +1959,7 @@ void Klonoa_Attack9Init(struct Entity *arg0)
   ENTITY_DATA(arg0, PlayerData)->unk_08 = 0;
   ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, M2C_FIELD(arg0, s8 *, 0x2D), 1);
+  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D, 1);
   m4aSongNumStart(0x36);
 }
 
@@ -1967,7 +1967,7 @@ void Klonoa_Attack9Combo(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
   s32 a;
-  M2C_FIELD(s, u16 *, 0x2A)++;
+  s->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -2005,7 +2005,7 @@ void Klonoa_Attack9Recover(struct Entity *arg0)
 {
   s32 a;
   s32 t;
-  M2C_FIELD(arg0->stats, u16 *, 0x2A)++;
+  arg0->stats->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -2018,7 +2018,7 @@ void Klonoa_Attack9Recover(struct Entity *arg0)
       Sprite_SwitchAnim(arg0->sprite, arg0->direction, 6);
     }
   }
-  t = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0);
+  t = ENTITY_DATA(arg0, PlayerData)->unk_00;
   ENTITY_DATA(arg0, PlayerData)->unk_00 = t - 1;
   if (t == 0)
   {
@@ -2056,10 +2056,10 @@ void Klonoa_Attack11Init(struct Entity *arg0)
   M2C_FIELD(s, u8 *, 0x26) = z;
   KlonoaShot_Destroy(ENTITY_DATA(arg0, PlayerData)->unk_00);
   d = arg0->direction + 2 & 7;
-  p = KlonoaAttack_Spawn(arg0, &arg0->posX, d, M2C_FIELD(arg0, s8 *, 0x2D), 1);
+  p = KlonoaAttack_Spawn(arg0, &arg0->posX, d, arg0->unk_2D, 1);
   p->substate++;
   d = d + 4 & 7;
-  p = KlonoaAttack_Spawn(arg0, &arg0->posX, d, M2C_FIELD(arg0, s8 *, 0x2D), 1);
+  p = KlonoaAttack_Spawn(arg0, &arg0->posX, d, arg0->unk_2D, 1);
   p->substate++;
   m4aSongNumStart(0x22A);
 }
@@ -2100,7 +2100,7 @@ void Klonoa_Attack14Init(struct Entity *arg0)
   ENTITY_DATA(arg0, PlayerData)->unk_08 = 0;
   ENTITY_DATA(arg0, PlayerData)->unk_0C = 0;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, M2C_FIELD(arg0, s8 *, 0x2D), 6);
+  ENTITY_DATA(arg0, PlayerData)->unk_00 = KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D, 6);
   m4aSongNumStart(0x35);
 }
 
@@ -2108,7 +2108,7 @@ void Klonoa_Attack14Combo(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
   s32 a;
-  M2C_FIELD(s, u16 *, 0x2A)++;
+  s->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -2150,7 +2150,7 @@ void Klonoa_Attack14Recover(struct Entity *arg0)
 {
   s32 a;
   s32 t;
-  M2C_FIELD(arg0->stats, u16 *, 0x2A)++;
+  arg0->stats->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -2167,7 +2167,7 @@ void Klonoa_Attack14Recover(struct Entity *arg0)
   {
     ENTITY_DATA(arg0, PlayerData)->unk_0C = 1;
   }
-  t = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0);
+  t = ENTITY_DATA(arg0, PlayerData)->unk_00;
   ENTITY_DATA(arg0, PlayerData)->unk_00 = t - 1;
   if (t == 0)
   {
@@ -2193,7 +2193,7 @@ void Klonoa_Attack14Recover(struct Entity *arg0)
 
 void Klonoa_Attack15Init(struct Entity *arg0)
 {
-  KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, M2C_FIELD(arg0, s8 *, 0x2D), 3);
+  KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D, 3);
   ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x28;
   arg0->substate += 1;
 }
@@ -2202,7 +2202,7 @@ void Klonoa_Attack15Update(struct Entity *arg0)
 {
   s32 a;
   s32 t;
-  M2C_FIELD(arg0->stats, u16 *, 0x2A)++;
+  arg0->stats->unk_2A++;
   a = ((s32 (*)(void *)) Klonoa_MoveDuringAttack)(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x1000))
   {
@@ -2215,7 +2215,7 @@ void Klonoa_Attack15Update(struct Entity *arg0)
       Sprite_SwitchAnim(arg0->sprite, arg0->direction, 6);
     }
   }
-  t = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)--;
+  t = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
   if (t == 0)
   {
     arg0->state = 2;
@@ -2233,10 +2233,10 @@ void Klonoa_Attack16Init(struct Entity *arg0)
 
 void Klonoa_Attack16Update(struct Entity *arg0)
 {
-  M2C_FIELD(arg0->stats, u16 *, 0x2A)++;
+  arg0->stats->unk_2A++;
   if (ENTITY_DATA(arg0, PlayerData)->unk_00 == 0 && ((s32 (*)(u8 *)) Sprite_GetFrame)(arg0->sprite) == 2)
   {
-    Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
     ENTITY_DATA(arg0, PlayerData)->unk_00 = 1;
   }
   if (Klonoa_CheckAttackInput(arg0))
@@ -2264,11 +2264,11 @@ void Player_RequestKnockback(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   if (arg0->state != 1)
   {
     temp_r2 = arg0->stats;
-    temp_r1 = M2C_FIELD(temp_r2, s32 *, 0x2C);
+    temp_r1 = temp_r2->unk_2C;
     if (!(0x110 & temp_r1))
     {
       temp_r2->unk_2C = temp_r1 & 0xFFFF7FFF | 0x20;
-      M2C_FIELD(temp_r2, s16 *, 0x3C) = arg1;
+      *((s16 *) (&temp_r2->unk_3C)) = arg1;
       temp_r2->unk_40 = arg2;
       temp_r2->unk_44 = arg3;
     }
@@ -2277,7 +2277,7 @@ void Player_RequestKnockback(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 void Klonoa_EnterKnockback(struct Entity *arg0)
 {
-  s32 v[3];
+  struct Vec3 v;
   struct Stats *p = arg0->stats;
   s32 f = ((s32) p->unk_2C) & ~0x20;
   p->unk_2C = f;
@@ -2292,9 +2292,9 @@ void Klonoa_EnterKnockback(struct Entity *arg0)
         Sound_StopPlayers(0x20);
       }
       q = arg0->stats;
-      Dir8_ToScaledVector(M2C_FIELD(q, u16 *, 0x3C), v, q->unk_40, q->unk_44);
-      arg0->velX = M2C_FIELD((struct Entity *) v, s32 *, 0);
-      arg0->velZ = ((struct Entity *) v)->posY;
+      Dir8_ToScaledVector(*((u16 *) (&q->unk_3C)), &v, q->unk_40, q->unk_44);
+      arg0->velX = v.x;
+      arg0->velZ = ((struct Entity *) &v)->posY;
       arg0->state = 1;
       arg0->substate = g;
     }
@@ -2414,17 +2414,17 @@ void Klonoa_EnterHeld(struct Entity *arg0)
   struct Stats *p = arg0->stats;
   if (((u32) p->unk_2C) & 0x400000)
   {
-    M2C_FIELD(p, u32 *, 0x2C) &= ~0x800000;
+    *((u32 *) (&p->unk_2C)) &= ~0x800000;
   }
   else
   {
-    M2C_FIELD(p, u32 *, 0x2C) &= ~0x800000;
+    *((u32 *) (&p->unk_2C)) &= ~0x800000;
     if (!(((u32) arg0->flags) & 0x80000000))
     {
       arg0->state = 6;
       arg0->substate = 0;
-      M2C_FIELD(p, u32 *, 0x2C) |= 0x400000;
-      M2C_FIELD(p, u32 *, 0x2C) |= 0x10;
+      *((u32 *) (&p->unk_2C)) |= 0x400000;
+      *((u32 *) (&p->unk_2C)) |= 0x10;
       Sound_StopPlayers(32);
       Player_StopUnlessInertia(arg0);
     }
@@ -2443,14 +2443,14 @@ void Klonoa_HeldUpdate(struct Entity *arg0)
   struct GameState *v0;
   struct Stats *temp_r6;
   struct GuntzState6Attack *temp_r4;
-  v0 = (struct GameState *) (&gGameState);
-  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerInfo4 *) (8 * M2C_FIELD(arg0, s8 *, 0x2C) + ((u8 *) v0)))->unk_140);
+  v0 = &gGameState;
+  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerInfo4 *) (8 * arg0->unk_2C + ((u8 *) v0)))->unk_140);
   temp_r6 = arg0->stats;
   if (Klonoa_CheckAttackInput(arg0) != 0)
   {
     temp_r4 = temp_r6->unk_04;
     temp_r6->unk_04 = gKlonoaAttack16Data;
-    Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
     temp_r6->unk_04 = temp_r4;
   }
 }
@@ -2510,7 +2510,7 @@ void Klonoa_LockedUpdate(struct Entity *arg0)
   s32 temp_r1;
   struct Stats *temp_r2;
   temp_r2 = arg0->stats;
-  temp_r1 = M2C_FIELD(temp_r2, s32 *, 0x2C);
+  temp_r1 = temp_r2->unk_2C;
   if (0x20 & temp_r1)
   {
     temp_r2->unk_2C = temp_r1 & ~0x20;
@@ -2561,15 +2561,15 @@ void Klonoa_BeginCarried(struct Entity *arg0)
   struct Stats *p = arg0->stats;
   if (((u32) p->unk_2C) & 0x100000)
   {
-    M2C_FIELD(p, u32 *, 0x2C) &= ~0x200000;
+    *((u32 *) (&p->unk_2C)) &= ~0x200000;
   }
   else
   {
-    M2C_FIELD(p, u32 *, 0x2C) &= ~0x200000;
+    *((u32 *) (&p->unk_2C)) &= ~0x200000;
     if (arg0->flags >= 0)
     {
-      M2C_FIELD(p, u32 *, 0x2C) |= 0x100000;
-      M2C_FIELD(p, u32 *, 0x2C) |= 0x10;
+      *((u32 *) (&p->unk_2C)) |= 0x100000;
+      *((u32 *) (&p->unk_2C)) |= 0x10;
       Player_StopUnlessInertia(arg0);
     }
   }
@@ -2604,12 +2604,12 @@ void Klonoa_TornadoAttackInit(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(7);
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 3);
+    Character_PlayVoice(gGameState.unk_158, 3);
   }
   else
   {
     SpeechText_Show(8);
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 4);
+    Character_PlayVoice(gGameState.unk_158, 4);
   }
   arg0->direction = 0;
   Player_SetAnimByMoveMode(arg0, 0x16, 7);
@@ -2621,7 +2621,7 @@ void Klonoa_TornadoAttackInit(struct Entity *arg0)
   arg0->accelZ = 0;
   ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x32;
   temp_r2 = arg0->stats;
-  temp_r1 = M2C_FIELD(temp_r2, s32 *, 0x2C);
+  temp_r1 = temp_r2->unk_2C;
   if (!(0x1000 & temp_r1))
   {
     temp_r2->unk_2C = temp_r1 | 0x01000000;
@@ -2657,7 +2657,7 @@ void Klonoa_TornadoAttackShout(struct Entity *arg0)
     arg0->velY = 0;
     arg0->accelY = 0;
     arg0->substate += 1;
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 5);
+    Character_PlayVoice(gGameState.unk_158, 5);
     SpeechText_ShowForDuration(9, 0x96);
     ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x40;
     ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
@@ -2670,10 +2670,10 @@ void Klonoa_TornadoAttackLaunch(struct Entity *arg0)
   s32 t;
   if (((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) % 11 == 0)
   {
-    KlonoaAttack_Spawn(arg0, &arg0->posX, ENTITY_DATA(arg0, PlayerData)->unk_04, M2C_FIELD(arg0, s8 *, 0x2D), 5);
+    KlonoaAttack_Spawn(arg0, &arg0->posX, ENTITY_DATA(arg0, PlayerData)->unk_04, arg0->unk_2D, 5);
     ENTITY_DATA(arg0, PlayerData)->unk_04 = ENTITY_DATA(arg0, PlayerData)->unk_04 + 1 & 1;
   }
-  t = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)--;
+  t = (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))--;
   if (t == 0)
   {
     ENTITY_DATA(arg0, PlayerData)->unk_00 = 216;
@@ -2695,7 +2695,7 @@ void Klonoa_TornadoAttackHit(struct Entity *arg0)
   temp_r4->unk_04 = gKlonoaTornadoAttackData;
   temp_r5 = arg0->posY;
   arg0->posY = 0;
-  Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
+  Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
   arg0->posY = temp_r5;
   temp_r4->unk_04 = temp_r6;
   temp_r0 = ENTITY_DATA(arg0, PlayerData)->unk_08 + 1;
@@ -2794,12 +2794,12 @@ void Klonoa_ThunderHurricaneInit(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(7);
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 3);
+    Character_PlayVoice(gGameState.unk_158, 3);
   }
   else
   {
     SpeechText_Show(8);
-    Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 4);
+    Character_PlayVoice(gGameState.unk_158, 4);
   }
   Player_SetAnimByMoveMode(arg0, 0x17, 7);
   arg0->velX = 0;
@@ -2815,14 +2815,14 @@ void Klonoa_ThunderHurricaneInit(struct Entity *arg0)
 void Klonoa_ThunderHurricaneShout(struct Entity *arg0)
 {
   s32 temp_r5;
-  temp_r5 = M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0);
+  temp_r5 = ENTITY_DATA(arg0, PlayerData)->unk_00;
   if (temp_r5 == 0)
   {
     if (Sprite_IsAnimDone(arg0->sprite) != 0)
     {
       Player_SetAnimByMoveMode(arg0, 0x11, 4);
       SpeechText_ShowForDuration(0xA, 0x96);
-      Character_PlayVoice(((struct GameState *) (&gGameState))->unk_158, 6);
+      Character_PlayVoice(gGameState.unk_158, 6);
       ENTITY_DATA(arg0, PlayerData)->unk_04 = temp_r5;
       arg0->substate += 1;
     }
@@ -2852,21 +2852,21 @@ void Klonoa_ThunderHurricaneSpin(struct Entity *arg0)
   struct Stats *s;
   struct GuntzState6Attack *o;
   u8 *z;
-  k = ((struct G *) ((u8 *) ((struct GameState *) (&gGameState))))->k[M2C_FIELD(arg0, s8 *, 0x2C)].a & 0x30F;
+  k = ((struct G *) ((u8 *) &gGameState))->k[arg0->unk_2C].a & 0x30F;
   Klonoa_MoveByInput(arg0);
   s = arg0->stats;
   o = s->unk_04;
   s->unk_04 = gKlonoaThunderHurricaneData;
-  Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
-  Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
-  Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
+  Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
+  Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
+  Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, &ENTITY_DATA(arg0, PlayerData)->unk_04);
   s->unk_04 = o;
   if (((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) % 12 == 0)
   {
-    KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, M2C_FIELD(arg0, s8 *, 0x2D), 7);
+    KlonoaAttack_Spawn(arg0, &arg0->posX, arg0->direction, arg0->unk_2D, 7);
   }
   arg0->direction = ((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) >> 2 & 7;
-  M2C_FIELD(ENTITY_DATA(arg0, PlayerData), s32 *, 0)++;
+  (*((s32 *) (&ENTITY_DATA(arg0, PlayerData)->unk_00)))++;
   if (((s32) ENTITY_DATA(arg0, PlayerData)->unk_00) > 0xD7)
   {
     done = 0;

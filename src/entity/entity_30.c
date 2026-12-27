@@ -11,7 +11,7 @@ struct Entity *Entity30_SpawnVariant(struct Entity *self, s32 arg1)
   }
   temp_r4 = ENTITY_DATA(temp_r0, Entity30Data);
   temp_r4->unk_0C = gEntity30AnimSet;
-  Sprite_SetAnim(M2C_FIELD(temp_r0, s32 *, 0x34), (s8) ((u8) temp_r0->direction), M2C_FIELD(gEntity30AnimSet, u8 *, 2));
+  Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), M2C_FIELD(gEntity30AnimSet, u8 *, 2));
   temp_r4->unk_02 = 0x100 | temp_r4->unk_02;
   return temp_r0;
 }

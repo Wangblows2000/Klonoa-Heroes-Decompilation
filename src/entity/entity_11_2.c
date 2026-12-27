@@ -11,11 +11,11 @@ void Entity11_State1(struct Entity *a, struct Entity *b)
   {
     if (Entity_GetHomeRange(a) > 7)
     {
-      M2C_FIELD(b, s16 *, 4) = Entity_GetDirection4ToPlayer(a);
-      if (a->direction != M2C_FIELD(b, s16 *, 4))
+      *((s16 *) (&b->posX)) = Entity_GetDirection4ToPlayer(a);
+      if (a->direction != *((s16 *) (&b->posX)))
       {
         a->state = 2;
-        M2C_FIELD(b, s16 *, 0) = 4;
+        *((s16 *) (&b->active)) = 4;
         Sprite_SetAnim(a->sprite, a->direction, 2);
         return;
       }
@@ -31,33 +31,33 @@ void Entity11_State1(struct Entity *a, struct Entity *b)
   }
   else
   {
-    M2C_FIELD(b, s16 *, 4) = a->direction + Random_Next() % 4 * 2 & 6;
-    if (M2C_FIELD(b, u16 *, 2) & 1)
+    *((s16 *) (&b->posX)) = a->direction + Random_Next() % 4 * 2 & 6;
+    if (*((u16 *) (&b->state)) & 1)
     {
       M2C_FIELD(b, u16 *, 2) |= 0x40;
     }
     else
     {
-      if (M2C_FIELD(b, u16 *, 2) & 2)
+      if (*((u16 *) (&b->state)) & 2)
       {
-        M2C_FIELD(b, s16 *, 4) = Entity_GetDirectionToHome4(a);
+        *((s16 *) (&b->posX)) = Entity_GetDirectionToHome4(a);
         M2C_FIELD(b, u16 *, 2) |= 0x40;
       }
       else
       {
-        if (M2C_FIELD(b, u16 *, 2) & 4)
+        if (*((u16 *) (&b->state)) & 4)
         {
-          M2C_FIELD(b, s16 *, 4) = Entity_GetDirection4ToPlayer(a);
+          *((s16 *) (&b->posX)) = Entity_GetDirection4ToPlayer(a);
         }
       }
     }
-    if (M2C_FIELD(b, s16 *, 4) != a->direction)
+    if (*((s16 *) (&b->posX)) != a->direction)
     {
       s32 z;
       Sprite_SetAnim(a->sprite, a->direction, 2);
       z = 0;
       a->state = 2;
-      M2C_FIELD(b, s16 *, 0) = 4;
+      *((s16 *) (&b->active)) = 4;
       a->velX = z;
       a->velY = z;
       a->velZ = z;
@@ -72,18 +72,18 @@ void Entity11_State1(struct Entity *a, struct Entity *b)
 void Entity11_State2(struct Entity *self, struct Entity *data)
 {
   u16 temp_r0;
-  if (self->direction == M2C_FIELD(data, s16 *, 4))
+  if (self->direction == *((s16 *) (&data->posX)))
   {
     self->state = 3;
   }
   else
   {
-    temp_r0 = ((u16) M2C_FIELD(data, s16 *, 0)) - 1;
-    M2C_FIELD(data, s16 *, 0) = ((u16) M2C_FIELD(data, s16 *, 0)) - 1;
+    temp_r0 = ((u16) (*((s16 *) (&data->active)))) - 1;
+    *((s16 *) (&data->active)) = ((u16) (*((s16 *) (&data->active)))) - 1;
     if (temp_r0 << 0x10 <= 0)
     {
-      M2C_FIELD(data, s16 *, 0) = 4U;
-      self->direction = Direction_StepToward(M2C_FIELD(data, s16 *, 4), self->direction);
+      *((s16 *) (&data->active)) = 4U;
+      self->direction = Direction_StepToward(*((s16 *) (&data->posX)), self->direction);
     }
   }
 }
@@ -102,7 +102,7 @@ void Entity11_State3(struct Entity *self, struct Entity *data)
     Vec3_FromDirection(self->direction, &self->velX, 6, 7);
     self->velX = self->velX * gTimeScale / 0x100;
     self->velZ = self->velZ * gTimeScale / 0x100;
-    M2C_FIELD(data, s16 *, 0) = (Random_Next() & 0x3F) + 0x3C;
+    *((s16 *) (&data->active)) = (Random_Next() & 0x3F) + 0x3C;
     Sprite_SetAnim(self->sprite, self->direction, 0);
     if (Random_Next() % 3 == 0)
     {
@@ -129,25 +129,25 @@ void Entity11_State3(struct Entity *self, struct Entity *data)
 
 void Entity11_State4(struct Entity *a, struct Entity *b)
 {
-  s32 v[3];
-  s32 w[3];
+  struct Vec3 v;
+  struct Vec3 w;
   s32 n;
-  if (--M2C_FIELD(b, s16 *, 0) <= 0)
+  if (--(*((s16 *) (&b->active))) <= 0)
   {
     a->state = 1;
   }
   else
   {
-    if (M2C_FIELD(b, u16 *, 2) & 1)
+    if (*((u16 *) (&b->state)) & 1)
     {
       a->state = 1;
     }
     else
     {
-      u16 z = M2C_FIELD(b, u16 *, 2) & 2;
+      u16 z = *((u16 *) (&b->state)) & 2;
       if (z)
       {
-        if (!(M2C_FIELD(b, u16 *, 2) & 0x40))
+        if (!(*((u16 *) (&b->state)) & 0x40))
         {
           a->state = 1;
         }
@@ -156,13 +156,13 @@ void Entity11_State4(struct Entity *a, struct Entity *b)
       {
         if (Entity11_IsPlayerAligned(a, b))
         {
-          M2C_FIELD(b, s16 *, 4) = Entity_GetDirection4ToPlayer(a);
-          Vec3_FromDirection(M2C_FIELD(b, s16 *, 4), w, 6, 7);
-          M2C_FIELD((struct Entity *) v, s32 *, 0) = a->posX + M2C_FIELD((struct Entity *) w, s32 *, 0);
-          ((struct Entity *) v)->posX = a->posY + ((struct Entity *) w)->posX;
-          ((struct Entity *) v)->posY = a->posZ + ((struct Entity *) w)->posY;
+          *((s16 *) (&b->posX)) = Entity_GetDirection4ToPlayer(a);
+          Vec3_FromDirection(*((s16 *) (&b->posX)), &w, 6, 7);
+          v.x = a->posX + w.x;
+          ((struct Entity *) &v)->posX = a->posY + ((struct Entity *) &w)->posX;
+          ((struct Entity *) &v)->posY = a->posZ + ((struct Entity *) &w)->posY;
           n = z;
-          MapCollision_TestDirGetTile(v, M2C_FIELD(b, s16 *, 4), &n);
+          MapCollision_TestDirGetTile(&v, *((s16 *) (&b->posX)), &n);
           if (n <= 5)
           {
             a->state = 7;
@@ -221,9 +221,9 @@ void Entity11_State7(struct Entity *self, struct Entity *data)
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
-  M2C_FIELD(data, s16 *, 0) = 4;
-  M2C_FIELD(data, s16 *, 4) = 6 & ((u16) M2C_FIELD(data, s16 *, 4));
-  M2C_FIELD(data, u16 *, 2) = 0x10 | M2C_FIELD(data, u16 *, 2);
+  *((s16 *) (&data->active)) = 4;
+  *((s16 *) (&data->posX)) = 6 & ((u16) (*((s16 *) (&data->posX))));
+  M2C_FIELD(data, u16 *, 2) = 0x10 | *((u16 *) (&data->state));
   self->state = 8;
 }
 
@@ -232,7 +232,7 @@ void Entity11_State8(struct Entity *self, struct Entity *data)
   s32 temp_r0;
   s32 temp_r2;
   temp_r2 = self->direction;
-  if (temp_r2 == M2C_FIELD(data, s16 *, 4))
+  if (temp_r2 == *((s16 *) (&data->posX)))
   {
     Vec3_FromDirection(temp_r2, &self->velX, 8, 7);
     temp_r0 = 0x4000 / gTimeScale;
@@ -244,11 +244,11 @@ void Entity11_State8(struct Entity *self, struct Entity *data)
     self->state = 9;
     return;
   }
-  M2C_FIELD(data, s16 *, 0) -= 1;
-  if (((s32) M2C_FIELD(data, s16 *, 0)) <= 0)
+  *((s16 *) (&data->active)) -= 1;
+  if (((s32) (*((s16 *) (&data->active)))) <= 0)
   {
-    M2C_FIELD(data, s16 *, 0) = 4U;
-    self->direction = Direction_StepToward(M2C_FIELD(data, s16 *, 4), self->direction);
+    *((s16 *) (&data->active)) = 4U;
+    self->direction = Direction_StepToward(*((s16 *) (&data->posX)), self->direction);
   }
 }
 
@@ -256,14 +256,14 @@ void Entity11_State9(struct Entity *self, struct Entity *data)
 {
   s32 temp_r0;
   s32 temp_r4;
-  M2C_FIELD(data, s16 *, 0) = ((u16) M2C_FIELD(data, s16 *, 0)) - 1;
+  M2C_FIELD(data, s16 *, 0) = ((u16) (*((s16 *) (&data->active)))) - 1;
   temp_r0 = 0x4000 / gTimeScale;
   temp_r4 = ((s32) (temp_r0 + (((u32) temp_r0) >> 0x1F))) >> 1;
   self->velY = self->velY + 0x3000 / temp_r4 / temp_r4;
   if (self->posY > 0x1FFF)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 2);
-    M2C_FIELD(data, u16 *, 2) = 0xFFEF & M2C_FIELD(data, u16 *, 2);
+    *((u16 *) (&data->state)) = 0xFFEF & *((u16 *) (&data->state));
     self->state = 1;
     self->velZ = 0;
     self->velY = 0;
@@ -275,9 +275,9 @@ void Entity11_State9(struct Entity *self, struct Entity *data)
 void Entity11_State10(struct Entity *self, struct Entity *data)
 {
   M2C_FIELD(data, s16 *, 0) = 0;
-  M2C_FIELD(data, u16 *, 2) = 0xFFEF & M2C_FIELD(data, u16 *, 2) | 0x20;
+  *((u16 *) (&data->state)) = 0xFFEF & *((u16 *) (&data->state)) | 0x20;
   M2C_FIELD(data, s16 *, 6) = 0;
-  M2C_FIELD(data, s16 *, 8) = Entity11_GetParam16(self);
+  *((s16 *) (&data->posY)) = Entity11_GetParam16(self);
   M2C_FIELD(data, s16 *, 0xA) = Entity11_GetParam1E(self);
   self->velX = 0;
   self->velY = 0;
@@ -291,8 +291,8 @@ void Entity11_State10(struct Entity *self, struct Entity *data)
 
 void Entity11_State11(struct Entity *a, struct Entity *b)
 {
-  struct Entity *t = M2C_FIELD(b, u8 **, 0xC);
-  M2C_FIELD(b, s16 *, 0)--;
+  struct Entity *t = b->posZ;
+  (*((s16 *) (&b->active)))--;
   if (t->posX > 0 && t->posZ > 0 && ((struct Entity11Stats *) t->stats)->unk_00 > 0)
   {
     s32 x = t->posX - a->posX;
@@ -317,11 +317,11 @@ void Entity11_State11(struct Entity *a, struct Entity *b)
   {
     PlayerMask_Set(GetPlayerIndex(t), 0, 0);
     M2C_FIELD(b, s16 *, 0) = 0;
-    M2C_FIELD(b, s16 *, 4) = 0;
-    M2C_FIELD(b, u16 *, 2) &= 0xFFDF;
+    *((s16 *) (&b->posX)) = 0;
+    *((u16 *) (&b->state)) &= 0xFFDF;
     M2C_FIELD(b, s16 *, 6) = 0;
     M2C_FIELD(b, s16 *, 0xA) = 120;
-    M2C_FIELD(b, u16 *, 2) |= 8;
+    *((u16 *) (&b->state)) |= 8;
     a->state = 1;
   }
   Player_RequestHold(t);
@@ -330,15 +330,15 @@ void Entity11_State11(struct Entity *a, struct Entity *b)
 void Entity11_State12(struct Entity *self, struct Entity *data)
 {
   struct Entity *t;
-  if (--M2C_FIELD(data, s16 *, 8) <= 0)
+  if (--(*((s16 *) (&data->posY))) <= 0)
   {
-    M2C_FIELD(data, s16 *, 8) = Entity11_GetParam16(self);
+    *((s16 *) (&data->posY)) = Entity11_GetParam16(self);
     self->posY = 0;
-    Battle_AttackNearest(self, M2C_FIELD(self, s8 *, 0x2D), 1, 0);
+    Battle_AttackNearest(self, self->unk_2D, 1, 0);
   }
   self->posY = 0x1500;
   M2C_FIELD(data, s16 *, 0xA)--;
-  t = M2C_FIELD(data, u8 **, 0xC);
+  t = data->posZ;
   if (Entity_IsAlivePlayer(t) && M2C_FIELD(data, s16 *, 0xA) > 0)
   {
     Player_RequestHold(t);
@@ -347,18 +347,18 @@ void Entity11_State12(struct Entity *self, struct Entity *data)
   {
     PlayerMask_Set(GetPlayerIndex(t), 0, 0);
     M2C_FIELD(data, s16 *, 0) = 0;
-    M2C_FIELD(data, s16 *, 4) = 0;
-    M2C_FIELD(data, u16 *, 2) &= ~0x20;
+    *((s16 *) (&data->posX)) = 0;
+    *((u16 *) (&data->state)) &= ~0x20;
     M2C_FIELD(data, s16 *, 6) = 0;
     M2C_FIELD(data, s16 *, 0xA) = 120;
-    M2C_FIELD(data, u16 *, 2) |= 8;
+    *((u16 *) (&data->state)) |= 8;
     self->state = 1;
   }
 }
 
 void Entity11_State13(struct Entity *self, struct Entity *data)
 {
-  if (0x20 & M2C_FIELD(data, u16 *, 2))
+  if (0x20 & *((u16 *) (&data->state)))
   {
     PlayerMask_Set(GetPlayerIndex(data->posZ), 0, 0);
   }
@@ -382,19 +382,19 @@ void Entity11_Update(struct Entity *e)
   if (e->active == 0)
     return;
   st = e->stats;
-  if ((M2C_FIELD(p, u16 *, 2) & 0x8020) == 0)
+  if ((*((u16 *) (&p->state)) & 0x8020) == 0)
   {
     t = Entity_CheckPlayerContact(e, 0, &d);
     if (t)
     {
-      if ((M2C_FIELD(p, u16 *, 2) & 0x10) == 0)
+      if ((*((u16 *) (&p->state)) & 0x10) == 0)
       {
         Player_RequestKnockback(t, d, 1, 2);
         if (Entity_GetHomeRange(e) > 8)
           Entity_SetKnockbackScaled(e, d + 4 & 7, 2, 1);
       }
       else
-        if ((M2C_FIELD(p, u16 *, 2) & 8) == 0)
+        if ((*((u16 *) (&p->state)) & 8) == 0)
       {
         if (PlayerMask_Test(GetPlayerIndex(t), 0) == 0)
         {
@@ -406,23 +406,23 @@ void Entity11_Update(struct Entity *e)
       }
     }
   }
-  M2C_FIELD((struct Entity *) (&v), s32 *, 0) = e->velX + e->accelX;
+  v.x = e->velX + e->accelX;
   ((struct Entity *) (&v))->posX = e->velY + e->accelY;
   ((struct Entity *) (&v))->posY = e->velZ + e->accelZ;
   d = Direction_FromVelocity((struct Entity *) (&v));
   Vec3_FromDirection(d, (struct Entity *) (&w), 16, 1);
-  M2C_FIELD((struct Entity *) (&w), s32 *, 0) += e->posX;
+  w.x += e->posX;
   ((struct Entity *) (&w))->posX += e->posY;
   ((struct Entity *) (&w))->posY += e->posZ;
   if (CollisionMap_IsAheadOutside((struct Entity *) (&w), d) == 0)
   {
-    if (M2C_FIELD(p, u16 *, 2) & 0x20)
+    if (*((u16 *) (&p->state)) & 0x20)
     {
       if (MapCollision_TestDir((struct Entity *) (&w), d) == 0)
       {
-        e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
+        e->posX += v.x;
         e->posZ += ((struct Entity *) (&v))->posY;
-        M2C_FIELD(p, u16 *, 2) &= 0xFFFE;
+        *((u16 *) (&p->state)) &= 0xFFFE;
       }
       else
       {
@@ -431,11 +431,11 @@ void Entity11_Update(struct Entity *e)
     }
     else
     {
-      if (CollisionMap_GetWallTypeAt(M2C_FIELD((struct Entity *) (&w), s32 *, 0), ((struct Entity *) (&w))->posY) <= 1)
+      if (CollisionMap_GetWallTypeAt(w.x, ((struct Entity *) (&w))->posY) <= 1)
       {
-        e->posX += M2C_FIELD((struct Entity *) (&v), s32 *, 0);
+        e->posX += v.x;
         e->posZ += ((struct Entity *) (&v))->posY;
-        M2C_FIELD(p, u16 *, 2) &= 0xFFFE;
+        *((u16 *) (&p->state)) &= 0xFFFE;
       }
       else
       {
@@ -453,25 +453,25 @@ void Entity11_Update(struct Entity *e)
   if (e->posY > 0x2000)
     e->posY = 0x2000;
   Vec3_DecayByTimeScale(&e->accelX, 0x20);
-  if (((s32 (*)(u8 *, u16)) Entity_IsOutsideHomeRange)(e, M2C_FIELD(p, u16 *, 2) & 2))
+  if (((s32 (*)(u8 *, u16)) Entity_IsOutsideHomeRange)(e, *((u16 *) (&p->state)) & 2))
     M2C_FIELD(p, u16 *, 2) |= 2;
   else
-    M2C_FIELD(p, u16 *, 2) &= 0xFFFD;
-  if (M2C_FIELD(p, u16 *, 2) & 8)
+    *((u16 *) (&p->state)) &= 0xFFFD;
+  if (*((u16 *) (&p->state)) & 8)
   {
     if (M2C_FIELD(p, s16 *, 0xA) > 0)
       M2C_FIELD(p, s16 *, 0xA)--;
     else
-      M2C_FIELD(p, u16 *, 2) &= 0xFFF7;
+      *((u16 *) (&p->state)) &= 0xFFF7;
   }
   else
   {
     if (Entity11_IsPlayerInRange(e, p))
       M2C_FIELD(p, u16 *, 2) |= 4;
     else
-      M2C_FIELD(p, u16 *, 2) &= 0xFFFB;
+      *((u16 *) (&p->state)) &= 0xFFFB;
   }
-  if ((M2C_FIELD(p, u16 *, 2) & 0x8000) == 0)
+  if ((*((u16 *) (&p->state)) & 0x8000) == 0)
   {
     if (st->unk_2C)
       st->unk_2C--;
@@ -479,17 +479,17 @@ void Entity11_Update(struct Entity *e)
     {
       st->unk_2C = 0;
       e->state = 13;
-      M2C_FIELD(p, u16 *, 2) |= 0x8000;
+      *((u16 *) (&p->state)) |= 0x8000;
     }
     if (((u32) e->flags) & 0x80000)
     {
-      if (M2C_FIELD(p, u16 *, 2) & 0x20)
+      if (*((u16 *) (&p->state)) & 0x20)
       {
-        t = M2C_FIELD(p, Ent_0084E0 **, 0xC);
+        t = p->posZ;
         PlayerMask_Set(GetPlayerIndex(t), 0, 0);
       }
       Entity97_SpawnOrRemove(e);
-      M2C_FIELD(p, u16 *, 2) |= 0x8000;
+      *((u16 *) (&p->state)) |= 0x8000;
     }
   }
 }

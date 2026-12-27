@@ -28,10 +28,10 @@ struct Entity *Entity09_Spawn(struct Entity *self)
   temp_r0->state = 2;
   temp_r1 = ENTITY_DATA(temp_r0, Entity09Data);
   temp_r1->unk_08 = gEntity09Animations;
-  if (((u32) ((u16) (M2C_FIELD(self, u16 *, 0x1C) - 9))) > 1U)
+  if (((u32) ((u16) (*((u16 *) (&self->accelX)) - 9))) > 1U)
   {
-    M2C_FIELD(self, u16 *, 0x1C) = 9U;
+    *((u16 *) (&self->accelX)) = 9U;
   }
-  temp_r1->unk_06 = M2C_FIELD(self, u16 *, 0x1C);
+  temp_r1->unk_06 = *((u16 *) (&self->accelX));
   return temp_r0;
 }

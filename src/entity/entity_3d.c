@@ -10,7 +10,7 @@ struct Entity *Entity8B_SpawnWithResult(struct Entity *arg0, s32 arg1)
   }
   temp_r0->callback = Entity8B_DrawScaled;
   ENTITY_DATA(temp_r0, Entity8BData)->unk_04 = arg1;
-  temp_r0->posX = M2C_FIELD(arg0, s16 *, 4) << 8;
+  temp_r0->posX = *((s16 *) (&arg0->posX)) << 8;
   temp_r0->posY = ((s8) arg0->substate) << 8;
   temp_r0->posZ = M2C_FIELD(arg0, s16 *, 6) << 8;
   ENTITY_DATA(temp_r0, Entity8BData)->unk_0C = 0;
@@ -21,12 +21,12 @@ struct Entity *Entity8B_SpawnWithResult(struct Entity *arg0, s32 arg1)
 
 void Entity3D_Draw(struct Entity *arg0)
 {
-  s32 v[3];
+  struct Vec3 v;
   Sprite_ReloadPalettes(arg0->sprite, arg0->type);
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->posX;
-  ((struct Entity *) v)->posX = 0;
-  ((struct Entity *) v)->posY = arg0->posZ;
-  Sprite_Draw(ENTITY_DATA(arg0, Entity3DData)->unk_0C, v, arg0->direction);
+  v.x = arg0->posX;
+  ((struct Entity *) &v)->posX = 0;
+  ((struct Entity *) &v)->posY = arg0->posZ;
+  Sprite_Draw(ENTITY_DATA(arg0, Entity3DData)->unk_0C, &v, arg0->direction);
   Sprite_Draw(arg0->sprite, &arg0->posX, arg0->direction);
 }
 

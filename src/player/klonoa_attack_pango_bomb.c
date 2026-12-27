@@ -6,7 +6,7 @@ void KlonoaAttack4_State7(struct Entity *arg0)
   s32 t;
   if ((ENTITY_DATA(arg0, Vec3)->z++ & 7) == 0)
   {
-    r = Battle_AttackNearest(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, 0);
+    r = Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   t = ENTITY_DATA(arg0, Vec3)->x--;
   if (t == 0 || r || MapCollision_TestDirHigh(&arg0->posX, 8))
@@ -26,7 +26,7 @@ void KlonoaAttack5_Draw(struct Entity *arg0)
 {
   s32 temp_r1;
   s32 var_r4;
-  if (!(M2C_FIELD(arg0->stats, s32 *, 0x2C) & 8))
+  if (!(((s32) arg0->stats->unk_2C) & 8))
   {
     var_r4 = ENTITY_DATA(arg0, KlonoaAttack5Data)->unk_00 * 4;
     if (var_r4 > 0x200)
@@ -36,11 +36,11 @@ void KlonoaAttack5_Draw(struct Entity *arg0)
     temp_r1 = Oam_AllocAffineScaleRotate(var_r4, var_r4, 0);
     if (var_r4 > 0x100)
     {
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), temp_r1, 1);
+      Sprite_SetAffine(arg0->sprite, temp_r1, 1);
     }
     else
     {
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), temp_r1, 0);
+      Sprite_SetAffine(arg0->sprite, temp_r1, 0);
     }
     Sprite_DrawAffineBlend(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
   }
@@ -78,7 +78,7 @@ struct Entity *KlonoaAttack5_Spawn(struct Entity *arg0, s32 arg1, s32 arg2)
     p->posY = arg0->posY & -0x100;
     p->posZ = arg0->posZ & -0x100;
     p->direction = 0U;
-    M2C_FIELD(p, s8 *, 0x2D) = arg2;
+    p->unk_2D = arg2;
     ENTITY_DATA(p, KlonoaAttack5Data)->unk_00 = one;
     Entity_SetHitboxSize(p, 4, 4);
     p->flags |= 0x04000000;
@@ -122,13 +122,13 @@ void KlonoaAttack5_Update(struct Entity *arg0)
 void KlonoaAttack7_Draw(struct Entity *arg0)
 {
   s32 temp_r0;
-  if (!(M2C_FIELD(arg0->stats, s32 *, 0x2C) & 8))
+  if (!(((s32) arg0->stats->unk_2C) & 8))
   {
     temp_r0 = Oam_AllocAffineScaleRotate(0x140, 0x140, 0);
     if (temp_r0 != 0)
     {
-      Sprite_SetAffine(M2C_FIELD(arg0, s32 *, 0x34), temp_r0, 1);
-      if (arg0->posZ > ((struct GameState *) (&gGameState))->unk_134->posZ)
+      Sprite_SetAffine(arg0->sprite, temp_r0, 1);
+      if (arg0->posZ > gGameState.unk_134->posZ)
       {
         Sprite_DrawAffineBlend(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
         return;
@@ -166,14 +166,14 @@ struct Entity *KlonoaAttack7_Spawn(struct Entity *arg0, s32 arg1, s32 arg2)
     p->state = 7;
     p->substate = z;
     Sprite_InitGameplay(t, arg0->type);
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), p->direction, 18);
+    Sprite_SetAnim(p->sprite, p->direction, 18);
     a = Random_Next() & 0xFF;
     r = (Random_Next() & 15) + 16 << 8;
     p->posX = arg0->posX + (r * gSineTable[(a & 0xFF) + 0x40] >> 11);
     p->posY = arg0->posY;
     p->posZ = arg0->posZ + (r * gSineTable[a & 0xFF] >> 11);
     p->direction = z;
-    M2C_FIELD(p, u8 *, 0x2D) = arg2;
+    p->unk_2D = arg2;
     ENTITY_DATA(p, KlonoaAttack7Data)->unk_00 = 320;
     Entity_SetHitboxSize(p, 4, 4);
     return p;
@@ -242,9 +242,9 @@ void PangoBomb_Kick(struct Entity *arg0, s32 arg1)
 {
   M2C_FIELD(arg0, s32 *, 0x4C) = 50;
   ((u8 *) arg0)[0x2F] = arg1;
-  M2C_FIELD(arg0, s32 *, 0x10) = gBombThrowVelocities_049954[arg1].a * 2;
-  M2C_FIELD(arg0, s32 *, 0x18) = gBombThrowVelocities_049954[arg1].c * 2;
-  Sprite_Resume(M2C_FIELD(arg0, void **, 0x34));
+  arg0->velX = gBombThrowVelocities_049954[arg1].a * 2;
+  arg0->velZ = gBombThrowVelocities_049954[arg1].c * 2;
+  Sprite_Resume(arg0->sprite);
 }
 
 void PangoBomb_KickTouched(struct Entity *arg0)
@@ -266,15 +266,15 @@ void PangoBomb_DrawExplosion(struct Entity *arg0)
 {
   s32 v0;
   v0 = Oam_AllocAffineScaleRotate(0x140U, 0x140, 0);
-  Sprite_SetAffine(M2C_FIELD(arg0, u32 *, 0x34), v0, 1);
-  Sprite_DrawAffine(M2C_FIELD(arg0, u32 *, 0x34), &arg0->posX, arg0->direction);
+  Sprite_SetAffine(arg0->sprite, v0, 1);
+  Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
 }
 
 void PangoBomb_Destroy(struct Entity *arg0)
 {
   if (arg0->type == 7)
   {
-    struct Stats *p = ((struct GameState *) (&gGameState))->unk_134->stats;
+    struct Stats *p = gGameState.unk_134->stats;
     if (M2C_FIELD(p, s8 *, 0x27) == 2)
     {
       if (M2C_FIELD(p, s8 *, 0x26) < 0)
@@ -289,8 +289,8 @@ void PangoBomb_Destroy(struct Entity *arg0)
         }
       }
     }
-    Sprite_Free(M2C_FIELD(arg0, u32 *, 0x34));
-    StatsPool_Free(M2C_FIELD(arg0, s32 *, 0x38));
+    Sprite_Free(arg0->sprite);
+    StatsPool_Free(arg0->stats);
     Entity_Clear(arg0);
   }
 }
@@ -307,7 +307,7 @@ void PangoBomb_TriggerObjects(struct Entity *arg0)
   struct GuntzState6Attack *p = arg0->stats->unk_04;
   v.a = p->unk_0C;
   v.b = p->unk_0E;
-  while ((e = Collision_NextByType(arg0, &arg0->posX, (struct BattleInfo *) (&v), 14, 4, &it)) != 0)
+  while ((e = Collision_NextByType(arg0, &arg0->posX, (struct BattleInfo *) &v, 14, 4, &it)) != 0)
   {
     ItemBox_Hit(e);
   }
@@ -316,7 +316,7 @@ void PangoBomb_TriggerObjects(struct Entity *arg0)
 
 s32 PangoBomb_DestroyIfPlayerDown(struct Entity *arg0)
 {
-  if (((s32) ((struct GameState *) (&gGameState))->unk_134->stats->unk_2C) & 0x100)
+  if (((s32) gGameState.unk_134->stats->unk_2C) & 0x100)
   {
     PangoBomb_Destroy(arg0);
     return -1;
@@ -356,10 +356,10 @@ struct Entity *PangoBomb_Create(struct PangoBomb13Info *arg0, s32 arg1)
     return 0;
   }
   p->stats = s;
-  ((struct InventoryInfo *) (&l))->unk_08 = 0;
+  ((struct InventoryInfo *) &l)->unk_08 = 0;
   {
     volatile u32 *d = 0x040000D4;
-    d[0] = &((struct InventoryInfo *) (&l))->unk_08;
+    d[0] = &((struct InventoryInfo *) &l)->unk_08;
     d[1] = s;
     d[2] = 0x85000012;
     d[2];
@@ -369,7 +369,7 @@ struct Entity *PangoBomb_Create(struct PangoBomb13Info *arg0, s32 arg1)
   p->active = a;
   p->type = 7;
   p->callback = PangoBomb_Draw;
-  M2C_FIELD(p, u8 *, 0x2D) = arg1;
+  p->unk_2D = arg1;
   ENTITY_DATA(p, PangoBombData)->unk_0C = arg0;
   s = p->stats;
   q = arg0->unk_38;
@@ -380,8 +380,8 @@ struct Entity *PangoBomb_Create(struct PangoBomb13Info *arg0, s32 arg1)
   s->unk_14 = q->unk_14;
   s->unk_16 = q->unk_16;
   s->unk_18 = q->unk_18;
-  M2C_FIELD(s, u16 *, 0x1A) = q->unk_1A;
-  Entity_SetHitboxSize(p, M2C_FIELD(s->unk_04, s16 *, 0xC), M2C_FIELD(s->unk_04, s16 *, 0xE));
+  *((u16 *) (&s->unk_1A)) = q->unk_1A;
+  Entity_SetHitboxSize(p, (s16) s->unk_04->unk_0C, (s16) s->unk_04->unk_0E);
   s->unk_20 = q->unk_20;
   p->flags |= 0x7000000;
   {
@@ -409,7 +409,7 @@ void PangoBomb_ChainExplode(struct Entity *arg0, u32 arg1)
   struct Entity *r;
   s.a = q->unk_0C;
   s.b = q->unk_0E;
-  while ((r = Collision_NextByType(arg0, &arg0->posX, (struct BattleInfo *) (&s), arg0->active, arg0->type, &n)) != 0)
+  while ((r = Collision_NextByType(arg0, &arg0->posX, (struct BattleInfo *) &s, arg0->active, arg0->type, &n)) != 0)
   {
     if (r->posY <= 0 && r->substate < arg1)
     {
@@ -460,17 +460,17 @@ struct Entity *PangoBomb2_Spawn(struct PangoBomb13Info *arg0, struct Vec3 *arg1,
   p->accelY = -16;
   ENTITY_DATA(p, Vec3)->y = z;
   ENTITY_DATA(p, Vec3)->z = z;
-  if (M2C_FIELD(p, s8 *, 0x2D) == 1)
+  if (p->unk_2D == 1)
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 9);
+    Sprite_SetAnim(p->sprite, 0, 9);
     n = Sprite_GetLastFrame(p->sprite);
-    Sprite_SetAnimAtFrame(p->sprite, p->direction, 9, ((struct GameState *) (&gGameState))->unk_16C % n);
+    Sprite_SetAnimAtFrame(p->sprite, p->direction, 9, gGameState.unk_16C % n);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 8);
+    Sprite_SetAnim(p->sprite, 0, 8);
     n = Sprite_GetLastFrame(p->sprite);
-    Sprite_SetAnimAtFrame(p->sprite, p->direction, 8, ((struct GameState *) (&gGameState))->unk_16C % n);
+    Sprite_SetAnimAtFrame(p->sprite, p->direction, 8, gGameState.unk_16C % n);
   }
   return p;
 }
@@ -551,7 +551,7 @@ void PangoBomb2_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 1)
+  if (((s8) arg0->unk_2D) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -570,7 +570,7 @@ void PangoBomb2_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -627,17 +627,17 @@ struct Entity *PangoBomb3_Spawn(struct PangoBomb13Info *arg0, struct Vec3 *arg1,
   p->accelY = -16;
   ENTITY_DATA(p, Vec3)->y = z;
   ENTITY_DATA(p, Vec3)->z = z;
-  if (M2C_FIELD(p, s8 *, 0x2D) == 1)
+  if (p->unk_2D == 1)
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 7);
+    Sprite_SetAnim(p->sprite, 0, 7);
     n = Sprite_GetLastFrame(p->sprite);
-    Sprite_SetAnimAtFrame(p->sprite, p->direction, 7, ((struct GameState *) (&gGameState))->unk_16C % n);
+    Sprite_SetAnimAtFrame(p->sprite, p->direction, 7, gGameState.unk_16C % n);
   }
   else
   {
-    Sprite_SetAnim(M2C_FIELD(p, s32 *, 0x34), 0, 0);
+    Sprite_SetAnim(p->sprite, 0, 0);
     n = Sprite_GetLastFrame(p->sprite);
-    Sprite_SetAnimAtFrame(p->sprite, p->direction, 0, ((struct GameState *) (&gGameState))->unk_16C % n);
+    Sprite_SetAnimAtFrame(p->sprite, p->direction, 0, gGameState.unk_16C % n);
   }
   return p;
 }
@@ -709,7 +709,7 @@ void PangoBomb3_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 1)
+  if (((s8) arg0->unk_2D) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -727,7 +727,7 @@ void PangoBomb3_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -780,12 +780,12 @@ struct Entity *PangoBomb4_Spawn(struct PangoBomb13Info *a, struct Vec3 *b, s32 c
   ((E_04A1E0 *) r)->ay = -16;
   ((E_04A1E0 *) r)->d[1] = z;
   ((E_04A1E0 *) r)->d[2] = z;
-  if (((s8) M2C_FIELD(r, u8 *, 45)) == 1)
+  if (((s8) r->unk_2D) == 1)
   {
     Sprite_SetAnim(((E_04A1E0 *) r)->spr, 0, 11);
     {
       u32 v = Sprite_GetLastFrame(((E_04A1E0 *) r)->spr);
-      Sprite_SetAnimAtFrame(((E_04A1E0 *) r)->spr, ((E_04A1E0 *) r)->dir, 11, M2C_FIELD((u8 *) ((struct GameState *) (&gGameState)), u32 *, 0x16C) % v);
+      Sprite_SetAnimAtFrame(((E_04A1E0 *) r)->spr, ((E_04A1E0 *) r)->dir, 11, gGameState.unk_16C % v);
     }
   }
   else
@@ -793,7 +793,7 @@ struct Entity *PangoBomb4_Spawn(struct PangoBomb13Info *a, struct Vec3 *b, s32 c
     Sprite_SetAnim(((E_04A1E0 *) r)->spr, 0, 10);
     {
       u32 v = Sprite_GetLastFrame(((E_04A1E0 *) r)->spr);
-      Sprite_SetAnimAtFrame(((E_04A1E0 *) r)->spr, ((E_04A1E0 *) r)->dir, 10, M2C_FIELD((u8 *) ((struct GameState *) (&gGameState)), u32 *, 0x16C) % v);
+      Sprite_SetAnimAtFrame(((E_04A1E0 *) r)->spr, ((E_04A1E0 *) r)->dir, 10, gGameState.unk_16C % v);
     }
   }
   return r;
@@ -866,7 +866,7 @@ void PangoBomb4_Explode(struct Entity *arg0)
   Player_StopUnlessInertia(arg0);
   ENTITY_DATA(arg0, Vec3)->y = 0;
   Sprite_ClearShadow(arg0->sprite);
-  if (((s8) M2C_FIELD(arg0, u8 *, 0x2D)) == 1)
+  if (((s8) arg0->unk_2D) == 1)
   {
     Sprite_SetAnim(arg0->sprite, 0, 0xE);
   }
@@ -884,7 +884,7 @@ void PangoBomb4_Exploding(struct Entity *arg0)
 {
   if (ENTITY_DATA(arg0, Vec3)->x <= 0x47)
   {
-    Battle_AttackNext(arg0, M2C_FIELD(arg0, s8 *, 0x2D), 0x800000, ENTITY_DATA(arg0, Vec3));
+    Battle_AttackNext(arg0, arg0->unk_2D, 0x800000, ENTITY_DATA(arg0, Vec3));
   }
   if (Sprite_IsAnimDone(arg0->sprite) != 0)
   {
@@ -937,12 +937,12 @@ struct Entity *PangoBomb5_Spawn(struct PangoBomb13Info *a, struct Vec3 *b, s32 c
   ((E_04A480 *) r)->ay = -16;
   ((E_04A480 *) r)->d[1] = z;
   ((E_04A480 *) r)->d[2] = z;
-  if (((s8) M2C_FIELD(r, u8 *, 45)) == 1)
+  if (((s8) r->unk_2D) == 1)
   {
     Sprite_SetAnim(((E_04A480 *) r)->spr, 0, 3);
     {
       u32 v = Sprite_GetLastFrame(((E_04A480 *) r)->spr);
-      Sprite_SetAnimAtFrame(((E_04A480 *) r)->spr, ((E_04A480 *) r)->dir, 3, M2C_FIELD((u8 *) ((struct GameState *) (&gGameState)), u32 *, 0x16C) % v);
+      Sprite_SetAnimAtFrame(((E_04A480 *) r)->spr, ((E_04A480 *) r)->dir, 3, gGameState.unk_16C % v);
     }
   }
   else
@@ -950,7 +950,7 @@ struct Entity *PangoBomb5_Spawn(struct PangoBomb13Info *a, struct Vec3 *b, s32 c
     Sprite_SetAnim(((E_04A480 *) r)->spr, 0, 6);
     {
       u32 v = Sprite_GetLastFrame(((E_04A480 *) r)->spr);
-      Sprite_SetAnimAtFrame(((E_04A480 *) r)->spr, ((E_04A480 *) r)->dir, 6, M2C_FIELD((u8 *) ((struct GameState *) (&gGameState)), u32 *, 0x16C) % v);
+      Sprite_SetAnimAtFrame(((E_04A480 *) r)->spr, ((E_04A480 *) r)->dir, 6, gGameState.unk_16C % v);
     }
   }
   return r;

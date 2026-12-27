@@ -1,14 +1,14 @@
 #include "global.h"
 
-s32 Position_IsOnScreen(struct Entity *arg0)
+s32 Position_IsOnScreen(struct Vec3 *arg0)
 {
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r1 = (M2C_FIELD(arg0, s32 *, 0) >> 8) - ((struct Input *) (&gInput))->unk_62;
-  if (temp_r1 >= -0x20 && temp_r1 <= ((struct GameState *) (&gGameState))->unk_E4 + 0x20)
+  temp_r1 = (arg0->x >> 8) - gInput.unk_62;
+  if (temp_r1 >= -0x20 && temp_r1 <= gGameState.unk_E4 + 0x20)
   {
-    temp_r1_2 = (arg0->posY >> 8) - ((struct Input *) (&gInput))->unk_64;
-    if (temp_r1_2 >= -0x20 && temp_r1_2 <= ((struct GameState *) (&gGameState))->unk_E6 + 0x20)
+    temp_r1_2 = (arg0->z >> 8) - gInput.unk_64;
+    if (temp_r1_2 >= -0x20 && temp_r1_2 <= gGameState.unk_E6 + 0x20)
     {
       return 1;
     }
@@ -32,8 +32,8 @@ struct Entity *Entity97_SpawnOrRemove(struct Entity *self)
     ENTITY_DATA(e, Entity97Data)->unk_0C = 0;
     e->state = 1;
     self->velX = (self->velY = (self->velZ = 0));
-    M2C_FIELD(self, u32 *, 0x30) |= 0x80;
-    M2C_FIELD(self, u32 *, 0x30) |= 0x80000000;
+    self->flags |= 0x80;
+    self->flags |= 0x80000000;
     return e;
   }
   Entity_Destroy(self);

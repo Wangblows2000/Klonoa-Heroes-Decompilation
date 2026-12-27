@@ -18,23 +18,23 @@ struct Entity *Entity58_SpawnForParent(struct Entity *arg0, s32 arg1)
   {
     return 0;
   }
-  M2C_FIELD(temp_r0, void (**)(s32, s32, s32), 0x40) = Entity57_OnHit;
+  temp_r0->onHit = Entity57_OnHit;
   Entity_SetHitboxSize(temp_r0, 0x10, 0x10);
-  Sprite_SetShadow(M2C_FIELD(temp_r0, void **, 0x34), 2);
-  Sprite_SetAnim(M2C_FIELD(temp_r0, void **, 0x34), M2C_FIELD(temp_r0, s8 *, 0x2F), 7);
-  M2C_FIELD(temp_r0, s32 *, 0x30) |= 0x100;
-  M2C_FIELD(temp_r0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4);
-  M2C_FIELD(temp_r0, s32 *, 8) = M2C_FIELD(arg0, s32 *, 8);
-  M2C_FIELD(temp_r0, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 0xC);
-  M2C_FIELD(temp_r0, s8 *, 3) = (M2C_FIELD(temp_r0, s8 *, 2) = 1);
-  M2C_FIELD(temp_r0, s8 *, 0x2F) = 0;
+  Sprite_SetShadow(temp_r0->sprite, 2);
+  Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 7);
+  temp_r0->flags |= 0x100;
+  temp_r0->posX = arg0->posX;
+  temp_r0->posY = arg0->posY;
+  temp_r0->posZ = arg0->posZ;
+  temp_r0->substate = (temp_r0->state = 1);
+  temp_r0->direction = 0;
   v0 = 0x2F;
   temp_r4 = ((s32) temp_r0) + v0 + 0x15;
   M2C_FIELD(temp_r4, void **, 4) = arg0;
   M2C_FIELD(temp_r4, s8 *, 0xC) = 4;
-  temp_r0_2 = EnemyStats_GetEntry(0, M2C_FIELD(temp_r0, u8 *, 1));
-  M2C_FIELD(((s32) temp_r0) + v0 + 0x15, u8 *, 0xE) = M2C_FIELD(temp_r0_2, u8 *, 0x15);
-  M2C_FIELD(temp_r4, u8 *, 0xF) = M2C_FIELD(temp_r0_2, u8 *, 0x1D);
+  temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
+  M2C_FIELD(((s32) temp_r0) + v0 + 0x15, u8 *, 0xE) = temp_r0_2->unk_15;
+  M2C_FIELD(temp_r4, u8 *, 0xF) = temp_r0_2->unk_1D;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
@@ -64,7 +64,7 @@ void Entity58_State2_Sub1(struct Entity *self, struct Entity57Data *data)
 
 void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
 {
-  s32 tmp[3];
+  struct Vec3 tmp;
   struct Entity *p;
   if (((u16) ((s16) data->unk_02)) & 1)
   {
@@ -75,7 +75,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
   }
   else
   {
-    M2C_FIELD(data, s16 *, 0) -= 1;
+    data->unk_00 -= 1;
     if (((s16) data->unk_00) <= 0)
     {
       data->unk_00 = 20;
@@ -83,7 +83,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
       if (p != 0)
       {
         data->unk_0D = Position_GetAngle(&self->posX, &p->posX);
-        self->direction = Vec3_GetDirection8(&self->posX, &p->posX, tmp);
+        self->direction = Vec3_GetDirection8(&self->posX, &p->posX, &tmp);
       }
     }
   }
@@ -93,7 +93,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
     Sprite_SetAnim(self->sprite, self->direction, 0);
     data->unk_00 = 60;
     self->substate = 3;
-    self->direction = Vec3_GetDirection8(&self->posX, &p->posX, tmp);
+    self->direction = Vec3_GetDirection8(&self->posX, &p->posX, &tmp);
     self->velX = 0;
     self->velZ = 0;
   }
@@ -108,7 +108,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
 
 void Entity58_State2_Sub3(struct Entity *self, struct Entity57Data *data)
 {
-  s16 t = --M2C_FIELD(data, s16 *, 0);
+  s16 t = --data->unk_00;
   if (t <= 0)
   {
     self->substate = 4;
@@ -169,19 +169,19 @@ void Entity58_State2_Sub4(struct Entity *self, struct Entity57Data *data)
 void Entity58_State2_Sub5(struct Entity *arg0, struct Entity57Data *data)
 {
   arg0->velX = (arg0->velY = (arg0->velZ = (arg0->accelX = (arg0->accelY = (arg0->accelZ = 0)))));
-  Sprite_SetAnim(M2C_FIELD(arg0, s32 *, 0x34), arg0->direction, 6);
+  Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   arg0->callback = 0;
   data->unk_00 = data->unk_0F * 60;
   arg0->substate = 6;
-  M2C_FIELD(arg0, u32 *, 0x30) |= 0x80000000;
-  M2C_FIELD(arg0, u32 *, 0x30) |= 0x100000;
+  arg0->flags |= 0x80000000;
+  arg0->flags |= 0x100000;
   arg0->stats->unk_00 = 1;
 }
 
 void Entity58_State2_Sub6(struct Entity *self, struct Entity57Data *data)
 {
   s32 v0;
-  if ((M2C_FIELD(data, s16 *, 0) -= 1) << 0x10 < 0)
+  if ((data->unk_00 -= 1) << 0x10 < 0)
   {
     self->substate = 1;
     v0 = 0x7FFFFFFF & self->flags;
@@ -189,7 +189,7 @@ void Entity58_State2_Sub6(struct Entity *self, struct Entity57Data *data)
   }
   if (((s32) ((s16) data->unk_00)) <= 0x3B)
   {
-    if (M2C_FIELD(ENTITY_DATA(self, Entity57Data), s32 *, 0) & 2)
+    if (*((s32 *) (&ENTITY_DATA(self, Entity57Data)->unk_00)) & 2)
     {
       self->callback = 0;
     }
@@ -215,7 +215,7 @@ typedef struct { u8 pad[6]; u8 a:4; u8 b:4; } NibB_012E1C;
 
 void Entity58_State2(struct Entity *arg0)
 {
-  s32 v[3];
+  struct Vec3 v;
   s32 tmp;
   s32 k;
   struct Entity57Data *q = ENTITY_DATA(arg0, Entity57Data);
@@ -234,10 +234,10 @@ void Entity58_State2(struct Entity *arg0)
     else
       q->unk_02 &= 0xFFDF;
   }
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = arg0->velX + arg0->accelX;
-  ((struct Entity *) v)->posX = arg0->velY + arg0->accelY;
-  ((struct Entity *) v)->posY = arg0->velZ + arg0->accelZ;
-  if (CollisionMap_MoveAndSlide(&arg0->posX, v) == 0)
+  v.x = arg0->velX + arg0->accelX;
+  ((struct Entity *) &v)->posX = arg0->velY + arg0->accelY;
+  ((struct Entity *) &v)->posY = arg0->velZ + arg0->accelZ;
+  if (CollisionMap_MoveAndSlide(&arg0->posX, &v) == 0)
     q->unk_02 &= 0xFFFE;
   else
   {
@@ -301,10 +301,10 @@ void Entity58_State2(struct Entity *arg0)
     {
       arg0->substate = 5;
       q->unk_02 |= 0x8000;
-      M2C_FIELD(t, s16 *, 0x2C) = 0;
+      *((s16 *) (&t->unk_2C)) = 0;
     }
-    if (M2C_FIELD(t, s16 *, 0x2C) > 0)
-      M2C_FIELD(t, s16 *, 0x2C) -= 1;
+    if (*((s16 *) (&t->unk_2C)) > 0)
+      *((s16 *) (&t->unk_2C)) -= 1;
   }
 }
 

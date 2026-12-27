@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct Entity *Entity98_SpawnFromEntity3A(struct Entity *arg0, s32 arg1, s32 arg2)
+struct Entity *Entity98_SpawnFromEntity3A(struct Vec3 *arg0, s32 arg1, s32 arg2)
 {
   if (arg2 != 0)
   {
@@ -14,17 +14,17 @@ struct Entity *Entity98_SpawnFromEntity3A(struct Entity *arg0, s32 arg1, s32 arg
 
 struct Entity *Entity99_SpawnOnPart(struct Entity *self, s32 arg1)
 {
-  s32 v[3];
-  M2C_FIELD((struct Entity *) v, s32 *, 0) = self->posX;
-  ((struct Entity *) v)->posX = self->posY + 0x1000;
-  ((struct Entity *) v)->posY = self->posZ + 0x100;
+  struct Vec3 v;
+  v.x = self->posX;
+  ((struct Entity *) &v)->posX = self->posY + 0x1000;
+  ((struct Entity *) &v)->posY = self->posZ + 0x100;
   if (arg1 != 0)
   {
-    return Entity8C_Spawn(v, 0, 0x99, 0, 1, 2, self, 0);
+    return Entity8C_Spawn(&v, 0, 0x99, 0, 1, 2, self, 0);
   }
   else
   {
-    return Entity8C_Spawn(v, 0, 0x99, 0, 0, 2, self, 0);
+    return Entity8C_Spawn(&v, 0, 0x99, 0, 0, 2, self, 0);
   }
 }
 
@@ -70,7 +70,7 @@ void Entity89_Update(struct Entity *e)
   s32 y;
   struct Entity *t;
   struct Entity *o = ENTITY_DATA(e, Entity89Data)->unk_00;
-  if (M2C_FIELD(o, u16 *, 0) == 0x7603)
+  if (*((u16 *) (&o->active)) == 0x7603)
   {
     f = ((s8 *) o->sprite)[0x10];
     d = o->direction;

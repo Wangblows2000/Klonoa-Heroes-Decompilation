@@ -16,12 +16,12 @@ void Party_SetMemberRank(s32 arg0, s32 arg1)
   {
     var_r1 = 0;
   }
-  M2C_FIELD(arg0 + ((u8 *) (&gPartyMemberRanks)), s8 *, 0) = var_r1;
+  M2C_FIELD(arg0 + ((u8 *) &gPartyMemberRanks), s8 *, 0) = var_r1;
 }
 
 s8 Party_GetMemberRank(s32 arg0)
 {
-  return (s8) M2C_FIELD(arg0 + ((u8 *) (&gPartyMemberRanks)), u8 *, 0);
+  return (s8) M2C_FIELD(arg0 + ((u8 *) &gPartyMemberRanks), u8 *, 0);
 }
 
 s32 Party_IsMemberAvailable(s32 arg0)
@@ -288,8 +288,8 @@ s32 MapFlags_Sync(s32 a)
   s32 j;
   for (i = 0; i < gMapFlagCount; i++, r = ((u8 *) r) + 8)
   {
-    new_var = (u8 *) ((struct GameState *) (&gGameState));
-    if (r->unk_00 == ((s8) ((u8) ((struct GameState *) (&gGameState))->unk_CC)) && r->unk_01 >> 4 == ((s8) ((u8) new_var->unk_CD)) && (r->unk_01 & 15) == new_var->unk_CE)
+    new_var = (u8 *) (&gGameState);
+    if (r->unk_00 == ((s8) ((u8) gGameState.unk_CC)) && r->unk_01 >> 4 == ((s8) ((u8) new_var->unk_CD)) && (r->unk_01 & 15) == new_var->unk_CE)
     {
       q = r;
       switch (a)
@@ -638,8 +638,8 @@ s32 Progress_InitNewGame(void)
 s32 Progress_UnlockAll(void)
 {
   Progress_InitNewGame();
-  *((s8 *) (&gProgressWorld)) = 0x1E;
-  *((s8 *) (&gProgressStage)) = 0x1E;
+  *((s8 *) &gProgressWorld) = 0x1E;
+  *((s8 *) &gProgressStage) = 0x1E;
   Party_AddMember(0);
   Party_AddMember(1);
   Party_AddMember(2);
@@ -748,7 +748,7 @@ void Party_RestoreMembers(void)
 
 void Party_FixActiveMember(void)
 {
-  struct GameState *g = (struct GameState *) (&gGameState);
+  struct GameState *g = &gGameState;
   s32 *p = &g->unk_158;
   s32 i = *p;
   if (Party_IsMemberAvailable(i) == 0)
@@ -781,7 +781,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
   if (Progress_CheckStageCleared(arg0, arg1) >= 0)
   {
     Party_RestoreMembers();
-    v = ((struct GameState *) (&gGameState))->unk_158;
+    v = gGameState.unk_158;
     if (Party_IsMemberAvailable(v) == 0)
     {
       if (++v > 2)
@@ -796,7 +796,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
         }
       }
     }
-    ((struct GameState *) (&gGameState))->unk_158 = v;
+    gGameState.unk_158 = v;
     Party_SetActiveMember(v);
     return;
   }
@@ -820,7 +820,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(1);
       Party_RemoveMember(2);
       Party_AddMember(0);
-      ((struct GameState *) (&gGameState))->unk_158 = 0;
+      gGameState.unk_158 = 0;
       Party_SetActiveMember(0);
       break;
 
@@ -831,7 +831,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_RemoveMember(2);
       Party_AddMember(1);
-      ((struct GameState *) (&gGameState))->unk_158 = 1;
+      gGameState.unk_158 = 1;
       Party_SetActiveMember(1);
       break;
 
@@ -840,7 +840,7 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_RemoveMember(1);
       Party_AddMember(2);
-      ((struct GameState *) (&gGameState))->unk_158 = 2;
+      gGameState.unk_158 = 2;
       Party_SetActiveMember(2);
       break;
 
@@ -856,9 +856,9 @@ void Party_SetupForStage(s32 arg0, s32 arg1)
       Party_RemoveMember(0);
       Party_AddMember(1);
       Party_AddMember(2);
-      if (((struct GameState *) (&gGameState))->unk_158 == 0)
+      if (gGameState.unk_158 == 0)
     {
-      ((struct GameState *) (&gGameState))->unk_158 = 1;
+      gGameState.unk_158 = 1;
       Party_SetActiveMember(1);
     }
       break;
@@ -908,7 +908,7 @@ void Progress_OnStageClear(u32 arg0)
       Party_AddMember(0);
       Party_RemoveMember(1);
       Party_RemoveMember(2);
-      ((struct GameState *) (&gGameState))->unk_158 = 0;
+      gGameState.unk_158 = 0;
       Party_SetActiveMember(0);
       break;
 
@@ -971,11 +971,11 @@ s32 Progress_AdvanceStage(void)
   s32 i;
   u32 k;
   u32 v;
-  if (Progress_CheckStageCleared(((struct GameState *) (&gGameState))->unk_CC, ((struct GameState *) (&gGameState))->unk_CD) == 0)
+  if (Progress_CheckStageCleared(gGameState.unk_CC, gGameState.unk_CD) == 0)
   {
     return 0;
   }
-  k = ((struct GameState *) (&gGameState))->unk_CC << 24 | ((struct GameState *) (&gGameState))->unk_CD << 16;
+  k = gGameState.unk_CC << 24 | gGameState.unk_CD << 16;
   v = Progress_Get();
   switch (k)
   {
@@ -1027,22 +1027,22 @@ s32 Progress_AdvanceStage(void)
   }
 
   Progress_OnStageClear(k);
-  if (((struct GameState *) (&gGameState))->unk_CC == 10)
+  if (gGameState.unk_CC == 10)
   {
     return 0;
   }
   for (i = 0; i < gMapFlagCount; i++, p += 8)
   {
-    if (((struct MapFlags *) p)->unk_00 == ((struct GameState *) (&gGameState))->unk_CC && ((struct MapFlags *) p)->unk_01 >> 4 == ((struct GameState *) (&gGameState))->unk_CD + 1)
+    if (((struct MapFlags *) p)->unk_00 == gGameState.unk_CC && ((struct MapFlags *) p)->unk_01 >> 4 == gGameState.unk_CD + 1)
     {
-      gProgressWorld = ((struct GameState *) (&gGameState))->unk_CC;
-      gProgressStage = ((struct GameState *) (&gGameState))->unk_CD + 1;
+      gProgressWorld = gGameState.unk_CC;
+      gProgressStage = gGameState.unk_CD + 1;
       gProgressStep = 0;
       return 0;
     }
   }
 
-  gProgressWorld = ((struct GameState *) (&gGameState))->unk_CC + 1;
+  gProgressWorld = gGameState.unk_CC + 1;
   gProgressStage = 1;
   gProgressStep = 0;
   return 1;
@@ -1059,7 +1059,10 @@ s32 Party_RestoreAt3020000(void)
 
 extern u8 gGameState_054340[] __asm__("gGameState");
 
-s32 Progress_TryStart3030000(void) { if (Progress_Get() == 0x3020003) { Party_RestoreMembers(); gProgressStage = 3; gProgressStep = 0; gGameState_054340[0xD0] = 3; gGameState_054340[0xD1] = 3; gGameState_054340[0xD2] = 1; gGameState_054340[0xD3] = 11; return 0; } return -1; }
+s32 Progress_TryStart3030000(void)
+{
+  if (Progress_Get() == 0x3020003) { Party_RestoreMembers(); gProgressStage = 3; gProgressStep = 0; gGameState_054340[0xD0] = 3; gGameState_054340[0xD1] = 3; gGameState_054340[0xD2] = 1; gGameState_054340[0xD3] = 11; return 0; } return -1;
+}
 
 s32 Progress_CheckForced3030000(void)
 {
