@@ -8,40 +8,40 @@ void Entity2A_State1(struct Entity *e, struct Entity2AInfo *p)
 {
   s32 n;
   s32 m;
-  p->unk_02 &= 0xFEEF;
+  p->flags &= 0xFEEF;
   if (Entity_GetHomeRange(e) <= 8)
   {
     switch (Random_Next() % 10)
     {
       default:
         if (Entity_GetHomeRange(e) <= 7)
-        p->unk_04 = Entity_GetHomeRange(e);
+        p->direction = Entity_GetHomeRange(e);
       else
-        p->unk_04 = Entity_GetDirection8ToPlayer(e);
-        if (e->direction == p->unk_04)
+        p->direction = Entity_GetDirection8ToPlayer(e);
+        if (e->direction == p->direction)
       {
-        p->unk_00 = 120;
+        p->timer = 120;
         e->state = 17;
         e->substate = 1;
       }
       else
       {
-        p->unk_00 = 20;
+        p->timer = 20;
         e->state = 2;
         e->substate = 1;
       }
-        if (e->sprite->unk_10 != 5)
+        if (e->sprite->anim != 5)
         Sprite_SetAnim(e->sprite, e->direction, 5);
         break;
 
       case 8:
-        p->unk_04 = 0;
+        p->direction = 0;
         e->state = 2;
         e->substate = 5;
         break;
 
       case 9:
-        p->unk_04 = 0;
+        p->direction = 0;
         e->state = 2;
         e->substate = 7;
         break;
@@ -50,32 +50,32 @@ void Entity2A_State1(struct Entity *e, struct Entity2AInfo *p)
 
     return;
   }
-  if (p->unk_02 & 1)
+  if (p->flags & 1)
   {
-    n = p->unk_04;
+    n = p->direction;
     m = Random_Next() & 1;
     if (m)
       m = n - 2;
     else
       m = n + 2;
-    p->unk_04 = m & 6;
+    p->direction = m & 6;
     {
-      s32 q = p->unk_02;
+      s32 q = p->flags;
       m = 0x10;
       m |= q;
-      p->unk_02 = m;
+      p->flags = m;
     }
     e->substate = 3;
   }
   else
-    if (p->unk_02 & 2)
+    if (p->flags & 2)
   {
-    p->unk_04 = Entity_GetDirectionToHome4(e);
-    p->unk_02 |= 0x10;
+    p->direction = Entity_GetDirectionToHome4(e);
+    p->flags |= 0x10;
     e->substate = 3;
   }
   else
-    if (p->unk_02 & 0x40)
+    if (p->flags & 0x40)
   {
     e->state = 9;
     return;
@@ -87,34 +87,34 @@ void Entity2A_State1(struct Entity *e, struct Entity2AInfo *p)
       default:
 
       case 0:
-        p->unk_04 = Random_Next() & 6;
+        p->direction = Random_Next() & 6;
         e->substate = 3;
         break;
 
       case 2:
-        p->unk_04 = 0;
+        p->direction = 0;
         e->substate = 5;
         break;
 
       case 3:
-        p->unk_04 = 0;
+        p->direction = 0;
         e->substate = 7;
         break;
 
     }
 
   }
-  p->unk_04 = Entity_PickOpenDirection4(e->direction, p->unk_04, &e->posX);
-  if (p->unk_04 != e->direction)
+  p->direction = Entity_PickOpenDirection4(e->direction, p->direction, &e->posX);
+  if (p->direction != e->direction)
   {
     e->velX = (e->velY = (e->velZ = 0));
     Sprite_SetAnim(e->sprite, e->direction, 5);
-    p->unk_00 = 20;
+    p->timer = 20;
     e->state = 2;
   }
   else
   {
-    p->unk_00 = 0;
+    p->timer = 0;
     e->state = 2;
   }
 }
@@ -122,17 +122,17 @@ void Entity2A_State1(struct Entity *e, struct Entity2AInfo *p)
 void Entity2A_State2(struct Entity *self, struct Entity2AInfo5 *data)
 {
   u32 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = temp_r0;
   if (((s32) (temp_r0 << 0x10)) <= 0)
   {
-    if (self->direction == data->unk_04)
+    if (self->direction == data->direction)
     {
       self->state = self->substate;
       return;
     }
-    data->unk_00 = 0x14U;
-    self->direction = Direction_StepToward(data->unk_04, self->direction);
+    data->timer = 0x14U;
+    self->direction = Direction_StepToward(data->direction, self->direction);
   }
 }
 
@@ -149,31 +149,31 @@ void Entity2A_State3(struct Entity *self, struct Entity2AData *data)
 
 void Entity2A_State4(struct Entity *self, struct Entity2AInfo4 *data)
 {
-  data->unk_00 -= 1;
-  if (data->unk_00 <= 0)
+  data->timer -= 1;
+  if (data->timer <= 0)
   {
     self->state = 1;
   }
   else
   {
-    if (data->unk_02 & 1)
+    if (data->flags & 1)
     {
       self->state = 1;
     }
     else
     {
-      if (data->unk_02 & 2)
+      if (data->flags & 2)
       {
-        if (!(data->unk_02 & 0x10))
+        if (!(data->flags & 0x10))
         {
           self->state = 1;
         }
       }
       else
       {
-        if (data->unk_02 & 0x40)
+        if (data->flags & 0x40)
         {
-          if (!(data->unk_02 & 0x10))
+          if (!(data->flags & 0x10))
           {
             self->state = 9;
           }
@@ -196,13 +196,13 @@ void Entity2A_State5(struct Entity *self, struct Entity2AData *data)
 void Entity2A_State6(struct Entity *self, struct Entity2AInfo6 *data)
 {
   u16 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = ((u16) data->timer) - 1;
   if (temp_r0 << 0x10 <= 0 && Sprite_IsAnimDone(self->sprite) != 0)
   {
     self->state = 1;
   }
-  if (0x40 & data->unk_02 && Entity_GetHomeRange(self) > 8 && !(0x10 & data->unk_02))
+  if (0x40 & data->flags && Entity_GetHomeRange(self) > 8 && !(0x10 & data->flags))
   {
     self->state = 9;
   }
@@ -227,7 +227,7 @@ void Entity2A_State8(struct Entity *self, struct Entity2AData *data)
   {
     self->state = 1;
   }
-  if (0x100 & data->unk_02)
+  if (0x100 & data->flags)
   {
     self->state = 1;
   }
@@ -239,7 +239,7 @@ void Entity2A_State9(struct Entity *self, struct Entity2AData *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_04 = Entity_GetDirection8ToPlayer(self);
+  data->direction = Entity_GetDirection8ToPlayer(self);
   data->unk_00 = 0x14;
   self->state = 2;
   self->substate = 0xA;
@@ -250,7 +250,7 @@ void Entity2A_State10(struct Entity *self, struct Entity2AData *data)
   Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 8);
   data->unk_00 = ScaleDurationByTimeScale(0x1E);
   self->state = 0xB;
-  data->unk_02 = 0x200 | data->unk_02;
+  data->flags = 0x200 | data->flags;
 }
 
 void Entity2A_State11(struct Entity *self, struct Entity2AData *data)
@@ -279,7 +279,7 @@ void Entity2A_State12(struct Entity *self, struct Entity2AData *data)
     var_r0 = 0xE;
     goto block_5;
   }
-  if (1 & data->unk_02 || Entity_CheckPlayerContact(self, 1, 0) != 0)
+  if (1 & data->flags || Entity_CheckPlayerContact(self, 1, 0) != 0)
   {
     var_r0 = 0xD;
     block_5:
@@ -297,24 +297,24 @@ void Entity2A_State13(struct Entity *self, struct Entity2AData *data)
 
 void Entity2A_State14(struct Entity *self, struct Entity2AInfo3 *data)
 {
-  data->unk_00 -= 1;
-  if (data->unk_00 <= 0)
+  data->timer -= 1;
+  if (data->timer <= 0)
   {
-    data->unk_00 = 4;
+    data->timer = 4;
     self->direction = ((u8) self->direction) - 1 & 7;
     Entity_CheckPlayerContact(self, 1, 0);
   }
   if (VecXZ_ClampAndDecelerate(&self->velX, 0x1000, ScaleByTimeScale(8)) <= 7)
   {
-    data->unk_04 = Random_Next() & 6;
-    data->unk_04 = Entity_PickOpenDirection4(self->direction, data->unk_04, &self->posX);
+    data->direction = Random_Next() & 6;
+    data->direction = Entity_PickOpenDirection4(self->direction, data->direction, &self->posX);
     self->velX = (self->velY = (self->velZ = 0));
     Sprite_SetAnim(self->sprite, self->direction, 5);
-    data->unk_02 |= 0x10;
-    data->unk_00 = 0x14;
+    data->flags |= 0x10;
+    data->timer = 0x14;
     self->state = 2;
     self->substate = 3;
-    data->unk_02 &= 0xFDFF;
+    data->flags &= 0xFDFF;
   }
 }
 
@@ -328,39 +328,39 @@ void Entity2A_State15(struct Entity *self, struct Entity2AData *data)
   self->accelY = 0;
   self->accelX = 0;
   data->unk_00 = 4;
-  data->unk_02 = 0x400 | data->unk_02;
-  data->unk_0A = ScaleDurationByTimeScale(0xB4);
+  data->flags = 0x400 | data->flags;
+  data->slideTimer = ScaleDurationByTimeScale(0xB4);
   Sprite_SetAnim(self->sprite, self->direction, 3);
 }
 
 void Entity2A_State16(struct Entity *self, struct Entity2AInfo2 *data)
 {
-  data->unk_00 -= 1;
-  if (data->unk_00 <= 0)
+  data->timer -= 1;
+  if (data->timer <= 0)
   {
     self->direction = ((u8) self->direction) + 1 & 7;
-    if (data->unk_0A > 63)
+    if (data->slideTimer > 63)
     {
-      data->unk_00 = 4;
+      data->timer = 4;
     }
     else
     {
-      data->unk_00 = 20 - (data->unk_0A >> 2);
+      data->timer = 20 - (data->slideTimer >> 2);
     }
   }
-  data->unk_0A -= 1;
-  if (data->unk_0A <= 0 || data->unk_02 & 0x20)
+  data->slideTimer -= 1;
+  if (data->slideTimer <= 0 || data->flags & 0x20)
   {
     Sprite_SetAnim(self->sprite, self->direction, 5);
     self->velX = (self->velY = (self->velZ = 0));
     self->state = 1;
-    data->unk_02 &= 0xFBFF;
+    data->flags &= 0xFBFF;
   }
   else
   {
-    Vec3_FromDirection(data->unk_04, &self->velX, 8, 2);
-    self->velX = self->velX * data->unk_0A / ScaleDurationByTimeScale(180);
-    self->velZ = self->velZ * data->unk_0A / ScaleDurationByTimeScale(180);
+    Vec3_FromDirection(data->direction, &self->velX, 8, 2);
+    self->velX = self->velX * data->slideTimer / ScaleDurationByTimeScale(180);
+    self->velZ = self->velZ * data->slideTimer / ScaleDurationByTimeScale(180);
     Vec3_ScaleXZByTimeScale(&self->velX);
   }
 }
@@ -392,21 +392,21 @@ void Entity2A_Update(struct Entity *self)
   struct Entity *r;
   struct Entity2AData *q = ENTITY_DATA(self, Entity2AData);
   struct Entity2AStats *t = self->stats;
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
     f = 0;
-    if ((q->unk_02 & 0x420) == 0x400)
+    if ((q->flags & 0x420) == 0x400)
     {
       f = 1;
     }
     r = Entity_CheckPlayerContact(self, f, &tmp);
     if (r != 0)
     {
-      if (!(q->unk_02 & 0x20))
+      if (!(q->flags & 0x20))
       {
-        if (q->unk_02 & 0x400)
+        if (q->flags & 0x400)
         {
-          s32 dmg = q->unk_0A * 2 + 180;
+          s32 dmg = q->slideTimer * 2 + 180;
           Player_RequestKnockback(r, tmp, dmg, 180);
         }
         else
@@ -418,11 +418,11 @@ void Entity2A_Update(struct Entity *self)
       {
         Entity_SetKnockbackScaled(self, tmp + 4 & 7, 1, 1);
       }
-      q->unk_02 |= 0x20;
+      q->flags |= 0x20;
     }
     else
     {
-      q->unk_02 &= 0xFFDF;
+      q->flags &= 0xFFDF;
     }
   }
   gEntity2AStateFuncs_00CD68[self->state](self, q);
@@ -443,17 +443,17 @@ void Entity2A_Update(struct Entity *self)
     self->posX += v.x;
     self->posY += ((struct Entity *) &v)->posX;
     self->posZ += ((struct Entity *) &v)->posY;
-    q->unk_02 &= 0xFFFE;
+    q->flags &= 0xFFFE;
   }
   else
   {
-    q->unk_02 |= 1;
-    if (q->unk_02 & 0x400)
+    q->flags |= 1;
+    if (q->flags & 0x400)
     {
       z.x >>= 8;
       ((struct Entity *) &z)->posX >>= 8;
       ((struct Entity *) &z)->posY >>= 8;
-      q->unk_04 = (u8) WallSlide_GetDirection((s32) &z, q->unk_04, k);
+      q->direction = (u8) WallSlide_GetDirection((s32) &z, q->direction, k);
       m4aSongNumStart(200);
     }
   }
@@ -465,38 +465,38 @@ void Entity2A_Update(struct Entity *self)
     self->posY = 0;
     self->velY = 0;
   }
-  if (Entity_IsOutsideHomeRange(self, (u16) (q->unk_02 & 2)) != 0)
+  if (Entity_IsOutsideHomeRange(self, (u16) (q->flags & 2)) != 0)
   {
-    q->unk_02 |= 2;
+    q->flags |= 2;
   }
   else
   {
-    q->unk_02 &= 0xFFFD;
+    q->flags &= 0xFFFD;
   }
   if (Entity_FindPlayerInRange1(self) != 0)
   {
-    q->unk_02 |= 0x40;
+    q->flags |= 0x40;
   }
   else
   {
-    q->unk_02 &= 0xFFBF;
+    q->flags &= 0xFFBF;
   }
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
-    if (t->unk_2C > 0)
+    if (t->gaugeTimer > 0)
     {
-      t->unk_2C -= 1;
+      t->gaugeTimer -= 1;
     }
-    if (((s16) t->unk_00) <= 0)
+    if (((s16) t->hp) <= 0)
     {
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
       self->state = 18;
     }
-    q->unk_08 = t->unk_00;
+    q->lastHp = t->hp;
     if (self->flags & 0x80000)
     {
       Entity97_SpawnOrRemove(self);
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
     }
   }
 }

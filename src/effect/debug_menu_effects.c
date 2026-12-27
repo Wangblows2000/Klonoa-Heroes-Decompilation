@@ -30,7 +30,7 @@ void Pango_Update(struct Entity *arg0)
   }
   Player_ApplyMovement(arg0);
   if (!(((s32) arg0->stats->unk_2C) & 0x8000))
-    Map_RunTriggerAt(((struct GameState *) &gGameState_0373F0)->unk_C0, &arg0->posX);
+    Map_RunTriggerAt(((struct GameState *) &gGameState_0373F0)->objectList, &arg0->posX);
   if (arg0->state != 5)
     Pango_CheckDeath(arg0);
 }
@@ -38,59 +38,59 @@ void Pango_Update(struct Entity *arg0)
 void Player_ApplyDebugStats(struct Entity *a, s32 i)
 {
   struct Stats *st = a->stats;
-  struct DebugMenuInfo *e = ((s8 (*)[12]) &gDebugCharacterStats)[i];
+  struct DebugCharacterEntry *e = ((s8 (*)[12]) &gDebugCharacterStats)[i];
   s32 v0;
   s32 v1;
   s32 v2;
   s32 v3;
-  Player_SetLevel(a, e->unk_08);
-  if (e->unk_00 != e->unk_04)
-    v0 = Character_GetGrowthStat(e->unk_00, i, 0, 0);
+  Player_SetLevel(a, e->level);
+  if (e->attack != e->attackMax)
+    v0 = Character_GetGrowthStat(e->attack, i, 0, 0);
   else
-    v0 = Character_GetGrowthStat(e->unk_00, i, 0, 1);
-  if (e->unk_01 != e->unk_05)
-    v1 = Character_GetGrowthStat(e->unk_01, i, 1, 0);
+    v0 = Character_GetGrowthStat(e->attack, i, 0, 1);
+  if (e->deadly != e->deadlyMax)
+    v1 = Character_GetGrowthStat(e->deadly, i, 1, 0);
   else
-    v1 = Character_GetGrowthStat(e->unk_01, i, 1, 1);
-  if (e->unk_02 != e->unk_06)
-    v2 = Character_GetGrowthStat(e->unk_02, i, 2, 0);
+    v1 = Character_GetGrowthStat(e->deadly, i, 1, 1);
+  if (e->defense != e->defenseMax)
+    v2 = Character_GetGrowthStat(e->defense, i, 2, 0);
   else
-    v2 = Character_GetGrowthStat(e->unk_02, i, 2, 1);
-  if (e->unk_03 != e->unk_07)
-    v3 = Character_GetGrowthStat(e->unk_03, i, 3, 0);
+    v2 = Character_GetGrowthStat(e->defense, i, 2, 1);
+  if (e->dexterity != e->dexterityMax)
+    v3 = Character_GetGrowthStat(e->dexterity, i, 3, 0);
   else
-    v3 = Character_GetGrowthStat(e->unk_03, i, 3, 1);
+    v3 = Character_GetGrowthStat(e->dexterity, i, 3, 1);
   Character_SetTotalStats(M2C_FIELD(st, u8 *, 0x25), M2C_FIELD(st, s8 *, 0x27), v0, v1, v2, v3);
   Character_SetBaseStats(M2C_FIELD(st, u8 *, 0x25), M2C_FIELD(st, s8 *, 0x27), v0, v1, v2, v3);
-  Character_SetAttackType(M2C_FIELD(st, u8 *, 0x25), M2C_FIELD(st, s8 *, 0x27), e->unk_0A);
+  Character_SetAttackType(M2C_FIELD(st, u8 *, 0x25), M2C_FIELD(st, s8 *, 0x27), e->weapon);
 }
 
 s8 DebugMenu_SetLevel(s32 arg0, s32 arg1)
 {
-  struct DebugMenuInfo *temp_r2;
+  struct DebugCharacterEntry *temp_r2;
   temp_r2 = arg1 * 0xC + ((u8 *) &gDebugCharacterStats);
-  temp_r2->unk_08 = arg0;
-  temp_r2->unk_09 = arg0 - (((u8) temp_r2->unk_02) + (((u8) temp_r2->unk_00) + ((u8) temp_r2->unk_01)) + ((u8) ((struct DebugMenuInfo *) (arg1 * 0xC + ((u8 *) &gDebugCharacterStats)))->unk_03));
-  return temp_r2->unk_09;
+  temp_r2->level = arg0;
+  temp_r2->skillPoints = arg0 - (((u8) temp_r2->defense) + (((u8) temp_r2->attack) + ((u8) temp_r2->deadly)) + ((u8) ((struct DebugCharacterEntry *) (arg1 * 0xC + ((u8 *) &gDebugCharacterStats)))->dexterity));
+  return temp_r2->skillPoints;
 }
 
 void DebugMenu_ResetParams(void)
 {
-  gDebugAttackParams.unk_00 = 0xA;
-  gDebugAttackParams.unk_04 = 0xC;
-  gDebugAttackParams.unk_08 = 0xA;
-  gDebugAttackParams.unk_0C = 0xF;
-  gDebugAttackParams.unk_10 = 0x1E;
-  gDebugAttackParams.unk_14 = 2;
-  gDebugAttackParams.unk_18 = 0xA;
-  gDebugAttackParams.unk_1C = 9;
-  gDebugAttackParams.unk_20 = 0xA;
-  gDebugAttackParams.unk_24 = 0xA;
-  gDebugAttackParams.unk_28 = 0x14;
-  gDebugAttackParams.unk_2C = 7;
-  gDebugCharacterStats.unk_0A = 4;
-  gDebugCharacterStats.unk_16 = 2;
-  gDebugCharacterStats.unk_22 = 2;
+  gDebugAttackParams.playerHitDexScale = 0xA;
+  gDebugAttackParams.playerHitRateScale = 0xC;
+  gDebugAttackParams.playerCritDexScale = 0xA;
+  gDebugAttackParams.playerCritRateScale = 0xF;
+  gDebugAttackParams.playerCritMultiplier = 0x1E;
+  gDebugAttackParams.damageFormula = 2;
+  gDebugAttackParams.enemyMissDexScale = 0xA;
+  gDebugAttackParams.enemyMissRateScale = 9;
+  gDebugAttackParams.enemyCritDexScale = 0xA;
+  gDebugAttackParams.enemyCritRateScale = 0xA;
+  gDebugAttackParams.enemyCritMultiplier = 0x14;
+  gDebugAttackParams.playerDefenseScale = 7;
+  gDebugCharacterStats.klonoaWeapon = 4;
+  gDebugCharacterStats.guntzWeapon = 2;
+  gDebugCharacterStats.pangoWeapon = 2;
 }
 
 void DebugMenu_Spawn(void)
@@ -109,18 +109,18 @@ void DebugMenu_Spawn(void)
   }
 }
 
-void DebugMenu_Init(struct DebugMenuInfo2 *arg0)
+void DebugMenu_Init(struct DebugMenuEntity *arg0)
 {
-  arg0->unk_02 += 1;
+  arg0->state += 1;
 }
 
-void DebugMenu_MovePoints(struct DebugMenuInfo *arg0, s8 *arg1, s8 arg2, s8 arg3)
+void DebugMenu_MovePoints(struct DebugCharacterEntry *arg0, s8 *arg1, s8 arg2, s8 arg3)
 {
   if (arg3 > 0)
   {
-    if (*arg1 != 0 && arg0->unk_00 < arg2)
+    if (*arg1 != 0 && arg0->attack < arg2)
     {
-      arg0->unk_00 += arg3;
+      arg0->attack += arg3;
       *arg1 -= arg3;
     }
   }
@@ -128,9 +128,9 @@ void DebugMenu_MovePoints(struct DebugMenuInfo *arg0, s8 *arg1, s8 arg2, s8 arg3
   {
     if (arg3 < 0)
     {
-      if (arg0->unk_00 != 0)
+      if (arg0->attack != 0)
       {
-        arg0->unk_00 += arg3;
+        arg0->attack += arg3;
         *arg1 -= arg3;
       }
     }
@@ -158,146 +158,146 @@ void DebugMenu_AdjustValue(s8 *arg0, s8 arg1, s8 arg2)
   }
 }
 
-void DebugMenu_EditCharacter(struct DebugMenuInfo2 *e, s32 b, u8 d)
+void DebugMenu_EditCharacter(struct DebugMenuEntity *e, s32 b, u8 d)
 {
-  s32 k = e->unk_48;
-  struct DebugMenuInfo *s = (struct DebugMenuInfo *) (&((S_0376DC *) &gDebugCharacterStats)[k]);
+  s32 k = e->characterIndex;
+  struct DebugCharacterEntry *s = (struct DebugCharacterEntry *) (&((S_0376DC *) &gDebugCharacterStats)[k]);
   s32 v0;
   s32 v1;
   s32 v2;
   s32 v3;
-  switch (e->unk_4C)
+  switch (e->cursor)
   {
     case 0:
     {
       s8 w = d;
-      s->unk_08 = w + s->unk_08;
+      s->level = w + s->level;
       if (w != 0)
       {
-        s->unk_09 = s->unk_08;
-        s->unk_00 = 0;
-        s->unk_01 = 0;
-        s->unk_02 = 0;
-        s->unk_03 = 0;
+        s->skillPoints = s->level;
+        s->attack = 0;
+        s->deadly = 0;
+        s->defense = 0;
+        s->dexterity = 0;
       }
     }
-      if (s->unk_08 <= 0)
+      if (s->level <= 0)
     {
-      s->unk_08 = 1;
-      s->unk_09 = 1;
+      s->level = 1;
+      s->skillPoints = 1;
     }
     else
-      if (s->unk_08 > 100)
+      if (s->level > 100)
     {
-      s->unk_08 = 100;
-      s->unk_09 = 100;
+      s->level = 100;
+      s->skillPoints = 100;
     }
       break;
 
     case 2:
-      DebugMenu_MovePoints(s, &s->unk_09, s->unk_04, (s8) d);
+      DebugMenu_MovePoints(s, &s->skillPoints, s->attackMax, (s8) d);
       break;
 
     case 3:
-      DebugMenu_MovePoints(&s->unk_01, &s->unk_09, s->unk_05, (s8) d);
+      DebugMenu_MovePoints(&s->deadly, &s->skillPoints, s->deadlyMax, (s8) d);
       break;
 
     case 4:
-      DebugMenu_MovePoints(&s->unk_02, &s->unk_09, s->unk_06, (s8) d);
+      DebugMenu_MovePoints(&s->defense, &s->skillPoints, s->defenseMax, (s8) d);
       break;
 
     case 5:
-      DebugMenu_MovePoints(&s->unk_03, &s->unk_09, s->unk_07, (s8) d);
+      DebugMenu_MovePoints(&s->dexterity, &s->skillPoints, s->dexterityMax, (s8) d);
       break;
 
     case 6:
-      DebugMenu_AdjustValue(&s->unk_04, 15, (s8) d);
+      DebugMenu_AdjustValue(&s->attackMax, 15, (s8) d);
       break;
 
     case 7:
-      DebugMenu_AdjustValue(&s->unk_05, 15, (s8) d);
+      DebugMenu_AdjustValue(&s->deadlyMax, 15, (s8) d);
       break;
 
     case 8:
-      DebugMenu_AdjustValue(&s->unk_06, 15, (s8) d);
+      DebugMenu_AdjustValue(&s->defenseMax, 15, (s8) d);
       break;
 
     case 9:
-      DebugMenu_AdjustValue(&s->unk_07, 15, (s8) d);
+      DebugMenu_AdjustValue(&s->dexterityMax, 15, (s8) d);
       break;
 
     case 10:
-      DebugMenu_AdjustValue(&s->unk_0A, 17, (s8) d);
+      DebugMenu_AdjustValue(&s->weapon, 17, (s8) d);
       break;
 
   }
 
-  sub_0804EA00(gDebugTextCursor, 35, gDebugMenuTop[0] + e->unk_4C * 10);
-  sub_0804EA00(gDebugTextLvl, 50, gDebugMenuTop[0]);
-  sub_0804EA10(s->unk_08, 140, gDebugMenuTop[0]);
-  sub_0804EA00(gDebugTextSkl, 50, gDebugMenuTop[0] + 10);
-  sub_0804EA10(s->unk_09, 140, gDebugMenuTop[0] + 10);
-  sub_0804EA00(gDebugTextAtk, 50, gDebugMenuTop[0] + 20);
-  sub_0804EA10(s->unk_00, 140, gDebugMenuTop[0] + 20);
-  sub_0804EA00(gDebugTextDeadly, 50, gDebugMenuTop[0] + 30);
-  sub_0804EA10(s->unk_01, 140, gDebugMenuTop[0] + 30);
-  sub_0804EA00(gDebugTextDef, 50, gDebugMenuTop[0] + 40);
-  sub_0804EA10(s->unk_02, 140, gDebugMenuTop[0] + 40);
-  sub_0804EA00(gDebugTextDex, 50, gDebugMenuTop[0] + 50);
-  sub_0804EA10(s->unk_03, 140, gDebugMenuTop[0] + 50);
-  sub_0804EA00(gDebugTextAtkMax, 50, gDebugMenuTop[0] + 60);
-  sub_0804EA10(s->unk_04, 140, gDebugMenuTop[0] + 60);
-  sub_0804EA00(gDebugTextDeadlyMax, 50, gDebugMenuTop[0] + 70);
-  sub_0804EA10(s->unk_05, 140, gDebugMenuTop[0] + 70);
-  sub_0804EA00(gDebugTextDefMax, 50, gDebugMenuTop[0] + 80);
-  sub_0804EA10(s->unk_06, 140, gDebugMenuTop[0] + 80);
-  sub_0804EA00(gDebugTextDexMax, 50, gDebugMenuTop[0] + 90);
-  sub_0804EA10(s->unk_07, 140, gDebugMenuTop[0] + 90);
-  sub_0804EA00(gDebugTextWeaponNum, 50, gDebugMenuTop[0] + 100);
+  DebugText_DrawString(gDebugTextCursor, 35, gDebugMenuTop[0] + e->cursor * 10);
+  DebugText_DrawString(gDebugTextLvl, 50, gDebugMenuTop[0]);
+  DebugText_DrawNumber(s->level, 140, gDebugMenuTop[0]);
+  DebugText_DrawString(gDebugTextSkl, 50, gDebugMenuTop[0] + 10);
+  DebugText_DrawNumber(s->skillPoints, 140, gDebugMenuTop[0] + 10);
+  DebugText_DrawString(gDebugTextAtk, 50, gDebugMenuTop[0] + 20);
+  DebugText_DrawNumber(s->attack, 140, gDebugMenuTop[0] + 20);
+  DebugText_DrawString(gDebugTextDeadly, 50, gDebugMenuTop[0] + 30);
+  DebugText_DrawNumber(s->deadly, 140, gDebugMenuTop[0] + 30);
+  DebugText_DrawString(gDebugTextDef, 50, gDebugMenuTop[0] + 40);
+  DebugText_DrawNumber(s->defense, 140, gDebugMenuTop[0] + 40);
+  DebugText_DrawString(gDebugTextDex, 50, gDebugMenuTop[0] + 50);
+  DebugText_DrawNumber(s->dexterity, 140, gDebugMenuTop[0] + 50);
+  DebugText_DrawString(gDebugTextAtkMax, 50, gDebugMenuTop[0] + 60);
+  DebugText_DrawNumber(s->attackMax, 140, gDebugMenuTop[0] + 60);
+  DebugText_DrawString(gDebugTextDeadlyMax, 50, gDebugMenuTop[0] + 70);
+  DebugText_DrawNumber(s->deadlyMax, 140, gDebugMenuTop[0] + 70);
+  DebugText_DrawString(gDebugTextDefMax, 50, gDebugMenuTop[0] + 80);
+  DebugText_DrawNumber(s->defenseMax, 140, gDebugMenuTop[0] + 80);
+  DebugText_DrawString(gDebugTextDexMax, 50, gDebugMenuTop[0] + 90);
+  DebugText_DrawNumber(s->dexterityMax, 140, gDebugMenuTop[0] + 90);
+  DebugText_DrawString(gDebugTextWeaponNum, 50, gDebugMenuTop[0] + 100);
   if (k == 0)
   {
     u8 t[18][16];
     memcpy(t, gDebugKlonoaWeaponNames, 288);
-    sub_0804EA00(t[s->unk_0A], 140, gDebugMenuTop[0] + 100);
+    DebugText_DrawString(t[s->weapon], 140, gDebugMenuTop[0] + 100);
   }
   else
     if (k == 1)
   {
     u8 t[16][16];
     memcpy(t, gDebugGuntzWeaponNames, 256);
-    sub_0804EA00(t[s->unk_0A], 140, gDebugMenuTop[0] + 100);
+    DebugText_DrawString(t[s->weapon], 140, gDebugMenuTop[0] + 100);
   }
   else
     if (k == 2)
   {
     u8 t[16][16];
     memcpy(t, gDebugPangoWeaponNames, 256);
-    sub_0804EA00(t[s->unk_0A], 140, gDebugMenuTop[0] + 100);
+    DebugText_DrawString(t[s->weapon], 140, gDebugMenuTop[0] + 100);
   }
   else
   {
-    sub_0804EA10(s->unk_0A, 140, gDebugMenuTop[0] + 100);
+    DebugText_DrawNumber(s->weapon, 140, gDebugMenuTop[0] + 100);
   }
-  if (s->unk_00 != s->unk_04)
-    v0 = Character_GetGrowthStat(s->unk_00, k, 0, 0);
+  if (s->attack != s->attackMax)
+    v0 = Character_GetGrowthStat(s->attack, k, 0, 0);
   else
-    v0 = Character_GetGrowthStat(s->unk_00, k, 0, 1);
-  if (s->unk_01 != s->unk_05)
-    v1 = Character_GetGrowthStat(s->unk_01, k, 1, 0);
+    v0 = Character_GetGrowthStat(s->attack, k, 0, 1);
+  if (s->deadly != s->deadlyMax)
+    v1 = Character_GetGrowthStat(s->deadly, k, 1, 0);
   else
-    v1 = Character_GetGrowthStat(s->unk_01, k, 1, 1);
-  if (s->unk_02 != s->unk_06)
-    v2 = Character_GetGrowthStat(s->unk_02, k, 2, 0);
+    v1 = Character_GetGrowthStat(s->deadly, k, 1, 1);
+  if (s->defense != s->defenseMax)
+    v2 = Character_GetGrowthStat(s->defense, k, 2, 0);
   else
-    v2 = Character_GetGrowthStat(s->unk_02, k, 2, 1);
-  if (s->unk_03 != s->unk_07)
-    v3 = Character_GetGrowthStat(s->unk_03, k, 3, 0);
+    v2 = Character_GetGrowthStat(s->defense, k, 2, 1);
+  if (s->dexterity != s->dexterityMax)
+    v3 = Character_GetGrowthStat(s->dexterity, k, 3, 0);
   else
-    v3 = Character_GetGrowthStat(s->unk_03, k, 3, 1);
-  sub_0804EA10(v0, 170, gDebugMenuTop[0] + 20);
-  sub_0804EA10(v1, 170, gDebugMenuTop[0] + 30);
-  sub_0804EA10(v2, 170, gDebugMenuTop[0] + 40);
-  sub_0804EA10(v3, 170, gDebugMenuTop[0] + 50);
+    v3 = Character_GetGrowthStat(s->dexterity, k, 3, 1);
+  DebugText_DrawNumber(v0, 170, gDebugMenuTop[0] + 20);
+  DebugText_DrawNumber(v1, 170, gDebugMenuTop[0] + 30);
+  DebugText_DrawNumber(v2, 170, gDebugMenuTop[0] + 40);
+  DebugText_DrawNumber(v3, 170, gDebugMenuTop[0] + 50);
 }
 
 void DebugMenu_MaxAllCharacters(void)
@@ -308,16 +308,16 @@ void DebugMenu_MaxAllCharacters(void)
   s32 i;
   for (i = 2; i >= 0; i--)
   {
-    ((struct DebugCharacterStats *) p)->unk_08 = a;
-    ((struct DebugCharacterStats *) p)->unk_09 = a;
-    ((struct DebugCharacterStats *) p)->unk_00 = b;
-    ((struct DebugCharacterStats *) p)->unk_01 = b;
-    ((struct DebugCharacterStats *) p)->unk_02 = b;
-    ((struct DebugCharacterStats *) p)->unk_03 = b;
-    ((struct DebugCharacterStats *) p)->unk_04 = b;
-    ((struct DebugCharacterStats *) p)->unk_05 = b;
-    ((struct DebugCharacterStats *) p)->unk_06 = b;
-    ((struct DebugCharacterStats *) p)->unk_07 = b;
+    ((struct DebugCharacterStats *) p)->level = a;
+    ((struct DebugCharacterStats *) p)->skillPoints = a;
+    ((struct DebugCharacterStats *) p)->attack = b;
+    ((struct DebugCharacterStats *) p)->deadly = b;
+    ((struct DebugCharacterStats *) p)->defense = b;
+    ((struct DebugCharacterStats *) p)->dexterity = b;
+    ((struct DebugCharacterStats *) p)->attackMax = b;
+    ((struct DebugCharacterStats *) p)->deadlyMax = b;
+    ((struct DebugCharacterStats *) p)->defenseMax = b;
+    ((struct DebugCharacterStats *) p)->dexterityMax = b;
     p += 12;
   }
 
@@ -331,14 +331,14 @@ void DebugMenu_EditParams(Ent_037B00 *p, s32 b, s8 c)
     gDebugAttackParams_037B00[p->f4C] += c;
     if (gDebugAttackParams_037B00[p->f4C] <= 0)
         gDebugAttackParams_037B00[p->f4C] = 1;
-    sub_0804EA00(gDebugTextCursor, 35, gDebugMenuTop[0] + p->f4C * 10);
+    DebugText_DrawString(gDebugTextCursor, 35, gDebugMenuTop[0] + p->f4C * 10);
     for (i = 0; i < 12; i++) {
-        sub_0804EA00(gDebugTextAtkParam, 60, gDebugMenuTop[0] + i * 10);
-        sub_0804EA10(gDebugAttackParams_037B00[i], 140, gDebugMenuTop[0] + i * 10);
+        DebugText_DrawString(gDebugTextAtkParam, 60, gDebugMenuTop[0] + i * 10);
+        DebugText_DrawNumber(gDebugAttackParams_037B00[i], 140, gDebugMenuTop[0] + i * 10);
     }
 }
 
-void DebugMenu_Update(struct DebugMenuInfo2 *p)
+void DebugMenu_Update(struct DebugMenuEntity *p)
 {
   s32 n = 10;
   s32 m = 1;
@@ -346,7 +346,7 @@ void DebugMenu_Update(struct DebugMenuInfo2 *p)
   s8 w;
   s32 a;
   u16 v;
-  switch (p->unk_44)
+  switch (p->page)
   {
     case 0:
       m = 3;
@@ -364,79 +364,79 @@ void DebugMenu_Update(struct DebugMenuInfo2 *p)
 
   }
 
-  if (gInput.unk_0A & 1)
+  if (gInput.pressedKeys & 1)
   {
-    p->unk_44++;
-    if (p->unk_44 > 1)
+    p->page++;
+    if (p->page > 1)
     {
-      p->unk_44 = 0;
+      p->page = 0;
     }
-    p->unk_48 = 0;
-    p->unk_4C = 1;
+    p->characterIndex = 0;
+    p->cursor = 1;
   }
-  if (gInput.unk_0A & 0x200)
+  if (gInput.pressedKeys & 0x200)
   {
-    p->unk_4C = 1;
-    p->unk_48++;
-    if (p->unk_48 == m)
+    p->cursor = 1;
+    p->characterIndex++;
+    if (p->characterIndex == m)
     {
-      p->unk_48 = 0;
+      p->characterIndex = 0;
     }
   }
   else
   {
-    if (gInput.unk_0A & 0x100)
+    if (gInput.pressedKeys & 0x100)
     {
       DebugMenu_MaxAllCharacters();
     }
   }
-  v = gInput.unk_0C & 0x40;
+  v = gInput.repeatKeys & 0x40;
   if (v != 0)
   {
-    p->unk_4C--;
-    if (p->unk_4C < 0)
+    p->cursor--;
+    if (p->cursor < 0)
     {
-      p->unk_4C = n - 1;
+      p->cursor = n - 1;
     }
   }
   else
   {
-    if (gInput.unk_0C & 0x80)
+    if (gInput.repeatKeys & 0x80)
     {
-      p->unk_4C++;
-      if (p->unk_4C == n)
+      p->cursor++;
+      if (p->cursor == n)
       {
-        p->unk_4C = 0;
+        p->cursor = 0;
       }
     }
   }
   d = 0;
-  if (gInput.unk_0C & 0x10)
+  if (gInput.repeatKeys & 0x10)
   {
     d = 1;
   }
   else
   {
-    if (gInput.unk_0C & 0x20)
+    if (gInput.repeatKeys & 0x20)
     {
       d = -1;
     }
   }
-  switch (p->unk_44)
+  switch (p->page)
   {
     case 0:
-      switch (p->unk_48)
+      switch (p->characterIndex)
     {
       case 0:
-        sub_0804EA00(gDebugTextKlonoa, 116, 20);
+        DebugText_DrawString(gDebugTextKlonoa, 116, 20);
         break;
 
       case 1:
-        sub_0804EA00(gDebugTextGuntz, 116, 20);
+        DebugText_DrawString(gDebugTextGuntz, 116, 20);
         break;
 
       case 2:
-        sub_0804EA00(gDebugTextPango, 116, 20);
+        DebugText_DrawString(gDebugTextPango, 116, 20);
         break;
 
     }
@@ -447,11 +447,11 @@ void DebugMenu_Update(struct DebugMenuInfo2 *p)
       break;
 
     case 1:
-      sub_0804EA00(gDebugTextAtkCalcParam, 76, 20);
+      DebugText_DrawString(gDebugTextAtkCalcParam, 76, 20);
       a = n;
       w = d;
       ((void (*)(void *, s32, s32)) DebugMenu_EditParams)(p, a, w);
-      if (gInput.unk_0A & 0x100)
+      if (gInput.pressedKeys & 0x100)
     {
       DebugMenu_ResetParams();
     }
@@ -490,31 +490,31 @@ void EffectSpread_Update(struct Entity *p)
   s32 m;
   s32 u;
   s32 w;
-  if (ENTITY_DATA(p, EffectSpreadData)->unk_00 > 26)
+  if (ENTITY_DATA(p, EffectSpreadData)->timer > 26)
     p->state++;
-  ENTITY_DATA(p, EffectSpreadData)->unk_00++;
-  d = ENTITY_DATA(p, EffectSpreadData)->unk_08 >> 8;
-  ENTITY_DATA(p, EffectSpreadData)->unk_08 += ENTITY_DATA(p, EffectSpreadData)->unk_04;
-  ENTITY_DATA(p, EffectSpreadData)->unk_04 -= 32;
+  ENTITY_DATA(p, EffectSpreadData)->timer++;
+  d = ENTITY_DATA(p, EffectSpreadData)->spread >> 8;
+  ENTITY_DATA(p, EffectSpreadData)->spread += ENTITY_DATA(p, EffectSpreadData)->spreadSpeed;
+  ENTITY_DATA(p, EffectSpreadData)->spreadSpeed -= 32;
   x = (p->posX >> 8) - 8;
   z = (p->posZ >> 8) - 8;
-  u = x - gInput.unk_62;
-  w = z - gInput.unk_64;
-  t = (ENTITY_DATA(p, EffectSpreadData)->unk_00 & 28) + 0x280;
+  u = x - gInput.scrollX;
+  w = z - gInput.scrollY;
+  t = (ENTITY_DATA(p, EffectSpreadData)->timer & 28) + 0x280;
   Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
-  if (ENTITY_DATA(p, EffectSpreadData)->unk_0C != 0)
+  if (ENTITY_DATA(p, EffectSpreadData)->hasCorners != 0)
   {
-    u = x + d - gInput.unk_62;
-    w = z + d - gInput.unk_64;
+    u = x + d - gInput.scrollX;
+    w = z + d - gInput.scrollY;
     Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
-    u = x - d - gInput.unk_62;
-    w = z - d - gInput.unk_64;
+    u = x - d - gInput.scrollX;
+    w = z - d - gInput.scrollY;
     Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
-    u = x - d - gInput.unk_62;
-    w = z + d - gInput.unk_64;
+    u = x - d - gInput.scrollX;
+    w = z + d - gInput.scrollY;
     Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
-    u = x + d - gInput.unk_62;
-    w = z - d - gInput.unk_64;
+    u = x + d - gInput.scrollX;
+    w = z - d - gInput.scrollY;
     Oam_AddPriority(t, 0, u, w, 0x40000000, 1);
   }
 }
@@ -544,7 +544,7 @@ void HitParticles_SpawnBurst(struct Vec3 *p, u32 k)
   s32 e;
   s32 g;
   s32 st;
-  if (((s8) gGameState.unk_104) == 2)
+  if (((s8) gGameState.hitParticleBursts) == 2)
     return;
   {
     s32 j;
@@ -557,45 +557,45 @@ void HitParticles_SpawnBurst(struct Vec3 *p, u32 k)
     default:
 
     case 0:
-      ((struct HitParticlesInfo *) a)->unk_00 = 0;
-      ((struct HitParticlesInfo *) a)->unk_04 = 4;
-      ((struct HitParticlesInfo *) a)->unk_08 = 12;
+      ((struct HitParticlesInfo *) a)->anim0 = 0;
+      ((struct HitParticlesInfo *) a)->anim1 = 4;
+      ((struct HitParticlesInfo *) a)->anim2 = 12;
       e = 1;
       break;
 
     case 1:
-      ((struct HitParticlesInfo *) a)->unk_00 = 1;
-      ((struct HitParticlesInfo *) a)->unk_04 = 9;
-      ((struct HitParticlesInfo *) a)->unk_08 = 12;
+      ((struct HitParticlesInfo *) a)->anim0 = 1;
+      ((struct HitParticlesInfo *) a)->anim1 = 9;
+      ((struct HitParticlesInfo *) a)->anim2 = 12;
       e = 0;
       break;
 
     case 2:
-      ((struct HitParticlesInfo *) a)->unk_00 = 3;
-      ((struct HitParticlesInfo *) a)->unk_04 = 7;
-      ((struct HitParticlesInfo *) a)->unk_08 = 8;
+      ((struct HitParticlesInfo *) a)->anim0 = 3;
+      ((struct HitParticlesInfo *) a)->anim1 = 7;
+      ((struct HitParticlesInfo *) a)->anim2 = 8;
       e = 1;
       break;
 
     case 3:
-      ((struct HitParticlesInfo *) a)->unk_00 = 10;
-      ((struct HitParticlesInfo *) a)->unk_04 = 4;
-      ((struct HitParticlesInfo *) a)->unk_08 = 12;
+      ((struct HitParticlesInfo *) a)->anim0 = 10;
+      ((struct HitParticlesInfo *) a)->anim1 = 4;
+      ((struct HitParticlesInfo *) a)->anim2 = 12;
       e = 0;
       break;
 
     case 4:
-      ((struct HitParticlesInfo *) a)->unk_00 = 4;
-      ((struct HitParticlesInfo *) a)->unk_04 = 5;
-      ((struct HitParticlesInfo *) a)->unk_08 = 2;
-      ((struct HitParticlesInfo *) a)->unk_0C = 6;
+      ((struct HitParticlesInfo *) a)->anim0 = 4;
+      ((struct HitParticlesInfo *) a)->anim1 = 5;
+      ((struct HitParticlesInfo *) a)->anim2 = 2;
+      ((struct HitParticlesInfo *) a)->anim3 = 6;
       e = 0;
       break;
 
     case 5:
-      ((struct HitParticlesInfo *) a)->unk_00 = 1;
-      ((struct HitParticlesInfo *) a)->unk_04 = 12;
-      ((struct HitParticlesInfo *) a)->unk_08 = 11;
+      ((struct HitParticlesInfo *) a)->anim0 = 1;
+      ((struct HitParticlesInfo *) a)->anim1 = 12;
+      ((struct HitParticlesInfo *) a)->anim2 = 11;
       e = 1;
       break;
 
@@ -628,7 +628,7 @@ void HitParticle_Draw(struct Entity *arg0)
 struct Entity *HitParticle_Spawn(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c, s32 d, s32 e, s32 f, s32 g, s32 h)
 {
   struct Sprite *s;
-  struct LogoWork *v;
+  struct FileData *v;
   struct Entity *p = Entity_Alloc();
   if (p == 0 || (s = Sprite_Alloc()) == 0)
     return 0;
@@ -638,15 +638,15 @@ struct Entity *HitParticle_Spawn(struct Vec3 *a, struct Vec3 *b, struct Vec3 *c,
   p->callback = HitParticle_Draw;
   p->sprite = s;
   p->state = 0;
-  ENTITY_DATA(p, HitParticleData)->unk_00 = f;
-  ENTITY_DATA(p, HitParticleData)->unk_04 = g;
-  ENTITY_DATA(p, HitParticleData)->unk_08 = h;
-  ENTITY_DATA(p, HitParticleData)->unk_0C = d;
+  ENTITY_DATA(p, HitParticleData)->lifetime = f;
+  ENTITY_DATA(p, HitParticleData)->delay = g;
+  ENTITY_DATA(p, HitParticleData)->burstIndex = h;
+  ENTITY_DATA(p, HitParticleData)->anim = d;
   p->direction = e;
   v = GameplayPack_GetFile(14);
   Sprite_InitFile(p->sprite, v);
-  if (ENTITY_DATA(p, HitParticleData)->unk_08 == 0)
-    gGameState.unk_104++;
+  if (ENTITY_DATA(p, HitParticleData)->burstIndex == 0)
+    gGameState.hitParticleBursts++;
   p->posX = a->x;
   p->posY = a->y;
   p->posZ = a->z;
@@ -665,8 +665,8 @@ void HitParticle_Delay(struct Entity *arg0)
 {
   struct Entity *v0;
   v0 = arg0;
-  ENTITY_DATA(v0, HitParticleData)->unk_00 -= 1;
-  if (0x1 <= ENTITY_DATA(v0, HitParticleData)->unk_04--)
+  ENTITY_DATA(v0, HitParticleData)->lifetime -= 1;
+  if (0x1 <= ENTITY_DATA(v0, HitParticleData)->delay--)
   {
     return;
   }
@@ -677,8 +677,8 @@ void HitParticle_Delay(struct Entity *arg0)
 void HitParticle_Life(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(arg0, HitParticleData)->unk_00;
-  if (ENTITY_DATA(arg0, HitParticleData)->unk_00-- <= 0)
+  temp_r0 = ENTITY_DATA(arg0, HitParticleData)->lifetime;
+  if (ENTITY_DATA(arg0, HitParticleData)->lifetime-- <= 0)
   {
     arg0->state += 1;
   }
@@ -686,9 +686,9 @@ void HitParticle_Life(struct Entity *arg0)
 
 void HitParticle_Destroy(struct Entity *arg0)
 {
-  if (ENTITY_DATA(arg0, HitParticleData)->unk_08 == 0)
+  if (ENTITY_DATA(arg0, HitParticleData)->burstIndex == 0)
   {
-    gGameState.unk_104 -= 1;
+    gGameState.hitParticleBursts -= 1;
   }
   Sprite_Free(arg0->sprite);
   Entity_Clear(arg0);
@@ -734,7 +734,7 @@ u32 Portrait_ToCharacterIndex(u32 arg0)
 {
   if (arg0 <= 16)
   {
-    switch (M2C_FIELD(gGameState.unk_134->stats, s8 *, 0x27))
+    switch (M2C_FIELD(gGameState.playerEntity->stats, s8 *, 0x27))
     {
       case 0:
         return arg0;
@@ -754,7 +754,7 @@ void Portrait_SetDefault(s32 arg0)
 {
   if (arg0 == 1)
   {
-    gGameState.unk_F5 = Portrait_ToCharacterIndex(1U);
+    gGameState.defaultPortrait = Portrait_ToCharacterIndex(1U);
   }
 }
 
@@ -762,21 +762,21 @@ struct Entity *Portrait_ShowTimed(s32 a, s32 b, s32 c)
 {
   struct Entity *p;
   b = Portrait_ToCharacterIndex(b);
-  if (b == gGameState.unk_F4 || (p = Entity_Alloc()) == 0)
+  if (b == gGameState.currentPortrait || (p = Entity_Alloc()) == 0)
     return 0;
   Entity_Clear(p);
   p->active = 2;
   p->type = 3;
   p->state = 0;
-  ENTITY_DATA(p, PortraitData)->unk_00 = a;
-  ENTITY_DATA(p, PortraitData)->unk_04 = b;
-  ENTITY_DATA(p, PortraitData)->unk_08 = c;
+  ENTITY_DATA(p, PortraitData)->timer = a;
+  ENTITY_DATA(p, PortraitData)->portrait = b;
+  ENTITY_DATA(p, PortraitData)->nextPortrait = c;
   ENTITY_DATA(p, PortraitData)->unk_0C = b;
-  gGameState.unk_F4 = b;
-  if (ENTITY_DATA(p, PortraitData)->unk_08 >= 0)
-    gGameState.unk_F5 = ENTITY_DATA(p, PortraitData)->unk_08;
+  gGameState.currentPortrait = b;
+  if (ENTITY_DATA(p, PortraitData)->nextPortrait >= 0)
+    gGameState.defaultPortrait = ENTITY_DATA(p, PortraitData)->nextPortrait;
   p->flags |= 0x100000;
-  gGameState.unk_122 = 1;
+  gGameState.timedPortraitActive = 1;
   return p;
 }
 
@@ -785,7 +785,7 @@ void Portrait_Load(s32 arg0, s32 arg1)
   s32 v0;
   u32 temp_r7;
   s32 temp_r5;
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   temp_r7 = Portrait_ToCharacterIndex(arg0);
   arg0 = temp_r7;
   temp_r0 = ((void *(*)(void *, s32)) TpArchive_GetFile)(GameplayPack_GetFile(0x2B), temp_r7);
@@ -794,13 +794,13 @@ void Portrait_Load(s32 arg0, s32 arg1)
   v0 = ((void *(*)(void *)) Ct_GetTiles)(temp_r0);
   ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(v0, temp_r5, 0x4800);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r0, 0xF, 0, 1);
-  if (gGameState.unk_F4 >= 0)
+  if (gGameState.currentPortrait >= 0)
   {
-    gGameState.unk_F4 = temp_r7;
+    gGameState.currentPortrait = temp_r7;
   }
   if (1 == arg1)
   {
-    gGameState.unk_F5 = arg0;
+    gGameState.defaultPortrait = arg0;
   }
 }
 
@@ -833,7 +833,7 @@ void PortraitChange_Wait(struct Entity *arg0)
 
 void PortraitChange_End(struct Entity *arg0)
 {
-  if (gGameState.unk_F4 == ENTITY_DATA(arg0, Vec3)->y)
+  if (gGameState.currentPortrait == ENTITY_DATA(arg0, Vec3)->y)
   {
     switch (ENTITY_DATA(arg0, Vec3)->z)
     {
@@ -844,7 +844,7 @@ void PortraitChange_End(struct Entity *arg0)
         break;
 
       case -2:
-        Portrait_Load(gGameState.unk_F5, 0);
+        Portrait_Load(gGameState.defaultPortrait, 0);
         break;
 
       default:
@@ -854,7 +854,7 @@ void PortraitChange_End(struct Entity *arg0)
     }
 
   }
-  gGameState.unk_122 = 0;
+  gGameState.timedPortraitActive = 0;
   Entity_Clear(arg0);
 }
 
@@ -867,7 +867,7 @@ void PortraitChange_Update(struct Entity *arg0)
 
 void EffectSprite_DrawBlend(struct Entity *arg0)
 {
-  if (((u32) gGameState.unk_103) <= 1U)
+  if (((u32) gGameState.exitDoorState) <= 1U)
   {
     Sprite_DrawBlend(arg0->sprite, &arg0->posX, (s8) ((u8) arg0->direction));
   }
@@ -961,7 +961,7 @@ void ScreenShake_Oscillate(struct Entity *arg0)
   {
     n += 4;
   }
-  gGameState.unk_12C = gSineTable[(ENTITY_DATA(arg0, Vec2)->y & 0xFF) + 64] >> n;
+  gGameState.shakeX = gSineTable[(ENTITY_DATA(arg0, Vec2)->y & 0xFF) + 64] >> n;
   v = ENTITY_DATA(arg0, Vec2)->x--;
   if (v == 0)
   {
@@ -971,7 +971,7 @@ void ScreenShake_Oscillate(struct Entity *arg0)
 
 void ScreenShake_End(struct Entity *arg0)
 {
-  gGameState.unk_12C = 0;
-  gGameState.unk_12E = 0;
+  gGameState.shakeX = 0;
+  gGameState.shakeY = 0;
   Entity_Clear(arg0);
 }

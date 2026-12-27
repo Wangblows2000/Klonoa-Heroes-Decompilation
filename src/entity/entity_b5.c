@@ -1,6 +1,6 @@
 #include "global.h"
 
-void sub_08024FF0(struct Entity *self, s32 arg1)
+void EnemyGauge_CreateForEntity(struct Entity *self, s32 arg1)
 {
   u8 *priv0;
   s32 var_r1;
@@ -28,7 +28,7 @@ void sub_08024FF0(struct Entity *self, s32 arg1)
 
 s32 IsWorld10(void)
 {
-  if (((s8) ((u8) gGameState.unk_CC)) == 0xA)
+  if (((s8) ((u8) gGameState.world)) == 0xA)
   {
     return 1;
   }
@@ -57,22 +57,22 @@ struct Entity *EntityB5_SpawnTimer(s32 arg0, s32 arg1)
   Entity_Clear(temp_r0);
   temp_r0->active = 3;
   temp_r0->type = 0xB5;
-  ENTITY_DATA(temp_r0, EntityB5Data)->unk_00 = arg1;
-  ENTITY_DATA(temp_r0, EntityB5Data)->unk_04 = arg1;
-  ENTITY_DATA(temp_r0, EntityB5Data)->unk_08 = arg0;
+  ENTITY_DATA(temp_r0, EntityB5Data)->timer = arg1;
+  ENTITY_DATA(temp_r0, EntityB5Data)->interval = arg1;
+  ENTITY_DATA(temp_r0, EntityB5Data)->callback = arg0;
   return temp_r0;
 }
 
 void EntityB5_Update(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, EntityB5Data)->unk_00 - 1;
-  ENTITY_DATA(self, EntityB5Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, EntityB5Data)->timer - 1;
+  ENTITY_DATA(self, EntityB5Data)->timer = temp_r0;
   if (temp_r0 == 0)
   {
-    if (((s32 (*)()) ENTITY_DATA(self, EntityB5Data)->unk_08)(self) != 0)
+    if (((s32 (*)()) ENTITY_DATA(self, EntityB5Data)->callback)(self) != 0)
     {
-      ENTITY_DATA(self, EntityB5Data)->unk_00 = ENTITY_DATA(self, EntityB5Data)->unk_04;
+      ENTITY_DATA(self, EntityB5Data)->timer = ENTITY_DATA(self, EntityB5Data)->interval;
       return;
     }
     Entity_Clear(self);

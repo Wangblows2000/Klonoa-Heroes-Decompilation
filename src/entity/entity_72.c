@@ -17,10 +17,10 @@ struct Entity *Entity72_Spawn(s32 arg0, s32 arg1, s32 arg2)
     e->flags |= 0x100000;
     e->flags |= 0x20000;
     e->flags |= 0x80000000;
-    ENTITY_DATA(e, Entity72Data)->unk_00 = arg0;
-    ENTITY_DATA(e, Entity72Data)->unk_04 = arg1;
-    ENTITY_DATA(e, Entity72Data)->unk_08 = arg2;
-    ENTITY_DATA(e, Entity72Data)->unk_0C = 4;
+    ENTITY_DATA(e, Entity72Data)->cellX = arg0;
+    ENTITY_DATA(e, Entity72Data)->cellY = arg1;
+    ENTITY_DATA(e, Entity72Data)->cellFlags = arg2;
+    ENTITY_DATA(e, Entity72Data)->timer = 4;
     e->posX = arg0 << 13;
     e->posY = 0;
     e->posZ = arg1 << 13;
@@ -51,7 +51,7 @@ void Entity72_Update(struct Entity *self)
       if (temp_r5 <= 0x2000U)
       {
         var_r8 = 0;
-        if (ENTITY_DATA(self, Entity72Data)->unk_08 == 2)
+        if (ENTITY_DATA(self, Entity72Data)->cellFlags == 2)
         {
           if (((s32) temp_r7) <= 0xFFF)
           {
@@ -76,14 +76,14 @@ void Entity72_Update(struct Entity *self)
       }
     }
   }
-  temp_r0_2 = ENTITY_DATA(self, Entity72Data)->unk_0C - 1;
-  ENTITY_DATA(self, Entity72Data)->unk_0C = temp_r0_2;
+  temp_r0_2 = ENTITY_DATA(self, Entity72Data)->timer - 1;
+  ENTITY_DATA(self, Entity72Data)->timer = temp_r0_2;
   if (temp_r0_2 == 0)
   {
-    FloorGrid_AddCellFlags(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04, ENTITY_DATA(self, Entity72Data)->unk_08);
-    FloorGrid_BlockCell(ENTITY_DATA(self, Entity72Data)->unk_00, ENTITY_DATA(self, Entity72Data)->unk_04);
+    FloorGrid_AddCellFlags(ENTITY_DATA(self, Entity72Data)->cellX, ENTITY_DATA(self, Entity72Data)->cellY, ENTITY_DATA(self, Entity72Data)->cellFlags);
+    FloorGrid_BlockCell(ENTITY_DATA(self, Entity72Data)->cellX, ENTITY_DATA(self, Entity72Data)->cellY);
   }
-  if (ENTITY_DATA(self, Entity72Data)->unk_0C <= 0 && var_r8 != 0)
+  if (ENTITY_DATA(self, Entity72Data)->timer <= 0 && var_r8 != 0)
   {
     Entity_Clear(self);
   }

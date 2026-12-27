@@ -30,7 +30,7 @@ struct Entity *Entity50_SpawnAtAngle(struct Vec3 *arg0, s32 arg1, u16 arg2, u16 
   pos.x = (((struct Entity *) &pos)->posX = (((struct Entity *) &pos)->posY = 0));
   p->direction = Vec3_GetDirection8(&pos, &p->velX, &tmp);
   t = p->stats;
-  t->unk_14 = (t->unk_16 = arg2);
+  t->unk_14 = (t->specialPower = arg2);
   *((u16 *) (&t->unk_1A)) = arg3;
   p->flags |= arg4;
   return p;
@@ -53,13 +53,13 @@ void Entity50_Update(struct Entity *self)
       Entity50_Destroy(self);
       return;
     }
-    temp_r0 = ENTITY_DATA((struct Entity *) self, Entity50Data)->unk_00;
+    temp_r0 = ENTITY_DATA((struct Entity *) self, Entity50Data)->lifeTimer;
     if (temp_r0 <= 0)
     {
       Entity50_Destroy(self);
       return;
     }
-    ENTITY_DATA((struct Entity *) self, Entity50Data)->unk_00 = temp_r0 - 1;
+    ENTITY_DATA((struct Entity *) self, Entity50Data)->lifeTimer = temp_r0 - 1;
     if (((s32) self->stats->unk_00) <= 0)
     {
       Entity50_Destroy(self);

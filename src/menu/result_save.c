@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 Save_VerifyChecksum(struct SaveWork *arg0, struct SaveWork *arg1)
+s32 Save_VerifyChecksum(struct SaveBuffer *arg0, struct SaveBuffer *arg1)
 {
   s32 i;
   s32 j;
@@ -23,62 +23,62 @@ s32 Save_VerifyChecksum(struct SaveWork *arg0, struct SaveWork *arg1)
   return 1;
 }
 
-s32 Save_WriteInventory(struct SaveInfo4 *s)
+s32 Save_WriteInventory(struct SaveWriteBuffer *s)
 {
   s32 i;
   s32 j;
-  struct CustomMenuInfo *t;
-  struct SaveInfo2 *o;
-  *((u16 *) (&s->unk_00)) = gMenu.unk_04;
-  M2C_FIELD(s, u16 *, 2) = gMenu.unk_200;
+  struct CharacterInventory *t;
+  struct SavedEquipmentOut *o;
+  *((u16 *) (&s->signature)) = gMenu.characterIndex;
+  M2C_FIELD(s, u16 *, 2) = gMenu.accessoryCount;
   for (i = 0; i < 30; i++)
-    s->unk_04[i] = gMenu.unk_202[i + 1];
+    s->accessories[i] = gMenu.accessories[i + 1];
 
-  s->unk_40 = gMenu.unk_290;
+  s->keyItemCount = gMenu.keyItemCount;
   for (i = 0; i < 32; i++)
   {
-    s->unk_44[i] = gMenu.unk_292[i];
-    s->unk_84[i] = gMenu.unk_312[i] + gMenu.unk_352[i];
+    s->keyItems[i] = gMenu.keyItems[i];
+    s->keyItemQuantities[i] = gMenu.keyItemQuantities[i] + gMenu.newKeyItemQuantities[i];
   }
 
   for (i = 0; i < 8; i++)
-    s->unk_A4[i] = gMenu.unk_392[i] + gMenu.unk_39A[i];
+    s->consumableQuantities[i] = gMenu.consumableQuantities[i] + gMenu.newConsumableQuantities[i];
 
-  s->unk_42 = gMenu.unk_3A2;
+  s->consumableTotal = gMenu.consumableTotal;
   s->unk_16C = 0;
   s->unk_16E = 0;
   for (i = 0; i < 3; i++)
   {
-    o = (struct SaveInfo2 *) (&((SV_056594 *) s)->t[i]);
-    t = (struct CustomMenuInfo *) (&(*((G_056594 *) &gMenu)).t[i]);
-    o->unk_00[0] = t->unk_00[2];
-    o->unk_00[1] = t->unk_00[3];
-    o->unk_00[2] = t->unk_00[4];
-    o->unk_00[3] = t->unk_00[5];
-    o->unk_00[4] = t->unk_00[6];
-    o->unk_0A = t->unk_0E;
-    o->unk_0C = t->unk_10;
+    o = (struct SavedEquipmentOut *) (&((SV_056594 *) s)->t[i]);
+    t = (struct CharacterInventory *) (&(*((G_056594 *) &gMenu)).t[i]);
+    o->points[0] = t->stats[2];
+    o->points[1] = t->stats[3];
+    o->points[2] = t->stats[4];
+    o->points[3] = t->stats[5];
+    o->points[4] = t->stats[6];
+    o->equippedWeapon = t->equippedWeapon;
+    o->weaponCount = t->weaponCount;
     for (j = 0; j < 10; j++)
-      o->unk_10[j] = t->unk_12[j];
+      o->weapons[j] = t->weapons[j];
 
-    o->unk_24 = t->unk_58;
-    o->unk_26 = t->unk_5A;
+    o->equippedArmor = t->equippedArmor;
+    o->armorCount = t->armorCount;
     for (j = 0; j < 10; j++)
-      o->unk_28[j] = t->unk_5C[j];
+      o->armors[j] = t->armors[j];
 
-    o->unk_3C[0] = t->unk_A0[0];
-    o->unk_3C[1] = t->unk_A0[1];
+    o->wornAccessories[0] = t->wornAccessories[0];
+    o->wornAccessories[1] = t->wornAccessories[1];
   }
 
   return sizeof(SV_056594);
 }
 
-s32 Save_ReadInventory(struct SaveWork *s)
+s32 Save_ReadInventory(struct SaveBuffer *s)
 {
   s32 i;
   s32 j;
-  struct CustomMenuInfo *t;
-  struct SaveInfo3 *o;
+  struct CharacterInventory *t;
+  struct SavedEquipmentIn *o;
   u16 *sd;
   u16 *sn;
   u16 *sids;
@@ -94,11 +94,11 @@ s32 Save_ReadInventory(struct SaveWork *s)
   (*((G_05671C *) &gMenu)).bits[0] = 0;
   (*((G_05671C *) &gMenu)).bits[1] = 0;
   sd = ((SV_05671C *) s)->d;
-  sn = &s->unk_40;
+  sn = &s->keyItemCount;
   sids = ((SV_05671C *) s)->ids;
   sq = ((SV_05671C *) s)->q;
   se = ((SV_05671C *) s)->e;
-  sg = &s->unk_42;
+  sg = &s->consumableTotal;
   for (i = 0; i < 7; i++)
     (*((G_05671C *) &gMenu)).f[i] = 0;
 
@@ -128,8 +128,8 @@ s32 Save_ReadInventory(struct SaveWork *s)
   (*((G_05671C *) &gMenu)).g = ((SV_05671C *) s)->g;
   for (i = 0; i < 3; i++)
   {
-    o = (struct SaveInfo3 *) (&((SV_05671C *) s)->t[i]);
-    t = (struct CustomMenuInfo *) (&(*((G_05671C *) &gMenu)).t[i]);
+    o = (struct SavedEquipmentIn *) (&((SV_05671C *) s)->t[i]);
+    t = (struct CharacterInventory *) (&(*((G_05671C *) &gMenu)).t[i]);
     ((T_05671C *) t)->u[2] = ((ST_05671C *) o)->u[0];
     ((T_05671C *) t)->u[3] = ((ST_05671C *) o)->u[1];
     ((T_05671C *) t)->u[4] = ((ST_05671C *) o)->u[2];
@@ -158,7 +158,7 @@ void Save_ClearBuffer(u16 *arg0)
   u16 i = 0;
   while (1)
   {
-    if (i < gEEPROMConfig->unk_00)
+    if (i < gEEPROMConfig->size)
       ;
     else
       break;
@@ -222,21 +222,21 @@ s32 Save_CheckExists(void)
   } G;
   s32 i;
   s32 r;
-  struct SaveWork *p;
+  struct SaveBuffer *p;
   m4aMPlayAllStop();
   m4aSoundVSyncOff();
-  p = (struct SaveWork *) gSharedWork;
-  gMenu.unk_42C = 0;
+  p = (struct SaveBuffer *) gSharedWork;
+  gMenu.saveStatus = 0;
   for (i = 0; i < 16 && ((u16) ((s32 (*)(u16, u8 *)) EEPROMRead)(0, p)); i++)
   {
     ;
   }
 
   r = 0;
-  if (p->unk_00 == 0x71050702)
+  if (p->signatureOrSaveCount == 0x71050702)
   {
     r = 1;
-    gMenu.unk_42C = r + 1;
+    gMenu.saveStatus = r + 1;
   }
   m4aSoundVSyncOn();
   return r;
@@ -248,37 +248,37 @@ void Save_Write(s32 arg0, s32 arg1)
   s32 i;
   s32 n;
   u32 max;
-  struct SaveWork *p;
+  struct SaveBuffer *p;
   m4aMPlayAllStop();
   m4aSoundVSyncOff();
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
   Save_ClearBuffer(p);
   for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMRead)(0, p); n++)
     ;
 
-  if (p->unk_00 != 0x71050702)
+  if (p->signatureOrSaveCount != 0x71050702)
   {
-    p->unk_00 = 0x71050702;
+    p->signatureOrSaveCount = 0x71050702;
     for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMWrite)(0, p); n++)
       ;
 
     max = 0;
-    p->unk_00 = max;
+    p->signatureOrSaveCount = max;
     for (i = 0; i < 2; i++)
       for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMWrite)(i + 1, p); n++)
       ;
 
-    gMenu.unk_42C = 2;
+    gMenu.saveStatus = 2;
   }
   else
   {
-    p = (u8 *) ((struct SaveWork *) gSharedWork);
+    p = (u8 *) ((struct SaveBuffer *) gSharedWork);
     for (i = 0; i < 2; i++)
     {
       for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMRead)(i + 1, p); n++)
         ;
 
-      v[i] = p->unk_00;
+      v[i] = p->signatureOrSaveCount;
     }
 
     max = 0;
@@ -292,7 +292,7 @@ void Save_Write(s32 arg0, s32 arg1)
       max = 0;
 
     max++;
-    p->unk_00 = max;
+    p->signatureOrSaveCount = max;
     for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMWrite)(DivRem(max, 2) + 1, p); n++)
       ;
 
@@ -372,17 +372,17 @@ void Save_WriteSlot(s32 slot, s32 tile, s32 pal)
 void Save_EraseHeader(void)
 {
   s32 i;
-  struct SaveWork *p;
+  struct SaveBuffer *p;
   m4aMPlayAllStop();
   m4aSoundVSyncOff();
-  ((void (*)(u8 *)) Save_ClearBuffer)((struct SaveWork *) gSharedWork);
-  p = (struct SaveWork *) gSharedWork;
+  ((void (*)(u8 *)) Save_ClearBuffer)((struct SaveBuffer *) gSharedWork);
+  p = (struct SaveBuffer *) gSharedWork;
   for (i = 0; i < 16 && ((u16) ((s32 (*)(u16, u8 *)) EEPROMWrite)(0, p)); i++)
   {
     ;
   }
 
-  p = (struct SaveWork *) gSharedWork;
+  p = (struct SaveBuffer *) gSharedWork;
   for (i = 0; i < 16 && ((u16) ((s32 (*)(u16, u8 *)) EEPROMCompare)(0, p)); i++)
   {
     ;
@@ -405,15 +405,15 @@ void Save_EraseAll(void)
   n = 0;
   m4aMPlayAllStop();
   m4aSoundVSyncOff();
-  Save_ClearBuffer((u8 *) ((struct SaveWork *) gSharedWork));
+  Save_ClearBuffer((u8 *) ((struct SaveBuffer *) gSharedWork));
   retry:
-  for (i = 0; i < gEEPROMConfig->unk_04; i++)
+  for (i = 0; i < gEEPROMConfig->blockCount; i++)
   {
     ((u16 *) 0x06003300)[i >> 6] = 0x129;
   }
 
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
-  for (i = 0; i < gEEPROMConfig->unk_04; i++)
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
+  for (i = 0; i < gEEPROMConfig->blockCount; i++)
   {
     r = EEPROMWrite_056CB8(i, p);
     if ((i & 63) == 0)
@@ -427,8 +427,8 @@ void Save_EraseAll(void)
     p += 4;
   }
 
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
-  for (i = 0; i < gEEPROMConfig->unk_04; i++)
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
+  for (i = 0; i < gEEPROMConfig->blockCount; i++)
   {
     if (EEPROMCompare_056CB8(i, p))
     {
@@ -447,7 +447,7 @@ void Save_EraseAll(void)
   }
   exit(0);
   ok:
-  for (i = 0; i < gEEPROMConfig->unk_04; i++)
+  for (i = 0; i < gEEPROMConfig->blockCount; i++)
   {
     ((u16 *) 0x06003300)[i >> 6] = 0;
   }
@@ -465,8 +465,8 @@ u16 Save_Load(void)
   u32 max;
   m4aMPlayAllStop();
   m4aSoundVSyncOff();
-  Save_ClearBuffer((u8 *) ((struct SaveWork *) gSharedWork));
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
+  Save_ClearBuffer((u8 *) ((struct SaveBuffer *) gSharedWork));
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
   for (i = 0; i < 2; i++)
   {
     for (n = 0; n < 16 && ((u16 (*)(u16, u16 *)) EEPROMRead)(i + 1, p); n++)
@@ -474,7 +474,7 @@ u16 Save_Load(void)
       ;
     }
 
-    v[i] = ((struct SaveWork *) p)->unk_00;
+    v[i] = ((struct SaveBuffer *) p)->signatureOrSaveCount;
   }
 
   max = 0;
@@ -499,7 +499,7 @@ u16 Save_Load(void)
   }
   slot = DivRem(max, 2);
   retry:
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
 
   for (i = 0; i < 0x196; i++)
   {
@@ -520,7 +520,7 @@ u16 Save_Load(void)
   }
   exit(0);
   ok:
-  p = (u8 *) ((struct SaveWork *) gSharedWork);
+  p = (u8 *) ((struct SaveBuffer *) gSharedWork);
 
   n = Save_ReadProgress(p);
   p += n >> 1;
@@ -528,14 +528,14 @@ u16 Save_Load(void)
   p += n >> 1;
   n = Save_ReadInventory(p);
   p += n >> 1;
-  i = ((u16 (*)(u8 *, u8 *)) Save_VerifyChecksum)((struct SaveWork *) gSharedWork, p);
+  i = ((u16 (*)(u8 *, u8 *)) Save_VerifyChecksum)((struct SaveBuffer *) gSharedWork, p);
   m4aSoundVSyncOn();
   return i;
 }
 
 void Menu_LoadCursorGraphics(s32 arg0, s32 arg1)
 {
-  struct LogoWork *temp_r6;
+  struct FileData *temp_r6;
   temp_r6 = ((u8 *) &gUiPack) + gUnk_0828FDBC;
   Ct_LoadOnePalette(temp_r6, arg1, 5, 1);
   Ct_QueueTiles(temp_r6, arg0);
@@ -559,7 +559,7 @@ void Menu_DrawRowHighlight(s32 arg0, s32 arg1, s32 arg2)
   s32 i;
   do
   {
-    if (((u16) gMenu.unk_0C) <= 1 || gMenu.unk_10 == 0 || gMenu.unk_10 == 6 || gMenu.unk_10 == 7 || gMenu.unk_10 == 8 && gShop.unk_184 <= ((unsigned char) 0))
+    if (((u16) gMenu.unk_0C) <= 1 || gMenu.subState == 0 || gMenu.subState == 6 || gMenu.subState == 7 || gMenu.subState == 8 && gShop.listCount <= ((unsigned char) 0))
     {
       n = 7;
     }
@@ -629,7 +629,7 @@ void Menu_PutGlyphTile(s32 x, s32 y, u16 c, s32 bg, u16 f)
   }
 }
 
-s32 Menu_DrawText(s32 x, s32 y, struct LogoWork *str, s32 map, s32 bg, s32 tile, u16 f)
+s32 Menu_DrawText(s32 x, s32 y, struct FileData *str, s32 map, s32 bg, s32 tile, u16 f)
 {
   s32 n;
   s32 addr;
@@ -658,9 +658,9 @@ s32 Menu_DrawText(s32 x, s32 y, struct LogoWork *str, s32 map, s32 bg, s32 tile,
   }
   if (!(f & 16))
   {
-    while (((struct LogoWork *) p)->unk_00 != 0xFFFF && ((struct LogoWork *) p)->unk_00 != 0xFFFD)
+    while (((struct FileData *) p)->unk_00 != 0xFFFF && ((struct FileData *) p)->unk_00 != 0xFFFD)
     {
-      Ct_QueueOneTile(font, addr, ((struct LogoWork *) p)->unk_00);
+      Ct_QueueOneTile(font, addr, ((struct FileData *) p)->unk_00);
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
       if (map)
       {
@@ -675,9 +675,9 @@ s32 Menu_DrawText(s32 x, s32 y, struct LogoWork *str, s32 map, s32 bg, s32 tile,
   }
   else
   {
-    while (((struct LogoWork *) p)->unk_00 != 0xFFFF && ((struct LogoWork *) p)->unk_00 != 0xFFFD)
+    while (((struct FileData *) p)->unk_00 != 0xFFFF && ((struct FileData *) p)->unk_00 != 0xFFFD)
     {
-      u16 c = ((struct LogoWork *) p)->unk_00;
+      u16 c = ((struct FileData *) p)->unk_00;
       c = (c & 31) + (c >> 5 << 6);
       Ct_QueueOneTile(font, addr, c);
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
@@ -686,7 +686,7 @@ s32 Menu_DrawText(s32 x, s32 y, struct LogoWork *str, s32 map, s32 bg, s32 tile,
         *((u16 *) ((y << 6) + (x * 2 + map))) = t | pal << 12;
       }
       addr += 32;
-      c = ((struct LogoWork *) p)->unk_00;
+      c = ((struct FileData *) p)->unk_00;
       c = (c & 31) + (c >> 5 << 6);
       Ct_QueueOneTile(font, addr, c + 32);
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
@@ -710,7 +710,7 @@ s32 Text_SkipLines(u16 *arg0, s32 arg1)
   s32 k = 0;
   for (i = 0; i < arg1; i++)
   {
-    while (((struct LogoWork *) arg0)->unk_00 != 0xFFFF && ((struct LogoWork *) arg0)->unk_00 != 0xFFFD)
+    while (((struct FileData *) arg0)->unk_00 != 0xFFFF && ((struct FileData *) arg0)->unk_00 != 0xFFFD)
     {
       k++;
       arg0++;
@@ -925,10 +925,10 @@ typedef struct { u32 f0; s32 f4; u8 p8[12]; MRow_0576F4 rows[3]; u8 p200[0x228];
 
 void ResultMenu_Init(void)
 {
-  struct CustomMenuInfo *r;
-  struct LogoWork *p;
+  struct CharacterInventory *r;
+  struct FileData *p;
   s32 i;
-  r = (struct CustomMenuInfo *) (&(*((Men_0576F4 *) &gMenu)).rows[gMenu.unk_04]);
+  r = (struct CharacterInventory *) (&(*((Men_0576F4 *) &gMenu)).rows[gMenu.characterIndex]);
   IoRegs_Set(0x04000000, 0x1360);
   IoRegs_Set(0x04000008, 0x704);
   IoRegs_Set(0x0400000A, 0x605);
@@ -964,8 +964,8 @@ void ResultMenu_Init(void)
   Ct_LoadOnePalette(*((s32 *) 0x0828FD78) + 0x0828FD20, 4, 7, 0);
   Ct_LoadOnePalette(*((s32 *) 0x0828FD78) + 0x0828FD20, 3, 6, 0);
   Ct_LoadOnePalette(*((s32 *) 0x0828FD60) + 0x0828FD20, 1, 1, 0);
-  Menu_LoadAccessoryIcon(0x3F40, r->unk_A0[0], 9);
-  Menu_LoadAccessoryIcon(0x3FC0, r->unk_A0[1], 10);
+  Menu_LoadAccessoryIcon(0x3F40, r->wornAccessories[0], 9);
+  Menu_LoadAccessoryIcon(0x3FC0, r->wornAccessories[1], 10);
   p = *((s32 *) 0x0828FDD0) + 0x0828FD20;
   Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 7, 0, 0);
   Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 8, 1, 0);
@@ -980,8 +980,8 @@ void ResultMenu_Init(void)
   Ct_LoadBgTiles(*((s32 *) 0x0828FE14) + 0x0828FD20, 0x9940, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FE18) + 0x0828FD20, 0x9A60, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FE1C) + 0x0828FD20, 0x9B20, 1);
-  gMenu.unk_428 |= 8;
-  gMenu.unk_00 = 1;
+  gMenu.menuFlags |= 8;
+  gMenu.menuState = 1;
   p = *((s32 *) 0x0828FE48) + 0x0828FD20;
   for (i = 0; i < 3; i++)
     Ct_LoadObjTiles(((u8 *) p) + ((s32 *) p)[i + 1], 0x4040 + i * 0x100, 1);
@@ -992,10 +992,10 @@ void ResultMenu_Init(void)
   gResultMenuScroll = 0;
 }
 
-void ResultMenu_DrawWeaponRow(s32 id, s32 row, struct CustomMenuInfo *t, s32 who)
+void ResultMenu_DrawWeaponRow(s32 id, s32 row, struct CharacterInventory *t, s32 who)
 {
-  I_057A3C *p = ((I_057A3C *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->unk_12[id];
-  if (row + gResultMenuScroll >= gMenu.unk_43E)
+  I_057A3C *p = ((I_057A3C *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + t->weapons[id];
+  if (row + gResultMenuScroll >= gMenu.shownRowCount)
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[64], (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
     Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[32], row + 11, 0, 1);
@@ -1009,10 +1009,10 @@ void ResultMenu_DrawWeaponRow(s32 id, s32 row, struct CustomMenuInfo *t, s32 who
   }
 }
 
-void ResultMenu_DrawArmorRow(s32 id, s32 row, struct CustomMenuInfo *t, s32 who)
+void ResultMenu_DrawArmorRow(s32 id, s32 row, struct CharacterInventory *t, s32 who)
 {
-  I_057B4C *p = ((I_057B4C *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + t->unk_5C[id];
-  if (row + gResultMenuScroll >= gMenu.unk_43E)
+  I_057B4C *p = ((I_057B4C *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + t->armors[id];
+  if (row + gResultMenuScroll >= gMenu.shownRowCount)
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[64], (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
     Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[32], row + 11, 0, 1);
@@ -1030,8 +1030,8 @@ typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_057C64;
 
 void ResultMenu_DrawAccessoryRow(s32 id, s32 row)
 {
-  A_057C64 *p = ((A_057C64 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[id];
-  if (row + gResultMenuScroll >= gMenu.unk_43E)
+  A_057C64 *p = ((A_057C64 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[id];
+  if (row + gResultMenuScroll >= gMenu.shownRowCount)
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[64], (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
     Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[32], row + 11, 0, 1);
@@ -1050,7 +1050,7 @@ typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_057D74;
 void ResultMenu_DrawItemRow(s32 id, s32 row)
 {
   O_057D74 *p = ((O_057D74 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + id;
-  if (row + gResultMenuScroll >= gMenu.unk_43E)
+  if (row + gResultMenuScroll >= gMenu.shownRowCount)
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[64], (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
     Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[32], row + 11, 0, 1);
@@ -1059,7 +1059,7 @@ void ResultMenu_DrawItemRow(s32 id, s32 row)
   else
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) p) + 8, (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
-    Menu_DrawNumber3(gMenu.unk_39A[id], 25, row * 2 + 1, (u8 *) ((struct MenuWork *) gSharedWork), 17);
+    Menu_DrawNumber3(gMenu.newConsumableQuantities[id], 25, row * 2 + 1, (u8 *) ((struct MenuWork *) gSharedWork), 17);
     Menu_LoadItemIcon((row * 4 + 0x342) * 32, id, row + 11);
     Oam_AddPriority(row * 4 + 0x342, row + 11, 112, row * 16 + 8, 0x40000000, 0);
   }
@@ -1069,8 +1069,8 @@ typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_057EB0;
 
 void ResultMenu_DrawKeyItemRow(s32 id, s32 row)
 {
-  O_057EB0 *p = ((O_057EB0 *) (((s32 *) 0x0825C884)[4] + 0x0825C884)) + gMenu.unk_292[id];
-  if (row + gResultMenuScroll >= gMenu.unk_43E)
+  O_057EB0 *p = ((O_057EB0 *) (((s32 *) 0x0825C884)[4] + 0x0825C884)) + gMenu.keyItems[id];
+  if (row + gResultMenuScroll >= gMenu.shownRowCount)
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[64], (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
     Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[32], row + 11, 0, 1);
@@ -1079,8 +1079,8 @@ void ResultMenu_DrawKeyItemRow(s32 id, s32 row)
   else
   {
     Menu_DrawText(17, row * 2 + 1, ((u8 *) p) + 8, (u8 *) ((struct MenuWork *) gSharedWork), 1, row * 16 + 0x302, 17);
-    if (gMenu.unk_352[id] > 1)
-      Menu_DrawNumber3(gMenu.unk_352[id], 25, row * 2 + 1, (u8 *) ((struct MenuWork *) gSharedWork), 17);
+    if (gMenu.newKeyItemQuantities[id] > 1)
+      Menu_DrawNumber3(gMenu.newKeyItemQuantities[id], 25, row * 2 + 1, (u8 *) ((struct MenuWork *) gSharedWork), 17);
     Menu_LoadKeyItemIcon((row * 4 + 0x342) * 32, id, row + 11);
     Oam_AddPriority(row * 4 + 0x342, row + 11, 112, row * 16 + 8, 0x40000000, 0);
   }
@@ -1103,54 +1103,54 @@ s32 ResultMenu_DrawNewItems(void)
   s32 i;
   s32 j;
   s32 max;
-  struct CustomMenuInfo *t;
+  struct CharacterInventory *t;
   flags = 0;
   total = 0;
   nA = 0;
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_057FFC *) &gMenu)).t[i]);
-    for (j = 0; j < t->unk_10; j++)
+    t = (struct CharacterInventory *) (&(*((G_057FFC *) &gMenu)).t[i]);
+    for (j = 0; j < t->weaponCount; j++)
     {
-      if (1 << j & t->unk_54)
+      if (1 << j & t->newWeaponBits)
       {
         nA++;
         total++;
       }
     }
 
-    if (t->unk_10 > 10)
+    if (t->weaponCount > 10)
       flags |= 1;
   }
 
   nB = 0;
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_057FFC *) &gMenu)).t[i]);
-    for (j = 0; j < t->unk_5A; j++)
+    t = (struct CharacterInventory *) (&(*((G_057FFC *) &gMenu)).t[i]);
+    for (j = 0; j < t->armorCount; j++)
     {
-      if (t->unk_9C & 1 << j)
+      if (t->newArmorBits & 1 << j)
       {
         nB++;
         total++;
       }
     }
 
-    if (t->unk_5A > gMenu.unk_430)
+    if (t->armorCount > gMenu.maxArmor)
       flags |= 2;
   }
 
   nC = 0;
-  for (j = 0; j < gMenu.unk_200; j++)
+  for (j = 0; j < gMenu.accessoryCount; j++)
   {
-    if (gMenu.unk_288[j >> 5] & 1 << (j & 31))
+    if (gMenu.newAccessoryBits[j >> 5] & 1 << (j & 31))
     {
       nC++;
       total++;
     }
   }
 
-  if (gMenu.unk_200 - 1 > 30)
+  if (gMenu.accessoryCount - 1 > 30)
     flags |= 4;
   nD = 0;
   for (j = 0; j < 7; j++)
@@ -1188,9 +1188,9 @@ s32 ResultMenu_DrawNewItems(void)
 
     }
 
-    if (gMenu.unk_39A[j] + gMenu.unk_392[j] > max)
+    if (gMenu.newConsumableQuantities[j] + gMenu.consumableQuantities[j] > max)
       flags |= 8;
-    if (gMenu.unk_39A[j] > 0)
+    if (gMenu.newConsumableQuantities[j] > 0)
     {
       nD++;
       total++;
@@ -1198,9 +1198,9 @@ s32 ResultMenu_DrawNewItems(void)
   }
 
   nE = 0;
-  for (j = 0; j < gMenu.unk_290; j++)
+  for (j = 0; j < gMenu.keyItemCount; j++)
   {
-    if (gMenu.unk_352[j] > 0)
+    if (gMenu.newKeyItemQuantities[j] > 0)
     {
       nE++;
       total++;
@@ -1210,10 +1210,10 @@ s32 ResultMenu_DrawNewItems(void)
   row = 0;
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_057FFC *) &gMenu)).t[i]);
-    for (j = 0; j < t->unk_10; j++)
+    t = (struct CharacterInventory *) (&(*((G_057FFC *) &gMenu)).t[i]);
+    for (j = 0; j < t->weaponCount; j++)
     {
-      if (t->unk_54 & 1 << j)
+      if (t->newWeaponBits & 1 << j)
       {
         if (row >= gResultMenuScroll)
         {
@@ -1229,10 +1229,10 @@ s32 ResultMenu_DrawNewItems(void)
 
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_057FFC *) &gMenu)).t[i]);
-    for (j = 0; j < t->unk_5A; j++)
+    t = (struct CharacterInventory *) (&(*((G_057FFC *) &gMenu)).t[i]);
+    for (j = 0; j < t->armorCount; j++)
     {
-      if (t->unk_9C & 1 << j)
+      if (t->newArmorBits & 1 << j)
       {
         if (row >= gResultMenuScroll)
         {
@@ -1246,9 +1246,9 @@ s32 ResultMenu_DrawNewItems(void)
 
   }
 
-  for (j = 1; j < gMenu.unk_200; j++)
+  for (j = 1; j < gMenu.accessoryCount; j++)
   {
-    if (gMenu.unk_288[j >> 5] & 1 << (j & 31))
+    if (gMenu.newAccessoryBits[j >> 5] & 1 << (j & 31))
     {
       if (row >= gResultMenuScroll)
       {
@@ -1262,7 +1262,7 @@ s32 ResultMenu_DrawNewItems(void)
 
   for (j = 0; j < 7; j++)
   {
-    if (gMenu.unk_39A[j] > 0)
+    if (gMenu.newConsumableQuantities[j] > 0)
     {
       if (row >= gResultMenuScroll)
       {
@@ -1274,9 +1274,9 @@ s32 ResultMenu_DrawNewItems(void)
     }
   }
 
-  for (j = 0; j < gMenu.unk_290; j++)
+  for (j = 0; j < gMenu.keyItemCount; j++)
   {
-    if (gMenu.unk_352[j] > 0)
+    if (gMenu.newKeyItemQuantities[j] > 0)
     {
       if (row >= gResultMenuScroll)
       {
@@ -1289,15 +1289,15 @@ s32 ResultMenu_DrawNewItems(void)
   }
 
   gResultMenuTimer++;
-  if (gMenu.unk_428 & 0x20)
-    gMenu.unk_43E = total;
+  if (gMenu.menuFlags & 0x20)
+    gMenu.shownRowCount = total;
   if ((gResultMenuTimer + 16 & 31) == 0)
   {
-    if (gMenu.unk_43E >= total)
-      gMenu.unk_428 |= 0x20;
-    if (gMenu.unk_43E < total)
+    if (gMenu.shownRowCount >= total)
+      gMenu.menuFlags |= 0x20;
+    if (gMenu.shownRowCount < total)
     {
-      gMenu.unk_43E++;
+      gMenu.shownRowCount++;
       m4aSongNumStart(0x274);
     }
   }
@@ -1324,7 +1324,7 @@ void ResultMenu_Main(void)
   s32 i;
   s32 n;
   s32 j;
-  struct CustomMenuInfo *t;
+  struct CharacterInventory *t;
   u8 pal[4];
   s16 a;
   s16 b;
@@ -1333,7 +1333,7 @@ void ResultMenu_Main(void)
   u16 k;
   Menu_ClearTilemapBuffer((u8 *) ((struct MenuWork *) gSharedWork));
   flags = ResultMenu_DrawNewItems();
-  t = (struct CustomMenuInfo *) (&(*((G_0584DC *) &gMenu)).t[(*((G_0584DC *) &gMenu)).cur]);
+  t = (struct CharacterInventory *) (&(*((G_0584DC *) &gMenu)).t[(*((G_0584DC *) &gMenu)).cur]);
   if (flags == 0)
   {
     if ((*((Key_0584DC *) &gInput)).c & 0x40)
@@ -1568,7 +1568,7 @@ void ResultMenu_Main(void)
       if ((*((G_0584DC *) &gMenu)).cur == 2 && !((*((G_0584DC *) &gMenu)).x428 & 4))
         (*((G_0584DC *) &gMenu)).cur = 0;
       Menu_LoadCharacterGraphics();
-      t = (struct CustomMenuInfo *) (&(*((G_0584DC *) &gMenu)).t[(*((G_0584DC *) &gMenu)).cur]);
+      t = (struct CharacterInventory *) (&(*((G_0584DC *) &gMenu)).t[(*((G_0584DC *) &gMenu)).cur]);
       Menu_LoadAccessoryIcon(0x3F40, ((T_0584DC *) t)->c[0], 9);
       Menu_LoadAccessoryIcon(0x3FC0, ((T_0584DC *) t)->c[1], 10);
       if (c > (*((G_0584DC *) &gMenu)).x43C)
@@ -1611,11 +1611,11 @@ s32 Inventory_GetKeyItemCount(struct InventoryInfo *arg0)
   } G;
   s32 i;
   u16 id = Item_FindIndexByCode(arg0);
-  for (i = 0; i < gMenu.unk_290; i++)
+  for (i = 0; i < gMenu.keyItemCount; i++)
   {
-    if (gMenu.unk_292[i] == id)
+    if (gMenu.keyItems[i] == id)
     {
-      return gMenu.unk_312[i];
+      return gMenu.keyItemQuantities[i];
     }
   }
 
@@ -1626,13 +1626,13 @@ s32 Inventory_SetKeyItemCount(struct InventoryInfo *arg0, s32 arg1)
 {
   s32 i;
   u16 id = Item_FindIndexByCode(arg0);
-  for (i = 0; i < gMenu.unk_290; i++)
+  for (i = 0; i < gMenu.keyItemCount; i++)
   {
-    if (gMenu.unk_292[i] == id)
+    if (gMenu.keyItems[i] == id)
     {
       if (arg1 > 126)
         return 0;
-      gMenu.unk_312[i] = arg1;
+      gMenu.keyItemQuantities[i] = arg1;
       return 1;
     }
   }
@@ -1670,9 +1670,9 @@ s32 Inventory_RemoveKeyItemById(struct InventoryInfo *arg0)
   } G;
   s32 i;
   u16 id = Item_FindIndexByCode(arg0);
-  for (i = 0; i < gMenu.unk_290; i++)
+  for (i = 0; i < gMenu.keyItemCount; i++)
   {
-    if (gMenu.unk_292[i] == id)
+    if (gMenu.keyItems[i] == id)
     {
       break;
     }
@@ -1684,38 +1684,38 @@ s32 Inventory_RemoveKeyItemById(struct InventoryInfo *arg0)
 
 void Party_SetActiveMember(s32 arg0)
 {
-  gMenu.unk_04 = arg0;
+  gMenu.characterIndex = arg0;
 }
 
 s32 Party_GetActiveMember(void)
 {
-  return gMenu.unk_04;
+  return gMenu.characterIndex;
 }
 
 void Menu_EnableCharacter(s32 arg0)
 {
-  gMenu.unk_428 |= 1 << arg0;
+  gMenu.menuFlags |= 1 << arg0;
 }
 
 void Menu_DisableCharacter(s32 arg0)
 {
-  gMenu.unk_428 = gMenu.unk_428 & ~(1 << arg0);
+  gMenu.menuFlags = gMenu.menuFlags & ~(1 << arg0);
 }
 
 void Party_SetMemberLevel(s32 arg0, s32 arg1)
 {
-  struct InventoryInfo3 *temp_r3;
+  struct MenuCharacter *temp_r3;
   temp_r3 = 0xA4 * arg0 + ((u8 *) gMenuCharacters);
-  if (arg1 > temp_r3->unk_00)
+  if (arg1 > temp_r3->level)
   {
     M2C_FIELD(gMenuCharacters, u16 *, 0x416) |= 1 << arg0;
   }
-  temp_r3->unk_00 = arg1;
+  temp_r3->level = arg1;
 }
 
 u16 Party_GetMemberLevel(s32 arg0)
 {
-  return ((struct InventoryInfo3 *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->unk_00;
+  return ((struct MenuCharacter *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->level;
 }
 
 s8 Inventory_GetItemCount(s32 arg0)
@@ -1780,23 +1780,23 @@ s32 Inventory_UseItem(s32 arg0)
   {
     r = Game_CheckInMenu();
     i = arg0 - 1;
-    if (r == 0 && gMenu.unk_39A[i] > 0)
+    if (r == 0 && gMenu.newConsumableQuantities[i] > 0)
     {
-      gMenu.unk_39A[i]--;
-      gMenu.unk_3A2--;
-      return gMenu.unk_39A[i] + gMenu.unk_392[i];
+      gMenu.newConsumableQuantities[i]--;
+      gMenu.consumableTotal--;
+      return gMenu.newConsumableQuantities[i] + gMenu.consumableQuantities[i];
     }
-    if (gMenu.unk_392[i] > 0)
+    if (gMenu.consumableQuantities[i] > 0)
     {
       goto ok;
     }
   }
   return -1;
   ok:
-  gMenu.unk_392[i]--;
+  gMenu.consumableQuantities[i]--;
 
-  gMenu.unk_3A2--;
-  return gMenu.unk_392[i];
+  gMenu.consumableTotal--;
+  return gMenu.consumableQuantities[i];
 }
 
 s32 Inventory_RemoveWeapon(u16 arg0)
@@ -1836,7 +1836,7 @@ s32 Inventory_RemoveWeapon(u16 arg0)
     u8 pad[0x88];
     u16 x42C;
   } G;
-  T *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[((G *) ((u8 *) &gMenu))->cur]);
+  T *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[((G *) ((u8 *) &gMenu))->cur]);
   u32 m = 0;
   s32 i;
   for (i = 0; i < arg0; i++)
@@ -1899,7 +1899,7 @@ s32 Inventory_RemoveArmor(u16 arg0)
     u8 pad[0x88];
     u16 x42C;
   } G;
-  T *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[((G *) ((u8 *) &gMenu))->cur]);
+  T *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[((G *) ((u8 *) &gMenu))->cur]);
   u32 m = 0;
   s32 i;
   for (i = 0; i < arg0; i++)

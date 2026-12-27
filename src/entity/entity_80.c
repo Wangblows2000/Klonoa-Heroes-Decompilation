@@ -2,7 +2,7 @@
 
 void Entity80_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
-  if (ENTITY_DATA(arg1, Entity80Data)->unk_08 & 0x100)
+  if (ENTITY_DATA(arg1, Entity80Data)->flags & 0x100)
   {
     Entity_SetKnockback(arg1, arg2, 2, 1);
     if (arg1->posY != 0)
@@ -38,22 +38,22 @@ struct Entity *Entity80_Spawn(struct Vec3 *a)
   f |= 0x20000;
   f |= 0x80000000;
   p->flags = f;
-  if (Random_Next() % 3 == 0 && (*((struct SharedWork *) &gSharedWork)).unk_18 <= 5)
+  if (Random_Next() % 3 == 0 && (*((struct SharedWork *) &gSharedWork)).entity80Count <= 5)
   {
-    ENTITY_DATA(p, Entity80Data)->unk_00 = 120;
+    ENTITY_DATA(p, Entity80Data)->timer = 120;
     p->state = 2;
-    (*((struct SharedWork *) &gSharedWork)).unk_18++;
+    (*((struct SharedWork *) &gSharedWork)).entity80Count++;
   }
   else
   {
-    ENTITY_DATA(p, Entity80Data)->unk_00 = 240;
+    ENTITY_DATA(p, Entity80Data)->timer = 240;
     {
       s32 k = 1;
       p->state = k;
       p->stats->unk_00 = k;
     }
   }
-  ENTITY_DATA(p, Entity80Data)->unk_0C = 600;
+  ENTITY_DATA(p, Entity80Data)->lifeTimer = 600;
   if (IsWorld10())
   {
     Entity_ScaleStatsPercent(p, 120);
@@ -64,8 +64,8 @@ struct Entity *Entity80_Spawn(struct Vec3 *a)
 void Entity80_State1(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity80Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity80Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity80Data)->timer - 1;
+  ENTITY_DATA(self, Entity80Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     StatsPool_Free(self->stats);
@@ -77,8 +77,8 @@ void Entity80_State1(struct Entity *self)
 void Entity80_State2(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity80Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity80Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity80Data)->timer - 1;
+  ENTITY_DATA(self, Entity80Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     Sprite_Resume(self->sprite);
@@ -103,7 +103,7 @@ void Entity80_State3(struct Entity *self)
   {
     Sprite_Stop(self->sprite);
   }
-  if (*((u16 *) (&self->sprite->unk_0C)) == 4)
+  if (*((u16 *) (&self->sprite->frame)) == 4)
   {
     self->velY = 0x100;
     self->accelY = -0x10;
@@ -121,7 +121,7 @@ void Entity80_State3(struct Entity *self)
   v0 = (0x800000 | self->flags) & 0xFFEFFFFF;
   v1 = 0xFFFDFFFF;
   self->flags = v0 & v1 & 0x7FFFFFFF;
-  ENTITY_DATA(self, Entity80Data)->unk_08 |= 0x100;
+  ENTITY_DATA(self, Entity80Data)->flags |= 0x100;
   self->state = 4;
 }
 
@@ -131,23 +131,23 @@ void Entity80_State4(struct Entity *self)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  ENTITY_DATA(self, Entity80Data)->unk_04 = Entity_GetDirection4ToPlayer(self);
-  ENTITY_DATA(self, Entity80Data)->unk_00 = 4;
+  ENTITY_DATA(self, Entity80Data)->direction = Entity_GetDirection4ToPlayer(self);
+  ENTITY_DATA(self, Entity80Data)->timer = 4;
   self->state = 5;
 }
 
 void Entity80_State5(struct Entity *self)
 {
-  if (self->direction == ENTITY_DATA(self, Entity80Data)->unk_04)
+  if (self->direction == ENTITY_DATA(self, Entity80Data)->direction)
   {
     self->state = 6;
     return;
   }
-  ENTITY_DATA(self, Entity80Data)->unk_00 -= 1;
-  if (ENTITY_DATA(self, Entity80Data)->unk_00 == 0)
+  ENTITY_DATA(self, Entity80Data)->timer -= 1;
+  if (ENTITY_DATA(self, Entity80Data)->timer == 0)
   {
-    ENTITY_DATA(self, Entity80Data)->unk_00 = 4;
-    self->direction = Direction_StepToward(ENTITY_DATA(self, Entity80Data)->unk_04, self->direction);
+    ENTITY_DATA(self, Entity80Data)->timer = 4;
+    self->direction = Direction_StepToward(ENTITY_DATA(self, Entity80Data)->direction, self->direction);
   }
 }
 
@@ -161,7 +161,7 @@ void Entity80_State6(struct Entity *self)
 void Entity80_State7(struct Entity *self)
 {
   s8 var_r0;
-  if (!(ENTITY_DATA(self, Entity80Data)->unk_08 & 1))
+  if (!(ENTITY_DATA(self, Entity80Data)->flags & 1))
   {
     if (Entity_FindTargetablePlayerInRadius(self, 0x30) != 0)
     {
@@ -251,7 +251,7 @@ void Entity80_State11(struct Entity *self)
       self->velX = (self->velY = (self->velZ = 0));
       self->state = 12;
       M2C_FIELD(gSharedWork, u16 *, 0x18)--;
-      ENTITY_DATA(self, Entity80Data)->unk_00 = 120;
+      ENTITY_DATA(self, Entity80Data)->timer = 120;
       self->flags |= 0x100000;
       self->flags |= 0x20000;
       self->flags |= 0x80000000;
@@ -262,8 +262,8 @@ void Entity80_State11(struct Entity *self)
 void Entity80_State12(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity80Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity80Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity80Data)->timer - 1;
+  ENTITY_DATA(self, Entity80Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     KillCount_AddEnemy(self->type);
@@ -289,25 +289,25 @@ void Entity80_Update(struct Entity *e)
   s32 d;
   struct Entity *t;
   struct Stats *st = e->stats;
-  if (ENTITY_DATA(e, Entity80Data)->unk_08 & 0x100)
-    if ((ENTITY_DATA(e, Entity80Data)->unk_08 & 0x8000) == 0)
+  if (ENTITY_DATA(e, Entity80Data)->flags & 0x100)
+    if ((ENTITY_DATA(e, Entity80Data)->flags & 0x8000) == 0)
   {
-    t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity80Data)->unk_08) >> 2 & 1) == 0, &d);
+    t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity80Data)->flags) >> 2 & 1) == 0, &d);
     if (t)
     {
       Player_RequestKnockback(t, d, 1, 1);
-      ENTITY_DATA(e, Entity80Data)->unk_08 |= 4;
+      ENTITY_DATA(e, Entity80Data)->flags |= 4;
       st->unk_00 = 0;
     }
     else
     {
-      ENTITY_DATA(e, Entity80Data)->unk_08 &= ~4;
+      ENTITY_DATA(e, Entity80Data)->flags &= ~4;
     }
   }
   gEntity80StateFuncs[e->state](e);
   if (e->active == 0)
     return;
-  if (ENTITY_DATA(e, Entity80Data)->unk_08 & 0x100)
+  if (ENTITY_DATA(e, Entity80Data)->flags & 0x100)
   {
     v.x = e->velX + e->accelX;
     ((struct Entity *) &v)->posY = e->velZ + e->accelZ;
@@ -319,18 +319,18 @@ void Entity80_Update(struct Entity *e)
     {
       e->posX += v.x;
       e->posZ += ((struct Entity *) &v)->posY;
-      ENTITY_DATA(e, Entity80Data)->unk_08 &= ~1;
+      ENTITY_DATA(e, Entity80Data)->flags &= ~1;
     }
     else
     {
-      ENTITY_DATA(e, Entity80Data)->unk_08 |= 1;
+      ENTITY_DATA(e, Entity80Data)->flags |= 1;
     }
     VecXZ_ClampAndDecelerate(&e->accelX, 0x800, 0x20);
-    if ((ENTITY_DATA(e, Entity80Data)->unk_08 & 0x8000) == 0)
+    if ((ENTITY_DATA(e, Entity80Data)->flags & 0x8000) == 0)
     {
       if (*((s16 *) (&st->unk_2C)))
         (*((s16 *) (&st->unk_2C)))--;
-      if (ENTITY_DATA(e, Entity80Data)->unk_0C <= 0 && e->posY == 0)
+      if (ENTITY_DATA(e, Entity80Data)->lifeTimer <= 0 && e->posY == 0)
         st->unk_00 = 0;
       if (st->unk_00 <= 0)
       {
@@ -339,20 +339,20 @@ void Entity80_Update(struct Entity *e)
         Sprite_SetAnim(e->sprite, e->direction, 4);
         *((s16 *) (&st->unk_2C)) = 0;
         e->state = 11;
-        ENTITY_DATA(e, Entity80Data)->unk_08 |= 0x8000;
+        ENTITY_DATA(e, Entity80Data)->flags |= 0x8000;
       }
     }
   }
-  ENTITY_DATA(e, Entity80Data)->unk_0C--;
-  if (((Gs_003568 *) gSharedWork)->f20 == 0 && (ENTITY_DATA(e, Entity80Data)->unk_08 & 0x8000) == 0)
+  ENTITY_DATA(e, Entity80Data)->lifeTimer--;
+  if (((Gs_003568 *) gSharedWork)->f20 == 0 && (ENTITY_DATA(e, Entity80Data)->flags & 0x8000) == 0)
   {
-    if (ENTITY_DATA(e, Entity80Data)->unk_08 & 0x100)
+    if (ENTITY_DATA(e, Entity80Data)->flags & 0x100)
     {
       e->accelX = (e->accelY = (e->accelZ = 0));
       Sprite_SetAnim(e->sprite, e->direction, 4);
       *((s16 *) (&st->unk_2C)) = 0;
       e->state = 11;
-      ENTITY_DATA(e, Entity80Data)->unk_08 |= 0x8000;
+      ENTITY_DATA(e, Entity80Data)->flags |= 0x8000;
     }
     else
     {

@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct LogoWork *GetEntity26Animation(void)
+struct FileData *GetEntity26Animation(void)
 {
   return EnemyAnimPack_GetFile(EntityType_GetAnimFile(0x26U));
 }
@@ -140,7 +140,7 @@ s32 KillCount_TakeNewFlags(void)
 
 void Bestiary_LoadFontAndDigits(void)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   u8 *t;
   temp_r0 = ((s32 *) 0x0828FD20)[16] + ((u8 *) 0x0828FD20);
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(temp_r0, 1, 0, 1);
@@ -157,7 +157,7 @@ void Font_QueueTile(u8 *arg0, s32 arg1, s32 arg2)
   VramQueue_AddVram(arg0 + M2C_FIELD(arg0, s32 *, 0x14) + (arg2 << 5), 0x20, arg1);
 }
 
-s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4, s32 arg5, u16 arg6)
+s32 Text_DrawToBg(s32 arg0, s32 arg1, struct FileData *arg2, u8 *arg3, s32 arg4, s32 arg5, u16 arg6)
 {
   s32 n;
   s32 pal;
@@ -184,9 +184,9 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
     font = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[18];
   if (!(arg6 & 0x10))
   {
-    while (((struct LogoWork *) s)->unk_00 != 0xFFFF)
+    while (((struct FileData *) s)->unk_00 != 0xFFFF)
     {
-      if (((struct LogoWork *) s)->unk_00 == 0xFFFD)
+      if (((struct FileData *) s)->unk_00 == 0xFFFD)
       {
         arg1++;
         arg0 = x0;
@@ -198,7 +198,7 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
           arg1++;
           arg0 = x0;
         }
-        Ct_QueueOneTile(font, dst, ((struct LogoWork *) s)->unk_00);
+        Ct_QueueOneTile(font, dst, ((struct FileData *) s)->unk_00);
         t = dst - (arg4 << 14) >> 5;
         if (arg3)
           *((u16 *) (arg1 * 64 + ((s32) (arg3 + arg0 * 2)))) = t | pal << 12;
@@ -214,11 +214,11 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
   {
     while (1)
     {
-      if (((struct LogoWork *) s)->unk_00 != 0xFFFF)
+      if (((struct FileData *) s)->unk_00 != 0xFFFF)
         ;
       else
         break;
-      if (((struct LogoWork *) s)->unk_00 == 0xFFFD)
+      if (((struct FileData *) s)->unk_00 == 0xFFFD)
       {
         arg1 += 2;
         arg0 = x0;
@@ -230,7 +230,7 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
           arg1 += 2;
           arg0 = x0;
         }
-        c = ((struct LogoWork *) s)->unk_00;
+        c = ((struct FileData *) s)->unk_00;
         t = (c & 31) + (c >> 5) * 64;
         Ct_QueueOneTile(font, dst, t);
         t = dst - (arg4 << 14) >> 5;
@@ -238,7 +238,7 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
           *((u16 *) (arg1 * 64 + ((s32) (arg3 + arg0 * 2)))) = t | pal << 12;
         dst += 32;
         n += 32;
-        c = ((struct LogoWork *) s)->unk_00;
+        c = ((struct FileData *) s)->unk_00;
         t = (c & 31) + (c >> 5) * 64;
         Ct_QueueOneTile(font, dst, t + 32);
         t = dst - (arg4 << 14) >> 5;
@@ -255,7 +255,7 @@ s32 Text_DrawToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4,
   return n;
 }
 
-s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8)
+s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct FileData *arg2, u8 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8)
 {
   s32 n;
   u8 *font;
@@ -270,20 +270,20 @@ s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 
   s = arg2;
   n = 0;
   font = ((s32 *) 0x0828FD20)[16] + ((u8 *) 0x0828FD20);
-  while (((struct LogoWork *) s)->unk_00 != 0xFFFF && arg7 != 0)
+  while (((struct FileData *) s)->unk_00 != 0xFFFF && arg7 != 0)
   {
-    if (((struct LogoWork *) s)->unk_00 == 0xFFFD)
+    if (((struct FileData *) s)->unk_00 == 0xFFFD)
       arg7--;
     s++;
   }
 
   while (1)
   {
-    if (((struct LogoWork *) s)->unk_00 != 0xFFFF && arg8 != 0)
+    if (((struct FileData *) s)->unk_00 != 0xFFFF && arg8 != 0)
       ;
     else
       break;
-    if (((struct LogoWork *) s)->unk_00 == 0xFFFD)
+    if (((struct FileData *) s)->unk_00 == 0xFFFD)
     {
       arg1 += 2;
       arg0 = x0;
@@ -296,7 +296,7 @@ s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 
         arg1 += 2;
         arg0 = x0;
       }
-      c = ((struct LogoWork *) s)->unk_00;
+      c = ((struct FileData *) s)->unk_00;
       t = (c & 31) + (c >> 5) * 64;
       Ct_QueueOneTile(font, dst, t);
       t = dst - (arg4 << 14) >> 5;
@@ -304,7 +304,7 @@ s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 
         *((u16 *) (arg1 * 64 + ((s32) (arg3 + arg0 * 2)))) = t | arg6 << 12;
       dst += 32;
       n += 32;
-      c = ((struct LogoWork *) s)->unk_00;
+      c = ((struct FileData *) s)->unk_00;
       t = (c & 31) + (c >> 5) * 64;
       Ct_QueueOneTile(font, dst, t + 32);
       t = dst - (arg4 << 14) >> 5;
@@ -320,7 +320,7 @@ s32 Text_DrawLinesToBg(s32 arg0, s32 arg1, struct LogoWork *arg2, u8 *arg3, s32 
   return n;
 }
 
-s32 Text_CountLines(struct LogoWork *arg0)
+s32 Text_CountLines(struct FileData *arg0)
 {
   s32 var_r3;
   s32 var_r4;
@@ -329,7 +329,7 @@ s32 Text_CountLines(struct LogoWork *arg0)
   var_r0 = arg0;
   var_r4 = 0;
   var_r3 = 0;
-  var_r1 = ((struct LogoWork *) var_r0)->unk_00;
+  var_r1 = ((struct FileData *) var_r0)->unk_00;
   if (var_r1 != 0xFFFF)
   {
     do
@@ -344,7 +344,7 @@ s32 Text_CountLines(struct LogoWork *arg0)
         var_r4 = 1;
       }
       var_r0 += 2;
-      var_r1 = ((struct LogoWork *) var_r0)->unk_00;
+      var_r1 = ((struct FileData *) var_r0)->unk_00;
     }
     while (var_r1 != 0xFFFF);
   }
@@ -354,9 +354,9 @@ s32 Text_CountLines(struct LogoWork *arg0)
 s32 Text_DrawSymbol(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, u16 arg6)
 {
   u16 v[2];
-  struct LogoWork *t = Archive_GetFile(gMenuPack, 5);
-  ((struct LogoWork *) v)->unk_00 = ((u16 *) t)[arg2];
-  ((struct LogoWork *) v)->unk_02 = 0xFFFF;
+  struct FileData *t = Archive_GetFile(gMenuPack, 5);
+  ((struct FileData *) v)->unk_00 = ((u16 *) t)[arg2];
+  ((struct FileData *) v)->unk_02 = 0xFFFF;
   return Text_DrawToBg(arg0, arg1, v, arg3, arg4, arg5, arg6);
 }
 
@@ -385,9 +385,9 @@ s32 Text_DrawSprites(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
   s32 w = Text_DrawToBg(0, 0, arg0, 0, 4, arg3 << 5, 0x10) / 32;
   s32 x = arg1;
   s32 n = 0;
-  while (((struct LogoWork *) arg0)->unk_00 != 0xFFFF)
+  while (((struct FileData *) arg0)->unk_00 != 0xFFFF)
   {
-    if (((struct LogoWork *) arg0)->unk_00 == 0xFFFD)
+    if (((struct FileData *) arg0)->unk_00 == 0xFFFD)
     {
       arg2 += 0x10;
       x = arg1;
@@ -407,7 +407,7 @@ s32 Text_DrawSprites(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 s32 Text_GetLineLength(u16 *arg0)
 {
   s32 n = 0;
-  while (((struct LogoWork *) arg0)->unk_00 != 0xFFFF && ((struct LogoWork *) arg0)->unk_00 != 0xFFFD)
+  while (((struct FileData *) arg0)->unk_00 != 0xFFFF && ((struct FileData *) arg0)->unk_00 != 0xFFFD)
   {
     n++;
     arg0++;
@@ -441,13 +441,13 @@ s32 Text_CopyLine(u16 *s, u16 *d, s32 lim)
   return n;
 }
 
-void Text_FormatNumber(s32 arg0, s32 arg1, struct LogoWork *arg2)
+void Text_FormatNumber(s32 arg0, s32 arg1, struct FileData *arg2)
 {
   s32 i;
   s32 j;
   s32 d;
   s32 f;
-  struct LogoWork *t;
+  struct FileData *t;
   if (arg1 > 8)
   {
     arg1 = 8;
@@ -568,7 +568,7 @@ void FormatDecimalAscii(s32 arg0, s32 arg1, u8 *arg2)
   arg2[i] = 0;
 }
 
-void Text_ReplaceChar(u16 *arg0, u16 arg1, struct LogoWork *arg2, u16 *arg3)
+void Text_ReplaceChar(u16 *arg0, u16 arg1, struct FileData *arg2, u16 *arg3)
 {
   while (*arg0 != 0xFFFF)
   {
@@ -691,33 +691,33 @@ void Bg_ClearTileAndMap(u32 arg0, u32 arg1)
   volatile u16 z;
   if (arg0 < 4)
   {
-    struct BgInfo *r;
+    struct GraphicDmaRegs *r;
     z = 0;
     r = 0x40000D4;
-    r->unk_00 = &z;
-    r->unk_04 = 0x6000000 + arg0 * 0x4000;
-    r->unk_08 = 0x81000020;
-    r->unk_08;
+    r->source = &z;
+    r->dest = 0x6000000 + arg0 * 0x4000;
+    r->control = 0x81000020;
+    r->control;
   }
   if (arg1 < 32)
   {
-    struct BgInfo *r;
+    struct GraphicDmaRegs *r;
     z = 0;
     r = 0x40000D4;
-    r->unk_00 = &z;
-    r->unk_04 = 0x6000000 + arg1 * 0x800;
-    r->unk_08 = 0x81000400;
-    r->unk_08;
+    r->source = &z;
+    r->dest = 0x6000000 + arg1 * 0x800;
+    r->control = 0x81000400;
+    r->control;
   }
 }
 
-s32 Graphic_QueueTiles(struct LogoWork *arg0, s32 arg1)
+s32 Graphic_QueueTiles(struct FileData *arg0, s32 arg1)
 {
   VramQueue_AddVram(((u8 *) arg0) + arg0->unk_14, arg0->unk_10, arg1);
   return arg0->unk_10;
 }
 
-s32 Bg_LoadGraphic(u8 *arg0, struct LogoWork *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, s32 arg7, s32 arg8)
+s32 Bg_LoadGraphic(u8 *arg0, struct FileData *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, s32 arg7, s32 arg8)
 {
   s32 a;
   s32 r;
@@ -773,7 +773,7 @@ s32 Bg_LoadGraphic(u8 *arg0, struct LogoWork *arg1, s32 arg2, s32 arg3, s32 arg4
   return r;
 }
 
-s32 Bg_LoadGraphicQueued(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, s32 arg7, s32 arg8)
+s32 Bg_LoadGraphicQueued(struct FileData *arg0, struct FileData *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5, u32 arg6, s32 arg7, s32 arg8)
 {
   s32 a;
   s32 r;
@@ -903,27 +903,27 @@ void Bestiary_LoadPagePicture(struct BestiaryWork *arg0, s32 arg1, s32 arg2)
   u8 *p;
   memcpy(&t, gBestiaryPicturePositions, 12);
   n = arg1 * 6 + arg2;
-  v = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->unk_64, n), 0)->unk_00));
-  if (n < arg0->unk_0E)
+  v = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->entryArchive, n), 0)->unk_00));
+  if (n < arg0->entryCount)
   {
     if (KillCount_Get(v) != 0)
     {
-      arg0->unk_BC += Bg_LoadGraphicQueued(Archive_GetFile(Archive_GetFile(arg0->unk_64, n), 3), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->unk_23, arg0->unk_BC, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
+      arg0->pictureTile += Bg_LoadGraphicQueued(Archive_GetFile(Archive_GetFile(arg0->entryArchive, n), 3), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->pictureMapPage, arg0->pictureTile, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
     }
     else
     {
-      arg0->unk_BC += Bg_LoadGraphicQueued(Archive_GetFile(arg0->unk_60, 8), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->unk_23, arg0->unk_BC, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
+      arg0->pictureTile += Bg_LoadGraphicQueued(Archive_GetFile(arg0->uiArchive, 8), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->pictureMapPage, arg0->pictureTile, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
     }
   }
   else
   {
-    arg0->unk_BC += Bg_LoadGraphicQueued(Archive_GetFile(arg0->unk_60, 1), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->unk_23, arg0->unk_BC, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
+    arg0->pictureTile += Bg_LoadGraphicQueued(Archive_GetFile(arg0->uiArchive, 1), ((u8 *) arg0) + 0x12E4, t.a[arg2][0], t.a[arg2][1], arg2 + 4, arg0->pictureMapPage, arg0->pictureTile, ((u8 *) arg0) + 0x980, ((u8 *) arg0) + (arg2 * 32 + 0xC0));
   }
 }
 
 s32 ScrollArrow_LoadGraphics(s32 arg0, s32 arg1)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   temp_r0 = ((void *(*)(void *, s32)) Archive_GetFile)(gMenuPack, 6);
   ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(temp_r0, arg0 << 5, 1);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r0, arg1, 1, 1);
@@ -983,38 +983,38 @@ void ScrollArrow_Draw(s16 x, s16 y, s16 dir, s16 t, s16 pri, u16 tile, s16 pal)
 
 void Bestiary_QueueTextMap(struct BestiaryWork *arg0)
 {
-  if (arg0->unk_22 != 0)
+  if (arg0->textMapPage != 0)
   {
-    VramQueue_AddVram(arg0->unk_180, 0x500, 0x9800);
+    VramQueue_AddVram(arg0->textMap, 0x500, 0x9800);
     return;
   }
-  VramQueue_AddVram(arg0->unk_180, 0x500, 0x9000);
+  VramQueue_AddVram(arg0->textMap, 0x500, 0x9000);
 }
 
 void Bestiary_FlipTextMap(struct BestiaryWork *arg0)
 {
   s32 a;
   s32 b;
-  if (arg0->unk_22)
+  if (arg0->textMapPage)
   {
     a = 3;
     b = 19;
-    arg0->unk_22 = 0;
-    arg0->unk_B4 = 0x20;
+    arg0->textMapPage = 0;
+    arg0->textTile = 0x20;
   }
   else
   {
     a = 3;
     b = 18;
-    arg0->unk_22 = 1;
-    arg0->unk_B4 = 0x2020;
+    arg0->textMapPage = 1;
+    arg0->textTile = 0x2020;
   }
   IoRegs_Set(0x4000008, a << 2 | b << 8);
 }
 
 void Bestiary_QueuePictureMap(struct BestiaryWork *arg0)
 {
-  if (arg0->unk_23 != 0)
+  if (arg0->pictureMapPage != 0)
   {
     VramQueue_AddVram(((u8 *) arg0) + 0x980, 0x500, 0x7800);
     return;
@@ -1028,21 +1028,21 @@ void Bestiary_FlipPictureMap(struct BestiaryWork *arg0)
   s32 a;
   s32 c;
   s32 i;
-  if (arg0->unk_23 != 0)
+  if (arg0->pictureMapPage != 0)
   {
     a = 1;
     c = 15;
-    arg0->unk_23 = 0;
-    arg0->unk_BC = 0x20;
+    arg0->pictureMapPage = 0;
+    arg0->pictureTile = 0x20;
   }
   else
   {
     a = 0;
     c = 7;
-    arg0->unk_23 = 1;
-    arg0->unk_BC = 0x20;
+    arg0->pictureMapPage = 1;
+    arg0->pictureTile = 0x20;
   }
-  arg0->unk_06 = 0;
+  arg0->pictureIndex = 0;
   for (i = 0; i < 6; i++)
   {
     Palette_LoadSlot(i + 4, 0, ((u8 *) arg0) + 0xC0 + i * 0x20);
@@ -1067,29 +1067,29 @@ void Bestiary_SetCursorPos(struct BestiaryWork *arg0, s32 arg1, s32 arg2)
   temp_r5 = arg2 / 3 << 6;
   Bg_SetPosition(2, temp_r4 - 1, temp_r5 + 0x16);
   Bg_SetPosition(3, 2, 0);
-  arg0->unk_24 = temp_r4 + 0x26 << 8;
-  arg0->unk_28 = 0;
-  arg0->unk_2C = temp_r5 + 0x38 << 8;
-  arg0->unk_48 = temp_r4 + 0x48 << 8;
-  arg0->unk_4C = 0;
-  arg0->unk_50 = temp_r5 + 0x54 << 8;
+  arg0->enemyX = temp_r4 + 0x26 << 8;
+  arg0->enemyY = 0;
+  arg0->enemyZ = temp_r5 + 0x38 << 8;
+  arg0->cursorX = temp_r4 + 0x48 << 8;
+  arg0->cursorY = 0;
+  arg0->cursorZ = temp_r5 + 0x54 << 8;
 }
 
 struct S26_026460 { u8 a[15]; u8 f, g, h, i, j, k, l, m, n, o; };
 
-void Bestiary_ResetPartSprites(struct Entity7CInfo *arg0)
+void Bestiary_ResetPartSprites(struct BestiaryPreviewWork *arg0)
 {
-  struct Entity7CInfo *p = arg0;
+  struct BestiaryPreviewWork *p = arg0;
   s32 i;
   for (i = 0; i < 8; i++)
   {
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_0F = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_10 = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_11 = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_13 = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_16 = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_17 = 0;
-    ((struct Sprite *) ((struct S26_026460 **) p)[i])->unk_18 = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->palette = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->anim = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->paletteSlotsUsed = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->fileIndex = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->paletteOffset = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->paletteVariant = 0;
+    ((struct Sprite *) ((struct S26_026460 **) p)[i])->priorityOffset = 0;
   }
 
 }
@@ -1223,13 +1223,13 @@ void Bestiary_LoadEntry(struct BestiaryWork *p, s32 arg1, s32 arg2)
   s32 cost;
   s32 n;
   s32 x;
-  struct LogoWork *str;
-  struct LogoWork *kind;
+  struct FileData *str;
+  struct FileData *kind;
   s16 *cur;
-  id = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 0)->unk_00));
-  cost = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 1)->unk_00));
-  str = Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 2);
-  kind = Archive_GetFile(Archive_GetFile(p->unk_64, arg1), 4);
+  id = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->entryArchive, arg1), 0)->unk_00));
+  cost = *((s32 *) (&Archive_GetFile(Archive_GetFile(p->entryArchive, arg1), 1)->unk_00));
+  str = Archive_GetFile(Archive_GetFile(p->entryArchive, arg1), 2);
+  kind = Archive_GetFile(Archive_GetFile(p->entryArchive, arg1), 4);
   if (arg2 == 0)
     EnemyPalette_Reset();
   if (KillCount_Get(id))
@@ -1238,125 +1238,125 @@ void Bestiary_LoadEntry(struct BestiaryWork *p, s32 arg1, s32 arg2)
     {
       u8 k;
       u8 d;
-      p->unk_72 = id;
+      p->enemyId = id;
       k = id;
       d = EntityType_GetAnimGroup(k);
       if (d != 31)
       {
         if (id == 60)
         {
-          Sprite_SetPaletteOffsets(p->unk_54, 0, 60);
-          Sprite_InitEnemyMinPalettes(p->unk_54, EntityType_GetAnimFile(60), 5);
-          Sprite_SetAnim(p->unk_54, 0, d);
+          Sprite_SetPaletteOffsets(p->enemySprite, 0, 60);
+          Sprite_InitEnemyMinPalettes(p->enemySprite, EntityType_GetAnimFile(60), 5);
+          Sprite_SetAnim(p->enemySprite, 0, d);
         }
         else
         {
-          Sprite_SetPaletteOffsets(p->unk_54, (u8) EntityType_GetDirection(k), id);
-          Sprite_InitEnemyMinPalettes(p->unk_54, EntityType_GetAnimFile(k), 5);
-          Sprite_SetAnim(p->unk_54, 0, d);
+          Sprite_SetPaletteOffsets(p->enemySprite, (u8) EntityType_GetDirection(k), id);
+          Sprite_InitEnemyMinPalettes(p->enemySprite, EntityType_GetAnimFile(k), 5);
+          Sprite_SetAnim(p->enemySprite, 0, d);
         }
       }
       else
       {
-        Bestiary_ResetPartSprites(p->unk_1204);
+        Bestiary_ResetPartSprites(p->drawData);
         switch (id)
         {
           case 51:
-            Entity33_BestiaryInit(p->unk_1204);
-            p->unk_1200 = Entity33_BestiaryDraw;
+            Entity33_BestiaryInit(p->drawData);
+            p->drawFunc = Entity33_BestiaryDraw;
             break;
 
           case 52:
-            Entity34_BestiaryInit(p->unk_1204);
-            p->unk_1200 = Entity33_BestiaryDraw;
+            Entity34_BestiaryInit(p->drawData);
+            p->drawFunc = Entity33_BestiaryDraw;
             break;
 
           case 124:
-            Entity7C_InitPreview(p->unk_1204);
-            p->unk_1200 = Entity7C_DrawPreview;
+            Entity7C_InitPreview(p->drawData);
+            p->drawFunc = Entity7C_DrawPreview;
             break;
 
           case 128:
-            Entity80_InitPreview(p->unk_1204);
-            p->unk_1200 = Entity80_DrawPreview;
+            Entity80_InitPreview(p->drawData);
+            p->drawFunc = Entity80_DrawPreview;
             break;
 
           case 62:
-            Entity3E_BestiaryInit(p->unk_1204);
-            p->unk_1200 = Entity3E_BestiaryDraw;
+            Entity3E_BestiaryInit(p->drawData);
+            p->drawFunc = Entity3E_BestiaryDraw;
             break;
 
           case 154:
-            Entity9A_BestiaryInit(p->unk_1204);
-            p->unk_1200 = Entity9A_BestiaryDraw;
+            Entity9A_BestiaryInit(p->drawData);
+            p->drawFunc = Entity9A_BestiaryDraw;
             break;
 
           case 63:
-            Entity3F_BestiaryInit(p->unk_1204);
-            p->unk_1200 = Entity3F_BestiaryDraw;
+            Entity3F_BestiaryInit(p->drawData);
+            p->drawFunc = Entity3F_BestiaryDraw;
             break;
 
           case 117:
-            Entity3APartsPreview_Init(p->unk_1204);
-            p->unk_1200 = Entity3APartsPreview_Draw;
+            Entity3APartsPreview_Init(p->drawData);
+            p->drawFunc = Entity3APartsPreview_Draw;
             break;
 
           default:
-            p->unk_1200 = 0;
+            p->drawFunc = 0;
             break;
 
         }
 
-        p->unk_72 = 0;
+        p->enemyId = 0;
       }
-      ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) Bestiary_GetSpriteOffsets)(&p->unk_30, &p->unk_3C, id);
-      p->unk_30 -= 0x200;
-      p->unk_38 -= 0x200;
+      ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) Bestiary_GetSpriteOffsets)(&p->gridOffsetX, &p->detailOffsetX, id);
+      p->gridOffsetX -= 0x200;
+      p->gridOffsetZ -= 0x200;
     }
-    n = Text_DrawToBg(1, 0, str, p->unk_180, 3, p->unk_B4, 0x12);
-    p->unk_B4 += n;
+    n = Text_DrawToBg(1, 0, str, p->textMap, 3, p->textTile, 0x12);
+    p->textTile += n;
     if (cost)
     {
       n /= 64;
-      p->unk_B4 += Text_DrawSymbol(n + 2, 0, 0x12, (s32) p->unk_180, 3, p->unk_B4, 0x12);
-      p->unk_B4 += Text_DrawSymbol(n + 3, 0, 0x13, (s32) p->unk_180, 3, p->unk_B4, 0x12);
+      p->textTile += Text_DrawSymbol(n + 2, 0, 0x12, (s32) p->textMap, 3, p->textTile, 0x12);
+      p->textTile += Text_DrawSymbol(n + 3, 0, 0x13, (s32) p->textMap, 3, p->textTile, 0x12);
       Text_FormatNumber(cost, 1, (s32) buf);
-      p->unk_B4 += Text_DrawToBg(n + 4, 0, buf, p->unk_180, 3, p->unk_B4, 0x12);
+      p->textTile += Text_DrawToBg(n + 4, 0, buf, p->textMap, 3, p->textTile, 0x12);
     }
   }
   else
   {
-    p->unk_72 = 91;
-    Sprite_SetPaletteOffsets(p->unk_54, 0, 91);
-    Sprite_SetFile(p->unk_54, Archive_GetFile(p->unk_60, 9));
-    p->unk_54->unk_13 = 91;
-    p->unk_54->unk_17 = 91;
-    Sprite_SetAnimAtFrame(p->unk_54, 0, 0, 0);
-    Sprite_AllocPalettes(p->unk_54, p->unk_54->unk_17);
-    n = Text_DrawToBg(1, 0, p->unk_68, p->unk_180, 3, p->unk_B4, 0x12);
-    p->unk_B4 += n;
-    ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) Bestiary_GetSpriteOffsets)(&p->unk_30, &p->unk_3C, 0);
-    p->unk_30 -= 0x200;
-    p->unk_38 -= 0x200;
+    p->enemyId = 91;
+    Sprite_SetPaletteOffsets(p->enemySprite, 0, 91);
+    Sprite_SetFile(p->enemySprite, Archive_GetFile(p->uiArchive, 9));
+    p->enemySprite->fileIndex = 91;
+    p->enemySprite->paletteVariant = 91;
+    Sprite_SetAnimAtFrame(p->enemySprite, 0, 0, 0);
+    Sprite_AllocPalettes(p->enemySprite, p->enemySprite->paletteVariant);
+    n = Text_DrawToBg(1, 0, p->unk_68, p->textMap, 3, p->textTile, 0x12);
+    p->textTile += n;
+    ((void (*)(V3m_0267F4 *a, V3m_0267F4 *b, s32 id)) Bestiary_GetSpriteOffsets)(&p->gridOffsetX, &p->detailOffsetX, 0);
+    p->gridOffsetX -= 0x200;
+    p->gridOffsetZ -= 0x200;
   }
   Text_FormatNumber(arg1 + 1, 2, (s32) buf);
-  p->unk_B4 += Text_DrawToBg(23, 0, buf, p->unk_180, 3, p->unk_B4, 0x12);
-  p->unk_B4 += Text_DrawSymbol(25, 0, 11, (s32) p->unk_180, 3, p->unk_B4, 0x12);
-  Text_FormatNumber(p->unk_0E, 2, (s32) buf);
-  p->unk_B4 += Text_DrawToBg(26, 0, buf, p->unk_180, 3, p->unk_B4, 0x12);
+  p->textTile += Text_DrawToBg(23, 0, buf, p->textMap, 3, p->textTile, 0x12);
+  p->textTile += Text_DrawSymbol(25, 0, 11, (s32) p->textMap, 3, p->textTile, 0x12);
+  Text_FormatNumber(p->entryCount, 2, (s32) buf);
+  p->textTile += Text_DrawToBg(26, 0, buf, p->textMap, 3, p->textTile, 0x12);
   if (arg2 == 0)
   {
-    s32 a = p->unk_58->unk_10;
-    s32 b = p->unk_58->unk_0C;
-    s32 c = p->unk_58->unk_0D;
-    Sprite_InitEnemy(p->unk_58, 0x8F);
-    Sprite_SetAnim(p->unk_58, 0, 1);
-    p->unk_58->unk_10 = a;
-    p->unk_58->unk_0C = b;
-    p->unk_58->unk_0D = c;
+    s32 a = p->cursorSprite->anim;
+    s32 b = p->cursorSprite->frame;
+    s32 c = p->cursorSprite->frameTimer;
+    Sprite_InitEnemy(p->cursorSprite, 0x8F);
+    Sprite_SetAnim(p->cursorSprite, 0, 1);
+    p->cursorSprite->anim = a;
+    p->cursorSprite->frame = b;
+    p->cursorSprite->frameTimer = c;
   }
   if (Bestiary_KillsUntilDescription(id) == 0)
-    p->unk_1A = Text_CountLines(kind);
+    p->textLineCount = Text_CountLines(kind);
   else
-    p->unk_1A = 1;
+    p->textLineCount = 1;
 }

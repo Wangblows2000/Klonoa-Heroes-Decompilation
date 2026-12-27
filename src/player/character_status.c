@@ -95,12 +95,12 @@ void Player_RollAilments(Ent_03F210 *a, s16 b, Ent_03F210 *e, s16 d)
 
 void Player_ForceKnockback(u8 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct PlayerInfo7 *temp_r5;
+  struct PlayerKnockbackStats *temp_r5;
   temp_r5 = M2C_FIELD(arg0, void **, 0x38);
-  temp_r5->unk_2C |= 0x20;
-  temp_r5->unk_3C = arg1;
-  temp_r5->unk_40 = arg2;
-  temp_r5->unk_44 = arg3;
+  temp_r5->statusFlags |= 0x20;
+  temp_r5->knockbackDirection = arg1;
+  temp_r5->knockbackSpeed = arg2;
+  temp_r5->knockbackDivisor = arg3;
 }
 
 void Player_EnterMoveState(struct Entity *arg0)
@@ -132,9 +132,9 @@ void Player_CancelCharge(struct Entity *arg0)
   struct Stats *temp_r1;
   struct Stats *temp_r2;
   temp_r1 = arg0->stats;
-  if (temp_r1->unk_28 != 0)
+  if (temp_r1->chargeTimer != 0)
   {
-    temp_r1->unk_28 = 0;
+    temp_r1->chargeTimer = 0;
     temp_r2 = arg0->stats;
     temp_r2->unk_2C = ((s32) temp_r2->unk_2C) & 0xFDFFFFFF;
     Sound_StopSongIfCurrent(0x39);
@@ -143,13 +143,13 @@ void Player_CancelCharge(struct Entity *arg0)
 
 s16 Player_GetChargeTimer(struct Entity *arg0)
 {
-  return arg0->stats->unk_28;
+  return arg0->stats->chargeTimer;
 }
 
 void Player_DisableUpdate(void)
 {
   struct Stats *temp_r2;
-  temp_r2 = gGameState.unk_134->stats;
+  temp_r2 = gGameState.playerEntity->stats;
   temp_r2->unk_2C = ((s32) temp_r2->unk_2C) | 0x2000;
 }
 
@@ -171,7 +171,7 @@ void Player_RequestHoldAttached(struct Entity *arg0)
 
 void Player_SetAttachedEntity(struct Entity *arg0)
 {
-  gGameState.unk_19C = arg0;
+  gGameState.attachedEntity = arg0;
 }
 
 void Player_ClearAttachedEntity(struct Entity *arg0)
@@ -179,7 +179,7 @@ void Player_ClearAttachedEntity(struct Entity *arg0)
   struct Stats *temp_r2;
   temp_r2 = arg0->stats;
   temp_r2->unk_2C = ((s32) temp_r2->unk_2C) & 0xEFFFFFFF;
-  gGameState.unk_19C = 0;
+  gGameState.attachedEntity = 0;
 }
 
 void Player_RequestIdle(u8 *arg0)
@@ -205,7 +205,7 @@ typedef struct { s16 f0, f2; u8 p4[0x68]; } B6C_03F4C8;
 
 void Player_SwitchToLowestHpCharacter(void)
 {
-  s32 k = gGameState.unk_158;
+  s32 k = gGameState.activeCharacter;
   struct Entity *p = (struct Entity *) (&((B6C_03F4C8 *) &gCharacterRecords)[k]);
   s16 hp = *((s16 *) (&p->active));
   s32 best = k;
@@ -232,7 +232,7 @@ void Player_SwitchToLowestHpCharacter(void)
     if (*((s16 *) (&p->active)) < hp)
       best = k;
   }
-  e = gGameState.unk_134;
+  e = gGameState.playerEntity;
   fl = ((s32) e->stats->unk_2C) & 0x7201C;
   *((s32 *) (&e->stats->unk_2C)) &= ~fl;
   Player_ClearSpecialFlags(e);
@@ -367,7 +367,7 @@ void Player_Show(struct Entity *arg0)
 
 s16 Player_GetMaxHp(struct Entity *arg0)
 {
-  return arg0->stats->unk_02;
+  return arg0->stats->maxHp;
 }
 
 s32 Player_LoseHp(struct Entity *arg0, s32 arg1)
@@ -390,40 +390,40 @@ s32 Player_GainHp(u8 *arg0, s32 arg1)
   s32 temp_r3;
   s32 temp_r4;
   s32 var_r1;
-  struct PlayerInfo6 *temp_r2;
+  struct PlayerGainHpStats *temp_r2;
   var_r1 = arg1;
   temp_r2 = M2C_FIELD(arg0, void **, 0x38);
-  temp_r4 = temp_r2->unk_00;
-  if (temp_r4 + var_r1 > (temp_r3 = temp_r2->unk_02))
+  temp_r4 = temp_r2->hp;
+  if (temp_r4 + var_r1 > (temp_r3 = temp_r2->maxHp))
   {
     var_r1 = temp_r3 - temp_r4;
-    temp_r2->unk_00 = (u16) temp_r2->unk_02;
+    temp_r2->hp = (u16) temp_r2->maxHp;
   }
   else
   {
-    temp_r2->unk_00 = ((u16) temp_r2->unk_00) + var_r1;
+    temp_r2->hp = ((u16) temp_r2->hp) + var_r1;
   }
   return var_r1;
 }
 
 s32 Player_AddHp(u8 *arg0, s32 arg1)
 {
-  struct PlayerInfo5 *p = M2C_FIELD(arg0, s16 **, 0x38);
-  if (p->unk_00 + arg1 > p->unk_02)
+  struct PlayerAddHpStats *p = M2C_FIELD(arg0, s16 **, 0x38);
+  if (p->hp + arg1 > p->maxHp)
   {
-    arg1 = p->unk_02 - p->unk_00;
-    p->unk_00 = p->unk_02;
+    arg1 = p->maxHp - p->hp;
+    p->hp = p->maxHp;
   }
   else
   {
-    if (p->unk_00 + arg1 < 0)
+    if (p->hp + arg1 < 0)
     {
-      arg1 = p->unk_00;
-      p->unk_00 = 0;
+      arg1 = p->hp;
+      p->hp = 0;
     }
     else
     {
-      p->unk_00 += arg1;
+      p->hp += arg1;
     }
   }
   return arg1;
@@ -444,11 +444,11 @@ s32 Player_AddHpPercent(struct Entity *arg0, s32 arg1)
       arg1 = -100;
     }
   }
-  d = p->unk_02 * arg1 / 100;
-  if (p->unk_00 + d > p->unk_02)
+  d = p->maxHp * arg1 / 100;
+  if (p->unk_00 + d > p->maxHp)
   {
-    d = p->unk_02 - p->unk_00;
-    p->unk_00 = p->unk_02;
+    d = p->maxHp - p->unk_00;
+    p->unk_00 = p->maxHp;
   }
   else
   {
@@ -467,17 +467,17 @@ s32 Player_AddHpPercent(struct Entity *arg0, s32 arg1)
 
 s16 Player_SetHp(u8 *arg0, s32 arg1)
 {
-  struct PlayerInfo8 *temp_r2;
+  struct PlayerSetHpStats *temp_r2;
   temp_r2 = M2C_FIELD(arg0, void **, 0x38);
-  if (arg1 >= ((s32) temp_r2->unk_02))
+  if (arg1 >= ((s32) temp_r2->maxHp))
   {
-    temp_r2->unk_00 = temp_r2->unk_02;
+    temp_r2->hp = temp_r2->maxHp;
   }
   else
   {
-    temp_r2->unk_00 = arg1;
+    temp_r2->hp = arg1;
   }
-  return (s16) temp_r2->unk_00;
+  return (s16) temp_r2->hp;
 }
 
 void Character_RestoreHp(s32 arg0)
@@ -545,7 +545,7 @@ s16 Player_GetSpecialGauge(struct Entity *arg0)
 
 s32 Player_GetSpecialGaugeSurplus(void)
 {
-  return *((s16 *) (&gGameState.unk_134->stats->unk_20->posX)) - 0xC8;
+  return *((s16 *) (&gGameState.playerEntity->stats->unk_20->posX)) - 0xC8;
 }
 
 s32 Player_AddSpecialGauge(struct Entity *self, s32 arg1)
@@ -555,7 +555,7 @@ s32 Player_AddSpecialGauge(struct Entity *self, s32 arg1)
   s32 n;
   if (self->flags & 0x4000000)
   {
-    s = gGameState.unk_134->stats->unk_20;
+    s = gGameState.playerEntity->stats->unk_20;
   }
   else
   {
@@ -578,7 +578,7 @@ s32 Player_AddSpecialGauge(struct Entity *self, s32 arg1)
   {
     PlayerEffect_Spawn(6);
     Portrait_ShowTimed(120, 5, -2);
-    Character_PlayVoice(gGameState.unk_158, 15);
+    Character_PlayVoice(gGameState.activeCharacter, 15);
     SpeechText_Show((M2C_FIELD(s, u8 *, 0x11) << 4) + 18);
     GaugeFlash_Spawn();
     m4aSongNumStart(0x254);

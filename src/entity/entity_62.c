@@ -4,13 +4,13 @@ void Entity62_Draw(struct Entity *a)
 {
   struct Entity62Data *q = ENTITY_DATA(a, Entity62Data);
   s32 r;
-  if (q->unk_02 & 0x100)
+  if (q->flags & 0x100)
   {
     r = 0;
   }
   else
   {
-    if (q->unk_02 & 0x400)
+    if (q->flags & 0x400)
     {
       r = Sprite_DrawBlend(a->sprite, &a->posX, a->direction);
     }
@@ -19,25 +19,25 @@ void Entity62_Draw(struct Entity *a)
       r = Sprite_Draw(a->sprite, &a->posX, a->direction);
     }
   }
-  if (q->unk_02 & 0x1000 && q->unk_0C)
+  if (q->flags & 0x1000 && q->extraSprite)
   {
-    if (q->unk_02 & 0x100)
+    if (q->flags & 0x100)
     {
-      Sprite_DrawBlend(q->unk_0C, &a->posX, a->direction);
+      Sprite_DrawBlend(q->extraSprite, &a->posX, a->direction);
     }
     else
     {
-      Sprite_Draw(q->unk_0C, &a->posX, a->direction);
+      Sprite_Draw(q->extraSprite, &a->posX, a->direction);
     }
   }
-  if (!(q->unk_02 & 0x100) && r < 0)
+  if (!(q->flags & 0x100) && r < 0)
   {
     struct Entity62Stats *s = a->stats;
-    if (s->unk_2C)
+    if (s->gaugeTimer)
     {
       s32 x = r & 0x1FF;
       s32 y = (r >> 16 & 0xFF) - (a->posY >> 8);
-      Sprite_DrawTenStepGauge(s->unk_00, s->unk_02, x, y - 30, s->unk_30);
+      Sprite_DrawTenStepGauge(s->hp, s->maxHp, x, y - 30, s->vulnerableKind);
     }
   }
 }
@@ -73,12 +73,12 @@ struct Entity *Entity62_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 8);
   temp_r0_2 = Sprite_Alloc();
-  temp_r6->unk_0C = temp_r0_2;
+  temp_r6->extraSprite = temp_r0_2;
   Sprite_SetPaletteOffsets(temp_r0_2, (u8) EntityType_GetDirection(temp_r0->type), temp_r0->type);
-  temp_r4 = temp_r6->unk_0C;
+  temp_r4 = temp_r6->extraSprite;
   Sprite_InitEnemyMinPalettes(temp_r4, EntityType_GetAnimFile(temp_r0->type), 1);
-  Sprite_SetAnim(temp_r6->unk_0C, temp_r0->direction, 8);
-  Sprite_SetPriorityOffset(temp_r6->unk_0C, -2);
+  Sprite_SetAnim(temp_r6->extraSprite, temp_r0->direction, 8);
+  Sprite_SetPriorityOffset(temp_r6->extraSprite, -2);
   temp_r0->state = 1;
   PlayerMask_Clear();
   return temp_r0;

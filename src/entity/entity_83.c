@@ -22,7 +22,7 @@ void Entity83_OnHit(s32 arg0, struct Entity *e, s32 dir)
 {
   V3_01CD78 v;
   s32 d;
-  struct Entity *o = ENTITY_DATA(e, Entity83Data)->unk_04;
+  struct Entity *o = ENTITY_DATA(e, Entity83Data)->owner;
   if (*((u16 *) (&o->active)) == 0x7603)
   {
     d = Vec3_GetDirection8(&e->posX, &o->posX, &v);
@@ -32,12 +32,12 @@ void Entity83_OnHit(s32 arg0, struct Entity *e, s32 dir)
       e->velX = (gSineTable[d + 0x40 & 0xFF] >> 4) * 4;
       e->velY = 0x180;
       e->velZ = (gSineTable[d & 0xFF] >> 4) * 4;
-      ENTITY_DATA(e, Entity83Data)->unk_08 |= 0x10000;
+      ENTITY_DATA(e, Entity83Data)->flags |= 0x10000;
       Sprite_Resume(e->sprite);
       return;
     }
   }
-  ENTITY_DATA(e, Entity83Data)->unk_08 |= 0x10000;
+  ENTITY_DATA(e, Entity83Data)->flags |= 0x10000;
   Vec3_FromDirection(dir, &e->velX, 4, 1);
   e->velY = 0x180;
   Sprite_Resume(e->sprite);
@@ -64,8 +64,8 @@ struct Entity *Entity83_Spawn(struct Vec3 *arg0, struct Entity *arg1)
   temp_r0->velX = 0;
   temp_r0->velY = 0x800;
   temp_r0->velZ = 0;
-  ENTITY_DATA(temp_r0, Entity83Data)->unk_00 = 0x1E;
-  ENTITY_DATA(temp_r0, Entity83Data)->unk_04 = arg1;
+  ENTITY_DATA(temp_r0, Entity83Data)->timer = 0x1E;
+  ENTITY_DATA(temp_r0, Entity83Data)->owner = arg1;
   temp_r0->state = 1;
   m4aSongNumStart(0xFE);
   if (IsWorld10() != 0)
@@ -78,8 +78,8 @@ struct Entity *Entity83_Spawn(struct Vec3 *arg0, struct Entity *arg1)
 void Entity83_State1(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity83Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity83Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity83Data)->timer - 1;
+  ENTITY_DATA(self, Entity83Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state += 1;
@@ -113,7 +113,7 @@ void Entity83_State2(struct Entity *self)
     self->velY = -0x800;
     self->velZ = 0;
   }
-  ENTITY_DATA(self, Entity83Data)->unk_00 = 0x258;
+  ENTITY_DATA(self, Entity83Data)->timer = 0x258;
   self->state += 2;
   Sprite_SetAnim(self->sprite, self->direction, 5);
 }
@@ -125,8 +125,8 @@ void Entity83_State3(struct Entity *None)
 void Entity83_State4(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity83Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity83Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity83Data)->timer - 1;
+  ENTITY_DATA(self, Entity83Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state += 1;
@@ -178,23 +178,23 @@ void Entity83_Update(struct Entity *e)
   s32 r;
   s32 n;
   struct Entity *t;
-  struct Entity *o = ENTITY_DATA(e, Entity83Data)->unk_04;
+  struct Entity *o = ENTITY_DATA(e, Entity83Data)->owner;
   if (*((u16 *) (&o->active)) != 0x7603)
   {
     Entity83_State5(e);
     return;
   }
-  t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity83Data)->unk_08) >> 3 & 1) == 0, &d);
+  t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity83Data)->flags) >> 3 & 1) == 0, &d);
   if (t)
   {
     Player_RequestKnockback(t, d, 2, 1);
     Entity_SetKnockback(e, d + 4 & 7, 1, 1);
-    ENTITY_DATA(e, Entity83Data)->unk_0C = 16;
-    ENTITY_DATA(e, Entity83Data)->unk_08 |= 8;
+    ENTITY_DATA(e, Entity83Data)->knockbackTimer = 16;
+    ENTITY_DATA(e, Entity83Data)->flags |= 8;
   }
   else
   {
-    ENTITY_DATA(e, Entity83Data)->unk_08 &= ~8;
+    ENTITY_DATA(e, Entity83Data)->flags &= ~8;
   }
   gEntity83StateTable[e->state](e);
   if (e->active == 0)
@@ -210,12 +210,12 @@ void Entity83_Update(struct Entity *e)
   {
     e->posX += w.x;
     e->posZ += ((struct Entity *) &w)->posY;
-    ENTITY_DATA(e, Entity83Data)->unk_08 &= ~1;
+    ENTITY_DATA(e, Entity83Data)->flags &= ~1;
   }
   else
   {
-    ENTITY_DATA(e, Entity83Data)->unk_08 |= 1;
-    if (ENTITY_DATA(e, Entity83Data)->unk_08 & 0x10000)
+    ENTITY_DATA(e, Entity83Data)->flags |= 1;
+    if (ENTITY_DATA(e, Entity83Data)->flags & 0x10000)
     {
       v.x >>= 8;
       ((struct Entity *) &v)->posY >>= 8;
@@ -232,7 +232,7 @@ void Entity83_Update(struct Entity *e)
   if (e->posY <= 0)
   {
     e->posY = 0;
-    if (ENTITY_DATA(e, Entity83Data)->unk_08 & 0x10000)
+    if (ENTITY_DATA(e, Entity83Data)->flags & 0x10000)
       e->velY = -(e->velY / 2);
     else
       e->velY = -(e->velY / 8);
@@ -241,7 +241,7 @@ void Entity83_Update(struct Entity *e)
     if (e->velY <= 31)
     {
       e->velX = (e->velY = (e->velZ = 0));
-      ENTITY_DATA(e, Entity83Data)->unk_08 &= 0xFFFEFFFF;
+      ENTITY_DATA(e, Entity83Data)->flags &= 0xFFFEFFFF;
       Sprite_Stop(e->sprite);
     }
     else
@@ -249,15 +249,15 @@ void Entity83_Update(struct Entity *e)
       Entity_PlaySoundIfOnScreen(e, 0xFF);
     }
   }
-  if (ENTITY_DATA(e, Entity83Data)->unk_0C > 0)
+  if (ENTITY_DATA(e, Entity83Data)->knockbackTimer > 0)
   {
-    if (ENTITY_DATA(e, Entity83Data)->unk_0C <= 15)
+    if (ENTITY_DATA(e, Entity83Data)->knockbackTimer <= 15)
     {
       e->accelX -= e->accelX >> 4;
       e->accelY -= e->accelY >> 4;
       e->accelZ -= e->accelZ >> 4;
     }
-    ENTITY_DATA(e, Entity83Data)->unk_0C--;
+    ENTITY_DATA(e, Entity83Data)->knockbackTimer--;
   }
   else
   {
@@ -265,14 +265,14 @@ void Entity83_Update(struct Entity *e)
     e->accelY = 0;
     e->accelZ = 0;
   }
-  if (ENTITY_DATA(e, Entity83Data)->unk_08 & 0x10000 && Entity83_TryHitOwner(e, o))
+  if (ENTITY_DATA(e, Entity83Data)->flags & 0x10000 && Entity83_TryHitOwner(e, o))
   {
     Entity8A_Spawn(&e->posX, 0x100);
     e->state = 5;
   }
-  if (e->state > 2 && ENTITY_DATA(e, Entity83Data)->unk_00 <= 59)
+  if (e->state > 2 && ENTITY_DATA(e, Entity83Data)->timer <= 59)
   {
-    if (ENTITY_DATA(e, Entity83Data)->unk_00 & 2)
+    if (ENTITY_DATA(e, Entity83Data)->timer & 2)
       e->callback = Entity_DrawSprite2;
     else
       e->callback = 0;

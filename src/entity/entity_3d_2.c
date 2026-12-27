@@ -5,19 +5,19 @@ s32 Entity3D_GetSpeedFromHp(struct Entity *self)
   s16 temp_r1;
   struct Stats *temp_r0;
   temp_r0 = self->stats;
-  temp_r1 = temp_r0->unk_02;
+  temp_r1 = temp_r0->maxHp;
   return (temp_r1 - temp_r0->unk_00) * 0x300 / temp_r1 + 0x200;
 }
 
 void Entity3D_RaiseEffectPower(struct Entity3DData *arg0)
 {
-  if (((s32) ((s8) arg0->unk_05)) < 0x5c)
+  if (((s32) ((s8) arg0->effectPower)) < 0x5c)
   {
-    arg0->unk_05 += 8;
+    arg0->effectPower += 8;
   }
   else
   {
-    arg0->unk_05 = 0x64;
+    arg0->effectPower = 0x64;
   }
 }
 
@@ -27,7 +27,7 @@ void Entity3D_EmitTrail(struct Entity *a, struct Entity3DData *b)
 {
   struct Vec3 v;
   struct Vec3 w;
-  s32 n = ((s8) b->unk_05) + 10;
+  s32 n = ((s8) b->effectPower) + 10;
   v.x = a->posX + (gEntity3DTrailOffsets_000CFC[a->direction][0] << 8);
   v.y = a->posY + 0x800;
   v.z = a->posZ + (gEntity3DTrailOffsets_000CFC[a->direction][1] << 8);
@@ -104,7 +104,7 @@ void Entity3D_State2(struct Entity *a, struct Entity3DData *b)
   }
   else
   {
-    n = a->stats->unk_00 * 4 / a->stats->unk_02;
+    n = a->stats->unk_00 * 4 / a->stats->maxHp;
     if (n < 0)
     {
       n = 0;
@@ -220,7 +220,7 @@ void Entity3D_State6(struct Entity *self, struct Entity3DData *data)
   }
   else
   {
-    data->unk_05 -= 7;
+    data->effectPower -= 7;
   }
 }
 
@@ -595,14 +595,14 @@ void Entity3D_State21(struct Entity *e, struct Entity3DData *p)
     ((struct Entity *) &v)->posX = e->posY + 0x800;
     ((struct Entity *) &v)->posY = e->posZ + ((struct Entity *) &w)->posY * 10;
     Entity56_Spawn((struct Entity *) &v, (struct Entity *) &w, e->type);
-    if (p->unk_02 & 0x100)
+    if (p->flags & 0x100)
     {
-      p->unk_02 &= 0xFEFF;
+      p->flags &= 0xFEFF;
     }
     else
     {
       m4aSongNumStart(0xAC);
-      p->unk_02 |= 0x100;
+      p->flags |= 0x100;
     }
   }
   if (p->unk_00 <= 99)
@@ -694,7 +694,7 @@ void Entity3D_State25(struct Entity *self, struct Entity3DData *data)
     Enemy_DropRewards(self, &self->posX, self->type);
   }
   Sprite_Free(self->sprite);
-  Sprite_Free(data->unk_0C);
+  Sprite_Free(data->groundSprite);
   StatsPool_Free(self->stats);
   Entity_Clear(self);
 }
@@ -706,17 +706,17 @@ void Entity3D_Update(struct Entity *a)
   struct Entity *t;
   struct Stats *s = a->stats;
   struct Entity3DData *q = ENTITY_DATA(a, Entity3DData);
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
-    t = Entity_CheckPlayerContact(a, (q->unk_02 >> 5 & 1) == 0, &d);
+    t = Entity_CheckPlayerContact(a, (q->flags >> 5 & 1) == 0, &d);
     if (t)
     {
       Player_RequestKnockback(t, d, 2, 1);
-      q->unk_02 |= 0x20;
+      q->flags |= 0x20;
     }
     else
     {
-      q->unk_02 &= 0xFFDF;
+      q->flags &= 0xFFDF;
     }
   }
   gEntity3DStateFuncs[a->state](a, q);
@@ -731,24 +731,24 @@ void Entity3D_Update(struct Entity *a)
       a->posX += a->velX;
       a->posY += a->velY;
       a->posZ += a->velZ;
-      q->unk_02 &= 0xFFFE;
+      q->flags &= 0xFFFE;
     }
     else
     {
-      q->unk_02 |= 1;
+      q->flags |= 1;
     }
-    if (((s8) q->unk_05) > 0)
+    if (((s8) q->effectPower) > 0)
     {
-      q->unk_05--;
+      q->effectPower--;
     }
     else
     {
-      q->unk_05 = 0;
+      q->effectPower = 0;
     }
-    if (s->unk_00 <= 0 && !(q->unk_02 & 0x8000))
+    if (s->unk_00 <= 0 && !(q->flags & 0x8000))
     {
       a->state = 23;
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
       BossTimer_Stop();
     }
   }

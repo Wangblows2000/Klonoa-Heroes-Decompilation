@@ -41,18 +41,18 @@ struct Entity *Entity52_Spawn(struct Entity *arg0, u16 arg1, u16 arg2)
   p->posZ = arg0->posZ;
   p->direction = 0;
   s = p->stats;
-  s->unk_14 = (s->unk_16 = arg1);
-  s->unk_1A = arg2;
+  s->attack = (s->special = arg1);
+  s->agility = arg2;
   q = ENTITY_DATA(p, Entity52Data);
-  q->unk_08 = arg0;
-  q->unk_00 = ScaleDurationByTimeScale(0x78);
-  q->unk_02 = q->unk_00 / 2;
-  q->unk_04 = 0;
-  q->unk_0C = Direction_ToAngle(arg0->direction);
-  q->unk_06 = Direction_ToAngle(arg0->direction + 4);
-  if (s->unk_00 <= 0)
+  q->owner = arg0;
+  q->timer = ScaleDurationByTimeScale(0x78);
+  q->returnTime = q->timer / 2;
+  q->hitCooldown = 0;
+  q->launchAngle = Direction_ToAngle(arg0->direction);
+  q->returnAngle = Direction_ToAngle(arg0->direction + 4);
+  if (s->hp <= 0)
   {
-    s->unk_00 = 1;
+    s->hp = 1;
   }
   return p;
 }
@@ -68,16 +68,16 @@ void Entity52_Update(struct Entity *e)
 {
   struct Entity52Data *p = ENTITY_DATA(e, Entity52Data);
   s32 v;
-  if (p->unk_04 <= 0)
+  if (p->hitCooldown <= 0)
   {
     if (Entity_CheckPlayerContact(e, 1, 0))
-      p->unk_04 = 20;
+      p->hitCooldown = 20;
   }
   else
-    p->unk_04--;
-  if (p->unk_00 <= p->unk_02 && p->unk_08 && ((u32) (p->unk_08->posX - e->posX + 0x7FF)) <= 0xFFE && ((u32) (p->unk_08->posZ - e->posZ + 0x7FF)) <= 0xFFE)
+    p->hitCooldown--;
+  if (p->timer <= p->returnTime && p->owner && ((u32) (p->owner->posX - e->posX + 0x7FF)) <= 0xFFE && ((u32) (p->owner->posZ - e->posZ + 0x7FF)) <= 0xFFE)
   {
-    ENTITY_DATA(p->unk_08, Entity52Data)->unk_08 = 0;
+    ENTITY_DATA(p->owner, Entity52Data)->owner = 0;
     do
     {
       kill_022750(e);
@@ -85,57 +85,57 @@ void Entity52_Update(struct Entity *e)
     }
     while (0);
   }
-  if ((p->unk_00 <= 0 || --p->unk_00 <= 0) && p->unk_08 == 0 && CollisionMap_IsAheadOutside(&e->posX, 0))
+  if ((p->timer <= 0 || --p->timer <= 0) && p->owner == 0 && CollisionMap_IsAheadOutside(&e->posX, 0))
   {
     kill_022750(e);
     return;
   }
-  if (p->unk_00 <= p->unk_02)
+  if (p->timer <= p->returnTime)
   {
-    if (p->unk_08)
-      p->unk_06 = ArcTan2(p->unk_08->posX - e->posX >> 8, p->unk_08->posZ - e->posZ >> 8) >> 8;
+    if (p->owner)
+      p->returnAngle = ArcTan2(p->owner->posX - e->posX >> 8, p->owner->posZ - e->posZ >> 8) >> 8;
     {
-      s32 t = gSineTable[p->unk_06 + 0x40 & 0xFF] >> 4;
+      s32 t = gSineTable[p->returnAngle + 0x40 & 0xFF] >> 4;
       v = t * 4;
       v += t;
     }
     v += ((u32) v) >> 31;
     v >>= 1;
-    e->velX = v * (p->unk_02 - p->unk_00) / p->unk_02;
+    e->velX = v * (p->returnTime - p->timer) / p->returnTime;
     {
-      s32 t = gSineTable[p->unk_06 & 0xFF] >> 4;
+      s32 t = gSineTable[p->returnAngle & 0xFF] >> 4;
       v = t * 4;
       v += t;
     }
     v += ((u32) v) >> 31;
     v >>= 1;
-    e->velZ = v * (p->unk_02 - p->unk_00) / p->unk_02;
+    e->velZ = v * (p->returnTime - p->timer) / p->returnTime;
     Vec3_ScaleXZByTimeScale(&e->velX);
   }
   else
   {
     {
-      s32 t = gSineTable[p->unk_0C + 0x40 & 0xFF] >> 4;
+      s32 t = gSineTable[p->launchAngle + 0x40 & 0xFF] >> 4;
       v = t * 4;
       v += t;
     }
     v += ((u32) v) >> 31;
     v >>= 1;
-    e->velX = v * (p->unk_00 - p->unk_02) / p->unk_02;
+    e->velX = v * (p->timer - p->returnTime) / p->returnTime;
     {
-      s32 t = gSineTable[p->unk_0C & 0xFF] >> 4;
+      s32 t = gSineTable[p->launchAngle & 0xFF] >> 4;
       v = t * 4;
       v += t;
     }
     v += ((u32) v) >> 31;
     v >>= 1;
-    e->velZ = v * (p->unk_00 - p->unk_02) / p->unk_02;
+    e->velZ = v * (p->timer - p->returnTime) / p->returnTime;
     Vec3_ScaleXZByTimeScale(&e->velX);
   }
-  if ((p->unk_00 > p->unk_02 || p->unk_08 == 0) && CollisionMap_GetWallTypeAt(e->posX, e->posZ) > 1)
+  if ((p->timer > p->returnTime || p->owner == 0) && CollisionMap_GetWallTypeAt(e->posX, e->posZ) > 1)
   {
-    p->unk_00 = p->unk_02;
-    if (p->unk_08 == 0)
+    p->timer = p->returnTime;
+    if (p->owner == 0)
     {
       kill_022750(e);
       return;
@@ -147,10 +147,10 @@ void Entity52_Update(struct Entity *e)
     e->posY += e->velY;
     e->posZ += e->velZ;
   }
-  if (((struct Entity52Stats *) e->stats)->unk_00 <= 0)
+  if (((struct Entity52Stats *) e->stats)->hp <= 0)
   {
-    if (p->unk_08)
-      ENTITY_DATA(p->unk_08, Entity52Data)->unk_08 = 0;
+    if (p->owner)
+      ENTITY_DATA(p->owner, Entity52Data)->owner = 0;
     kill_022750(e);
     return;
   }

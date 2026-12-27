@@ -9,11 +9,11 @@ struct Entity *Entity8B_SpawnWithResult(struct Entity *arg0, s32 arg1)
     return Entity_SpawnFromPlacement(arg0);
   }
   temp_r0->callback = Entity8B_DrawScaled;
-  ENTITY_DATA(temp_r0, Entity8BData)->unk_04 = arg1;
+  ENTITY_DATA(temp_r0, Entity8BData)->resultPtr = arg1;
   temp_r0->posX = *((s16 *) (&arg0->posX)) << 8;
   temp_r0->posY = ((s8) arg0->substate) << 8;
   temp_r0->posZ = M2C_FIELD(arg0, s16 *, 6) << 8;
-  ENTITY_DATA(temp_r0, Entity8BData)->unk_0C = 0;
+  ENTITY_DATA(temp_r0, Entity8BData)->scaleX = 0;
   temp_r0->stats = arg0;
   temp_r0->state = 1;
   return temp_r0;
@@ -26,7 +26,7 @@ void Entity3D_Draw(struct Entity *arg0)
   v.x = arg0->posX;
   ((struct Entity *) &v)->posX = 0;
   ((struct Entity *) &v)->posY = arg0->posZ;
-  Sprite_Draw(ENTITY_DATA(arg0, Entity3DData)->unk_0C, &v, arg0->direction);
+  Sprite_Draw(ENTITY_DATA(arg0, Entity3DData)->groundSprite, &v, arg0->direction);
   Sprite_Draw(arg0->sprite, &arg0->posX, arg0->direction);
 }
 
@@ -34,7 +34,7 @@ struct Entity *Entity3D_SpawnType(struct Entity *self, s32 arg1)
 {
   struct Entity *temp_r0;
   struct Sprite *temp_r0_2;
-  struct EnemyStatsInfo *temp_r0_3;
+  struct EnemyStatsEntry *temp_r0_3;
   struct Entity3DData *temp_r4;
   if (Enemy_IsWorld10OrUndefeated(arg1) == 0)
   {
@@ -53,23 +53,23 @@ struct Entity *Entity3D_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 2);
   temp_r4 = ENTITY_DATA(temp_r0, Entity3DData);
   temp_r0_2 = Sprite_Alloc();
-  temp_r4->unk_0C = temp_r0_2;
+  temp_r4->groundSprite = temp_r0_2;
   Sprite_InitEnemyAnim(temp_r0_2, 0x3D, 1);
-  Sprite_ClearShadow(temp_r4->unk_0C);
-  Sprite_SetAnim(temp_r4->unk_0C, temp_r0->direction, 1);
+  Sprite_ClearShadow(temp_r4->groundSprite);
+  Sprite_SetAnim(temp_r4->groundSprite, temp_r0->direction, 1);
   temp_r0->flags |= 0x100;
   temp_r0->state = 1;
   temp_r0->direction = 0;
   temp_r0->posY = 0x400;
   Entity6F_SpawnOffscreenArrow(temp_r0, 0x20U, 0x20U, 0x20U, 0x20);
   temp_r0_3 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->unk_02 = temp_r0_3->unk_16;
+  temp_r0->stats->maxHp = temp_r0_3->unk_16;
   temp_r0->stats->unk_00 = temp_r0_3->unk_16;
   if (IsWorld10() != 0)
   {
     Entity_ScaleStatsPercent(temp_r0, 0x78);
   }
-  sub_08024FF0(temp_r0, 0);
+  EnemyGauge_CreateForEntity(temp_r0, 0);
   BossTimer_Reset();
   return temp_r0;
 }

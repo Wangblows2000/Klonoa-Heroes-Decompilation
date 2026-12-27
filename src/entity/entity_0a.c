@@ -16,7 +16,7 @@ struct Entity *Entity0A_Spawn(struct Entity *a)
     e->direction = Random_Next() & 6;
     e->state = 2;
     p = ENTITY_DATA(e, Entity0AData);
-    p->unk_08 = gEntity0AAnimations;
+    p->animSet = gEntity0AAnimations;
     *((s16 *) (&a->accelX)) = 10;
     p->unk_06 = *((s16 *) (&a->accelX));
     r = e;

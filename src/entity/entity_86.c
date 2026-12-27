@@ -8,13 +8,13 @@ void Entity86_DrawGauge(struct Entity *arg0)
   temp_r2 = arg0->stats;
   if (*((s16 *) (&temp_r2->unk_2C)) != 0)
   {
-    temp_r4 = (arg0->posX >> 8) - gInput.unk_62;
-    if (temp_r4 > -0x20 && temp_r4 < gGameState.unk_E4 + 0x20)
+    temp_r4 = (arg0->posX >> 8) - gInput.scrollX;
+    if (temp_r4 > -0x20 && temp_r4 < gGameState.viewWidth + 0x20)
     {
-      temp_r3 = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.unk_64;
-      if (temp_r3 > -0x20 && temp_r3 < gGameState.unk_E6 + 0x20)
+      temp_r3 = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.scrollY;
+      if (temp_r3 > -0x20 && temp_r3 < gGameState.viewHeight + 0x20)
       {
-        Sprite_DrawTenStepGauge(temp_r2->unk_00, temp_r2->unk_02, temp_r4, temp_r3 - 0x10, (s8) (*((u8 *) (&temp_r2->unk_30))));
+        Sprite_DrawTenStepGauge(temp_r2->unk_00, temp_r2->maxHp, temp_r4, temp_r3 - 0x10, (s8) (*((u8 *) (&temp_r2->unk_30))));
       }
     }
   }
@@ -22,7 +22,7 @@ void Entity86_DrawGauge(struct Entity *arg0)
 
 void Entity86_DrawWithChain(struct Entity *arg0)
 {
-  struct ChainLinks *v1;
+  struct ChainLink *v1;
   u8 *var_r4;
   struct Sprite *v0;
   Entity_DrawWithHpBar(arg0);
@@ -39,7 +39,7 @@ void Entity86_DrawWithChain(struct Entity *arg0)
 
 void Entity86_DrawChain(void)
 {
-  struct ChainLinks *v0;
+  struct ChainLink *v0;
   u8 *var_r4;
   var_r4 = gChainLinks;
   do
@@ -59,7 +59,7 @@ void Entity86_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 void Entity86_AttachToBody(struct Entity *self)
 {
   struct Entity *temp_r2;
-  temp_r2 = ENTITY_DATA(self, Entity86Data)->unk_00;
+  temp_r2 = ENTITY_DATA(self, Entity86Data)->parent;
   if (self->type == 0x86)
   {
     self->posX = temp_r2->posX + 0xFFFFED00;
@@ -77,20 +77,20 @@ void Entity86_State1(struct Entity *self)
   Entity86_AttachToBody(self);
   if (self->type == 0x86)
   {
-    if (4 & ((u8) ((struct Entity86Work *) gSharedWork)->unk_07))
+    if (4 & ((u8) ((struct Entity86Work *) gSharedWork)->partCommands))
     {
       self->callback = Entity86_DrawWithChain;
-      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->timer = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
     }
   }
   else
   {
-    if (8 & ((u8) ((struct Entity86Work *) gSharedWork)->unk_07))
+    if (8 & ((u8) ((struct Entity86Work *) gSharedWork)->partCommands))
     {
       self->callback = Entity86_DrawWithChain;
-      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->timer = 0x3C;
       self->state = 2;
       m4aSongNumStart(0xD2);
     }
@@ -101,8 +101,8 @@ void Entity86_State2(struct Entity *self)
 {
   s32 temp_r0;
   Entity86_AttachToBody(self);
-  temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
-  ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity86Data)->timer - 1;
+  ENTITY_DATA(self, Entity86Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     self->onHit = Entity86_OnHit;
@@ -130,12 +130,12 @@ void Entity86_State3(struct Entity *e)
   void *t;
   struct ChainLinkInfo *q;
   struct Entity86Work *g;
-  struct Entity86Info *o = ENTITY_DATA(e, Entity86Data)->unk_00;
+  struct Entity86Info *o = ENTITY_DATA(e, Entity86Data)->parent;
   a = Entity_GetAngleToPlayer(e);
   if (e->type == 0x86)
   {
-    e->posX = o->unk_04 - 0x1000;
-    e->posY = o->unk_08 + 0x1200;
+    e->posX = o->posX - 0x1000;
+    e->posY = o->posY + 0x1200;
     if (a > 224)
       a = 32;
     else
@@ -154,8 +154,8 @@ void Entity86_State3(struct Entity *e)
   }
   else
   {
-    e->posX = o->unk_04 + 0x1000;
-    e->posY = o->unk_08 + 0x1200;
+    e->posX = o->posX + 0x1000;
+    e->posY = o->posY + 0x1200;
     if (a > 160)
       a = 0;
     else
@@ -173,7 +173,7 @@ void Entity86_State3(struct Entity *e)
   e->velY = -0x100;
   e->velZ = (gSineTable[a & 0xFF] >> 4) * 4;
   g = (struct Entity86Work *) gSharedWork;
-  g->unk_48 = 0;
+  g->chainReleased = 0;
   o = e;
   for (i = 0; i < 8; i++)
   {
@@ -184,7 +184,7 @@ void Entity86_State3(struct Entity *e)
   }
 
   ENTITY_DATA(e, Entity86Data)->unk_04 = (s32) (*((Gu_003904 *) ((struct Entity86Work *) gSharedWork))).l;
-  ENTITY_DATA(e, Entity86Data)->unk_08 = 30;
+  ENTITY_DATA(e, Entity86Data)->timer = 30;
   e->state = 4;
   m4aSongNumStart(0xD3);
 }
@@ -193,10 +193,10 @@ void Entity86_State4(struct Entity *self)
 {
   u8 *var_r4;
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08;
+  temp_r0 = ENTITY_DATA(self, Entity86Data)->timer;
   if (temp_r0 > 0)
   {
-    ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0 - 1;
+    ENTITY_DATA(self, Entity86Data)->timer = temp_r0 - 1;
     if (self->posY <= 0x800)
     {
       self->posY = 0x800;
@@ -212,13 +212,13 @@ void Entity86_State4(struct Entity *self)
     {
       Entity88_Spawn(&self->posX, (s8) ((u8) self->direction));
       Sprite_Resume(self->sprite);
-      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->timer = 0x3C;
       self->state = 5;
       m4aSongNumStart(0xD4);
     }
     else
     {
-      ENTITY_DATA(self, Entity86Data)->unk_08 = 0x3C;
+      ENTITY_DATA(self, Entity86Data)->timer = 0x3C;
       self->state = 5;
     }
   }
@@ -234,7 +234,7 @@ void Entity86_State4(struct Entity *self)
 void Entity86_State6(struct Entity *a)
 {
   s32 i;
-  struct Entity *o = ENTITY_DATA(a, Entity86Data)->unk_00;
+  struct Entity *o = ENTITY_DATA(a, Entity86Data)->parent;
   if (ENTITY_DATA(a, Entity86Data)->unk_04 == 0)
   {
     if (a->type == 0x86)
@@ -250,7 +250,7 @@ void Entity86_State6(struct Entity *a)
     a->velX = (a->velY = (a->velZ = (a->accelX = (a->accelY = (a->accelZ = 0)))));
     i = 7;
     a->state = i;
-    ((struct Entity86Work *) gSharedWork)->unk_07 &= ~0xC;
+    ((struct Entity86Work *) gSharedWork)->partCommands &= ~0xC;
   }
   for (i = 0; i < 8; i++)
   {
@@ -284,7 +284,7 @@ void Entity86_State8(struct Entity *self)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  ENTITY_DATA(self, Entity86Data)->unk_08 = 0;
+  ENTITY_DATA(self, Entity86Data)->timer = 0;
   self->callback = Entity86_DrawChain;
   self->state = 9;
   var_r4 = gChainLinks;
@@ -301,7 +301,7 @@ struct D3_003BD0 { u8 pad[0x4C]; struct E3_003BD0 arr[8]; };
 
 void Entity86_State9(struct Entity *a)
 {
-  s32 t = ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->unk_08;
+  s32 t = ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->timer;
   s32 i = t / 3;
   if (i < 8)
   {
@@ -317,13 +317,13 @@ void Entity86_State9(struct Entity *a)
     struct Entity86Work *g = (struct Entity86Work *) gSharedWork;
     if (((u8 *) a)[1] == 0x86)
     {
-      g->unk_40 = 0;
-      g->unk_07 &= ~4;
+      g->leftArm = 0;
+      g->partCommands &= ~4;
     }
     else
     {
-      g->unk_44 = 0;
-      g->unk_07 &= ~8;
+      g->rightArm = 0;
+      g->partCommands &= ~8;
     }
     g->unk_05 = 1;
     if (IsWorld10() == 0)
@@ -334,7 +334,7 @@ void Entity86_State9(struct Entity *a)
     Sprite_Free(((struct Entity *) a)->sprite);
     Entity_Clear(a);
   }
-  ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->unk_08 += 1;
+  ((struct Entity86Data *) ENTITY_DATA(a, Entity86Data))->timer += 1;
 }
 
 void Entity86_State10(struct Entity *self)
@@ -342,11 +342,11 @@ void Entity86_State10(struct Entity *self)
   struct Entity86Work *g = (struct Entity86Work *) gSharedWork;
   if (self->type == 0x86)
   {
-    g->unk_40 = 0;
+    g->leftArm = 0;
   }
   else
   {
-    g->unk_44 = 0;
+    g->rightArm = 0;
   }
   g->unk_05 = 1;
   Entity8A_Spawn(&self->posX, 0x100);
@@ -374,7 +374,7 @@ struct Entity *Entity86_Spawn(struct Entity *arg0)
   Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   Entity_SetHitboxSize(temp_r0, 8, 8);
   temp_r0->flags |= 0x100;
-  ENTITY_DATA(temp_r0, Entity86Data)->unk_00 = arg0;
+  ENTITY_DATA(temp_r0, Entity86Data)->parent = arg0;
   temp_r0->posX = arg0->posX + 0xFFFFEE00;
   temp_r0->posY = arg0->posY + 0xE00;
   temp_r0->posZ = arg0->posZ;
@@ -393,11 +393,11 @@ void Entity86_State5(struct Entity *self)
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     Sprite_Stop(self->sprite);
-    temp_r0 = ENTITY_DATA(self, Entity86Data)->unk_08 - 1;
-    ENTITY_DATA(self, Entity86Data)->unk_08 = temp_r0;
+    temp_r0 = ENTITY_DATA(self, Entity86Data)->timer - 1;
+    ENTITY_DATA(self, Entity86Data)->timer = temp_r0;
     if (temp_r0 <= 0)
     {
-      ((struct Entity86Work *) gSharedWork)->unk_48 = 1;
+      ((struct Entity86Work *) gSharedWork)->chainReleased = 1;
       self->state = 6;
     }
   }
@@ -419,17 +419,17 @@ void Entity86_Update(struct Entity *a)
   struct Vec3 w;
   s32 d;
   struct Entity *t;
-  if (!(ENTITY_DATA(a, Entity86Data)->unk_0C & 0x8000) && !(((struct Entity86Work *) gSharedWork)->unk_02 & 0x8000))
+  if (!(ENTITY_DATA(a, Entity86Data)->flags & 0x8000) && !(((struct Entity86Work *) gSharedWork)->flags & 0x8000))
   {
-    t = Entity_CheckPlayerContact(a, (((u32) ENTITY_DATA(a, Entity86Data)->unk_0C) >> 2 & 1) == 0, &d);
+    t = Entity_CheckPlayerContact(a, (((u32) ENTITY_DATA(a, Entity86Data)->flags) >> 2 & 1) == 0, &d);
     if (t)
     {
       Player_RequestKnockback(t, d, 1, 1);
       Entity_SetKnockback(a, d + 4 & 7, 1, 1);
-      ENTITY_DATA(a, Entity86Data)->unk_0C |= 4;
+      ENTITY_DATA(a, Entity86Data)->flags |= 4;
     }
     else
-      ENTITY_DATA(a, Entity86Data)->unk_0C &= ~4;
+      ENTITY_DATA(a, Entity86Data)->flags &= ~4;
   }
   gEntity86StateFuncs_003D9C[a->state](a);
   if (a->active)
@@ -446,12 +446,12 @@ void Entity86_Update(struct Entity *a)
       a->posX += v.x;
       a->posY += ((struct Entity *) &v)->posX;
       a->posZ += ((struct Entity *) &v)->posY;
-      ENTITY_DATA(a, Entity86Data)->unk_0C &= ~1;
+      ENTITY_DATA(a, Entity86Data)->flags &= ~1;
     }
     else
-      ENTITY_DATA(a, Entity86Data)->unk_0C |= 1;
+      ENTITY_DATA(a, Entity86Data)->flags |= 1;
     VecXZ_ClampAndDecelerate(&a->accelX, 0x800, 4);
-    if (!(ENTITY_DATA(a, Entity86Data)->unk_0C & 0x8000))
+    if (!(ENTITY_DATA(a, Entity86Data)->flags & 0x8000))
     {
       struct Stats *s = a->stats;
       if (*((s16 *) (&s->unk_2C)))
@@ -459,8 +459,8 @@ void Entity86_Update(struct Entity *a)
       if (s->unk_00 <= 0)
       {
         *((s16 *) (&s->unk_2C)) = 0;
-        ENTITY_DATA(a, Entity86Data)->unk_0C |= 0x8000;
-        if (((u8) ((struct Entity86Work *) gSharedWork)->unk_07) & 4)
+        ENTITY_DATA(a, Entity86Data)->flags |= 0x8000;
+        if (((u8) ((struct Entity86Work *) gSharedWork)->partCommands) & 4)
           a->state = 8;
         else
           a->state = 10;

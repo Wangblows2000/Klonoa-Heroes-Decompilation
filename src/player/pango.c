@@ -5,10 +5,10 @@ void Sprite_InitGameplay(struct Sprite *arg0, s32 arg1)
   Sprite_InitGameplayAnim(arg0, arg1, 0);
 }
 
-void Sprite_InitFile(struct Sprite *arg0, struct LogoWork *arg1)
+void Sprite_InitFile(struct Sprite *arg0, struct FileData *arg1)
 {
-  arg0->unk_00 = arg1;
-  arg0->unk_13 = 0;
+  arg0->file = arg1;
+  arg0->fileIndex = 0;
   Sprite_SetAnimAtFrame(arg0, 0, 0U, 0);
 }
 
@@ -19,12 +19,12 @@ s8 Sprite_GetAnim(u8 *arg0)
 
 s8 Sprite_GetFrame(struct Sprite *arg0)
 {
-  return (s8) ((u8) arg0->unk_0C);
+  return (s8) ((u8) arg0->frame);
 }
 
 s32 Sprite_GetLastFrame(struct Sprite *arg0)
 {
-  return ((s16) arg0->unk_04->unk_02) - 1;
+  return ((s16) arg0->animData->unk_02) - 1;
 }
 
 void Sprite_Animate(struct Sprite *p, s32 b)
@@ -33,35 +33,35 @@ void Sprite_Animate(struct Sprite *p, s32 b)
     return;
   *((s16 *) &gSpriteAffineAttr0) = 0;
   *((s16 *) &gSpriteAffineAttr1) = 0;
-  if (p->unk_14 & 0x20)
+  if (p->flags & 0x20)
     return;
-  p->unk_14 &= 0xFFBF;
-  p->unk_0D++;
-  if (p->unk_0D < *((s8 *) (&p->unk_08->unk_02)))
+  p->flags &= 0xFFBF;
+  p->frameTimer++;
+  if (p->frameTimer < *((s8 *) (&p->frameData->unk_02)))
     return;
-  p->unk_14 &= 0xFF7F;
-  p->unk_14 |= 0x40;
-  p->unk_0D = 0;
-  if (p->unk_14 & 0x100)
+  p->flags &= 0xFF7F;
+  p->flags |= 0x40;
+  p->frameTimer = 0;
+  if (p->flags & 0x100)
   {
-    p->unk_0C--;
-    if (p->unk_0C == 0)
-      p->unk_14 |= 0x80;
-    if (p->unk_0C < 0)
-      p->unk_0C = ((s16) p->unk_04->unk_02) - 1;
+    p->frame--;
+    if (p->frame == 0)
+      p->flags |= 0x80;
+    if (p->frame < 0)
+      p->frame = ((s16) p->animData->unk_02) - 1;
   }
   else
   {
-    p->unk_0C++;
-    if (p->unk_0C == ((s16) p->unk_04->unk_02) - 1)
-      p->unk_14 |= 0x80;
-    if (p->unk_0C == ((s16) p->unk_04->unk_02))
-      p->unk_0C = 0;
+    p->frame++;
+    if (p->frame == ((s16) p->animData->unk_02) - 1)
+      p->flags |= 0x80;
+    if (p->frame == ((s16) p->animData->unk_02))
+      p->frame = 0;
   }
   Sprite_UpdateFramePtr(p, b);
 }
 
-s32 SpritePart_GetDoubleSizePos(struct LogoWork *arg0, s16 x, s16 y, u16 *ox, u16 *oy)
+s32 SpritePart_GetDoubleSizePos(struct FileData *arg0, s16 x, s16 y, u16 *ox, u16 *oy)
 {
   switch ((*((u16 *) (&arg0->unk_04)) << 16 | arg0->unk_02 & 0xFF00) & 0xC000C000)
   {
@@ -131,9 +131,9 @@ s32 SpritePart_GetDoubleSizePos(struct LogoWork *arg0, s16 x, s16 y, u16 *ox, u1
 
 void Sprite_AnimateOffscreen(struct Sprite *arg0, s32 arg1, u16 arg2, u16 arg3)
 {
-  if (0x200 & arg0->unk_14 && arg0->unk_12 != 0)
+  if (0x200 & arg0->flags && arg0->shadowSize != 0)
   {
-    Shadow_Draw((s16) arg2, (s16) arg3, arg0->unk_12);
+    Shadow_Draw((s16) arg2, (s16) arg3, arg0->shadowSize);
   }
   Sprite_Animate(arg0, arg1);
 }
@@ -141,7 +141,7 @@ void Sprite_AnimateOffscreen(struct Sprite *arg0, s32 arg1, u16 arg2, u16 arg3)
 s32 Sprite_Draw(struct Sprite *p, struct Vec3 *v, s32 c)
 {
   struct SpriteInfo3 at;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_0350BC *o;
   s32 i;
   s32 t;
@@ -152,8 +152,8 @@ s32 Sprite_Draw(struct Sprite *p, struct Vec3 *v, s32 c)
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -164,34 +164,34 @@ s32 Sprite_Draw(struct Sprite *p, struct Vec3 *v, s32 c)
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - 32 || x > cx + gGameState.unk_E4 + 32)
+  if (x < cx - 32 || x > cx + gGameState.viewWidth + 32)
   {
     ((void (*)(Sprite_0350BC *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
   Z -= y;
-  if (Z < cy - 32 || Z > cy + gGameState.unk_E6 + 32)
+  if (Z < cy - 32 || Z > cy + gGameState.viewHeight + 32)
   {
     ((void (*)(Sprite_0350BC *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  if (p->unk_12)
-    Shadow_Draw(sx, sz, p->unk_12);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  if (p->shadowSize)
+    Shadow_Draw(sx, sz, p->shadowSize);
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct LogoWork *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct LogoWork *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12, ((s8) ((struct LogoWork *) o)->unk_02) + sz + p->unk_18);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
     }
   }
 
@@ -206,7 +206,7 @@ s32 Sprite_Draw(struct Sprite *p, struct Vec3 *v, s32 c)
 s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
 {
   struct SpriteInfo4 at;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_035278 *o;
   s32 t;
   s16 r;
@@ -217,8 +217,8 @@ s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -230,38 +230,38 @@ s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - m || x > cx + gGameState.unk_E4 + m)
+  if (x < cx - m || x > cx + gGameState.viewWidth + m)
   {
     ((void (*)(Sprite_035278 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
   Z -= y;
-  if (Z < cy - m || Z > cy + gGameState.unk_E6 + m)
+  if (Z < cy - m || Z > cy + gGameState.viewHeight + m)
   {
     ((void (*)(Sprite_035278 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
   {
     Sprite_SetDirection(p, c);
   }
-  if (p->unk_12)
+  if (p->shadowSize)
   {
-    Shadow_Draw(sx, sz, p->unk_12);
+    Shadow_Draw(sx, sz, p->shadowSize);
   }
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct LogoWork *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct LogoWork *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12, ((s8) ((struct LogoWork *) o)->unk_02) + sz + p->unk_18);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
     }
   }
 
@@ -276,7 +276,7 @@ s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
 s32 Sprite_DrawAtPacked(struct Sprite *p, s32 pos, s32 c)
 {
   struct SpriteInfo5 at;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_035434 *o;
   s32 i;
   s16 x;
@@ -287,21 +287,21 @@ s32 Sprite_DrawAtPacked(struct Sprite *p, s32 pos, s32 c)
     return 0;
   x = pos & 0x1FF;
   y = ((u32) pos) >> 16 & 0xFF;
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (((s16) r) >= 0)
     {
-      *((u16 *) (&at.unk_02)) = x + *((s8 *) (&((struct LogoWork *) o)->unk_00));
-      at.unk_00 = y + M2C_FIELD((struct LogoWork *) o, s8 *, 1);
+      *((u16 *) (&at.unk_02)) = x + *((s8 *) (&((struct FileData *) o)->unk_00));
+      at.unk_00 = y + M2C_FIELD((struct FileData *) o, s8 *, 1);
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct LogoWork *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct LogoWork *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12, ((s8) ((struct LogoWork *) o)->unk_02) + y + p->unk_18);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + y + p->priorityOffset);
     }
   }
 
@@ -317,29 +317,29 @@ s32 Sprite_DrawAtPacked(struct Sprite *p, s32 pos, s32 c)
 s32 Sprite_DrawScreenBlend(struct Sprite *p, s32 sx, s32 sz, s32 c)
 {
   struct SpriteInfo6 at;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_035548 *o;
   s32 i;
   s32 t;
   s16 r;
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) & 0xFF;
+      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct LogoWork *) o)->unk_02 & 0xFF00 | at.unk_00;
-        u16 b = *((u16 *) (&((struct LogoWork *) o)->unk_04)) | at.unk_02;
-        u16 w = M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12;
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02;
+        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);
@@ -363,7 +363,7 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
     volatile u16 x;
   } at;
   u8 *tl;
-  struct LogoWork *o;
+  struct FileData *o;
   s32 i;
   s32 t;
   s16 r;
@@ -373,8 +373,8 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -385,31 +385,31 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - 32 || x > cx + gGameState.unk_E4 + 32)
+  if (x < cx - 32 || x > cx + gGameState.viewWidth + 32)
   {
     ((void (*)(Sprite_03564C *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (Z < cy - 32 || Z > cy + gGameState.unk_E6 + 32)
+  if (Z < cy - 32 || Z > cy + gGameState.viewHeight + 32)
   {
     ((void (*)(Sprite_03564C *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  if (p->unk_12)
-    Shadow_Draw(sx, sz, p->unk_12);
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
+  if (p->shadowSize)
+    Shadow_Draw(sx, sz, p->shadowSize);
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
   {
     u16 q = sx + *((s8 *) (&o->unk_00)) & 0x1FF;
-    ((struct SpriteInfo2 *) &at)->unk_02 = q;
+    ((struct OamPosition *) &at)->xBits = q;
   }
-  ((struct SpriteInfo2 *) &at)->unk_00 = sz + M2C_FIELD(o, s8 *, 1) - y & 0xFF;
-  p->unk_0F = pal;
+  ((struct OamPosition *) &at)->yBits = sz + M2C_FIELD(o, s8 *, 1) - y & 0xFF;
+  p->palette = pal;
   {
-    u16 a = o->unk_02 & 0xFF00 | ((struct SpriteInfo2 *) &at)->unk_00;
-    u16 b = *((u16 *) (&o->unk_04)) | ((struct SpriteInfo2 *) &at)->unk_02;
-    u16 w = attr | M2C_FIELD(o, u16 *, 6) | p->unk_0F << 12;
+    u16 a = o->unk_02 & 0xFF00 | ((struct OamPosition *) &at)->yBits;
+    u16 b = *((u16 *) (&o->unk_04)) | ((struct OamPosition *) &at)->xBits;
+    u16 w = attr | M2C_FIELD(o, u16 *, 6) | p->palette << 12;
     if (hi)
     {
       w &= 0xF3FF;
@@ -418,7 +418,7 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
     }
     else
     {
-      Oam_AddSortedRaw(a, b, w, ((s8) o->unk_02) + sz + p->unk_18);
+      Oam_AddSortedRaw(a, b, w, ((s8) o->unk_02) + sz + p->priorityOffset);
     }
   }
   {
@@ -432,7 +432,7 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
 {
   u16 ax;
   u16 ay;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_0357C8 *o;
   s32 i;
   s32 t;
@@ -444,8 +444,8 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -456,32 +456,32 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - 32 || x > cx + gGameState.unk_E4 + 32)
+  if (x < cx - 32 || x > cx + gGameState.viewWidth + 32)
   {
     ((void (*)(Sprite_0357C8 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
   Z -= y;
-  if (Z < cy - 32 || Z > cy + gGameState.unk_E6 + 32)
+  if (Z < cy - 32 || Z > cy + gGameState.viewHeight + 32)
   {
     ((void (*)(Sprite_0357C8 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
   {
     Sprite_SetDirection(p, c);
   }
-  if (p->unk_12)
+  if (p->shadowSize)
   {
-    Shadow_Draw(sx, sz, p->unk_12);
+    Shadow_Draw(sx, sz, p->shadowSize);
   }
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
   new_var = 0x80000000;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
@@ -491,15 +491,15 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) - y & 0xFF;
+        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct LogoWork *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
-        u16 b = *((u16 *) (&((struct LogoWork *) o)->unk_04)) | ax | gSpriteAffineAttr1;
-        u16 w = M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12;
-        Oam_AddSortedRaw(a, b, w, ((s8) ((struct LogoWork *) o)->unk_02) + sz + p->unk_18);
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | ax | gSpriteAffineAttr1;
+        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
+        Oam_AddSortedRaw(a, b, w, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
       }
     }
   }
@@ -516,21 +516,21 @@ s32 Sprite_DrawScreen(struct Sprite *p, s32 sx, s32 sz, s32 c)
 {
   u16 ax;
   u16 ay;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_0359C8 *o;
   s32 i;
   s32 t;
   s16 r;
   sx &= 0x1FF;
   sz &= 0xFF;
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o++)
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
@@ -540,11 +540,11 @@ s32 Sprite_DrawScreen(struct Sprite *p, s32 sx, s32 sz, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) & 0xFF;
+        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct LogoWork *) o)->unk_02 & 0xFF00 | ay, *((u16 *) (&((struct LogoWork *) o)->unk_04)) | ax, M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12, sz + ((s8) ((struct LogoWork *) o)->unk_02) + p->unk_18);
+      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | ay, *((u16 *) (&((struct FileData *) o)->unk_04)) | ax, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, sz + ((s8) ((struct FileData *) o)->unk_02) + p->priorityOffset);
     }
   }
 
@@ -559,7 +559,7 @@ s32 Sprite_DrawScreen(struct Sprite *p, s32 sx, s32 sz, s32 c)
 s32 Sprite_DrawBlend(struct Sprite *p, struct Vec3 *v, s32 c)
 {
   struct SpriteInfo7 at;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_035B0C *o;
   s32 i;
   s32 t;
@@ -570,8 +570,8 @@ s32 Sprite_DrawBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -583,38 +583,38 @@ s32 Sprite_DrawBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - 32 || x > cx + gGameState.unk_E4 + 32)
+  if (x < cx - 32 || x > cx + gGameState.viewWidth + 32)
   {
     ((void (*)(Sprite_035B0C *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
   zz = Z - y;
-  if (zz < cy - 32 || zz > cy + gGameState.unk_E6 + 32)
+  if (zz < cy - 32 || zz > cy + gGameState.viewHeight + 32)
   {
     ((void (*)(Sprite_035B0C *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  if (p->unk_12)
-    Shadow_Draw(sx, sz, p->unk_12);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  o += M2C_FIELD(p->unk_08, s8 *, 3) - 1;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o--)
+  if (p->shadowSize)
+    Shadow_Draw(sx, sz, p->shadowSize);
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  o += M2C_FIELD(p->frameData, s8 *, 3) - 1;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o--)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-      at.unk_00 = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.unk_02)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+      at.unk_00 = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct LogoWork *) o)->unk_02 & 0xFF00 | at.unk_00;
-        u16 b = *((u16 *) (&((struct LogoWork *) o)->unk_04)) | at.unk_02;
-        u16 w = M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12;
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.unk_00;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.unk_02;
+        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);
@@ -634,7 +634,7 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
 {
   u16 ax;
   u16 ay;
-  struct LogoWork *tl;
+  struct FileData *tl;
   Part_035CC8 *o;
   s32 i;
   s32 t;
@@ -645,8 +645,8 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   s32 cx;
   s32 cy;
   struct Input *g = &gInput;
-  s16 *a = &g->unk_62;
-  s16 *b = &g->unk_64;
+  s16 *a = &g->scrollX;
+  s16 *b = &g->scrollY;
   s16 sx;
   s16 sz;
   s32 X;
@@ -657,28 +657,28 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   Z = z;
   cy = *b;
   sz = Z - cy;
-  if (x < cx - 32 || x > cx + gGameState.unk_E4 + 32)
+  if (x < cx - 32 || x > cx + gGameState.viewWidth + 32)
   {
     ((void (*)(Sprite_035CC8 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
   Z -= y;
-  if (Z < cy - 32 || Z > cy + gGameState.unk_E6 + 32)
+  if (Z < cy - 32 || Z > cy + gGameState.viewHeight + 32)
   {
     ((void (*)(Sprite_035CC8 *a, s32 b, s16 x, s16 y)) Sprite_AnimateOffscreen)(p, c, sx, sz);
     return 0;
   }
-  if (p->unk_0E != c)
+  if (p->direction != c)
     Sprite_SetDirection(p, c);
-  if (p->unk_12)
-    Shadow_Draw(sx, sz, p->unk_12);
-  p->unk_11 = 0;
-  tl = ((u8 *) p->unk_00) + p->unk_00->unk_10;
-  o = ((u8 *) p->unk_08) + p->unk_08->unk_04;
-  o += M2C_FIELD(p->unk_08, s8 *, 3) - 1;
-  for (i = 0; i < M2C_FIELD(p->unk_08, s8 *, 3); i++, o--)
+  if (p->shadowSize)
+    Shadow_Draw(sx, sz, p->shadowSize);
+  p->paletteSlotsUsed = 0;
+  tl = ((u8 *) p->file) + p->file->unk_10;
+  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  o += M2C_FIELD(p->frameData, s8 *, 3) - 1;
+  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o--)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct LogoWork *) o)->unk_0C, M2C_FIELD((struct LogoWork *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
     t = (u16) r;
     if (r >= 0)
     {
@@ -688,14 +688,14 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct LogoWork *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct LogoWork *) o, s8 *, 1) - y & 0xFF;
+        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
+        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct LogoWork *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
-        u16 b = *((u16 *) (&((struct LogoWork *) o)->unk_04)) | ax | gSpriteAffineAttr1;
-        u16 w = M2C_FIELD((struct LogoWork *) o, u16 *, 6) | t | p->unk_0F << 12;
+        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
+        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | ax | gSpriteAffineAttr1;
+        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);
@@ -725,10 +725,10 @@ void EnemyList_SpawnInitial(void *b)
     o = ((u8 *) a) + a->fC;
     for (i = 0; i < a->f2; i++)
     {
-      if ((((struct EnemyListInfo3 *) o)->unk_02 == 0 || ((struct EnemyListInfo3 *) o)->unk_02 == gGameState.unk_196) && (((struct EnemyListInfo3 *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo3 *) o)->unk_1E) == 0x8182))
+      if ((((struct EnemyPlacementRecord *) o)->section == 0 || ((struct EnemyPlacementRecord *) o)->section == gGameState.currentSection) && (((struct EnemyPlacementRecord *) o)->savedHp >= 0 || ((u16) ((struct EnemyPlacementRecord *) o)->savedHp) == 0x8182))
       {
-        if (((struct EnemyListInfo3 *) o)->unk_1E == 0 || ((u16) ((struct EnemyListInfo3 *) o)->unk_1E) == 0x8182)
-          ((struct EnemyListInfo3 *) o)->unk_1E = 0;
+        if (((struct EnemyPlacementRecord *) o)->savedHp == 0 || ((u16) ((struct EnemyPlacementRecord *) o)->savedHp) == 0x8182)
+          ((struct EnemyPlacementRecord *) o)->savedHp = 0;
         Placement_SpawnEffect8B(o);
       }
       o++;
@@ -739,21 +739,21 @@ void EnemyList_SpawnInitial(void *b)
 
 typedef struct { u8 p0[2]; s8 f2; u8 p3[0x1B]; s16 f1E; } Rc_035F44;
 
-void EnemyList_SpawnSection(struct EnemyListInfo2 *b)
+void EnemyList_SpawnSection(struct EnemyListHeader *b)
 {
-  struct EnemyListInfo2 *a;
+  struct EnemyListHeader *a;
   Rc_035F44 *o;
   u32 i;
   if (b != 0)
   {
     a = b;
-    o = ((u8 *) a) + a->unk_0C;
-    for (i = 0; i < a->unk_02; i++)
+    o = ((u8 *) a) + a->recordsOffset;
+    for (i = 0; i < a->recordCount; i++)
     {
-      if (((struct EnemyListInfo *) o)->unk_02 == gGameState.unk_196 && (((struct EnemyListInfo *) o)->unk_1E >= 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182))
+      if (((struct EnemyPlacement *) o)->section == gGameState.currentSection && (((struct EnemyPlacement *) o)->spawnState >= 0 || ((u16) ((struct EnemyPlacement *) o)->spawnState) == 0x8182))
       {
-        if (((struct EnemyListInfo *) o)->unk_1E == 0 || ((u16) ((struct EnemyListInfo *) o)->unk_1E) == 0x8182)
-          ((struct EnemyListInfo *) o)->unk_1E = 0;
+        if (((struct EnemyPlacement *) o)->spawnState == 0 || ((u16) ((struct EnemyPlacement *) o)->spawnState) == 0x8182)
+          ((struct EnemyPlacement *) o)->spawnState = 0;
         Placement_SpawnEffect8B(o);
       }
       o++;
@@ -764,17 +764,17 @@ void EnemyList_SpawnSection(struct EnemyListInfo2 *b)
 
 s32 EnemyList_IsSectionCleared(u8 *arg0)
 {
-  struct EnemyListInfo2 *h = gGameState.unk_C8;
+  struct EnemyListHeader *h = gGameState.enemyList;
   u8 *p;
   u32 i;
   if (h == 0)
   {
     return 0;
   }
-  p = ((u8 *) h) + h->unk_0C;
-  for (i = 0; i < h->unk_02; i++, p += 32)
+  p = ((u8 *) h) + h->recordsOffset;
+  for (i = 0; i < h->recordCount; i++, p += 32)
   {
-    if (p != arg0 && ((struct EnemyListInfo *) p)->unk_02 == M2C_FIELD(arg0, s8 *, 2) && ((struct EnemyListInfo *) p)->unk_1E != -1)
+    if (p != arg0 && ((struct EnemyPlacement *) p)->section == M2C_FIELD(arg0, s8 *, 2) && ((struct EnemyPlacement *) p)->spawnState != -1)
     {
       return 0;
     }
@@ -785,7 +785,7 @@ s32 EnemyList_IsSectionCleared(u8 *arg0)
 
 s32 EnemyList_GetSpecialIndex(u8 *arg0)
 {
-  struct EnemyListInfo2 *h = gGameState.unk_C8;
+  struct EnemyListHeader *h = gGameState.enemyList;
   u8 *p;
   s32 i;
   s32 n;
@@ -794,10 +794,10 @@ s32 EnemyList_GetSpecialIndex(u8 *arg0)
     return 0;
   }
   n = 0;
-  p = ((u8 *) h) + h->unk_0C;
-  for (i = 0; i < h->unk_02; i++, p += 32)
+  p = ((u8 *) h) + h->recordsOffset;
+  for (i = 0; i < h->recordCount; i++, p += 32)
   {
-    if (((struct EnemyListInfo *) p)->unk_18 == 1 || ((struct EnemyListInfo *) p)->unk_18 == 2)
+    if (((struct EnemyPlacement *) p)->unk_18 == 1 || ((struct EnemyPlacement *) p)->unk_18 == 2)
     {
       if (p == arg0)
       {
@@ -867,7 +867,7 @@ struct Entity *Pango_Spawn(s32 x, s32 y, s32 z, s32 d, s32 e)
   M2C_FIELD(st, u8 *, 0x25) = d;
   M2C_FIELD(st, s8 *, 0x27) = 2;
   M2C_FIELD(st, s8 *, 0x26) = 0;
-  st->unk_28 = 0;
+  st->chargeTimer = 0;
   Player_BindCharacterRecord(p, M2C_FIELD(st, u8 *, 0x25), M2C_FIELD(st, s8 *, 0x27));
   Player_LoadCharacterStats(p, M2C_FIELD(st, s8 *, 0x27));
   n = ((s32 (*)(void *)) Player_GetAttackType)(p);
@@ -880,16 +880,16 @@ struct Entity *Pango_Spawn(s32 x, s32 y, s32 z, s32 d, s32 e)
   p->flags |= 0x8000000;
   Accessory_LoadEffects(p);
   Player_SetupMoveModeForMap(p, 20, 12, 16);
-  if (gGameState.unk_158 != M2C_FIELD(st, s8 *, 0x27))
+  if (gGameState.activeCharacter != M2C_FIELD(st, s8 *, 0x27))
   {
     ((s32 (*)()) Entity_Clear)(p);
     p = 0;
   }
   else
   {
-    ((Ent_0360E8 **) (&gGameState.unk_134))[M2C_FIELD(st, u8 *, 0x25)] = p;
+    ((Ent_0360E8 **) (&gGameState.playerEntity))[M2C_FIELD(st, u8 *, 0x25)] = p;
     Portrait_LoadDefault(1);
-    gGameState.unk_198 = p;
+    gGameState.cameraTarget = p;
     Player_RefreshAccessoryState(p);
   }
   out:
@@ -974,7 +974,7 @@ s32 Pango_HandleMoveInput(struct Entity *arg0)
   u16 temp_r1;
   u16 temp_r4;
   v0 = &gGameState;
-  temp_r1 = ((struct PlayerInfo4 *) (arg0->unk_2C * 8 + ((u8 *) v0)))->unk_140 & 0xF0;
+  temp_r1 = ((struct PlayerSlotView *) (arg0->unk_2C * 8 + ((u8 *) v0)))->keysHeld & 0xF0;
   if (temp_r1 != 0)
   {
     temp_r4 = DPad_ToDir8(temp_r1);
@@ -1033,7 +1033,7 @@ void Pango_AttackStartPunch(u8 *arg0)
   arg0[3] = 9;
 }
 
-void Pango_AttackStartNormalBomb(struct PlayerInfo3 *arg0, u16 arg1)
+void Pango_AttackStartNormalBomb(struct PangoEntity *arg0, u16 arg1)
 {
   (*((Game_0364FC *) &gGameState)).k[((Ent_0364FC *) arg0)->f2C].b;
   if (((Ent_0364FC *) arg0)->st->flags & 0x1000)
@@ -1046,7 +1046,7 @@ void Pango_AttackStartNormalBomb(struct PlayerInfo3 *arg0, u16 arg1)
   ((Ent_0364FC *) arg0)->f3 = 1;
 }
 
-void Pango_AttackStartManyBomb(struct PlayerInfo3 *arg0, u16 arg1)
+void Pango_AttackStartManyBomb(struct PangoEntity *arg0, u16 arg1)
 {
   (*((Game_036574 *) &gGameState)).k[((Ent_036574 *) arg0)->f2C].b;
   if (((Ent_036574 *) arg0)->st->flags & 0x1000)
@@ -1084,7 +1084,7 @@ void Pango_AttackStartPineapple(u8 *arg0, u16 arg1)
   arg0[3] = 5;
 }
 
-void Pango_AttackStartBigBomb(struct PlayerInfo3 *arg0, u16 arg1)
+void Pango_AttackStartBigBomb(struct PangoEntity *arg0, u16 arg1)
 {
   (*((Game_036640 *) &gGameState)).k[((Ent_036640 *) arg0)->f2C].b;
   if (((Ent_036640 *) arg0)->st->flags & 0x1000)
@@ -1097,18 +1097,18 @@ void Pango_AttackStartBigBomb(struct PlayerInfo3 *arg0, u16 arg1)
   ((Ent_036640 *) arg0)->f3 = 7;
 }
 
-void Pango_AttackStartNone(struct PlayerInfo3 *arg0)
+void Pango_AttackStartNone(struct PangoEntity *arg0)
 {
-  arg0->unk_02 = 2;
-  arg0->unk_03 = 0;
+  arg0->state = 2;
+  arg0->substate = 0;
 }
 
 extern void (*const gPangoAttackStartFuncs_0366C4[])(void *arg0, u16 arg1) __asm__("gPangoAttackStartFuncs");
 
 void Pango_AttackStart(struct Entity *arg0, u16 arg1)
 {
-  struct GuntzState6Attack *p = arg0->stats->unk_04;
-  gPangoAttackStartFuncs_0366C4[p->unk_00](arg0, arg1);
+  struct AttackRecord *p = arg0->stats->unk_04;
+  gPangoAttackStartFuncs_0366C4[p->type](arg0, arg1);
 }
 
 void Pango_AttackInit(struct Entity *arg0)
@@ -1303,7 +1303,7 @@ void Pango_PunchInit(struct Entity *arg0)
 
 void Pango_PunchUpdate(struct Entity *arg0)
 {
-  arg0->stats->unk_2A++;
+  arg0->stats->comboTimer++;
   if (ENTITY_DATA(arg0, PlayerData)->unk_00 == 0 && ((s32 (*)(u8 *)) Sprite_GetFrame)(arg0->sprite) == 2)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
@@ -1335,7 +1335,7 @@ void Pango_EnterKnockback(struct Entity *p)
   {
     if (((s32 (*)(void *)) Player_GetChargeTimer)(p) == 0)
       Sound_StopPlayers(32);
-    Dir8_ToScaledVector(*((u16 *) (&p->stats->unk_3C)), (struct Entity *) &v, p->stats->unk_40, p->stats->unk_44);
+    Dir8_ToScaledVector(*((u16 *) (&p->stats->unk_3C)), (struct Entity *) &v, p->stats->knockbackSpeed, p->stats->knockbackDivisor);
     if (((s32) p->stats->unk_2C) & 0x1000)
     {
       p->velX = v.x / 2;
@@ -1400,7 +1400,7 @@ void Pango_KnockbackEnd(struct Entity *arg0)
   arg0->velZ = 0;
   arg0->accelX = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(temp_r5, PlayerData)->unk_18 = 0xA;
+  ENTITY_DATA(temp_r5, PlayerData)->invincibilityTimer = 0xA;
   arg0->flags |= 0x40000;
 }
 
@@ -1409,10 +1409,10 @@ void Pango_Knockback(struct Entity *arg0)
   gPangoKnockbackFuncs[arg0->substate](arg0);
 }
 
-struct TimeLimitInfo *Pango_EnterDeath(struct TimeLimitInfo *arg0)
+struct TimeLimitEntity *Pango_EnterDeath(struct TimeLimitEntity *arg0)
 {
-  arg0->unk_02 = 5;
-  arg0->unk_03 = 0;
+  arg0->state = 5;
+  arg0->substate = 0;
   return arg0;
 }
 
@@ -1508,10 +1508,10 @@ void Pango_Status6Init(struct Entity *arg0)
 void Pango_Status6Update(struct Entity *arg0)
 {
   struct GameState *v0;
-  struct GuntzState6Attack *temp_r4;
+  struct AttackRecord *temp_r4;
   struct Stats *temp_r6;
   v0 = &gGameState;
-  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerInfo4 *) (8 * arg0->unk_2C + ((u8 *) v0)))->unk_140);
+  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (8 * arg0->unk_2C + ((u8 *) v0)))->keysHeld);
   temp_r6 = arg0->stats;
   if (0 == Pango_CheckAttackInput(arg0))
   {
@@ -1661,12 +1661,12 @@ void Pango_Special1Init(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(0x27);
-    Character_PlayVoice(gGameState.unk_158, 3);
+    Character_PlayVoice(gGameState.activeCharacter, 3);
   }
   else
   {
     SpeechText_Show(0x28);
-    Character_PlayVoice(gGameState.unk_158, 4);
+    Character_PlayVoice(gGameState.activeCharacter, 4);
   }
   arg0->direction = 0;
   Player_SetAnimByMoveMode(arg0, 0xB, 1);
@@ -1714,7 +1714,7 @@ void Pango_Special1Apex(struct Entity *arg0)
     arg0->velY = 0;
     arg0->accelY = 0;
     arg0->substate += 1;
-    Character_PlayVoice(gGameState.unk_158, 5);
+    Character_PlayVoice(gGameState.activeCharacter, 5);
     SpeechText_ShowForDuration(0x29, 0x96);
     ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x40;
     ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
@@ -1742,7 +1742,7 @@ void Pango_Special1Hover(struct Entity *arg0)
 void Pango_Special1ThrowBombs(struct Entity *arg0)
 {
   struct Stats *s = arg0->stats;
-  struct GuntzState6Attack *old = s->unk_04;
+  struct AttackRecord *old = s->unk_04;
   s32 z;
   s->unk_04 = gUnk_08251550;
   z = 0;
@@ -1814,12 +1814,12 @@ void Pango_Special2Init(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(0x27);
-    Character_PlayVoice(gGameState.unk_158, 3);
+    Character_PlayVoice(gGameState.activeCharacter, 3);
   }
   else
   {
     SpeechText_Show(0x28);
-    Character_PlayVoice(gGameState.unk_158, 4);
+    Character_PlayVoice(gGameState.activeCharacter, 4);
   }
   Player_SetAnimByMoveMode(arg0, 0xB, 1);
   arg0->velX = 0;
@@ -1839,7 +1839,7 @@ void Pango_Special2Start(struct Entity *arg0)
   {
     Player_SetAnimByMoveMode(arg0, 4, 1);
     SpeechText_ShowForDuration(42, 150);
-    Character_PlayVoice(gGameState.unk_158, 6);
+    Character_PlayVoice(gGameState.activeCharacter, 6);
     ENTITY_DATA(arg0, PlayerData)->unk_04 = v;
     ENTITY_DATA(arg0, PlayerData)->unk_08 = 40;
     m4aSongNumStart(77);
@@ -1851,7 +1851,7 @@ void Pango_Special2Update(struct Entity *p)
 {
   u16 key = (*((Game_03727C *) &gGameState)).k[((Ent_03727C *) p)->f2C].a & 0x30F;
   struct Stats *st;
-  struct GuntzState6Attack *old;
+  struct AttackRecord *old;
   s32 f;
   Pango_HandleMoveInput(p);
   st = ((Ent_03727C *) p)->st;

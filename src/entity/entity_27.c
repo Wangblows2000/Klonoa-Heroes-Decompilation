@@ -35,7 +35,7 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
   struct Entity27Stats *t = arg1->stats;
   s32 big;
   s32 n;
-  if (q->unk_02 & 0x8000)
+  if (q->flags & 0x8000)
   {
     return;
   }
@@ -47,20 +47,20 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
   }
   if (arg4 != 3 && arg3 >= 0)
   {
-    if (q->unk_02 & 0x400)
+    if (q->flags & 0x400)
     {
       if (big)
       {
-        q->unk_04 = arg2;
+        q->direction = arg2;
         arg1->state = 0xF;
       }
-      q->unk_02 |= 0x100;
+      q->flags |= 0x100;
     }
     else
     {
       if (arg2 == (arg1->direction + 3 & 7) || arg2 == (arg1->direction + 4 & 7) || arg2 == (arg1->direction + 5 & 7))
       {
-        t->unk_00 = q->unk_08;
+        t->hp = q->lastHp;
         if (big)
         {
           q->unk_06 = 8;
@@ -72,18 +72,18 @@ void Entity27_OnHit(s32 arg0, struct Entity *arg1, s32 arg2, s32 arg3, s32 arg4)
       {
         if (big)
         {
-          if (q->unk_02 & 0x200)
+          if (q->flags & 0x200)
           {
             q->unk_06 = 0x10;
             Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
           }
           else
           {
-            q->unk_04 = arg2;
+            q->direction = arg2;
             arg1->state = 0xF;
           }
         }
-        q->unk_02 |= 0x100;
+        q->flags |= 0x100;
       }
     }
   }

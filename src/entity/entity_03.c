@@ -6,7 +6,7 @@ void Entity03_OnHit(s32 arg0, struct Entity *e, s32 arg2, s32 arg3, s32 arg4)
   struct Entity03Stats *s = e->stats;
   if (arg4 != 3 && arg3 >= 0 && (arg2 == (e->direction + 3 & 7) || arg2 == (e->direction + 4 & 7) || arg2 == (e->direction + 5 & 7)))
   {
-    s->unk_00 = p->unk_08;
+    s->hp = p->lastHp;
     do
     {
       p->unk_06 = 8;
@@ -45,7 +45,7 @@ struct Entity *Entity03_SpawnType(struct Entity *self, s32 arg1)
     Sprite_SetAnim(p->sprite, p->direction, 2);
     a = p->stats;
     q = ENTITY_DATA(p, Entity03Data);
-    q->unk_08 = a->unk_00;
+    q->lastHp = a->hp;
     p->state = 1;
     r = p;
   }

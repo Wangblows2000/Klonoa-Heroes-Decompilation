@@ -8,8 +8,8 @@ void Entity7B_DrawRing(struct Entity *arg0)
   ((struct Entity *) &v)->posX = arg0->posY;
   for (i = 0, t = gSineTable; i < 256; i += 8)
   {
-    v.x = arg0->posX + (t[i + 64 & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 256;
-    ((struct Entity *) &v)->posY = arg0->posZ + (t[i & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->unk_08 / 384;
+    v.x = arg0->posX + (t[i + 64 & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->radius / 256;
+    ((struct Entity *) &v)->posY = arg0->posZ + (t[i & 0xFF] >> 4) * ENTITY_DATA(arg0, Entity7BData)->radius / 384;
     Sprite_Draw(arg0->sprite, &v, 0);
   }
 
@@ -33,10 +33,10 @@ struct Entity *Entity7B_Spawn(struct Vec3 *arg0, s32 arg1)
   p->posX = arg0->x;
   p->posY = arg0->y;
   p->posZ = arg0->z;
-  ENTITY_DATA(p, Entity7BData)->unk_00 = 0;
-  ENTITY_DATA(p, Entity7BData)->unk_04 = arg1;
-  ENTITY_DATA(p, Entity7BData)->unk_08 = 0;
-  ENTITY_DATA(p, Entity7BData)->unk_0C = arg1 / 0x10;
+  ENTITY_DATA(p, Entity7BData)->frameCount = 0;
+  ENTITY_DATA(p, Entity7BData)->startSpeed = arg1;
+  ENTITY_DATA(p, Entity7BData)->radius = 0;
+  ENTITY_DATA(p, Entity7BData)->radiusSpeed = arg1 / 0x10;
   p->state = 1;
   if (IsWorld10() != 0)
   {
@@ -59,13 +59,13 @@ void Entity7B_Update(struct Entity *self)
   s32 var_r0;
   u32 temp_r0_2;
   struct Entity *temp_r0;
-  if (ENTITY_DATA(self, Entity7BData)->unk_00 <= 0x1F)
+  if (ENTITY_DATA(self, Entity7BData)->frameCount <= 0x1F)
   {
-    ENTITY_DATA(self, Entity7BData)->unk_08 += ENTITY_DATA(self, Entity7BData)->unk_0C;
-    ENTITY_DATA(self, Entity7BData)->unk_0C -= ENTITY_DATA(self, Entity7BData)->unk_04 / 512;
+    ENTITY_DATA(self, Entity7BData)->radius += ENTITY_DATA(self, Entity7BData)->radiusSpeed;
+    ENTITY_DATA(self, Entity7BData)->radiusSpeed -= ENTITY_DATA(self, Entity7BData)->startSpeed / 512;
     if (self->state != 0)
     {
-      temp_r6 = ENTITY_DATA(self, Entity7BData)->unk_08 >> 8;
+      temp_r6 = ENTITY_DATA(self, Entity7BData)->radius >> 8;
       temp_r0 = Entity_FindTargetablePlayerInRadius(self, temp_r6 + 8);
       if (temp_r0 != 0)
       {
@@ -94,8 +94,8 @@ void Entity7B_Update(struct Entity *self)
       }
     }
   }
-  temp_r0_4 = ENTITY_DATA(self, Entity7BData)->unk_00 + 1;
-  ENTITY_DATA(self, Entity7BData)->unk_00 = temp_r0_4;
+  temp_r0_4 = ENTITY_DATA(self, Entity7BData)->frameCount + 1;
+  ENTITY_DATA(self, Entity7BData)->frameCount = temp_r0_4;
   if (temp_r0_4 > 0x34)
   {
     StatsPool_Free(self->stats);

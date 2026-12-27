@@ -3,38 +3,38 @@
 typedef struct St_s0040E8 { s16 f0, f2; u8 p4[0x10]; s16 f14; u8 p16[4]; s16 f1A; u8 p1C[0x10]; s16 f2C; u8 p2E[2]; s8 f30; } St_0040E8;
 typedef struct Ent_s0040E8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0040E8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0040E8;
 
-void ChainLink_Draw(struct ChainLinks *e, struct Sprite *spr)
+void ChainLink_Draw(struct ChainLink *e, struct Sprite *spr)
 {
   u16 m[4];
-  if (e->unk_02)
+  if (e->active)
   {
-    struct ChainLinkInfo4 *o = e->unk_44;
-    Ent_0040E8 *t = e->unk_48;
-    s32 a = e->unk_50;
+    struct ChainLinkInfo4 *o = e->armSideLink;
+    Ent_0040E8 *t = e->bodySideLink;
+    s32 a = e->angle;
     if (a == -1)
     {
       if (t)
       {
         s32 y;
         s32 x;
-        y = o->unk_0C - o->unk_08 - (t->z - t->y);
-        x = o->unk_04 - t->x;
+        y = o->posZ - o->posY - (t->z - t->y);
+        x = o->posX - t->x;
         a = ArcTan2(x << 8 >> 16, y << 8 >> 16) >> 8;
       }
       else
       {
         s32 y;
         s32 x;
-        y = o->unk_0C - o->unk_08 - (e->unk_0C - e->unk_08);
-        x = o->unk_04 - e->unk_04;
+        y = o->posZ - o->posY - (e->posZ - e->posY);
+        x = o->posX - e->posX;
         a = ArcTan2(x << 8 >> 16, y << 8 >> 16) >> 8;
       }
     }
     a -= 0x40;
     a &= 0xFF;
     ((void (*)(s32, u16 *)) Affine_SetRotation)(a, m);
-    Sprite_SetAffine(spr, ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct AffineInfo *) m)->unk_00, ((struct AffineInfo *) m)->unk_02, ((struct AffineInfo *) m)->unk_04, ((struct AffineInfo *) m)->unk_06), 0);
-    Sprite_DrawAffine(spr, &e->unk_04, 0);
+    Sprite_SetAffine(spr, ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct AffineMatrix *) m)->pa, ((struct AffineMatrix *) m)->pb, ((struct AffineMatrix *) m)->pc, ((struct AffineMatrix *) m)->pd), 0);
+    Sprite_DrawAffine(spr, &e->posX, 0);
   }
 }
 
@@ -43,18 +43,18 @@ struct ChainLinkInfo *ChainLink_Init(struct ChainLinkInfo *arg0, struct Entity86
   s32 temp_r1;
   s32 temp_r2;
   s32 temp_r2_2;
-  arg0->unk_02 = 1;
+  arg0->active = 1;
   *((void **) (&arg0->unk_04[64])) = arg1;
   *((s32 *) (&arg0->unk_04[68])) = 0;
   *((s32 *) (&arg0->unk_04[72])) = 1;
   *((s32 *) (&arg0->unk_04[76])) = arg2;
-  temp_r2 = arg1->unk_04;
+  temp_r2 = arg1->posX;
   *((s32 *) (&arg0->unk_04[24])) = temp_r2;
   *((s32 *) (&arg0->unk_04)) = temp_r2;
-  temp_r2_2 = arg1->unk_08;
+  temp_r2_2 = arg1->posY;
   *((s32 *) (&arg0->unk_04[28])) = temp_r2_2;
   *((s32 *) (&arg0->unk_04[4])) = temp_r2_2;
-  temp_r1 = arg1->unk_0C;
+  temp_r1 = arg1->posZ;
   *((s32 *) (&arg0->unk_04[32])) = temp_r1;
   *((s32 *) (&arg0->unk_04[8])) = temp_r1;
   *((s32 *) (&arg0->unk_04[12])) = 0;
@@ -68,82 +68,82 @@ typedef struct { s32 x, y, z; } V3_0041B8;
 typedef struct St_s0041B8 { s16 f0, f2; u8 p4[0x28]; s16 f2C; u8 p2E[2]; s8 f30; } St_0041B8;
 typedef struct Ent_s0041B8 { u8 f0, f1, f2, f3; s32 x, y, z, vx, vy, vz, ax, ay, az; u8 p28[4]; s8 f2C, f2D, f2E, dir; u32 flags; void *spr; struct St_s0041B8 *st; void *cb; u8 p40[4]; s32 f44, f48, f4C, f50, f54, f58; } Ent_0041B8;
 
-void ChainLink_Update(struct ChainLinks *e)
+void ChainLink_Update(struct ChainLink *e)
 {
   V3_0041B8 v;
   struct Vec3 w;
   struct ChainLinkInfo2 *o;
   struct ChainLinkInfo3 *t;
   Ent_0041B8 *c;
-  if (e->unk_02 == 0)
+  if (e->active == 0)
     return;
-  o = e->unk_44;
-  t = e->unk_48;
+  o = e->armSideLink;
+  t = e->bodySideLink;
   if (t == 0 && e->unk_4C < 0)
   {
-    e->unk_02 = 0;
+    e->active = 0;
     return;
   }
-  v.x = o->unk_04 - e->unk_04;
-  ((struct Entity *) &v)->posX = o->unk_08 - e->unk_08;
-  ((struct Entity *) &v)->posY = o->unk_0C - e->unk_0C;
+  v.x = o->posX - e->posX;
+  ((struct Entity *) &v)->posX = o->posY - e->posY;
+  ((struct Entity *) &v)->posY = o->posZ - e->posZ;
   if (((struct Entity *) &v)->posX > 0x100)
-    e->unk_08 = o->unk_08 - 0x100;
+    e->posY = o->posY - 0x100;
   else
     if (((struct Entity *) &v)->posX < -0x100)
-    e->unk_08 = o->unk_08 + 0x100;
+    e->posY = o->posY + 0x100;
   if (VecXZ_ClampLength((struct Entity *) &v, 0x700) > 0x700)
   {
-    e->unk_04 = o->unk_04 - v.x;
-    e->unk_0C = o->unk_0C - ((struct Entity *) &v)->posY;
-    e->unk_50 = -1;
+    e->posX = o->posX - v.x;
+    e->posZ = o->posZ - ((struct Entity *) &v)->posY;
+    e->angle = -1;
   }
   if (t)
     return;
   c = ((struct ChainLinkWork *) gSharedWork)->unk_20;
-  if (((struct ChainLinkWork *) gSharedWork)->unk_07 & 4)
+  if (((struct ChainLinkWork *) gSharedWork)->partCommands & 4)
     w.x = c->x - 0xE00;
   else
     w.x = c->x + 0xE00;
   w.y = c->y + 0x1200;
   w.z = c->z;
-  v.x = w.x - e->unk_04;
-  ((struct Entity *) &v)->posX = w.y - e->unk_08;
-  ((struct Entity *) &v)->posY = w.z - e->unk_0C;
+  v.x = w.x - e->posX;
+  ((struct Entity *) &v)->posX = w.y - e->posY;
+  ((struct Entity *) &v)->posY = w.z - e->posZ;
   if (((struct Entity *) &v)->posX > 0x100)
-    e->unk_08 = w.y - 0x100;
+    e->posY = w.y - 0x100;
   else
     if (((struct Entity *) &v)->posX < -0x100)
-    e->unk_08 = w.y + 0x100;
+    e->posY = w.y + 0x100;
   if (VecXZ_ClampLength((struct Entity *) &v, 0x380) > 0x380)
   {
-    e->unk_04 = w.x - v.x;
-    e->unk_0C = w.z - ((struct Entity *) &v)->posY;
+    e->posX = w.x - v.x;
+    e->posZ = w.z - ((struct Entity *) &v)->posY;
   }
-  for (o = e->unk_44;; o = o->unk_44)
+  for (o = e->armSideLink;; o = o->armSideLink)
   {
-    t = o->unk_48;
-    v.x = t->unk_04 - o->unk_04;
-    ((struct Entity *) &v)->posX = t->unk_08 - o->unk_08;
-    ((struct Entity *) &v)->posY = t->unk_0C - o->unk_0C;
+    t = o->bodySideLink;
+    v.x = t->posX - o->posX;
+    ((struct Entity *) &v)->posX = t->posY - o->posY;
+    ((struct Entity *) &v)->posY = t->posZ - o->posZ;
     if (((struct Entity *) &v)->posX > 0x100)
-      o->unk_08 = t->unk_08 - 0x100;
+      o->posY = t->posY - 0x100;
     else
       if (((struct Entity *) &v)->posX < -0x100)
-      o->unk_08 = t->unk_08 + 0x100;
+      o->posY = t->posY + 0x100;
     if (VecXZ_ClampLength((struct Entity *) &v, 0x700) > 0x700)
     {
-      o->unk_04 = t->unk_04 - v.x;
-      o->unk_0C = t->unk_0C - ((struct Entity *) &v)->posY;
+      o->posX = t->posX - v.x;
+      o->posZ = t->posZ - ((struct Entity *) &v)->posY;
     }
-    if (o == ((struct ChainLinkWork *) gSharedWork)->unk_40 || o == ((struct ChainLinkWork *) gSharedWork)->unk_44)
+    if (o == ((struct ChainLinkWork *) gSharedWork)->leftArm || o == ((struct ChainLinkWork *) gSharedWork)->rightArm)
       break;
   }
 
-  if (((struct ChainLinkWork *) gSharedWork)->unk_48 & 1)
+  if (((struct ChainLinkWork *) gSharedWork)->chainReleased & 1)
   {
-    o = e->unk_44;
-    o->unk_48 = 0;
+    o = e->armSideLink;
+    o->bodySideLink = 0;
     e->unk_4C = -1;
   }
 }

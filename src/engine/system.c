@@ -1,31 +1,31 @@
 #include "global.h"
 
-s32 Save_WriteSection(struct SaveInfo4 *a, s32 b, u32 c, struct SaveInfo *d)
+s32 Save_WriteSection(struct SaveWriteBuffer *a, s32 b, u32 c, struct SaveProgressHeader *d)
 {
   struct MapFlags *p;
   s32 n;
   switch (c)
   {
     case 0:
-      d->unk_50 = b;
+      d->mapFlagsPosition = b;
       n = 0x800;
       p = &gMapFlags;
       goto z;
 
     case 1:
-      d->unk_54 = b;
+      d->eventFlagsPosition = b;
       p = gEventFlags;
       n = 0x80;
       goto z;
 
     case 2:
-      d->unk_58 = b;
+      d->seenEventsPosition = b;
       p = gSeenEventFlags;
       n = 0x40;
       goto z;
 
     case 3:
-      d->unk_5C = b;
+      d->globalVarsPosition = b;
       n = 0x200;
       p = (u8 *) ((struct MapFlags *) &gGlobalVars);
       z:
@@ -36,47 +36,47 @@ s32 Save_WriteSection(struct SaveInfo4 *a, s32 b, u32 c, struct SaveInfo *d)
   return b;
 }
 
-s32 Save_WriteProgress(struct SaveInfo4 *arg0)
+s32 Save_WriteProgress(struct SaveWriteBuffer *arg0)
 {
-  struct SaveInfo s;
+  struct SaveProgressHeader s;
   s32 n;
-  s.unk_00 = 16;
-  s.unk_02 = 0x60;
-  s.unk_04 = 0xAC0;
-  s.unk_06 = gProgressWorld;
-  s.unk_07 = gProgressStage;
-  s.unk_08 = gProgressStep;
-  s.unk_0A = gPartySkills;
-  if (((s8) gGameState.unk_D0) == 0)
+  s.magic = 16;
+  s.headerSize = 0x60;
+  s.sectionsSize = 0xAC0;
+  s.storyWorld = gProgressWorld;
+  s.storyStage = gProgressStage;
+  s.storyStep = gProgressStep;
+  s.partySkills = gPartySkills;
+  if (((s8) gGameState.nextWorld) == 0)
     Party_RestoreMembers();
-  s.unk_0B = gPartyMembers;
-  s.unk_0C = gGameState.unk_160;
-  s.unk_10 = gGameState.unk_105;
-  s.unk_11 = (gGameState.unk_FA & 0xF) << 4 | ((u8) gGameState.unk_F9) & 0xF;
-  if (((s8) ((u8) gGameState.unk_CC)) == 10 && ((s8) gGameState.unk_120) == 3)
-    s.unk_14 = 20;
+  s.partyMembers = gPartyMembers;
+  s.money = gGameState.money;
+  s.windowFrame = gGameState.windowFrame;
+  s.options = (gGameState.messagesEnabled & 0xF) << 4 | ((u8) gGameState.buttonSetting) & 0xF;
+  if (((s8) ((u8) gGameState.world)) == 10 && ((s8) gGameState.stageResult) == 3)
+    s.nextWorld = 20;
   else
-    s.unk_14 = gGameState.unk_D0;
-  s.unk_15 = gGameState.unk_D1;
-  s.unk_16 = gGameState.unk_D2;
-  s.unk_17 = gGameState.unk_D3;
-  s.unk_13 = gGameState.unk_158;
+    s.nextWorld = gGameState.nextWorld;
+  s.nextStage = gGameState.nextStage;
+  s.nextArea = gGameState.nextArea;
+  s.nextEntrance = gGameState.nextEntrance;
+  s.activeCharacter = gGameState.activeCharacter;
   s.unk_18 = 0;
   s.unk_1C = 0;
-  Character_GetSaveFields(0, &s.unk_20, &s.unk_22, &s.unk_24, &s.unk_26, &s.unk_28);
-  Character_GetSaveFields(1, &s.unk_30, &s.unk_32, &s.unk_34, &s.unk_36, &s.unk_38);
-  Character_GetSaveFields(2, &s.unk_40, &s.unk_42, &s.unk_44, &s.unk_46, &s.unk_48);
-  s.unk_2C = gPartyMemberRanks.unk_00;
-  s.unk_3C = gPartyMemberRanks.unk_01;
-  s.unk_4C = gPartyMemberRanks.unk_02;
-  s.unk_12 = Random_Next() & 3;
-  n = s.unk_02 / 4;
-  switch (s.unk_12)
+  Character_GetSaveFields(0, &s.klonoaLevel, &s.klonoaExp, &s.klonoaHp, &s.klonoaGauge, &s.klonoaAilments);
+  Character_GetSaveFields(1, &s.guntzLevel, &s.guntzExp, &s.guntzHp, &s.guntzGauge, &s.guntzAilments);
+  Character_GetSaveFields(2, &s.pangoLevel, &s.pangoExp, &s.pangoHp, &s.pangoGauge, &s.pangoAilments);
+  s.klonoaMedal = gPartyMemberRanks.klonoaRank;
+  s.guntzMedal = gPartyMemberRanks.guntzRank;
+  s.pangoMedal = gPartyMemberRanks.pangoRank;
+  s.sectionOrder = Random_Next() & 3;
+  n = s.headerSize / 4;
+  switch (s.sectionOrder)
   {
     case 0:
 
     default:
-      s.unk_12 = 0;
+      s.sectionOrder = 0;
       n = Save_WriteSection(arg0, n, 0, &s);
       n = Save_WriteSection(arg0, n, 1, &s);
       n = Save_WriteSection(arg0, n, 2, &s);
@@ -106,14 +106,14 @@ s32 Save_WriteProgress(struct SaveInfo4 *arg0)
 
   }
 
-  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_WriteWords)(arg0, 0, &s, s.unk_02);
+  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_WriteWords)(arg0, 0, &s, s.headerSize);
   n *= 4;
-  if (n == s.unk_02 + s.unk_04)
+  if (n == s.headerSize + s.sectionsSize)
     return n;
   return 0;
 }
 
-s32 Save_ReadWords(struct SaveWork *a, s32 b, struct MapFlags *c, u32 d)
+s32 Save_ReadWords(struct SaveBuffer *a, s32 b, struct MapFlags *c, u32 d)
 {
   u32 i;
   d >>= 2;
@@ -129,7 +129,7 @@ typedef struct { s16 f0, f2, f4, f6; s32 f8; u8 fC; u8 pD[3]; } SvRec_054804;
 typedef struct { u16 f0; s16 f2, f4; u8 f6, f7; u16 f8; u8 fA, fB; s32 fC; u8 f10, f11, f12, f13, f14, f15, f16, f17; u8 p18[8]; SvRec_054804 r[3]; s32 ofs[4]; } Sv_054804;
 struct G548_054804 { u8 p[0xCC]; u8 fCC; u8 pCD[3]; u8 fD0, fD1, fD2, fD3; u8 pD4[0x25]; u8 fF9, fFA; u8 pFB; u16 fFC, fFE; u8 p100[5]; u8 f105; u8 p106[0x52]; s32 f158; s32 f15C; s32 f160; };
 
-s32 Save_ReadProgress(struct SaveWork *arg0)
+s32 Save_ReadProgress(struct SaveBuffer *arg0)
 {
   Sv_054804 s;
   u32 n;
@@ -141,58 +141,58 @@ s32 Save_ReadProgress(struct SaveWork *arg0)
   if (s.f0 != 0x10)
     return 0;
   k = 0x800;
-  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->unk_50[0], &gMapFlags, k);
+  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->sectionPositions[0], &gMapFlags, k);
   n = k;
   n += 0x60;
-  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->unk_50[1], gEventFlags, 0x80);
+  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->sectionPositions[1], gEventFlags, 0x80);
   n += 0x80;
-  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->unk_50[2], gSeenEventFlags, 0x40);
+  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->sectionPositions[2], gSeenEventFlags, 0x40);
   n += 0x40;
   k = 0x200;
-  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->unk_50[3], (struct MapFlags *) &gGlobalVars, k);
+  ((s32 (*)(s32 a, s32 b, void *c, u32 d)) Save_ReadWords)(arg0, ((struct MapFlags *) &s)->sectionPositions[3], (struct MapFlags *) &gGlobalVars, k);
   n += k;
-  if (n != ((struct MapFlags *) &s)->unk_02 + ((struct MapFlags *) &s)->unk_04)
+  if (n != ((struct MapFlags *) &s)->headerSize + ((struct MapFlags *) &s)->sectionsSize)
     return 0;
-  gProgressWorld = ((struct MapFlags *) &s)->unk_06;
-  gProgressStage = ((struct MapFlags *) &s)->unk_07;
-  gProgressStep = ((struct MapFlags *) &s)->unk_08;
-  gPartySkills = ((struct MapFlags *) &s)->unk_0A;
-  gPartyMembers = ((struct MapFlags *) &s)->unk_0B;
-  gPartyMemberRanks.unk_00 = ((struct MapFlags *) &s)->unk_2C;
-  gPartyMemberRanks.unk_01 = ((struct MapFlags *) &s)->unk_3C;
-  gPartyMemberRanks.unk_02 = ((struct MapFlags *) &s)->unk_4C;
-  gGameState.unk_160 = ((struct MapFlags *) &s)->unk_0C;
-  gGameState.unk_105 = ((struct MapFlags *) &s)->unk_10;
-  gGameState.unk_F9 = (n2 = ((struct MapFlags *) &s)->unk_11 & 0xF);
-  gGameState.unk_FA = ((struct MapFlags *) &s)->unk_11 >> 4;
-  if (((u8) gGameState.unk_F9) == 0)
+  gProgressWorld = ((struct MapFlags *) &s)->storyWorld;
+  gProgressStage = ((struct MapFlags *) &s)->storyStage;
+  gProgressStep = ((struct MapFlags *) &s)->storyStep;
+  gPartySkills = ((struct MapFlags *) &s)->partySkills;
+  gPartyMembers = ((struct MapFlags *) &s)->partyMembers;
+  gPartyMemberRanks.klonoaRank = ((struct MapFlags *) &s)->klonoaMedal;
+  gPartyMemberRanks.guntzRank = ((struct MapFlags *) &s)->guntzMedal;
+  gPartyMemberRanks.pangoRank = ((struct MapFlags *) &s)->pangoMedal;
+  gGameState.money = ((struct MapFlags *) &s)->money;
+  gGameState.windowFrame = ((struct MapFlags *) &s)->windowFrame;
+  gGameState.buttonSetting = (n2 = ((struct MapFlags *) &s)->options & 0xF);
+  gGameState.messagesEnabled = ((struct MapFlags *) &s)->options >> 4;
+  if (((u8) gGameState.buttonSetting) == 0)
   {
-    gGameState.unk_FC = 0x200;
-    gGameState.unk_FE = 0x100;
+    gGameState.shoulderKey1 = 0x200;
+    gGameState.shoulderKey2 = 0x100;
   }
   else
   {
-    gGameState.unk_FC = 0x100;
-    gGameState.unk_FE = 0x200;
+    gGameState.shoulderKey1 = 0x100;
+    gGameState.shoulderKey2 = 0x200;
   }
-  gGameState.unk_D0 = ((struct MapFlags *) &s)->unk_14;
-  gGameState.unk_D1 = ((struct MapFlags *) &s)->unk_15;
-  gGameState.unk_D2 = ((struct MapFlags *) &s)->unk_16;
-  gGameState.unk_D3 = ((struct MapFlags *) &s)->unk_17;
-  gGameState.unk_CC = ((struct MapFlags *) &s)->unk_14;
-  gGameState.unk_158 = ((struct MapFlags *) &s)->unk_13;
+  gGameState.nextWorld = ((struct MapFlags *) &s)->nextWorld;
+  gGameState.nextStage = ((struct MapFlags *) &s)->nextStage;
+  gGameState.nextArea = ((struct MapFlags *) &s)->nextArea;
+  gGameState.nextEntrance = ((struct MapFlags *) &s)->nextEntrance;
+  gGameState.world = ((struct MapFlags *) &s)->nextWorld;
+  gGameState.activeCharacter = ((struct MapFlags *) &s)->activeCharacter;
   Party_FixActiveMember();
-  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(0, ((struct MapFlags *) &s)->unk_20, ((struct MapFlags *) &s)->unk_22, ((struct MapFlags *) &s)->unk_24, ((struct MapFlags *) &s)->unk_26, ((struct MapFlags *) &s)->unk_28);
-  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(1, ((struct MapFlags *) &s)->unk_30, ((struct MapFlags *) &s)->unk_32, ((struct MapFlags *) &s)->unk_34, ((struct MapFlags *) &s)->unk_36, ((struct MapFlags *) &s)->unk_38);
-  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(2, ((struct MapFlags *) &s)->unk_40, ((struct MapFlags *) &s)->unk_42, ((struct MapFlags *) &s)->unk_44, ((struct MapFlags *) &s)->unk_46, ((struct MapFlags *) &s)->unk_48);
+  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(0, ((struct MapFlags *) &s)->klonoaLevel, ((struct MapFlags *) &s)->klonoaExp, ((struct MapFlags *) &s)->klonoaHp, ((struct MapFlags *) &s)->klonoaGauge, ((struct MapFlags *) &s)->klonoaAilments);
+  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(1, ((struct MapFlags *) &s)->guntzLevel, ((struct MapFlags *) &s)->guntzExp, ((struct MapFlags *) &s)->guntzHp, ((struct MapFlags *) &s)->guntzGauge, ((struct MapFlags *) &s)->guntzAilments);
+  ((void (*)(s32 a, s16 b, s16 c, s16 d, s16 e, s32 f)) Character_RestoreSaveFields)(2, ((struct MapFlags *) &s)->pangoLevel, ((struct MapFlags *) &s)->pangoExp, ((struct MapFlags *) &s)->pangoHp, ((struct MapFlags *) &s)->pangoGauge, ((struct MapFlags *) &s)->pangoAilments);
   Characters_RefreshAll();
   return n;
 }
 
 void Game_CheckSoftReset(void)
 {
-  u16 a = gInput.unk_08;
-  u16 b = gInput.unk_0A;
+  u16 a = gInput.heldKeys;
+  u16 b = gInput.pressedKeys;
   if ((a & 15) == 15 && b & 15)
   {
     Game_SoftReset();
@@ -203,8 +203,8 @@ void System_Init(void)
 {
   M2C_FIELD(&gInput, s8 *, 0) = 0;
   gInput.unk_00[1] = 0;
-  gInput.unk_38 = 0;
-  gInput.unk_56 = 0;
+  gInput.vblankCallback = 0;
+  gInput.randomSeed = 0;
   gInput.unk_58 = 0;
   gInput.unk_00[5] = 0;
   Keys_Init();
@@ -214,37 +214,37 @@ void System_Init(void)
 void System_ClearMemory(void)
 {
   volatile u32 t;
-  struct SystemInfo *d;
+  struct MemoryClearDma *d;
   t = 0;
   d = 0x40000D4;
-  d->unk_00 = &t;
-  d->unk_04 = 0x2000000;
-  d->unk_08 = 0x85010000;
-  d->unk_08;
+  d->src = &t;
+  d->dest = 0x2000000;
+  d->control = 0x85010000;
+  d->control;
   t = 0;
   d = 0x40000D4;
-  d->unk_00 = &t;
-  d->unk_04 = 0x3000000;
-  d->unk_08 = 0x85001F80;
-  d->unk_08;
+  d->src = &t;
+  d->dest = 0x3000000;
+  d->control = 0x85001F80;
+  d->control;
   t = 0;
   d = 0x40000D4;
-  d->unk_00 = &t;
-  d->unk_04 = 0x6000000;
-  d->unk_08 = 0x85006000;
-  d->unk_08;
+  d->src = &t;
+  d->dest = 0x6000000;
+  d->control = 0x85006000;
+  d->control;
   t = 0;
   d = 0x40000D4;
-  d->unk_00 = &t;
-  d->unk_04 = 0x5000000;
-  d->unk_08 = 0x85000100;
-  d->unk_08;
+  d->src = &t;
+  d->dest = 0x5000000;
+  d->control = 0x85000100;
+  d->control;
   t = 160;
   d = 0x40000D4;
-  d->unk_00 = &t;
-  d->unk_04 = 0x7000000;
-  d->unk_08 = 0x85000100;
-  d->unk_08;
+  d->src = &t;
+  d->dest = 0x7000000;
+  d->control = 0x85000100;
+  d->control;
 }
 
 struct D_054AA4 { u32 s, d, c; };
@@ -269,16 +269,16 @@ void Video_ClearVramAndPalette(void)
 void Keys_Init(void)
 {
   s32 i;
-  gInput.unk_08 = 0;
-  gInput.unk_0A = 0;
-  gInput.unk_0C = 0;
-  gInput.unk_0E = 0;
-  gInput.unk_10[0] = 32;
-  gInput.unk_10[1] = 0;
-  gInput.unk_10[2] = 4;
+  gInput.heldKeys = 0;
+  gInput.pressedKeys = 0;
+  gInput.repeatKeys = 0;
+  gInput.releasedKeys = 0;
+  gInput.repeatConfig[0] = 32;
+  gInput.repeatConfig[1] = 0;
+  gInput.repeatConfig[2] = 4;
   for (i = 15; i >= 0; i--)
   {
-    gInput.unk_18[i] = 0;
+    gInput.keyHoldFrames[i] = 0;
   }
 
 }
@@ -286,7 +286,7 @@ void Keys_Init(void)
 void Keys_SetRepeat(s32 arg0, s32 arg1)
 {
   M2C_FIELD(&gInput, s16 *, 0x10) = arg0;
-  gInput.unk_10[1] = arg1;
+  gInput.repeatConfig[1] = arg1;
 }
 
 void Keys_Update(void)
@@ -299,21 +299,21 @@ void Keys_Update(void)
   u16 i;
   u16 *p;
   k = *((volatile u16 *) 0x4000130) ^ 0x3FF;
-  old = gInput.unk_08;
-  gInput.unk_0A;
-  delay = gInput.unk_10[0];
-  cnt = gInput.unk_10[1]++;
-  rate = gInput.unk_10[2];
-  p = gInput.unk_18;
-  gInput.unk_08 = k;
-  gInput.unk_0A = k & ~old;
-  gInput.unk_0E = old & ~k;
-  gInput.unk_0C = gInput.unk_0A;
+  old = gInput.heldKeys;
+  gInput.pressedKeys;
+  delay = gInput.repeatConfig[0];
+  cnt = gInput.repeatConfig[1]++;
+  rate = gInput.repeatConfig[2];
+  p = gInput.keyHoldFrames;
+  gInput.heldKeys = k;
+  gInput.pressedKeys = k & ~old;
+  gInput.releasedKeys = old & ~k;
+  gInput.repeatKeys = gInput.pressedKeys;
   for (i = 0; i < 16; i++, k >>= 1, p++)
   {
     *p = (k & 1) ? (*p + 1) : (0);
     if (cnt % rate == 0 && *p > delay)
-      gInput.unk_0C |= 1 << i;
+      gInput.repeatKeys |= 1 << i;
   }
 
 }
@@ -341,8 +341,8 @@ void Intr_Init(void)
   struct Input *p;
   Intr_ClearVBlankFlag();
   p = &gInput;
-  p->unk_38 = 0;
-  p->unk_3C = 0;
+  p->vblankCallback = 0;
+  p->hblankCallback = 0;
   p->unk_40 = 0;
   d = 0x40000D4;
   d->s = 0x8000104;
@@ -354,30 +354,30 @@ void Intr_Init(void)
 
 void Intr_VBlank(void)
 {
-  struct IntrInfo *d;
+  struct VBlankDma *d;
   s8 i;
   m4aSoundVSync();
-  if (gGameState.unk_121)
+  if (gGameState.soundModeRequest)
   {
-    if (gGameState.unk_121 == 1)
+    if (gGameState.soundModeRequest == 1)
       Sound_SetMode97FC00();
     else
-      if (gGameState.unk_121 == 2)
+      if (gGameState.soundModeRequest == 2)
       Sound_SetMode93EC00();
-    gGameState.unk_121 = 0;
+    gGameState.soundModeRequest = 0;
   }
   d = 0x40000B0;
-  d->unk_00 = 0;
-  d->unk_04 = 0;
-  d->unk_08 = 0;
-  d->unk_08;
-  if (gGameState.unk_188 == 1)
+  d->src = 0;
+  d->dest = 0;
+  d->control = 0;
+  d->control;
+  if (gGameState.hblankDmaEnabled == 1)
   {
-    i = ((u8) gGameState.unk_189) & 1;
-    d->unk_00 = gGameState.unk_170[i];
-    d->unk_04 = gGameState.unk_178[i];
-    d->unk_08 = gGameState.unk_180[i];
-    d->unk_08;
+    i = ((u8) gGameState.hblankDmaBuffer) & 1;
+    d->src = gGameState.hblankDmaSrc[i];
+    d->dest = gGameState.hblankDmaDest[i];
+    d->control = gGameState.hblankDmaControl[i];
+    d->control;
   }
   ((void (*)(void)) Sound_Main)();
   {
@@ -389,15 +389,15 @@ void Intr_VBlank(void)
 
 void Intr_RunVBlankCallback(void)
 {
-  ((s32 (*)()) gInput.unk_38)();
+  ((s32 (*)()) gInput.vblankCallback)();
 }
 
 void Intr_SetVBlankCallback(s32 arg0)
 {
-  gInput.unk_38 = arg0;
+  gInput.vblankCallback = arg0;
   if (arg0 == 0)
   {
-    gInput.unk_38 = (s32) Intr_DummyCallback;
+    gInput.vblankCallback = (s32) Intr_DummyCallback;
   }
 }
 
@@ -421,32 +421,32 @@ void Intr_ClearHBlankFlag(void)
 
 void Intr_SetHBlankCallback(s32 arg0)
 {
-  gInput.unk_3C = arg0;
+  gInput.hblankCallback = arg0;
   if (arg0 == 0)
   {
-    gInput.unk_3C = (s32) Intr_DummyCallback;
+    gInput.hblankCallback = (s32) Intr_DummyCallback;
   }
 }
 
 void Intr_RunHBlankCallback(void)
 {
-  ((s32 (*)()) gInput.unk_3C)();
+  ((s32 (*)()) gInput.hblankCallback)();
 }
 
 void Intr_Timer3(void)
 {
-  ((s32 (*)()) gInput.unk_44)();
-  gGameState.unk_D8 = 1;
+  ((s32 (*)()) gInput.timer3Callback)();
+  gGameState.timer3Fired = 1;
 }
 
 void *Intr_SetTimer3Callback(s32 arg0)
 {
-  gInput.unk_44 = arg0;
+  gInput.timer3Callback = arg0;
   if (arg0 == 0)
   {
-    gInput.unk_44 = (s32) Intr_DummyCallback;
+    gInput.timer3Callback = (s32) Intr_DummyCallback;
   }
-  return &gInput.unk_44;
+  return &gInput.timer3Callback;
 }
 
 void System_Hang(void)
@@ -547,7 +547,7 @@ void EnemyPalette_Reset(void)
   gNextEnemyPaletteSlot = 8;
 }
 
-void EnemyPalette_Load(s32 arg0, struct LogoWork *arg1, s32 arg2)
+void EnemyPalette_Load(s32 arg0, struct FileData *arg1, s32 arg2)
 {
   if (((s32) (*((s8 *) &gNextEnemyPaletteSlot))) <= 0xE && (arg2 != 0 || M2C_FIELD(arg0 + gEnemyPaletteSlots, u8 *, 0) == 0))
   {
@@ -566,7 +566,7 @@ struct T_054F38 { u8 a, b, c, d; u16 e, f; };
 
 s32 Palette_FindSlot(u16 *a, s32 b)
 {
-  struct T_054F38 *p = (struct PaletteInfo *) (&((struct T_054F38 *) &gPaletteStaging)[b * 256]);
+  struct T_054F38 *p = (struct StagedColor *) (&((struct T_054F38 *) &gPaletteStaging)[b * 256]);
   s32 i;
   s32 j;
   s32 n;
@@ -577,7 +577,7 @@ s32 Palette_FindSlot(u16 *a, s32 b)
     j = 0;
     do
     {
-      if (j != 0 && ((struct PaletteInfo *) p)->unk_04 == *q)
+      if (j != 0 && ((struct StagedColor *) p)->color == *q)
       {
         n--;
       }
@@ -602,14 +602,14 @@ u16 Palette_GetColor(s32 arg0, s32 arg1)
   return M2C_FIELD((arg0 + (arg1 << 8) << 1) + v0, s16 *, 0);
 }
 
-struct PaletteInfo *Palette_SetColor(s32 arg0, s32 arg1)
+struct StagedColor *Palette_SetColor(s32 arg0, s32 arg1)
 {
   u8 *v0;
-  struct PaletteInfo *temp_r0;
+  struct StagedColor *temp_r0;
   v0 = gPaletteStaging;
   temp_r0 = arg0 * 8 + v0;
-  temp_r0->unk_04 = arg1;
-  temp_r0->unk_00 = 1;
+  temp_r0->color = arg1;
+  temp_r0->isStaged = 1;
   return temp_r0;
 }
 
@@ -617,13 +617,13 @@ struct T_054FA8 { u8 a, b, c, d; u16 e, f; };
 
 void Palette_LoadSlot(s32 a, s32 b, u16 *c)
 {
-  struct T_054FA8 *p = (struct PaletteInfo *) (&((struct T_054FA8 *) &gPaletteStaging)[a * 16 + b * 256]);
+  struct T_054FA8 *p = (struct StagedColor *) (&((struct T_054FA8 *) &gPaletteStaging)[a * 16 + b * 256]);
   u8 o = 1;
   s32 i = 15;
   do
   {
-    ((struct PaletteInfo *) p)->unk_04 = *c;
-    ((struct PaletteInfo *) p)->unk_00 = o;
+    ((struct StagedColor *) p)->color = *c;
+    ((struct StagedColor *) p)->isStaged = o;
     i--;
     p++;
     c++;
@@ -631,7 +631,7 @@ void Palette_LoadSlot(s32 a, s32 b, u16 *c)
   while (i >= 0);
 }
 
-void Palette_Load(s32 arg0, s32 arg1, s32 arg2, struct LogoWork *arg3)
+void Palette_Load(s32 arg0, s32 arg1, s32 arg2, struct FileData *arg3)
 {
   s32 var_r2;
   u8 *var_r3;
@@ -643,8 +643,8 @@ void Palette_Load(s32 arg0, s32 arg1, s32 arg2, struct LogoWork *arg3)
   {
     do
     {
-      ((struct PaletteInfo *) var_r1)->unk_04 = ((struct LogoWork *) var_r3)->unk_00;
-      ((struct PaletteInfo *) var_r1)->unk_00 = 1;
+      ((struct StagedColor *) var_r1)->color = ((struct FileData *) var_r3)->unk_00;
+      ((struct StagedColor *) var_r1)->isStaged = 1;
       var_r2 -= 1;
       var_r1 += 8;
       var_r3 += 2;

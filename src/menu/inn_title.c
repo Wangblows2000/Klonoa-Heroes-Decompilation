@@ -3,10 +3,10 @@
 void Inn_StateWelcome(struct Entity *arg0)
 {
   ENTITY_DATA(arg0, InnData)->unk_00 = 1;
-  ENTITY_DATA(arg0, InnData)->unk_04 = 0;
+  ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
+  InnText_DrawNumber(gGameState.money, 0, 2);
   InnText_DrawLine(0x3D, 0);
   arg0->state += 1;
   if (((s32) arg0->direction) <= 5)
@@ -23,10 +23,10 @@ void Inn_StateWelcome(struct Entity *arg0)
 void Inn_StateAskStay(struct Entity *arg0)
 {
   s32 v0;
-  if (1 & gInput.unk_0A)
+  if (1 & gInput.pressedKeys)
   {
     v0 = InnText_DrawLine(0x3E, 0);
-    InnText_DrawString(0x40, InnText_DrawString(0x3F, InnText_DrawNumber(ENTITY_DATA(arg0, InnData)->unk_0C, v0, 0), 0), 0);
+    InnText_DrawString(0x40, InnText_DrawString(0x3F, InnText_DrawNumber(ENTITY_DATA(arg0, InnData)->price, v0, 0), 0), 0);
     InnText_DrawStringColor(2, InnText_DrawStringColor(1, 3, 1, 1) + 3, 1, 1);
     arg0->unk_2D = 1;
     arg0->state += 1;
@@ -36,26 +36,26 @@ void Inn_StateAskStay(struct Entity *arg0)
 void Inn_StateChooseStay(struct Entity *arg0)
 {
   s32 t;
-  (*((s32 *) (&ENTITY_DATA(arg0, InnData)->unk_04)))++;
-  if (gInput.unk_0A & 0x20)
+  (*((s32 *) (&ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName)))++;
+  if (gInput.pressedKeys & 0x20)
   {
     m4aSongNumStart(120);
     ENTITY_DATA(arg0, InnData)->unk_00 = 0;
   }
   else
   {
-    if (gInput.unk_0A & 0x10)
+    if (gInput.pressedKeys & 0x10)
     {
       m4aSongNumStart(120);
       ENTITY_DATA(arg0, InnData)->unk_00 = 1;
     }
   }
-  t = gInput.unk_0A & 1;
+  t = gInput.pressedKeys & 1;
   if (t)
   {
     if (ENTITY_DATA(arg0, InnData)->unk_00 == 0)
     {
-      if (Money_Add(-ENTITY_DATA(arg0, InnData)->unk_0C) > 0)
+      if (Money_Add(-ENTITY_DATA(arg0, InnData)->price) > 0)
       {
         m4aSongNumStart(124);
         arg0->state = 10;
@@ -75,7 +75,7 @@ void Inn_StateChooseStay(struct Entity *arg0)
   }
   else
   {
-    if (gInput.unk_0A & 2)
+    if (gInput.pressedKeys & 2)
     {
       m4aSongNumStart(0x26F);
       arg0->state = 21;
@@ -101,7 +101,7 @@ void Inn_StateRest(struct Entity *arg0)
     }
     while (var_r4 <= 2);
     InnText_ClearTiles();
-    InnText_DrawNumber(gGameState.unk_160, 0, 2);
+    InnText_DrawNumber(gGameState.money, 0, 2);
     InnText_DrawLine(0x41, 0);
     InnText_DrawLine(0x42, 1);
     ENTITY_DATA(arg0, InnData)->unk_00 = 0x40;
@@ -130,7 +130,7 @@ void Inn_StateRollGift(struct Entity *arg0)
   p = y + (x + gInnGiftItems);
   q = (new_var = x + (8 + gInnGiftItems));
   q += y;
-  if (gInput.unk_0A & 1)
+  if (gInput.pressedKeys & 1)
   {
     m4aSongNumStart(121);
     n = Random_Next() % 1000;
@@ -139,12 +139,12 @@ void Inn_StateRollGift(struct Entity *arg0)
       if (n < 50)
       {
         r = Inventory_AddById(q);
-        ENTITY_DATA(arg0, InnData)->unk_04 = Item_GetName(q);
+        ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName = Item_GetName(q);
       }
       else
       {
         r = Inventory_AddById(p);
-        ENTITY_DATA(arg0, InnData)->unk_04 = Item_GetName(p);
+        ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName = Item_GetName(p);
       }
       if (r == 1)
       {
@@ -171,7 +171,7 @@ void Inn_StateShowGift(struct Entity *arg0)
   s32 b;
   s32 c;
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
+  InnText_DrawNumber(gGameState.money, 0, 2);
   i = arg0->direction - 1;
   a = i * 3 + 69;
   b = i * 3 + 70;
@@ -180,7 +180,7 @@ void Inn_StateShowGift(struct Entity *arg0)
   {
     case 1:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
@@ -188,34 +188,34 @@ void Inn_StateShowGift(struct Entity *arg0)
 
     case 0:
       InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, 0, 1), 1);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, 0, 1), 1);
       break;
 
     case 2:
       InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, 0, 1), 1);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, 0, 1), 1);
       break;
 
     case 3:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
     case 4:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
     case 5:
-      InnText_DrawString(a, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, 0, 0), 0);
+      InnText_DrawString(a, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, 0, 0), 0);
       InnText_DrawLine(b, 1);
       break;
 
     case 6:
       v = InnText_DrawLine(a, 0);
-      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->unk_04, v, 0), 0);
+      InnText_DrawString(b, InnText_DrawBuffer(ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName, v, 0), 0);
       InnText_DrawLine(c, 1);
       break;
 
@@ -226,7 +226,7 @@ void Inn_StateShowGift(struct Entity *arg0)
 
 void Inn_StateWaitGift(struct Entity *arg0)
 {
-  if (1 & gInput.unk_0A)
+  if (1 & gInput.pressedKeys)
   {
     m4aSongNumStart(0x79);
     arg0->state = 0x15;
@@ -236,7 +236,7 @@ void Inn_StateWaitGift(struct Entity *arg0)
 void Inn_StateNotEnoughMoney(struct Entity *arg0)
 {
   InnText_ClearTiles();
-  InnText_DrawNumber(gGameState.unk_160, 0, 2);
+  InnText_DrawNumber(gGameState.money, 0, 2);
   InnText_DrawLine(0x43, 0);
   InnText_DrawLine(0x44, 1);
   arg0->state += 1;
@@ -244,7 +244,7 @@ void Inn_StateNotEnoughMoney(struct Entity *arg0)
 
 void Inn_StateWaitNotEnoughMoney(struct Entity *arg0)
 {
-  if (1 & gInput.unk_0A)
+  if (1 & gInput.pressedKeys)
   {
     m4aSongNumStart(0x79);
     arg0->state = 0x15;
@@ -254,7 +254,7 @@ void Inn_StateWaitNotEnoughMoney(struct Entity *arg0)
 void Inn_StateHomeWelcome(struct Entity *arg0)
 {
   ENTITY_DATA(arg0, InnData)->unk_00 = 0;
-  ENTITY_DATA(arg0, InnData)->unk_04 = 0;
+  ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
   InnText_DrawLine(0x39, 0);
@@ -265,7 +265,7 @@ void Inn_StateHomeWelcome(struct Entity *arg0)
 
 void Inn_StateWaitHomeWelcome(struct Entity *arg0)
 {
-  if (1 & gInput.unk_0A)
+  if (1 & gInput.pressedKeys)
   {
     arg0->state += 1;
   }
@@ -273,15 +273,15 @@ void Inn_StateWaitHomeWelcome(struct Entity *arg0)
 
 void Inn_StateGoToRestEvent(void)
 {
-  gGameState.unk_D6 = 0x12;
+  gGameState.returnMode = 0x12;
   gGameState.unk_107 = 1;
-  gGameState.unk_00 = 0x16;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0x16;
+  gGameState.modeStep = 0;
 }
 
 void Inn_StateHomeMorning(struct Entity *arg0)
 {
-  gGameState.unk_03 = 0;
+  gGameState.menuMode = 0;
   InnText_InitTilemap();
   InnText_ClearTiles();
   ENTITY_DATA(arg0, InnData)->unk_00 = 0x3C;
@@ -313,7 +313,7 @@ void Inn_StateHomeRest(struct Entity *arg0)
 
 void Inn_StateWaitHomeRest(struct Entity *arg0)
 {
-  if (1 & gInput.unk_0A)
+  if (1 & gInput.pressedKeys)
   {
     arg0->state = 0x15;
   }
@@ -453,7 +453,7 @@ struct Entity *Title_Create(s32 arg0)
   s32 i;
   struct Entity *p;
   struct Stats *s;
-  struct LogoWork *f;
+  struct FileData *f;
   p = Entity_Alloc();
   if (p == 0)
   {
@@ -473,13 +473,13 @@ struct Entity *Title_Create(s32 arg0)
   Sprite_SetAnim(s->unk_2C, 0, 0);
   Sprite_InitFile(s->unk_30 = Sprite_Alloc(), f);
   Sprite_SetAnim(s->unk_30, 0, 0);
-  ENTITY_DATA(p, TitleData)->unk_04 = 0xD600;
-  ENTITY_DATA(p, TitleData)->unk_08 = 4;
-  ENTITY_DATA(p, TitleData)->unk_0C = GameplayPack_GetFile(0x18);
-  ENTITY_DATA(p, TitleData)->unk_00 = 0;
+  ENTITY_DATA(p, TitleData)->vramDestOrFlashStep = 0xD600;
+  ENTITY_DATA(p, TitleData)->fileIndex = 4;
+  ENTITY_DATA(p, TitleData)->archive = GameplayPack_GetFile(0x18);
+  ENTITY_DATA(p, TitleData)->timer = 0;
   p->flags |= 0x100000;
   s->unk_20 = 0;
-  *((s32 *) (&s->unk_28)) = 0xA14;
+  *((s32 *) (&s->chargeTimer)) = 0xA14;
   s->unk_34 = 1;
   if (Save_CheckExists() == 0)
   {
@@ -504,8 +504,8 @@ struct Entity *Title_Create(s32 arg0)
     }
   }
 
-  gGameState.unk_158 = 0;
-  gGameState.unk_160 = 0;
+  gGameState.activeCharacter = 0;
+  gGameState.money = 0;
   return p;
 }
 
@@ -513,15 +513,15 @@ u16 Title_ScrollBackground(struct Entity *arg0)
 {
   s32 temp_r5;
   u16 temp_r7;
-  struct LogoWork *temp_r4;
+  struct FileData *temp_r4;
   temp_r7 = IoRegs_Get(0x04000016);
   if (!(7 & temp_r7))
   {
-    temp_r4 = TpArchive_GetFile(ENTITY_DATA(arg0, TitleData)->unk_0C, ENTITY_DATA(arg0, TitleData)->unk_08);
-    ENTITY_DATA(arg0, TitleData)->unk_08 += 1;
+    temp_r4 = TpArchive_GetFile(ENTITY_DATA(arg0, TitleData)->archive, ENTITY_DATA(arg0, TitleData)->fileIndex);
+    ENTITY_DATA(arg0, TitleData)->fileIndex += 1;
     temp_r5 = Ct_GetTileSize(temp_r4);
-    VramQueue_AddVram(Ct_GetTiles(temp_r4), temp_r5, ENTITY_DATA(arg0, TitleData)->unk_04);
-    ENTITY_DATA(arg0, TitleData)->unk_04 += 0xFFFFF880;
+    VramQueue_AddVram(Ct_GetTiles(temp_r4), temp_r5, ENTITY_DATA(arg0, TitleData)->vramDestOrFlashStep);
+    ENTITY_DATA(arg0, TitleData)->vramDestOrFlashStep += 0xFFFFF880;
   }
   temp_r7 -= 1;
   IoRegs_Set(0x04000016, temp_r7);
@@ -534,35 +534,35 @@ void Title_StateShowLayer1(struct Entity *arg0)
   v0 = IoRegs_Get(0x04000000);
   IoRegs_Set(0x04000000, v0 | 0x200);
   IoRegs_Set(0x04000050, 0x3F7FU);
-  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
+  ENTITY_DATA(arg0, TitleData)->timer = 0x40;
   IoRegs_Set(0x04000052, 0x1000U);
   arg0->state += 1;
 }
 
 void Title_StateBlendIn(struct Entity *arg0)
 {
-  s32 t = ENTITY_DATA(arg0, TitleData)->unk_00;
+  s32 t = ENTITY_DATA(arg0, TitleData)->timer;
   if (t != 0)
   {
     t = t >> 2 & 0xFF;
     IoRegs_Set(0x4000052, t << 8 | 16 - t);
-    ENTITY_DATA(arg0, TitleData)->unk_00--;
+    ENTITY_DATA(arg0, TitleData)->timer--;
   }
   else
   {
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 20;
+    ENTITY_DATA(arg0, TitleData)->timer = 20;
     arg0->state++;
   }
 }
 
 void Title_StateSetBlend(struct Entity *arg0)
 {
-  s32 t = ENTITY_DATA(arg0, TitleData)->unk_00--;
+  s32 t = ENTITY_DATA(arg0, TitleData)->timer--;
   if (t == 0)
   {
     IoRegs_Set(0x4000050, 0x3F44);
     IoRegs_Set(0x4000052, 16);
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 0;
+    ENTITY_DATA(arg0, TitleData)->timer = 0;
     arg0->state++;
   }
 }
@@ -571,8 +571,8 @@ void Title_StateScrollStart(struct Entity *arg0)
 {
   s32 temp_r0;
   IoRegs_Set(0x04000016, (u16) (((u32) ((IoRegs_Get(0x04000016) << 0x10) + 0xFFFF0000)) >> 0x10));
-  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00 + 1;
-  ENTITY_DATA(arg0, TitleData)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->timer + 1;
+  ENTITY_DATA(arg0, TitleData)->timer = temp_r0;
   if (temp_r0 == 4)
   {
     arg0->state += 1;
@@ -586,12 +586,12 @@ void Title_StateScrollToLogo(struct Entity *arg0)
   u16 temp_r0;
   v1 = 0xA0;
   temp_r0 = Title_ScrollBackground(arg0);
-  ENTITY_DATA(arg0, TitleData)->unk_00 += 1;
+  ENTITY_DATA(arg0, TitleData)->timer += 1;
   if (temp_r0 == v1)
   {
     v0 = IoRegs_Get(0x04000000);
     IoRegs_Set(0x04000000, v0 | 0x400);
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
+    ENTITY_DATA(arg0, TitleData)->timer = 0x40;
     IoRegs_Set(0x04000052, 0x1000U);
     arg0->state += 1;
   }
@@ -600,19 +600,19 @@ void Title_StateScrollToLogo(struct Entity *arg0)
 void Title_StateBlendLogo(struct Entity *arg0)
 {
   s32 r = Title_ScrollBackground(arg0);
-  s32 v = ENTITY_DATA(arg0, TitleData)->unk_00;
+  s32 v = ENTITY_DATA(arg0, TitleData)->timer;
   s32 i;
   if (v != 0)
   {
     v >>= 2;
     v &= 0xFF;
     IoRegs_Set(0x04000052, v << 8 | 16 - v);
-    ENTITY_DATA(arg0, TitleData)->unk_00--;
+    ENTITY_DATA(arg0, TitleData)->timer--;
   }
   if (r == 0x60)
   {
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 0;
-    ENTITY_DATA(arg0, TitleData)->unk_04 = 1;
+    ENTITY_DATA(arg0, TitleData)->timer = 0;
+    ENTITY_DATA(arg0, TitleData)->vramDestOrFlashStep = 1;
     IoRegs_Set(0x04000052, 16);
     for (i = 0; i < 50; i++)
     {
@@ -626,15 +626,15 @@ void Title_StateBlendLogo(struct Entity *arg0)
 
 void Title_StateFlash(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, TitleData)->unk_00 += ENTITY_DATA(arg0, TitleData)->unk_04;
-  if (ENTITY_DATA(arg0, TitleData)->unk_00 != 0)
+  ENTITY_DATA(arg0, TitleData)->timer += ENTITY_DATA(arg0, TitleData)->vramDestOrFlashStep;
+  if (ENTITY_DATA(arg0, TitleData)->timer != 0)
   {
     s32 v;
-    if (ENTITY_DATA(arg0, TitleData)->unk_00 == 16)
+    if (ENTITY_DATA(arg0, TitleData)->timer == 16)
     {
-      ENTITY_DATA(arg0, TitleData)->unk_04 = -1;
+      ENTITY_DATA(arg0, TitleData)->vramDestOrFlashStep = -1;
     }
-    v = ENTITY_DATA(arg0, TitleData)->unk_00;
+    v = ENTITY_DATA(arg0, TitleData)->timer;
     v &= 0xFF;
     IoRegs_Set(0x04000052, v << 8 | 16);
   }
@@ -643,7 +643,7 @@ void Title_StateFlash(struct Entity *arg0)
     u16 r = IoRegs_Get(0x04000000);
     IoRegs_Set(0x04000000, r | 0x100);
     IoRegs_Set(0x04000052, 16);
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 120;
+    ENTITY_DATA(arg0, TitleData)->timer = 120;
     arg0->state++;
   }
 }
@@ -651,22 +651,22 @@ void Title_StateFlash(struct Entity *arg0)
 void Title_StateWaitTimer(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00;
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->timer;
   if (temp_r0 != 0)
   {
-    ENTITY_DATA(arg0, TitleData)->unk_00 = temp_r0 - 1;
+    ENTITY_DATA(arg0, TitleData)->timer = temp_r0 - 1;
     return;
   }
-  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x3C;
+  ENTITY_DATA(arg0, TitleData)->timer = 0x3C;
   arg0->state += 1;
 }
 
 void Title_StateWaitTimeout(struct Entity *arg0)
 {
-  if (*((s32 *) (&arg0->stats->unk_28)) == 0)
+  if (*((s32 *) (&arg0->stats->chargeTimer)) == 0)
   {
     Sound_FadeOutPlayers(4U, 0xC);
-    ENTITY_DATA(arg0, TitleData)->unk_00 = 0x12C;
+    ENTITY_DATA(arg0, TitleData)->timer = 0x12C;
     arg0->state += 1;
   }
 }
@@ -674,8 +674,8 @@ void Title_StateWaitTimeout(struct Entity *arg0)
 void Title_StateWaitFade(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(arg0, TitleData)->unk_00;
-  if (ENTITY_DATA(arg0, TitleData)->unk_00-- == 0)
+  temp_r0 = ENTITY_DATA(arg0, TitleData)->timer;
+  if (ENTITY_DATA(arg0, TitleData)->timer-- == 0)
   {
     arg0->state += 1;
   }
@@ -688,7 +688,7 @@ void Title_StateGoToDemo(void)
 
 void Title_StateFadeOutStart(struct Entity *arg0)
 {
-  ENTITY_DATA(arg0, TitleData)->unk_00 = 0x40;
+  ENTITY_DATA(arg0, TitleData)->timer = 0x40;
   IoRegs_Set(0x04000054, 0U);
   IoRegs_Set(0x04000050, 0xFFU);
   arg0->state += 1;
@@ -700,20 +700,20 @@ void Title_StateFadeOut(struct Entity *arg0)
   struct TitleData *priv0;
   s32 temp_r1;
   priv0 = ENTITY_DATA(arg0, TitleData);
-  v0 = 0x10 - (priv0->unk_00 >> 2);
+  v0 = 0x10 - (priv0->timer >> 2);
   IoRegs_Set(0x04000054, (u16) v0);
-  if (priv0->unk_00 == 4)
+  if (priv0->timer == 4)
   {
     Sound_StopPlayers(-0x7ffff801);
   }
-  if ((temp_r1 = ENTITY_DATA(arg0, TitleData)->unk_00) == 2)
+  if ((temp_r1 = ENTITY_DATA(arg0, TitleData)->timer) == 2)
   {
-    gGameState.unk_121 = temp_r1;
+    gGameState.soundModeRequest = temp_r1;
   }
-  priv0->unk_00 = temp_r1 - 1U;
+  priv0->timer = temp_r1 - 1U;
   if (0 == temp_r1)
   {
-    priv0->unk_00 = 0x3C;
+    priv0->timer = 0x3C;
     arg0->state += 1;
   }
 }
@@ -735,14 +735,14 @@ void Title_StateExecuteSelection(struct Entity *arg0)
       Menu_InitNewGame();
       WorldMapSave_Reset();
       Characters_InitForNewGame();
-      gGameState.unk_D0 = 1;
-      gGameState.unk_D1 = 1;
-      gGameState.unk_D2 = 1;
-      gGameState.unk_105 = 0;
+      gGameState.nextWorld = 1;
+      gGameState.nextStage = 1;
+      gGameState.nextArea = 1;
+      gGameState.windowFrame = 0;
       v = 1;
-      gGameState.unk_CC = v;
-      gGameState.unk_CD = v;
-      gGameState.unk_CE = v;
+      gGameState.world = v;
+      gGameState.stage = v;
+      gGameState.area = v;
       Game_ReturnToWorldMap();
       break;
 
@@ -752,30 +752,30 @@ void Title_StateExecuteSelection(struct Entity *arg0)
       Game_OpenMenuSubmode7();
       return;
     }
-      v = gGameState.unk_D0;
+      v = gGameState.nextWorld;
       if (v == 0)
     {
       Game_ReturnToWorldMap();
     }
     else
     {
-      if (((s8) gGameState.unk_D0) == 20)
+      if (((s8) gGameState.nextWorld) == 20)
       {
-        gGameState.unk_D0 = 10;
-        gGameState.unk_CC = 10;
+        gGameState.nextWorld = 10;
+        gGameState.world = 10;
         Game_GotoMode13();
       }
       else
       {
-        Game_EnterMap((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, (s8) gGameState.unk_D2, (s8) gGameState.unk_D3, 0);
+        Game_EnterMap((s8) gGameState.nextWorld, (s8) gGameState.nextStage, (s8) gGameState.nextArea, (s8) gGameState.nextEntrance, 0);
         m4aSongNumStart(21);
       }
     }
       break;
 
     case 2:
-      gGameState.unk_00 = 20;
-      gGameState.unk_01 = 0;
+      gGameState.mode = 20;
+      gGameState.modeStep = 0;
       m4aSongNumStart(21);
       break;
 
@@ -800,9 +800,9 @@ void Title_HandleInput(struct Entity *arg0)
     return;
   }
   s = arg0->stats;
-  gInput.unk_08;
-  a = gInput.unk_0A;
-  r = gInput.unk_0C;
+  gInput.heldKeys;
+  a = gInput.pressedKeys;
+  r = gInput.repeatKeys;
   if (s->unk_20 == 0)
   {
     if (a & 11)
@@ -839,19 +839,19 @@ void Title_HandleInput(struct Entity *arg0)
     }
     else
     {
-      t = gInput.unk_0A & 9;
+      t = gInput.pressedKeys & 9;
       if (t)
       {
         Sound_FadeOutPlayers(4, 2);
         arg0->state = 11;
-        switch ((u32) gGameState.unk_158)
+        switch ((u32) gGameState.activeCharacter)
         {
           case 0:
             Character_PlayVoice(0, 16);
             break;
 
           case 1:
-            if (gGameState.unk_160 == 3)
+            if (gGameState.money == 3)
           {
             Character_PlayVoice(1, 16);
           }
@@ -862,7 +862,7 @@ void Title_HandleInput(struct Entity *arg0)
             break;
 
           case 2:
-            if (gGameState.unk_160 == 3)
+            if (gGameState.money == 3)
           {
             Character_PlayVoice(2, 16);
           }
@@ -877,7 +877,7 @@ void Title_HandleInput(struct Entity *arg0)
       }
       else
       {
-        if (gInput.unk_0A & 2)
+        if (gInput.pressedKeys & 2)
         {
           m4aSongNumStart(0x26F);
           s->unk_20 = t;
@@ -895,47 +895,47 @@ void Title_Update(struct Entity *arg0)
   u16 temp_r2;
   struct Stats *temp_r1;
   temp_r1 = arg0->stats;
-  temp_r0 = *((s32 *) (&temp_r1->unk_28));
+  temp_r0 = *((s32 *) (&temp_r1->chargeTimer));
   if (temp_r0 != 0)
   {
-    *((s32 *) (&temp_r1->unk_28)) = temp_r0 - 1;
+    *((s32 *) (&temp_r1->chargeTimer)) = temp_r0 - 1;
   }
-  temp_r2 = 0x200 & gInput.unk_0A;
+  temp_r2 = 0x200 & gInput.pressedKeys;
   if (temp_r2 != 0)
   {
-    if (gGameState.unk_158 != 1)
+    if (gGameState.activeCharacter != 1)
     {
-      gGameState.unk_158 = 1;
-      gGameState.unk_160 = 1;
+      gGameState.activeCharacter = 1;
+      gGameState.money = 1;
     }
     else
     {
-      temp_r0_2 = gGameState.unk_160 + 1;
-      gGameState.unk_160 = temp_r0_2;
+      temp_r0_2 = gGameState.money + 1;
+      gGameState.money = temp_r0_2;
       if (temp_r0_2 > 3)
       {
-        gGameState.unk_158 = 0;
-        gGameState.unk_160 = 0;
+        gGameState.activeCharacter = 0;
+        gGameState.money = 0;
       }
     }
   }
   else
   {
-    if (0x100 & gInput.unk_0A)
+    if (0x100 & gInput.pressedKeys)
     {
-      if (gGameState.unk_158 != 2)
+      if (gGameState.activeCharacter != 2)
       {
-        gGameState.unk_158 = 2;
-        gGameState.unk_160 = 1;
+        gGameState.activeCharacter = 2;
+        gGameState.money = 1;
       }
       else
       {
-        temp_r0_3 = gGameState.unk_160 + 1;
-        gGameState.unk_160 = temp_r0_3;
+        temp_r0_3 = gGameState.money + 1;
+        gGameState.money = temp_r0_3;
         if (temp_r0_3 > 3)
         {
-          gGameState.unk_158 = temp_r2;
-          gGameState.unk_160 = temp_r2;
+          gGameState.activeCharacter = temp_r2;
+          gGameState.money = temp_r2;
         }
       }
     }
@@ -947,10 +947,10 @@ void Title_Update(struct Entity *arg0)
 void PressStartLetter_Draw(struct Entity *arg0)
 {
   s32 temp_r5;
-  temp_r5 = ENTITY_DATA(arg0, PressStartLetterData)->unk_04->stats->unk_20;
+  temp_r5 = ENTITY_DATA(arg0, PressStartLetterData)->parent->stats->unk_20;
   if (temp_r5 == 0)
   {
-    Oam_AddPriority(ENTITY_DATA(arg0, PressStartLetterData)->unk_0C, (s8) arg0->unk_2D, arg0->posX >> 8, arg0->posY >> 8, 0x40000000, temp_r5);
+    Oam_AddPriority(ENTITY_DATA(arg0, PressStartLetterData)->tile, (s8) arg0->unk_2D, arg0->posX >> 8, arg0->posY >> 8, 0x40000000, temp_r5);
   }
 }
 
@@ -968,63 +968,63 @@ void PressStartLetter_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct Enti
     p->state = z;
     p->posX = arg1 << 8;
     p->posY = arg2 << 8;
-    ENTITY_DATA(p, PressStartLetterData)->unk_00 = z;
+    ENTITY_DATA(p, PressStartLetterData)->frameTimer = z;
     p->unk_2D = arg3;
     switch (arg0)
     {
       case 'P':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x100;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x100;
         break;
 
       case 'R':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x104;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x104;
         break;
 
       case 'E':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x108;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x108;
         break;
 
       case 'S':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x10C;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x10C;
         break;
 
       case 'T':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x110;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x110;
         break;
 
       case 'A':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x114;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x114;
         break;
 
       case 'B':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x118;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x118;
         break;
 
       case 'U':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x11C;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x11C;
         break;
 
       case 'O':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x120;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x120;
         break;
 
       case 'N':
-        ENTITY_DATA(p, PressStartLetterData)->unk_0C = 0x124;
+        ENTITY_DATA(p, PressStartLetterData)->tile = 0x124;
         break;
 
     }
 
-    ENTITY_DATA(p, PressStartLetterData)->unk_08 = 0x120;
+    ENTITY_DATA(p, PressStartLetterData)->delay = 0x120;
     p->flags |= 0x100000;
-    ENTITY_DATA(p, PressStartLetterData)->unk_04 = arg4;
+    ENTITY_DATA(p, PressStartLetterData)->parent = arg4;
   }
 }
 
 void PressStartLetter_StateWait(struct Entity *arg0)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->unk_08;
-  if (ENTITY_DATA(arg0, PressStartLetterData)->unk_08-- == 0)
+  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->delay;
+  if (ENTITY_DATA(arg0, PressStartLetterData)->delay-- == 0)
   {
     arg0->velY = 0 - (0x60 + (0x3F & Random_Next()));
     arg0->accelY = 0x10;
@@ -1037,11 +1037,11 @@ void PressStartLetter_StateFall(struct Entity *arg0)
 {
   s32 temp_r0;
   u8 temp_r0_2;
-  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->unk_00 + 1;
-  ENTITY_DATA(arg0, PressStartLetterData)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, PressStartLetterData)->frameTimer + 1;
+  ENTITY_DATA(arg0, PressStartLetterData)->frameTimer = temp_r0;
   if (temp_r0 == 4)
   {
-    ENTITY_DATA(arg0, PressStartLetterData)->unk_00 = 0;
+    ENTITY_DATA(arg0, PressStartLetterData)->frameTimer = 0;
     temp_r0_2 = arg0->unk_2D - 1 & 0xF;
     arg0->unk_2D = temp_r0_2;
     if (temp_r0_2 == 0xF)

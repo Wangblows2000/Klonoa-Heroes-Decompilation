@@ -3,7 +3,7 @@
 void SpeechText_ShowForDuration(s32 arg0, s32 arg1)
 {
   struct Entity *temp_r0;
-  if (((s8) gGameState.unk_FA) != 0)
+  if (((s8) gGameState.messagesEnabled) != 0)
   {
     temp_r0 = Entity_Alloc();
     if (temp_r0 != 0)
@@ -14,11 +14,11 @@ void SpeechText_ShowForDuration(s32 arg0, s32 arg1)
       temp_r0->state = 1;
       ENTITY_DATA(temp_r0, Vec2)->x = arg0;
       ENTITY_DATA(temp_r0, Vec2)->y = arg1;
-      if (gGameState.unk_10C != 0)
+      if (gGameState.speechTextEntity != 0)
       {
         SpeechText_ClearWindow();
       }
-      gGameState.unk_10C = temp_r0;
+      gGameState.speechTextEntity = temp_r0;
     }
   }
 }
@@ -42,20 +42,20 @@ void SpeechText_Wait(struct Entity *arg0)
 
 void SpeechText_Close(struct Entity *arg0)
 {
-  if (gGameState.unk_10C == arg0)
+  if (gGameState.speechTextEntity == arg0)
   {
-    if (((s8) gGameState.unk_123) == 0)
+    if (((s8) gGameState.doorTransitionActive) == 0)
     {
       SpeechText_ClearWindow();
     }
-    gGameState.unk_10C = 0;
+    gGameState.speechTextEntity = 0;
   }
   Entity_Clear(arg0);
 }
 
 void SpeechText_Update(struct Entity *arg0)
 {
-  if (gGameState.unk_10C == arg0)
+  if (gGameState.speechTextEntity == arg0)
   {
     gSpeechTextStates[arg0->state](arg0);
     return;
@@ -259,8 +259,8 @@ void Hud_DrawThreeSlotIcons(s32 arg0, s32 arg1, s32 arg2)
   s32 b;
   s32 t;
   s32 u;
-  a = gGameState.unk_168;
-  b = gGameState.unk_169;
+  a = gGameState.keyCountA;
+  b = gGameState.keyCountB;
   for (i = 0; i < 3; i++)
   {
     if (a != 0)
@@ -357,7 +357,7 @@ void Hud_DrawGauge(u32 arg0, s32 arg1, s32 arg2)
 
 void EnemyGauge_LoadPalette(s32 arg0)
 {
-  struct LogoWork *temp_r1;
+  struct FileData *temp_r1;
   temp_r1 = GameplayPack_GetFile(0x1F);
   if (arg0 == 0)
   {
@@ -378,19 +378,19 @@ void EnemyGauge_Create(s16 arg0, s32 arg1, s32 arg2, s32 arg3, struct Entity *ar
     p->active = 6;
     p->type = 2;
     p->state = 1;
-    ENTITY_DATA(p, EnemyGaugeData)->unk_00 = z;
+    ENTITY_DATA(p, EnemyGaugeData)->shownHp = z;
     if (arg1 & 0x1000000)
     {
       s32 m = 0xFFFF;
-      ENTITY_DATA(p, EnemyGaugeData)->unk_04 = arg3 << 16 | arg2 - arg0 + 1 & m;
+      ENTITY_DATA(p, EnemyGaugeData)->position = arg3 << 16 | arg2 - arg0 + 1 & m;
     }
     else
     {
       s32 m = 0xFFFF;
-      ENTITY_DATA(p, EnemyGaugeData)->unk_04 = arg3 << 16 | arg2 & m;
+      ENTITY_DATA(p, EnemyGaugeData)->position = arg3 << 16 | arg2 & m;
     }
-    ENTITY_DATA(p, EnemyGaugeData)->unk_08 = arg1;
-    ENTITY_DATA(p, EnemyGaugeData)->unk_0C = arg0;
+    ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags = arg1;
+    ENTITY_DATA(p, EnemyGaugeData)->width = arg0;
     p->stats = arg4;
     p->flags |= 0x100000;
   }
@@ -418,8 +418,8 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 o2;
   s32 base = 0x1E0;
   s32 b2 = 0x1E0;
-  x = ENTITY_DATA(arg0, EnemyGaugeData)->unk_04 & 0xFFFF;
-  y = (ENTITY_DATA(arg0, EnemyGaugeData)->unk_04 >> 16 & 0xFFFF) + 2;
+  x = ENTITY_DATA(arg0, EnemyGaugeData)->position & 0xFFFF;
+  y = (ENTITY_DATA(arg0, EnemyGaugeData)->position >> 16 & 0xFFFF) + 2;
   if (arg1 <= 1)
   {
     arg1 = 2;
@@ -445,7 +445,7 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   gTileQueueLength++;
   end = gTileQueueLength + arg1;
-  if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_08 & 0x01000000)
+  if (ENTITY_DATA(arg0, EnemyGaugeData)->gaugeFlags & 0x01000000)
   {
     step = o2;
     flip = 0x400;
@@ -509,15 +509,15 @@ void EnemyGauge_Draw(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
 void EnemyGauge_Init(struct Entity *arg0)
 {
   struct Entity *p = arg0;
-  struct LogoWork *f;
+  struct FileData *f;
   s32 x;
   s32 y;
-  if (((s8) gGameState.unk_123) == 1)
+  if (((s8) gGameState.doorTransitionActive) == 1)
   {
     return;
   }
   f = GameplayPack_GetFile(31);
-  if (ENTITY_DATA(p, EnemyGaugeData)->unk_08 & 0x01000000)
+  if (ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags & 0x01000000)
   {
     p->unk_2D = 7;
   }
@@ -525,7 +525,7 @@ void EnemyGauge_Init(struct Entity *arg0)
   {
     p->unk_2D = 8;
   }
-  if (ENTITY_DATA(p, EnemyGaugeData)->unk_08 & 0x02000000)
+  if (ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags & 0x02000000)
   {
     ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 1, 1, 0, 1);
   }
@@ -534,13 +534,13 @@ void EnemyGauge_Init(struct Entity *arg0)
     ((s32 (*)(void *a, s32 b, s32 c, s32 d, s32 e, s32 f)) Ct_LoadPaletteRange)(f, p->unk_2D, 0, 1, 0, 1);
   }
   Ct_LoadBgTiles(f, 0x7C00, 1);
-  x = ENTITY_DATA(p, EnemyGaugeData)->unk_04 & 0xFFFF;
-  y = ENTITY_DATA(p, EnemyGaugeData)->unk_04 >> 16 & 0xFFFF;
-  if (ENTITY_DATA(p, EnemyGaugeData)->unk_08 & 0x01000000)
+  x = ENTITY_DATA(p, EnemyGaugeData)->position & 0xFFFF;
+  y = ENTITY_DATA(p, EnemyGaugeData)->position >> 16 & 0xFFFF;
+  if (ENTITY_DATA(p, EnemyGaugeData)->gaugeFlags & 0x01000000)
   {
     f = GameplayPack_GetFile(33);
     Ct_LoadBgTiles(f, 0x7F00, 1);
-    Ct_DrawMapToScreenblock(f, 0x1F8, p->unk_2D, 7, x + ENTITY_DATA(p, EnemyGaugeData)->unk_0C - 2, y);
+    Ct_DrawMapToScreenblock(f, 0x1F8, p->unk_2D, 7, x + ENTITY_DATA(p, EnemyGaugeData)->width - 2, y);
   }
   else
   {
@@ -558,7 +558,7 @@ void EnemyGauge_Update(struct Entity *arg0)
   s32 a;
   s32 b;
   s32 d;
-  if (((s8) gGameState.unk_123) == 1)
+  if (((s8) gGameState.doorTransitionActive) == 1)
   {
     return;
   }
@@ -569,7 +569,7 @@ void EnemyGauge_Update(struct Entity *arg0)
   }
   t = s->stats;
   a = *((s16 *) (&t->active));
-  b = ENTITY_DATA(arg0, EnemyGaugeData)->unk_00;
+  b = ENTITY_DATA(arg0, EnemyGaugeData)->shownHp;
   if (b == a)
   {
     return;
@@ -579,14 +579,14 @@ void EnemyGauge_Update(struct Entity *arg0)
     d = (b - a) / 10;
     if (d == 0)
     {
-      ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = a;
+      ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = a;
     }
     else
     {
-      ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = b - d;
-      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 < *((s16 *) (&t->active)))
+      ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = b - d;
+      if (ENTITY_DATA(arg0, EnemyGaugeData)->shownHp < *((s16 *) (&t->active)))
       {
-        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = *((s16 *) (&t->active));
+        ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = *((s16 *) (&t->active));
       }
     }
   }
@@ -595,22 +595,22 @@ void EnemyGauge_Update(struct Entity *arg0)
     d = (a - b) / 10;
     if (d == 0)
     {
-      ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = a;
+      ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = a;
     }
     else
     {
-      ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = b + d;
-      if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 > *((s16 *) (&t->state)))
+      ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = b + d;
+      if (ENTITY_DATA(arg0, EnemyGaugeData)->shownHp > *((s16 *) (&t->state)))
       {
-        ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = *((s16 *) (&t->state));
+        ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = *((s16 *) (&t->state));
       }
     }
   }
-  if (ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 < 0)
+  if (ENTITY_DATA(arg0, EnemyGaugeData)->shownHp < 0)
   {
-    ENTITY_DATA(arg0, EnemyGaugeData)->unk_00 = 0;
+    ENTITY_DATA(arg0, EnemyGaugeData)->shownHp = 0;
   }
-  ((void (*)(void *, s32, s32, s32, s32)) EnemyGauge_Draw)(arg0, ENTITY_DATA(arg0, EnemyGaugeData)->unk_0C, ENTITY_DATA(arg0, EnemyGaugeData)->unk_00, *((s16 *) (&t->state)), 0);
+  ((void (*)(void *, s32, s32, s32, s32)) EnemyGauge_Draw)(arg0, ENTITY_DATA(arg0, EnemyGaugeData)->width, ENTITY_DATA(arg0, EnemyGaugeData)->shownHp, *((s16 *) (&t->state)), 0);
 }
 
 void EnemyGauge_Destroy(struct Entity *arg0)
@@ -646,7 +646,7 @@ void SpeechText_ClearWindow(void)
   Tilemap_ClearRows(0x3800, 0, 0, 4);
 }
 
-s32 Text_GetLength(struct LogoWork *arg0)
+s32 Text_GetLength(struct FileData *arg0)
 {
   s32 i;
   for (i = 0; ((u16 *) arg0)[i] != 0xFFFF; i++)
@@ -685,8 +685,8 @@ void SpeechText_DrawFrame(s32 arg0)
 
 void SpeechText_Draw(u32 arg0)
 {
-  struct LogoWork *temp_r4;
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r4;
+  struct FileData *temp_r0;
   temp_r0 = GameplayPack_GetFile(0x17);
   if (arg0 <= ((u32) (*((s16 *) (&temp_r0->unk_04)))))
   {
@@ -700,7 +700,7 @@ void SpeechText_LoadGraphics(void)
 {
   volatile u32 z;
   volatile u32 *d;
-  struct LogoWork *p;
+  struct FileData *p;
   z = 0;
   d = 0x40000D4;
   d[0] = &z;
@@ -767,8 +767,8 @@ void InnText_InitTilemap(void)
 
 s32 InnText_DrawStringColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct LogoWork *p;
-  struct LogoWork *q;
+  struct FileData *p;
+  struct FileData *q;
   s32 c;
   s32 x;
   s32 y;
@@ -794,7 +794,7 @@ s32 InnText_DrawStringColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   return arg1 + Text_GetLength(q);
 }
 
-s32 InnText_DrawBufferColor(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 InnText_DrawBufferColor(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 x;
   s32 y;
@@ -820,7 +820,7 @@ s32 InnText_DrawNumberColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   u16 buf[16];
   u16 *p;
-  struct LogoWork *tbl;
+  struct FileData *tbl;
   s32 n;
   s32 div;
   s32 started;
@@ -828,7 +828,7 @@ s32 InnText_DrawNumberColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 q;
   s32 x;
   s32 pal;
-  struct LogoWork *f;
+  struct FileData *f;
   if (arg2 > 2)
   {
     return arg1;
@@ -895,7 +895,7 @@ s32 InnText_DrawString(s32 arg0, s32 arg1, s32 arg2)
   return InnText_DrawStringColor(arg0, arg1, arg2, 1);
 }
 
-s32 InnText_DrawBuffer(struct LogoWork *arg0, s32 arg1, s32 arg2)
+s32 InnText_DrawBuffer(struct FileData *arg0, s32 arg1, s32 arg2)
 {
   return InnText_DrawBufferColor(arg0, arg1, arg2, 1);
 }
@@ -908,12 +908,12 @@ s32 InnText_DrawNumber(s32 arg0, s32 arg1, s32 arg2)
 s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   u16 buf[16];
-  struct LogoWork *tbl;
-  struct LogoWork *p;
+  struct FileData *tbl;
+  struct FileData *p;
   s32 n;
   s32 pal;
   s16 d;
-  struct LogoWork *f;
+  struct FileData *f;
   s32 t;
   s32 u;
   s32 v;
@@ -935,11 +935,11 @@ s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
   {
     p = buf;
     v = d * 2;
-    p->unk_00 = ((struct LogoWork *) (((u8 *) tbl) + v))->unk_00;
+    p->unk_00 = ((struct FileData *) (((u8 *) tbl) + v))->unk_00;
   }
   n++;
   t = 2;
-  buf[n] = ((struct LogoWork *) (arg0 * t + ((u8 *) tbl)))->unk_00;
+  buf[n] = ((struct FileData *) (arg0 * t + ((u8 *) tbl)))->unk_00;
   n++;
   buf[n] = 0xFFFF;
   pal = 0xF;
@@ -968,14 +968,14 @@ s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 s32 Text_DrawNumber2ZeroPadded(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   u16 buf[16];
-  struct LogoWork *tbl;
+  struct FileData *tbl;
   u16 *p;
   s32 pal;
   s32 n;
   s32 k;
   s32 d2;
   s16 d;
-  struct LogoWork *f;
+  struct FileData *f;
   s32 t;
   s32 u;
   s32 v;
@@ -990,9 +990,9 @@ s32 Text_DrawNumber2ZeroPadded(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
   arg0 -= d * 10;
   p = buf;
   v = d * 2;
-  *(p++) = ((struct LogoWork *) (((u8 *) tbl) + v))->unk_00;
+  *(p++) = ((struct FileData *) (((u8 *) tbl) + v))->unk_00;
   w = arg0 * 2;
-  *(p++) = ((struct LogoWork *) (((u8 *) tbl) + w))->unk_00;
+  *(p++) = ((struct FileData *) (((u8 *) tbl) + w))->unk_00;
   n = 2;
   buf[n] = 0xFFFF;
   pal = 0xF;
@@ -1028,8 +1028,8 @@ s32 Text_DrawScrollingString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   s32 u;
   s32 k;
   s32 x;
-  struct LogoWork *f;
-  struct LogoWork *str;
+  struct FileData *f;
+  struct FileData *str;
   f = GameplayPack_GetFile(0x17);
   if (arg0 > *((s16 *) (&f->unk_04)))
   {
@@ -1075,7 +1075,7 @@ void Inn_Draw(struct Entity *arg0)
     {
       var_r2 = 0x78;
     }
-    Menu_DrawCursor(0x100, 0xF, var_r2, 0x82, ENTITY_DATA(arg0, InnData)->unk_04);
+    Menu_DrawCursor(0x100, 0xF, var_r2, 0x82, ENTITY_DATA(arg0, InnData)->cursorTimerOrItemName);
   }
   Shop_DrawPortrait(0x4000U);
 }
@@ -1093,7 +1093,7 @@ void Inn_CreateHomeRest(void)
     temp_r0->unk_2D = 0;
     temp_r0->state = 0x11;
     ENTITY_DATA(temp_r0, InnData)->unk_08 = 0x14;
-    ENTITY_DATA(temp_r0, InnData)->unk_0C = 0;
+    ENTITY_DATA(temp_r0, InnData)->price = 0;
     temp_r0->flags |= 0x100000;
     temp_r0->direction = 1;
     temp_r0->unk_2E = 0;
@@ -1124,7 +1124,7 @@ void Inn_Create(struct InnInfo *arg0)
     {
       p->state = 12;
       ENTITY_DATA(p, InnData)->unk_08 = 20;
-      ENTITY_DATA(p, InnData)->unk_0C = z;
+      ENTITY_DATA(p, InnData)->price = z;
     }
     else
     {
@@ -1134,7 +1134,7 @@ void Inn_Create(struct InnInfo *arg0)
       ENTITY_DATA(p, InnData)->unk_08 = 7;
       a = p->direction - 1;
       b = p->unk_2E - 1;
-      ENTITY_DATA(p, InnData)->unk_0C = gInnPrices_0424A0[a][b][0];
+      ENTITY_DATA(p, InnData)->price = gInnPrices_0424A0[a][b][0];
     }
     p->flags |= 0x100000;
     Text_LoadPalette15();

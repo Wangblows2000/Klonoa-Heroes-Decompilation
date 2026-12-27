@@ -36,7 +36,7 @@ s32 DollExchange_GivePrize(s32 arg0)
 
 void DollExchange_LoadFontPalettes(void)
 {
-  struct LogoWork *temp_r4;
+  struct FileData *temp_r4;
   temp_r4 = gUnk_0828FD60 + (((u8 *) &gUnk_0828FD60) - 0x40);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r4, 1, 0, 0);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(temp_r4, 1, 1, 0);
@@ -62,12 +62,12 @@ void DollExchange_SetFadeLevel(s32 arg0)
   IoRegs_Set(0x04000050, 0xFFU);
 }
 
-s32 DollExchange_LoadPortraits(struct DollExchangeInfo *arg0)
+s32 DollExchange_LoadPortraits(struct DollExchangeMenu *arg0)
 {
   s32 i;
   s32 j;
   s32 n;
-  struct LogoWork *p;
+  struct FileData *p;
   u32 v;
   s32 v2;
   n = 1;
@@ -78,11 +78,11 @@ s32 DollExchange_LoadPortraits(struct DollExchangeInfo *arg0)
     arg0->unk_18[0][i * 32 + j] = n++ | 0x400;
 
   {
-    struct DollExchangeInfo2 *d = 0x040000D4;
-    d->unk_00 = Ct_GetPalettes(p);
-    d->unk_04 = ((u8 *) arg0) + 0x418;
-    d->unk_08 = 0x84000008;
-    d->unk_08;
+    struct PortraitDmaRegs *d = 0x040000D4;
+    d->source = Ct_GetPalettes(p);
+    d->dest = ((u8 *) arg0) + 0x418;
+    d->control = 0x84000008;
+    d->control;
   }
   p = StorySprite_GetFile(39, 1);
   v2 = v + Ct_LoadBgTiles(p, 0x4000 + v, 1);
@@ -91,11 +91,11 @@ s32 DollExchange_LoadPortraits(struct DollExchangeInfo *arg0)
     arg0->unk_218[i][j] = n++ | 0x400;
 
   {
-    struct DollExchangeInfo2 *d = 0x040000D4;
-    d->unk_00 = Ct_GetPalettes(p);
-    d->unk_04 = ((u8 *) arg0) + 0x438;
-    d->unk_08 = 0x84000008;
-    d->unk_08;
+    struct PortraitDmaRegs *d = 0x040000D4;
+    d->source = Ct_GetPalettes(p);
+    d->dest = ((u8 *) arg0) + 0x438;
+    d->control = 0x84000008;
+    d->control;
   }
   return v2;
 }
@@ -125,13 +125,13 @@ void DollExchange_DrawCursor(s32 arg0)
 void DollExchange_DrawCounts(struct DollExchangeWork *arg0)
 {
   s32 sp8[4];
-  Text_FormatNumber((s8) ((u8) arg0->unk_459), 3, (u8 *) sp8);
+  Text_FormatNumber((s8) ((u8) arg0->heldCount), 3, (u8 *) sp8);
   Text_DrawSprites(sp8, 0xC8, 0x28, 0x100, 1, 1);
-  Text_FormatNumber(arg0->unk_45A, 3, (u8 *) sp8);
+  Text_FormatNumber(arg0->givenCount, 3, (u8 *) sp8);
   Text_DrawSprites(sp8, 0xC8, 0x48, 0x120, 1, 1);
 }
 
-void DollExchange_GetCategoryName(struct LogoWork *arg0, u16 *d, struct InventoryInfo *arg2)
+void DollExchange_GetCategoryName(struct FileData *arg0, u16 *d, struct InventoryInfo *arg2)
 {
   u16 *s = Archive_GetFile(arg0, 12);
   s32 n = 0;
@@ -193,46 +193,46 @@ void DollExchange_SetupBgControl(void)
   IoRegs_Set(0x0400000E, 0x1F0FU);
 }
 
-void DollExchange_ShowMessage(struct DollExchangeInfo *arg0, s32 arg1, s32 arg2)
+void DollExchange_ShowMessage(struct DollExchangeMenu *arg0, s32 arg1, s32 arg2)
 {
-  struct StoryTextInfo *temp_r5;
+  struct StoryText *temp_r5;
   temp_r5 = ((u8 *) arg0) + 0x468;
-  StoryText_SetString(temp_r5, Archive_GetFile(arg0->unk_04, arg1));
+  StoryText_SetString(temp_r5, Archive_GetFile(arg0->textArchive, arg1));
   StoryText_Resume(temp_r5);
-  arg0->unk_45C = arg2;
-  arg0->unk_08 = 4;
+  arg0->nextState = arg2;
+  arg0->state = 4;
 }
 
-void DollExchange_OpenChoice(struct DollExchangeInfo *arg0, s32 arg1, s32 arg2)
+void DollExchange_OpenChoice(struct DollExchangeMenu *arg0, s32 arg1, s32 arg2)
 {
-  arg0->unk_45D = 0;
-  arg0->unk_45E = arg1;
-  arg0->unk_464 = arg2;
-  arg0->unk_08 = 5;
+  arg0->choiceCursor = 0;
+  arg0->choiceTextId = arg1;
+  arg0->choiceStates = arg2;
+  arg0->state = 5;
 }
 
 void DollExchange_StateNone(void)
 {
 }
 
-void DollExchange_StateInit(struct DollExchangeInfo *arg0)
+void DollExchange_StateInit(struct DollExchangeMenu *arg0)
 {
   s32 n;
   s32 m;
-  struct LogoWork *p;
-  arg0->unk_00 = (u32) gDecompressionBuffer;
-  BytePair_Decompress(Archive_GetFile(gMenuPack, 9), arg0->unk_00);
-  arg0->unk_04 = Archive_GetFile(arg0->unk_00, 4);
+  struct FileData *p;
+  arg0->graphicsArchive = (u32) gDecompressionBuffer;
+  BytePair_Decompress(Archive_GetFile(gMenuPack, 9), arg0->graphicsArchive);
+  arg0->textArchive = Archive_GetFile(arg0->graphicsArchive, 4);
   DollExchange_LoadFontPalettes();
   TopicMenu_LoadBackground(3, 32, 31, 7, ((u8 *) arg0) + 0x19C4);
   n = 32;
-  n += Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 0), ((u8 *) arg0) + 0x19C4, 0, 0, 4, 2, n, 0x600B800, 0);
-  n += Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 2), ((u8 *) arg0) + 0x19C4, 18, 13, 5, 2, n, 0x600B800, 0);
-  Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 1), ((u8 *) arg0) + 0x19C4, 0, 0, 6, 2, n, 0x600B800, 0);
+  n += Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 0), ((u8 *) arg0) + 0x19C4, 0, 0, 4, 2, n, 0x600B800, 0);
+  n += Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 2), ((u8 *) arg0) + 0x19C4, 18, 13, 5, 2, n, 0x600B800, 0);
+  Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 1), ((u8 *) arg0) + 0x19C4, 0, 0, 6, 2, n, 0x600B800, 0);
   m = DollExchange_LoadPortraits(arg0);
   DollExchange_ShowPortrait(arg0->unk_18, ((u8 *) arg0) + 0x418);
   Bg_SetPosition(1, 8, 32);
-  p = Archive_GetFile(arg0->unk_00, 3);
+  p = Archive_GetFile(arg0->graphicsArchive, 3);
   m += Text_DrawLinesToBg(10, 1, p, 0x6007800, 1, m, 17, 0, 1);
   Text_DrawLinesToBg(10, 5, p, 0x6007800, 1, m, 17, 1, 1);
   DollExchange_SetupBgControl();
@@ -241,39 +241,39 @@ void DollExchange_StateInit(struct DollExchangeInfo *arg0)
   IoRegs_Set(0x4000048, 0x3F3F);
   IoRegs_Set(0x400004A, 0x3F3F);
   StoryText_InitForObj(((u8 *) arg0) + 0x468, ((u8 *) arg0) + 0x4C4, 0);
-  arg0->unk_459 = DollExchange_GetHeldCount();
-  arg0->unk_45A = (arg0->unk_45B = DollExchange_GetGivenCount());
-  arg0->unk_458 = 0;
-  arg0->unk_460 = Archive_GetFile(arg0->unk_04, 11)->unk_00;
-  arg0->unk_462 = Archive_GetFile(arg0->unk_04, 11)->unk_02;
-  arg0->unk_09 = 16;
+  arg0->heldCount = DollExchange_GetHeldCount();
+  arg0->givenCount = (arg0->settledCount = DollExchange_GetGivenCount());
+  arg0->transferCount = 0;
+  arg0->placeholderChar1 = Archive_GetFile(arg0->textArchive, 11)->unk_00;
+  arg0->placeholderChar2 = Archive_GetFile(arg0->textArchive, 11)->unk_02;
+  arg0->fadeLevel = 16;
   DollExchange_SetFadeLevel(16);
   IoRegs_Set(0x4000000, 0x5F60);
   m4aSongNumStart(23);
-  arg0->unk_08 = 2;
+  arg0->state = 2;
 }
 
-void DollExchange_StateFadeIn(struct DollExchangeInfo *arg0)
+void DollExchange_StateFadeIn(struct DollExchangeMenu *arg0)
 {
-  if (((s32) ((s8) arg0->unk_09)) >= 0)
+  if (((s32) ((s8) arg0->fadeLevel)) >= 0)
   {
-    arg0->unk_09 -= 1;
-    DollExchange_SetFadeLevel((s8) arg0->unk_09);
+    arg0->fadeLevel -= 1;
+    DollExchange_SetFadeLevel((s8) arg0->fadeLevel);
     return;
   }
-  arg0->unk_08 = 8;
+  arg0->state = 8;
 }
 
-void DollExchange_StateWaitB(struct DollExchangeInfo *arg0)
+void DollExchange_StateWaitB(struct DollExchangeMenu *arg0)
 {
-  if (2 & gInput.unk_0C)
+  if (2 & gInput.repeatKeys)
   {
-    arg0->unk_09 = 0;
-    arg0->unk_08 = 6;
+    arg0->fadeLevel = 0;
+    arg0->state = 6;
   }
 }
 
-void DollExchange_StateMessage(struct DollExchangeInfo *arg0)
+void DollExchange_StateMessage(struct DollExchangeMenu *arg0)
 {
   switch (StoryText_GetStatus(((u8 *) arg0) + 0x468))
   {
@@ -282,7 +282,7 @@ void DollExchange_StateMessage(struct DollExchangeInfo *arg0)
       break;
 
     case -1:
-      arg0->unk_08 = arg0->unk_45C;
+      arg0->state = arg0->nextState;
       break;
 
     default:
@@ -293,35 +293,35 @@ void DollExchange_StateMessage(struct DollExchangeInfo *arg0)
 
 }
 
-void DollExchange_StateChoice(struct DollExchangeInfo *arg0)
+void DollExchange_StateChoice(struct DollExchangeMenu *arg0)
 {
   void *v0;
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   s32 temp_r6;
   s32 temp_r0_2;
-  temp_r6 = arg0->unk_45D;
-  if (0x40 & gInput.unk_0C)
+  temp_r6 = arg0->choiceCursor;
+  if (0x40 & gInput.repeatKeys)
   {
-    arg0->unk_45D = ((u8) arg0->unk_45D) - 1;
+    arg0->choiceCursor = ((u8) arg0->choiceCursor) - 1;
   }
   else
   {
-    if (gInput.unk_0C & 0x80)
+    if (gInput.repeatKeys & 0x80)
     {
-      arg0->unk_45D = ((u8) arg0->unk_45D) + 1;
+      arg0->choiceCursor = ((u8) arg0->choiceCursor) + 1;
     }
     else
     {
-      if (2 & gInput.unk_0A)
+      if (2 & gInput.pressedKeys)
       {
-        v0 = arg0->unk_464;
-        arg0->unk_08 = M2C_FIELD(v0, volatile u8 *, 2);
+        v0 = arg0->choiceStates;
+        arg0->state = M2C_FIELD(v0, volatile u8 *, 2);
         goto block_8;
       }
-      if (1 & gInput.unk_0A)
+      if (1 & gInput.pressedKeys)
       {
-        arg0->unk_08 = M2C_FIELD(arg0->unk_464 + temp_r6, u8 *, 0);
-        if (arg0->unk_45D == 2)
+        arg0->state = M2C_FIELD(arg0->choiceStates + temp_r6, u8 *, 0);
+        if (arg0->choiceCursor == 2)
         {
           block_8:
           m4aSongNumStart(0x26F);
@@ -334,45 +334,45 @@ void DollExchange_StateChoice(struct DollExchangeInfo *arg0)
       }
     }
   }
-  temp_r0 = Archive_GetFile(arg0->unk_04, arg0->unk_45E);
+  temp_r0 = Archive_GetFile(arg0->textArchive, arg0->choiceTextId);
   temp_r0_2 = Text_CountLines(temp_r0);
-  if (arg0->unk_45D >= temp_r0_2)
+  if (arg0->choiceCursor >= temp_r0_2)
   {
-    arg0->unk_45D = temp_r0_2 - 1;
+    arg0->choiceCursor = temp_r0_2 - 1;
   }
-  if (arg0->unk_45D < 0)
+  if (arg0->choiceCursor < 0)
   {
-    arg0->unk_45D = 0;
+    arg0->choiceCursor = 0;
   }
-  if (temp_r6 != arg0->unk_45D)
+  if (temp_r6 != arg0->choiceCursor)
   {
     m4aSongNumStart(0x78);
   }
   Text_DrawSprites(temp_r0, 0x20, 0x68, 0x200, 9, 1);
-  DollExchange_DrawCursor(arg0->unk_45D);
+  DollExchange_DrawCursor(arg0->choiceCursor);
 }
 
-void DollExchange_StateBeginFadeOut(struct DollExchangeInfo *arg0)
+void DollExchange_StateBeginFadeOut(struct DollExchangeMenu *arg0)
 {
-  arg0->unk_09 = 0;
-  arg0->unk_08 = 7;
+  arg0->fadeLevel = 0;
+  arg0->state = 7;
   Sound_FadeOutPlayers(0x800007FFU, 1);
 }
 
-void DollExchange_StateFadeOut(struct DollExchangeInfo *arg0)
+void DollExchange_StateFadeOut(struct DollExchangeMenu *arg0)
 {
-  if (((s32) ((s8) arg0->unk_09)) <= 0x10)
+  if (((s32) ((s8) arg0->fadeLevel)) <= 0x10)
   {
-    arg0->unk_09 += 1;
-    DollExchange_SetFadeLevel((s8) arg0->unk_09);
+    arg0->fadeLevel += 1;
+    DollExchange_SetFadeLevel((s8) arg0->fadeLevel);
     return;
   }
-  arg0->unk_08 = 0;
+  arg0->state = 0;
 }
 
-void DollExchange_StateGreeting(struct DollExchangeInfo *arg0)
+void DollExchange_StateGreeting(struct DollExchangeMenu *arg0)
 {
-  if (((s32) ((s8) ((u8) arg0->unk_45A))) > 0x62)
+  if (((s32) ((s8) ((u8) arg0->givenCount))) > 0x62)
   {
     DollExchange_ShowMessage(arg0, 0xA, 6);
     return;
@@ -380,27 +380,27 @@ void DollExchange_StateGreeting(struct DollExchangeInfo *arg0)
   DollExchange_ShowMessage(arg0, 0, 9);
 }
 
-void DollExchange_StateOpenMainMenu(struct DollExchangeInfo *arg0)
+void DollExchange_StateOpenMainMenu(struct DollExchangeMenu *arg0)
 {
   DollExchange_OpenChoice(arg0, 1, (s32) gDollExchangeMenuStates);
 }
 
-void DollExchange_StateExplain(struct DollExchangeInfo *arg0)
+void DollExchange_StateExplain(struct DollExchangeMenu *arg0)
 {
   DollExchange_ShowMessage(arg0, 7, 9);
 }
 
-void DollExchange_StateFarewell(struct DollExchangeInfo *arg0)
+void DollExchange_StateFarewell(struct DollExchangeMenu *arg0)
 {
   u16 a[4];
   u16 b[32];
   s32 i;
   s32 n;
-  struct LogoWork *g;
-  struct LogoWork *h;
-  struct StoryTextInfo *q;
+  struct FileData *g;
+  struct FileData *h;
+  struct StoryText *q;
   DollExchange_ShowPortrait(arg0->unk_18, ((u8 *) arg0) + 0x418);
-  for (i = 0; ((s16 (*)[4]) &gDollPrizeTable)[i][0] != -1 && arg0->unk_45B >= ((s16 (*)[4]) &gDollPrizeTable)[i][0]; i++)
+  for (i = 0; ((s16 (*)[4]) &gDollPrizeTable)[i][0] != -1 && arg0->settledCount >= ((s16 (*)[4]) &gDollPrizeTable)[i][0]; i++)
   {
     ;
   }
@@ -413,7 +413,7 @@ void DollExchange_StateFarewell(struct DollExchangeInfo *arg0)
   {
     g = ((u8 *) arg0) + 0x19C4;
     h = ((u8 *) arg0) + 0x1BC4;
-    n = ((s16 (*)[4]) &gDollPrizeTable)[i][0] - arg0->unk_45A;
+    n = ((s16 (*)[4]) &gDollPrizeTable)[i][0] - arg0->givenCount;
     if (n < 10)
     {
       Text_FormatNumber(n, 1, (s32) a);
@@ -429,22 +429,22 @@ void DollExchange_StateFarewell(struct DollExchangeInfo *arg0)
         Text_FormatNumber(n, 3, (s32) a);
       }
     }
-    Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 8), arg0->unk_460, a, g);
+    Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 8), arg0->placeholderChar1, a, g);
     DollExchange_GetPrizeName(b, i);
-    Text_ReplaceChar(g, arg0->unk_462, b, h);
+    Text_ReplaceChar(g, arg0->placeholderChar2, b, h);
     q = ((u8 *) arg0) + 0x468;
     StoryText_SetString(q, h);
     StoryText_Resume(q);
-    arg0->unk_45C = 6;
-    arg0->unk_08 = 4;
+    arg0->nextState = 6;
+    arg0->state = 4;
   }
 }
 
-void DollExchange_StateAskDolls(struct DollExchangeInfo *arg0)
+void DollExchange_StateAskDolls(struct DollExchangeMenu *arg0)
 {
-  if (((s8) arg0->unk_459) != 0)
+  if (((s8) arg0->heldCount) != 0)
   {
-    arg0->unk_0A = 0;
+    arg0->timer = 0;
     DollExchange_ShowMessage(arg0, 2, 0xD);
     return;
   }
@@ -452,150 +452,150 @@ void DollExchange_StateAskDolls(struct DollExchangeInfo *arg0)
   DollExchange_ShowMessage(arg0, 6, 0xB);
 }
 
-void DollExchange_StateTransferDolls(struct DollExchangeInfo *arg0)
+void DollExchange_StateTransferDolls(struct DollExchangeMenu *arg0)
 {
-  if (((s32) ((s8) arg0->unk_0A)) <= 0)
+  if (((s32) ((s8) arg0->timer)) <= 0)
   {
-    arg0->unk_0A = 4U;
-    if (((s32) ((s8) arg0->unk_459)) > 0)
+    arg0->timer = 4U;
+    if (((s32) ((s8) arg0->heldCount)) > 0)
     {
-      arg0->unk_458 = ((u8) arg0->unk_458) + 1;
-      arg0->unk_45A = ((u8) arg0->unk_45A) + 1;
-      arg0->unk_459 = ((u8) ((s8) arg0->unk_459)) - 1;
+      arg0->transferCount = ((u8) arg0->transferCount) + 1;
+      arg0->givenCount = ((u8) arg0->givenCount) + 1;
+      arg0->heldCount = ((u8) ((s8) arg0->heldCount)) - 1;
       m4aSongNumStart(0x78);
       return;
     }
-    arg0->unk_08 = 0xE;
+    arg0->state = 0xE;
     return;
   }
-  arg0->unk_0A -= 1;
+  arg0->timer -= 1;
 }
 
-void DollExchange_StateReceivedMessage(struct DollExchangeInfo *arg0)
+void DollExchange_StateReceivedMessage(struct DollExchangeMenu *arg0)
 {
   u16 buf[4];
-  struct LogoWork *d = ((u8 *) arg0) + 0x19C4;
-  if (arg0->unk_458 < 10)
+  struct FileData *d = ((u8 *) arg0) + 0x19C4;
+  if (arg0->transferCount < 10)
   {
-    Text_FormatNumber(arg0->unk_458, 1, buf);
+    Text_FormatNumber(arg0->transferCount, 1, buf);
   }
   else
   {
-    if (arg0->unk_458 < 100)
+    if (arg0->transferCount < 100)
     {
-      Text_FormatNumber(arg0->unk_458, 2, buf);
+      Text_FormatNumber(arg0->transferCount, 2, buf);
     }
     else
     {
-      Text_FormatNumber(arg0->unk_458, 3, buf);
+      Text_FormatNumber(arg0->transferCount, 3, buf);
     }
   }
-  Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 3), arg0->unk_460, buf, d);
+  Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 3), arg0->placeholderChar1, buf, d);
   ((void (*)(u8 *, u8 *)) StoryText_SetString)(((u8 *) arg0) + 0x468, d);
   StoryText_Resume(((u8 *) arg0) + 0x468);
-  arg0->unk_45C = 15;
-  arg0->unk_08 = 4;
+  arg0->nextState = 15;
+  arg0->state = 4;
 }
 
 struct T80884_0159F8 { s16 v; s16 p[3]; };
 
-void DollExchange_StateCheckPrize(struct DollExchangeInfo *arg0)
+void DollExchange_StateCheckPrize(struct DollExchangeMenu *arg0)
 {
   s32 i;
-  for (i = 0; ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && arg0->unk_45B >= ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v; i++)
+  for (i = 0; ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && arg0->settledCount >= ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v; i++)
   {
     ;
   }
 
-  if (((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v <= arg0->unk_45A)
+  if (((struct T80884_0159F8 *) &gDollPrizeTable)[i].v != -1 && ((struct T80884_0159F8 *) &gDollPrizeTable)[i].v <= arg0->givenCount)
   {
-    arg0->unk_0B = i;
-    arg0->unk_08 = 16;
+    arg0->prizeIndex = i;
+    arg0->state = 16;
   }
   else
   {
-    arg0->unk_08 = 11;
+    arg0->state = 11;
   }
 }
 
 extern s16 gDollPrizeTable_015A70[][4] __asm__("gDollPrizeTable");
 
-void DollExchange_StatePrizeMessage(struct DollExchangeInfo *arg0)
+void DollExchange_StatePrizeMessage(struct DollExchangeMenu *arg0)
 {
   u16 a[4];
   u16 b[32];
-  struct LogoWork *g = ((u8 *) arg0) + 0x19C4;
-  struct LogoWork *h = ((u8 *) arg0) + 0x1BC4;
-  struct StoryTextInfo *q;
-  if (gDollPrizeTable_015A70[arg0->unk_0B][0] < 10)
+  struct FileData *g = ((u8 *) arg0) + 0x19C4;
+  struct FileData *h = ((u8 *) arg0) + 0x1BC4;
+  struct StoryText *q;
+  if (gDollPrizeTable_015A70[arg0->prizeIndex][0] < 10)
   {
-    Text_FormatNumber(gDollPrizeTable_015A70[arg0->unk_0B][0], 1, (s32) a);
+    Text_FormatNumber(gDollPrizeTable_015A70[arg0->prizeIndex][0], 1, (s32) a);
   }
   else
   {
-    if (gDollPrizeTable_015A70[arg0->unk_0B][0] < 100)
+    if (gDollPrizeTable_015A70[arg0->prizeIndex][0] < 100)
     {
-      Text_FormatNumber(gDollPrizeTable_015A70[arg0->unk_0B][0], 2, (s32) a);
+      Text_FormatNumber(gDollPrizeTable_015A70[arg0->prizeIndex][0], 2, (s32) a);
     }
     else
     {
-      Text_FormatNumber(gDollPrizeTable_015A70[arg0->unk_0B][0], 3, (s32) a);
+      Text_FormatNumber(gDollPrizeTable_015A70[arg0->prizeIndex][0], 3, (s32) a);
     }
   }
-  Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 4), arg0->unk_460, a, g);
-  DollExchange_GetPrizeName(b, arg0->unk_0B);
-  Text_ReplaceChar(g, arg0->unk_462, b, h);
+  Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 4), arg0->placeholderChar1, a, g);
+  DollExchange_GetPrizeName(b, arg0->prizeIndex);
+  Text_ReplaceChar(g, arg0->placeholderChar2, b, h);
   q = ((u8 *) arg0) + 0x468;
   StoryText_SetString(q, h);
   StoryText_Resume(q);
-  arg0->unk_45C = 0x11;
-  arg0->unk_08 = 4;
+  arg0->nextState = 0x11;
+  arg0->state = 4;
 }
 
-void DollExchange_StateGivePrize(struct DollExchangeInfo *arg0)
+void DollExchange_StateGivePrize(struct DollExchangeMenu *arg0)
 {
   u8 *v0;
   s32 sp0[16];
   s32 temp_r0;
-  struct LogoWork *temp_r5;
-  struct StoryTextInfo *temp_r4;
-  temp_r0 = DollExchange_GivePrize(arg0->unk_0B);
+  struct FileData *temp_r5;
+  struct StoryText *temp_r4;
+  temp_r0 = DollExchange_GivePrize(arg0->prizeIndex);
   if (temp_r0 != 0)
   {
     v0 = gDollPrizeTable;
-    arg0->unk_45B = M2C_FIELD(arg0->unk_0B * 8 + v0, u16 *, 0);
-    arg0->unk_08 = 0xF;
+    arg0->settledCount = M2C_FIELD(arg0->prizeIndex * 8 + v0, u16 *, 0);
+    arg0->state = 0xF;
     return;
   }
-  DollExchange_GetCategoryName(arg0->unk_04, sp0, arg0->unk_0B * 8 + gDollPrizeItemIds);
+  DollExchange_GetCategoryName(arg0->textArchive, sp0, arg0->prizeIndex * 8 + gDollPrizeItemIds);
   temp_r5 = ((u8 *) arg0) + 0x19C4;
-  Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 5), arg0->unk_460, sp0, temp_r5);
+  Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 5), arg0->placeholderChar1, sp0, temp_r5);
   temp_r4 = ((u8 *) arg0) + 0x468;
   StoryText_SetString(temp_r4, temp_r5);
   StoryText_Resume(temp_r4);
-  arg0->unk_45C = 0x12;
-  arg0->unk_08 = 4;
-  arg0->unk_0A = temp_r0;
+  arg0->nextState = 0x12;
+  arg0->state = 4;
+  arg0->timer = temp_r0;
   DollExchange_ShowPortrait(arg0->unk_218, ((u8 *) arg0) + 0x438);
 }
 
-void DollExchange_StateReturnDolls(struct DollExchangeInfo *arg0)
+void DollExchange_StateReturnDolls(struct DollExchangeMenu *arg0)
 {
-  if (((s32) ((s8) arg0->unk_0A)) <= 0)
+  if (((s32) ((s8) arg0->timer)) <= 0)
   {
-    arg0->unk_0A = 4U;
-    if (((s32) arg0->unk_45B) < ((s32) arg0->unk_45A))
+    arg0->timer = 4U;
+    if (((s32) arg0->settledCount) < ((s32) arg0->givenCount))
     {
-      arg0->unk_458 = ((u8) arg0->unk_458) - 1;
-      arg0->unk_45A = ((u8) arg0->unk_45A) - 1;
-      arg0->unk_459 += 1;
+      arg0->transferCount = ((u8) arg0->transferCount) - 1;
+      arg0->givenCount = ((u8) arg0->givenCount) - 1;
+      arg0->heldCount += 1;
       m4aSongNumStart(0x78);
       return;
     }
-    arg0->unk_08 = 0xB;
+    arg0->state = 0xB;
     return;
   }
-  arg0->unk_0A -= 1;
+  arg0->timer -= 1;
 }
 
 void DollExchange_Open(void)
@@ -622,17 +622,17 @@ void DollExchange_Open(void)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  gInput.unk_62 = 0;
-  gInput.unk_64 = 0;
-  g->unk_0C = gGameState.unk_E4;
-  g->unk_10 = gGameState.unk_E6;
-  gGameState.unk_E4 = 0xF0;
-  gGameState.unk_E6 = 0xA0;
+  gInput.scrollX = 0;
+  gInput.scrollY = 0;
+  g->savedScreenWidth = gGameState.viewWidth;
+  g->savedScreenHeight = gGameState.viewHeight;
+  gGameState.viewWidth = 0xF0;
+  gGameState.viewHeight = 0xA0;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   DollExchange_SetupBgControl();
   IoRegs_Set(0x04000000, 0x60U);
-  g->unk_08 = 1;
+  g->state = 1;
 }
 
 extern void (*const gDollExchangeStateFuncs_015D18[])(void *) __asm__("gDollExchangeStateFuncs");
@@ -640,16 +640,16 @@ extern void (*const gDollExchangeStateFuncs_015D18[])(void *) __asm__("gDollExch
 void DollExchange_Update(void)
 {
   struct DollExchangeWork *p = (struct DollExchangeWork *) gSharedWork;
-  gDollExchangeStateFuncs_015D18[p->unk_08](p);
+  gDollExchangeStateFuncs_015D18[p->state](p);
   StoryText_Draw(((u8 *) p) + 0x468);
   DollExchange_DrawCounts(p);
-  p->unk_14--;
-  p->unk_16++;
-  Bg_SetPosition(3, p->unk_14 / 2, p->unk_16 / 2);
-  if (p->unk_08 == 0)
+  p->bgScrollX--;
+  p->bgScrollY++;
+  Bg_SetPosition(3, p->bgScrollX / 2, p->bgScrollY / 2);
+  if (p->state == 0)
   {
-    DollExchange_SetHeldCount(p->unk_459);
-    DollExchange_SetGivenCount(p->unk_45A);
+    DollExchange_SetHeldCount(p->heldCount);
+    DollExchange_SetGivenCount(p->givenCount);
     Game_EndCutscene();
   }
 }
@@ -657,9 +657,9 @@ void DollExchange_Update(void)
 void Entity3B_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity3BData *p = ENTITY_DATA(arg1, Entity3BData);
-  if (p->unk_02 & 0x400)
+  if (p->flags & 0x400)
   {
-    p->unk_02 |= 8;
+    p->flags |= 8;
   }
   else
   {
@@ -667,7 +667,7 @@ void Entity3B_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
     {
       Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
     }
-    p->unk_02 |= 8;
+    p->flags |= 8;
   }
 }
 
@@ -675,7 +675,7 @@ struct Entity *Entity3B_SpawnByChance(struct Entity *self, s32 arg1)
 {
   struct Entity *p;
   struct Entity3BData *q;
-  struct EnemyStatsInfo *t = EnemyStats_GetEntry(0, arg1);
+  struct EnemyStatsEntry *t = EnemyStats_GetEntry(0, arg1);
   if (Random_Next() % 100 < t->unk_1E)
   {
     p = Entity_CreateEnemy(arg1, self);

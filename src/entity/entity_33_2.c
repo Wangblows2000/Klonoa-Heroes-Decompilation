@@ -6,7 +6,7 @@ void Entity33_State1(struct Entity *self)
   u8 *var_r4;
   if (Entity_FindTargetablePlayerInRadius(self, 0x1C) != 0)
   {
-    ENTITY_DATA(self, Entity33Data)->unk_00 = 0xA;
+    ENTITY_DATA(self, Entity33Data)->timer = 0xA;
     Entity_SetHitboxSize(self, 8, 0x10);
     Sprite_SetAnim(self->sprite, self->direction, 1);
     var_r4 = &self->direction;
@@ -14,17 +14,17 @@ void Entity33_State1(struct Entity *self)
   }
   else
   {
-    temp_r0 = ENTITY_DATA(self, Entity33Data)->unk_00 - 1;
-    ENTITY_DATA(self, Entity33Data)->unk_00 = temp_r0;
+    temp_r0 = ENTITY_DATA(self, Entity33Data)->timer - 1;
+    ENTITY_DATA(self, Entity33Data)->timer = temp_r0;
     var_r4 = &self->direction;
     if (temp_r0 <= 0)
     {
-      ENTITY_DATA(self, Entity33Data)->unk_00 = 0xF0;
+      ENTITY_DATA(self, Entity33Data)->timer = 0xF0;
       Sprite_SetAnim(self->sprite, self->direction, 2);
     }
     if (Sprite_IsAnimDone((s32) self->sprite) != 0)
     {
-      ENTITY_DATA(self, Entity33Data)->unk_00 = 0xF0;
+      ENTITY_DATA(self, Entity33Data)->timer = 0xF0;
       Sprite_SetAnim(self->sprite, self->direction, 0);
     }
   }
@@ -37,20 +37,20 @@ void Entity33_State2(struct Entity *self)
   struct Entity *temp_r0;
   struct Entity *temp_r0_2;
   struct Entity *temp_r1;
-  temp_r5 = ENTITY_DATA(self, Entity33Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity33Data)->unk_00 = temp_r5;
+  temp_r5 = ENTITY_DATA(self, Entity33Data)->timer - 1;
+  ENTITY_DATA(self, Entity33Data)->timer = temp_r5;
   if (temp_r5 == 1)
   {
     Entity_PlaySoundIfOnScreen(self, 0xC9);
     temp_r0 = Battle_AttackNearest(self, self->unk_2D, 1, 0);
     if (temp_r0 != 0)
     {
-      ENTITY_DATA(self, Entity33Data)->unk_04 = ENTITY_DATA(self, Entity33Data)->unk_04 | temp_r5;
-      ENTITY_DATA(self, Entity33Data)->unk_0C = temp_r0;
-      temp_r1 = ENTITY_DATA(self, Entity33Data)->unk_08;
+      ENTITY_DATA(self, Entity33Data)->flags = ENTITY_DATA(self, Entity33Data)->flags | temp_r5;
+      ENTITY_DATA(self, Entity33Data)->hitPlayer = temp_r0;
+      temp_r1 = ENTITY_DATA(self, Entity33Data)->child;
       if (temp_r1 != 0)
       {
-        ENTITY_DATA(temp_r1, Entity33Data)->unk_0C = 0x1E;
+        ENTITY_DATA(temp_r1, Entity33Data)->hitPlayer = 0x1E;
       }
     }
   }
@@ -58,22 +58,22 @@ void Entity33_State2(struct Entity *self)
   {
     if (temp_r5 == 0)
     {
-      if (ENTITY_DATA(self, Entity33Data)->unk_04 & 1)
+      if (ENTITY_DATA(self, Entity33Data)->flags & 1)
       {
-        temp_r0_2 = ENTITY_DATA(self, Entity33Data)->unk_0C;
+        temp_r0_2 = ENTITY_DATA(self, Entity33Data)->hitPlayer;
         if (temp_r0_2 != 0)
         {
           Player_RequestKnockback(temp_r0_2, (s8) ((u8) self->direction), 3, 1);
         }
       }
-      ENTITY_DATA(self, Entity33Data)->unk_04 = ENTITY_DATA(self, Entity33Data)->unk_04 & ~1;
-      ENTITY_DATA(self, Entity33Data)->unk_0C = 0;
+      ENTITY_DATA(self, Entity33Data)->flags = ENTITY_DATA(self, Entity33Data)->flags & ~1;
+      ENTITY_DATA(self, Entity33Data)->hitPlayer = 0;
     }
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     Sprite_Stop(self->sprite);
-    ENTITY_DATA(self, Entity33Data)->unk_00 = 0x78;
+    ENTITY_DATA(self, Entity33Data)->timer = 0x78;
     self->state = 3;
   }
 }
@@ -81,15 +81,15 @@ void Entity33_State2(struct Entity *self)
 void Entity33_State3(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity33Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity33Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity33Data)->timer - 1;
+  ENTITY_DATA(self, Entity33Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0);
     Entity_SetHitboxSize(self, 8, 1);
     Sprite_Resume((s32) self->sprite);
     self->state = 1;
-    ENTITY_DATA(self, Entity33Data)->unk_00 = 0xF0;
+    ENTITY_DATA(self, Entity33Data)->timer = 0xF0;
   }
 }
 
@@ -108,15 +108,15 @@ void Entity33_Update(struct Entity *self)
   temp_r0 = Entity_CheckPlayerContact(self, 0, &sp0);
   if (temp_r0 != 0)
   {
-    temp_r1 = ENTITY_DATA(self, Entity33Data)->unk_08;
+    temp_r1 = ENTITY_DATA(self, Entity33Data)->child;
     if (temp_r1 != 0)
     {
-      ENTITY_DATA(temp_r1, Entity33Data)->unk_0C = 0x1E;
+      ENTITY_DATA(temp_r1, Entity33Data)->hitPlayer = 0x1E;
     }
     Player_RequestKnockback(temp_r0, self->direction, 2, 1);
   }
   gEntity33StateFuncs[self->state](self);
-  if (!(ENTITY_DATA(self, Entity33Data)->unk_04 & 0x8000))
+  if (!(ENTITY_DATA(self, Entity33Data)->flags & 0x8000))
   {
     temp_r1_2 = self->stats;
     if (M2C_FIELD(temp_r1_2, s16 *, 0x2C) != 0)
@@ -125,12 +125,12 @@ void Entity33_Update(struct Entity *self)
     }
     if (((s32) temp_r1_2->unk_00) <= 0)
     {
-      ENTITY_DATA(self, Entity33Data)->unk_04 |= 0x8000;
+      ENTITY_DATA(self, Entity33Data)->flags |= 0x8000;
       self->state = 4U;
     }
     if (self->flags & 0x80000)
     {
-      ENTITY_DATA(self, Entity33Data)->unk_04 |= 0x8000;
+      ENTITY_DATA(self, Entity33Data)->flags |= 0x8000;
       Entity_Destroy(self);
     }
   }

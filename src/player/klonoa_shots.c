@@ -36,7 +36,7 @@ void Klonoa_Update(struct Entity *arg0)
   v0 = arg0->stats;
   if (!(((s32) v0->unk_2C) & 0x8000))
   {
-    Map_RunTriggerAt(gGameState.unk_C0, &arg0->posX);
+    Map_RunTriggerAt(gGameState.objectList, &arg0->posX);
   }
   if (arg0->state != 5)
   {
@@ -97,7 +97,7 @@ struct Entity *KlonoaShot_Alloc(struct Entity *arg0, s32 arg1)
   struct Sprite *t;
   struct Stats *q;
   s32 a;
-  struct LogoWork *k;
+  struct FileData *k;
   struct Entity *p = Entity_Alloc();
   if (p == 0)
   {
@@ -128,12 +128,12 @@ struct Entity *KlonoaShot_Alloc(struct Entity *arg0, s32 arg1)
   p->callback = KlonoaShot_Draw;
   p->unk_2D = arg1;
   s->unk_00 = a;
-  s->unk_02 = a;
+  s->maxHp = a;
   q = arg0->stats;
   s->unk_04 = q->unk_04;
   s->unk_08 = q->unk_08;
   s->unk_14 = q->unk_14;
-  s->unk_16 = q->unk_16;
+  s->specialPower = q->specialPower;
   s->unk_18 = q->unk_18;
   *((u16 *) (&s->unk_1A)) = *((u16 *) (&q->unk_1A));
   s->unk_20 = q->unk_20;
@@ -168,7 +168,7 @@ struct Entity *KlonoaShot1_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
   p->posY = arg1->posX + 0x800 & -0x100;
   v = 7 & arg2;
   p->direction = v;
-  ENTITY_DATA(p, KlonoaShot1Data)->unk_00 = 15;
+  ENTITY_DATA(p, KlonoaShot1Data)->timer = 15;
   ENTITY_DATA(p, KlonoaShot1Data)->unk_04 = z;
   p->flags |= 0x2000000;
   Entity_SetHitboxSize(p, 4, 4);
@@ -183,13 +183,13 @@ void KlonoaShot1_Hold(struct Entity *arg0)
 {
   s32 temp_r0;
   s32 var_r0;
-  if (!(ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00 & 7))
+  if (!(ENTITY_DATA(arg0, KlonoaShot1Data)->timer & 7))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  temp_r0 = ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00 - 1;
-  ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00 = temp_r0;
-  if (ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00 <= 0)
+  temp_r0 = ENTITY_DATA(arg0, KlonoaShot1Data)->timer - 1;
+  ENTITY_DATA(arg0, KlonoaShot1Data)->timer = temp_r0;
+  if (ENTITY_DATA(arg0, KlonoaShot1Data)->timer <= 0)
   {
     ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 = 1;
     var_r0 = arg0->substate + 1;
@@ -314,7 +314,7 @@ void KlonoaShot1_Launch(struct Entity *arg0)
 void KlonoaShot1_FlyOut(struct Entity *arg0)
 {
   s32 v;
-  if ((ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00++ & 7) == 0)
+  if ((ENTITY_DATA(arg0, KlonoaShot1Data)->timer++ & 7) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
@@ -343,18 +343,18 @@ void KlonoaShot1_FlyOut(struct Entity *arg0)
 void KlonoaShot1_ReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot1Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot1Data)->owner;
   arg0->velX = 0;
   arg0->velY = 0;
   arg0->velZ = 0;
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00 = 16;
+  ENTITY_DATA(arg0, KlonoaShot1Data)->timer = 16;
   ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00;
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->timer;
   ENTITY_DATA(arg0, KlonoaShot1Data)->unk_08 = 0;
   arg0->substate++;
 }
@@ -362,16 +362,16 @@ void KlonoaShot1_ReturnInit(struct Entity *arg0)
 void KlonoaShot1_Return(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot1Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot1Data)->owner;
   if ((ENTITY_DATA(arg0, KlonoaShot1Data)->unk_08++ & 7) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00;
-  if (ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot1Data)->unk_00)
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot1Data)->timer;
+  if (ENTITY_DATA(arg0, KlonoaShot1Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot1Data)->timer)
   {
     arg0->substate++;
   }
@@ -382,7 +382,7 @@ void KlonoaShot1_End(struct Entity *arg0)
   u32 temp_r2;
   u8 *temp_r1;
   u8 *temp_r0;
-  temp_r0 = gGameState.unk_134->stats;
+  temp_r0 = gGameState.playerEntity->stats;
   temp_r2 = M2C_FIELD(temp_r0, s8 *, 0x27);
   if (temp_r2 == 0)
   {
@@ -420,7 +420,7 @@ struct Entity *KlonoaShot2_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
   temp_r0->posY = arg1->posX + 0x800 & -0x100;
   v0 = 7 & arg2;
   temp_r0->direction = v0;
-  ENTITY_DATA(temp_r0, KlonoaShot2Data)->unk_00 = 0xF;
+  ENTITY_DATA(temp_r0, KlonoaShot2Data)->timer = 0xF;
   Entity_SetHitboxSize(temp_r0, 4, 4);
   return temp_r0;
 }
@@ -428,43 +428,43 @@ struct Entity *KlonoaShot2_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
 void KlonoaShot2_Hold(struct Entity *arg0)
 {
   s32 temp_r0;
-  if (!(ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 & 7))
+  if (!(ENTITY_DATA(arg0, KlonoaShot2Data)->timer & 7))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  temp_r0 = ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 - 1;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, KlonoaShot2Data)->timer - 1;
+  ENTITY_DATA(arg0, KlonoaShot2Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     arg0->substate += 1;
   }
-  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot2Data)->unk_0C, &arg0->posX);
+  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot2Data)->owner, &arg0->posX);
 }
 
 void KlonoaShot2_CurveInit(struct Entity *arg0)
 {
   struct Entity *v0;
-  v0 = ENTITY_DATA(arg0, KlonoaShot2Data)->unk_0C;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 = 0;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 = ((s8) ((u8) v0->direction)) << 5;
+  v0 = ENTITY_DATA(arg0, KlonoaShot2Data)->owner;
+  ENTITY_DATA(arg0, KlonoaShot2Data)->timer = 0;
+  ENTITY_DATA(arg0, KlonoaShot2Data)->angle = ((s8) ((u8) v0->direction)) << 5;
   arg0->substate = ((s8) arg0->substate) + 1;
 }
 
 void KlonoaShot2_Curve(struct Entity *arg0)
 {
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot2Data)->unk_0C;
-  if (!(ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 & 0x3F))
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot2Data)->owner;
+  if (!(ENTITY_DATA(arg0, KlonoaShot2Data)->timer & 0x3F))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 & 0xFF) + 0x40] >> 3;
+  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot2Data)->angle & 0xFF) + 0x40] >> 3;
   arg0->velY = 0;
-  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 & 0xFF] >> 3;
+  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot2Data)->angle & 0xFF] >> 3;
   arg0->velX += p->velX / 2;
   arg0->velZ += p->velZ / 2;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00++;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 += 2;
-  if (ENTITY_DATA(arg0, KlonoaShot2Data)->unk_00 > 0x40)
+  ENTITY_DATA(arg0, KlonoaShot2Data)->timer++;
+  ENTITY_DATA(arg0, KlonoaShot2Data)->angle += 2;
+  if (ENTITY_DATA(arg0, KlonoaShot2Data)->timer > 0x40)
   {
     arg0->substate++;
   }
@@ -473,37 +473,37 @@ void KlonoaShot2_Curve(struct Entity *arg0)
 void KlonoaShot2_ReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot2Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot2Data)->owner;
   struct KlonoaShot2Stats *p = arg0->stats;
   Player_StopUnlessInertia(arg0);
-  p->unk_20 = 0x80;
-  p->unk_24 = 0;
-  p->unk_28 = 0;
+  p->returnDuration = 0x80;
+  p->returnStep = 0;
+  p->returnFrames = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * p->unk_24 / p->unk_20;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->unk_24 / p->unk_20;
+  arg0->velX = (v.x - arg0->posX) * p->returnStep / p->returnDuration;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->returnStep / p->returnDuration;
   arg0->substate++;
 }
 
 void KlonoaShot2_Return(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot2Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot2Data)->owner;
   struct KlonoaShot2Stats *s = arg0->stats;
-  if ((s->unk_28++ & 0x3F) == 0)
+  if ((s->returnFrames++ & 0x3F) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  s->unk_24++;
+  s->returnStep++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 & 0xFF) + 0x40] >> 2;
-  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04 & 0xFF] >> 2;
-  arg0->velX += (v.x - arg0->posX) * s->unk_24 / s->unk_20 / 3;
-  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->unk_24 / s->unk_20 / 3;
+  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot2Data)->angle & 0xFF) + 0x40] >> 2;
+  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot2Data)->angle & 0xFF] >> 2;
+  arg0->velX += (v.x - arg0->posX) * s->returnStep / s->returnDuration / 3;
+  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->returnStep / s->returnDuration / 3;
   arg0->velX += p->velX;
   arg0->velZ += p->velZ;
-  ENTITY_DATA(arg0, KlonoaShot2Data)->unk_04++;
-  if (s->unk_24 > s->unk_20 - 28)
+  ENTITY_DATA(arg0, KlonoaShot2Data)->angle++;
+  if (s->returnStep > s->returnDuration - 28)
   {
     arg0->substate++;
   }
@@ -513,7 +513,7 @@ void KlonoaShot2_End(struct Entity *arg0)
 {
   u32 temp_r1;
   struct KlonoaShot2Stats *temp_r0;
-  temp_r0 = gGameState.unk_134->stats;
+  temp_r0 = gGameState.playerEntity->stats;
   temp_r1 = (s8) M2C_FIELD(temp_r0, u8 *, 0x27);
   if (0 == temp_r1)
   {
@@ -547,29 +547,29 @@ struct Entity *KlonoaShot3_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
   temp_r0->posY = arg1->posX + 0x800 & -0x100;
   v0 = 7 & arg2;
   temp_r0->direction = v0;
-  ENTITY_DATA(temp_r0, KlonoaShot3Data)->unk_00 = 0xA;
+  ENTITY_DATA(temp_r0, KlonoaShot3Data)->timer = 0xA;
   Entity_SetHitboxSize(temp_r0, 4, 4);
   return temp_r0;
 }
 
 void KlonoaShot3_Hold(struct Entity *arg0)
 {
-  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00 & 7))
+  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->timer & 7))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   arg0->substate += 1;
-  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot3Data)->unk_0C, &arg0->posX);
+  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot3Data)->owner, &arg0->posX);
 }
 
 void KlonoaShot3_OrbitInit(struct Entity *arg0)
 {
   struct Entity *v1;
   s32 v0;
-  v1 = ENTITY_DATA(arg0, KlonoaShot3Data)->unk_0C;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00 = 0x80;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 = ((s8) ((u8) v1->direction)) << 5;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_08 = 0;
+  v1 = ENTITY_DATA(arg0, KlonoaShot3Data)->owner;
+  ENTITY_DATA(arg0, KlonoaShot3Data)->timer = 0x80;
+  ENTITY_DATA(arg0, KlonoaShot3Data)->angle = ((s8) ((u8) v1->direction)) << 5;
+  ENTITY_DATA(arg0, KlonoaShot3Data)->speedStep = 0;
   m4aSongNumStart(0x226);
   v0 = arg0->substate + 1;
   arg0->substate = v0;
@@ -581,24 +581,24 @@ void KlonoaShot3_Orbit(struct Entity *arg0)
 {
   struct Vec3 v;
   struct S6_048A58 t = *((struct S6_048A58 *) &gKlonoaShot3RadiusDivisors);
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot3Data)->unk_0C;
-  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00 & 3))
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot3Data)->owner;
+  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->timer & 3))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 & 0xFF) + 0x40] / t.a[ENTITY_DATA(arg0, KlonoaShot3Data)->unk_08];
-  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 & 0xFF] / t.a[ENTITY_DATA(arg0, KlonoaShot3Data)->unk_08];
+  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot3Data)->angle & 0xFF) + 0x40] / t.a[ENTITY_DATA(arg0, KlonoaShot3Data)->speedStep];
+  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot3Data)->angle & 0xFF] / t.a[ENTITY_DATA(arg0, KlonoaShot3Data)->speedStep];
   arg0->velX += v.x - arg0->posX >> 4;
   arg0->velZ += ((struct Entity *) &v)->posY - arg0->posZ >> 4;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00--;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 -= 8;
-  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00 & 31))
+  ENTITY_DATA(arg0, KlonoaShot3Data)->timer--;
+  ENTITY_DATA(arg0, KlonoaShot3Data)->angle -= 8;
+  if (!(ENTITY_DATA(arg0, KlonoaShot3Data)->timer & 31))
   {
-    ENTITY_DATA(arg0, KlonoaShot3Data)->unk_08++;
+    ENTITY_DATA(arg0, KlonoaShot3Data)->speedStep++;
     m4aSongNumStart(0x226);
   }
-  if (ENTITY_DATA(arg0, KlonoaShot3Data)->unk_00 <= 0)
+  if (ENTITY_DATA(arg0, KlonoaShot3Data)->timer <= 0)
   {
     arg0->substate++;
   }
@@ -607,7 +607,7 @@ void KlonoaShot3_Orbit(struct Entity *arg0)
 void KlonoaShot3_ReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot3Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot3Data)->owner;
   struct KlonoaShot3Stats *p = arg0->stats;
   arg0->velX = 0;
   arg0->velY = 0;
@@ -615,12 +615,12 @@ void KlonoaShot3_ReturnInit(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  p->unk_20 = 0x40;
-  p->unk_24 = 0;
-  p->unk_28 = 0;
+  p->returnDuration = 0x40;
+  p->returnStep = 0;
+  p->returnFrames = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * p->unk_24 / p->unk_20;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->unk_24 / p->unk_20;
+  arg0->velX = (v.x - arg0->posX) * p->returnStep / p->returnDuration;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->returnStep / p->returnDuration;
   arg0->substate++;
 }
 
@@ -629,20 +629,20 @@ void KlonoaShot3_Return(struct Entity *arg0)
   struct Vec3 v;
   s32 dx;
   s32 dz;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot3Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot3Data)->owner;
   struct KlonoaShot3Stats *s = arg0->stats;
-  if ((s->unk_28++ & 7) == 0)
+  if ((s->returnFrames++ & 7) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  s->unk_24++;
+  s->returnStep++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 & 0xFF) + 0x40] >> 2;
-  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 & 0xFF] >> 2;
-  arg0->velX += (v.x - arg0->posX) * s->unk_24 / s->unk_20;
-  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->unk_24 / s->unk_20;
-  ENTITY_DATA(arg0, KlonoaShot3Data)->unk_04 += 2;
-  if (s->unk_24 >= s->unk_20)
+  arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot3Data)->angle & 0xFF) + 0x40] >> 2;
+  arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot3Data)->angle & 0xFF] >> 2;
+  arg0->velX += (v.x - arg0->posX) * s->returnStep / s->returnDuration;
+  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->returnStep / s->returnDuration;
+  ENTITY_DATA(arg0, KlonoaShot3Data)->angle += 2;
+  if (s->returnStep >= s->returnDuration)
   {
     arg0->substate++;
   }
@@ -669,7 +669,7 @@ void KlonoaShot3_End(struct Entity *arg0)
 {
   u32 temp_r1;
   struct KlonoaShot3Stats *temp_r0;
-  temp_r0 = gGameState.unk_134->stats;
+  temp_r0 = gGameState.playerEntity->stats;
   temp_r1 = M2C_FIELD(temp_r0, s8 *, 0x27);
   if (temp_r1 == 0)
   {
@@ -702,7 +702,7 @@ struct Entity *KlonoaShot6_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
   temp_r0->posY = arg1->posX + 0x800 & -0x100;
   v0 = 7 & arg2;
   temp_r0->direction = v0;
-  ENTITY_DATA(temp_r0, KlonoaShot6Data)->unk_00 = 0xA;
+  ENTITY_DATA(temp_r0, KlonoaShot6Data)->timer = 0xA;
   Entity_SetHitboxSize(temp_r0, 4, 4);
   return temp_r0;
 }
@@ -710,17 +710,17 @@ struct Entity *KlonoaShot6_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
 void KlonoaShot6_Hold(struct Entity *arg0)
 {
   s32 temp_r0;
-  if (!(ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 & 0xF))
+  if (!(ENTITY_DATA(arg0, KlonoaShot6Data)->timer & 0xF))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  temp_r0 = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 - 1;
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(arg0, KlonoaShot6Data)->timer - 1;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     arg0->substate += 1;
   }
-  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C, &arg0->posX);
+  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot6Data)->owner, &arg0->posX);
   if (MapCollision_TestDirHigh(&arg0->posX, 8) != 0)
   {
     Player_StopUnlessInertia(arg0);
@@ -731,9 +731,9 @@ void KlonoaShot6_Hold(struct Entity *arg0)
 void KlonoaShot6_HomingInit(struct Entity *arg0)
 {
   struct Entity *temp_r4;
-  temp_r4 = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_08 = Entity_FindNearestByCategory(arg0, 3);
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 = 0;
+  temp_r4 = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->target = Entity_FindNearestByCategory(arg0, 3);
+  ENTITY_DATA(arg0, KlonoaShot6Data)->timer = 0;
   ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 = temp_r4->direction << 5;
   arg0->substate += 1;
   if (MapCollision_TestDirHigh(&arg0->posX, 8) != 0)
@@ -747,14 +747,14 @@ void KlonoaShot6_Homing(struct Entity *arg0)
 {
   s32 k;
   struct Entity *t;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
-  if (!(ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 & 15))
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
+  if (!(ENTITY_DATA(arg0, KlonoaShot6Data)->timer & 15))
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   k = 0x400080;
   t = Collision_FindNearestByCategory(arg0, &arg0->posX, &k, 3);
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_08 = t;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->target = t;
   if (t)
   {
     arg0->velX = (t->posX - arg0->posX) / 32;
@@ -769,9 +769,9 @@ void KlonoaShot6_Homing(struct Entity *arg0)
     arg0->velX += p->velX / 2;
     arg0->velZ += p->velZ / 2;
   }
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00++;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->timer++;
   ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 += 2;
-  if (ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 > 64)
+  if (ENTITY_DATA(arg0, KlonoaShot6Data)->timer > 64)
   {
     arg0->substate++;
   }
@@ -788,7 +788,7 @@ void KlonoaShot6_Homing(struct Entity *arg0)
 void KlonoaShot6_ReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
   struct KlonoaShot6Stats *p = arg0->stats;
   arg0->velX = 0;
   arg0->velY = 0;
@@ -796,12 +796,12 @@ void KlonoaShot6_ReturnInit(struct Entity *arg0)
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  p->unk_20 = 0x80;
-  p->unk_24 = 0;
-  p->unk_28 = 0;
+  p->returnDuration = 0x80;
+  p->returnStep = 0;
+  p->returnFrames = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * p->unk_24 / p->unk_20;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->unk_24 / p->unk_20;
+  arg0->velX = (v.x - arg0->posX) * p->returnStep / p->returnDuration;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * p->returnStep / p->returnDuration;
   arg0->substate++;
 }
 
@@ -810,20 +810,20 @@ void KlonoaShot6_Return(struct Entity *arg0)
   struct Vec3 v;
   s32 dx;
   s32 dz;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
   struct KlonoaShot6Stats *s = arg0->stats;
-  if ((s->unk_28++ & 15) == 0)
+  if ((s->returnFrames++ & 15) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
-  s->unk_24++;
+  s->returnStep++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
   arg0->velX = gSineTable[(ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 & 0xFF) + 0x40] >> 2;
   arg0->velZ = gSineTable[ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 & 0xFF] >> 2;
-  arg0->velX += (v.x - arg0->posX) * s->unk_24 / s->unk_20 / 3;
-  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->unk_24 / s->unk_20 / 3;
+  arg0->velX += (v.x - arg0->posX) * s->returnStep / s->returnDuration / 3;
+  arg0->velZ += (((struct Entity *) &v)->posY - arg0->posZ) * s->returnStep / s->returnDuration / 3;
   ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 += 1;
-  if (s->unk_24 > s->unk_20 - 28)
+  if (s->returnStep > s->returnDuration - 28)
   {
     arg0->substate++;
   }
@@ -850,7 +850,7 @@ void KlonoaShot6_End(struct Entity *arg0)
 {
   s32 temp_r1;
   struct KlonoaShot6Stats *temp_r0;
-  temp_r0 = gGameState.unk_134->stats;
+  temp_r0 = gGameState.playerEntity->stats;
   temp_r1 = M2C_FIELD(temp_r0, s8 *, 0x27);
   if (temp_r1 == 0)
   {
@@ -862,35 +862,35 @@ void KlonoaShot6_End(struct Entity *arg0)
 void KlonoaShot6_WallReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
   arg0->velX = 0;
   arg0->velY = 0;
   arg0->velZ = 0;
   arg0->accelX = 0;
   arg0->accelY = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00 = 16;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->timer = 16;
   ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00;
-  ENTITY_DATA(arg0, KlonoaShot6Data)->unk_08 = 0;
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->timer;
+  ENTITY_DATA(arg0, KlonoaShot6Data)->target = 0;
   arg0->substate++;
 }
 
 void KlonoaShot6_WallReturn(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->unk_0C;
-  if (((*((s32 *) (&ENTITY_DATA(arg0, KlonoaShot6Data)->unk_08)))++ & 7) == 0)
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot6Data)->owner;
+  if (((*((s32 *) (&ENTITY_DATA(arg0, KlonoaShot6Data)->target)))++ & 7) == 0)
   {
     Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0);
   }
   ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00;
-  if (ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot6Data)->unk_00)
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot6Data)->timer;
+  if (ENTITY_DATA(arg0, KlonoaShot6Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot6Data)->timer)
   {
     arg0->substate++;
   }
@@ -925,8 +925,8 @@ struct Entity *KlonoaShot4_Spawn(struct Entity *arg0, struct Entity *arg1, s32 a
   p->posY = arg1->posX + gKlonoaShotHoldOffsets_049128[p->direction][1] + 0x800 & -0x100;
   v = 7 & arg2;
   p->direction = v;
-  ENTITY_DATA(p, KlonoaShot4Data)->unk_00 = 15;
-  s->unk_20 = z;
+  ENTITY_DATA(p, KlonoaShot4Data)->timer = 15;
+  s->hasHit = z;
   Entity_SetHitboxSize(p, 4, 4);
   return p;
 }
@@ -944,17 +944,17 @@ void KlonoaShot4_Hold(struct Entity *arg0)
   s32 temp_r0;
   struct KlonoaShot4Stats *temp_r4;
   temp_r4 = arg0->stats;
-  if (temp_r4->unk_20 == 0 && 0 != Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0))
+  if (temp_r4->hasHit == 0 && 0 != Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0))
   {
-    temp_r4->unk_20 = 1;
+    temp_r4->hasHit = 1;
   }
-  temp_r0 = ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 - 1;
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 = temp_r0;
-  if (temp_r0 <= 0 || temp_r4->unk_20 == 1)
+  temp_r0 = ENTITY_DATA(arg0, KlonoaShot4Data)->timer - 1;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->timer = temp_r0;
+  if (temp_r0 <= 0 || temp_r4->hasHit == 1)
   {
     arg0->substate += 1;
   }
-  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot4Data)->unk_0C, &arg0->posX);
+  KlonoaShot_GetHoldPosition(arg0, ENTITY_DATA(arg0, KlonoaShot4Data)->owner, &arg0->posX);
   if (MapCollision_TestDirHigh(&arg0->posX, 8) != 0)
   {
     Player_StopUnlessInertia(arg0);
@@ -966,7 +966,7 @@ extern s32 gKlonoaShotVelocities_04924C[][3] __asm__("gKlonoaShotVelocities");
 
 void KlonoaShot4_Launch(struct Entity *arg0)
 {
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->owner;
   arg0->velX = gKlonoaShotVelocities_04924C[p->direction][0] * 2;
   arg0->velY = gKlonoaShotVelocities_04924C[p->direction][1];
   arg0->velZ = gKlonoaShotVelocities_04924C[p->direction][2] * 2;
@@ -976,14 +976,14 @@ void KlonoaShot4_Launch(struct Entity *arg0)
   if (arg0->velX)
   {
     ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 = 1;
-    ENTITY_DATA(arg0, KlonoaShot4Data)->unk_08 = arg0->velX;
+    ENTITY_DATA(arg0, KlonoaShot4Data)->launchVelocity = arg0->velX;
   }
   else
   {
     ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 = 0;
-    ENTITY_DATA(arg0, KlonoaShot4Data)->unk_08 = arg0->velZ;
+    ENTITY_DATA(arg0, KlonoaShot4Data)->launchVelocity = arg0->velZ;
   }
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 = 0;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->timer = 0;
   arg0->substate++;
   if (MapCollision_TestDirHigh(&arg0->posX, 8))
   {
@@ -998,11 +998,11 @@ void KlonoaShot4_FlyOut(struct Entity *arg0)
   s32 var_r0;
   struct KlonoaShot4Stats *temp_r5;
   temp_r5 = arg0->stats;
-  if (temp_r5->unk_20 == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if (temp_r5->hasHit == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
-    temp_r5->unk_20 = 1;
+    temp_r5->hasHit = 1;
   }
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 += 1;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->timer += 1;
   if (ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 != 0)
   {
     var_r1 = arg0->velX;
@@ -1011,7 +1011,7 @@ void KlonoaShot4_FlyOut(struct Entity *arg0)
   {
     var_r1 = arg0->velZ;
   }
-  if (ENTITY_DATA(arg0, KlonoaShot4Data)->unk_08 * var_r1 <= 0 || temp_r5->unk_20 == 1)
+  if (ENTITY_DATA(arg0, KlonoaShot4Data)->launchVelocity * var_r1 <= 0 || temp_r5->hasHit == 1)
   {
     var_r0 = arg0->substate + 1;
     goto block_11;
@@ -1029,14 +1029,14 @@ void KlonoaShot4_FlyOut(struct Entity *arg0)
 void KlonoaShot4_ReturnInit(struct Entity *arg0)
 {
   struct Vec3 v;
-  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot4Data)->unk_0C;
+  struct Entity *q = ENTITY_DATA(arg0, KlonoaShot4Data)->owner;
   Player_StopUnlessInertia(arg0);
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 = 8;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->timer = 8;
   ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 = 0;
   KlonoaShot_GetHoldPosition(arg0, q, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00;
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_08 = 0;
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->timer;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->launchVelocity = 0;
   arg0->substate++;
 }
 
@@ -1044,16 +1044,16 @@ void KlonoaShot4_Return(struct Entity *arg0)
 {
   struct Vec3 v;
   struct KlonoaShot4Stats *s = arg0->stats;
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->unk_0C;
-  if (s->unk_20 == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0))
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->owner;
+  if (s->hasHit == 0 && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0))
   {
-    s->unk_20 = 1;
+    s->hasHit = 1;
   }
   ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04++;
   KlonoaShot_GetHoldPosition(arg0, p, &v);
-  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00;
-  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00;
-  if (ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00)
+  arg0->velX = (v.x - arg0->posX) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->timer;
+  arg0->velZ = (((struct Entity *) &v)->posY - arg0->posZ) * ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 / ENTITY_DATA(arg0, KlonoaShot4Data)->timer;
+  if (ENTITY_DATA(arg0, KlonoaShot4Data)->unk_04 >= ENTITY_DATA(arg0, KlonoaShot4Data)->timer)
   {
     arg0->substate++;
   }
@@ -1063,7 +1063,7 @@ void KlonoaShot4_End(struct Entity *arg0)
 {
   s32 temp_r1;
   struct KlonoaShot4Stats *temp_r0;
-  temp_r0 = gGameState.unk_134->stats;
+  temp_r0 = gGameState.playerEntity->stats;
   temp_r1 = (s8) temp_r0->unk_27;
   if (temp_r1 == 0)
   {
@@ -1076,7 +1076,7 @@ extern s32 gKlonoaShotVelocities_049464[][3] __asm__("gKlonoaShotVelocities");
 
 void KlonoaShot4_ReleaseInit(struct Entity *arg0)
 {
-  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->unk_0C;
+  struct Entity *p = ENTITY_DATA(arg0, KlonoaShot4Data)->owner;
   s32 z;
   u8 b;
   u8 *q;
@@ -1091,7 +1091,7 @@ void KlonoaShot4_ReleaseInit(struct Entity *arg0)
   arg0->accelX = z;
   arg0->accelY = z;
   arg0->accelZ = z;
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_00 = 40;
-  ENTITY_DATA(arg0, KlonoaShot4Data)->unk_08 = z;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->timer = 40;
+  ENTITY_DATA(arg0, KlonoaShot4Data)->launchVelocity = z;
   arg0->substate++;
 }

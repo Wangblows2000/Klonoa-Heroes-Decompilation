@@ -4,7 +4,7 @@ struct Entity *Entity58_SpawnForParent(struct Entity *arg0, s32 arg1)
 {
   s32 v0;
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   u8 *temp_r4;
   if (arg1 == 0)
   {
@@ -56,8 +56,8 @@ void Entity58_State2_Sub1(struct Entity *self, struct Entity57Data *data)
   EnemyStats_CopyToEntity(self, self->type);
   Sprite_SetAnim(self->sprite, self->direction, 6);
   self->substate = 2;
-  v1 = 0x7FFF & ((s16) data->unk_02) & 0xFEFF;
-  data->unk_02 = v1;
+  v1 = 0x7FFF & ((s16) data->flags) & 0xFEFF;
+  data->flags = v1;
   v0 = self->flags & 0x7FFFFFFF;
   self->flags = v0 & 0xFFEFFFFF;
 }
@@ -66,11 +66,11 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
 {
   struct Vec3 tmp;
   struct Entity *p;
-  if (((u16) ((s16) data->unk_02)) & 1)
+  if (((u16) ((s16) data->flags)) & 1)
   {
     self->velX = 0;
     self->velZ = 0;
-    data->unk_0D = Random_Next();
+    data->angle = Random_Next();
     data->unk_00 = 20;
   }
   else
@@ -82,7 +82,7 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
       p = Entity_FindTargetablePlayerInRadius(self, 0xB504);
       if (p != 0)
       {
-        data->unk_0D = Position_GetAngle(&self->posX, &p->posX);
+        data->angle = Position_GetAngle(&self->posX, &p->posX);
         self->direction = Vec3_GetDirection8(&self->posX, &p->posX, &tmp);
       }
     }
@@ -99,9 +99,9 @@ void Entity58_State2_Sub2(struct Entity *self, struct Entity57Data *data)
   }
   else
   {
-    self->velX += (gSineTable[data->unk_0D + 0x40 & 0xFF] >> 4) * 0xC0 / 2000;
+    self->velX += (gSineTable[data->angle + 0x40 & 0xFF] >> 4) * 0xC0 / 2000;
     self->velY = 0x700 - self->posY >> 3;
-    self->velZ += (gSineTable[data->unk_0D] >> 4) * 0xC0 / 2000;
+    self->velZ += (gSineTable[data->angle] >> 4) * 0xC0 / 2000;
     VecXZ_ClampAndDecelerate(&self->velX, 0xC0, 0);
   }
 }
@@ -134,7 +134,7 @@ void Entity58_State2_Sub3(struct Entity *self, struct Entity57Data *data)
       {
         if (t < 30)
         {
-          if (((u16) ((s16) data->unk_02)) & 0x20)
+          if (((u16) ((s16) data->flags)) & 0x20)
           {
             Sprite_SetAnim(self->sprite, self->direction, 4);
             self->velX = 0;
@@ -171,7 +171,7 @@ void Entity58_State2_Sub5(struct Entity *arg0, struct Entity57Data *data)
   arg0->velX = (arg0->velY = (arg0->velZ = (arg0->accelX = (arg0->accelY = (arg0->accelZ = 0)))));
   Sprite_SetAnim(arg0->sprite, arg0->direction, 6);
   arg0->callback = 0;
-  data->unk_00 = data->unk_0F * 60;
+  data->unk_00 = data->restSeconds * 60;
   arg0->substate = 6;
   arg0->flags |= 0x80000000;
   arg0->flags |= 0x100000;
@@ -219,34 +219,34 @@ void Entity58_State2(struct Entity *arg0)
   s32 tmp;
   s32 k;
   struct Entity57Data *q = ENTITY_DATA(arg0, Entity57Data);
-  struct Entity57Data *b = ENTITY_DATA(q->unk_04, Entity57Data);
+  struct Entity57Data *b = ENTITY_DATA(q->parent, Entity57Data);
   struct Stats *t = arg0->stats;
-  if (b->unk_02 & 0x8000)
-    q->unk_02 |= 0x4000;
-  if (!(q->unk_02 & 0xC000))
+  if (b->flags & 0x8000)
+    q->flags |= 0x4000;
+  if (!(q->flags & 0xC000))
   {
-    if (Entity_CheckPlayerContact(arg0, (q->unk_02 & 0x20) == 0, &tmp) != 0)
+    if (Entity_CheckPlayerContact(arg0, (q->flags & 0x20) == 0, &tmp) != 0)
     {
       Entity_SetKnockback(arg0, tmp + 4 & 7, 4, 1);
-      q->unk_0A = 8;
-      q->unk_02 |= 0x20;
+      q->knockbackTimer = 8;
+      q->flags |= 0x20;
     }
     else
-      q->unk_02 &= 0xFFDF;
+      q->flags &= 0xFFDF;
   }
   v.x = arg0->velX + arg0->accelX;
   ((struct Entity *) &v)->posX = arg0->velY + arg0->accelY;
   ((struct Entity *) &v)->posY = arg0->velZ + arg0->accelZ;
   if (CollisionMap_MoveAndSlide(&arg0->posX, &v) == 0)
-    q->unk_02 &= 0xFFFE;
+    q->flags &= 0xFFFE;
   else
   {
-    q->unk_02 |= 1;
-    q->unk_0A = 0;
+    q->flags |= 1;
+    q->knockbackTimer = 0;
   }
-  if (q->unk_0A > 0)
+  if (q->knockbackTimer > 0)
   {
-    q->unk_0A -= 1;
+    q->knockbackTimer -= 1;
     arg0->accelX -= arg0->accelX >> 3;
     arg0->accelY -= arg0->accelY >> 3;
     arg0->accelZ -= arg0->accelZ >> 3;
@@ -281,11 +281,11 @@ void Entity58_State2(struct Entity *arg0)
       case 4:
         arg0->state = 1;
         arg0->substate = 1;
-        if (q->unk_02 & 0x8000)
+        if (q->flags & 0x8000)
       {
-        arg0->posX = q->unk_04->posX;
-        arg0->posY = q->unk_04->posY;
-        arg0->posZ = q->unk_04->posZ;
+        arg0->posX = q->parent->posX;
+        arg0->posY = q->parent->posY;
+        arg0->posZ = q->parent->posZ;
       }
         return;
 
@@ -295,12 +295,12 @@ void Entity58_State2(struct Entity *arg0)
   gEntity58State2SubFuncs[arg0->substate](arg0, q);
   if (arg0->active == 0)
     return;
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
     if (t->unk_00 <= 0)
     {
       arg0->substate = 5;
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
       *((s16 *) (&t->unk_2C)) = 0;
     }
     if (*((s16 *) (&t->unk_2C)) > 0)

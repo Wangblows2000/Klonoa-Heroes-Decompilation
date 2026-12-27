@@ -4,7 +4,7 @@ typedef struct Sc_s00A344 { u8 p[98]; s16 x, y; } Sc_00A344;
 
 void Entity6E_DrawFloor(void)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   u8 *src;
   u8 *dst;
   s32 sx;
@@ -66,9 +66,9 @@ struct Entity *Entity6E_Spawn(struct Entity *self)
     e->flags |= 0x20000;
     e->flags |= 0x80000000;
     ENTITY_DATA(e, Entity6EData)->unk_00 = 1;
-    ENTITY_DATA(e, Entity6EData)->unk_04 = self;
-    ENTITY_DATA(e, Entity6EData)->unk_08 = z;
-    ENTITY_DATA(e, Entity6EData)->unk_0C = z;
+    ENTITY_DATA(e, Entity6EData)->parent = self;
+    ENTITY_DATA(e, Entity6EData)->closing = z;
+    ENTITY_DATA(e, Entity6EData)->uploadOffset = z;
     FloorGrid_Init();
     Shadow_DisableBlend();
     r = e;
@@ -83,27 +83,27 @@ struct Entity *Entity6E_Spawn(struct Entity *self)
 void Entity6E_Update(struct Entity *a)
 {
   u8 *g = gSharedWork;
-  struct LogoWork *h = Archive_GetFile(gMenuPack, 0);
-  if (ENTITY_DATA(a, Entity6EData)->unk_0C != -1)
+  struct FileData *h = Archive_GetFile(gMenuPack, 0);
+  if (ENTITY_DATA(a, Entity6EData)->uploadOffset != -1)
   {
-    ENTITY_DATA(a, Entity6EData)->unk_0C = Graphics_QueueTilesChunk(h, 0xC000, ENTITY_DATA(a, Entity6EData)->unk_0C, 0x400);
-    if (ENTITY_DATA(a, Entity6EData)->unk_0C == -1)
+    ENTITY_DATA(a, Entity6EData)->uploadOffset = Graphics_QueueTilesChunk(h, 0xC000, ENTITY_DATA(a, Entity6EData)->uploadOffset, 0x400);
+    if (ENTITY_DATA(a, Entity6EData)->uploadOffset == -1)
     {
       IoRegs_Set(0x4000000, IoRegs_Get(0x4000000) | 0x400);
     }
   }
   Graphics_LoadPaletteRotated(h, 10, 0);
   M2C_FIELD(g, s32 *, 4) = M2C_FIELD(g, s32 *, 4) + 1 & 3;
-  if (ENTITY_DATA(a, Entity6EData)->unk_08)
+  if (ENTITY_DATA(a, Entity6EData)->closing)
   {
     FloorGrid_Close();
     Entity_Clear(a);
   }
   else
   {
-    if (M2C_FIELD(ENTITY_DATA(ENTITY_DATA(a, Entity6EData)->unk_04, Entity6EData), u8 *, 7) == 3)
+    if (M2C_FIELD(ENTITY_DATA(ENTITY_DATA(a, Entity6EData)->parent, Entity6EData), u8 *, 7) == 3)
     {
-      ENTITY_DATA(a, Entity6EData)->unk_08 = 1;
+      ENTITY_DATA(a, Entity6EData)->closing = 1;
     }
   }
 }

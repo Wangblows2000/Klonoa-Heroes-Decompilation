@@ -10,7 +10,7 @@ extern struct S_04BF4C gInput_04BF4C __asm__("gInput");
 
 void PauseMenu_StateMenu(struct Entity *a)
 {
-  if (a->substate < 2 && ((struct Input *) &gInput_04BF4C)->unk_0A & 10)
+  if (a->substate < 2 && ((struct Input *) &gInput_04BF4C)->pressedKeys & 10)
   {
     u8 z;
     m4aSongNumStart(0x26F);
@@ -57,7 +57,7 @@ void PauseMenu_CloseFinish(struct Entity *arg0, s32 arg1, s32 arg2, s32 arg3)
   arg0 = 1;
   v1->substate = 0;
   Sound_ResumeAfterPause();
-  gGameState.unk_11D = arg0;
+  gGameState.scrollEnabled = arg0;
   *((s8 *) (&gInput.unk_00)) = (gInput.unk_00[1] = 0);
 }
 
@@ -70,8 +70,8 @@ void PauseMenu_StateClose(struct Entity *arg0)
 
 void PauseMenu_FrameStepInit(struct Entity *a)
 {
-  gInput.unk_08 &= 0xFFFB;
-  gInput.unk_0A &= 0xFFFB;
+  gInput.heldKeys &= 0xFFFB;
+  gInput.pressedKeys &= 0xFFFB;
   ((void (*)(void *)) PauseMenu_Hide)(a);
   a->substate++;
 }
@@ -79,11 +79,11 @@ void PauseMenu_FrameStepInit(struct Entity *a)
 void PauseMenu_FrameStepRun(struct Entity *arg0)
 {
   gInput.unk_00[2] = 0;
-  if (4 & gInput.unk_0C)
+  if (4 & gInput.repeatKeys)
   {
     gInput.unk_00[2] = 1;
   }
-  if (8 & gInput.unk_0A)
+  if (8 & gInput.pressedKeys)
   {
     arg0->substate += 1;
   }
@@ -96,7 +96,7 @@ void PauseMenu_FrameStepFinish(struct Entity *arg0)
   Sound_ResumeAfterPause();
   gInput.unk_00[1] = 0;
   *((s8 *) (&gInput.unk_00)) = 0;
-  gGameState.unk_11D = 1;
+  gGameState.scrollEnabled = 1;
 }
 
 void PauseMenu_StateFrameStep(struct Entity *arg0)
@@ -115,7 +115,7 @@ void EntityCat9_Update(struct Entity *arg0)
   {
     if (arg0->type == 1)
     {
-      gGameState.unk_11D = 0;
+      gGameState.scrollEnabled = 0;
     }
     gEntityCat9UpdateFuncs[arg0->type](arg0);
   }
@@ -175,7 +175,7 @@ struct Entity *Guntz_Spawn(s32 x, s32 y, s32 z, s32 pl, s32 dir)
     M2C_FIELD(s, u8 *, 0x25) = pl;
     M2C_FIELD(s, u8 *, 0x27) = 1;
     M2C_FIELD(s, u8 *, 0x26) = 0;
-    s->unk_28 = 0;
+    s->chargeTimer = 0;
     Player_BindCharacterRecord(e, M2C_FIELD(s, u8 *, 0x25), (s8) M2C_FIELD(s, u8 *, 0x27));
     Player_LoadCharacterStats(e, (s8) M2C_FIELD(s, u8 *, 0x27));
     lv = ((s32 (*)(u8 *)) Player_GetAttackType)(e);
@@ -188,15 +188,15 @@ struct Entity *Guntz_Spawn(s32 x, s32 y, s32 z, s32 pl, s32 dir)
     e->flags |= 0x8000000;
     Accessory_LoadEffects(e);
     Player_SetupMoveModeForMap(e, 19, 8, 16);
-    if (gGameState.unk_158 != ((s8) M2C_FIELD(s, u8 *, 0x27)))
+    if (gGameState.activeCharacter != ((s8) M2C_FIELD(s, u8 *, 0x27)))
     {
       Entity_Clear(e);
       e = 0;
       goto end;
     }
-    M2C_FIELD(M2C_FIELD(s, u8 *, 0x25) * 4 + ((u8 *) (&gGameState.unk_134)), void **, 0) = e;
+    M2C_FIELD(M2C_FIELD(s, u8 *, 0x25) * 4 + ((u8 *) (&gGameState.playerEntity)), void **, 0) = e;
     Portrait_LoadDefault(1);
-    gGameState.unk_198 = e;
+    gGameState.cameraTarget = e;
     Player_RefreshAccessoryState(e);
   }
   end:
@@ -282,14 +282,14 @@ void Guntz_IdleRun(struct Entity *a)
     ((E_04C420 *) a)->st = 4;
     ((E_04C420 *) a)->sub = 0;
   }
-  if (s->unk_2A == 0)
+  if (s->comboTimer == 0)
   {
     if (((GG_04C420 *) g)->k[((E_04C420 *) a)->pl].b & ((GG_04C420 *) g)->mask && ((GG_04C420 *) g)->a[242] == 0)
-      s->unk_2A = 15;
+      s->comboTimer = 15;
   }
   else
   {
-    s->unk_2A--;
+    s->comboTimer--;
     if (((GG_04C420 *) g)->k[((E_04C420 *) a)->pl].d & ((GG_04C420 *) g)->mask)
       CharSwitch_Start(1);
   }
@@ -347,7 +347,7 @@ s32 Guntz_HandleMoveInput(struct Entity *arg0)
   {
     temp_r4 = DPad_ToDir8(temp_r7);
     Guntz_ApplyMove(arg0, temp_r4);
-    if (!(temp_r0 & gGameState.unk_FC))
+    if (!(temp_r0 & gGameState.shoulderKey1))
     {
       ((struct
       {
@@ -381,14 +381,14 @@ void Guntz_WalkRun(struct Entity *a)
   }
   if (((E_04C590 *) a)->s->fl & 0x1000)
   {
-    if (s->unk_2A == 0)
+    if (s->comboTimer == 0)
     {
       if ((*((GG_04C590 *) &gGameState)).k[((E_04C590 *) a)->pl].b & (*((GG_04C590 *) &gGameState)).mask && (*((GG_04C590 *) &gGameState)).a[242] == 0)
-        s->unk_2A = 10;
+        s->comboTimer = 10;
     }
     else
     {
-      s->unk_2A--;
+      s->comboTimer--;
       if ((*((GG_04C590 *) &gGameState)).k[((E_04C590 *) a)->pl].d & (*((GG_04C590 *) &gGameState)).mask)
         CharSwitch_Start(1);
     }
@@ -402,96 +402,96 @@ void Guntz_StateWalk(struct Entity *arg0)
   gGuntzWalkFuncs_04C65C[arg0->substate](arg0);
 }
 
-void Guntz_BeginAttackType1(struct PlayerInfo *a)
+void Guntz_BeginAttackType1(struct GuntzEntity *a)
 {
   struct GameState *g = &gGameState;
-  s32 v = *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  Sprite_SetAnim(a->unk_34, a->unk_2F, 18);
-  a->unk_03 = 11;
+  s32 v = *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  Sprite_SetAnim(a->sprite, a->direction, 18);
+  a->substate = 11;
 }
 
-void Guntz_BeginAttackType2(struct PlayerInfo *a, u16 b)
+void Guntz_BeginAttackType2(struct GuntzEntity *a, u16 b)
 {
   struct GameState *g = &gGameState;
-  *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  if (((ST_04C6B0 *) a->unk_38)->fl & 0x1000)
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 2);
+  *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  if (((ST_04C6B0 *) a->stats)->fl & 0x1000)
+    Sprite_SetAnim(a->sprite, a->direction, 2);
   else
     if (b)
-    Sprite_SwitchAnim(a->unk_34, a->unk_2F, 6);
+    Sprite_SwitchAnim(a->sprite, a->direction, 6);
   else
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 5);
-  a->unk_03 = 1;
+    Sprite_SetAnim(a->sprite, a->direction, 5);
+  a->substate = 1;
 }
 
-void Guntz_BeginAttackType3(struct PlayerInfo *a, u16 b)
+void Guntz_BeginAttackType3(struct GuntzEntity *a, u16 b)
 {
   struct GameState *g = &gGameState;
-  *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  if (((ST_04C728 *) a->unk_38)->fl & 0x1000)
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 0);
+  *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  if (((ST_04C728 *) a->stats)->fl & 0x1000)
+    Sprite_SetAnim(a->sprite, a->direction, 0);
   else
     if (b)
-    Sprite_SwitchAnim(a->unk_34, a->unk_2F, 1);
+    Sprite_SwitchAnim(a->sprite, a->direction, 1);
   else
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 0);
-  a->unk_03 = 3;
+    Sprite_SetAnim(a->sprite, a->direction, 0);
+  a->substate = 3;
 }
 
-void Guntz_BeginAttackType4(struct PlayerInfo *a, u16 b)
+void Guntz_BeginAttackType4(struct GuntzEntity *a, u16 b)
 {
   struct GameState *g = &gGameState;
-  *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  if (((ST_04C7A0 *) a->unk_38)->fl & 0x1000)
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 6);
+  *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  if (((ST_04C7A0 *) a->stats)->fl & 0x1000)
+    Sprite_SetAnim(a->sprite, a->direction, 6);
   else
     if (b)
-    Sprite_SwitchAnim(a->unk_34, a->unk_2F, 17);
+    Sprite_SwitchAnim(a->sprite, a->direction, 17);
   else
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 16);
-  a->unk_03 = 5;
+    Sprite_SetAnim(a->sprite, a->direction, 16);
+  a->substate = 5;
 }
 
-void Guntz_BeginAttackType5(struct PlayerInfo *a, u16 b)
+void Guntz_BeginAttackType5(struct GuntzEntity *a, u16 b)
 {
   struct GameState *g = &gGameState;
-  *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  if (((ST_04C818 *) a->unk_38)->fl & 0x1000)
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 1);
+  *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  if (((ST_04C818 *) a->stats)->fl & 0x1000)
+    Sprite_SetAnim(a->sprite, a->direction, 1);
   else
     if (b)
-    Sprite_SwitchAnim(a->unk_34, a->unk_2F, 4);
+    Sprite_SwitchAnim(a->sprite, a->direction, 4);
   else
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 3);
-  a->unk_03 = 7;
+    Sprite_SetAnim(a->sprite, a->direction, 3);
+  a->substate = 7;
 }
 
-void Guntz_BeginAttackType6(struct PlayerInfo *a, u16 b)
+void Guntz_BeginAttackType6(struct GuntzEntity *a, u16 b)
 {
   struct GameState *g = &gGameState;
-  *((volatile u16 *) (a->unk_2C * 8 + ((u32) g) + 0x142));
-  if (((ST_04C890 *) a->unk_38)->fl & 0x1000)
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 5);
+  *((volatile u16 *) (a->playerIndex * 8 + ((u32) g) + 0x142));
+  if (((ST_04C890 *) a->stats)->fl & 0x1000)
+    Sprite_SetAnim(a->sprite, a->direction, 5);
   else
     if (b)
-    Sprite_SwitchAnim(a->unk_34, a->unk_2F, 15);
+    Sprite_SwitchAnim(a->sprite, a->direction, 15);
   else
-    Sprite_SetAnim(a->unk_34, a->unk_2F, 14);
-  a->unk_03 = 9;
+    Sprite_SetAnim(a->sprite, a->direction, 14);
+  a->substate = 9;
 }
 
-void Guntz_CancelAttack(struct PlayerInfo *arg0)
+void Guntz_CancelAttack(struct GuntzEntity *arg0)
 {
-  arg0->unk_02 = 2;
-  arg0->unk_03 = 0;
+  arg0->state = 2;
+  arg0->substate = 0;
 }
 
 extern void (*const gGuntzBeginAttackFuncs_04C914[])(void *, u16) __asm__("gGuntzBeginAttackFuncs");
 
 void Guntz_BeginAttack(struct Entity *a, u16 b)
 {
-  struct GuntzState6Attack *p = a->stats->unk_04;
-  gGuntzBeginAttackFuncs_04C914[p->unk_00](a, b);
+  struct AttackRecord *p = a->stats->unk_04;
+  gGuntzBeginAttackFuncs_04C914[p->type](a, b);
 }
 
 u16 Guntz_MoveWhileAttacking(struct Entity *arg0)
@@ -798,7 +798,7 @@ void Guntz_KnockbackEnd(struct Entity *arg0)
   arg0->velZ = 0;
   arg0->accelX = 0;
   arg0->accelZ = 0;
-  ENTITY_DATA(temp_r5, PlayerData)->unk_18 = 0xA;
+  ENTITY_DATA(temp_r5, PlayerData)->invincibilityTimer = 0xA;
   arg0->flags |= 0x40000;
 }
 
@@ -807,10 +807,10 @@ void Guntz_StateKnockback(struct Entity *arg0)
   gGuntzKnockbackFuncs[arg0->substate](arg0);
 }
 
-struct TimeLimitInfo *Guntz_SetStateDead(struct TimeLimitInfo *arg0)
+struct TimeLimitEntity *Guntz_SetStateDead(struct TimeLimitEntity *arg0)
 {
-  arg0->unk_02 = 5;
-  arg0->unk_03 = 0;
+  arg0->state = 5;
+  arg0->substate = 0;
   return arg0;
 }
 
@@ -891,10 +891,10 @@ void Guntz_State6Init(struct Entity *arg0)
 void Guntz_State6Run(struct Entity *arg0)
 {
   struct GameState *v0;
-  struct GuntzState6Attack *temp_r4;
+  struct AttackRecord *temp_r4;
   struct Stats *temp_r6;
   v0 = &gGameState;
-  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerInfo4 *) (arg0->unk_2C * 8 + ((u8 *) v0)))->unk_140);
+  arg0->direction = DPad_ToDir8(0xF0 & ((struct PlayerSlotView *) (arg0->unk_2C * 8 + ((u8 *) v0)))->keysHeld);
   temp_r6 = arg0->stats;
   if (0 == Guntz_CheckAttackInput(arg0))
   {
@@ -1043,12 +1043,12 @@ void Guntz_Special1Init(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(0x17);
-    Character_PlayVoice(gGameState.unk_158, 3);
+    Character_PlayVoice(gGameState.activeCharacter, 3);
   }
   else
   {
     SpeechText_Show(0x18);
-    Character_PlayVoice(gGameState.unk_158, 4);
+    Character_PlayVoice(gGameState.activeCharacter, 4);
   }
   arg0->direction = 0;
   Player_SetAnimByMoveMode(arg0, 0xD, 7);
@@ -1096,7 +1096,7 @@ void Guntz_Special1Hover(struct Entity *arg0)
     arg0->accelY = 0;
     arg0->substate += 1;
     SpeechText_ShowForDuration(0x19, 0x96);
-    Character_PlayVoice(gGameState.unk_158, 5);
+    Character_PlayVoice(gGameState.activeCharacter, 5);
     ENTITY_DATA(arg0, PlayerData)->unk_00 = 0x40;
     ENTITY_DATA(arg0, PlayerData)->unk_04 = 0;
     ScreenShake_Spawn(0xF0);
@@ -1122,7 +1122,7 @@ void Guntz_Special1Ready(struct Entity *a)
 void Guntz_Special1Fire(struct Entity *a)
 {
   struct Stats *p = a->stats;
-  struct GuntzState6Attack *o = p->unk_04;
+  struct AttackRecord *o = p->unk_04;
   s32 z;
   p->unk_04 = gGuntzSpecial1Attack;
   z = 0;
@@ -1191,12 +1191,12 @@ void Guntz_Special2Init(struct Entity *arg0)
   if (1 & Random_Next())
   {
     SpeechText_Show(0x17);
-    Character_PlayVoice(gGameState.unk_158, 3);
+    Character_PlayVoice(gGameState.activeCharacter, 3);
   }
   else
   {
     SpeechText_Show(0x18);
-    Character_PlayVoice(gGameState.unk_158, 4);
+    Character_PlayVoice(gGameState.activeCharacter, 4);
   }
   Player_SetAnimByMoveMode(arg0, 0xD, 7);
   arg0->velX = 0;
@@ -1217,7 +1217,7 @@ void Guntz_Special2Ready(struct Entity *a)
     Player_SetAnimByMoveMode(a, 11, 4);
     SpeechText_ShowForDuration(26, 150);
     g = &gGameState;
-    Character_PlayVoice(*(&g->unk_158), 6);
+    Character_PlayVoice(*(&g->activeCharacter), 6);
     ((struct E_04D4F0 *) a)->o = 0;
     ((struct E_04D4F0 *) a)->st++;
   }
@@ -1226,10 +1226,10 @@ void Guntz_Special2Ready(struct Entity *a)
 void Guntz_Special2Fire(struct Entity *a)
 {
   struct GameState *g = &gGameState;
-  s32 key = ((struct PlayerInfo4 *) (((s8) a->unk_2C) * 8 + ((u8 *) g)))->unk_140 & 0x30F;
+  s32 key = ((struct PlayerSlotView *) (((s8) a->unk_2C) * 8 + ((u8 *) g)))->keysHeld & 0x30F;
   s32 t = Guntz_HandleMoveInput(a);
   struct Stats *s;
-  struct GuntzState6Attack *old;
+  struct AttackRecord *old;
   if (t == 0)
   {
     Player_SwitchAnimByMoveMode(a, 11, 4);

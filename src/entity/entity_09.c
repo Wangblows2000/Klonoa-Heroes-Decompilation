@@ -4,7 +4,7 @@ void Entity09_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity09Data *v0;
   v0 = ENTITY_DATA(arg1, Entity09Data);
-  if (!(0x8000 & v0->unk_02))
+  if (!(0x8000 & v0->flags))
   {
     Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
     m4aSongNumStart(0xAB);
@@ -27,7 +27,7 @@ struct Entity *Entity09_Spawn(struct Entity *self)
   temp_r0->direction = Random_Next() & 6;
   temp_r0->state = 2;
   temp_r1 = ENTITY_DATA(temp_r0, Entity09Data);
-  temp_r1->unk_08 = gEntity09Animations;
+  temp_r1->animSet = gEntity09Animations;
   if (((u32) ((u16) (*((u16 *) (&self->accelX)) - 9))) > 1U)
   {
     *((u16 *) (&self->accelX)) = 9U;

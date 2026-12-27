@@ -3,7 +3,7 @@
 struct Entity *Entity66_SpawnOnTarget(struct Entity *arg0, s32 arg1)
 {
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   temp_r0 = Entity_CreateEffectAnim(0x66, 0xD);
   if (temp_r0 == 0)
   {
@@ -21,10 +21,10 @@ struct Entity *Entity66_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   temp_r0->posY = arg0->posY;
   temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  ENTITY_DATA(temp_r0, Entity66Data)->unk_00 = (s16) temp_r0_2->unk_16;
-  ENTITY_DATA(temp_r0, Entity66Data)->unk_04 = arg0;
-  ENTITY_DATA(temp_r0, Entity66Data)->unk_08 = (s16) temp_r0_2->unk_16;
-  ENTITY_DATA(temp_r0, Entity66Data)->unk_0C = temp_r0_2->unk_1E;
+  ENTITY_DATA(temp_r0, Entity66Data)->timer = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity66Data)->target = arg0;
+  ENTITY_DATA(temp_r0, Entity66Data)->duration = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity66Data)->attackBonus = temp_r0_2->unk_1E;
   temp_r0->state = 0;
   temp_r0->substate = 1;
   Entity_PlaySoundIfOnScreen(temp_r0, 0xBD);
@@ -36,7 +36,7 @@ void Entity66_Update(struct Entity *self)
   s32 temp_r0;
   u8 temp_r1;
   struct Entity *temp_r5;
-  temp_r5 = ENTITY_DATA(self, Entity66Data)->unk_04;
+  temp_r5 = ENTITY_DATA(self, Entity66Data)->target;
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     self->substate = 0U;
@@ -56,17 +56,17 @@ void Entity66_Update(struct Entity *self)
       self->posY = temp_r1;
       self->posZ = temp_r5->posZ;
     }
-    if (ENTITY_DATA(self, Entity66Data)->unk_00 == ENTITY_DATA(self, Entity66Data)->unk_08)
+    if (ENTITY_DATA(self, Entity66Data)->timer == ENTITY_DATA(self, Entity66Data)->duration)
     {
-      Entity_AddAttack(temp_r5, ENTITY_DATA(self, Entity66Data)->unk_0C);
+      Entity_AddAttack(temp_r5, ENTITY_DATA(self, Entity66Data)->attackBonus);
     }
   }
   else
   {
-    ENTITY_DATA(self, Entity66Data)->unk_00 = 0;
+    ENTITY_DATA(self, Entity66Data)->timer = 0;
   }
-  temp_r0 = ENTITY_DATA(self, Entity66Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity66Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity66Data)->timer - 1;
+  ENTITY_DATA(self, Entity66Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     Entity_ReloadStatsKeepHp(temp_r5);

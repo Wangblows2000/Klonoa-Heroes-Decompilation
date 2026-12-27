@@ -1,28 +1,28 @@
 #include "global.h"
 
-void Entity33_BestiaryInit(struct Entity7CInfo *arg0)
+void Entity33_BestiaryInit(struct BestiaryPreviewWork *arg0)
 {
-  Sprite_InitEnemyMinPalettes(arg0->unk_00, 0x33, 1);
-  Sprite_SetAnim(arg0->unk_00, 0, 3);
-  Sprite_InitEnemyMinPalettes(arg0->unk_04, 0x6C, 1);
-  Sprite_SetAnim(arg0->unk_04, 0, 3);
-  Sprite_SetPriorityOffset(arg0->unk_04, -0x28);
+  Sprite_InitEnemyMinPalettes(arg0->sprite0, 0x33, 1);
+  Sprite_SetAnim(arg0->sprite0, 0, 3);
+  Sprite_InitEnemyMinPalettes(arg0->sprite1, 0x6C, 1);
+  Sprite_SetAnim(arg0->sprite1, 0, 3);
+  Sprite_SetPriorityOffset(arg0->sprite1, -0x28);
   arg0->unk_80 = 8;
 }
 
-void Entity34_BestiaryInit(struct Entity7CInfo *arg0)
+void Entity34_BestiaryInit(struct BestiaryPreviewWork *arg0)
 {
-  Sprite_SetPaletteOffsets(arg0->unk_00, 1, 0x33);
-  Sprite_InitEnemyMinPalettes(arg0->unk_00, 0x33, 1);
-  Sprite_SetAnim(arg0->unk_00, 0, 4);
-  Sprite_SetPaletteOffsets(arg0->unk_04, 1, 0x6C);
-  Sprite_InitEnemyMinPalettes(arg0->unk_04, 0x6C, 1);
-  Sprite_SetAnim(arg0->unk_04, 0, 3);
-  Sprite_SetPriorityOffset(arg0->unk_04, -0x28);
+  Sprite_SetPaletteOffsets(arg0->sprite0, 1, 0x33);
+  Sprite_InitEnemyMinPalettes(arg0->sprite0, 0x33, 1);
+  Sprite_SetAnim(arg0->sprite0, 0, 4);
+  Sprite_SetPaletteOffsets(arg0->sprite1, 1, 0x6C);
+  Sprite_InitEnemyMinPalettes(arg0->sprite1, 0x6C, 1);
+  Sprite_SetAnim(arg0->sprite1, 0, 3);
+  Sprite_SetPriorityOffset(arg0->sprite1, -0x28);
   arg0->unk_80 = 8;
 }
 
-void Entity33_BestiaryDraw(struct Entity7CInfo *a, struct Vec3 *b)
+void Entity33_BestiaryDraw(struct BestiaryPreviewWork *a, struct Vec3 *b)
 {
   s8 d[4];
   struct Vec3 v;
@@ -31,19 +31,19 @@ void Entity33_BestiaryDraw(struct Entity7CInfo *a, struct Vec3 *b)
   v.x = b->x;
   ((struct Entity *) &v)->posX = b->y;
   ((struct Entity *) &v)->posY = b->z;
-  Sprite_Draw(a->unk_00, &v, 0);
+  Sprite_Draw(a->sprite0, &v, 0);
   for (i = 0; i < 4; i++)
   {
     v.x = b->x + (((s8 (*)[2]) ((struct Entity6CPartOffsets *) gEntity6CPartOffsets))[i][0] << 8);
     ((struct Entity *) &v)->posY = b->z + (((s8 (*)[2]) ((struct Entity6CPartOffsets *) gEntity6CPartOffsets))[i][1] << 8);
-    Sprite_SetAnim(a->unk_04, 0, d[i]);
-    Sprite_Draw(a->unk_04, &v, 0);
+    Sprite_SetAnim(a->sprite1, 0, d[i]);
+    Sprite_Draw(a->sprite1, &v, 0);
   }
 
   if (--a->unk_80 == 0)
   {
     a->unk_80 = 8;
-    Entity6C_CyclePalette(a->unk_04);
+    Entity6C_CyclePalette(a->sprite1);
   }
 }
 
@@ -62,35 +62,35 @@ struct Entity *Entity2D_SpawnVariant(struct Entity *a, s32 b)
   Sprite_SetShadow(p->sprite, 4);
   Sprite_SetAnim(p->sprite, p->direction, 0);
   q = ENTITY_DATA(p, Entity2DData);
-  q->unk_0C = gEntity2DAnimSet;
+  q->animSet = gEntity2DAnimSet;
   Sprite_SetAnim(p->sprite, p->direction, ((struct Entity2DAnimSet *) gEntity2DAnimSet)->unk_02);
   z = 0;
   p->state = 1;
   p->direction = Random_Next() & 6;
-  q->unk_02 = z;
+  q->flags = z;
   if (Entity_GetHomeRange(p) <= 7)
   {
-    q->unk_02 = 0x20;
-    p->direction = (q->unk_0A = Entity_GetHomeRange(p));
+    q->flags = 0x20;
+    p->direction = (q->direction = Entity_GetHomeRange(p));
   }
   else
   {
     if (Entity_GetHomeRange(p) == 8)
     {
-      q->unk_02 = 0x10;
+      q->flags = 0x10;
     }
   }
-  if (!(((u16) q->unk_02) & 0x20))
+  if (!(((u16) q->flags) & 0x20))
   {
     if (Entity_GetRange2(p) == 1)
     {
-      q->unk_02 |= 0x40;
+      q->flags |= 0x40;
     }
     else
     {
       if (Entity_GetRange2(p) == 2)
       {
-        q->unk_02 |= 0x80;
+        q->flags |= 0x80;
       }
     }
   }

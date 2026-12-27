@@ -2,34 +2,34 @@
 
 void Entity6A_SaveDisplayRegisters(void)
 {
-  struct Entity6AWork *g = (struct Entity6AWork *) gSharedWork;
-  g->unk_04 = IoRegs_Get(0x04000000);
-  g->unk_06 = IoRegs_Get(0x04000050);
-  g->unk_08 = IoRegs_Get(0x04000052);
-  g->unk_0A = IoRegs_Get(0x0400000C);
-  g->unk_0C = IoRegs_Get(0x04000040);
-  g->unk_0E = IoRegs_Get(0x04000044);
-  g->unk_10 = IoRegs_Get(0x04000018);
-  g->unk_12 = IoRegs_Get(0x0400001A);
-  g->unk_14 = IoRegs_Get(0x04000048);
-  g->unk_16 = IoRegs_Get(0x0400004A);
-  g->unk_00 = Map_ExchangeLayerTilemap(1, 0);
+  struct SavedDisplayRegisters *g = (struct SavedDisplayRegisters *) gSharedWork;
+  g->dispcnt = IoRegs_Get(0x04000000);
+  g->bldcnt = IoRegs_Get(0x04000050);
+  g->bldalpha = IoRegs_Get(0x04000052);
+  g->bg2cnt = IoRegs_Get(0x0400000C);
+  g->win0h = IoRegs_Get(0x04000040);
+  g->win0v = IoRegs_Get(0x04000044);
+  g->bg2hofs = IoRegs_Get(0x04000018);
+  g->bg2vofs = IoRegs_Get(0x0400001A);
+  g->winin = IoRegs_Get(0x04000048);
+  g->winout = IoRegs_Get(0x0400004A);
+  g->bg1Tilemap = Map_ExchangeLayerTilemap(1, 0);
   IoRegs_Set(0x04000000, 0xFDFF & IoRegs_Get(0x04000000));
 }
 
 void Entity6A_RestoreDisplayRegisters(void)
 {
-  Map_ExchangeLayerTilemap(1, ((struct Entity6AWork *) gSharedWork)->unk_00);
-  IoRegs_Set(0x04000000, ((struct Entity6AWork *) gSharedWork)->unk_04);
-  IoRegs_Set(0x04000050, ((struct Entity6AWork *) gSharedWork)->unk_06);
-  IoRegs_Set(0x04000052, ((struct Entity6AWork *) gSharedWork)->unk_08);
-  IoRegs_Set(0x0400000C, ((struct Entity6AWork *) gSharedWork)->unk_0A);
-  IoRegs_Set(0x04000040, ((struct Entity6AWork *) gSharedWork)->unk_0C);
-  IoRegs_Set(0x04000044, ((struct Entity6AWork *) gSharedWork)->unk_0E);
-  IoRegs_Set(0x04000018, ((struct Entity6AWork *) gSharedWork)->unk_10);
-  IoRegs_Set(0x0400001A, ((struct Entity6AWork *) gSharedWork)->unk_12);
-  IoRegs_Set(0x04000048, ((struct Entity6AWork *) gSharedWork)->unk_14);
-  IoRegs_Set(0x0400004A, ((struct Entity6AWork *) gSharedWork)->unk_16);
+  Map_ExchangeLayerTilemap(1, ((struct SavedDisplayRegisters *) gSharedWork)->bg1Tilemap);
+  IoRegs_Set(0x04000000, ((struct SavedDisplayRegisters *) gSharedWork)->dispcnt);
+  IoRegs_Set(0x04000050, ((struct SavedDisplayRegisters *) gSharedWork)->bldcnt);
+  IoRegs_Set(0x04000052, ((struct SavedDisplayRegisters *) gSharedWork)->bldalpha);
+  IoRegs_Set(0x0400000C, ((struct SavedDisplayRegisters *) gSharedWork)->bg2cnt);
+  IoRegs_Set(0x04000040, ((struct SavedDisplayRegisters *) gSharedWork)->win0h);
+  IoRegs_Set(0x04000044, ((struct SavedDisplayRegisters *) gSharedWork)->win0v);
+  IoRegs_Set(0x04000018, ((struct SavedDisplayRegisters *) gSharedWork)->bg2hofs);
+  IoRegs_Set(0x0400001A, ((struct SavedDisplayRegisters *) gSharedWork)->bg2vofs);
+  IoRegs_Set(0x04000048, ((struct SavedDisplayRegisters *) gSharedWork)->winin);
+  IoRegs_Set(0x0400004A, ((struct SavedDisplayRegisters *) gSharedWork)->winout);
   IoRegs_Set(0x04000000, 0xFBFF & IoRegs_Get(0x04000000));
 }
 
@@ -46,36 +46,36 @@ void Entity6A_UpdateBgPosition(s32 arg0, s32 arg1)
   {
     x1 = 0;
   }
-  if (x1 > gGameState.unk_E4)
+  if (x1 > gGameState.viewWidth)
   {
-    x1 = gGameState.unk_E4;
+    x1 = gGameState.viewWidth;
   }
   x2 = arg0 + 0x80;
   if (x2 < 0)
   {
     x2 = 0;
   }
-  if (x2 > gGameState.unk_E4)
+  if (x2 > gGameState.viewWidth)
   {
-    x2 = gGameState.unk_E4;
+    x2 = gGameState.viewWidth;
   }
   y1 = arg1 - 0x80;
   if (y1 < 0)
   {
     y1 = 0;
   }
-  if (y1 > gGameState.unk_E6)
+  if (y1 > gGameState.viewHeight)
   {
-    y1 = gGameState.unk_E6;
+    y1 = gGameState.viewHeight;
   }
   y2 = arg1 + 0x80;
   if (y2 < 0)
   {
     y2 = 0;
   }
-  if (y2 > gGameState.unk_E6)
+  if (y2 > gGameState.viewHeight)
   {
-    y2 = gGameState.unk_E6;
+    y2 = gGameState.viewHeight;
   }
   IoRegs_Set(0x04000040, (x1 & 0xFF) << 8 | x2 & 0xFF);
   IoRegs_Set(0x04000044, (y1 & 0xFF) << 8 | y2 & 0xFF);
@@ -108,13 +108,13 @@ struct Entity *Entity6A_Spawn(struct Entity *self)
     IoRegs_Set(0x04000052, 0x1000);
     IoRegs_Set(0x04000000, IoRegs_Get(0x04000000) & 0x9BFF);
     q = ENTITY_DATA(p, Entity6AData);
-    q->unk_00 = self;
-    q->unk_04 = Archive_GetFile(gMenuPack, 2);
-    q->unk_08 = 0;
-    q->unk_0C = 0;
-    q->unk_0D = 0;
+    q->parent = self;
+    q->archive = Archive_GetFile(gMenuPack, 2);
+    q->uploadOffset = 0;
+    q->paletteCounter = 0;
+    q->fileIndex = 0;
     q->unk_0E = 0;
-    q->unk_0F = 0;
+    q->blendCounter = 0;
     p->state = 0;
     r = p;
   }
@@ -129,11 +129,11 @@ void Entity6A_State0(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
   IoRegs_Set(0x04000000, 0x9BFF & IoRegs_Get(0x04000000));
-  temp_r0 = Graphics_QueueTilesChunk(Archive_GetFile(data->unk_04, data->unk_0D), 0x20, data->unk_08, 0x1000);
-  data->unk_08 = temp_r0;
+  temp_r0 = Graphics_QueueTilesChunk(Archive_GetFile(data->archive, data->fileIndex), 0x20, data->uploadOffset, 0x1000);
+  data->uploadOffset = temp_r0;
   if (temp_r0 == -1)
   {
-    data->unk_08 = 0;
+    data->uploadOffset = 0;
     self->state += 1;
   }
 }
@@ -142,11 +142,11 @@ void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
   s32 var_r1;
-  temp_r0 = Graphics_QueueTilemapChunk(Archive_GetFile(data->unk_04, data->unk_0D), 0x2000, data->unk_08, 0x100);
-  data->unk_08 = temp_r0;
+  temp_r0 = Graphics_QueueTilemapChunk(Archive_GetFile(data->archive, data->fileIndex), 0x2000, data->uploadOffset, 0x100);
+  data->uploadOffset = temp_r0;
   if (temp_r0 == -1)
   {
-    Graphics_LoadPaletteRotated(Archive_GetFile(data->unk_04, data->unk_0D), 0xA, 0);
+    Graphics_LoadPaletteRotated(Archive_GetFile(data->archive, data->fileIndex), 0xA, 0);
     Entity6A_SetupBlend(((struct
     {
       u8 pad[14];
@@ -166,37 +166,37 @@ void Entity6A_State1(struct Entity *self, struct Entity6AData *data)
       u8 : 4;
       u8 f : 4;
     } *) data)->f = var_r1;
-    data->unk_0D = ((u8) data->unk_0D) + 1;
-    if (((s32) data->unk_0D) >= 0)
+    data->fileIndex = ((u8) data->fileIndex) + 1;
+    if (((s32) data->fileIndex) >= 0)
     {
-      data->unk_0D = 0;
+      data->fileIndex = 0;
     }
-    data->unk_08 = 0;
-    data->unk_0F = 0;
+    data->uploadOffset = 0;
+    data->blendCounter = 0;
     self->state += 1;
   }
 }
 
 void Entity6A_AnimateBg(struct Entity *self, struct Entity6AData *data)
 {
-  struct LogoWork *t;
-  if ((((u8) data->unk_0C) & 3) == 0)
+  struct FileData *t;
+  if ((((u8) data->paletteCounter) & 3) == 0)
   {
-    t = Archive_GetFile(data->unk_04, data->unk_0D);
-    Graphics_LoadPaletteCycled(t, 10, 8 - ((s8) (data->unk_0C / 4 % 8)), 8);
+    t = Archive_GetFile(data->archive, data->fileIndex);
+    Graphics_LoadPaletteCycled(t, 10, 8 - ((s8) (data->paletteCounter / 4 % 8)), 8);
   }
-  if (data->unk_0C < 32)
+  if (data->paletteCounter < 32)
   {
-    data->unk_0C++;
+    data->paletteCounter++;
   }
   else
   {
-    data->unk_0C = 0;
-    if (++data->unk_0D >= 0)
+    data->paletteCounter = 0;
+    if (++data->fileIndex >= 0)
     {
-      data->unk_0D = 0;
+      data->fileIndex = 0;
     }
-    data->unk_08 = 0;
+    data->uploadOffset = 0;
     ((struct
     {
       u8 a[14];
@@ -209,13 +209,13 @@ void Entity6A_AnimateBg(struct Entity *self, struct Entity6AData *data)
 void Entity6A_State2(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
-  temp_r0 = ((u8) data->unk_0F) + 1;
-  data->unk_0F = temp_r0;
+  temp_r0 = ((u8) data->blendCounter) + 1;
+  data->blendCounter = temp_r0;
   if (((s32) ((s8) temp_r0)) > 0x3F)
   {
     self->state += 1;
   }
-  IoRegs_Set(0x04000052, (u16) (0x10 - ((s8) ((u8) data->unk_0F)) / 8 << 8 | data->unk_0F / 8));
+  IoRegs_Set(0x04000052, (u16) (0x10 - ((s8) ((u8) data->blendCounter)) / 8 << 8 | data->blendCounter / 8));
   Entity6A_AnimateBg(self, data);
 }
 
@@ -223,7 +223,7 @@ void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
 {
   s32 r = 0;
   struct Entity6AData *q;
-  struct Entity *p = data->unk_00;
+  struct Entity *p = data->parent;
   if (*((u16 *) (&p->active)) != 0x3C03 || ((q = ENTITY_DATA(p, Entity6AData), M2C_FIELD(q, s8 *, 5))) != 3)
   {
     r = 1;
@@ -232,7 +232,7 @@ void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
   Entity6A_AnimateBg(self, data);
   if (r)
   {
-    data->unk_0F = 0x40;
+    data->blendCounter = 0x40;
     self->state++;
   }
 }
@@ -240,13 +240,13 @@ void Entity6A_State3(struct Entity *self, struct Entity6AData *data)
 void Entity6A_State4(struct Entity *self, struct Entity6AData *data)
 {
   s32 temp_r0;
-  temp_r0 = ((u8) data->unk_0F) - 1;
-  data->unk_0F = temp_r0;
+  temp_r0 = ((u8) data->blendCounter) - 1;
+  data->blendCounter = temp_r0;
   if (0 >= temp_r0 << 0x18)
   {
     self->state += 1;
   }
-  IoRegs_Set(0x04000052, (u16) (0x10 - ((s8) (data->unk_0F / 8)) << 8 | data->unk_0F / 8));
+  IoRegs_Set(0x04000052, (u16) (0x10 - ((s8) (data->blendCounter / 8)) << 8 | data->blendCounter / 8));
   Entity6A_AnimateBg(self, data);
 }
 
@@ -264,7 +264,7 @@ void Entity6A_Update(struct Entity *self)
   gEntity6AStateTable[self->state](self, v0);
   if (self->active != 0)
   {
-    temp_r3 = ENTITY_DATA(self, Entity6AData)->unk_00;
-    Entity6A_UpdateBgPosition((temp_r3->posX >> 8) - gInput.unk_62, (temp_r3->posZ >> 8) - gInput.unk_64);
+    temp_r3 = ENTITY_DATA(self, Entity6AData)->parent;
+    Entity6A_UpdateBgPosition((temp_r3->posX >> 8) - gInput.scrollX, (temp_r3->posZ >> 8) - gInput.scrollY);
   }
 }

@@ -155,6 +155,8 @@ def main():
         raise SystemExit("%s exists; delete it (or use --force) to discard your changes and extract again" % args.out)
     rom = ROM = R.load(args.rom)
     parts = ["Sound", "Tables"] + [p[0] for p in R.PACKS]
+    if os.path.exists(args.out + "/.complete"):             # first, so that make repeats an interrupted extraction
+        os.remove(args.out + "/.complete")
     for name in parts:
         shutil.rmtree(os.path.join(args.out, name), ignore_errors=True)
     packs, index = Packs(args.out), {}

@@ -1,82 +1,82 @@
 #include "global.h"
 
-void Fader_Resume(struct FaderInfo2 *arg0)
+void Fader_Resume(struct FaderControl *arg0)
 {
-  arg0->unk_04 = 0xFFF7 & arg0->unk_04;
+  arg0->flags = 0xFFF7 & arg0->flags;
 }
 
-void Fader_Tick(struct FaderInfo *arg0)
+void Fader_Tick(struct Fader *arg0)
 {
   s32 v0;
   u16 temp_r0;
-  v0 = arg0->unk_04 != 0;
-  if (((u16) v0) && !(8 & arg0->unk_04))
+  v0 = arg0->flags != 0;
+  if (((u16) v0) && !(8 & arg0->flags))
   {
-    temp_r0 = arg0->unk_00;
-    if (((u32) temp_r0) < ((u32) arg0->unk_02))
+    temp_r0 = arg0->timer;
+    if (((u32) temp_r0) < ((u32) arg0->duration))
     {
-      arg0->unk_00 = temp_r0 + 1;
+      arg0->timer = temp_r0 + 1;
     }
   }
 }
 
-u16 Fader_GetLevel(struct FaderInfo *arg0, u16 arg1)
+u16 Fader_GetLevel(struct Fader *arg0, u16 arg1)
 {
   u16 v;
-  if (arg0->unk_04 == 0)
+  if (arg0->flags == 0)
   {
     return 0;
   }
-  if (arg0->unk_04 & 1)
+  if (arg0->flags & 1)
   {
-    v = arg0->unk_00;
+    v = arg0->timer;
   }
   else
   {
-    v = arg0->unk_02 - arg0->unk_00;
+    v = arg0->duration - arg0->timer;
   }
-  if (v == arg0->unk_02)
+  if (v == arg0->duration)
   {
     return arg1;
   }
-  return v * arg1 / arg0->unk_02;
+  return v * arg1 / arg0->duration;
 }
 
-void Fader_ClearStarted(struct FaderInfo *arg0)
+void Fader_ClearStarted(struct Fader *arg0)
 {
-  arg0->unk_04 = 0xFFFB & arg0->unk_04;
+  arg0->flags = 0xFFFB & arg0->flags;
 }
 
-s32 Fader_JustStarted(struct FaderInfo *arg0)
+s32 Fader_JustStarted(struct Fader *arg0)
 {
-  if (4 & ((s16) arg0->unk_04))
+  if (4 & ((s16) arg0->flags))
   {
     return 1;
   }
   return 0;
 }
 
-s32 Fader_IsDone(struct FaderInfo *arg0)
+s32 Fader_IsDone(struct Fader *arg0)
 {
-  if (arg0->unk_00 == arg0->unk_02)
+  if (arg0->timer == arg0->duration)
   {
     return 1;
   }
   return 0;
 }
 
-s32 Fader_IsIn(struct FaderInfo *arg0)
+s32 Fader_IsIn(struct Fader *arg0)
 {
-  if (2 & arg0->unk_04)
+  if (2 & arg0->flags)
   {
     return 1;
   }
   return 0;
 }
 
-s32 Fader_IsOut(struct FaderInfo *arg0)
+s32 Fader_IsOut(struct Fader *arg0)
 {
-  if (1 & arg0->unk_04)
+  if (1 & arg0->flags)
   {
     return 1;
   }
@@ -106,60 +106,60 @@ u8 SceneSelect_GetScene(void)
   return *((u8 *) &gSceneSelection);
 }
 
-void SceneSelect_HandleInput(struct LogoWork *arg0)
+void SceneSelect_HandleInput(struct CutsceneContext *arg0)
 {
-  struct SceneSelectInfo *k = &gUnk_03005F68;
+  struct KeyState *k = &gUnk_03005F68;
   s32 area = gSceneSelection >> 16;
   s32 stage = gSceneSelection >> 8 & 0xFF;
   s32 n;
   s32 cnt;
   s32 st;
-  if (k->unk_04 & 0x40)
+  if (k->repeat & 0x40)
   {
-    if (arg0->unk_31A == 0)
+    if (arg0->cursor == 0)
     {
-      arg0->unk_31A = arg0->unk_31C - 1;
+      arg0->cursor = arg0->sceneCount - 1;
     }
     else
     {
-      arg0->unk_31A--;
+      arg0->cursor--;
     }
     m4aSongNumStart(0x78);
   }
   else
-    if (k->unk_04 & 0x80)
+    if (k->repeat & 0x80)
   {
-    if (++arg0->unk_31A >= arg0->unk_31C)
+    if (++arg0->cursor >= arg0->sceneCount)
     {
-      arg0->unk_31A = 0;
+      arg0->cursor = 0;
     }
     m4aSongNumStart(0x78);
   }
   else
-    if (k->unk_02 & 1)
+    if (k->pressed & 1)
   {
     n = SceneViewed_GetStageMask(area, stage);
-    n >>= arg0->unk_31A;
+    n >>= arg0->cursor;
     n &= 1;
     if (n)
     {
-      gSceneSelection = area << 16 | stage << 8 | arg0->unk_31A;
-      arg0->unk_310 = 4;
-      arg0->unk_32C = 0x3F;
+      gSceneSelection = area << 16 | stage << 8 | arg0->cursor;
+      arg0->menuState = 4;
+      arg0->confirmTimer = 0x3F;
       m4aSongNumStart(0x79);
     }
     return;
   }
   else
-    if (k->unk_02 & 2)
+    if (k->pressed & 2)
   {
-    arg0->unk_310 = 2;
+    arg0->menuState = 2;
     m4aSongNumStart(0x26F);
     return;
   }
   n = -1;
   st = 5;
-  if (k->unk_04 & 0x10)
+  if (k->repeat & 0x10)
   {
     if (stage != 0)
     {
@@ -168,7 +168,7 @@ void SceneSelect_HandleInput(struct LogoWork *arg0)
     }
   }
   else
-    if (k->unk_04 & 0x20)
+    if (k->repeat & 0x20)
   {
     if (stage < StoryScript_GetStageCount(area) - 1)
     {
@@ -181,19 +181,19 @@ void SceneSelect_HandleInput(struct LogoWork *arg0)
     if (cnt != 0 && SceneViewed_GetStageMask(area, n) != 0)
     {
       gSceneSelection = area << 16 | n << 8;
-      arg0->unk_310 = st;
-      arg0->unk_31A = 0;
-      arg0->unk_31C = cnt;
-      arg0->unk_312 = cnt;
-      arg0->unk_320 = StorySelect_GetStageFile(area, n);
-      arg0->unk_31E = n;
+      arg0->menuState = st;
+      arg0->cursor = 0;
+      arg0->sceneCount = cnt;
+      arg0->scriptVarB = cnt;
+      arg0->stageTextFile = StorySelect_GetStageFile(area, n);
+      arg0->stage = n;
       m4aSongNumStart(0x320);
       return;
     }
   }
   n = -1;
   st = 7;
-  if (k->unk_04 & 0x100)
+  if (k->repeat & 0x100)
   {
     if (area > 1)
     {
@@ -202,7 +202,7 @@ void SceneSelect_HandleInput(struct LogoWork *arg0)
     }
   }
   else
-    if (k->unk_04 & 0x200)
+    if (k->repeat & 0x200)
   {
     if (area <= 6)
     {
@@ -215,19 +215,19 @@ void SceneSelect_HandleInput(struct LogoWork *arg0)
     if (cnt != 0 && SceneViewed_GetStageMask(n, 0) != 0)
     {
       gSceneSelection = n << 16;
-      arg0->unk_310 = st;
-      arg0->unk_31A = 0;
-      arg0->unk_31C = cnt;
-      arg0->unk_312 = cnt;
-      arg0->unk_320 = StorySelect_GetStageFile(n, 0);
+      arg0->menuState = st;
+      arg0->cursor = 0;
+      arg0->sceneCount = cnt;
+      arg0->scriptVarB = cnt;
+      arg0->stageTextFile = StorySelect_GetStageFile(n, 0);
       Story_SetWorld(n);
-      arg0->unk_31E = 0;
+      arg0->stage = 0;
       m4aSongNumStart(0x320);
     }
   }
 }
 
-void SceneSelect_Init(struct LogoWork *p)
+void SceneSelect_Init(struct CutsceneContext *p)
 {
   s32 r;
   u32 a;
@@ -259,24 +259,24 @@ void SceneSelect_Init(struct LogoWork *p)
   }
   if (r == 0)
   {
-    p->unk_310 = 2;
+    p->menuState = 2;
   }
   else
   {
-    p->unk_310 = 1;
-    p->unk_312 = (p->unk_31C = StoryScript_GetSceneCount(a, b));
-    p->unk_31A = 0;
-    p->unk_320 = StorySelect_GetStageFile(a, b);
+    p->menuState = 1;
+    p->scriptVarB = (p->sceneCount = StoryScript_GetSceneCount(a, b));
+    p->cursor = 0;
+    p->stageTextFile = StorySelect_GetStageFile(a, b);
     Story_SetWorld(a);
-    p->unk_31E = b;
+    p->stage = b;
   }
 }
 
-void SceneSelect_Update(struct LogoWork *arg0)
+void SceneSelect_Update(struct CutsceneContext *arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
-  temp_r0 = arg0->unk_310;
+  temp_r0 = arg0->menuState;
   switch (temp_r0)
   {
     case 3:
@@ -284,19 +284,19 @@ void SceneSelect_Update(struct LogoWork *arg0)
       return;
 
     case 1:
-      if (0 == arg0->unk_312)
+      if (0 == arg0->scriptVarB)
     {
-      arg0->unk_312 = arg0->unk_31C;
+      arg0->scriptVarB = arg0->sceneCount;
       return;
     }
       return;
 
     case 4:
-      temp_r0_2 = arg0->unk_32C - 1;
-      arg0->unk_32C = temp_r0_2;
+      temp_r0_2 = arg0->confirmTimer - 1;
+      arg0->confirmTimer = temp_r0_2;
       if (temp_r0_2 << 0x10 == 0)
     {
-      arg0->unk_310 = 9U;
+      arg0->menuState = 9U;
       return;
     }
       break;
@@ -309,18 +309,18 @@ void SceneSelect_Update(struct LogoWork *arg0)
 
 }
 
-void SceneSelect_DrawCursor(struct LogoWork *arg0)
+void SceneSelect_DrawCursor(struct CutsceneContext *arg0)
 {
   s32 temp_r7;
   s32 var_r4;
   s32 var_r5;
   s32 var_r6;
   u16 temp_r0;
-  temp_r0 = arg0->unk_310;
-  if (temp_r0 == 3 || temp_r0 == 4 && (0xF & ((s16) arg0->unk_32C)) <= 7)
+  temp_r0 = arg0->menuState;
+  if (temp_r0 == 3 || temp_r0 == 4 && (0xF & ((s16) arg0->confirmTimer)) <= 7)
   {
     var_r6 = 0x6A;
-    temp_r7 = arg0->unk_31A * 0x14 + 0x28;
+    temp_r7 = arg0->cursor * 0x14 + 0x28;
     var_r5 = 0x2F4;
     var_r4 = 2;
     do
@@ -334,84 +334,84 @@ void SceneSelect_DrawCursor(struct LogoWork *arg0)
   }
 }
 
-void TextMenu_HandleInput(struct LogoWork *p)
+void TextMenu_HandleInput(struct CutsceneContext *p)
 {
-  struct SceneSelectInfo *k = &gUnk_03005F68;
-  u16 v = k->unk_04 & 0x80;
+  struct KeyState *k = &gUnk_03005F68;
+  u16 v = k->repeat & 0x80;
   if (v != 0)
   {
-    if (p->unk_31A == 0)
+    if (p->cursor == 0)
     {
-      p->unk_31A++;
+      p->cursor++;
       m4aSongNumStart(120);
     }
   }
   else
-    if (k->unk_04 & 0x40)
+    if (k->repeat & 0x40)
   {
-    if (p->unk_31A != 0)
+    if (p->cursor != 0)
     {
-      p->unk_31A = 0;
+      p->cursor = 0;
       m4aSongNumStart(120);
     }
   }
   else
-    if (k->unk_02 & 1)
+    if (k->pressed & 1)
   {
-    if (p->unk_31A == 0)
+    if (p->cursor == 0)
     {
-      p->unk_310 = 2;
+      p->menuState = 2;
       m4aSongNumStart(121);
       return;
     }
-    p->unk_310 = 4;
+    p->menuState = 4;
     m4aSongNumStart(0x26F);
     return;
   }
   else
-    if (k->unk_02 & 2)
+    if (k->pressed & 2)
   {
-    p->unk_31A = 1;
-    p->unk_310 = 4;
+    p->cursor = 1;
+    p->menuState = 4;
     m4aSongNumStart(0x26F);
     return;
   }
-  if (p->unk_FC != 0 && p->unk_31A == 0)
+  if (p->contextCount != 0 && p->cursor == 0)
   {
-    v = k->unk_04 & 0x20;
+    v = k->repeat & 0x20;
     if (v != 0)
     {
-      if (p->unk_312 != 0)
-        p->unk_312--;
+      if (p->scriptVarB != 0)
+        p->scriptVarB--;
       else
-        p->unk_312 = p->unk_FC - 1;
+        p->scriptVarB = p->contextCount - 1;
       m4aSongNumStart(800);
     }
     else
-      if (k->unk_04 & 0x10)
+      if (k->repeat & 0x10)
     {
-      p->unk_312++;
-      if (p->unk_312 >= ((u16) p->unk_FC))
-        p->unk_312 = 0;
+      p->scriptVarB++;
+      if (p->scriptVarB >= ((u16) p->contextCount))
+        p->scriptVarB = 0;
       m4aSongNumStart(800);
     }
   }
 }
 
-void TextMenu_Update(struct LogoWork *arg0)
+void TextMenu_Update(struct CutsceneContext *arg0)
 {
-  if (arg0->unk_310 == 1)
+  if (arg0->menuState == 1)
   {
     TextMenu_HandleInput(arg0);
   }
 }
 
-void TextMenu_DrawCursor(struct LogoWork *p, struct StoryTextInfo *q)
+void TextMenu_DrawCursor(struct CutsceneContext *p, struct StoryText *q)
 {
   s32 t;
   s32 x;
   s32 y;
-  switch (p->unk_310)
+  switch (p->menuState)
   {
     case 0:
 
@@ -421,7 +421,7 @@ void TextMenu_DrawCursor(struct LogoWork *p, struct StoryTextInfo *q)
       break;
 
     default:
-      t = q->unk_20 >> 2 & 15;
+      t = q->frameCounter >> 2 & 15;
       if (t > 7)
       t = 16 - t;
       t >>= 1;
@@ -433,7 +433,7 @@ void TextMenu_DrawCursor(struct LogoWork *p, struct StoryTextInfo *q)
       t = 1;
     else
       t = 0;
-      y = p->unk_31A * 16 + 110;
+      y = p->cursor * 16 + 110;
       t = y - t;
       Oam_AddPriority(0x2C0, 12, x, t, 0, 0);
       break;
@@ -641,7 +641,7 @@ void CutsceneMode_Init(void)
   struct Vec3 a;
   s32 b;
   s32 c;
-  struct LogoWork *h;
+  struct FileData *h;
   gUnk_03000058 = 0;
   gUnk_0300005A = 0;
   gCutsceneModeState = 0;
@@ -661,7 +661,7 @@ void CutsceneMode_Init(void)
   h = gCutsceneWorkSize + ((u8 *) h);
   gCutsceneWorkSize = Story_AllocBuffers(h);
   Story_InitVideo(1, 1);
-  StoryBg_Load(0, 1, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_10, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_14, ((struct LogoWork *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_1C, &b, &c, &a, 0);
+  StoryBg_Load(0, 1, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_10, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_14, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_1C, &b, &c, &a, 0);
 }
 
 void CutsceneMode_StateNop(void)
@@ -695,7 +695,7 @@ void CutsceneMode_StateNop2(void)
 void CutsceneMode_RunSceneSelect(void)
 {
   u8 *temp_r4;
-  temp_r4 = ((struct CutsceneModeWork *) gDecompressionBuffer)->unk_08;
+  temp_r4 = ((struct CutsceneModeWork *) gDecompressionBuffer)->scene;
   if (StorySelect_UpdateScene() != 0)
   {
     gCutsceneModeState = 0;
@@ -710,7 +710,7 @@ void CutsceneMode_RunSceneSelect(void)
 void CutsceneMode_RunText(void)
 {
   s32 temp_r0;
-  temp_r0 = StoryText_GetStatus(((struct CutsceneModeWork *) gDecompressionBuffer)->unk_00);
+  temp_r0 = StoryText_GetStatus(((struct CutsceneModeWork *) gDecompressionBuffer)->textRenderer);
   if (temp_r0 < 0)
   {
     gCutsceneModeState = 0;
@@ -718,10 +718,10 @@ void CutsceneMode_RunText(void)
   }
   if (temp_r0 > 0)
   {
-    StoryText_Resume(((struct CutsceneModeWork *) gDecompressionBuffer)->unk_00);
+    StoryText_Resume(((struct CutsceneModeWork *) gDecompressionBuffer)->textRenderer);
   }
-  StoryText_Update(((struct CutsceneModeWork *) gDecompressionBuffer)->unk_00);
-  StoryText_Draw(((struct CutsceneModeWork *) gDecompressionBuffer)->unk_00);
+  StoryText_Update(((struct CutsceneModeWork *) gDecompressionBuffer)->textRenderer);
+  StoryText_Draw(((struct CutsceneModeWork *) gDecompressionBuffer)->textRenderer);
 }
 
 void CutsceneMode_Update(void)

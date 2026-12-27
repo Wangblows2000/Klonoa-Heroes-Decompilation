@@ -13,7 +13,7 @@ void Entity14_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity14Data *v0;
   v0 = ENTITY_DATA(arg1, Entity14Data);
-  if (!(0x30 & ((u16) v0->unk_02)))
+  if (!(0x30 & ((u16) v0->flags)))
   {
     Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
   }
@@ -34,21 +34,21 @@ struct Entity *Entity14_SpawnVariant(struct Entity *self, s32 arg1, s32 arg2)
   temp_r0->state = 1;
   temp_r0->direction = Random_Next() & 6;
   temp_r6 = ENTITY_DATA(temp_r0, Entity14Data);
-  temp_r6->unk_0C = &gEntity14AnimSet;
-  ENTITY_DATA(temp_r0, Entity14Data)->unk_00 = 0;
+  temp_r6->animSet = &gEntity14AnimSet;
+  ENTITY_DATA(temp_r0, Entity14Data)->timer = 0;
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, gEntity14AnimSet);
-  temp_r6->unk_02 = 0;
+  temp_r6->flags = 0;
   if (Entity_GetHomeRange(temp_r0) < 0x8)
   {
-    temp_r6->unk_02 = 0x20;
-    temp_r6->unk_0A = Entity_GetHomeRange(temp_r0);
-    temp_r0->direction = temp_r6->unk_0A;
+    temp_r6->flags = 0x20;
+    temp_r6->direction = Entity_GetHomeRange(temp_r0);
+    temp_r0->direction = temp_r6->direction;
   }
   else
   {
     if (Entity_GetHomeRange(temp_r0) == 8)
     {
-      temp_r6->unk_02 = 0x10;
+      temp_r6->flags = 0x10;
     }
   }
   return temp_r0;

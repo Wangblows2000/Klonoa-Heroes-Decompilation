@@ -65,8 +65,8 @@ struct Entity *Entity59_SpawnChain(struct Entity *self, struct Entity *arg1, s32
   p->posY = arg1->posY;
   p->posZ = arg1->posZ;
   p->direction = 0;
-  ENTITY_DATA(p, Entity59Data)->unk_00 = self;
-  ENTITY_DATA(p, Entity59Data)->unk_04 = arg1;
+  ENTITY_DATA(p, Entity59Data)->owner = self;
+  ENTITY_DATA(p, Entity59Data)->otherEnd = arg1;
   p->stats->unk_00 = 1;
   *((s16 *) (&p->stats->unk_2C)) = 0;
   if (arg2 != 0)
@@ -86,23 +86,23 @@ void Entity59_Update(struct Entity *self)
   struct Vec3 d;
   s32 tmp;
   s32 k;
-  struct Entity *a = ENTITY_DATA(self, Entity59Data)->unk_00;
-  struct Entity *b = ENTITY_DATA(self, Entity59Data)->unk_04;
+  struct Entity *a = ENTITY_DATA(self, Entity59Data)->owner;
+  struct Entity *b = ENTITY_DATA(self, Entity59Data)->otherEnd;
   struct Entity59Data *bq = ENTITY_DATA(b, Entity59Data);
   if (M2C_FIELD(bq, u16 *, 2) & 0x8000)
   {
-    ENTITY_DATA(self, Entity59Data)->unk_08 |= 0x4000;
+    ENTITY_DATA(self, Entity59Data)->flags |= 0x4000;
   }
-  if (!(ENTITY_DATA(self, Entity59Data)->unk_08 & 0xC000))
+  if (!(ENTITY_DATA(self, Entity59Data)->flags & 0xC000))
   {
-    if (Entity_CheckPlayerContact(self, (ENTITY_DATA(self, Entity59Data)->unk_08 & 0x20) == 0, &tmp) != 0)
+    if (Entity_CheckPlayerContact(self, (ENTITY_DATA(self, Entity59Data)->flags & 0x20) == 0, &tmp) != 0)
     {
       Entity_SetKnockback(self, tmp, 1, 1);
-      ENTITY_DATA(self, Entity59Data)->unk_08 |= 0x20;
+      ENTITY_DATA(self, Entity59Data)->flags |= 0x20;
     }
     else
     {
-      ENTITY_DATA(self, Entity59Data)->unk_08 &= ~0x20;
+      ENTITY_DATA(self, Entity59Data)->flags &= ~0x20;
     }
   }
   v.x = self->velX + self->accelX;

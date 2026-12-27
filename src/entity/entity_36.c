@@ -18,16 +18,16 @@ struct Entity *Entity36_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 2);
   temp_r5 = ENTITY_DATA(temp_r0, Entity36Data);
-  temp_r5->unk_08 = 0;
+  temp_r5->projectile = 0;
   temp_r0->direction = 0;
   temp_r0->state = 1;
   if (Entity_GetHomeRange(temp_r0) <= 8)
   {
-    temp_r5->unk_05 = Entity_GetHomeRange(temp_r0);
+    temp_r5->fixedDirection = Entity_GetHomeRange(temp_r0);
   }
   else
   {
-    temp_r5->unk_05 = 9;
+    temp_r5->fixedDirection = 9;
     temp_r0->onHit = Entity36_OnHit;
   }
   return temp_r0;

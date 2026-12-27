@@ -35,23 +35,23 @@ struct Entity *Entity68_Spawn(struct Entity *o, s32 spd, s32 div)
     default:
 
     case 0:
-      e->posX = Random_Next() % g->unk_10 << 8;
+      e->posX = Random_Next() % g->width << 8;
       e->posZ = 0;
       break;
 
     case 1:
-      e->posX = Random_Next() % g->unk_10 << 8;
-      e->posZ = g->unk_12 << 8;
+      e->posX = Random_Next() % g->width << 8;
+      e->posZ = g->height << 8;
       break;
 
     case 2:
       e->posX = 0;
-      e->posZ = Random_Next() % g->unk_12 << 8;
+      e->posZ = Random_Next() % g->height << 8;
       break;
 
     case 3:
-      e->posX = g->unk_10 << 8;
-      e->posZ = Random_Next() % g->unk_12 << 8;
+      e->posX = g->width << 8;
+      e->posZ = Random_Next() % g->height << 8;
       break;
 
   }
@@ -75,15 +75,15 @@ struct Entity *Entity68_Spawn(struct Entity *o, s32 spd, s32 div)
 
   }
 
-  ENTITY_DATA(e, Entity68Data)->unk_00 = spd;
-  ENTITY_DATA(e, Entity68Data)->unk_04 = div;
-  ENTITY_DATA(e, Entity68Data)->unk_0C = o;
+  ENTITY_DATA(e, Entity68Data)->speed = spd;
+  ENTITY_DATA(e, Entity68Data)->speedDivisor = div;
+  ENTITY_DATA(e, Entity68Data)->target = o;
   x = o->posX - e->posX;
   z = o->posZ - e->posZ;
   a = (ArcTan2(x << 8 >> 16, z << 8 >> 16) >> 8) + 0x20 & 0xFF;
-  e->velX = (gSineTable[a + 0x40 & 0xFF] >> 4) * ENTITY_DATA(e, Entity68Data)->unk_00 / ENTITY_DATA(e, Entity68Data)->unk_04;
+  e->velX = (gSineTable[a + 0x40 & 0xFF] >> 4) * ENTITY_DATA(e, Entity68Data)->speed / ENTITY_DATA(e, Entity68Data)->speedDivisor;
   e->velY = 0;
-  e->velZ = (gSineTable[a & 0xFF] >> 4) * ENTITY_DATA(e, Entity68Data)->unk_00 / ENTITY_DATA(e, Entity68Data)->unk_04;
+  e->velZ = (gSineTable[a & 0xFF] >> 4) * ENTITY_DATA(e, Entity68Data)->speed / ENTITY_DATA(e, Entity68Data)->speedDivisor;
   return e;
 }
 
@@ -97,7 +97,7 @@ void Entity68_Update(struct Entity *e)
   struct Entity *o;
   struct Entity68Data *q;
   k = 0;
-  o = ENTITY_DATA(e, Entity68Data)->unk_0C;
+  o = ENTITY_DATA(e, Entity68Data)->target;
   if (o->active == 3 && o->type == 0x3C)
   {
     q = ENTITY_DATA(o, Entity68Data);
@@ -122,9 +122,9 @@ void Entity68_Update(struct Entity *e)
     x = o->posX - e->posX >> 8;
     z = o->posZ - e->posZ >> 8;
     a = (ArcTan2(x, z) >> 8) + 0x20 & 0xFF;
-    e->velX = ENTITY_DATA(e, Entity68Data)->unk_00 * (gSineTable[a + 0x40 & 0xFF] >> 4) / ENTITY_DATA(e, Entity68Data)->unk_04;
+    e->velX = ENTITY_DATA(e, Entity68Data)->speed * (gSineTable[a + 0x40 & 0xFF] >> 4) / ENTITY_DATA(e, Entity68Data)->speedDivisor;
     e->velY = 0;
-    e->velZ = ENTITY_DATA(e, Entity68Data)->unk_00 * (gSineTable[a & 0xFF] >> 4) / ENTITY_DATA(e, Entity68Data)->unk_04;
+    e->velZ = ENTITY_DATA(e, Entity68Data)->speed * (gSineTable[a & 0xFF] >> 4) / ENTITY_DATA(e, Entity68Data)->speedDivisor;
     if (x * x + z * z < 64)
     {
       Sprite_Free(e->sprite);

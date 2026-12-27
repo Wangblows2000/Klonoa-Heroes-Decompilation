@@ -3,34 +3,34 @@
 void CycleSpritePalette(struct Sprite *arg0)
 {
   u16 v[4];
-  s32 b = ((s32 (*)(s32)) EnemyPalette_GetSlot)(arg0->unk_17) * 16;
-  ((struct CycleSpritePaletteInfo *) v)->unk_00 = Palette_GetColor(b + 11, 1);
-  ((struct CycleSpritePaletteInfo *) v)->unk_02 = Palette_GetColor(b + 12, 1);
-  ((struct CycleSpritePaletteInfo *) v)->unk_04 = Palette_GetColor(b + 13, 1);
-  Palette_SetColor(b + 0x10B, ((struct CycleSpritePaletteInfo *) v)->unk_04);
-  Palette_SetColor(b + 0x10C, ((struct CycleSpritePaletteInfo *) v)->unk_00);
-  Palette_SetColor(b + 0x10D, ((struct CycleSpritePaletteInfo *) v)->unk_02);
+  s32 b = ((s32 (*)(s32)) EnemyPalette_GetSlot)(arg0->paletteVariant) * 16;
+  ((struct CycledPaletteColors *) v)->color11 = Palette_GetColor(b + 11, 1);
+  ((struct CycledPaletteColors *) v)->color12 = Palette_GetColor(b + 12, 1);
+  ((struct CycledPaletteColors *) v)->color13 = Palette_GetColor(b + 13, 1);
+  Palette_SetColor(b + 0x10B, ((struct CycledPaletteColors *) v)->color13);
+  Palette_SetColor(b + 0x10C, ((struct CycledPaletteColors *) v)->color11);
+  Palette_SetColor(b + 0x10D, ((struct CycledPaletteColors *) v)->color12);
 }
 
-void Entity3APartsPreview_Init(struct Entity7CInfo *arg0)
+void Entity3APartsPreview_Init(struct BestiaryPreviewWork *arg0)
 {
-  Sprite_InitEnemy(arg0->unk_00, 0x78);
-  Sprite_SetAnim(arg0->unk_00, 0, 1);
-  arg0->unk_20 = 0xFFFFF500;
-  arg0->unk_24 = 0;
-  arg0->unk_28 = 0xC00;
-  Sprite_InitEnemy(arg0->unk_04, 0x77);
-  Sprite_SetAnim(arg0->unk_04, 0, 1);
-  arg0->unk_2C = 0x900;
-  arg0->unk_30 = 0;
-  arg0->unk_34 = 0xC00;
+  Sprite_InitEnemy(arg0->sprite0, 0x78);
+  Sprite_SetAnim(arg0->sprite0, 0, 1);
+  arg0->offset0X = 0xFFFFF500;
+  arg0->offset0Y = 0;
+  arg0->offset0Z = 0xC00;
+  Sprite_InitEnemy(arg0->sprite1, 0x77);
+  Sprite_SetAnim(arg0->sprite1, 0, 1);
+  arg0->offset1X = 0x900;
+  arg0->offset1Y = 0;
+  arg0->offset1Z = 0xC00;
   arg0->unk_88 = 0x14;
 }
 
 typedef struct { s32 x, y, z; } V3_01D8E8;
 typedef struct Gv_s01D8E8 { void *spr[2]; u8 p8[0x18]; V3_01D8E8 v[2]; u8 p38[0x50]; s32 f88; } Gv_01D8E8;
 
-void Entity3APartsPreview_Draw(struct Entity7CInfo *g, struct Entity *a)
+void Entity3APartsPreview_Draw(struct BestiaryPreviewWork *g, struct Entity *a)
 {
   V3_01D8E8 v;
   s32 i;
@@ -53,20 +53,20 @@ void Entity3APartsPreview_Draw(struct Entity7CInfo *g, struct Entity *a)
 
 void Entity35_ResetSound(void)
 {
-  gBossState.unk_01 = 0;
+  gBossState.activeSoundCount = 0;
   Sound_StopSongIfCurrent(0xC6);
 }
 
 void Entity35_StartSound(void)
 {
   m4aSongNumStart(0xC6);
-  gBossState.unk_01 = ((u8) gBossState.unk_01) + 1;
+  gBossState.activeSoundCount = ((u8) gBossState.activeSoundCount) + 1;
 }
 
 void Entity35_ReleaseSound(void)
 {
-  gBossState.unk_01 -= 1;
-  if (((s32) gBossState.unk_01) <= 0)
+  gBossState.activeSoundCount -= 1;
+  if (((s32) gBossState.activeSoundCount) <= 0)
   {
     Sound_StopSongIfCurrent(0xC6);
   }
@@ -74,7 +74,7 @@ void Entity35_ReleaseSound(void)
 
 void Entity35_OnHitKnockback(s32 arg0, struct Entity *arg1, s32 arg2)
 {
-  if (!(ENTITY_DATA(arg1, Entity35Data)->unk_08 & 0x20))
+  if (!(ENTITY_DATA(arg1, Entity35Data)->flags & 0x20))
   {
     Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
   }
@@ -112,7 +112,7 @@ struct Entity *Entity35_PullPlayers(struct Entity *e)
   for (i = 0; i < 3; i++)
   {
     t = ((Gm_01DA20 *) ((u8 *) &gGameState))->pl[i];
-    if (PlayerMask_Test(i, 0) == 0 && t->posX > 0 && t->posZ > 0 && ((struct Entity35Stats *) t->stats)->unk_00 > 0 && e->direction == Vec3_GetDirection4(&e->posX, &t->posX, (struct Entity *) &v))
+    if (PlayerMask_Test(i, 0) == 0 && t->posX > 0 && t->posZ > 0 && ((struct Entity35Stats *) t->stats)->hp > 0 && e->direction == Vec3_GetDirection4(&e->posX, &t->posX, (struct Entity *) &v))
     {
       dx = e->posX + ((s32 (*)[2]) &gEntity35PullOffsets)[e->direction >> 1][0] - t->posX >> 8;
       dz = e->posZ + ((s32 (*)[2]) &gEntity35PullOffsets)[e->direction >> 1][1] - t->posZ >> 8;
@@ -156,7 +156,7 @@ struct Entity *Entity35_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, 3);
   temp_r0->direction = Random_Next() & 6;
-  ENTITY_DATA(temp_r0, Entity35Data)->unk_00 = 0;
+  ENTITY_DATA(temp_r0, Entity35Data)->timer = 0;
   temp_r0->state = 1;
   PlayerMask_Clear();
   Entity35_ResetSound();

@@ -1,66 +1,66 @@
 #include "global.h"
 
-void Entity3F_BestiaryInit(struct Entity7CInfo *arg0)
+void Entity3F_BestiaryInit(struct BestiaryPreviewWork *arg0)
 {
-  ((void (*)(s32, u8)) Sprite_InitEnemy)(arg0->unk_00, ((s32 (*)(u8)) EntityType_GetAnimFile)(0x3F));
-  Sprite_SetAnim(arg0->unk_00, 0, 4);
-  arg0->unk_20 = 0;
-  arg0->unk_24 = 0;
-  arg0->unk_28 = 0;
-  Sprite_SetPaletteOffsets(arg0->unk_04, 0, 0xAA);
-  ((void (*)(u8 *, u8, s32)) Sprite_InitEnemyMinPalettes)(arg0->unk_04, ((s32 (*)(u8)) EntityType_GetAnimFile)(0xAA), 1);
-  Sprite_SetAnim(arg0->unk_04, 0, 1);
-  Sprite_SetPriorityOffset(arg0->unk_04, 1);
-  arg0->unk_2C = 0;
-  arg0->unk_30 = 0;
-  arg0->unk_34 = 0;
+  ((void (*)(s32, u8)) Sprite_InitEnemy)(arg0->sprite0, ((s32 (*)(u8)) EntityType_GetAnimFile)(0x3F));
+  Sprite_SetAnim(arg0->sprite0, 0, 4);
+  arg0->offset0X = 0;
+  arg0->offset0Y = 0;
+  arg0->offset0Z = 0;
+  Sprite_SetPaletteOffsets(arg0->sprite1, 0, 0xAA);
+  ((void (*)(u8 *, u8, s32)) Sprite_InitEnemyMinPalettes)(arg0->sprite1, ((s32 (*)(u8)) EntityType_GetAnimFile)(0xAA), 1);
+  Sprite_SetAnim(arg0->sprite1, 0, 1);
+  Sprite_SetPriorityOffset(arg0->sprite1, 1);
+  arg0->offset1X = 0;
+  arg0->offset1Y = 0;
+  arg0->offset1Z = 0;
   arg0->unk_80 = 0;
   arg0->unk_84 = 0x1E;
   arg0->unk_88 = 1;
 }
 
-void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
+void Entity3F_BestiaryDraw(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
 {
   struct Vec3 pos;
-  pos.x = arg1->x + arg0->unk_20;
-  ((struct Entity *) &pos)->posX = arg1->y + arg0->unk_24;
-  ((struct Entity *) &pos)->posY = arg1->z + arg0->unk_28;
+  pos.x = arg1->x + arg0->offset0X;
+  ((struct Entity *) &pos)->posX = arg1->y + arg0->offset0Y;
+  ((struct Entity *) &pos)->posY = arg1->z + arg0->offset0Z;
   switch (arg0->unk_80)
   {
     case 0:
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
-      Sprite_SetAnim(arg0->unk_00, 1, 2);
-      Sprite_SetAnim(arg0->unk_04, 1, 1);
+      Sprite_SetAnim(arg0->sprite0, 1, 2);
+      Sprite_SetAnim(arg0->sprite1, 1, 1);
       arg0->unk_80 += 1;
     }
       break;
 
     case 1:
-      if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+      if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
       arg0->unk_80 += 1;
       arg0->unk_84 = 6;
       arg0->unk_88 = 0;
-      Sprite_SetAnim(arg0->unk_00, 0, 5);
+      Sprite_SetAnim(arg0->sprite0, 0, 5);
     }
-      if (arg0->unk_00->unk_0C > 0)
+      if (arg0->sprite0->frame > 0)
     {
-      Sprite_ReloadPalettes(arg0->unk_04, arg0->unk_04->unk_13);
-      Sprite_Draw(arg0->unk_04, &pos, arg0->unk_88);
+      Sprite_ReloadPalettes(arg0->sprite1, arg0->sprite1->fileIndex);
+      Sprite_Draw(arg0->sprite1, &pos, arg0->unk_88);
     }
       break;
 
     case 2:
-      if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+      if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
       {
         arg0->unk_80 += 1;
         arg0->unk_84 = 30;
-        Sprite_SetAnim(arg0->unk_00, 1, 4);
+        Sprite_SetAnim(arg0->sprite0, 1, 4);
       }
     }
       break;
@@ -76,27 +76,27 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
 
     case 4:
       arg0->unk_88 = 0;
-      Sprite_SetAnim(arg0->unk_00, 0, 4);
+      Sprite_SetAnim(arg0->sprite0, 0, 4);
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
       arg0->unk_80 += 1;
-      Sprite_SetAnim(arg0->unk_00, 0, 3);
-      Sprite_SetAnim(arg0->unk_04, 0, 0);
+      Sprite_SetAnim(arg0->sprite0, 0, 3);
+      Sprite_SetAnim(arg0->sprite1, 0, 0);
     }
       break;
 
     case 5:
-      if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+      if (Sprite_IsAnimDone(arg0->sprite0) != 0)
     {
-      Sprite_SetAnim(arg0->unk_00, 0, 0);
+      Sprite_SetAnim(arg0->sprite0, 0, 0);
       arg0->unk_80 += 1;
       arg0->unk_84 = 120;
     }
-      if (arg0->unk_00->unk_0C > 3)
+      if (arg0->sprite0->frame > 3)
     {
-      Sprite_ReloadPalettes(arg0->unk_04, arg0->unk_04->unk_13);
-      Sprite_Draw(arg0->unk_04, &pos, arg0->unk_88);
+      Sprite_ReloadPalettes(arg0->sprite1, arg0->sprite1->fileIndex);
+      Sprite_Draw(arg0->sprite1, &pos, arg0->unk_88);
     }
       break;
 
@@ -104,7 +104,7 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
       arg0->unk_84 -= 1;
       if (arg0->unk_84 <= 0)
     {
-      Sprite_SetAnim(arg0->unk_00, 1, 4);
+      Sprite_SetAnim(arg0->sprite0, 1, 4);
       arg0->unk_80 = 0;
       arg0->unk_84 = 120;
       arg0->unk_88 = 1;
@@ -113,8 +113,8 @@ void Entity3F_BestiaryDraw(struct Entity7CInfo *arg0, struct Vec3 *arg1)
 
   }
 
-  Sprite_ReloadPalettes(arg0->unk_00, arg0->unk_00->unk_13);
-  Sprite_Draw(arg0->unk_00, &pos, arg0->unk_88);
+  Sprite_ReloadPalettes(arg0->sprite0, arg0->sprite0->fileIndex);
+  Sprite_Draw(arg0->sprite0, &pos, arg0->unk_88);
 }
 
 void Entity3E_DrawScaledX(struct Entity *arg0)
@@ -124,14 +124,14 @@ void Entity3E_DrawScaledX(struct Entity *arg0)
   struct Entity3EData *p;
   Sprite_ReloadPalettes(arg0->sprite, arg0->type);
   p = ENTITY_DATA(arg0, Entity3EData);
-  if (p->unk_0C <= 0)
+  if (p->scaleX <= 0)
   {
     return;
   }
-  if (p->unk_0C != 0x100)
+  if (p->scaleX != 0x100)
   {
-    ((void (*)(s16, s16, void *)) Affine_SetScale)(p->unk_0C, 0x100, m);
-    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
+    ((void (*)(s16, s16, void *)) Affine_SetScale)(p->scaleX, 0x100, m);
+    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
     Sprite_SetAffine(arg0->sprite, c, 0);
     Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
   }
@@ -145,10 +145,10 @@ void Entity3E_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity3EData *temp_r4;
   temp_r4 = ENTITY_DATA(arg1, Entity3EData);
-  if (!(0x60 & temp_r4->unk_02))
+  if (!(0x60 & temp_r4->flags))
   {
     Entity_SetKnockback(arg1, arg2, 4, 1);
-    temp_r4->unk_0E = 8;
+    temp_r4->knockbackTimer = 8;
   }
 }
 
@@ -158,7 +158,7 @@ struct Entity *Entity3E_SpawnVariant(struct Entity *arg0, s32 arg1)
 {
   struct Entity *p;
   struct Entity3EData *q;
-  struct EnemyStatsInfo *t;
+  struct EnemyStatsEntry *t;
   if (Enemy_IsWorld10OrUndefeated(arg1) == 0 || (p = Entity_CreateEnemyEx(arg1, arg0, 2)) == 0)
     return 0;
   p->callback = Entity3E_DrawScaledX;
@@ -183,14 +183,14 @@ struct Entity *Entity3E_SpawnVariant(struct Entity *arg0, s32 arg1)
     Entity58_SpawnForParent(p, 1);
     Entity57_SpawnForParent(p, 1);
   }
-  q->unk_0C = 0x100;
+  q->scaleX = 0x100;
   Entity6F_SpawnOffscreenArrow(p, 0x30, 0x20, 0x20, 0x20);
   t = EnemyStats_GetEntry(0, p->type);
-  p->stats->unk_02 = t->unk_16;
+  p->stats->maxHp = t->unk_16;
   p->stats->unk_00 = t->unk_16;
   if (IsWorld10() != 0)
     Entity_ScaleStatsPercent(p, 0x78);
-  sub_08024FF0(p, 0);
+  EnemyGauge_CreateForEntity(p, 0);
   BossTimer_Reset();
   return p;
 }

@@ -38,13 +38,13 @@ void Entity46_OnHit(struct Entity *arg0, struct Entity *arg1, s32 arg2, s32 arg3
     return;
   }
   p = ENTITY_DATA(arg1, Entity46Data);
-  if (p->unk_02 & 0x40)
+  if (p->flags & 0x40)
   {
     return;
   }
   if (arg1->posX - 0x800 < arg0->posX && arg0->posX < arg1->posX + 0x800 || arg1->posZ - 0x800 < arg0->posZ && arg0->posZ < arg1->posZ + 0x800)
   {
-    p->unk_02 |= 0x8000;
+    p->flags |= 0x8000;
     arg1->state = 5;
   }
 }
@@ -91,15 +91,15 @@ void Entity46_MeasureSightLength(struct Entity *arg0, struct Entity46Data *arg1)
 
   if (dx != 0)
   {
-    arg1->unk_04 = x - (arg0->posX >> 8);
+    arg1->sightLength = x - (arg0->posX >> 8);
   }
   else
   {
-    arg1->unk_04 = z - (arg0->posZ >> 8);
+    arg1->sightLength = z - (arg0->posZ >> 8);
   }
-  if (arg1->unk_04 < 0)
+  if (arg1->sightLength < 0)
   {
-    arg1->unk_04 = -arg1->unk_04;
+    arg1->sightLength = -arg1->sightLength;
   }
 }
 
@@ -223,7 +223,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
   if (a->direction == 0 || a->direction == 4)
   {
     g = &gGameState;
-    t = g->unk_134;
+    t = g->playerEntity;
     x = t->posX;
     if (x > 0)
     {
@@ -246,7 +246,7 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
   else
   {
     g = &gGameState;
-    t = g->unk_134;
+    t = g->playerEntity;
     y = t->posX;
     if (y > 0)
     {
@@ -272,36 +272,36 @@ struct Entity *Entity46_FindPlayerInSight(struct Entity *a, s32 b)
 struct Entity *Entity46_FindVisiblePlayer(struct Entity *self, struct Entity46Data *arg1)
 {
   s32 d;
-  if (arg1->unk_08 == -1)
+  if (arg1->sightBlocker == -1)
   {
-    arg1->unk_08 = Entity46_FindOtherInSight(self, arg1->unk_04);
+    arg1->sightBlocker = Entity46_FindOtherInSight(self, arg1->sightLength);
   }
-  if (arg1->unk_08 != 0)
+  if (arg1->sightBlocker != 0)
   {
-    if (*((u16 *) (&arg1->unk_08->active)) != 0x4603)
+    if (*((u16 *) (&arg1->sightBlocker->active)) != 0x4603)
     {
-      arg1->unk_08 = Entity46_FindOtherInSight(self, arg1->unk_04);
+      arg1->sightBlocker = Entity46_FindOtherInSight(self, arg1->sightLength);
     }
-    if (arg1->unk_08 != 0)
+    if (arg1->sightBlocker != 0)
     {
       switch (self->direction)
       {
         case 0:
 
         default:
-          d = arg1->unk_08->posZ - self->posZ >> 8;
+          d = arg1->sightBlocker->posZ - self->posZ >> 8;
           break;
 
         case 2:
-          d = self->posX - arg1->unk_08->posX >> 8;
+          d = self->posX - arg1->sightBlocker->posX >> 8;
           break;
 
         case 4:
-          d = self->posZ - arg1->unk_08->posZ >> 8;
+          d = self->posZ - arg1->sightBlocker->posZ >> 8;
           break;
 
         case 6:
-          d = arg1->unk_08->posX - self->posX >> 8;
+          d = arg1->sightBlocker->posX - self->posX >> 8;
           break;
 
       }
@@ -309,7 +309,7 @@ struct Entity *Entity46_FindVisiblePlayer(struct Entity *self, struct Entity46Da
       return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, d);
     }
   }
-  return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, arg1->unk_04);
+  return ((s32 (*)(void *, s32)) Entity46_FindPlayerInSight)(self, arg1->sightLength);
 }
 
 struct Entity *Entity46_Spawn(struct Entity *self)
@@ -329,7 +329,7 @@ struct Entity *Entity46_Spawn(struct Entity *self)
   temp_r0->direction = temp_r0->stats->unk_20->posY & 6;
   temp_r4 = ENTITY_DATA(temp_r0, Entity46Data);
   Entity46_MeasureSightLength(temp_r0, temp_r4);
-  temp_r4->unk_08 = -1;
+  temp_r4->sightBlocker = -1;
   temp_r0->state = 1;
   PlayerMask_Clear();
   Entity46_BlockHomeTile(temp_r0);
@@ -354,7 +354,7 @@ void Entity46_State1(struct Entity *self)
 
 void Entity46_State2(struct Entity *self, struct Entity46Data *data)
 {
-  if (0x40 & data->unk_02)
+  if (0x40 & data->flags)
   {
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
     self->state = 3;
@@ -363,7 +363,7 @@ void Entity46_State2(struct Entity *self, struct Entity46Data *data)
 
 void Entity46_State3(struct Entity *self, struct Entity46Data *data)
 {
-  Player_RequestHold(data->unk_0C);
+  Player_RequestHold(data->heldPlayer);
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
     Sprite_SetAnim(self->sprite, self->direction, 2);
@@ -379,23 +379,23 @@ void Entity46_State4(struct Entity *self, struct Entity46Data *data)
   self->posX = self->posX + self->velX;
   self->posY = self->posY + self->velY;
   self->posZ = self->posZ + self->velZ;
-  if (data->unk_0C == Entity_FindTargetablePlayerInRadius(self, 0x18))
+  if (data->heldPlayer == Entity_FindTargetablePlayerInRadius(self, 0x18))
   {
     m4aSongNumStart(0xC4);
     Game_GotoStageMode();
-    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
-    data->unk_02 = 0xFFBF & data->unk_02;
+    PlayerMask_Set(GetPlayerIndex(data->heldPlayer), 0, 0);
+    data->flags = 0xFFBF & data->flags;
     self->state = 1;
     return;
   }
-  Player_RequestHold(data->unk_0C);
+  Player_RequestHold(data->heldPlayer);
 }
 
 void Entity46_State5(struct Entity *self, struct Entity46Data *data)
 {
-  if (0x40 & data->unk_02)
+  if (0x40 & data->flags)
   {
-    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(data->heldPlayer), 0, 0);
   }
   Entity46_ClearHomeTile(self);
   Enemy_DropRewards(self, &self->posX, self->type);
@@ -413,7 +413,7 @@ void Entity46_Update(struct Entity *self)
   struct Stats *temp_r8;
   temp_r5 = ENTITY_DATA(self, Entity46Data);
   temp_r8 = self->stats;
-  if (!(0x40 & temp_r5->unk_02))
+  if (!(0x40 & temp_r5->flags))
   {
     temp_r0 = Entity46_FindVisiblePlayer(self, temp_r5);
     if (temp_r0 != 0)
@@ -422,8 +422,8 @@ void Entity46_Update(struct Entity *self)
       if (PlayerMask_Test(temp_r0_2, 0) == 0)
       {
         PlayerMask_Set(temp_r0_2, 0, 1);
-        temp_r5->unk_02 = 0x40 | temp_r5->unk_02;
-        temp_r5->unk_0C = temp_r0;
+        temp_r5->flags = 0x40 | temp_r5->flags;
+        temp_r5->heldPlayer = temp_r0;
         Player_DisableUpdate();
       }
     }
@@ -433,11 +433,11 @@ void Entity46_Update(struct Entity *self)
   {
     temp_r8->unk_00 = 0x14;
     *((s16 *) (&temp_r8->unk_2C)) = 0;
-    if (!(0x8000 & temp_r5->unk_02) && self->flags & 0x80000)
+    if (!(0x8000 & temp_r5->flags) && self->flags & 0x80000)
     {
       Entity46_ClearHomeTile(self);
       Entity97_SpawnOrRemove(self);
-      temp_r5->unk_02 = 0x8000 | temp_r5->unk_02;
+      temp_r5->flags = 0x8000 | temp_r5->flags;
     }
   }
 }

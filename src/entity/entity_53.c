@@ -29,8 +29,8 @@ struct Entity *Entity53_SpawnLobbed(struct Vec3 *arg0, struct Vec3 *arg1, s16 ar
     p->accelY = p->velY / (n / 2);
     M2C_FIELD(p, s32 *, 0x48) = arg7;
     t = p->stats;
-    t->unk_14 = (t->unk_16 = arg4);
-    t->unk_1A = arg5;
+    t->attack = (t->special = arg4);
+    t->agility = arg5;
     p->flags |= arg6;
     r = p;
   }
@@ -78,8 +78,8 @@ struct Entity *Entity53_SpawnLobbedByShooter(struct Vec3 *arg0, struct Vec3 *arg
     p->flags &= -0x800001;
     p->flags |= 0x400000;
     t = p->stats;
-    t->unk_14 = (t->unk_16 = arg4);
-    t->unk_1A = arg5;
+    t->attack = (t->special = arg4);
+    t->agility = arg5;
     p->flags |= arg6->flags & 0xE00;
     n = (arg3 << 8) / gTimeScale;
     p->posX = arg0->x;
@@ -111,7 +111,7 @@ void Entity53_Update(struct Entity *self)
   {
     if (((u32) CollisionMap_GetWallTypeAt(self->posX, self->posZ)) > 1 && self->posY <= 0x7FF || self->posY < 0)
     {
-      Entity_SetHitboxSize(self, (s16) (ENTITY_DATA((struct Entity *) self, Entity53Data)->unk_04 >> 4), 32);
+      Entity_SetHitboxSize(self, (s16) (ENTITY_DATA((struct Entity *) self, Entity53Data)->explosionSize >> 4), 32);
       Entity_CheckPlayerContact(self, 1, 0);
     }
     else
@@ -120,7 +120,7 @@ void Entity53_Update(struct Entity *self)
     }
   }
   Entity_PlaySoundIfOnScreen(self, 0xB9);
-  Entity8A_Spawn(&self->posX, ENTITY_DATA((struct Entity *) self, Entity53Data)->unk_04);
+  Entity8A_Spawn(&self->posX, ENTITY_DATA((struct Entity *) self, Entity53Data)->explosionSize);
   Entity50_Destroy(self);
   return;
   move:
@@ -129,7 +129,7 @@ void Entity53_Update(struct Entity *self)
   self->posY += self->velY;
   self->posZ += self->velZ;
   self->velY -= self->accelY;
-  if (q->unk_00 <= 0)
+  if (q->hp <= 0)
   {
     Entity50_Destroy(self);
   }

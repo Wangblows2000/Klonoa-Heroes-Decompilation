@@ -7,7 +7,7 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-27 02:10:52Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-27 02:17:15Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
@@ -23,7 +23,7 @@ _Verified progress, updated 2026-12-27 02:10:52Z. Regenerate with `make report`.
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**
-- Functions with an evidence-based name: 3,634 / 3,655 (99.4%)
+- Functions with an evidence-based name: 3,637 / 3,655 (99.5%)
 - "Matched" means compiled from source and identical to the original. Assembly that was hand-written in the original (startup, BIOS wrappers, sound mixer) is counted under SDK.
 
 <!-- dashboard:end -->
@@ -50,6 +50,6 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 with 
 | `include/` | Types, prototypes and variables |
 | `tools/assets/` | Asset extraction, asset build and round-trip check |
 | `tools/save.py` | Shows, checks and edits save files ([docs/save.md](docs/save.md)) |
-| `docs/` | Progress, matching notes, symbol evidence, asset and save formats, verification |
+| `docs/` | Progress, matching notes, symbol evidence, asset and save formats, struct fields, verification |
 
 Functions still named `sub_XXXXXXXX` and variables named `gUnk_XXXXXXXX` have no established purpose yet. `docs/symbols.md` gives the evidence for each recovered name. File boundaries are inferred, so some files hold more than their name says.

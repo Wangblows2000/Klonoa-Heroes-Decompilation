@@ -8,7 +8,7 @@ void Game_ResetGraphics(void)
   StatsPool_Reset();
   TileQueue_Reset();
   Sprite_InitPool();
-  Random_SeedFromTimer((u16) gInput.unk_56);
+  Random_SeedFromTimer((u16) gInput.randomSeed);
   VramQueue_Reset();
   IoRegs_Set(0x4000008, 0);
   IoRegs_Set(0x400000A, 0);
@@ -24,15 +24,15 @@ void Game_ResetGraphics(void)
   IoRegs_Set(0x400001E, 0);
   IoRegs_Set(0x4000050, 0);
   IoRegs_Set(0x4000052, 0);
-  gInput.unk_62 = 0;
-  gInput.unk_64 = 0;
-  gGameState.unk_12C = 0;
-  gGameState.unk_12E = 0;
+  gInput.scrollX = 0;
+  gInput.scrollY = 0;
+  gGameState.shakeX = 0;
+  gGameState.shakeY = 0;
   Palette_ClearBuffer();
   sub_0804E9FC();
-  gGameState.unk_188 = 0;
-  gGameState.unk_18C = 0;
-  gGameState.unk_FB = 0;
+  gGameState.hblankDmaEnabled = 0;
+  gGameState.scrollUpdateCount = 0;
+  gGameState.transitionActive = 0;
   HBlankDma_SetBuffer(0, 0, 0, 0);
   HBlankDma_SetBuffer(0, 0, 0, 1);
 }
@@ -40,12 +40,12 @@ void Game_ResetGraphics(void)
 void Camera_InitView(struct GameState *a)
 {
   s32 i;
-  a->unk_DC = 88;
-  a->unk_DE = 80;
+  a->cameraOffsetX = 88;
+  a->cameraOffsetY = 80;
   a->unk_E8 = 0;
   a->unk_EA = 0;
-  a->unk_E4 = 176;
-  a->unk_E6 = 160;
+  a->viewWidth = 176;
+  a->viewHeight = 160;
   for (i = 0; i < 3; i++)
     ((GF_04F79C *) a)->e[i].a = 0;
 
@@ -55,21 +55,21 @@ void Game_InitNewGame(struct GameState *g)
 {
   s32 z;
   {
-    u8 *q = &g->unk_ED;
+    u8 *q = &g->hudPlayerIndex;
     z = 0;
     *q = z;
   }
   g->unk_EE = z;
   Camera_InitView(g);
-  g->unk_160 = z;
-  g->unk_168 = z;
-  g->unk_169 = z;
-  g->unk_EF = z;
+  g->money = z;
+  g->keyCountA = z;
+  g->keyCountB = z;
+  g->hudUpdateDisabled = z;
   g->unk_F2 = z;
   gInput.unk_00[0] = z;
-  g->unk_16A = z;
-  g->unk_16B = z;
-  g->unk_106 = z;
+  g->quickItem = z;
+  g->timeFreezeFlags = z;
+  g->enemiesStopped = z;
   Party_AddMember(0);
   Party_RemoveSkill(0, 1);
   Party_RemoveSkill(0, 2);
@@ -77,15 +77,15 @@ void Game_InitNewGame(struct GameState *g)
   Party_RemoveSkill(1, 2);
   Party_RemoveSkill(2, 1);
   Party_RemoveSkill(2, 2);
-  g->unk_FC = 0x200;
-  g->unk_FE = 0x100;
-  g->unk_F9 = 0;
-  g->unk_FA = 1;
-  g->unk_105 = 0;
-  g->unk_D8 = z;
+  g->shoulderKey1 = 0x200;
+  g->shoulderKey2 = 0x100;
+  g->buttonSetting = 0;
+  g->messagesEnabled = 1;
+  g->windowFrame = 0;
+  g->timer3Fired = z;
   g->unk_DA = z;
-  g->unk_D3 = 1;
-  g->unk_123 = 0;
+  g->nextEntrance = 1;
+  g->doorTransitionActive = 0;
   gInput.unk_00[1] = 0;
   gInput.unk_00[0] = 0;
 }
@@ -171,10 +171,10 @@ void GameMode_RunEntities(void)
   u32 temp_r2;
   VramQueue_Reset();
   TileQueue_Reset();
-  if ((temp_r2 = gGameState.unk_00) == 0 && gInput.unk_0A & 4)
+  if ((temp_r2 = gGameState.mode) == 0 && gInput.pressedKeys & 4)
   {
-    gGameState.unk_00 = temp_r2;
-    gGameState.unk_01 = gGameState.unk_00;
+    gGameState.mode = temp_r2;
+    gGameState.modeStep = gGameState.mode;
   }
   Entity_UpdateAll();
   Entity_DrawAll();
@@ -192,7 +192,7 @@ void GameModeMenu_Init(void)
   *((volatile u16 *) 0x4000200) = 0x2003;
   IoRegs_Set(0x04000004, 0x18U);
   IoRegs_Set(0x04000000, 0x1F60U);
-  switch ((s8) ((u8) ((struct GameState *) gGameState_04FAD0)->unk_03))
+  switch ((s8) ((u8) ((struct GameState *) gGameState_04FAD0)->menuMode))
   {
     case 0:
 
@@ -218,9 +218,9 @@ void GameModeMenu_Init(void)
 
     case 6:
       m4aMPlayAllStop();
-      ((struct GameState *) gGameState_04FAD0)->unk_CC = 0;
-      ((struct GameState *) gGameState_04FAD0)->unk_D0 = 0;
-      ((struct GameState *) gGameState_04FAD0)->unk_121 = 2;
+      ((struct GameState *) gGameState_04FAD0)->world = 0;
+      ((struct GameState *) gGameState_04FAD0)->nextWorld = 0;
+      ((struct GameState *) gGameState_04FAD0)->soundModeRequest = 2;
 
     case 4:
       Menu_OpenSave();
@@ -244,7 +244,7 @@ void GameModeMenu_Init(void)
       Menu_DisableCharacter(i);
   }
 
-  ((struct GameState *) gGameState_04FAD0)->unk_01++;
+  ((struct GameState *) gGameState_04FAD0)->modeStep++;
 }
 
 void GameModeMenu_Main(void)
@@ -259,8 +259,8 @@ void GameModeMenu_Main(void)
 void GameModeMenu_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 extern u8 gGameState_04FC18[] __asm__("gGameState");
@@ -282,8 +282,8 @@ void GameModeWorldMap_Main(void)
 void GameModeWorldMap_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void GameMode17_Init(void)
@@ -308,13 +308,13 @@ void GameModeCutscene_Init(void)
   *((volatile u16 *) 0x4000200) = 0x2003;
   IoRegs_Set(0x04000004, 0x18U);
   IoRegs_Set(0x04000000, 0x1060U);
-  Story_Init((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, (u8) gGameState.unk_D7, 0);
-  gGameState.unk_01++;
+  Story_Init((s8) gGameState.nextWorld, (s8) gGameState.nextStage, (u8) gGameState.cutscenePart, 0);
+  gGameState.modeStep++;
 }
 
 s32 GameModeCutscene_CanSkip(void)
 {
-  if (0x80001 == (gGameState.unk_D0 << 0x10 | gGameState.unk_D1 << 8 | ((u8) gGameState.unk_D7)))
+  if (0x80001 == (gGameState.nextWorld << 0x10 | gGameState.nextStage << 8 | ((u8) gGameState.cutscenePart)))
   {
     return 0;
   }
@@ -328,7 +328,7 @@ void GameModeCutscene_Main(void)
   Story_Update();
   Entity_UpdateAll();
   Entity_DrawAll();
-  if (GameModeCutscene_CanSkip() == 1 && 8 & gInput.unk_0A)
+  if (GameModeCutscene_CanSkip() == 1 && 8 & gInput.pressedKeys)
   {
     Game_FinishCutscene();
   }
@@ -351,9 +351,9 @@ void GameModeEventCutscene_Init(void)
   *((volatile u16 *) 0x4000200) = 0x2003;
   IoRegs_Set(0x04000004, 0x18U);
   IoRegs_Set(0x04000000, 0x1F60U);
-  if (StoryPrompt_Init((u8) ((struct GameState *) gGameState_04FDCC)->unk_D7, ((struct GameState *) gGameState_04FDCC)->unk_03, 0) == 0)
+  if (StoryPrompt_Init((u8) ((struct GameState *) gGameState_04FDCC)->cutscenePart, ((struct GameState *) gGameState_04FDCC)->menuMode, 0) == 0)
     Game_ReturnToWorldMap();
-  ((struct GameState *) gGameState_04FDCC)->unk_01++;
+  ((struct GameState *) gGameState_04FDCC)->modeStep++;
 }
 
 void GameModeEventCutscene_Main(void)
@@ -390,8 +390,8 @@ void GameMode11_Main(void)
 void GameMode11_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 extern u8 gGameState_04FEF4[] __asm__("gGameState");
@@ -413,8 +413,8 @@ void GameMode12_Main(void)
 void GameMode12_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void GameMode13_Init(void)
@@ -424,7 +424,7 @@ void GameMode13_Init(void)
   IoRegs_Set(0x04000008, 0x704U);
   IoRegs_Set(0x04000000, 0x1F60U);
   TimeAttack_Open();
-  gGameState.unk_01 = ((u8) gGameState.unk_01) + 1;
+  gGameState.modeStep = ((u8) gGameState.modeStep) + 1;
 }
 
 void GameMode13_Main(void)
@@ -439,8 +439,8 @@ void GameMode13_Main(void)
 void GameMode13_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void GameMode14_Init(void)
@@ -450,7 +450,7 @@ void GameMode14_Init(void)
   IoRegs_Set(0x04000008, 0x704U);
   IoRegs_Set(0x04000000, 0x1F60U);
   DollExchange_Open();
-  gGameState.unk_01 = ((u8) gGameState.unk_01) + 1;
+  gGameState.modeStep = ((u8) gGameState.modeStep) + 1;
 }
 
 void GameMode14_Main(void)
@@ -465,8 +465,8 @@ void GameMode14_Main(void)
 void GameMode14_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void GameMode22_Init(void)
@@ -481,9 +481,9 @@ void GameMode22_Init(void)
   {
     EventReplay_Init(1);
     Sound_StopPlayers(0x800007FF);
-    gGameState.unk_D6 = 0x12;
+    gGameState.returnMode = 0x12;
   }
-  gGameState.unk_01 = ((u8) gGameState.unk_01) + 1;
+  gGameState.modeStep = ((u8) gGameState.modeStep) + 1;
 }
 
 void GameMode22_Main(void)
@@ -498,8 +498,8 @@ void GameMode22_Main(void)
 void GameMode22_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void Stage_LoadCommonObjPalettes(void)

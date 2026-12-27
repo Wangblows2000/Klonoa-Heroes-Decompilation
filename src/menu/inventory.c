@@ -57,7 +57,7 @@ void Menu_DrawStatusIcons(void)
   s32 var_r5;
   s32 var_r6;
   u32 temp_r7;
-  temp_r7 = Character_GetAilmentMask(gMenu.unk_04);
+  temp_r7 = Character_GetAilmentMask(gMenu.characterIndex);
   var_r4 = 0;
   var_r6 = 0x1EE;
   var_r5 = 0x20;
@@ -80,7 +80,7 @@ typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2
 s32 Inventory_GainWeapon(u16 a)
 {
   s32 k;
-  struct InventoryInfo3 *t;
+  struct MenuCharacter *t;
   IT_0551CC *p = ((IT_0551CC *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + a;
   switch (p->b0)
   {
@@ -101,12 +101,12 @@ s32 Inventory_GainWeapon(u16 a)
 
   }
 
-  t = (struct InventoryInfo3 *) (&((T_0551CC *) &gMenuCharacters)[k]);
-  if (t->unk_10 > 31)
+  t = (struct MenuCharacter *) (&((T_0551CC *) &gMenuCharacters)[k]);
+  if (t->weaponCount > 31)
     return 0;
-  t->unk_12[t->unk_10] = a;
-  t->unk_54 |= 1 << t->unk_10;
-  t->unk_10++;
+  t->weapons[t->weaponCount] = a;
+  t->newWeaponBits |= 1 << t->weaponCount;
+  t->weaponCount++;
   return 1;
 }
 
@@ -117,7 +117,7 @@ typedef struct { u8 b0, b1, b2; u8 b3[23]; u16 h1A; u8 b1C[92]; } IT_055240;
 s32 Inventory_GainArmor(u16 a)
 {
   s32 k;
-  struct CustomMenuInfo *t;
+  struct CharacterInventory *t;
   s32 *tb;
   IT_055240 *p;
   tb = 0x0825C888;
@@ -144,24 +144,24 @@ s32 Inventory_GainArmor(u16 a)
 
   }
 
-  t = (struct CustomMenuInfo *) (&(*((G_055240 *) &gMenu)).t[k]);
-  if (t->unk_5A > 31)
+  t = (struct CharacterInventory *) (&(*((G_055240 *) &gMenu)).t[k]);
+  if (t->armorCount > 31)
     return 0;
-  t->unk_5C[t->unk_5A] = a;
-  t->unk_9C |= 1 << t->unk_5A;
-  t->unk_5A++;
+  t->armors[t->armorCount] = a;
+  t->newArmorBits |= 1 << t->armorCount;
+  t->armorCount++;
   return 1;
 }
 
 s32 Inventory_GainAccessory(u16 arg0)
 {
-  if (gMenu.unk_200 - 1 > 0x3F)
+  if (gMenu.accessoryCount - 1 > 0x3F)
   {
     return 0;
   }
-  M2C_FIELD(gMenu.unk_200 * 2 + ((u8 *) &gMenu) + 0x202, u16 *, 0) = arg0;
-  M2C_FIELD((gMenu.unk_200 >> 5) * 4 + ((u8 *) gMenu.unk_288), s32 *, 0) |= 1 << (0x1F & gMenu.unk_200);
-  gMenu.unk_200 += 1;
+  M2C_FIELD(gMenu.accessoryCount * 2 + ((u8 *) &gMenu) + 0x202, u16 *, 0) = arg0;
+  M2C_FIELD((gMenu.accessoryCount >> 5) * 4 + ((u8 *) gMenu.newAccessoryBits), s32 *, 0) |= 1 << (0x1F & gMenu.accessoryCount);
+  gMenu.accessoryCount += 1;
   return 1;
 }
 
@@ -177,7 +177,7 @@ s32 Inventory_GainItem(u16 arg0)
   else
   {
     M2C_FIELD(temp_r1, u8 *, 0) += 1;
-    gMenu.unk_3A2 += 1;
+    gMenu.consumableTotal += 1;
     return 1;
   }
 }
@@ -187,20 +187,20 @@ typedef struct { u8 pad[0x290]; u16 n; u16 ids[96]; s8 q[64]; s8 r[64]; s8 e[8];
 s32 Inventory_GainKeyItem(u16 a)
 {
   s32 i;
-  if (gMenu.unk_290 > 63)
+  if (gMenu.keyItemCount > 63)
     return 0;
-  for (i = 0; i < gMenu.unk_290; i++)
+  for (i = 0; i < gMenu.keyItemCount; i++)
   {
     if ((*((G_055358 *) &gMenu)).ids[i] == a)
     {
-      gMenu.unk_352[i]++;
+      gMenu.newKeyItemQuantities[i]++;
       return 1;
     }
   }
 
-  (*((G_055358 *) &gMenu)).ids[gMenu.unk_290] = a;
-  gMenu.unk_352[gMenu.unk_290]++;
-  gMenu.unk_290++;
+  (*((G_055358 *) &gMenu)).ids[gMenu.keyItemCount] = a;
+  gMenu.newKeyItemQuantities[gMenu.keyItemCount]++;
+  gMenu.keyItemCount++;
   return 1;
 }
 
@@ -211,31 +211,31 @@ s32 Inventory_GainById(struct InventoryInfo *a)
   {
     return 0;
   }
-  if (a->unk_01 == 'W')
+  if (a->category == 'W')
   {
     return Inventory_GainWeapon(v);
   }
   else
   {
-    if (a->unk_01 == 'D')
+    if (a->category == 'D')
     {
       return Inventory_GainArmor(v);
     }
     else
     {
-      if (a->unk_01 == 'A')
+      if (a->category == 'A')
       {
         return Inventory_GainAccessory(v);
       }
       else
       {
-        if (a->unk_01 == 'I')
+        if (a->category == 'I')
         {
           return Inventory_GainItem(v);
         }
         else
         {
-          if (a->unk_01 == 'E')
+          if (a->category == 'E')
           {
             return Inventory_GainKeyItem(v);
           }
@@ -252,7 +252,7 @@ typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2
 s32 Inventory_AddWeapon(u16 a)
 {
   s32 k;
-  struct InventoryInfo3 *t;
+  struct MenuCharacter *t;
   IT_055440 *p = ((IT_055440 *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + a;
   switch (p->b0)
   {
@@ -273,11 +273,11 @@ s32 Inventory_AddWeapon(u16 a)
 
   }
 
-  t = (struct InventoryInfo3 *) (&((T_055440 *) &gMenuCharacters)[k]);
-  if (t->unk_10 > 9)
+  t = (struct MenuCharacter *) (&((T_055440 *) &gMenuCharacters)[k]);
+  if (t->weaponCount > 9)
     return 0;
-  t->unk_12[t->unk_10] = a;
-  t->unk_10++;
+  t->weapons[t->weaponCount] = a;
+  t->weaponCount++;
   return 1;
 }
 
@@ -288,7 +288,7 @@ typedef struct { u8 b0, b1, b2; u8 b3[23]; u16 h1A; u8 b1C[92]; } IT_0554A8;
 s32 Inventory_AddArmor(u16 a)
 {
   s32 k;
-  struct CustomMenuInfo *t;
+  struct CharacterInventory *t;
   s32 *tb;
   IT_0554A8 *p;
   tb = 0x0825C888;
@@ -315,24 +315,24 @@ s32 Inventory_AddArmor(u16 a)
 
   }
 
-  t = (struct CustomMenuInfo *) (&(*((G_0554A8 *) &gMenu)).t[k]);
-  if (t->unk_5A > 9)
+  t = (struct CharacterInventory *) (&(*((G_0554A8 *) &gMenu)).t[k]);
+  if (t->armorCount > 9)
     return 0;
-  t->unk_5C[t->unk_5A] = a;
-  t->unk_5A++;
+  t->armors[t->armorCount] = a;
+  t->armorCount++;
   return 1;
 }
 
 s32 Inventory_AddAccessory(u16 arg0)
 {
   s32 v0;
-  if (gMenu.unk_200 - 1 > 0x1D)
+  if (gMenu.accessoryCount - 1 > 0x1D)
   {
     return 0;
   }
-  M2C_FIELD(gMenu.unk_200 * 2 + ((u8 *) gMenu.unk_202), u16 *, 0) = arg0;
+  M2C_FIELD(gMenu.accessoryCount * 2 + ((u8 *) gMenu.accessories), u16 *, 0) = arg0;
   v0 = 1;
-  gMenu.unk_200 = gMenu.unk_200 + v0;
+  gMenu.accessoryCount = gMenu.accessoryCount + v0;
   return 1;
 }
 
@@ -372,10 +372,10 @@ s32 Inventory_AddItem(u16 a)
 
   }
 
-  if (gMenu.unk_392[a] + gMenu.unk_39A[a] >= n)
+  if (gMenu.consumableQuantities[a] + gMenu.newConsumableQuantities[a] >= n)
     return 0;
-  gMenu.unk_392[a]++;
-  gMenu.unk_3A2++;
+  gMenu.consumableQuantities[a]++;
+  gMenu.consumableTotal++;
   return 1;
 }
 
@@ -384,20 +384,20 @@ typedef struct { u8 pad[0x290]; u16 n; u16 ids[64]; u8 q[64]; } G_0555E0;
 s32 Inventory_AddKeyItem(u16 a)
 {
   s32 i;
-  if (gMenu.unk_290 > 63)
+  if (gMenu.keyItemCount > 63)
     return 0;
-  for (i = 0; i < gMenu.unk_290; i++)
+  for (i = 0; i < gMenu.keyItemCount; i++)
   {
-    if (gMenu.unk_292[i] == a)
+    if (gMenu.keyItems[i] == a)
     {
       (*((G_0555E0 *) &gMenu)).q[i]++;
       return 1;
     }
   }
 
-  gMenu.unk_292[gMenu.unk_290] = a;
-  (*((G_0555E0 *) &gMenu)).q[gMenu.unk_290]++;
-  gMenu.unk_290++;
+  gMenu.keyItems[gMenu.keyItemCount] = a;
+  (*((G_0555E0 *) &gMenu)).q[gMenu.keyItemCount]++;
+  gMenu.keyItemCount++;
   return 1;
 }
 
@@ -408,31 +408,31 @@ s32 Inventory_AddById(struct InventoryInfo *a)
   {
     return 0;
   }
-  if (a->unk_01 == 'W')
+  if (a->category == 'W')
   {
     return Inventory_AddWeapon(v);
   }
   else
   {
-    if (a->unk_01 == 'D')
+    if (a->category == 'D')
     {
       return Inventory_AddArmor(v);
     }
     else
     {
-      if (a->unk_01 == 'A')
+      if (a->category == 'A')
       {
         return Inventory_AddAccessory(v);
       }
       else
       {
-        if (a->unk_01 == 'I')
+        if (a->category == 'I')
         {
           return Inventory_AddItem(v);
         }
         else
         {
-          if (a->unk_01 == 'E')
+          if (a->category == 'E')
           {
             return Inventory_AddKeyItem(v);
           }
@@ -447,42 +447,42 @@ typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2
 
 void Inventory_SetupEquipment(s32 a)
 {
-  struct InventoryInfo2 *t;
+  struct CharacterInventorySetup *t;
   switch (a)
   {
     case 3:
       t = &((T_0556C8 *) &gMenuCharacters)[0];
-      t->unk_A0[0] = 0;
-      t->unk_A0[1] = 0;
+      t->wornAccessories[0] = 0;
+      t->wornAccessories[1] = 0;
       break;
 
     case 4:
       t = &((T_0556C8 *) &gMenuCharacters)[1];
-      t->unk_A0[0] = 0;
-      t->unk_A0[1] = 0;
+      t->wornAccessories[0] = 0;
+      t->wornAccessories[1] = 0;
       break;
 
     case 5:
       t = &((T_0556C8 *) &gMenuCharacters)[2];
-      t->unk_A0[0] = 0;
-      t->unk_A0[1] = 0;
+      t->wornAccessories[0] = 0;
+      t->wornAccessories[1] = 0;
       break;
 
     case 2:
       t = &((T_0556C8 *) &gMenuCharacters)[1];
       Inventory_GainWeapon(Item_FindIndexByCode(gUnk_0806AAAC));
-      t->unk_54 &= ~(1 << t->unk_10 - 1);
-      t->unk_0E = t->unk_10 - 1;
+      t->newWeaponBits &= ~(1 << t->weaponCount - 1);
+      t->equippedWeapon = t->weaponCount - 1;
       Inventory_GainArmor(Item_FindIndexByCode(gUnk_0806AAB4));
-      t->unk_9C &= ~(1 << t->unk_5A - 1);
-      t->unk_58 = t->unk_5A - 1;
-      t->unk_00[0] += 11;
-      if (t->unk_00[0] > 60)
-      t->unk_00[0] = 60;
-      t->unk_00[2] = 8;
-      t->unk_00[3] = 3;
-      t->unk_00[4] = 5;
-      t->unk_00[5] = 5;
+      t->newArmorBits &= ~(1 << t->armorCount - 1);
+      t->equippedArmor = t->armorCount - 1;
+      t->stats[0] += 11;
+      if (t->stats[0] > 60)
+      t->stats[0] = 60;
+      t->stats[2] = 8;
+      t->stats[3] = 3;
+      t->stats[4] = 5;
+      t->stats[5] = 5;
       break;
 
   }
@@ -492,26 +492,26 @@ void Inventory_SetupEquipment(s32 a)
 void Menu_FixActiveCharacter(void)
 {
   s32 i;
-  u32 k = gMenu.unk_428 & 7;
+  u32 k = gMenu.menuFlags & 7;
   if (k - 1 <= 1 || k == 4)
     return;
   for (i = 0; i < 2; i++)
   {
-    if (gMenu.unk_04 == 0 && !(gMenu.unk_428 & 1))
-      gMenu.unk_04 = 1;
-    if (gMenu.unk_04 == 1 && !(gMenu.unk_428 & 2))
-      gMenu.unk_04 = 2;
-    if (gMenu.unk_04 == 2 && !(gMenu.unk_428 & 4))
-      gMenu.unk_04 = 0;
+    if (gMenu.characterIndex == 0 && !(gMenu.menuFlags & 1))
+      gMenu.characterIndex = 1;
+    if (gMenu.characterIndex == 1 && !(gMenu.menuFlags & 2))
+      gMenu.characterIndex = 2;
+    if (gMenu.characterIndex == 2 && !(gMenu.menuFlags & 4))
+      gMenu.characterIndex = 0;
   }
 
 }
 
-void Menu_CycleHighlightPalette(struct LogoWork *arg0)
+void Menu_CycleHighlightPalette(struct FileData *arg0)
 {
   u8 *v2;
   v2 = gHighlightPaletteCycle;
-  Ct_LoadOnePalette(arg0, 0xE, M2C_FIELD(v2 + DivRem(gMenu.unk_426 >> 3, 6), u8 *, 0), 0);
+  Ct_LoadOnePalette(arg0, 0xE, M2C_FIELD(v2 + DivRem(gMenu.frameCounter >> 3, 6), u8 *, 0), 0);
 }
 
 typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2; u16 b[32]; u32 bits2; s16 c[2]; } T_055834;
@@ -522,7 +522,7 @@ void Menu_LoadAccessoryIcon(s32 a, s32 b, s32 c)
 {
   s32 *tb;
   IR_055834 *q;
-  struct LogoWork *p;
+  struct FileData *p;
   p = *((s32 *) 0x0828FD94) + 0x0828FD20;
   tb = 0x0825C88C;
   {
@@ -565,7 +565,7 @@ void Menu_LoadKeyItemIcon(s32 a, s32 b, s32 c)
   p = *((s32 *) 0x0828FD9C) + 0x0828FD20;
   tb = 0x0825C894;
   {
-    IQ_055900 *z = &((IQ_055900 *) 0x0825C884)[gMenu.unk_292[b]];
+    IQ_055900 *z = &((IQ_055900 *) 0x0825C884)[gMenu.keyItems[b]];
     q = *tb + ((s32) z);
   }
   if (q->h1A == 0)
@@ -594,7 +594,7 @@ void Hud_LoadItemIcon(s32 a, s32 b, s32 c)
   else
   {
     p = *((s32 *) 0x0828FD94) + 0x0828FD20;
-    p = p + ((struct LogoWork *) p)->unk_04;
+    p = p + ((struct FileData *) p)->unk_04;
   }
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(p, c, 0, 1);
   Ct_QueueTiles(p, a);
@@ -605,11 +605,11 @@ typedef struct { u16 u[7]; s16 cur; u16 n; u16 a[33]; u32 bits; s16 cur2; u16 n2
 
 void Menu_LoadWeaponIcon(s32 a, s32 b, s32 c, s32 d)
 {
-  struct InventoryInfo3 *t = (struct InventoryInfo3 *) (&((T_0559E8 *) &gMenuCharacters)[a]);
+  struct MenuCharacter *t = (struct MenuCharacter *) (&((T_0559E8 *) &gMenuCharacters)[a]);
   IT_0559E8 *q;
   u8 *p = gUnk_0828FD8C + ((s32) (&gUnk_0828FD8C - 27));
   p += ((s32 *) p)[a + 1];
-  q = ((IT_0559E8 *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->unk_12[c];
+  q = ((IT_0559E8 *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->weapons[c];
   p += ((s32 *) p)[q->b2 + 1];
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, d, 1, 1);
   ((void (*)(void *, s32)) Ct_QueueTiles)(p, b + 0x10000);
@@ -623,14 +623,14 @@ void Menu_LoadArmorIcon(s32 a, s32 b, s32 c, s32 d)
 {
   s32 *tb;
   IT_055A54 *q;
-  struct CustomMenuInfo *t;
-  struct LogoWork *p;
-  t = (struct CustomMenuInfo *) (&(*((G_055A54 *) &gMenu)).t[a]);
+  struct CharacterInventory *t;
+  struct FileData *p;
+  t = (struct CharacterInventory *) (&(*((G_055A54 *) &gMenu)).t[a]);
   p = *((s32 *) 0x0828FD90) + 0x0828FD20;
   p = ((u8 *) p) + ((s32 *) p)[a + 1];
   tb = 0x0825C888;
   {
-    IT_055A54 *z = &((IT_055A54 *) 0x0825C884)[t->unk_5C[c]];
+    IT_055A54 *z = &((IT_055A54 *) 0x0825C884)[t->armors[c]];
     q = *tb + ((s32) z);
   }
   p = ((u8 *) p) + ((s32 *) p)[q->b2 + 1];
@@ -638,104 +638,104 @@ void Menu_LoadArmorIcon(s32 a, s32 b, s32 c, s32 d)
   Ct_QueueTiles(p, b + 0x10000);
 }
 
-void Menu_DrawAccessoryBonuses(struct CustomMenuInfo *arg0, s32 arg1, s32 arg2, s32 arg3)
+void Menu_DrawAccessoryBonuses(struct CharacterInventory *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 i;
   s32 y;
   s32 col;
-  struct MenuInfo2 *p;
+  struct AccessoryBonusRecord *p;
   col = 0;
   for (i = 0; i < 2; i++)
   {
     y = 16;
     {
       s32 *tb = 0x0825C88C;
-      ItE_055AC4 *q = &((ItE_055AC4 *) 0x0825C884)[(*((struct M5A_055AC4 *) &gMenu)).f202[arg0->unk_A0[i]]];
+      ItE_055AC4 *q = &((ItE_055AC4 *) 0x0825C884)[(*((struct M5A_055AC4 *) &gMenu)).f202[arg0->wornAccessories[i]]];
       p = *tb + ((s32) q);
     }
-    if (p->unk_1C > 0)
+    if (p->bonusAT > 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 476, arg3);
       col = arg1;
     }
     else
-      if (p->unk_1C < 0)
+      if (p->bonusAT < 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 477, arg3);
       col = arg2;
     }
-    if (p->unk_1C != 0)
+    if (p->bonusAT != 0)
     {
-      Menu_DrawNumber3(p->unk_1C, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+      Menu_DrawNumber3(p->bonusAT, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
       y++;
     }
-    if (p->unk_1E > 0)
+    if (p->bonusSP > 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 478, arg3);
       col = arg1;
     }
     else
-      if (p->unk_1E < 0)
+      if (p->bonusSP < 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 479, arg3);
       col = arg2;
     }
-    if (p->unk_1E != 0)
+    if (p->bonusSP != 0)
     {
-      Menu_DrawNumber3(p->unk_1E, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+      Menu_DrawNumber3(p->bonusSP, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
       y++;
     }
-    if (p->unk_20 > 0)
+    if (p->bonusDF > 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 480, arg3);
       col = arg1;
     }
     else
-      if (p->unk_20 < 0)
+      if (p->bonusDF < 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 481, arg3);
       col = arg2;
     }
-    if (p->unk_20 != 0)
+    if (p->bonusDF != 0)
     {
-      Menu_DrawNumber3(p->unk_20, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+      Menu_DrawNumber3(p->bonusDF, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
       y++;
     }
-    if (p->unk_22 > 0)
+    if (p->bonusAG > 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 482, arg3);
       col = arg1;
     }
     else
-      if (p->unk_22 < 0)
+      if (p->bonusAG < 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 483, arg3);
       col = arg2;
     }
-    if (p->unk_22 != 0)
+    if (p->bonusAG != 0)
     {
-      Menu_DrawNumber3(p->unk_22, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+      Menu_DrawNumber3(p->bonusAG, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
       y++;
     }
-    if (p->unk_24 > 0)
+    if (p->bonusHP > 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 0x1E4, arg3);
       col = arg1;
       y++;
     }
     else
-      if (p->unk_24 < 0)
+      if (p->bonusHP < 0)
     {
       Menu_DrawTileRect(i * 6 + 2, y, 1, 1, 0x1E5, arg3);
       col = arg2;
       y++;
     }
-    if (p->unk_24 != 0)
+    if (p->bonusHP != 0)
     {
-      if (p->unk_24 < 100)
-        Menu_DrawNumber3(p->unk_24, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+      if (p->bonusHP < 100)
+        Menu_DrawNumber3(p->bonusHP, i * 6 + 3, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
       else
-        Menu_DrawNumber3(p->unk_24, i * 6 + 2, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
+        Menu_DrawNumber3(p->bonusHP, i * 6 + 2, y, (u8 *) ((struct MenuWork *) gSharedWork), col | 0x400);
     }
   }
 
@@ -784,17 +784,17 @@ typedef struct { u8 f0, f1, f2, p[0x75]; } I5_055E50;
 
 void Menu_LoadCharacterGraphics(void)
 {
-  struct MenuInfo *p;
-  struct CustomMenuInfo *r;
+  struct CharacterGraphicsArchive *p;
+  struct CharacterInventory *r;
   s32 k;
-  r = (struct CustomMenuInfo *) (&(*((Mn_055E50 *) &gMenu)).rows[gMenu.unk_04]);
+  r = (struct CharacterInventory *) (&(*((Mn_055E50 *) &gMenu)).rows[gMenu.characterIndex]);
   {
     s32 *tb = 0x0825C884;
-    I5_055E50 *q = &((I5_055E50 *) tb)[((MnRow_055E50 *) r)->f12[r->unk_0E]];
+    I5_055E50 *q = &((I5_055E50 *) tb)[((MnRow_055E50 *) r)->f12[r->equippedWeapon]];
     k = ((I5_055E50 *) (*tb + ((s32) q)))->f2;
   }
   p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD6C);
-  p = ((u8 *) p) + ((s32 *) p)[gMenu.unk_04 + 1];
+  p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
   p = ((u8 *) p) + ((s32 *) p)[k + 1];
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->unk_04, 0, 1, 1);
   Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x10000);
@@ -802,7 +802,7 @@ void Menu_LoadCharacterGraphics(void)
   Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x11800);
   Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12000);
   p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD70);
-  p = ((u8 *) p) + ((s32 *) p)[gMenu.unk_04 + 1];
+  p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(((u8 *) p) + p->unk_04, 8, 1, 1);
   Ct_LoadObjTiles(((u8 *) p) + p->unk_04, 0x2400, 1);
   Ct_LoadObjTiles(((u8 *) p) + p->unk_08, 0x2480, 1);
@@ -810,10 +810,10 @@ void Menu_LoadCharacterGraphics(void)
   Ct_LoadObjTiles(((u8 *) p) + p->unk_10, 0x2580, 1);
   Ct_LoadObjTiles(((u8 *) p) + p->unk_14, 0x25C0, 1);
   Ct_LoadObjTiles(((u8 *) p) + p->unk_18, 0x2600, 1);
-  if (((u32) gMenu.unk_00) == 2 || ((u32) gMenu.unk_00) == 3)
+  if (((u32) gMenu.menuState) == 2 || ((u32) gMenu.menuState) == 3)
   {
     p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD84);
-    p = ((u8 *) p) + ((s32 *) p)[gMenu.unk_04 + 1];
+    p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
     p = ((u8 *) p) + ((s32 *) p)[k + 1];
     Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 14, 0, 1);
     Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12640);
@@ -822,7 +822,7 @@ void Menu_LoadCharacterGraphics(void)
     Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12D40);
     Ct_QueueTiles(((u8 *) p) + p->unk_14, 0x12E40);
     p = ((u8 *) 0x0828FD20) + *((s32 *) 0x0828FD88);
-    p = ((u8 *) p) + ((s32 *) p)[gMenu.unk_04 + 1];
+    p = ((u8 *) p) + ((s32 *) p)[gMenu.characterIndex + 1];
     Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 15, 0, 1);
     Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12F40);
     Ct_QueueTiles(((u8 *) p) + p->unk_08, 0x13340);
@@ -839,97 +839,97 @@ typedef struct { u16 f0, f2, a[32]; } RowB_056040;
 
 void Inventory_InitNewGame(void)
 {
-  struct CustomMenuInfo *r;
+  struct CharacterInventory *r;
   s32 i;
   u16 *p;
   u16 *e_;
   RowB_056040 *m;
   s32 z;
-  gMenu.unk_04 = 0;
-  r = (struct CustomMenuInfo *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.unk_04]);
-  r->unk_00[0] = 1;
-  r->unk_00[6] = 1;
-  r->unk_00[2] = 1;
-  r->unk_00[3] = 0;
-  r->unk_00[4] = 0;
-  r->unk_00[5] = 0;
-  r->unk_10 = 0;
+  gMenu.characterIndex = 0;
+  r = (struct CharacterInventory *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.characterIndex]);
+  r->stats[0] = 1;
+  r->stats[6] = 1;
+  r->stats[2] = 1;
+  r->stats[3] = 0;
+  r->stats[4] = 0;
+  r->stats[5] = 0;
+  r->weaponCount = 0;
   for (i = 0; i < 10; i++)
     ((MRow_056040 *) r)->f12[i] = 0;
 
-  r->unk_0E = 0;
-  r->unk_5A = 0;
+  r->equippedWeapon = 0;
+  r->armorCount = 0;
   for (i = 0; i < 10; i++)
   {
-    u16 *q = r->unk_5C;
+    u16 *q = r->armors;
     q[i] = 0;
   }
 
-  r->unk_58 = 0;
-  *((u16 *) (&r->unk_A0)) = 0;
-  r->unk_A0[1] = 0;
-  r->unk_54 = 0;
-  r->unk_9C = 0;
-  gMenu.unk_04 = 1;
-  r = (struct CustomMenuInfo *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.unk_04]);
-  r->unk_00[0] = 10;
-  r->unk_00[6] = 10;
-  r->unk_00[2] = 5;
-  r->unk_00[3] = 0;
-  r->unk_00[4] = 3;
-  r->unk_00[5] = 2;
-  r->unk_10 = 0;
+  r->equippedArmor = 0;
+  *((u16 *) (&r->wornAccessories)) = 0;
+  r->wornAccessories[1] = 0;
+  r->newWeaponBits = 0;
+  r->newArmorBits = 0;
+  gMenu.characterIndex = 1;
+  r = (struct CharacterInventory *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.characterIndex]);
+  r->stats[0] = 10;
+  r->stats[6] = 10;
+  r->stats[2] = 5;
+  r->stats[3] = 0;
+  r->stats[4] = 3;
+  r->stats[5] = 2;
+  r->weaponCount = 0;
   for (i = 0; i < 10; i++)
     ((MRow_056040 *) r)->f12[i] = 0;
 
-  r->unk_0E = 0;
-  r->unk_5A = 0;
+  r->equippedWeapon = 0;
+  r->armorCount = 0;
   for (i = 0; i < 10; i++)
   {
-    u16 *q = r->unk_5C;
+    u16 *q = r->armors;
     q[i] = 0;
   }
 
-  r->unk_58 = 0;
-  *((u16 *) (&r->unk_A0)) = 0;
-  r->unk_A0[1] = 0;
-  r->unk_54 = 0;
-  r->unk_9C = 0;
-  gMenu.unk_04 = 2;
-  r = (struct CustomMenuInfo *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.unk_04]);
-  r->unk_00[0] = 25;
-  r->unk_00[6] = 25;
-  r->unk_00[2] = 7;
-  r->unk_00[3] = 0;
-  r->unk_00[4] = 7;
-  r->unk_00[5] = 7;
-  r->unk_10 = 0;
+  r->equippedArmor = 0;
+  *((u16 *) (&r->wornAccessories)) = 0;
+  r->wornAccessories[1] = 0;
+  r->newWeaponBits = 0;
+  r->newArmorBits = 0;
+  gMenu.characterIndex = 2;
+  r = (struct CharacterInventory *) (&(*((Men_056040 *) (&gMenu))).rows[gMenu.characterIndex]);
+  r->stats[0] = 25;
+  r->stats[6] = 25;
+  r->stats[2] = 7;
+  r->stats[3] = 0;
+  r->stats[4] = 7;
+  r->stats[5] = 7;
+  r->weaponCount = 0;
   for (i = 0; i < 32; i++)
     ((MRow_056040 *) r)->f12[i] = 0;
 
-  r->unk_0E = 0;
-  r->unk_5A = 0;
+  r->equippedWeapon = 0;
+  r->armorCount = 0;
   for (i = 0; i < 32; i++)
   {
-    u16 *q = r->unk_5C;
+    u16 *q = r->armors;
     q[i] = 0;
   }
 
-  r->unk_58 = 0;
-  *((u16 *) (&r->unk_A0)) = 0;
-  r->unk_A0[1] = 0;
-  r->unk_54 = 0;
-  r->unk_9C = 0;
-  gMenu.unk_200 = 1;
+  r->equippedArmor = 0;
+  *((u16 *) (&r->wornAccessories)) = 0;
+  r->wornAccessories[1] = 0;
+  r->newWeaponBits = 0;
+  r->newArmorBits = 0;
+  gMenu.accessoryCount = 1;
   for (i = 0; i < 64; i++)
     (*((Men_056040 *) (&gMenu))).f202[i] = 0;
 
   M2C_FIELD(&gMenu, s32 *, 0x288) = 0;
-  gMenu.unk_288[1] = 0;
-  gMenu.unk_290 = 0;
+  gMenu.newAccessoryBits[1] = 0;
+  gMenu.keyItemCount = 0;
   for (i = 0; i < 64; i++)
   {
-    gMenu.unk_292[i] = 0;
+    gMenu.keyItems[i] = 0;
     (*((Men_056040 *) (&gMenu))).f312[i] = 0;
     (*((Men_056040 *) (&gMenu))).f352[i] = 0;
   }
@@ -940,7 +940,7 @@ void Inventory_InitNewGame(void)
     (*((Men_056040 *) (&gMenu))).f39A[i] = 0;
   }
 
-  gMenu.unk_3A2 = 0;
+  gMenu.consumableTotal = 0;
   Inventory_GainById(gUnk_0806AABC);
   Inventory_GainById(gUnk_0806AAC4);
   Inventory_GainById(gUnk_0806AACC);
@@ -949,25 +949,25 @@ void Inventory_InitNewGame(void)
   Inventory_GainById(gUnk_0806AAE4);
   for (i = 0; i < 3; i++)
   {
-    r = (struct CustomMenuInfo *) (&(*((Men_056040 *) (&gMenu))).rows[i]);
-    r->unk_54 = 0;
-    r->unk_9C = 0;
+    r = (struct CharacterInventory *) (&(*((Men_056040 *) (&gMenu))).rows[i]);
+    r->newWeaponBits = 0;
+    r->newArmorBits = 0;
   }
 
   gMenu.unk_42E = 10;
-  gMenu.unk_430 = 10;
+  gMenu.maxArmor = 10;
   gMenu.unk_432 = 20;
   gMenu.unk_434 = 20;
-  gMenu.unk_04 = 0;
+  gMenu.characterIndex = 0;
 }
 
 void Menu_InitNewGame(void)
 {
   Inventory_InitNewGame();
   gMenu.unk_42A = 0;
-  gMenu.unk_438 = 0;
-  gMenu.unk_43C = 0;
-  gMenu.unk_43E = 0;
+  gMenu.shownMoney = 0;
+  gMenu.shownExp = 0;
+  gMenu.shownRowCount = 0;
 }
 
 void Menu_Reset(void)
@@ -975,50 +975,50 @@ void Menu_Reset(void)
   Ct_LoadObjTiles(gUnk_0828FDB4 + ((u8 *) &gUiPack), 0x3840, 1);
   Ct_LoadObjTiles(gUnk_0828FDB8 + ((u8 *) &gUiPack), 0x3880, 1);
   *((s16 *) &gUnk_03002F88) = 0;
-  gMenu.unk_08 = 0;
-  gMenu.unk_282 = 0;
-  gMenu.unk_284 = 0;
-  gMenu.unk_00 = 0;
-  gMenu.unk_10 = 0;
-  gMenu.unk_426 = 0;
-  gMenu.unk_428 = 1;
+  gMenu.cursor = 0;
+  gMenu.accessorySlot = 0;
+  gMenu.listScroll = 0;
+  gMenu.menuState = 0;
+  gMenu.subState = 0;
+  gMenu.frameCounter = 0;
+  gMenu.menuFlags = 1;
 }
 
 void Menu_OpenSave(void)
 {
   Menu_Reset();
-  gMenu.unk_00 = 0xA;
-  gMenu.unk_08 = 0;
+  gMenu.menuState = 0xA;
+  gMenu.cursor = 0;
 }
 
 void Menu_OpenSaveFlag40(void)
 {
   Menu_Reset();
-  gMenu.unk_00 = 0xA;
-  gMenu.unk_08 = 0;
-  gMenu.unk_428 = 0x40 | gMenu.unk_428;
+  gMenu.menuState = 0xA;
+  gMenu.cursor = 0;
+  gMenu.menuFlags = 0x40 | gMenu.menuFlags;
 }
 
 void Menu_OpenSaveFlag100(void)
 {
   Menu_Reset();
-  gMenu.unk_00 = 0xA;
-  gMenu.unk_08 = 0;
-  gMenu.unk_428 = 0x100 | gMenu.unk_428;
+  gMenu.menuState = 0xA;
+  gMenu.cursor = 0;
+  gMenu.menuFlags = 0x100 | gMenu.menuFlags;
 }
 
 void Menu_OpenResult(void)
 {
   Menu_Reset();
-  gMenu.unk_00 = 0;
-  gMenu.unk_08 = 0;
+  gMenu.menuState = 0;
+  gMenu.cursor = 0;
 }
 
 void Menu_OpenEquip(void)
 {
   Menu_Reset();
-  gMenu.unk_00 = 2;
-  gMenu.unk_08 = 0;
+  gMenu.menuState = 2;
+  gMenu.cursor = 0;
 }
 
 s32 Menu_OpenShop(struct ShopId *arg0)
@@ -1028,15 +1028,15 @@ s32 Menu_OpenShop(struct ShopId *arg0)
   {
     return 0;
   }
-  gMenu.unk_00 = 8;
-  gShop.unk_18C = arg0;
+  gMenu.menuState = 8;
+  gShop.shopId = arg0;
   return 1;
 }
 
 void Menu_Main(void)
 {
-  gMenuStateFuncs[gMenu.unk_00]();
-  gMenu.unk_426 += 1;
+  gMenuStateFuncs[gMenu.menuState]();
+  gMenu.frameCounter += 1;
 }
 
 void Menu_QueueTilemap(s32 arg0, s32 arg1)
@@ -1080,7 +1080,7 @@ void Menu_DrawTileRect(s32 x, s32 y, s32 w, s32 h, s32 tile, s32 pal)
 
 }
 
-void Ct_LoadOnePalette(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
+void Ct_LoadOnePalette(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 v2;
   s32 v1;
@@ -1091,7 +1091,7 @@ void Ct_LoadOnePalette(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
   Palette_Load(v1, v0, 1, ((u32) arg0->unk_08) + ((u8 *) arg0) + (v2 << 5));
 }
 
-void Ct_QueueTiles(struct LogoWork *arg0, s32 arg1)
+void Ct_QueueTiles(struct FileData *arg0, s32 arg1)
 {
   VramQueue_AddVram(((u8 *) arg0) + arg0->unk_14, arg0->unk_10, arg1);
 }
@@ -1101,7 +1101,7 @@ void Ct_QueueOneTile(u8 *arg0, s32 arg1, s32 arg2)
   VramQueue_AddVram(arg0 + M2C_FIELD(arg0, s32 *, 0x14) + (arg2 << 5), 0x20, arg1);
 }
 
-s32 Save_CalcChecksum(struct SaveInfo4 *arg0, struct SaveInfo4 *arg1)
+s32 Save_CalcChecksum(struct SaveWriteBuffer *arg0, struct SaveWriteBuffer *arg1)
 {
   s32 i;
   s32 j;

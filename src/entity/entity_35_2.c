@@ -2,72 +2,72 @@
 
 void Entity35_State1(struct Entity *self)
 {
-  ENTITY_DATA(self, Entity35Data)->unk_08 &= ~0x10;
-  ENTITY_DATA(self, Entity35Data)->unk_08 &= ~0x100;
+  ENTITY_DATA(self, Entity35Data)->flags &= ~0x10;
+  ENTITY_DATA(self, Entity35Data)->flags &= ~0x100;
   if (Entity_GetHomeRange(self) <= 8)
   {
     if (Entity_GetHomeRange(self) <= 7)
     {
       self->direction = Entity_GetHomeRange(self) & 6;
-      ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_GetDirection4ToPlayer(self);
-      if (ENTITY_DATA(self, Entity35Data)->unk_08 & 4 && self->direction == ((s32) ENTITY_DATA(self, Entity35Data)->unk_04))
+      ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_GetDirection4ToPlayer(self);
+      if (ENTITY_DATA(self, Entity35Data)->flags & 4 && self->direction == ((s32) ENTITY_DATA(self, Entity35Data)->directionOrPlayer))
       {
         self->state = 5;
       }
     }
     else
     {
-      ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_GetDirection4ToPlayer(self);
-      if (ENTITY_DATA(self, Entity35Data)->unk_08 & 4)
+      ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_GetDirection4ToPlayer(self);
+      if (ENTITY_DATA(self, Entity35Data)->flags & 4)
       {
         self->state = 5;
       }
       else
       {
         self->state = 2;
-        ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+        ENTITY_DATA(self, Entity35Data)->timer = 8;
       }
     }
     return;
   }
-  if (ENTITY_DATA(self, Entity35Data)->unk_08 & 1)
+  if (ENTITY_DATA(self, Entity35Data)->flags & 1)
   {
     if (Random_Next() & 1)
     {
-      ENTITY_DATA(self, Entity35Data)->unk_04 = self->direction + 2 & 6;
+      ENTITY_DATA(self, Entity35Data)->directionOrPlayer = self->direction + 2 & 6;
     }
     else
     {
-      ENTITY_DATA(self, Entity35Data)->unk_04 = self->direction - 2 & 6;
+      ENTITY_DATA(self, Entity35Data)->directionOrPlayer = self->direction - 2 & 6;
     }
   }
   else
   {
-    if (ENTITY_DATA(self, Entity35Data)->unk_08 & 2)
+    if (ENTITY_DATA(self, Entity35Data)->flags & 2)
     {
-      ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_GetDirectionToHome4(self);
-      ENTITY_DATA(self, Entity35Data)->unk_08 |= 0x10;
+      ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_GetDirectionToHome4(self);
+      ENTITY_DATA(self, Entity35Data)->flags |= 0x10;
     }
     else
     {
-      if (ENTITY_DATA(self, Entity35Data)->unk_08 & 4)
+      if (ENTITY_DATA(self, Entity35Data)->flags & 4)
       {
-        ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_GetDirection4ToPlayer(self);
+        ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_GetDirection4ToPlayer(self);
         self->state = 5;
         return;
       }
       else
       {
-        ENTITY_DATA(self, Entity35Data)->unk_04 = Random_Next() & 6;
+        ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Random_Next() & 6;
       }
     }
   }
-  ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_PickOpenDirection4(self->direction, ENTITY_DATA(self, Entity35Data)->unk_04, &self->posX);
-  if (((s32) ENTITY_DATA(self, Entity35Data)->unk_04) != self->direction)
+  ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_PickOpenDirection4(self->direction, ENTITY_DATA(self, Entity35Data)->directionOrPlayer, &self->posX);
+  if (((s32) ENTITY_DATA(self, Entity35Data)->directionOrPlayer) != self->direction)
   {
     Sprite_SetAnim(self->sprite, self->direction, 3);
     self->state = 2;
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+    ENTITY_DATA(self, Entity35Data)->timer = 8;
     self->velX = 0;
     self->velY = 0;
     self->velZ = 0;
@@ -81,17 +81,17 @@ void Entity35_State1(struct Entity *self)
 void Entity35_State2(struct Entity *self)
 {
   s32 temp_r0;
-  if (self->direction == ((s32) ENTITY_DATA(self, Entity35Data)->unk_04))
+  if (self->direction == ((s32) ENTITY_DATA(self, Entity35Data)->directionOrPlayer))
   {
     self->state = 3;
     return;
   }
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 == 0)
   {
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
-    self->direction = Direction_StepToward(ENTITY_DATA(self, Entity35Data)->unk_04, self->direction);
+    ENTITY_DATA(self, Entity35Data)->timer = 8;
+    self->direction = Direction_StepToward(ENTITY_DATA(self, Entity35Data)->directionOrPlayer, self->direction);
   }
 }
 
@@ -103,7 +103,7 @@ void Entity35_State3(struct Entity *self)
     Vec3_FromDirection(self->direction, &self->velX, 3, 5);
     Sprite_SetAnim(self->sprite, self->direction, 2);
     Vec3_ScaleXZByTimeScale(&self->velX);
-    ENTITY_DATA(self, Entity35Data)->unk_00 = ScaleDurationByTimeScale((0x3F & Random_Next()) + 0x28);
+    ENTITY_DATA(self, Entity35Data)->timer = ScaleDurationByTimeScale((0x3F & Random_Next()) + 0x28);
     var_r0 = 4;
   }
   else
@@ -118,17 +118,17 @@ void Entity35_State4(struct Entity *self)
   s32 v0;
   s32 temp_r0;
   s32 temp_r1;
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 == 0)
   {
     self->state = 1;
     return;
   }
-  temp_r1 = ENTITY_DATA(self, Entity35Data)->unk_08;
+  temp_r1 = ENTITY_DATA(self, Entity35Data)->flags;
   if (4 & temp_r1)
   {
-    ENTITY_DATA(self, Entity35Data)->unk_04 = Entity_GetDirection4ToPlayer(self);
+    ENTITY_DATA(self, Entity35Data)->directionOrPlayer = Entity_GetDirection4ToPlayer(self);
     self->state = 5;
     return;
   }
@@ -144,7 +144,7 @@ void Entity35_State5(struct Entity *self)
   self->velX = 0;
   self->velY = 0;
   self->velZ = 0;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+  ENTITY_DATA(self, Entity35Data)->timer = 8;
   self->state = 6;
 }
 
@@ -152,20 +152,20 @@ void Entity35_State6(struct Entity *self)
 {
   s32 temp_r0;
   s32 temp_r3;
-  if (self->direction == (temp_r3 = ENTITY_DATA(self, Entity35Data)->unk_04))
+  if (self->direction == (temp_r3 = ENTITY_DATA(self, Entity35Data)->directionOrPlayer))
   {
     self->state = 7;
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 0xB4;
-    ENTITY_DATA(self, Entity35Data)->unk_08 |= 0x100;
+    ENTITY_DATA(self, Entity35Data)->timer = 0xB4;
+    ENTITY_DATA(self, Entity35Data)->flags |= 0x100;
     Sprite_SetAnim(self->sprite, self->direction, 1);
     Entity35_StartSound();
     return;
   }
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 8;
+    ENTITY_DATA(self, Entity35Data)->timer = 8;
     self->direction = Direction_StepToward(temp_r3, self->direction);
   }
 }
@@ -176,8 +176,8 @@ void Entity35_State7(struct Entity *self)
   s32 temp_r0_2;
   s32 var_r0;
   struct Entity *temp_r0_3;
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 <= 0x9F)
   {
     if (temp_r0 & 2)
@@ -207,7 +207,7 @@ void Entity35_State7(struct Entity *self)
       }
     }
   }
-  temp_r0_2 = ENTITY_DATA(self, Entity35Data)->unk_00;
+  temp_r0_2 = ENTITY_DATA(self, Entity35Data)->timer;
   if (temp_r0_2 > 0)
   {
     if (temp_r0_2 <= 0x95)
@@ -215,13 +215,13 @@ void Entity35_State7(struct Entity *self)
       temp_r0_3 = Entity35_PullPlayers(self);
       if (temp_r0_3 != 0)
       {
-        ENTITY_DATA(self, Entity35Data)->unk_04 = temp_r0_3;
+        ENTITY_DATA(self, Entity35Data)->directionOrPlayer = temp_r0_3;
         Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 0);
         self->velX = 0;
         self->velY = 0;
         self->velZ = 0;
-        ENTITY_DATA(self, Entity35Data)->unk_00 = 0x78;
-        ENTITY_DATA(self, Entity35Data)->unk_08 |= 0x20;
+        ENTITY_DATA(self, Entity35Data)->timer = 0x78;
+        ENTITY_DATA(self, Entity35Data)->flags |= 0x20;
         self->state = 8;
         PlayerMask_Set(GetPlayerIndex(temp_r0_3), 0, 1);
         Player_RequestLock(temp_r0_3);
@@ -238,8 +238,8 @@ void Entity35_State7(struct Entity *self)
     self->velX = 0;
     self->velY = 0;
     self->velZ = 0;
-    ENTITY_DATA(self, Entity35Data)->unk_08 &= 0xFFFFFEFF;
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 0x3C;
+    ENTITY_DATA(self, Entity35Data)->flags &= 0xFFFFFEFF;
+    ENTITY_DATA(self, Entity35Data)->timer = 0x3C;
     self->state = 0xA;
     self->substate = 1;
     Entity35_ReleaseSound();
@@ -253,7 +253,7 @@ void Entity35_State8(struct Entity *self)
   {
     m4aSongNumStart(0xC7);
   }
-  if (ENTITY_DATA(self, Entity35Data)->unk_00 == 120)
+  if (ENTITY_DATA(self, Entity35Data)->timer == 120)
   {
     v.x = self->posX;
     v.y = self->posY;
@@ -263,11 +263,11 @@ void Entity35_State8(struct Entity *self)
     self->posY = v.y;
     self->posZ = v.z;
   }
-  if (--ENTITY_DATA(self, Entity35Data)->unk_00 <= 0)
+  if (--ENTITY_DATA(self, Entity35Data)->timer <= 0)
   {
     Sprite_SetAnim(self->sprite, self->direction, 5);
     self->state = 9;
-    ENTITY_DATA(self, Entity35Data)->unk_00 = 60;
+    ENTITY_DATA(self, Entity35Data)->timer = 60;
   }
 }
 
@@ -275,16 +275,16 @@ void Entity35_State9(struct Entity *self)
 {
   s32 temp_r0;
   struct Entity *temp_r6;
-  temp_r6 = ENTITY_DATA(self, Entity35Data)->unk_04;
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r6 = ENTITY_DATA(self, Entity35Data)->directionOrPlayer;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 == 0x28)
   {
     Player_SwitchToLowestHpCharacterWrapper(temp_r6, 0);
     Player_ReleaseLock(temp_r6);
     Player_Show(temp_r6);
   }
-  if (ENTITY_DATA(self, Entity35Data)->unk_00 == 0x27)
+  if (ENTITY_DATA(self, Entity35Data)->timer == 0x27)
   {
     Player_RequestKnockback(temp_r6, self->direction, 3, 1);
     m4aSongNumStart(0xC0);
@@ -294,13 +294,13 @@ void Entity35_State9(struct Entity *self)
   {
     Sprite_Stop(self->sprite);
   }
-  if (ENTITY_DATA(self, Entity35Data)->unk_00 <= 0)
+  if (ENTITY_DATA(self, Entity35Data)->timer <= 0)
   {
     Sprite_Resume(self->sprite);
     Sprite_SetAnim(self->sprite, self->direction, 3);
-    ENTITY_DATA(self, Entity35Data)->unk_08 = ENTITY_DATA(self, Entity35Data)->unk_08 & -0x101;
-    ENTITY_DATA(self, Entity35Data)->unk_08 &= -0x21;
-    ENTITY_DATA(self, Entity35Data)->unk_04 = self->direction;
+    ENTITY_DATA(self, Entity35Data)->flags = ENTITY_DATA(self, Entity35Data)->flags & -0x101;
+    ENTITY_DATA(self, Entity35Data)->flags &= -0x21;
+    ENTITY_DATA(self, Entity35Data)->directionOrPlayer = self->direction;
     self->state = 1;
     PlayerMask_Set(GetPlayerIndex(temp_r6), 0, 0);
   }
@@ -309,8 +309,8 @@ void Entity35_State9(struct Entity *self)
 void Entity35_State10(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity35Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity35Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity35Data)->timer - 1;
+  ENTITY_DATA(self, Entity35Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     self->state = self->substate;
@@ -321,9 +321,9 @@ void Entity35_State11(struct Entity *self)
 {
   struct Entity *temp_r4;
   Entity35_ReleaseSound();
-  if (ENTITY_DATA(self, Entity35Data)->unk_08 & 0x20)
+  if (ENTITY_DATA(self, Entity35Data)->flags & 0x20)
   {
-    temp_r4 = ENTITY_DATA(self, Entity35Data)->unk_04;
+    temp_r4 = ENTITY_DATA(self, Entity35Data)->directionOrPlayer;
     PlayerMask_Set(GetPlayerIndex(temp_r4), 0, 0);
     Player_SwitchToLowestHpCharacterWrapper(temp_r4, 0);
     Player_ReleaseLock(temp_r4);
@@ -343,13 +343,13 @@ void Entity35_Update(struct Entity *e)
   s32 d;
   struct Entity *t;
   struct Entity35Stats *st;
-  if ((ENTITY_DATA(e, Entity35Data)->unk_08 & 0x8000) == 0)
+  if ((ENTITY_DATA(e, Entity35Data)->flags & 0x8000) == 0)
   {
     t = Entity_CheckPlayerContact(e, 0, &d);
-    if (t && (ENTITY_DATA(e, Entity35Data)->unk_08 & 0x20) == 0 && ((void *) ENTITY_DATA(e, Entity35Data)->unk_04) != t)
+    if (t && (ENTITY_DATA(e, Entity35Data)->flags & 0x20) == 0 && ((void *) ENTITY_DATA(e, Entity35Data)->directionOrPlayer) != t)
     {
       Player_RequestKnockback(t, d, 1, 1);
-      if ((ENTITY_DATA(e, Entity35Data)->unk_08 & 0x100) == 0 && Entity_GetHomeRange(e) > 8)
+      if ((ENTITY_DATA(e, Entity35Data)->flags & 0x100) == 0 && Entity_GetHomeRange(e) > 8)
         Entity_SetKnockbackScaled(e, d + 4 & 7, 2, 1);
     }
   }
@@ -368,43 +368,43 @@ void Entity35_Update(struct Entity *e)
     e->posX += v.x;
     e->posY += ((struct Entity *) &v)->posX;
     e->posZ += ((struct Entity *) &v)->posY;
-    ENTITY_DATA(e, Entity35Data)->unk_08 &= ~1;
+    ENTITY_DATA(e, Entity35Data)->flags &= ~1;
   }
   else
   {
-    ENTITY_DATA(e, Entity35Data)->unk_08 |= 1;
+    ENTITY_DATA(e, Entity35Data)->flags |= 1;
   }
   Vec3_DecayByTimeScale(&e->accelX, 0x20);
-  if (Entity_IsOutsideHomeRange(e, ENTITY_DATA(e, Entity35Data)->unk_08 & 2))
-    ENTITY_DATA(e, Entity35Data)->unk_08 |= 2;
+  if (Entity_IsOutsideHomeRange(e, ENTITY_DATA(e, Entity35Data)->flags & 2))
+    ENTITY_DATA(e, Entity35Data)->flags |= 2;
   else
-    ENTITY_DATA(e, Entity35Data)->unk_08 &= ~2;
+    ENTITY_DATA(e, Entity35Data)->flags &= ~2;
   if (Entity35_CanSeePlayer(e))
-    ENTITY_DATA(e, Entity35Data)->unk_08 |= 4;
+    ENTITY_DATA(e, Entity35Data)->flags |= 4;
   else
-    ENTITY_DATA(e, Entity35Data)->unk_08 &= ~4;
-  if ((ENTITY_DATA(e, Entity35Data)->unk_08 & 0x8000) == 0)
+    ENTITY_DATA(e, Entity35Data)->flags &= ~4;
+  if ((ENTITY_DATA(e, Entity35Data)->flags & 0x8000) == 0)
   {
     st = e->stats;
-    if (st->unk_2C)
-      st->unk_2C--;
-    if (st->unk_00 <= 0)
+    if (st->gaugeTimer)
+      st->gaugeTimer--;
+    if (st->hp <= 0)
     {
-      st->unk_2C--;
-      ENTITY_DATA(e, Entity35Data)->unk_08 |= 0x8000;
+      st->gaugeTimer--;
+      ENTITY_DATA(e, Entity35Data)->flags |= 0x8000;
       e->state = 11;
     }
     if (((u32) e->flags) & 0x80000)
     {
       Entity35_ReleaseSound();
-      if (ENTITY_DATA(e, Entity35Data)->unk_08 & 0x20)
+      if (ENTITY_DATA(e, Entity35Data)->flags & 0x20)
       {
-        t = ENTITY_DATA(e, Entity35Data)->unk_04;
+        t = ENTITY_DATA(e, Entity35Data)->directionOrPlayer;
         PlayerMask_Set(GetPlayerIndex(t), 0, 0);
         Player_ReleaseLock(t);
         Player_Show(t);
       }
-      ENTITY_DATA(e, Entity35Data)->unk_08 |= 0x8000;
+      ENTITY_DATA(e, Entity35Data)->flags |= 0x8000;
       Entity97_SpawnOrRemove(e);
     }
   }

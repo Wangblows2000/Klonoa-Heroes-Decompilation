@@ -120,18 +120,18 @@ struct Entity *Entity8C_Spawn(struct Vec3 *arg0, s32 arg1, s32 arg2, s32 arg3, s
   Sprite_ClearShadow(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, temp_r0->direction, arg4);
   temp_r0->direction = arg1;
-  ENTITY_DATA(temp_r0, Entity8CData)->unk_00 = 0;
-  ENTITY_DATA(temp_r0, Entity8CData)->unk_04 = arg5;
-  ENTITY_DATA(temp_r0, Entity8CData)->unk_08 = arg6;
-  ENTITY_DATA(temp_r0, Entity8CData)->unk_0C = arg7;
+  ENTITY_DATA(temp_r0, Entity8CData)->removeRequested = 0;
+  ENTITY_DATA(temp_r0, Entity8CData)->loopCount = arg5;
+  ENTITY_DATA(temp_r0, Entity8CData)->followTarget = arg6;
+  ENTITY_DATA(temp_r0, Entity8CData)->lifeTimer = arg7;
   if (arg7 == 0)
   {
-    ENTITY_DATA(temp_r0, Entity8CData)->unk_0C = -1;
+    ENTITY_DATA(temp_r0, Entity8CData)->lifeTimer = -1;
   }
   temp_r0->posX = arg0->x;
   temp_r0->posY = arg0->y;
   temp_r0->posZ = arg0->z;
-  if (ENTITY_DATA(temp_r0, Entity8CData)->unk_08 != 0)
+  if (ENTITY_DATA(temp_r0, Entity8CData)->followTarget != 0)
   {
     temp_r0->velX = arg0->x - arg6->posX;
     temp_r0->velY = arg0->y - arg6->posY;
@@ -143,7 +143,7 @@ struct Entity *Entity8C_Spawn(struct Vec3 *arg0, s32 arg1, s32 arg2, s32 arg3, s
 void Entity8C_Update(struct Entity *self)
 {
   struct Entity *t;
-  if (ENTITY_DATA(self, Entity8CData)->unk_04 == 0)
+  if (ENTITY_DATA(self, Entity8CData)->loopCount == 0)
   {
     if (Sprite_IsAnimDone(self->sprite) != 0)
     {
@@ -154,21 +154,21 @@ void Entity8C_Update(struct Entity *self)
   }
   else
   {
-    if (ENTITY_DATA(self, Entity8CData)->unk_04 > 0)
+    if (ENTITY_DATA(self, Entity8CData)->loopCount > 0)
     {
       if (Sprite_IsAnimDone(self->sprite) != 0)
       {
-        ENTITY_DATA(self, Entity8CData)->unk_04 -= 1;
+        ENTITY_DATA(self, Entity8CData)->loopCount -= 1;
       }
     }
   }
-  if (ENTITY_DATA(self, Entity8CData)->unk_00 != 0 || ENTITY_DATA(self, Entity8CData)->unk_0C >= 0 && --ENTITY_DATA(self, Entity8CData)->unk_0C == 0)
+  if (ENTITY_DATA(self, Entity8CData)->removeRequested != 0 || ENTITY_DATA(self, Entity8CData)->lifeTimer >= 0 && --ENTITY_DATA(self, Entity8CData)->lifeTimer == 0)
   {
     Sprite_Free(self->sprite);
     Entity_Clear(self);
     return;
   }
-  t = ENTITY_DATA(self, Entity8CData)->unk_08;
+  t = ENTITY_DATA(self, Entity8CData)->followTarget;
   if (t != 0)
   {
     self->posX = t->posX + self->velX;

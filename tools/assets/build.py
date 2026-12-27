@@ -36,18 +36,18 @@ def pack_slots():
 
 def tool_version():
     h = hashlib.sha1()
-    for name in ("source.py", "sound.py", "formats.py", "m4a.py", "bytepair.py", "charmap.txt"):
+    for name in ("source.py", "sound.py", "formats.py", "m4a.py", "bytepair.py", "rom.py", "charmap.txt"):
         with open(os.path.join(HERE, name), "rb") as f:
             h.update(f.read())
     return h.hexdigest()
 
 
-def fingerprint(assets, out):
-    """Changes when a source file, a tool or an output changes."""
+def fingerprint(root):
+    """Changes when a tool or a file below root changes."""
     h = hashlib.sha1(tool_version().encode())
     with open(os.path.abspath(__file__), "rb") as f:
         h.update(f.read())
-    todo, seen = [assets, out], []
+    todo, seen = [root], []
     while todo:
         for e in os.scandir(todo.pop()):
             if e.name[0] == ".":
@@ -217,7 +217,9 @@ def load_index(assets, name):
     path = "%s/%s/index.json" % (assets, name)
     try:
         return S.load_json(path)
-    except (SourceError, FileNotFoundError) as e:
+    except FileNotFoundError:
+        raise SystemExit("assets: error: file is missing: " + path) from None
+    except SourceError as e:
         raise SystemExit("assets: error: %s: %s" % (path, e)) from None
 
 
@@ -272,7 +274,7 @@ def build_packs(b):
                     use = {}
                     try:
                         n = S.load_json("%s/%s/map.json" % (b.assets, stem))["shared_tileset"]
-                    except (SourceError, KeyError, OSError):
+                    except (SourceError, KeyError, TypeError, OSError):
                         n = None                            # reported by the conversion
                     if n in shared:
                         use, sig = {n: shared[n]}, digest[n]
@@ -348,9 +350,10 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     state, stamp = args.out + "/state", args.out + "/stamp"
+    sources = fingerprint(args.assets)                      # before reading: files may change during the build
     if not args.check and os.path.exists(state) and os.path.exists(stamp):
         with open(state) as f:
-            if f.read() == fingerprint(args.assets, args.out):
+            if f.read() == sources + fingerprint(args.out):
                 return
     cache = Cache(args.out + "/cache.pickle")
     b = Builder(args.assets, cache, args.jobs)
@@ -365,7 +368,12 @@ def main():
         if len(raw) > z - a:
             raise SystemExit("assets: error: Tables/%s.json needs %d bytes, %d are available" % (n, len(raw), z - a))
         out[n], start[n] = raw + bytes(z - a - len(raw)), a
-    out.update(place_packs(build_packs(b), messages))
+    try:
+        packs = build_packs(b)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError, struct.error) as e:
+        b.stop_on_errors()
+        raise SystemExit("assets: error: bad or missing value in an index.json (%s: %s)" % (type(e).__name__, e)) from None
+    out.update(place_packs(packs, messages))
     start.update({n: a for n, (a, z) in pack_slots().items()})
     if b.pool:
         b.pool.close()
@@ -384,7 +392,7 @@ def main():
     if changed or not os.path.exists(stamp):
         write_file(stamp, b"")
     if not b.warnings and not messages:                     # else repeat them next time
-        write_file(state, fingerprint(args.assets, args.out).encode())
+        write_file(state, (sources + fingerprint(args.out)).encode())
     elif os.path.exists(state):
         os.remove(state)
     for w in b.warnings:

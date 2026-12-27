@@ -18,14 +18,14 @@ struct Entity *Entity7D_Spawn(struct Entity *arg0)
   Entity_SetHitboxSize(temp_r0, 0xC, 0x10);
   temp_r0->flags |= 0x100;
   temp_r4 = ENTITY_DATA(temp_r0, Entity7DData);
-  ENTITY_DATA(temp_r0, Entity7DData)->unk_00 = arg0;
+  ENTITY_DATA(temp_r0, Entity7DData)->partBelow = arg0;
   temp_r1 = ENTITY_DATA(arg0, Entity7DData);
-  temp_r1->unk_04 = temp_r0;
-  temp_r4->unk_0C = 0xC00;
+  temp_r1->partAbove = temp_r0;
+  temp_r4->partHeight = 0xC00;
   temp_r0->posX = arg0->posX;
-  temp_r0->posY = arg0->posY + temp_r1->unk_0C;
+  temp_r0->posY = arg0->posY + temp_r1->partHeight;
   temp_r0->posZ = arg0->posZ;
-  temp_r4->unk_08 = Random_Next() % 60 + 0xF0;
+  temp_r4->timer = Random_Next() % 60 + 0xF0;
   Sprite_SetPriorityOffset(temp_r0->sprite, 4);
   temp_r0->state = 1;
   if (IsWorld10() != 0)
@@ -40,23 +40,23 @@ void Entity7D_Update(struct Entity *a)
   s32 v;
   struct Entity *t;
   struct Entity7DData *q = ENTITY_DATA(a, Entity7DData);
-  if (!(q->unk_0A & 0x8000) && !(((struct Entity7DWork *) gSharedWork)->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000) && !(((struct Entity7DWork *) gSharedWork)->flags & 0x8000))
   {
-    t = Entity_CheckPlayerContact(a, (((u16) q->unk_0A) >> 2 & 1) == 0, &v);
+    t = Entity_CheckPlayerContact(a, (((u16) q->flags) >> 2 & 1) == 0, &v);
     if (t)
     {
       Player_RequestKnockback(t, v, 1, 1);
-      q->unk_0A |= 4;
+      q->flags |= 4;
     }
     else
     {
-      q->unk_0A &= ~4;
+      q->flags &= ~4;
     }
   }
   gEntity7DStateFuncs[a->state](a, q);
   if (a->active)
   {
-    if (!(q->unk_0A & 0x8000))
+    if (!(q->flags & 0x8000))
     {
       struct Stats *s = a->stats;
       if (*((s16 *) (&s->unk_2C)))
@@ -66,7 +66,7 @@ void Entity7D_Update(struct Entity *a)
       if (s->unk_00 <= 0)
       {
         *((s16 *) (&s->unk_2C)) = 0;
-        q->unk_0A |= 0x8000;
+        q->flags |= 0x8000;
         a->state = 7;
       }
     }

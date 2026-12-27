@@ -116,7 +116,7 @@ void Entity5A_Update(struct Entity *self)
     }
     self->velY = 0;
     self->posY = 0x300;
-    if (self->substate == 0 && self->sprite->unk_10 != 0)
+    if (self->substate == 0 && self->sprite->anim != 0)
     {
       Sprite_SetAnim(self->sprite, 0, 0);
     }

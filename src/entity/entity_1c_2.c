@@ -59,11 +59,11 @@ void Entity1C_State1(struct Entity *self, struct Entity1CData *data)
   else
   {
     self->state = 3;
-    data->unk_00 = data->unk_0E;
-    data->unk_08 = 0;
-    data->unk_09 = 0;
+    data->timer = data->waitDuration;
+    data->blockedDirs = 0;
+    data->checkDir = 0;
     data->unk_0A = 0;
-    data->unk_02 &= ~0x20;
+    data->flags &= ~0x20;
   }
 }
 
@@ -77,11 +77,11 @@ void Entity1C_State3(struct Entity *e, struct Entity1CData *p)
   s32 dx;
   s32 dz;
   s32 i;
-  if ((((u16) p->unk_02) & 0x20) == 0)
+  if ((((u16) p->flags) & 0x20) == 0)
   {
     x = e->posX >> 8 & -32;
     z = e->posZ >> 8 & -32;
-    switch (p->unk_09)
+    switch (p->checkDir)
     {
       default:
 
@@ -107,14 +107,14 @@ void Entity1C_State3(struct Entity *e, struct Entity1CData *p)
 
     }
 
-    p->unk_08 &= ~(1 << p->unk_09);
+    p->blockedDirs &= ~(1 << p->checkDir);
     for (i = 0; i < 56; i += 32)
     {
       x += dx;
       z += dz;
       if (CollisionMap_GetWallTile(x, z))
       {
-        p->unk_08 |= 1 << p->unk_09;
+        p->blockedDirs |= 1 << p->checkDir;
         break;
       }
     }
@@ -123,12 +123,12 @@ void Entity1C_State3(struct Entity *e, struct Entity1CData *p)
     ((struct Entity *) &v)->posX = 0;
     ((struct Entity *) &v)->posY = z << 8;
     if (Entity_IsPointOutsideHomeRange(e, (struct Entity *) &v))
-      p->unk_08 |= 1 << p->unk_09;
-    p->unk_09++;
-    if (p->unk_09 > 3)
-      p->unk_02 |= 0x20;
+      p->blockedDirs |= 1 << p->checkDir;
+    p->checkDir++;
+    if (p->checkDir > 3)
+      p->flags |= 0x20;
   }
-  if (--p->unk_00 <= 0 && ((u16) p->unk_02) & 0x20)
+  if (--p->timer <= 0 && ((u16) p->flags) & 0x20)
     e->state = 2;
 }
 
@@ -137,8 +137,8 @@ void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
   s32 i;
   s32 d;
   struct Entity *p;
-  u8 *t = ((struct Entity1CStats *) self->stats)->unk_20;
-  if (((u16) data->unk_02) & 0x10)
+  u8 *t = ((struct Entity1CStats *) self->stats)->placement;
+  if (((u16) data->flags) & 0x10)
   {
     p = Entity_FindTargetablePlayerInRadius(self, M2C_FIELD(t, s32 *, 0x10));
   }
@@ -148,88 +148,88 @@ void Entity1C_State2(struct Entity *self, struct Entity1CData *data)
   }
   if (p != 0 && Entity_IsPointOutsideHomeRange(self, &p->posX) == 0)
   {
-    data->unk_02 |= 0x10;
+    data->flags |= 0x10;
   }
   else
   {
-    data->unk_02 &= ~0x10;
+    data->flags &= ~0x10;
   }
-  if (((u16) data->unk_02) & 2)
+  if (((u16) data->flags) & 2)
   {
-    data->unk_04 = Entity_GetDirectionToHome4(self);
+    data->direction = Entity_GetDirectionToHome4(self);
   }
   else
   {
-    if (((u16) data->unk_02) & 0x10)
+    if (((u16) data->flags) & 0x10)
     {
-      data->unk_04 = Entity_GetDirection4ToPlayer(self);
-      if (MapCollision_TestDir(&self->posX, data->unk_04) != 0)
+      data->direction = Entity_GetDirection4ToPlayer(self);
+      if (MapCollision_TestDir(&self->posX, data->direction) != 0)
       {
-        data->unk_02 |= 1;
+        data->flags |= 1;
       }
     }
     else
     {
-      data->unk_04 = Random_Next() & 6;
+      data->direction = Random_Next() & 6;
     }
   }
-  if (((u16) data->unk_02) & 1 || ((s16) ((u16) data->unk_02)) & 2 || Entity_FindTargetablePlayerInRadius(self, 0x38) == 0 || !(((u16) data->unk_02) & 0x10))
+  if (((u16) data->flags) & 1 || ((s16) ((u16) data->flags)) & 2 || Entity_FindTargetablePlayerInRadius(self, 0x38) == 0 || !(((u16) data->flags) & 0x10))
   {
     d = (Random_Next() & 1) ? (2) : (-2);
     for (i = 0; i < 4; i++)
     {
-      if (!(data->unk_08 >> (data->unk_04 >> 1) & 1))
+      if (!(data->blockedDirs >> (data->direction >> 1) & 1))
       {
         break;
       }
-      data->unk_04 = data->unk_04 + d & 6;
+      data->direction = data->direction + d & 6;
     }
 
     if (i == 4)
     {
-      data->unk_04 = Entity_PickOpenDirection4(self->direction, data->unk_04, &self->posX);
+      data->direction = Entity_PickOpenDirection4(self->direction, data->direction, &self->posX);
     }
-    data->unk_02 &= ~0x40;
+    data->flags &= ~0x40;
   }
   else
   {
-    data->unk_02 |= 0x40;
+    data->flags |= 0x40;
   }
   self->state = 4;
-  data->unk_00 = 4;
+  data->timer = 4;
 }
 
 void Entity1C_State4(struct Entity *self, struct Entity1CData *data)
 {
-  if (self->direction == data->unk_04)
+  if (self->direction == data->direction)
   {
-    data->unk_00 = 3U;
+    data->timer = 3U;
     self->state = 5;
     Sprite_SetAnim(self->sprite, self->direction, 0);
     return;
   }
-  data->unk_00 -= 1;
-  if (((s32) data->unk_00) <= 0)
+  data->timer -= 1;
+  if (((s32) data->timer) <= 0)
   {
-    data->unk_00 = 4U;
-    self->direction = Direction_StepToward(data->unk_04, self->direction);
+    data->timer = 4U;
+    self->direction = Direction_StepToward(data->direction, self->direction);
   }
 }
 
 void Entity1C_State5(struct Entity *self, struct Entity1CData *data)
 {
-  if (--data->unk_00 <= 0)
+  if (--data->timer <= 0)
   {
     self->state = 6;
-    if (((u16) data->unk_02) & 0x40)
+    if (((u16) data->flags) & 0x40)
     {
-      Entity1C_SetJumpVelocityToPlayer(self, data->unk_0C);
+      Entity1C_SetJumpVelocityToPlayer(self, data->jumpDuration);
     }
     else
     {
-      Entity1C_SetJumpVelocity(self->direction, &self->velX, data->unk_0C);
+      Entity1C_SetJumpVelocity(self->direction, &self->velX, data->jumpDuration);
     }
-    self->velY = 0x4000 / (data->unk_0C * 256 / gTimeScale / 2);
+    self->velY = 0x4000 / (data->jumpDuration * 256 / gTimeScale / 2);
     Sprite_SetAnim(self->sprite, self->direction, 1);
     Entity_PlaySoundIfOnScreen(self, 0xB6);
   }
@@ -242,7 +242,7 @@ void Entity1C_State6(struct Entity *self, struct Entity1CData *data)
   if (temp_r3 == 0)
   {
     self->state = 7;
-    data->unk_00 = 0xA;
+    data->timer = 0xA;
     self->velZ = temp_r3;
     self->velY = temp_r3;
     self->velX = temp_r3;
@@ -252,8 +252,8 @@ void Entity1C_State6(struct Entity *self, struct Entity1CData *data)
 
 void Entity1C_State7(struct Entity *self, struct Entity1CData *data)
 {
-  data->unk_00 -= 1;
-  if (((s32) data->unk_00) <= 0)
+  data->timer -= 1;
+  if (((s32) data->timer) <= 0)
   {
     self->state = 1;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 3);
@@ -278,7 +278,7 @@ void Entity1C_Update(struct Entity *e)
   struct Entity *t;
   struct Entity1CStats *st;
   struct Entity1CData *p = ENTITY_DATA(e, Entity1CData);
-  if (p->unk_02 & 8)
+  if (p->flags & 8)
     t = Entity_CheckPlayerContact(e, 0, &d);
   else
     t = Entity_CheckPlayerContact(e, 1, &d);
@@ -288,14 +288,14 @@ void Entity1C_Update(struct Entity *e)
     {
       Entity_SetKnockbackScaled(e, d + 4 & 7, 2, 1);
       e->velX = (e->velZ = 0);
-      p->unk_08 = 0;
-      p->unk_09 = 0;
+      p->blockedDirs = 0;
+      p->checkDir = 0;
     }
-    p->unk_02 |= 8;
+    p->flags |= 8;
   }
   else
   {
-    p->unk_02 &= ~8;
+    p->flags &= ~8;
   }
   gEntity1CStateTable[e->state](e, p);
   if (e->active == 0)
@@ -312,14 +312,14 @@ void Entity1C_Update(struct Entity *e)
     e->posX += v.x;
     e->posY += ((struct Entity *) &v)->posX;
     e->posZ += ((struct Entity *) &v)->posY;
-    p->unk_02 &= ~1;
+    p->flags &= ~1;
   }
   else
   {
-    p->unk_02 |= 1;
+    p->flags |= 1;
   }
   e->posY += e->velY + e->accelY;
-  a = (p->unk_0C << 8) / gTimeScale / 2;
+  a = (p->jumpDuration << 8) / gTimeScale / 2;
   e->velY -= 0x4000 / a / a;
   if (e->posY < 0)
   {
@@ -327,24 +327,24 @@ void Entity1C_Update(struct Entity *e)
     e->velY = 0;
   }
   Vec3_DecayByTimeScale(&e->accelX, 0x20);
-  if (((s32 (*)(u8 *, s16)) Entity_IsOutsideHomeRange)(e, p->unk_02 & 2))
-    p->unk_02 |= 2;
+  if (((s32 (*)(u8 *, s16)) Entity_IsOutsideHomeRange)(e, p->flags & 2))
+    p->flags |= 2;
   else
-    p->unk_02 &= ~2;
-  if ((p->unk_02 & 0x8000) == 0)
+    p->flags &= ~2;
+  if ((p->flags & 0x8000) == 0)
   {
     st = e->stats;
-    if (st->unk_2C)
-      st->unk_2C--;
-    if (st->unk_00 <= 0)
+    if (st->gaugeTimer)
+      st->gaugeTimer--;
+    if (st->hp <= 0)
     {
-      st->unk_2C = 0;
-      p->unk_02 |= 0x8000;
+      st->gaugeTimer = 0;
+      p->flags |= 0x8000;
       e->state = 8;
     }
     if (((u32) e->flags) & 0x80000)
     {
-      p->unk_02 |= 0x8000;
+      p->flags |= 0x8000;
       Entity97_SpawnOrRemove(e);
     }
   }

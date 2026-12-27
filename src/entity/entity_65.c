@@ -4,7 +4,7 @@ struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
 {
   s16 temp_r1;
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   temp_r0 = Entity_CreateEffectAnim(0x65, 0xB);
   if (temp_r0 == 0)
   {
@@ -22,14 +22,14 @@ struct Entity *Entity65_SpawnOnTarget(struct Entity *arg0, s32 arg1)
   temp_r0->posY = arg0->posY;
   temp_r0->posZ = arg0->posZ;
   temp_r0_2 = EnemyStats_GetEntry(0, arg1);
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_00 = (s16) temp_r0_2->unk_16;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_04 = arg0;
+  ENTITY_DATA(temp_r0, Entity65Data)->timer = (s16) temp_r0_2->unk_16;
+  ENTITY_DATA(temp_r0, Entity65Data)->target = arg0;
   temp_r1 = temp_r0_2->unk_16;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = temp_r1;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_0C = temp_r0_2->unk_1E;
+  ENTITY_DATA(temp_r0, Entity65Data)->duration = temp_r1;
+  ENTITY_DATA(temp_r0, Entity65Data)->amount = temp_r0_2->unk_1E;
   if (((s32) temp_r1) < 0)
   {
-    ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = 1;
+    ENTITY_DATA(temp_r0, Entity65Data)->duration = 1;
   }
   Sprite_SetPriorityOffset(temp_r0->sprite, 4);
   Entity_PlaySoundIfOnScreen(temp_r0, 0xB0);
@@ -55,13 +55,13 @@ struct Entity *Entity65_SpawnWithAmount(struct Entity *self, s32 arg1, s32 arg2)
   temp_r0->posX = self->posX;
   temp_r0->posY = self->posY;
   temp_r0->posZ = self->posZ;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_00 = arg1;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_04 = self;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = arg1;
-  ENTITY_DATA(temp_r0, Entity65Data)->unk_0C = arg2;
+  ENTITY_DATA(temp_r0, Entity65Data)->timer = arg1;
+  ENTITY_DATA(temp_r0, Entity65Data)->target = self;
+  ENTITY_DATA(temp_r0, Entity65Data)->duration = arg1;
+  ENTITY_DATA(temp_r0, Entity65Data)->amount = arg2;
   if (arg1 < 0)
   {
-    ENTITY_DATA(temp_r0, Entity65Data)->unk_08 = 1;
+    ENTITY_DATA(temp_r0, Entity65Data)->duration = 1;
   }
   Sprite_SetPriorityOffset(temp_r0->sprite, 8);
   Entity_PlaySoundIfOnScreen(temp_r0, 0xB0);
@@ -77,32 +77,32 @@ void Entity65_Update(struct Entity *self)
   s32 temp_r5;
   struct Entity *temp_r0;
   struct Entity65Stats *temp_r6;
-  temp_r0 = ENTITY_DATA(self, Entity65Data)->unk_04;
-  temp_r1 = ENTITY_DATA(self, Entity65Data)->unk_00;
+  temp_r0 = ENTITY_DATA(self, Entity65Data)->target;
+  temp_r1 = ENTITY_DATA(self, Entity65Data)->timer;
   temp_r3 = temp_r1 - 1;
-  ENTITY_DATA(self, Entity65Data)->unk_00 = temp_r3;
+  ENTITY_DATA(self, Entity65Data)->timer = temp_r3;
   if (temp_r0->active == 3)
   {
     temp_r6 = temp_r0->stats;
-    if (((s16) temp_r6->unk_00) > 0)
+    if (((s16) temp_r6->hp) > 0)
     {
-      if (temp_r3 <= ENTITY_DATA(self, Entity65Data)->unk_08)
+      if (temp_r3 <= ENTITY_DATA(self, Entity65Data)->duration)
       {
-        temp_r4 = ENTITY_DATA(self, Entity65Data)->unk_0C;
+        temp_r4 = ENTITY_DATA(self, Entity65Data)->amount;
         sp0 = self;
-        temp_r5 = temp_r4 * temp_r1 / ENTITY_DATA(self, Entity65Data)->unk_08 - temp_r3 * temp_r4 / ENTITY_DATA(self, Entity65Data)->unk_08;
+        temp_r5 = temp_r4 * temp_r1 / ENTITY_DATA(self, Entity65Data)->duration - temp_r3 * temp_r4 / ENTITY_DATA(self, Entity65Data)->duration;
         if (temp_r5 > 0)
         {
-          if (((s16) temp_r6->unk_00) < temp_r6->unk_02 - temp_r5)
+          if (((s16) temp_r6->hp) < temp_r6->maxHp - temp_r5)
           {
-            temp_r6->unk_00 = temp_r6->unk_00 + temp_r5;
+            temp_r6->hp = temp_r6->hp + temp_r5;
           }
           else
           {
-            temp_r6->unk_00 = temp_r6->unk_02;
+            temp_r6->hp = temp_r6->maxHp;
           }
         }
-        temp_r6->unk_2C = 0x78;
+        temp_r6->gaugeTimer = 0x78;
       }
       self->posX = temp_r0->posX;
       self->posY = temp_r0->posY;
@@ -111,9 +111,9 @@ void Entity65_Update(struct Entity *self)
   }
   else
   {
-    ENTITY_DATA(self, Entity65Data)->unk_00 = 0;
+    ENTITY_DATA(self, Entity65Data)->timer = 0;
   }
-  if (ENTITY_DATA(self, Entity65Data)->unk_00 <= 0)
+  if (ENTITY_DATA(self, Entity65Data)->timer <= 0)
   {
     sp0 = self;
     Sprite_Free(self->sprite);

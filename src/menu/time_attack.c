@@ -6,7 +6,7 @@ s32 Entity0B_IsAnyDamagedInRange(struct Entity *arg0, s32 arg1)
   s32 b;
   struct Entity *p;
   struct Entity0BStats *h;
-  if (((struct Entity0BStats *) arg0->stats)->unk_02 - ((struct Entity0BStats *) arg0->stats)->unk_00 > 0)
+  if (((struct Entity0BStats *) arg0->stats)->maxHp - ((struct Entity0BStats *) arg0->stats)->hp > 0)
   {
     return 1;
   }
@@ -18,7 +18,7 @@ s32 Entity0B_IsAnyDamagedInRange(struct Entity *arg0, s32 arg1)
     if (p && ((u32) p->flags) & 0x800000)
     {
       h = p->stats;
-      if (h->unk_00 > 0 && h->unk_02 - h->unk_00 > 0)
+      if (h->hp > 0 && h->maxHp - h->hp > 0)
       {
         return 1;
       }
@@ -45,7 +45,7 @@ s32 Entity0B_HealTwoMostDamaged(struct Entity *self, s32 arg1)
     h[i] = 0;
   }
 
-  d = ((struct Entity0BStats *) self->stats)->unk_02 - ((struct Entity0BStats *) self->stats)->unk_00;
+  d = ((struct Entity0BStats *) self->stats)->maxHp - ((struct Entity0BStats *) self->stats)->hp;
   t[0] = self;
   h[0] = d;
   z = 0;
@@ -56,9 +56,9 @@ s32 Entity0B_HealTwoMostDamaged(struct Entity *self, s32 arg1)
     if (p != 0 && p->flags & 0x800000)
     {
       s = p->stats;
-      if (s->unk_00 > 0)
+      if (s->hp > 0)
       {
-        d = s->unk_02 - s->unk_00;
+        d = s->maxHp - s->hp;
         if (d > 0)
         {
           for (i = 0; i < 2; i++)
@@ -99,7 +99,7 @@ s32 Entity0B_HealTwoMostDamaged(struct Entity *self, s32 arg1)
 
 s32 Entity0B_ApplyHealToTarget(struct Entity *arg0)
 {
-  if (!(arg0->flags & 0x800000) || ((s32) ((struct Entity0BStats *) arg0->stats)->unk_00) <= 0 || Entity65_SpawnOnTarget(arg0, 0xB) != 0)
+  if (!(arg0->flags & 0x800000) || ((s32) ((struct Entity0BStats *) arg0->stats)->hp) <= 0 || Entity65_SpawnOnTarget(arg0, 0xB) != 0)
   {
     return 1;
   }
@@ -170,9 +170,9 @@ s32 TimeAttack_UpdateBestTime(s32 arg0)
   s32 j;
   i++;
   v += ((s16 *) t)[i] << 16;
-  if (v == 0 || v > gBossState.unk_0C)
+  if (v == 0 || v > gBossState.timerFrames)
   {
-    *q = gBossState.unk_0C;
+    *q = gBossState.timerFrames;
     j = *p;
     j++;
     ((s16 *) t)[j] = M2C_FIELD(&gBossState, u16 *, 0xE);
@@ -193,13 +193,13 @@ s32 TimeAttack_GetBestTime(s32 arg0)
 
 void TimeAttack_SaveMenuState(s32 arg0)
 {
-  ((struct MapFlags *) &gGlobalVars)->unk_174 = arg0;
-  ((struct MapFlags *) &gGlobalVars)->unk_176 = ((u32) arg0) >> 0x10;
+  ((struct MapFlags *) &gGlobalVars)->timeAttackStateLow = arg0;
+  ((struct MapFlags *) &gGlobalVars)->timeAttackStateHigh = ((u32) arg0) >> 0x10;
 }
 
 s32 TimeAttack_LoadMenuState(void)
 {
-  return ((struct MapFlags *) &gGlobalVars)->unk_174 + (((struct MapFlags *) &gGlobalVars)->unk_176 << 0x10);
+  return ((struct MapFlags *) &gGlobalVars)->timeAttackStateLow + (((struct MapFlags *) &gGlobalVars)->timeAttackStateHigh << 0x10);
 }
 
 void TimeAttack_SetFadeLevel(s32 arg0)
@@ -221,13 +221,13 @@ void TimeAttack_SetFadeLevel(s32 arg0)
   IoRegs_Set(0x04000050, 0xFFU);
 }
 
-void TimeAttack_LoadHeaderGraphics(struct TimeAttackInfo2 *arg0)
+void TimeAttack_LoadHeaderGraphics(struct TimeAttackInitWork *arg0)
 {
   s32 i;
   s32 j;
   s32 n;
   u8 *v = 0x4020;
-  struct LogoWork *p;
+  struct FileData *p;
   u16 *t;
   n = 1;
   p = StorySprite_GetFile(40, 0);
@@ -243,11 +243,11 @@ void TimeAttack_LoadHeaderGraphics(struct TimeAttackInfo2 *arg0)
   }
 
   {
-    struct TimeAttackInfo7 *d = 0x040000D4;
-    d->unk_00 = Ct_GetPalettes(p);
-    d->unk_04 = ((u8 *) arg0) + 0x414;
-    d->unk_08 = 0x84000008;
-    d->unk_08;
+    struct TimeAttackDmaRegs *d = 0x040000D4;
+    d->source = Ct_GetPalettes(p);
+    d->dest = ((u8 *) arg0) + 0x414;
+    d->control = 0x84000008;
+    d->control;
   }
   p = StorySprite_GetFile(40, 1);
   Ct_LoadBgTiles(p, v, 1);
@@ -261,11 +261,11 @@ void TimeAttack_LoadHeaderGraphics(struct TimeAttackInfo2 *arg0)
   }
 
   {
-    struct TimeAttackInfo7 *d = 0x040000D4;
-    d->unk_00 = Ct_GetPalettes(p);
-    d->unk_04 = ((u8 *) arg0) + 0x434;
-    d->unk_08 = 0x84000008;
-    d->unk_08;
+    struct TimeAttackDmaRegs *d = 0x040000D4;
+    d->source = Ct_GetPalettes(p);
+    d->dest = ((u8 *) arg0) + 0x434;
+    d->control = 0x84000008;
+    d->control;
   }
 }
 
@@ -295,7 +295,7 @@ void TimeAttack_DrawCoursePicture(struct TimeAttackWork *arg0, u32 arg1)
   {
     v2 = gTimeAttackPictureFiles;
     v0 = 0x40000000;
-    arg1 = 2 * arg0->unk_0B;
+    arg1 = 2 * arg0->courseId;
     v1 = 1;
     Graphic_LoadObj(StorySprite_GetFile(M2C_FIELD(v2 + arg1, u8 *, 0), M2C_FIELD(v2 + v1 + arg1, u8 *, 0)), 0x3080, 0xD, 0);
     Oam_AddPriority(0x184, 0xD, 0xA8, 0x10, -v0, 3);
@@ -305,7 +305,7 @@ void TimeAttack_DrawCoursePicture(struct TimeAttackWork *arg0, u32 arg1)
   }
 }
 
-void TimeAttack_BuildCourseList(struct TimeAttackInfo2 *arg0)
+void TimeAttack_BuildCourseList(struct TimeAttackInitWork *arg0)
 {
   struct S
   {
@@ -348,21 +348,21 @@ void TimeAttack_DrawCourseList(struct TimeAttackWork *arg0)
 {
   u16 buf[8];
   s32 v = 0x1C8;
-  struct LogoWork *t = Archive_GetFile(arg0->unk_04, 0xF);
+  struct FileData *t = Archive_GetFile(arg0->textArchive, 0xF);
   s32 i;
   s32 k;
-  for (i = 0; i < arg0->unk_45F && i < 4; i++)
+  for (i = 0; i < arg0->courseCount && i < 4; i++)
   {
-    k = i + arg0->unk_460;
-    Text_CopyLine(t, buf, arg0->unk_468[k]);
+    k = i + arg0->courseScroll;
+    Text_CopyLine(t, buf, arg0->courseIds[k]);
     v += Text_DrawSprites(buf, 0x58, i * 16 + 16, v, 9, 3);
-    if (arg0->unk_470[k] != 0)
+    if (arg0->courseCleared[k] != 0)
       Oam_AddPriority(0x1C4, 0xE, 0x90, i * 16 + 16, 0x40000000, 2);
   }
 
 }
 
-s32 LoadGraphicsToBg(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2, s32 arg3)
+s32 LoadGraphicsToBg(struct FileData *arg0, struct FileData *arg1, s32 arg2, s32 arg3)
 {
   if (0x5443 != arg0->unk_00)
   {
@@ -376,31 +376,31 @@ s32 LoadGraphicsToBg(struct LogoWork *arg0, struct LogoWork *arg1, s32 arg2, s32
   return ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(arg1, arg2, 1);
 }
 
-void TimeAttack_DrawListCursor(struct TimeAttackInfo *arg0)
+void TimeAttack_DrawListCursor(struct TimeAttackCourseMenu *arg0)
 {
-  Oam_AddPriority(0xC0, 0xA, 0x50, (arg0->unk_0A - ((s8) ((u8) arg0->unk_460))) * 0x10 + 0x14, 0, 0);
+  Oam_AddPriority(0xC0, 0xA, 0x50, (arg0->courseCursor - ((s8) ((u8) arg0->courseScroll))) * 0x10 + 0x14, 0, 0);
 }
 
-void TimeAttack_DrawScrollArrows(struct TimeAttackInfo *arg0)
+void TimeAttack_DrawScrollArrows(struct TimeAttackCourseMenu *arg0)
 {
-  if (arg0->unk_45F > 3)
+  if (arg0->courseCount > 3)
   {
-    if (arg0->unk_460 != 0)
+    if (arg0->courseScroll != 0)
     {
-      ScrollArrow_Draw(0x80, 12, 2, arg0->unk_464, 0, 0x180, 12);
+      ScrollArrow_Draw(0x80, 12, 2, arg0->arrowTimer, 0, 0x180, 12);
     }
-    if (arg0->unk_45F - 4 != arg0->unk_460)
+    if (arg0->courseCount - 4 != arg0->courseScroll)
     {
-      ScrollArrow_Draw(0x80, 84, 0, arg0->unk_464, 0, 0x180, 12);
+      ScrollArrow_Draw(0x80, 84, 0, arg0->arrowTimer, 0, 0x180, 12);
     }
-    if (++arg0->unk_464 > 24)
+    if (++arg0->arrowTimer > 24)
     {
-      arg0->unk_464 = 0;
+      arg0->arrowTimer = 0;
     }
   }
 }
 
-void TimeAttack_FormatTime(u32 arg0, struct LogoWork *arg1)
+void TimeAttack_FormatTime(u32 arg0, struct FileData *arg1)
 {
   u16 a = Text_GetSymbol10();
   u16 b = Text_GetSymbol0();
@@ -452,12 +452,12 @@ void TimeAttack_FormatTime(u32 arg0, struct LogoWork *arg1)
   }
 }
 
-void TimeAttack_DrawBestTime(struct TimeAttackInfo *arg0)
+void TimeAttack_DrawBestTime(struct TimeAttackCourseMenu *arg0)
 {
   s32 n = 0x206;
   u8 buf[64];
-  TimeAttack_FormatTime(TimeAttack_GetBestTime(arg0->unk_0B), buf);
-  n += Text_DrawSprites(Archive_GetFile(arg0->unk_04, 0x10), 0x68, 0x88, n, 9, 3);
+  TimeAttack_FormatTime(TimeAttack_GetBestTime(arg0->courseId), buf);
+  n += Text_DrawSprites(Archive_GetFile(arg0->textArchive, 0x10), 0x68, 0x88, n, 9, 3);
   Text_DrawSprites(buf, 0xA0, 0x88, n, 9, 3);
 }
 
@@ -469,27 +469,27 @@ void TimeAttack_InitBgControl(void)
   IoRegs_Set(0x0400000E, 0x1F0FU);
 }
 
-void TimeAttack_ShowMessage(struct TimeAttackInfo5 *arg0, s32 arg1, s32 arg2)
+void TimeAttack_ShowMessage(struct TimeAttackMessageWork *arg0, s32 arg1, s32 arg2)
 {
-  struct StoryTextInfo *temp_r5;
+  struct StoryText *temp_r5;
   temp_r5 = ((u8 *) arg0) + 0x478;
-  StoryText_SetString(temp_r5, Archive_GetFile(arg0->unk_04, arg1));
+  StoryText_SetString(temp_r5, Archive_GetFile(arg0->textArchive, arg1));
   StoryText_Resume(temp_r5);
-  arg0->unk_45C = arg2;
-  arg0->unk_08 = 4;
+  arg0->nextState = arg2;
+  arg0->state = 4;
 }
 
-void TimeAttack_StartChoice(struct TimeAttackInfo9 *arg0, s32 arg1, s32 arg2)
+void TimeAttack_StartChoice(struct TimeAttackStartChoiceWork *arg0, s32 arg1, s32 arg2)
 {
-  arg0->unk_45D = 0;
-  arg0->unk_45E = arg1;
-  arg0->unk_454 = arg2;
-  arg0->unk_08 = 5;
+  arg0->choiceCursor = 0;
+  arg0->choiceTextId = arg1;
+  arg0->choiceStates = arg2;
+  arg0->state = 5;
 }
 
 void TimeAttack_ShowMessageNoWait(u8 *arg0, s32 arg1, s32 arg2)
 {
-  struct StoryTextInfo *temp_r5;
+  struct StoryText *temp_r5;
   temp_r5 = arg0 + 0x478;
   StoryText_SetString(temp_r5, Archive_GetFile(M2C_FIELD(arg0, void **, 4), arg1));
   StoryText_Resume(temp_r5);
@@ -501,111 +501,111 @@ void TimeAttack_State0(void)
 {
 }
 
-void TimeAttack_StateInit(struct TimeAttackInfo2 *arg0)
+void TimeAttack_StateInit(struct TimeAttackInitWork *arg0)
 {
   s32 n;
   s32 i;
   s32 v;
   s32 w;
-  arg0->unk_00 = (u32) gDecompressionBuffer;
-  BytePair_Decompress(Archive_GetFile(gMenuPack, 10), arg0->unk_00);
-  arg0->unk_04 = Archive_GetFile(arg0->unk_00, 4);
+  arg0->graphicsArchive = (u32) gDecompressionBuffer;
+  BytePair_Decompress(Archive_GetFile(gMenuPack, 10), arg0->graphicsArchive);
+  arg0->textArchive = Archive_GetFile(arg0->graphicsArchive, 4);
   TopicMenu_LoadBackground(3, 32, 31, 7, ((u8 *) arg0) + 0x19D4);
   n = 32;
-  n += Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 0), ((u8 *) arg0) + 0x19D4, 0, 0, 4, 2, n, 0x600B800, 0);
-  n += Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 2), ((u8 *) arg0) + 0x19D4, 18, 13, 5, 2, n, 0x600B800, 0);
-  Bg_LoadGraphic(Archive_GetFile(arg0->unk_00, 1), ((u8 *) arg0) + 0x19D4, 0, 0, 6, 2, n, 0x600B800, 0);
+  n += Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 0), ((u8 *) arg0) + 0x19D4, 0, 0, 4, 2, n, 0x600B800, 0);
+  n += Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 2), ((u8 *) arg0) + 0x19D4, 18, 13, 5, 2, n, 0x600B800, 0);
+  Bg_LoadGraphic(Archive_GetFile(arg0->graphicsArchive, 1), ((u8 *) arg0) + 0x19D4, 0, 0, 6, 2, n, 0x600B800, 0);
   TimeAttack_LoadHeaderGraphics(arg0);
   TimeAttack_ShowHeader(((u8 *) arg0) + 0x14, ((u8 *) arg0) + 0x414);
   Bg_SetPosition(1, 8, 32);
-  LoadGraphicsToBg(Archive_GetFile(arg0->unk_00, 3), ((u8 *) arg0) + 0x19D4, 0x3880, 14);
+  LoadGraphicsToBg(Archive_GetFile(arg0->graphicsArchive, 3), ((u8 *) arg0) + 0x19D4, 0x3880, 14);
   StoryText_InitForObj(((u8 *) arg0) + 0x478, ((u8 *) arg0) + 0x4D4, 0);
   TimeAttack_BuildCourseList(arg0);
-  arg0->unk_458 = Archive_GetFile(arg0->unk_04, 14)->unk_00;
-  if (arg0->unk_461 != 0)
+  arg0->placeholderChar = Archive_GetFile(arg0->textArchive, 14)->unk_00;
+  if (arg0->returnedFromCourse != 0)
   {
     v = TimeAttack_LoadMenuState();
-    gBossState.unk_04 = v;
-    arg0->unk_0B = v;
-    arg0->unk_460 = v >> 8;
+    gBossState.menuState = v;
+    arg0->courseId = v;
+    arg0->courseScroll = v >> 8;
     w = ((u32) (v << 1)) >> 17;
-    for (i = 0; i < arg0->unk_45F; i++)
+    for (i = 0; i < arg0->courseCount; i++)
     {
-      if (arg0->unk_468[i] == arg0->unk_0B)
+      if (arg0->courseIds[i] == arg0->courseId)
       {
-        arg0->unk_0A = i;
+        arg0->courseCursor = i;
         break;
       }
     }
 
-    if (arg0->unk_0A < ((s8) arg0->unk_460))
-      arg0->unk_460 = arg0->unk_0A;
-    if (arg0->unk_0A >= ((s8) arg0->unk_460) + 4)
-      arg0->unk_460 = ((u8) arg0->unk_0A) - 3;
-    if (w != KillCount_Get(gTimeAttackCourseCounterIds[arg0->unk_0B]))
+    if (arg0->courseCursor < ((s8) arg0->courseScroll))
+      arg0->courseScroll = arg0->courseCursor;
+    if (arg0->courseCursor >= ((s8) arg0->courseScroll) + 4)
+      arg0->courseScroll = ((u8) arg0->courseCursor) - 3;
+    if (w != KillCount_Get(gTimeAttackCourseCounterIds[arg0->courseId]))
     {
-      arg0->unk_462 = 1;
-      arg0->unk_470[arg0->unk_0A] = 1;
+      arg0->courseFinished = 1;
+      arg0->courseCleared[arg0->courseCursor] = 1;
     }
     else
-      arg0->unk_462 = 0;
+      arg0->courseFinished = 0;
   }
   ScrollArrow_LoadGraphics(0x180, 12);
-  arg0->unk_464 = 0;
+  arg0->arrowTimer = 0;
   arg0->unk_465 = 0;
   Window_SetRect(0, 0, 160, 0, 240);
   Window_SetRect(1, 0, 160, 0, 240);
   IoRegs_Set(0x4000048, 0x3F3F);
   IoRegs_Set(0x400004A, 0x3F3F);
-  arg0->unk_09 = 16;
+  arg0->fadeLevel = 16;
   TimeAttack_SetFadeLevel(16);
   IoRegs_Set(0x4000000, 0x5F60);
   m4aSongNumStart(22);
-  arg0->unk_08 = 2;
+  arg0->state = 2;
 }
 
-void TimeAttack_StateFadeIn(struct TimeAttackInfo8 *arg0)
+void TimeAttack_StateFadeIn(struct TimeAttackFadeInWork *arg0)
 {
-  if (arg0->unk_09 >= 0)
+  if (arg0->fadeLevel >= 0)
   {
-    arg0->unk_09 = ((u8) arg0->unk_09) - 1;
-    TimeAttack_SetFadeLevel(arg0->unk_09);
+    arg0->fadeLevel = ((u8) arg0->fadeLevel) - 1;
+    TimeAttack_SetFadeLevel(arg0->fadeLevel);
     return;
   }
-  if (arg0->unk_461 == 0)
+  if (arg0->returnedFromCourse == 0)
   {
-    arg0->unk_08 = 7;
+    arg0->state = 7;
   }
   else
   {
-    arg0->unk_08 = 0xE;
+    arg0->state = 0xE;
   }
 }
 
-void TimeAttack_StateSelectSimple(struct TimeAttackInfo6 *arg0)
+void TimeAttack_StateSelectSimple(struct TimeAttackSimpleSelectWork *arg0)
 {
   s32 v0;
   s32 temp_r0;
   s32 var_r0;
   s32 var_r0_2;
-  if (0x40 & gInput.unk_0A)
+  if (0x40 & gInput.pressedKeys)
   {
-    var_r0 = arg0->unk_0A - 1;
+    var_r0 = arg0->courseCursor - 1;
     goto block_4;
   }
-  if (0x80 & M2C_FIELD(&gInput.unk_08, u16 *, 0x2))
+  if (0x80 & M2C_FIELD(&gInput.heldKeys, u16 *, 0x2))
   {
-    var_r0 = arg0->unk_0A + 1;
+    var_r0 = arg0->courseCursor + 1;
     block_4:
-    arg0->unk_0A = var_r0;
+    arg0->courseCursor = var_r0;
 
   }
-  if (2 & gInput.unk_0C)
+  if (2 & gInput.repeatKeys)
   {
-    arg0->unk_09 = (arg0->unk_463 = 0);
-    arg0->unk_08 = 0x12;
+    arg0->fadeLevel = (arg0->startCourse = 0);
+    arg0->state = 0x12;
   }
-  temp_r0 = (s8) arg0->unk_0A;
+  temp_r0 = (s8) arg0->courseCursor;
   v0 = temp_r0 < 0;
   if (v0)
   {
@@ -616,10 +616,10 @@ void TimeAttack_StateSelectSimple(struct TimeAttackInfo6 *arg0)
   {
     var_r0_2 = 7;
     block_11:
-    arg0->unk_0A = var_r0_2;
+    arg0->courseCursor = var_r0_2;
 
   }
-  arg0->unk_0B = M2C_FIELD(&arg0->unk_08, u8 *, 0x2);
+  arg0->courseId = M2C_FIELD(&arg0->state, u8 *, 0x2);
 }
 
 void TimeAttack_StateMessage(u8 *arg0)
@@ -644,27 +644,27 @@ void TimeAttack_StateMessage(u8 *arg0)
 
 extern volatile u16 gInput_0187E4[] __asm__("gInput");
 
-void TimeAttack_StateChoice(struct TimeAttackInfo4 *arg0)
+void TimeAttack_StateChoice(struct TimeAttackChoiceWork *arg0)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   s32 n;
-  s32 old = arg0->unk_45D;
-  if (((struct Input *) gInput_0187E4)->unk_0C & 0x40)
+  s32 old = arg0->choiceCursor;
+  if (((struct Input *) gInput_0187E4)->repeatKeys & 0x40)
   {
-    arg0->unk_45D -= 1;
+    arg0->choiceCursor -= 1;
   }
   else
   {
-    if (((struct Input *) gInput_0187E4)->unk_0C & 0x80)
+    if (((struct Input *) gInput_0187E4)->repeatKeys & 0x80)
     {
-      arg0->unk_45D += 1;
+      arg0->choiceCursor += 1;
     }
     else
     {
-      if (((struct Input *) gInput_0187E4)->unk_0A & 1)
+      if (((struct Input *) gInput_0187E4)->pressedKeys & 1)
       {
-        arg0->unk_08 = arg0->unk_454[old];
-        if (arg0->unk_45D == 2)
+        arg0->state = arg0->choiceStates[old];
+        if (arg0->choiceCursor == 2)
         {
           m4aSongNumStart(0x26F);
         }
@@ -675,36 +675,36 @@ void TimeAttack_StateChoice(struct TimeAttackInfo4 *arg0)
       }
       else
       {
-        if (((struct Input *) gInput_0187E4)->unk_0A & 2)
+        if (((struct Input *) gInput_0187E4)->pressedKeys & 2)
         {
-          arg0->unk_08 = arg0->unk_454[2];
+          arg0->state = arg0->choiceStates[2];
           m4aSongNumStart(0x26F);
         }
       }
     }
   }
-  p = Archive_GetFile(arg0->unk_04, arg0->unk_45E);
+  p = Archive_GetFile(arg0->textArchive, arg0->choiceTextId);
   n = Text_CountLines(p);
-  if (arg0->unk_45D >= n)
+  if (arg0->choiceCursor >= n)
   {
-    arg0->unk_45D = n - 1;
+    arg0->choiceCursor = n - 1;
   }
-  if (arg0->unk_45D < 0)
+  if (arg0->choiceCursor < 0)
   {
-    arg0->unk_45D = 0;
+    arg0->choiceCursor = 0;
   }
-  if (old != arg0->unk_45D)
+  if (old != arg0->choiceCursor)
   {
     m4aSongNumStart(0x78);
   }
   Text_DrawSprites(p, 0x20, 0x68, 0x200, 9, 1);
-  DollExchange_DrawCursor(arg0->unk_45D);
+  DollExchange_DrawCursor(arg0->choiceCursor);
 }
 
 void TimeAttack_StateMessageNoWait(u8 *arg0)
 {
   s32 temp_r0;
-  struct StoryTextInfo *temp_r5;
+  struct StoryText *temp_r5;
   temp_r5 = arg0 + 0x478;
   temp_r0 = StoryText_GetStatus(temp_r5);
   if (temp_r0 == -1 || temp_r0 == 1)
@@ -715,26 +715,26 @@ void TimeAttack_StateMessageNoWait(u8 *arg0)
   StoryText_Update(temp_r5);
 }
 
-void TimeAttack_StateShowIntro(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateShowIntro(struct TimeAttackMessageWork *arg0)
 {
   TimeAttack_ShowMessage(arg0, 0, 8);
 }
 
-void TimeAttack_StateStartMainChoice(struct TimeAttackInfo9 *arg0)
+void TimeAttack_StateStartMainChoice(struct TimeAttackStartChoiceWork *arg0)
 {
-  arg0->unk_0A = 0;
+  arg0->courseCursor = 0;
   TimeAttack_StartChoice(arg0, 1, (s32) gTimeAttackMainChoiceStates);
 }
 
-void TimeAttack_StateShowHelp(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateShowHelp(struct TimeAttackMessageWork *arg0)
 {
   TimeAttack_ShowMessage(arg0, 9, 8);
 }
 
-void TimeAttack_StateShowExitMessage(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateShowExitMessage(struct TimeAttackMessageWork *arg0)
 {
-  arg0->unk_463 = 0;
-  arg0->unk_09 = 0;
+  arg0->startCourse = 0;
+  arg0->fadeLevel = 0;
   TimeAttack_ShowMessage(arg0, 0xA, 0x12);
 }
 
@@ -745,91 +745,91 @@ void TimeAttack_StateAskCourse(s32 arg0)
 
 extern volatile u16 gInput_018988[] __asm__("gInput");
 
-void TimeAttack_StateSelectCourse(struct TimeAttackInfo *arg0)
+void TimeAttack_StateSelectCourse(struct TimeAttackCourseMenu *arg0)
 {
   u16 buf[8];
-  s32 old = arg0->unk_0A;
-  if (((struct Input *) gInput_018988)->unk_0C & 0x40)
-    arg0->unk_0A -= 1;
+  s32 old = arg0->courseCursor;
+  if (((struct Input *) gInput_018988)->repeatKeys & 0x40)
+    arg0->courseCursor -= 1;
   else
-    if (((struct Input *) gInput_018988)->unk_0C & 0x80)
-    arg0->unk_0A += 1;
-  if (arg0->unk_0A >= arg0->unk_45F)
-    arg0->unk_0A = ((u8) arg0->unk_45F) - 1;
-  if (arg0->unk_0A < 0)
-    arg0->unk_0A = 0;
-  if (old != arg0->unk_0A)
+    if (((struct Input *) gInput_018988)->repeatKeys & 0x80)
+    arg0->courseCursor += 1;
+  if (arg0->courseCursor >= arg0->courseCount)
+    arg0->courseCursor = ((u8) arg0->courseCount) - 1;
+  if (arg0->courseCursor < 0)
+    arg0->courseCursor = 0;
+  if (old != arg0->courseCursor)
     m4aSongNumStart(0x78);
-  if (arg0->unk_0A < arg0->unk_460)
-    arg0->unk_460 = arg0->unk_0A;
-  if (arg0->unk_0A >= arg0->unk_460 + 4)
-    arg0->unk_460 = ((u8) arg0->unk_0A) - 3;
-  arg0->unk_0B = arg0->unk_468[arg0->unk_0A];
+  if (arg0->courseCursor < arg0->courseScroll)
+    arg0->courseScroll = arg0->courseCursor;
+  if (arg0->courseCursor >= arg0->courseScroll + 4)
+    arg0->courseScroll = ((u8) arg0->courseCursor) - 3;
+  arg0->courseId = arg0->courseIds[arg0->courseCursor];
   TimeAttack_DrawListCursor(arg0);
   TimeAttack_DrawScrollArrows(arg0);
   TimeAttack_DrawBestTime(arg0);
-  if (((struct Input *) gInput_018988)->unk_0A & 1)
+  if (((struct Input *) gInput_018988)->pressedKeys & 1)
   {
-    struct StoryTextInfo *q;
-    struct LogoWork *g = ((u8 *) arg0) + 0x19D4;
-    Text_CopyLine(Archive_GetFile(arg0->unk_04, 15), buf, arg0->unk_0B);
-    Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 3), arg0->unk_458, buf, g);
+    struct StoryText *q;
+    struct FileData *g = ((u8 *) arg0) + 0x19D4;
+    Text_CopyLine(Archive_GetFile(arg0->textArchive, 15), buf, arg0->courseId);
+    Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 3), arg0->placeholderChar, buf, g);
     q = ((u8 *) arg0) + 0x478;
     StoryText_SetString(q, g);
     StoryText_Resume(q);
-    arg0->unk_45D = 1;
-    arg0->unk_45C = 13;
-    arg0->unk_08 = 6;
+    arg0->choiceCursor = 1;
+    arg0->nextState = 13;
+    arg0->state = 6;
     m4aSongNumStart(0x79);
   }
   else
-    if (((struct Input *) gInput_018988)->unk_0A & 2)
+    if (((struct Input *) gInput_018988)->pressedKeys & 2)
   {
-    struct StoryTextInfo *q = ((u8 *) arg0) + 0x478;
+    struct StoryText *q = ((u8 *) arg0) + 0x478;
     StoryText_SetString(q, 0);
     StoryText_Resume(q);
-    arg0->unk_0B = 0xFF;
-    arg0->unk_08 = 8;
+    arg0->courseId = 0xFF;
+    arg0->state = 8;
     m4aSongNumStart(0x26F);
   }
 }
 
 extern volatile u16 gInput_018AEC[] __asm__("gInput");
 
-void TimeAttack_StateConfirmCourse(struct TimeAttackInfo3 *arg0)
+void TimeAttack_StateConfirmCourse(struct TimeAttackConfirmWork *arg0)
 {
-  struct StoryTextInfo *q;
-  s32 old = arg0->unk_45D;
-  if (((struct Input *) gInput_018AEC)->unk_0C & 0x40)
+  struct StoryText *q;
+  s32 old = arg0->choiceCursor;
+  if (((struct Input *) gInput_018AEC)->repeatKeys & 0x40)
   {
-    arg0->unk_45D -= 1;
+    arg0->choiceCursor -= 1;
   }
   else
   {
-    if (((struct Input *) gInput_018AEC)->unk_0C & 0x80)
+    if (((struct Input *) gInput_018AEC)->repeatKeys & 0x80)
     {
-      arg0->unk_45D += 1;
+      arg0->choiceCursor += 1;
     }
   }
-  if (arg0->unk_45D <= 0)
+  if (arg0->choiceCursor <= 0)
   {
-    arg0->unk_45D = 1;
+    arg0->choiceCursor = 1;
   }
-  if (arg0->unk_45D > 2)
+  if (arg0->choiceCursor > 2)
   {
-    arg0->unk_45D = 2;
+    arg0->choiceCursor = 2;
   }
-  if (old != arg0->unk_45D)
+  if (old != arg0->choiceCursor)
   {
     m4aSongNumStart(0x78);
   }
-  if (((struct Input *) gInput_018AEC)->unk_0A & 1)
+  if (((struct Input *) gInput_018AEC)->pressedKeys & 1)
   {
-    if (arg0->unk_45D == 1)
+    if (arg0->choiceCursor == 1)
     {
-      arg0->unk_463 = 1;
-      arg0->unk_09 = 0;
-      arg0->unk_08 = 18;
+      arg0->startCourse = 1;
+      arg0->fadeLevel = 0;
+      arg0->state = 18;
       q = ((u8 *) arg0) + 0x478;
       StoryText_SetString(q, 0);
       StoryText_Resume(q);
@@ -840,67 +840,67 @@ void TimeAttack_StateConfirmCourse(struct TimeAttackInfo3 *arg0)
       q = ((u8 *) arg0) + 0x478;
       StoryText_SetString(q, 0);
       StoryText_Resume(q);
-      arg0->unk_0B = 0xFF;
-      arg0->unk_08 = 11;
+      arg0->courseId = 0xFF;
+      arg0->state = 11;
       m4aSongNumStart(0x26F);
     }
   }
   else
   {
-    if (((struct Input *) gInput_018AEC)->unk_0A & 2)
+    if (((struct Input *) gInput_018AEC)->pressedKeys & 2)
     {
       q = ((u8 *) arg0) + 0x478;
       StoryText_SetString(q, 0);
       StoryText_Resume(q);
-      arg0->unk_0B = 0xFF;
-      arg0->unk_08 = 11;
+      arg0->courseId = 0xFF;
+      arg0->state = 11;
       m4aSongNumStart(0x26F);
     }
   }
-  Text_DrawSprites(Archive_GetFile(arg0->unk_04, 11), 0x20, 0x78, 0x200, 9, 1);
-  DollExchange_DrawCursor(arg0->unk_45D);
+  Text_DrawSprites(Archive_GetFile(arg0->textArchive, 11), 0x20, 0x78, 0x200, 9, 1);
+  DollExchange_DrawCursor(arg0->choiceCursor);
 }
 
-void TimeAttack_StateShowResult(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateShowResult(struct TimeAttackMessageWork *arg0)
 {
   s32 sp0[8];
-  struct LogoWork *temp_r6;
-  struct StoryTextInfo *temp_r4;
-  if (((s8) arg0->unk_462) != 0)
+  struct FileData *temp_r6;
+  struct StoryText *temp_r4;
+  if (((s8) arg0->courseFinished) != 0)
   {
     temp_r6 = ((u8 *) arg0) + 0x19D4;
-    TimeAttack_FormatTime(gBossState.unk_0C, sp0);
-    if (TimeAttack_UpdateBestTime(arg0->unk_0B) != 0)
+    TimeAttack_FormatTime(gBossState.timerFrames, sp0);
+    if (TimeAttack_UpdateBestTime(arg0->courseId) != 0)
     {
-      Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 0xD), arg0->unk_458, sp0, temp_r6);
+      Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 0xD), arg0->placeholderChar, sp0, temp_r6);
     }
     else
     {
-      Text_ReplaceChar(Archive_GetFile(arg0->unk_04, 0xC), arg0->unk_458, sp0, temp_r6);
+      Text_ReplaceChar(Archive_GetFile(arg0->textArchive, 0xC), arg0->placeholderChar, sp0, temp_r6);
     }
     temp_r4 = ((u8 *) arg0) + 0x478;
     StoryText_SetString(temp_r4, temp_r6);
     StoryText_Resume(temp_r4);
-    arg0->unk_45C = 0xF;
-    arg0->unk_08 = 4;
+    arg0->nextState = 0xF;
+    arg0->state = 4;
     TimeAttack_ShowHeader(((u8 *) arg0) + 0x214, ((u8 *) arg0) + 0x434);
     return;
   }
   TimeAttack_ShowMessage(arg0, 8, 0x11);
 }
 
-void TimeAttack_StateCheckFirstClear(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateCheckFirstClear(struct TimeAttackMessageWork *arg0)
 {
-  if (TimeAttack_IsCourseCleared(arg0->unk_0B) != 0)
+  if (TimeAttack_IsCourseCleared(arg0->courseId) != 0)
   {
     TimeAttack_ShowMessage(arg0, 7, 0x11);
     return;
   }
-  TimeAttack_SetCourseCleared(arg0->unk_0B);
+  TimeAttack_SetCourseCleared(arg0->courseId);
   TimeAttack_ShowMessage(arg0, 4, 0x10);
 }
 
-void TimeAttack_StateGiveReward(struct TimeAttackInfo5 *arg0)
+void TimeAttack_StateGiveReward(struct TimeAttackMessageWork *arg0)
 {
   TimeAttack_ShowMessage(arg0, 5, 0x11);
   Inventory_AddById(gUnk_0825087C);
@@ -919,17 +919,17 @@ void TimeAttack_StateStartFadeOut(u8 *arg0)
   Sound_FadeOutPlayers(0x800007FFU, 1);
 }
 
-void TimeAttack_StateFadeOut(struct TimeAttackInfo10 *arg0)
+void TimeAttack_StateFadeOut(struct TimeAttackFadeOutWork *arg0)
 {
   u8 temp_r0;
-  if (((s32) ((s8) arg0->unk_09)) <= 0x20)
+  if (((s32) ((s8) arg0->fadeLevel)) <= 0x20)
   {
-    temp_r0 = arg0->unk_09 + 2;
-    arg0->unk_09 += 2;
+    temp_r0 = arg0->fadeLevel + 2;
+    arg0->fadeLevel += 2;
     TimeAttack_SetFadeLevel(temp_r0 << 0x18 >> 0x19);
     return;
   }
-  arg0->unk_08 = 0;
+  arg0->state = 0;
 }
 
 void TimeAttack_Open(void)
@@ -967,18 +967,18 @@ void TimeAttack_Init(s32 arg0)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  gInput.unk_62 = 0;
-  gInput.unk_64 = 0;
-  g->unk_0C = gGameState.unk_E4;
-  g->unk_0E = gGameState.unk_E6;
-  gGameState.unk_E4 = 0xF0;
-  gGameState.unk_E6 = 0xA0;
+  gInput.scrollX = 0;
+  gInput.scrollY = 0;
+  g->savedScreenWidth = gGameState.viewWidth;
+  g->savedScreenHeight = gGameState.viewHeight;
+  gGameState.viewWidth = 0xF0;
+  gGameState.viewHeight = 0xA0;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   TimeAttack_InitBgControl();
   IoRegs_Set(0x04000000, 0x60U);
-  g->unk_461 = arg0 != 0;
-  g->unk_08 = 1;
+  g->returnedFromCourse = arg0 != 0;
+  g->state = 1;
 }
 
 void TimeAttack_Update(void)
@@ -986,23 +986,23 @@ void TimeAttack_Update(void)
   u8 buf[8];
   s32 x;
   struct TimeAttackWork *g = (struct TimeAttackWork *) gSharedWork;
-  gTimeAttackStateTable[g->unk_08](g);
+  gTimeAttackStateTable[g->state](g);
   StoryText_Draw(((u8 *) g) + 0x478);
   TimeAttack_DrawCourseList(g);
-  TimeAttack_DrawCoursePicture(g, g->unk_0B);
-  g->unk_10 -= 1;
-  g->unk_12 += 1;
-  Bg_SetPosition(3, g->unk_10 / 2, g->unk_12 / 2);
-  if (g->unk_08 == 0)
+  TimeAttack_DrawCoursePicture(g, g->courseId);
+  g->bgScrollX -= 1;
+  g->bgScrollY += 1;
+  Bg_SetPosition(3, g->bgScrollX / 2, g->bgScrollY / 2);
+  if (g->state == 0)
   {
-    if (g->unk_463 != 0)
+    if (g->startCourse != 0)
     {
-      x = KillCount_Get(gTimeAttackCourseCounterIds[g->unk_0B]);
-      gBossState.unk_04 = ((u8) g->unk_0B) | g->unk_460 << 8 & 0xFF00 | x << 16 & 0x7FFF0000;
-      TimeAttack_SaveMenuState(gBossState.unk_04);
-      ((struct WorldMapExitCode *) buf)->unk_00 = 0x56;
+      x = KillCount_Get(gTimeAttackCourseCounterIds[g->courseId]);
+      gBossState.menuState = ((u8) g->courseId) | g->courseScroll << 8 & 0xFF00 | x << 16 & 0x7FFF0000;
+      TimeAttack_SaveMenuState(gBossState.menuState);
+      ((struct WorldMapExitCode *) buf)->kind = 0x56;
       ((struct WorldMapExitCode *) buf)->unk_01 = 0x3A;
-      ((struct WorldMapExitCode *) buf)->unk_02 = gTimeAttackMapDigits[g->unk_0B] + 0x30;
+      ((struct WorldMapExitCode *) buf)->unk_02 = gTimeAttackMapDigits[g->courseId] + 0x30;
       ((struct WorldMapExitCode *) buf)->unk_03 = 0x31;
       ((struct WorldMapExitCode *) buf)->unk_04 = 0;
       Game_RunMapCommand(buf);
@@ -1040,7 +1040,7 @@ struct Entity *Entity01_SpawnType(struct Entity *self, s32 arg1)
   Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 3);
   Sprite_SetShadowSize3(temp_r0->sprite);
   temp_r2 = ENTITY_DATA(temp_r0, Entity01Data);
-  temp_r2->unk_08 = gEntity01AnimIds;
+  temp_r2->animIds = gEntity01AnimIds;
   temp_r1 = *((u16 *) (&self->accelX));
   if (((u32) ((u16) (temp_r1 - 1))) > 1U && ((temp_r0_2 = temp_r1, temp_r0_2 != 0x40)) && temp_r0_2 != 0xA4 && temp_r0_2 != 9 && temp_r0_2 != 0xA)
   {

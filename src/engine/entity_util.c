@@ -1,6 +1,6 @@
 #include "global.h"
 
-struct LogoWork *Archive_GetFile(u8 *arg0, s32 arg1)
+struct FileData *Archive_GetFile(u8 *arg0, s32 arg1)
 {
   s32 temp_r0;
   u8 *temp_r3;
@@ -38,7 +38,7 @@ struct Entity *Entity_FindTargetablePlayerInRadius(struct Entity *self, s32 arg1
   s32 d = arg1 * arg1;
   s32 x = self->posX >> 8;
   s32 z = self->posZ >> 8;
-  struct Entity *e = gGameState.unk_134;
+  struct Entity *e = gGameState.playerEntity;
   if (Entity_IsAlivePlayer(e) && !(((u32) e->flags) & 1) && !(((u32) e->stats->unk_2C) & 0xF0000))
   {
     s32 dx = (e->posX >> 8) - x;
@@ -57,7 +57,7 @@ struct Entity *Entity_FindPlayerInRadius(struct Entity *self, s32 arg1)
   s32 d = arg1 * arg1;
   s32 x = self->posX >> 8;
   s32 z = self->posZ >> 8;
-  struct Entity *e = gGameState.unk_134;
+  struct Entity *e = gGameState.playerEntity;
   if (Entity_IsAlivePlayer(e))
   {
     s32 dx = (e->posX >> 8) - x;
@@ -75,7 +75,7 @@ s32 Entity_GetPlayerDistanceSquared(u8 *arg0)
   s32 temp_r1;
   s32 temp_r2;
   struct Entity *temp_r4;
-  temp_r4 = gGameState.unk_134;
+  temp_r4 = gGameState.playerEntity;
   if (Entity_IsAlivePlayer(temp_r4) != 0)
   {
     temp_r2 = temp_r4->posX - M2C_FIELD(arg0, s32 *, 4) >> 8;
@@ -193,9 +193,9 @@ u8 CollisionMap_GetWallTile(s32 arg0, s32 arg1)
 {
   s32 v0;
   v0 = 0;
-  if (gMapLayers.unk_08 != v0 && arg0 >= v0 && arg0 < ((s32) gMapLayers.unk_10) && arg1 >= v0 && arg1 < ((s32) gMapLayers.unk_12))
+  if (gMapLayers.collision != v0 && arg0 >= v0 && arg0 < ((s32) gMapLayers.width) && arg1 >= v0 && arg1 < ((s32) gMapLayers.height))
   {
-    v0 = M2C_FIELD(gMapLayers.unk_08 + ((arg0 >> 5) + (arg1 >> 5U) * (((u16) gMapLayers.unk_10) << 0x10 >> 0x15)), u8 *, 0);
+    v0 = M2C_FIELD(gMapLayers.collision + ((arg0 >> 5) + (arg1 >> 5U) * (((u16) gMapLayers.width) << 0x10 >> 0x15)), u8 *, 0);
     if (v0 != 0xB)
     {
       if (((u32) v0) > 0xFU)
@@ -222,11 +222,11 @@ void CollisionMap_SetTile(s32 arg0, s32 arg1, u8 arg2)
 {
   s32 v1;
   s16 v0;
-  if (gMapLayers.unk_08 != 0 && arg0 >= 0 && arg0 < ((s32) gMapLayers.unk_10) && arg1 >= 0 && arg1 < ((s32) gMapLayers.unk_12))
+  if (gMapLayers.collision != 0 && arg0 >= 0 && arg0 < ((s32) gMapLayers.width) && arg1 >= 0 && arg1 < ((s32) gMapLayers.height))
   {
-    v0 = gMapLayers.unk_10;
+    v0 = gMapLayers.width;
     v1 = arg0;
-    M2C_FIELD(gMapLayers.unk_08 + ((v1 >> 5) + (arg1 >> 5) * (((u16) v0) << 0x10 >> 0x15)), u8 *, 0) = arg2;
+    M2C_FIELD(gMapLayers.collision + ((v1 >> 5) + (arg1 >> 5) * (((u16) v0) << 0x10 >> 0x15)), u8 *, 0) = arg2;
     return;
   }
   return;
@@ -385,7 +385,7 @@ s32 CollisionMap_IsAheadOutside(struct Vec3 *arg0, s32 arg1)
   struct MapLayers *g = &gMapLayers;
   s32 x = ((struct V3_006AF8 *) arg0)->x + gDirectionOffsets_006AF8[arg1].x >> 8;
   s32 z = ((struct V3_006AF8 *) arg0)->z + gDirectionOffsets_006AF8[arg1].z >> 8;
-  if (x <= 0 || x >= g->unk_10 || z <= 0 || z >= g->unk_12)
+  if (x <= 0 || x >= g->width || z <= 0 || z >= g->height)
   {
     return 1;
   }
@@ -405,18 +405,18 @@ void Affine_SetRotationScale(s16 a, s16 b, u16 c, s16 *o)
 
 extern u16 gSineTable_006BDC[] __asm__("gSineTable");
 
-void Affine_SetRotation(s16 arg0, struct AffineInfo *arg1)
+void Affine_SetRotation(s16 arg0, struct AffineMatrix *arg1)
 {
   s32 c = ((s16) gSineTable_006BDC[arg0 + 0x40 & 0xFF]) >> 4;
   s32 s;
-  arg1->unk_00 = c;
+  arg1->pa = c;
   s = ((s16) gSineTable_006BDC[arg0 & 0xFF]) >> 4;
-  arg1->unk_02 = s;
-  arg1->unk_04 = -s;
-  arg1->unk_06 = c;
+  arg1->pb = s;
+  arg1->pc = -s;
+  arg1->pd = c;
 }
 
-void Affine_SetScale(s16 arg0, s16 arg1, struct EntityA2Info *arg2)
+void Affine_SetScale(s16 arg0, s16 arg1, struct ScaleMatrix *arg2)
 {
   ((s16 *) arg2)[0] = 0x10000 / arg0;
   ((s16 *) arg2)[1] = 0;
@@ -1210,7 +1210,7 @@ s32 VecXZ_ClampAndDecelerate(struct Vec3 *v, s32 lim, s32 dec)
   return d;
 }
 
-s32 Graphics_QueueTilesChunk(struct LogoWork *a, s32 b, s32 c, s32 d)
+s32 Graphics_QueueTilesChunk(struct FileData *a, s32 b, s32 c, s32 d)
 {
   s32 s;
   s32 e;
@@ -1240,7 +1240,7 @@ s32 Graphics_QueueTilesChunk(struct LogoWork *a, s32 b, s32 c, s32 d)
   return r;
 }
 
-s32 Graphics_QueueTilemapChunk(struct LogoWork *a, s32 b, s32 c, s32 d)
+s32 Graphics_QueueTilemapChunk(struct FileData *a, s32 b, s32 c, s32 d)
 {
   s32 s;
   s32 e;
@@ -1270,7 +1270,7 @@ s32 Graphics_QueueTilemapChunk(struct LogoWork *a, s32 b, s32 c, s32 d)
   return r;
 }
 
-void Graphics_LoadPaletteRotated(struct LogoWork *arg0, s32 arg1, s32 arg2)
+void Graphics_LoadPaletteRotated(struct FileData *arg0, s32 arg1, s32 arg2)
 {
   u16 b[16];
   u16 *d;
@@ -1284,11 +1284,11 @@ void Graphics_LoadPaletteRotated(struct LogoWork *arg0, s32 arg1, s32 arg2)
   {
     n = (15 - arg2) * 2;
     {
-      struct GraphicsInfo *r = 0x040000D4;
-      r->unk_00 = s + arg2;
-      r->unk_04 = d;
-      r->unk_08 = 0x80000000 | n >> 1;
-      r->unk_08;
+      struct PaletteRotateDma *r = 0x040000D4;
+      r->src = s + arg2;
+      r->dest = d;
+      r->control = 0x80000000 | n >> 1;
+      r->control;
     }
     d = ((u8 *) d) + n;
   }
@@ -1296,17 +1296,17 @@ void Graphics_LoadPaletteRotated(struct LogoWork *arg0, s32 arg1, s32 arg2)
   {
     n = arg2 * 2;
     {
-      struct GraphicsInfo *r = 0x040000D4;
-      r->unk_00 = s;
-      r->unk_04 = d;
-      r->unk_08 = 0x80000000 | n >> 1;
-      r->unk_08;
+      struct PaletteRotateDma *r = 0x040000D4;
+      r->src = s;
+      r->dest = d;
+      r->control = 0x80000000 | n >> 1;
+      r->control;
     }
   }
   Palette_LoadSlot(arg1, 0, b);
 }
 
-void Graphics_LoadPaletteCycled(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 arg3)
+void Graphics_LoadPaletteCycled(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   u16 b[16];
   u16 *d;
@@ -1323,11 +1323,11 @@ void Graphics_LoadPaletteCycled(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 a
   {
     n = (arg3 - k) * 2;
     {
-      struct GraphicsInfo2 *r = 0x040000D4;
-      r->unk_00 = s + k;
-      r->unk_04 = d;
-      r->unk_08 = 0x80000000 | n >> 1;
-      r->unk_08;
+      struct PaletteCycleDma *r = 0x040000D4;
+      r->src = s + k;
+      r->dest = d;
+      r->control = 0x80000000 | n >> 1;
+      r->control;
     }
     d = ((u8 *) d) + n;
   }
@@ -1335,11 +1335,11 @@ void Graphics_LoadPaletteCycled(struct LogoWork *arg0, s32 arg1, s32 arg2, s32 a
   {
     n = k * 2;
     {
-      struct GraphicsInfo2 *r = 0x040000D4;
-      r->unk_00 = s;
-      r->unk_04 = d;
-      r->unk_08 = 0x80000000 | n >> 1;
-      r->unk_08;
+      struct PaletteCycleDma *r = 0x040000D4;
+      r->src = s;
+      r->dest = d;
+      r->control = 0x80000000 | n >> 1;
+      r->control;
     }
   }
   Palette_LoadSlot(arg1, 0, b);
@@ -1395,7 +1395,7 @@ void Entity8A_Draw(struct Entity *arg0)
   else
   {
     ((void (*)(s16, s16, void *)) Affine_SetScale)(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x44), m);
-    t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
+    t = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
     if (M2C_FIELD(arg0, s32 *, 0x44) & 0xF00)
     {
       Sprite_SetAffine(arg0->sprite, t, 1);

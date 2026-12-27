@@ -6,7 +6,7 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
   struct Entity2AStats *s = p->stats;
   s32 f;
   s32 e;
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
     e = Entity_GetHomeRange(p);
     f = 1;
@@ -16,12 +16,12 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
     }
     if (k != 3 && n >= 0)
     {
-      n = q->unk_02;
+      n = q->flags;
       if (n & 0x400)
       {
         if (f)
         {
-          q->unk_04 = dir;
+          q->direction = dir;
           p->state = 15;
         }
       }
@@ -30,7 +30,7 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
         s32 d = p->direction;
         if (dir == (d + 3 & 7) || dir == (d + 4 & 7) || dir == (d + 5 & 7))
         {
-          s->unk_00 = q->unk_08;
+          s->hp = q->lastHp;
           if (f)
           {
             q->unk_06 = 8;
@@ -48,12 +48,12 @@ void Entity2A_OnHit(s32 z, struct Entity *p, s32 dir, s32 n, s32 k)
           }
           else
           {
-            q->unk_04 = dir;
+            q->direction = dir;
             p->state = 15;
           }
         }
       }
-      q->unk_02 |= 0x100;
+      q->flags |= 0x100;
     }
     else
     {

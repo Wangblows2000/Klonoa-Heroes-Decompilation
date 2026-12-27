@@ -2,18 +2,18 @@
 
 struct Entity *Entity7C_GetTopPart(void)
 {
-  return ((struct Entity7CWork *) gSharedWork)->unk_20[1];
+  return ((struct Entity7CWork *) gSharedWork)->parts[1];
 }
 
 void Entity7D_LinkBelowTopPart(struct Entity *self)
 {
-  struct Entity *a = ((struct Entity7DWork *) gSharedWork)->unk_20[1];
+  struct Entity *a = ((struct Entity7DWork *) gSharedWork)->parts[1];
   struct Entity7DData *b = ENTITY_DATA(a, Entity7DData);
-  struct Entity *c = b->unk_04;
-  ENTITY_DATA(self, Entity7DData)->unk_00 = a;
-  ENTITY_DATA(self, Entity7DData)->unk_04 = b->unk_04;
-  ENTITY_DATA(c, Entity7DData)->unk_00 = self;
-  b->unk_04 = self;
+  struct Entity *c = b->partAbove;
+  ENTITY_DATA(self, Entity7DData)->partBelow = a;
+  ENTITY_DATA(self, Entity7DData)->partAbove = b->partAbove;
+  ENTITY_DATA(c, Entity7DData)->partBelow = self;
+  b->partAbove = self;
 }
 
 void Entity7C_FollowPart(struct Entity *a, struct Entity *b, s32 c)
@@ -56,7 +56,7 @@ void Entity7C_FollowPart(struct Entity *a, struct Entity *b, s32 c)
     a->posY += a->velY;
     a->velY -= 32;
     q = ENTITY_DATA(b, Entity7CData);
-    y = b->posY + q->unk_0C;
+    y = b->posY + q->partHeight;
     if (a->posY <= y)
     {
       a->velY = (y - a->posY) / 4;
@@ -109,12 +109,12 @@ struct Entity *Entity85_Spawn(struct Entity *a)
     f |= 0x100;
     p->flags = f;
     q = ENTITY_DATA(p, Entity85Data);
-    q->unk_00 = a;
+    q->partBelow = a;
     s = ENTITY_DATA(a, Entity85Data);
-    s->unk_04 = p;
-    q->unk_0C = 0x1000;
+    s->partAbove = p;
+    q->partHeight = 0x1000;
     p->posX = a->posX;
-    p->posY = a->posY + s->unk_0C;
+    p->posY = a->posY + s->partHeight;
     p->posZ = a->posZ;
     Sprite_SetPriorityOffset(p->sprite, 1);
     r = p;
@@ -129,11 +129,11 @@ struct Entity *Entity85_Spawn(struct Entity *a)
 void Entity85_Update(struct Entity *self)
 {
   struct Entity85Data *p = ENTITY_DATA(self, Entity85Data);
-  struct Entity85Data *q = ENTITY_DATA(ENTITY_DATA(self, Entity85Data)->unk_00, Entity85Data);
+  struct Entity85Data *q = ENTITY_DATA(ENTITY_DATA(self, Entity85Data)->partBelow, Entity85Data);
   u8 t;
-  Entity7C_FollowPart(self, ENTITY_DATA(self, Entity85Data)->unk_00, 0x80);
-  self->posZ = ENTITY_DATA(self, Entity85Data)->unk_00->posZ;
-  p->unk_0E = (ArcTan2(ENTITY_DATA(self, Entity85Data)->unk_00->posX - self->posX, q->unk_0C) >> 8) - 0x40;
-  t = ENTITY_DATA(self, Entity85Data)->unk_00->direction;
+  Entity7C_FollowPart(self, ENTITY_DATA(self, Entity85Data)->partBelow, 0x80);
+  self->posZ = ENTITY_DATA(self, Entity85Data)->partBelow->posZ;
+  p->tiltAngle = (ArcTan2(ENTITY_DATA(self, Entity85Data)->partBelow->posX - self->posX, q->partHeight) >> 8) - 0x40;
+  t = ENTITY_DATA(self, Entity85Data)->partBelow->direction;
   self->direction = t;
 }

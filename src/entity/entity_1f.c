@@ -1,35 +1,35 @@
 #include "global.h"
 
-void Entity7C_InitPreview(struct Entity7CInfo *a)
+void Entity7C_InitPreview(struct BestiaryPreviewWork *a)
 {
-  Sprite_InitEnemyMinPalettes(a->unk_00, 124, 3);
-  Sprite_SetAnim(a->unk_00, 0, gEntity7CAnimations[4]);
-  a->unk_20 = 0;
-  a->unk_24 = 0;
-  a->unk_28 = 0x1C00;
-  Sprite_InitEnemy(a->unk_04, 127);
-  Sprite_SetAnim(a->unk_04, 0, 1);
-  Sprite_SetPriorityOffset(a->unk_04, 1);
-  a->unk_2C = 0;
-  a->unk_30 = a->unk_24 + 0xC00;
-  a->unk_34 = 0xC00;
-  Sprite_InitEnemy(a->unk_08, 125);
-  Sprite_SetAnim(a->unk_08, 0, 2);
-  Sprite_SetPriorityOffset(a->unk_08, 2);
-  a->unk_38 = 0;
-  a->unk_3C = a->unk_30 + 0xE00;
+  Sprite_InitEnemyMinPalettes(a->sprite0, 124, 3);
+  Sprite_SetAnim(a->sprite0, 0, gEntity7CAnimations[4]);
+  a->offset0X = 0;
+  a->offset0Y = 0;
+  a->offset0Z = 0x1C00;
+  Sprite_InitEnemy(a->sprite1, 127);
+  Sprite_SetAnim(a->sprite1, 0, 1);
+  Sprite_SetPriorityOffset(a->sprite1, 1);
+  a->offset1X = 0;
+  a->offset1Y = a->offset0Y + 0xC00;
+  a->offset1Z = 0xC00;
+  Sprite_InitEnemy(a->sprite2, 125);
+  Sprite_SetAnim(a->sprite2, 0, 2);
+  Sprite_SetPriorityOffset(a->sprite2, 2);
+  a->offset2X = 0;
+  a->offset2Y = a->offset1Y + 0xE00;
   a->unk_40 = 0xE00;
-  Sprite_InitEnemy(a->unk_0C, 126);
-  Sprite_SetAnim(a->unk_0C, 0, 2);
-  Sprite_SetPriorityOffset(a->unk_0C, 3);
-  a->unk_44 = 0;
-  a->unk_48 = a->unk_3C + 0xB00;
+  Sprite_InitEnemy(a->sprite3, 126);
+  Sprite_SetAnim(a->sprite3, 0, 2);
+  Sprite_SetPriorityOffset(a->sprite3, 3);
+  a->offset3X = 0;
+  a->offset3Y = a->offset2Y + 0xB00;
   a->unk_4C = 0xB00;
-  Sprite_InitEnemy(a->unk_10, 127);
-  Sprite_SetAnim(a->unk_10, 0, 0);
-  Sprite_SetPriorityOffset(a->unk_10, 4);
-  a->unk_50 = 0;
-  a->unk_54 = a->unk_48 + 0xB00;
+  Sprite_InitEnemy(a->sprite4, 127);
+  Sprite_SetAnim(a->sprite4, 0, 0);
+  Sprite_SetPriorityOffset(a->sprite4, 4);
+  a->offset4X = 0;
+  a->offset4Y = a->offset3Y + 0xB00;
   a->unk_58 = 0xB00;
   a->unk_80 = 0;
   a->unk_84 = 0;
@@ -61,81 +61,81 @@ void Entity7C_PreviewPartFall(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3)
   }
 }
 
-void Entity7C_DrawPreview(struct Entity7CInfo *a, struct Vec3 *b)
+void Entity7C_DrawPreview(struct BestiaryPreviewWork *a, struct Vec3 *b)
 {
   struct Vec3 v;
   if (++a->unk_80 > 23)
   {
     a->unk_80 = 0;
   }
-  v.x = a->unk_20 + b->x;
-  ((struct Entity *) &v)->posX = a->unk_24 + b->y + a->unk_80 / 6 * 128;
-  ((struct Entity *) &v)->posY = a->unk_28 + b->z;
-  Sprite_ReloadPalettes(a->unk_00, 124);
-  Sprite_Draw(a->unk_00, &v, 0);
-  v.x = a->unk_2C + b->x;
-  ((struct Entity *) &v)->posX = a->unk_30 + b->y + a->unk_80 / 6 * 128;
-  ((struct Entity *) &v)->posY = a->unk_28 + b->z;
-  Sprite_Draw(a->unk_04, &v, 0);
-  ((struct Entity *) &v)->posX = a->unk_30 + a->unk_80 / 6 * 256;
-  Entity7C_PreviewPartFall(&a->unk_38, &a->unk_88, a->unk_40, ((struct Entity *) &v)->posX);
-  v.x = a->unk_38 + b->x;
-  ((struct Entity *) &v)->posX = a->unk_3C + b->y;
-  ((struct Entity *) &v)->posY = a->unk_28 + b->z;
-  Sprite_Draw(a->unk_08, &v, 0);
-  Entity7C_PreviewPartFall(&a->unk_44, &a->unk_8C, a->unk_4C, a->unk_3C);
-  v.x = a->unk_44 + b->x;
-  ((struct Entity *) &v)->posX = a->unk_48 + b->y;
-  ((struct Entity *) &v)->posY = a->unk_28 + b->z;
-  Sprite_Draw(a->unk_0C, &v, 0);
-  Entity7C_PreviewPartFall(&a->unk_50, &a->unk_90, a->unk_58, a->unk_48);
-  v.x = a->unk_50 + b->x;
-  ((struct Entity *) &v)->posX = a->unk_54 + b->y;
-  ((struct Entity *) &v)->posY = a->unk_28 + b->z;
-  Sprite_Draw(a->unk_10, &v, 0);
+  v.x = a->offset0X + b->x;
+  ((struct Entity *) &v)->posX = a->offset0Y + b->y + a->unk_80 / 6 * 128;
+  ((struct Entity *) &v)->posY = a->offset0Z + b->z;
+  Sprite_ReloadPalettes(a->sprite0, 124);
+  Sprite_Draw(a->sprite0, &v, 0);
+  v.x = a->offset1X + b->x;
+  ((struct Entity *) &v)->posX = a->offset1Y + b->y + a->unk_80 / 6 * 128;
+  ((struct Entity *) &v)->posY = a->offset0Z + b->z;
+  Sprite_Draw(a->sprite1, &v, 0);
+  ((struct Entity *) &v)->posX = a->offset1Y + a->unk_80 / 6 * 256;
+  Entity7C_PreviewPartFall(&a->offset2X, &a->unk_88, a->unk_40, ((struct Entity *) &v)->posX);
+  v.x = a->offset2X + b->x;
+  ((struct Entity *) &v)->posX = a->offset2Y + b->y;
+  ((struct Entity *) &v)->posY = a->offset0Z + b->z;
+  Sprite_Draw(a->sprite2, &v, 0);
+  Entity7C_PreviewPartFall(&a->offset3X, &a->unk_8C, a->unk_4C, a->offset2Y);
+  v.x = a->offset3X + b->x;
+  ((struct Entity *) &v)->posX = a->offset3Y + b->y;
+  ((struct Entity *) &v)->posY = a->offset0Z + b->z;
+  Sprite_Draw(a->sprite3, &v, 0);
+  Entity7C_PreviewPartFall(&a->offset4X, &a->unk_90, a->unk_58, a->offset3Y);
+  v.x = a->offset4X + b->x;
+  ((struct Entity *) &v)->posX = a->offset4Y + b->y;
+  ((struct Entity *) &v)->posY = a->offset0Z + b->z;
+  Sprite_Draw(a->sprite4, &v, 0);
 }
 
-void Entity80_InitPreview(struct Entity7CInfo *arg0)
+void Entity80_InitPreview(struct BestiaryPreviewWork *arg0)
 {
-  Sprite_InitEnemy(arg0->unk_00, 0x80);
-  Sprite_SetAnim(arg0->unk_00, 0, 1);
-  arg0->unk_20 = 0x200;
-  arg0->unk_24 = 0;
-  arg0->unk_28 = 0xC00;
+  Sprite_InitEnemy(arg0->sprite0, 0x80);
+  Sprite_SetAnim(arg0->sprite0, 0, 1);
+  arg0->offset0X = 0x200;
+  arg0->offset0Y = 0;
+  arg0->offset0Z = 0xC00;
   arg0->unk_80 = 0;
   arg0->unk_84 = 4;
   arg0->unk_88 = 0;
   arg0->unk_8C = 0;
 }
 
-void Entity80_PreviewState0(struct Entity7CInfo *arg0)
+void Entity80_PreviewState0(struct BestiaryPreviewWork *arg0)
 {
   s32 temp_r0;
-  if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+  if (Sprite_IsAnimDone(arg0->sprite0) != 0)
   {
     temp_r0 = arg0->unk_84 - 1;
     arg0->unk_84 = temp_r0;
     if (temp_r0 == 0)
     {
-      Sprite_SetAnim(arg0->unk_00, 0, 2);
+      Sprite_SetAnim(arg0->sprite0, 0, 2);
       arg0->unk_80 += 1;
       arg0->unk_8C = 0x300;
     }
   }
 }
 
-void Entity80_PreviewState1(struct Entity7CInfo *arg0)
+void Entity80_PreviewState1(struct BestiaryPreviewWork *arg0)
 {
   arg0->unk_88 = arg0->unk_88 + arg0->unk_8C;
   arg0->unk_8C -= 0x20;
-  if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+  if (Sprite_IsAnimDone(arg0->sprite0) != 0)
   {
-    Sprite_SetAnim(arg0->unk_00, 0, 3);
+    Sprite_SetAnim(arg0->sprite0, 0, 3);
     arg0->unk_80 += 1;
   }
 }
 
-void Entity80_PreviewState2(struct Entity7CInfo *arg0)
+void Entity80_PreviewState2(struct BestiaryPreviewWork *arg0)
 {
   arg0->unk_88 = arg0->unk_88 + arg0->unk_8C;
   arg0->unk_8C -= 0x20;
@@ -143,31 +143,31 @@ void Entity80_PreviewState2(struct Entity7CInfo *arg0)
   {
     arg0->unk_88 = 0;
     arg0->unk_90 = 0x78;
-    Sprite_SetAnim(arg0->unk_00, 0, 4);
+    Sprite_SetAnim(arg0->sprite0, 0, 4);
     arg0->unk_80 += 1;
   }
 }
 
-void Entity80_PreviewState3(struct Entity7CInfo *arg0)
+void Entity80_PreviewState3(struct BestiaryPreviewWork *arg0)
 {
   s32 temp_r0;
-  if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+  if (Sprite_IsAnimDone(arg0->sprite0) != 0)
   {
-    Sprite_Stop(arg0->unk_00);
+    Sprite_Stop(arg0->sprite0);
   }
   temp_r0 = arg0->unk_90 - 1;
   arg0->unk_90 = temp_r0;
   if (temp_r0 == 0)
   {
-    Sprite_SetAnim(arg0->unk_00, 0, 0);
+    Sprite_SetAnim(arg0->sprite0, 0, 0);
     arg0->unk_80 += 1;
   }
 }
 
-void Entity80_PreviewState4(struct Entity7CInfo *arg0)
+void Entity80_PreviewState4(struct BestiaryPreviewWork *arg0)
 {
   u8 *temp_r1;
-  if (*((u16 *) (&arg0->unk_00->unk_0C)) == 5)
+  if (*((u16 *) (&arg0->sprite0->frame)) == 5)
   {
     arg0->unk_8C = 0x100;
     temp_r1 = &arg0->unk_80;
@@ -175,35 +175,35 @@ void Entity80_PreviewState4(struct Entity7CInfo *arg0)
   }
 }
 
-void Entity80_PreviewState5(struct Entity7CInfo *arg0)
+void Entity80_PreviewState5(struct BestiaryPreviewWork *arg0)
 {
   arg0->unk_88 = arg0->unk_88 + arg0->unk_8C;
   arg0->unk_8C -= 0x10;
-  if (Sprite_IsAnimDone(arg0->unk_00) != 0)
+  if (Sprite_IsAnimDone(arg0->sprite0) != 0)
   {
-    Sprite_Stop(arg0->unk_00);
+    Sprite_Stop(arg0->sprite0);
   }
   if (arg0->unk_88 <= 0)
   {
     arg0->unk_80 = 0;
     arg0->unk_84 = 4;
     arg0->unk_88 = 0;
-    Sprite_SetAnim(arg0->unk_00, 0, 1);
+    Sprite_SetAnim(arg0->sprite0, 0, 1);
   }
 }
 
 typedef void (*F1_0048C8)(u8 *);
 typedef struct { F1_0048C8 f[6]; } FT_0048C8;
 
-void Entity80_DrawPreview(struct Entity7CInfo *arg0, struct Vec3 *arg1)
+void Entity80_DrawPreview(struct BestiaryPreviewWork *arg0, struct Vec3 *arg1)
 {
   FT_0048C8 t = *((const FT_0048C8 *) &gEntity80PreviewStateFuncs);
   struct Vec3 v;
   t.f[arg0->unk_80](arg0);
-  v.x = arg1->x + arg0->unk_20;
-  ((struct Entity *) &v)->posX = arg1->y + arg0->unk_24 + arg0->unk_88;
-  ((struct Entity *) &v)->posY = arg1->z + arg0->unk_28;
-  Sprite_Draw(arg0->unk_00, &v, 0);
+  v.x = arg1->x + arg0->offset0X;
+  ((struct Entity *) &v)->posX = arg1->y + arg0->offset0Y + arg0->unk_88;
+  ((struct Entity *) &v)->posY = arg1->z + arg0->offset0Z;
+  Sprite_Draw(arg0->sprite0, &v, 0);
 }
 
 void Entity1F_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
@@ -235,7 +235,7 @@ struct Entity *Entity1F_SpawnType(struct Entity *self, s32 arg1)
   {
     temp_r5->unk_08 = 0x12C;
   }
-  ENTITY_DATA(temp_r0, Entity1FData)->unk_00 = 0;
+  ENTITY_DATA(temp_r0, Entity1FData)->timer = 0;
   temp_r0->direction = Random_Next() & 6;
   temp_r0->state = 1;
   return temp_r0;

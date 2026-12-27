@@ -8,22 +8,22 @@ void EntityA2_DrawScaled(u8 *a)
   if (t <= 0xFF)
   {
     ((void (*)(s16 a, s16 b, void *c)) Affine_SetScale)(t, t, m);
-    k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-    Sprite_SetAffine(((struct EntityA2Info2 *) a)->unk_34, k, 0);
-    Sprite_DrawAffine(((struct EntityA2Info2 *) a)->unk_34, a + 4, ((struct EntityA2Info2 *) a)->unk_2F);
+    k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
+    Sprite_SetAffine(((struct EntityA2Info2 *) a)->sprite, k, 0);
+    Sprite_DrawAffine(((struct EntityA2Info2 *) a)->sprite, a + 4, ((struct EntityA2Info2 *) a)->direction);
   }
   else
   {
     if (t > 0x100)
     {
       ((void (*)(s16 a, s16 b, void *c)) Affine_SetScale)(t, t, m);
-      k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
-      Sprite_SetAffine(((struct EntityA2Info2 *) a)->unk_34, k, 1);
-      Sprite_DrawAffine(((struct EntityA2Info2 *) a)->unk_34, a + 4, ((struct EntityA2Info2 *) a)->unk_2F);
+      k = ((s32 (*)(u16 a, u16 b, u16 c, u16 d)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
+      Sprite_SetAffine(((struct EntityA2Info2 *) a)->sprite, k, 1);
+      Sprite_DrawAffine(((struct EntityA2Info2 *) a)->sprite, a + 4, ((struct EntityA2Info2 *) a)->direction);
     }
     else
     {
-      Sprite_Draw(((struct EntityA2Info2 *) a)->unk_34, a + 4, ((struct EntityA2Info2 *) a)->unk_2F);
+      Sprite_Draw(((struct EntityA2Info2 *) a)->sprite, a + 4, ((struct EntityA2Info2 *) a)->direction);
     }
   }
 }
@@ -46,8 +46,8 @@ struct Entity *EntityA2_SpawnInFront(struct Entity *self)
   e->posX += self->posX;
   e->posY += self->posY;
   e->posZ += self->posZ;
-  p->unk_00 = 10;
-  p->unk_08 = self;
+  p->timer = 10;
+  p->owner = self;
   if (IsWorld10())
   {
     Entity_ScaleStatsPercent(e, 120);
@@ -58,33 +58,33 @@ struct Entity *EntityA2_SpawnInFront(struct Entity *self)
 void EntityA2_Update(struct Entity *p)
 {
   struct EntityA2Data *q = ENTITY_DATA(p, EntityA2Data);
-  if (*((u16 *) (&q->unk_08->active)) != 0x3903)
+  if (*((u16 *) (&q->owner->active)) != 0x3903)
   {
     StatsPool_Free(p->stats);
     Sprite_Free(p->sprite);
     Entity_Clear(p);
     return;
   }
-  if (q->unk_00 <= 0)
+  if (q->timer <= 0)
   {
-    if (Entity_CheckPlayerContact(p, (q->unk_02 >> 3 & 1) == 0, 0))
+    if (Entity_CheckPlayerContact(p, (q->flags >> 3 & 1) == 0, 0))
     {
-      q->unk_02 |= 8;
+      q->flags |= 8;
     }
     else
     {
-      q->unk_02 &= 0xFFF7;
+      q->flags &= 0xFFF7;
     }
   }
   else
   {
-    q->unk_00--;
+    q->timer--;
   }
   if (Sprite_IsAnimDone(p->sprite))
   {
     Sprite_Stop(p->sprite);
   }
-  if (q->unk_02 & 0x100)
+  if (q->flags & 0x100)
   {
     StatsPool_Free(p->stats);
     Sprite_Free(p->sprite);

@@ -22,14 +22,14 @@ struct Entity *Entity7F_Spawn(struct Entity *a)
     f |= 0x100;
     p->flags = f;
     q = ENTITY_DATA(p, Entity7FData);
-    q->unk_00 = a;
+    q->partBelow = a;
     s = ENTITY_DATA(a, Entity7FData);
-    s->unk_04 = p;
-    q->unk_0C = 0xE00;
+    s->partAbove = p;
+    q->partHeight = 0xE00;
     p->posX = a->posX;
-    p->posY = a->posY + s->unk_0C;
+    p->posY = a->posY + s->partHeight;
     p->posZ = a->posZ;
-    q->unk_08 = 300;
+    q->timer = 300;
     p->stats->unk_00 = 1;
     Sprite_SetPriorityOffset(p->sprite, 6);
     r = p;
@@ -44,15 +44,15 @@ struct Entity *Entity7F_Spawn(struct Entity *a)
 void Entity7F_Update(struct Entity *self)
 {
   struct Entity7FData *p = ENTITY_DATA(self, Entity7FData);
-  struct Entity7FData *q = ENTITY_DATA(ENTITY_DATA(self, Entity7FData)->unk_00, Entity7FData);
-  Entity7C_FollowPart(self, ENTITY_DATA(self, Entity7FData)->unk_00, 0x600);
-  if (ENTITY_DATA(self, Entity7FData)->unk_00)
+  struct Entity7FData *q = ENTITY_DATA(ENTITY_DATA(self, Entity7FData)->partBelow, Entity7FData);
+  Entity7C_FollowPart(self, ENTITY_DATA(self, Entity7FData)->partBelow, 0x600);
+  if (ENTITY_DATA(self, Entity7FData)->partBelow)
   {
-    p->unk_0E = (ArcTan2(ENTITY_DATA(self, Entity7FData)->unk_00->posX - self->posX, q->unk_0C) >> 8) - 0x40;
+    p->tiltAngle = (ArcTan2(ENTITY_DATA(self, Entity7FData)->partBelow->posX - self->posX, q->partHeight) >> 8) - 0x40;
   }
   else
   {
-    if (--p->unk_08 == 0)
+    if (--p->timer == 0)
     {
       Entity8A_Spawn(&self->posX, 0x100);
       m4aSongNumStart(0x109);

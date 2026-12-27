@@ -4,10 +4,10 @@ void Entity23_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity23Data *temp_r4;
   temp_r4 = ENTITY_DATA(arg1, Entity23Data);
-  if (!(0x80 & temp_r4->unk_02))
+  if (!(0x80 & temp_r4->flags))
   {
     Entity_SetKnockbackScaled(arg1, arg2, 2, 1);
-    temp_r4->unk_02 = 0x10 | temp_r4->unk_02;
+    temp_r4->flags = 0x10 | temp_r4->flags;
   }
 }
 
@@ -17,14 +17,14 @@ void Entity23_Draw(struct Entity *arg0)
   struct Entity23Data *temp_r5;
   temp_r5 = ENTITY_DATA(arg0, Entity23Data);
   Entity_DrawWithHpBar(arg0);
-  if (!(0x80 & temp_r5->unk_02))
+  if (!(0x80 & temp_r5->flags))
   {
     return;
   }
-  if (!(0x100 & temp_r5->unk_02))
+  if (!(0x100 & temp_r5->flags))
   {
-    temp_r0 = temp_r5->unk_08;
-    if (temp_r5->unk_08 != 0)
+    temp_r0 = temp_r5->overlaySprite;
+    if (temp_r5->overlaySprite != 0)
     {
       Sprite_DrawBlend(temp_r0, &arg0->posX, 0);
     }
@@ -48,10 +48,10 @@ struct Entity *Entity23_SpawnVariant(struct Entity *self, s32 arg1)
   Sprite_SetShadowSize3(p->sprite);
   Sprite_SetAnim(p->sprite, p->direction, 2);
   q = ENTITY_DATA(p, Entity23Data);
-  q->unk_08 = ((s32 (*)(u8 *)) Pickup_CreateOverlaySprite)(p);
-  q->unk_00 = 0;
-  q->unk_06 = ((struct Entity23Stats *) p->stats)->unk_00;
-  q->unk_02 |= 0x80;
+  q->overlaySprite = ((s32 (*)(u8 *)) Pickup_CreateOverlaySprite)(p);
+  q->timer = 0;
+  q->savedHp = ((struct Entity23Stats *) p->stats)->hp;
+  q->flags |= 0x80;
   p->flags |= 0x100000;
   p->flags |= 0x20000;
   p->flags |= 0x80000000;

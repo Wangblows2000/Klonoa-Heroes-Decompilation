@@ -20,7 +20,7 @@ struct Entity *Entity7A_Spawn(struct Entity *self, struct Vec3 *arg1, struct Vec
   Sprite_SetShadowSize3(temp_r0->sprite);
   Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
   Entity_SetHitboxSize(temp_r0, 8, 0x10);
-  ENTITY_DATA(temp_r0, Entity7AData)->unk_00 = self;
+  ENTITY_DATA(temp_r0, Entity7AData)->parent = self;
   ENTITY_DATA(temp_r0, Entity7AData)->unk_04 = arg3;
   temp_r0->posX = arg1->x;
   temp_r0->posY = arg1->y;
@@ -55,7 +55,7 @@ void Entity7A_State2(struct Entity *self)
 {
   struct Vec3 v;
   struct Vec3 w;
-  struct Entity *p = ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_00;
+  struct Entity *p = ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->parent;
   ((s32 *) &v)[0] = p->posX + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 + 0x40 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
   ((s32 *) &v)[1] = 0;
   ((s32 *) &v)[2] = p->posZ + (gSineTable[(M2C_FIELD(p, s32 *, 0x44) >> 8) + ((struct Entity7AData *) ENTITY_DATA(self, Entity7AData))->unk_04 & 0xFF] >> 4) * (M2C_FIELD(p, s32 *, 0x48) >> 8);
@@ -93,7 +93,7 @@ void Entity7A_Update(struct Entity *self)
   s32 d;
   struct Entity *t;
   struct Stats *q;
-  struct Entity *p = ENTITY_DATA(self, Entity7AData)->unk_00;
+  struct Entity *p = ENTITY_DATA(self, Entity7AData)->parent;
   if (*((u16 *) (&p->active)) != 0x7503)
   {
     StatsPool_Free(self->stats);
@@ -101,7 +101,7 @@ void Entity7A_Update(struct Entity *self)
     Entity_Clear(self);
     return;
   }
-  t = Entity_CheckPlayerContact(self, !(((u32) ENTITY_DATA(self, Entity7AData)->unk_08) >> 3 & 1), &d);
+  t = Entity_CheckPlayerContact(self, !(((u32) ENTITY_DATA(self, Entity7AData)->flags) >> 3 & 1), &d);
   if (t != 0)
   {
     if (self->state > 1)
@@ -109,11 +109,11 @@ void Entity7A_Update(struct Entity *self)
       d = Entity_GetDirection8ToPlayer(p);
     }
     Player_RequestKnockback(t, d, 3, 1);
-    ENTITY_DATA(self, Entity7AData)->unk_08 |= 8;
+    ENTITY_DATA(self, Entity7AData)->flags |= 8;
   }
   else
   {
-    ENTITY_DATA(self, Entity7AData)->unk_08 &= ~8;
+    ENTITY_DATA(self, Entity7AData)->flags &= ~8;
   }
   gEntity7AStateTable[self->state](self);
   if (self->active == 0)

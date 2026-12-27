@@ -3,7 +3,7 @@
 struct Entity *Entity6B_SpawnFromParent(struct Entity *arg0, struct Entity *arg1, struct Vec3 *arg2, s32 arg3)
 {
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   struct Entity6BData *temp_r1;
   temp_r0 = Entity_CreateEnemy(0x6B, arg0);
   if (temp_r0 == 0)
@@ -23,13 +23,13 @@ struct Entity *Entity6B_SpawnFromParent(struct Entity *arg0, struct Entity *arg1
   temp_r0->accelY = arg2->y;
   temp_r0->accelZ = arg2->z;
   temp_r1 = ENTITY_DATA(temp_r0, Entity6BData);
-  temp_r1->unk_02 = 0x2000 | temp_r1->unk_02;
-  temp_r1->unk_08 = arg1;
+  temp_r1->flags = 0x2000 | temp_r1->flags;
+  temp_r1->parent = arg1;
   temp_r1->unk_06 = arg3;
   temp_r0->state = 2;
   temp_r0->substate = 4;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->unk_02 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->unk_16;
   temp_r0->stats->unk_00 = temp_r0_2->unk_16;
   if (IsWorld10() != 0)
   {
@@ -42,7 +42,7 @@ struct Entity *Entity6B_SpawnFromParent(struct Entity *arg0, struct Entity *arg1
 struct Entity *Entity3F_SpawnChildState3(struct Entity *arg0, struct Entity *arg1)
 {
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   struct Entity3FData *temp_r1;
   temp_r0 = Entity_CreateEnemy(0x3F, arg0);
   if (temp_r0 == 0)
@@ -59,14 +59,14 @@ struct Entity *Entity3F_SpawnChildState3(struct Entity *arg0, struct Entity *arg
   temp_r0->posY = arg1->posY;
   temp_r0->posZ = arg1->posZ;
   temp_r1 = ENTITY_DATA(temp_r0, Entity3FData);
-  temp_r1->unk_02 = 0x2000;
-  temp_r1->unk_05 = 0;
-  temp_r1->unk_08 = arg1;
+  temp_r1->flags = 0x2000;
+  temp_r1->formationPhase = 0;
+  temp_r1->linkedEntity = arg1;
   temp_r0->state = 3;
   temp_r0->substate = 2;
   temp_r0->stats->unk_00 = (u16) arg1->stats->unk_00;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->unk_02 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->unk_16;
   temp_r0->stats->unk_00 = temp_r0_2->unk_16;
   if (IsWorld10() != 0)
   {
@@ -79,7 +79,7 @@ struct Entity *Entity3F_SpawnChildState3(struct Entity *arg0, struct Entity *arg
 struct Entity *Entity3F_SpawnChildState4(struct Entity *arg0, struct Entity *arg1, s32 arg2)
 {
   struct Entity *temp_r0;
-  struct EnemyStatsInfo *temp_r0_2;
+  struct EnemyStatsEntry *temp_r0_2;
   struct Entity3FData *temp_r1;
   temp_r0 = Entity_CreateEnemy(0x3F, arg0);
   if (temp_r0 == 0)
@@ -96,14 +96,14 @@ struct Entity *Entity3F_SpawnChildState4(struct Entity *arg0, struct Entity *arg
   temp_r0->posY = arg1->posY;
   temp_r0->posZ = arg1->posZ;
   temp_r1 = ENTITY_DATA(temp_r0, Entity3FData);
-  temp_r1->unk_02 = 0x2000 | temp_r1->unk_02;
-  temp_r1->unk_08 = arg1;
+  temp_r1->flags = 0x2000 | temp_r1->flags;
+  temp_r1->linkedEntity = arg1;
   temp_r1->unk_06 = arg2;
   temp_r0->state = 4;
   temp_r0->substate = 2;
   temp_r0->stats->unk_00 = (u16) arg1->stats->unk_00;
   temp_r0_2 = EnemyStats_GetEntry(0, temp_r0->type);
-  temp_r0->stats->unk_02 = temp_r0_2->unk_16;
+  temp_r0->stats->maxHp = temp_r0_2->unk_16;
   temp_r0->stats->unk_00 = temp_r0_2->unk_16;
   if (IsWorld10() != 0)
   {
@@ -117,10 +117,10 @@ void Entity64_DrawScaled(struct Entity *arg0)
 {
   u16 m[4];
   s32 c;
-  if (ENTITY_DATA(arg0, Entity64Data)->unk_0C != 0x100)
+  if (ENTITY_DATA(arg0, Entity64Data)->scale != 0x100)
   {
-    ((void (*)(s16, s16, void *)) Affine_SetScale)(ENTITY_DATA(arg0, Entity64Data)->unk_0C, ENTITY_DATA(arg0, Entity64Data)->unk_0C, m);
-    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
+    ((void (*)(s16, s16, void *)) Affine_SetScale)(ENTITY_DATA(arg0, Entity64Data)->scale, ENTITY_DATA(arg0, Entity64Data)->scale, m);
+    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
     Sprite_SetAffine(arg0->sprite, c, 0);
     Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
   }
@@ -153,10 +153,10 @@ struct Entity *Entity64_SpawnProjectile(struct Vec3 *arg0, struct Vec3 *arg1, s3
   temp_r0->velX = arg1->x;
   temp_r0->velZ = arg1->z;
   temp_r0->direction = 0U;
-  ENTITY_DATA(temp_r0, Entity64Data)->unk_00 = 2;
-  ENTITY_DATA(temp_r0, Entity64Data)->unk_04 = 0x12C;
-  ENTITY_DATA(temp_r0, Entity64Data)->unk_08 = 0;
-  ENTITY_DATA(temp_r0, Entity64Data)->unk_0C = 0x100;
+  ENTITY_DATA(temp_r0, Entity64Data)->phase = 2;
+  ENTITY_DATA(temp_r0, Entity64Data)->lifeTimer = 0x12C;
+  ENTITY_DATA(temp_r0, Entity64Data)->pulseAngle = 0;
+  ENTITY_DATA(temp_r0, Entity64Data)->scale = 0x100;
   if (arg2 == 1)
   {
     Sprite_SetAnim(temp_r0->sprite, (s8) ((u8) temp_r0->direction), 1);
@@ -184,10 +184,10 @@ struct Entity *Entity64_SpawnProjectile(struct Vec3 *arg0, struct Vec3 *arg1, s3
 void Entity64_Update(struct Entity *self)
 {
   s32 tmp;
-  if (ENTITY_DATA(self, Entity64Data)->unk_00 == 2 && Entity_CheckPlayerContact(self, 1, &tmp) != 0)
+  if (ENTITY_DATA(self, Entity64Data)->phase == 2 && Entity_CheckPlayerContact(self, 1, &tmp) != 0)
   {
     self->velX = (self->velZ = 0);
-    ENTITY_DATA(self, Entity64Data)->unk_00 -= 1;
+    ENTITY_DATA(self, Entity64Data)->phase -= 1;
     Sprite_SetAnim(self->sprite, self->direction, 0);
   }
   if (CollisionMap_GetWallTypeAt(self->posX + self->velX, self->posZ + self->velZ) == 0)
@@ -197,28 +197,28 @@ void Entity64_Update(struct Entity *self)
   }
   else
   {
-    if (ENTITY_DATA(self, Entity64Data)->unk_00 == 2)
+    if (ENTITY_DATA(self, Entity64Data)->phase == 2)
     {
-      ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+      ENTITY_DATA(self, Entity64Data)->phase = 1;
       Sprite_SetAnim(self->sprite, self->direction, 0);
     }
   }
-  if (self->stats->unk_00 <= 0 && ENTITY_DATA(self, Entity64Data)->unk_00 == 2)
+  if (self->stats->unk_00 <= 0 && ENTITY_DATA(self, Entity64Data)->phase == 2)
   {
-    ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+    ENTITY_DATA(self, Entity64Data)->phase = 1;
     Sprite_SetAnim(self->sprite, self->direction, 0);
   }
-  ENTITY_DATA(self, Entity64Data)->unk_04 -= 1;
-  if (ENTITY_DATA(self, Entity64Data)->unk_04 <= 0 && ENTITY_DATA(self, Entity64Data)->unk_00 == 2)
+  ENTITY_DATA(self, Entity64Data)->lifeTimer -= 1;
+  if (ENTITY_DATA(self, Entity64Data)->lifeTimer <= 0 && ENTITY_DATA(self, Entity64Data)->phase == 2)
   {
-    ENTITY_DATA(self, Entity64Data)->unk_00 = 1;
+    ENTITY_DATA(self, Entity64Data)->phase = 1;
     Sprite_SetAnim(self->sprite, self->direction, 0);
   }
-  if (ENTITY_DATA(self, Entity64Data)->unk_00 == 1 && Sprite_IsAnimDone(self->sprite) != 0)
+  if (ENTITY_DATA(self, Entity64Data)->phase == 1 && Sprite_IsAnimDone(self->sprite) != 0)
   {
-    ENTITY_DATA(self, Entity64Data)->unk_00 -= 1;
+    ENTITY_DATA(self, Entity64Data)->phase -= 1;
   }
-  if (ENTITY_DATA(self, Entity64Data)->unk_00 == 0)
+  if (ENTITY_DATA(self, Entity64Data)->phase == 0)
   {
     StatsPool_Free(self->stats);
     Sprite_Free(self->sprite);
@@ -226,7 +226,7 @@ void Entity64_Update(struct Entity *self)
   }
   else
   {
-    ENTITY_DATA(self, Entity64Data)->unk_08 = ENTITY_DATA(self, Entity64Data)->unk_08 + 6 & 0xFF;
-    ENTITY_DATA(self, Entity64Data)->unk_0C = (gSineTable[ENTITY_DATA(self, Entity64Data)->unk_08 & 0xFF] >> 4) / 8 + 0xE0;
+    ENTITY_DATA(self, Entity64Data)->pulseAngle = ENTITY_DATA(self, Entity64Data)->pulseAngle + 6 & 0xFF;
+    ENTITY_DATA(self, Entity64Data)->scale = (gSineTable[ENTITY_DATA(self, Entity64Data)->pulseAngle & 0xFF] >> 4) / 8 + 0xE0;
   }
 }

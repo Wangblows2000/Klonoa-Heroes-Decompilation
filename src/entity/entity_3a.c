@@ -7,18 +7,18 @@ void Entity3A_DrawForms1And2(struct Entity *e)
   s32 y;
   Sprite_ReloadPalettes(e->sprite, e->type);
   z = e->posZ >> 8;
-  y = z - (e->posY >> 8) - gInput.unk_64;
+  y = z - (e->posY >> 8) - gInput.scrollY;
   if (y < -32)
   {
-    x = (e->posX >> 8) - gInput.unk_62;
-    y = z - gInput.unk_64;
+    x = (e->posX >> 8) - gInput.scrollX;
+    y = z - gInput.scrollY;
     ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(e->sprite, e->direction, x, y);
   }
   else
-    if (y > gGameState.unk_E6 + 64)
+    if (y > gGameState.viewHeight + 64)
   {
-    x = (e->posX >> 8) - gInput.unk_62;
-    y = z - gInput.unk_64;
+    x = (e->posX >> 8) - gInput.scrollX;
+    y = z - gInput.scrollY;
     ((void (*)(u8 *, s32, s16, s16)) Sprite_AnimateOffscreen)(e->sprite, e->direction, x, y);
   }
   else
@@ -37,7 +37,7 @@ void Entity3A_DrawStretched(struct Entity *arg0)
     if (s != 0x100)
     {
       Affine_SetScale(s, 0x100, m);
-      s = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EntityA2Info *) m)->unk_00, ((struct EntityA2Info *) m)->unk_02, ((struct EntityA2Info *) m)->unk_04, ((struct EntityA2Info *) m)->unk_06);
+      s = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct ScaleMatrix *) m)->pa, ((struct ScaleMatrix *) m)->pb, ((struct ScaleMatrix *) m)->pc, ((struct ScaleMatrix *) m)->pd);
       Sprite_SetAffine(arg0->sprite, s, 0);
       Sprite_DrawAffine(arg0->sprite, &arg0->posX, arg0->direction);
     }
@@ -50,8 +50,8 @@ void Entity3A_DrawStretched(struct Entity *arg0)
 
 s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
 {
-  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.unk_64;
-  switch (arg0->sprite->unk_10)
+  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.scrollY;
+  switch (arg0->sprite->anim)
   {
     case 0:
 
@@ -79,7 +79,7 @@ s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
 
     case 19:
       def:
-    if (y < -0x20 || y > gGameState.unk_E6 + 0x40)
+    if (y < -0x20 || y > gGameState.viewHeight + 0x40)
     {
       return 0;
     }
@@ -89,7 +89,7 @@ s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
     case 10:
       if (((u8) arg0->direction) <= 1 || arg0->direction == 7)
     {
-      if (y < -0x34 || y > gGameState.unk_E6 + 0x40)
+      if (y < -0x34 || y > gGameState.viewHeight + 0x40)
       {
         return 0;
       }
@@ -98,7 +98,7 @@ s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
     {
       if (((u8) (arg0->direction - 3)) <= 2)
       {
-        if (y < -0x10 || y > gGameState.unk_E6 + 0x48)
+        if (y < -0x10 || y > gGameState.viewHeight + 0x48)
         {
           return 0;
         }
@@ -113,7 +113,7 @@ s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
     case 1:
 
     case 3:
-      if (y < -0x20 || y > gGameState.unk_E6 + 0x48)
+      if (y < -0x20 || y > gGameState.viewHeight + 0x48)
     {
       return 0;
     }
@@ -124,7 +124,7 @@ s32 Entity3A_IsForm3OnScreen(struct Entity *arg0)
     case 8:
 
     case 9:
-      if (y < -0x40 || y > gGameState.unk_E6 + 0x40)
+      if (y < -0x40 || y > gGameState.viewHeight + 0x40)
     {
       return 0;
     }
@@ -144,8 +144,8 @@ void Entity3A_DrawForm3(struct Entity *arg0)
   }
   else
   {
-    s32 x = (arg0->posX >> 8) - gInput.unk_62;
-    s32 y = (arg0->posZ >> 8) - gInput.unk_64;
+    s32 x = (arg0->posX >> 8) - gInput.scrollX;
+    s32 y = (arg0->posZ >> 8) - gInput.scrollY;
     ((void (*)(void *, s32, s16, s16)) Sprite_AnimateOffscreen)(arg0->sprite, arg0->direction, x, y);
   }
 }

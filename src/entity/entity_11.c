@@ -6,7 +6,7 @@ s32 Entity11_IsPlayerInRange(struct Entity *arg0, struct Entity *arg1)
   u8 *temp_r1;
   if (!(8 & *((u16 *) (&arg1->state))))
   {
-    temp_r1 = ((struct Entity11Stats *) arg0->stats)->unk_20;
+    temp_r1 = ((struct Entity11Stats *) arg0->stats)->placement;
     if (4 & *((u16 *) (&arg1->state)))
     {
       var_r1 = M2C_FIELD(temp_r1, s32 *, 0x10);
@@ -57,7 +57,7 @@ void Entity11_OnHit(s32 arg0, struct Entity *arg1, s32 arg2)
 s16 Entity11_GetParam16(struct Entity *self)
 {
   u16 var_r1;
-  struct EnemyStatsInfo *temp_r0;
+  struct EnemyStatsEntry *temp_r0;
   temp_r0 = EnemyStats_GetEntry(0, self->type);
   var_r1 = temp_r0->unk_16;
   if (((s32) ((s16) temp_r0->unk_16)) <= 0)
@@ -70,7 +70,7 @@ s16 Entity11_GetParam16(struct Entity *self)
 s16 Entity11_GetParam1E(struct Entity *self)
 {
   u16 var_r1;
-  struct EnemyStatsInfo *temp_r0;
+  struct EnemyStatsEntry *temp_r0;
   temp_r0 = EnemyStats_GetEntry(0, self->type);
   var_r1 = temp_r0->unk_1E;
   if (((s32) ((s16) ((u16) temp_r0->unk_1E))) <= 0)

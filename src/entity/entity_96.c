@@ -5,17 +5,17 @@ void Entity96_DrawDoubleScale(struct Entity *arg0)
   u16 v[4];
   struct Vec3 p;
   s32 c;
-  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.unk_64;
-  if (y >= -64 && y <= gGameState.unk_E6 + 64)
+  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.scrollY;
+  if (y >= -64 && y <= gGameState.viewHeight + 64)
   {
-    ((struct Entity96Info *) v)->unk_00 = 0x80;
-    ((struct Entity96Info *) v)->unk_02 = 0;
-    ((struct Entity96Info *) v)->unk_04 = 0;
-    ((struct Entity96Info *) v)->unk_06 = 0x80;
+    ((struct DoubleScaleMatrix *) v)->pa = 0x80;
+    ((struct DoubleScaleMatrix *) v)->pb = 0;
+    ((struct DoubleScaleMatrix *) v)->pc = 0;
+    ((struct DoubleScaleMatrix *) v)->pd = 0x80;
     p.x = arg0->posX;
     ((struct Entity *) &p)->posX = arg0->posY;
     ((struct Entity *) &p)->posY = arg0->posZ - 0x2000;
-    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct Entity96Info *) v)->unk_00, ((struct Entity96Info *) v)->unk_02, ((struct Entity96Info *) v)->unk_04, ((struct Entity96Info *) v)->unk_06);
+    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct DoubleScaleMatrix *) v)->pa, ((struct DoubleScaleMatrix *) v)->pb, ((struct DoubleScaleMatrix *) v)->pc, ((struct DoubleScaleMatrix *) v)->pd);
     Sprite_SetAffine(arg0->sprite, c, 1);
     Sprite_DrawAffine(arg0->sprite, &p, arg0->direction);
   }
@@ -26,17 +26,17 @@ void Entity96_DrawEnlarged(struct Entity *arg0)
   u16 v[4];
   struct Vec3 p;
   s32 c;
-  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.unk_64;
-  if (y >= -64 && y <= gGameState.unk_E6 + 64)
+  s32 y = (arg0->posZ >> 8) - (arg0->posY >> 8) - gInput.scrollY;
+  if (y >= -64 && y <= gGameState.viewHeight + 64)
   {
-    ((struct Entity96Info2 *) v)->unk_00 = 0xC0;
-    ((struct Entity96Info2 *) v)->unk_02 = 0;
-    ((struct Entity96Info2 *) v)->unk_04 = 0;
-    ((struct Entity96Info2 *) v)->unk_06 = 0xC0;
+    ((struct EnlargedMatrix *) v)->pa = 0xC0;
+    ((struct EnlargedMatrix *) v)->pb = 0;
+    ((struct EnlargedMatrix *) v)->pc = 0;
+    ((struct EnlargedMatrix *) v)->pd = 0xC0;
     p.x = arg0->posX;
     ((struct Entity *) &p)->posX = arg0->posY;
     ((struct Entity *) &p)->posY = arg0->posZ - 0x1400;
-    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct Entity96Info2 *) v)->unk_00, ((struct Entity96Info2 *) v)->unk_02, ((struct Entity96Info2 *) v)->unk_04, ((struct Entity96Info2 *) v)->unk_06);
+    c = ((s32 (*)(u16, u16, u16, u16)) Oam_AllocAffine)(((struct EnlargedMatrix *) v)->pa, ((struct EnlargedMatrix *) v)->pb, ((struct EnlargedMatrix *) v)->pc, ((struct EnlargedMatrix *) v)->pd);
     Sprite_SetAffine(arg0->sprite, c, 1);
     Sprite_DrawAffine(arg0->sprite, &p, arg0->direction);
   }
@@ -79,13 +79,13 @@ void Entity96_Update(struct Entity *self)
 {
   s32 sp0;
   struct Entity *temp_r0;
-  if (!(ENTITY_DATA((struct Entity *) self, Entity96Data)->unk_08 & 8))
+  if (!(ENTITY_DATA((struct Entity *) self, Entity96Data)->flags & 8))
   {
     temp_r0 = Entity_CheckPlayerContact(self, 1, &sp0);
     if (temp_r0 != 0)
     {
       Player_RequestKnockback(temp_r0, sp0, 2, 1);
-      ENTITY_DATA((struct Entity *) self, Entity96Data)->unk_08 |= 8;
+      ENTITY_DATA((struct Entity *) self, Entity96Data)->flags |= 8;
     }
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)

@@ -5,8 +5,8 @@ void FloorGrid_SetupDisplay(void)
   IoRegs_Set(0x0400000C, 0x1F0EU);
   IoRegs_Set(0x04000050, 0xA44U);
   IoRegs_Set(0x04000052, 0x1010U);
-  IoRegs_Set(0x04000040, (u16) gGameState.unk_E4);
-  IoRegs_Set(0x04000044, (u16) gGameState.unk_E6);
+  IoRegs_Set(0x04000040, (u16) gGameState.viewWidth);
+  IoRegs_Set(0x04000044, (u16) gGameState.viewHeight);
   IoRegs_Set(0x04000048, 0xFF00 & IoRegs_Get(0x04000048) | 0x3F);
   IoRegs_Set(0x0400004A, 0xFF00 & IoRegs_Get(0x0400004A) | 0x1B);
   IoRegs_Set(0x04000000, 0x9FFF & IoRegs_Get(0x04000000) | 0x2000);
@@ -16,20 +16,20 @@ void FloorGrid_Init(void)
 {
   struct Vec2 *g = (struct Vec2 *) gSharedWork;
   struct MapLayers *h = &gMapLayers;
-  struct FloorGridInfo *d;
-  g->x = h->unk_08;
+  struct FloorGridInitDmaRegs *d;
+  g->x = h->collision;
   d = 0x040000D4;
-  d->unk_00 = g->x;
-  d->unk_04 = ((u8 *) g) + 8;
-  d->unk_08 = 0x84000040;
-  d->unk_08;
-  h->unk_08 = ((u8 *) g) + 8;
+  d->src = g->x;
+  d->dst = ((u8 *) g) + 8;
+  d->cnt = 0x84000040;
+  d->cnt;
+  h->collision = ((u8 *) g) + 8;
   {
     volatile u32 z = 0;
-    d->unk_00 = &z;
-    d->unk_04 = ((u8 *) g) + 0x108;
-    d->unk_08 = 0x85000040;
-    d->unk_08;
+    d->src = &z;
+    d->dst = ((u8 *) g) + 0x108;
+    d->cnt = 0x85000040;
+    d->cnt;
   }
   Graphics_LoadPaletteRotated(Archive_GetFile(gMenuPack, 0), 10, 0);
   g->y = 0;
@@ -40,17 +40,17 @@ void FloorGrid_Init(void)
 void FloorGrid_Reset(void)
 {
   struct Vec2 *g = (struct Vec2 *) gSharedWork;
-  struct FloorGridInfo2 *d = 0x040000D4;
-  d->unk_00 = g->x;
-  d->unk_04 = ((u8 *) g) + 8;
-  d->unk_08 = 0x84000040;
-  d->unk_08;
+  struct FloorGridResetDmaRegs *d = 0x040000D4;
+  d->src = g->x;
+  d->dst = ((u8 *) g) + 8;
+  d->cnt = 0x84000040;
+  d->cnt;
   {
     volatile u32 z = 0;
-    d->unk_00 = &z;
-    d->unk_04 = ((u8 *) g) + 0x108;
-    d->unk_08 = 0x85000040;
-    d->unk_08;
+    d->src = &z;
+    d->dst = ((u8 *) g) + 0x108;
+    d->cnt = 0x85000040;
+    d->cnt;
   }
   g->y = 0;
 }
@@ -58,7 +58,7 @@ void FloorGrid_Reset(void)
 void FloorGrid_Close(void)
 {
   struct Vec2 *p = (u8 *) ((struct Vec2 *) gSharedWork);
-  gMapLayers.unk_08 = p->x;
+  gMapLayers.collision = p->x;
   IoRegs_Set(0x04000000, IoRegs_Get(0x04000000) & 0xDBFF);
   IoRegs_Set(0x04000052, 0x808);
   IoRegs_Set(0x04000050, 0);
@@ -113,17 +113,17 @@ struct Entity *Entity70_Spawn(struct Vec3 *a, struct Entity *b, s32 c)
   p->accelZ = (p->posZ = a->z);
   p->state = 1;
   q = ENTITY_DATA(p, Entity70Data);
-  q->unk_0C = b;
+  q->owner = b;
   t = Entity_GetAngleToPlayer(p) << 8;
   t += -0x8000;
-  q->unk_08 = t;
+  q->angle = t;
   q->unk_0A = c << 8;
-  q->unk_04 = ((s32 (*)(u8 *)) Entity_GetDistanceToPlayer)(p);
-  if (q->unk_04 < 0)
+  q->orbitRadius = ((s32 (*)(u8 *)) Entity_GetDistanceToPlayer)(p);
+  if (q->orbitRadius < 0)
   {
-    q->unk_04 = 0;
+    q->orbitRadius = 0;
   }
-  q->unk_04 <<= 8;
+  q->orbitRadius <<= 8;
   if (IsWorld10())
   {
     Entity_ScaleStatsPercent(p, 120);
@@ -147,7 +147,7 @@ void Entity70_State1(struct Entity *a, struct Entity70Data *b)
     a->accelY = t->posY;
     a->accelZ = t->posZ;
   }
-  d = (0x3000 - b->unk_04) / 8;
+  d = (0x3000 - b->orbitRadius) / 8;
   if (d > 32)
   {
     d = 32;
@@ -159,28 +159,28 @@ void Entity70_State1(struct Entity *a, struct Entity70Data *b)
       d = -32;
     }
   }
-  b->unk_04 += d;
-  *((s16 *) (&b->unk_08)) += -0x200;
+  b->orbitRadius += d;
+  *((s16 *) (&b->angle)) += -0x200;
   {
     s32 n;
     tab = gSineTable;
-    n = b->unk_08 >> 8;
-    v.x = a->accelX + (tab[n + 0x40 & 0xFF] >> 4) * (b->unk_04 >> 8);
-    v.z = a->accelZ + (tab[n] >> 4) * (b->unk_04 >> 8);
+    n = b->angle >> 8;
+    v.x = a->accelX + (tab[n + 0x40 & 0xFF] >> 4) * (b->orbitRadius >> 8);
+    v.z = a->accelZ + (tab[n] >> 4) * (b->orbitRadius >> 8);
   }
   a->velX = v.x - a->posX;
   a->velZ = v.z - a->posZ;
   VecXZ_ClampLength(&a->velX, 0x400);
   a->direction = Entity_GetDirection8ToPlayer(a);
-  if (M2C_FIELD(ENTITY_DATA(b->unk_0C, Entity70Data), u8 *, 7) == 2)
+  if (M2C_FIELD(ENTITY_DATA(b->owner, Entity70Data), u8 *, 7) == 2)
   {
     a->state = 2;
     {
       s32 n = Entity_GetAngleToPlayer(a);
-      b->unk_08 = n + Random_Next() % 128 + 64;
+      b->angle = n + Random_Next() % 128 + 64;
     }
-    a->velX = (tab[b->unk_08 + 0x40 & 0xFF] >> 4) * 2;
-    a->velZ = (tab[b->unk_08 & 0xFF] >> 4) * 2;
+    a->velX = (tab[b->angle + 0x40 & 0xFF] >> 4) * 2;
+    a->velZ = (tab[b->angle & 0xFF] >> 4) * 2;
   }
 }
 
@@ -188,9 +188,9 @@ void Entity70_State2(struct Entity *self, struct Entity70Data *data)
 {
   if (VecXZ_ClampAndDecelerate(&self->velX, 0x400, 0x10) <= 0xF)
   {
-    data->unk_08 = Entity_GetAngleToPlayer(self);
+    data->angle = Entity_GetAngleToPlayer(self);
     self->state = 3;
-    data->unk_00 = 0x14;
+    data->timer = 0x14;
   }
   self->direction = Entity_GetDirection8ToPlayer(self);
 }
@@ -199,9 +199,9 @@ extern u16 gSineTable_00AA6C[] __asm__("gSineTable");
 
 void Entity70_State3(struct Entity *self, struct Entity70Data *data)
 {
-  if (data->unk_00 < 0)
+  if (data->timer < 0)
   {
-    if (data->unk_02 & 1)
+    if (data->flags & 1)
     {
       self->state = 4;
       return;
@@ -209,18 +209,18 @@ void Entity70_State3(struct Entity *self, struct Entity70Data *data)
   }
   else
   {
-    data->unk_00--;
+    data->timer--;
   }
-  self->velX += ((s16) (((s16) gSineTable_00AA6C[data->unk_08 + 0x40 & 0xFF]) >> 4)) / 2;
-  self->velZ += ((s16) (((s16) gSineTable_00AA6C[data->unk_08 & 0xFF]) >> 4)) / 2;
+  self->velX += ((s16) (((s16) gSineTable_00AA6C[data->angle + 0x40 & 0xFF]) >> 4)) / 2;
+  self->velZ += ((s16) (((s16) gSineTable_00AA6C[data->angle & 0xFF]) >> 4)) / 2;
   VecXZ_ClampLength(&self->velX, 0x400);
 }
 
 void Entity70_State4(struct Entity *self, struct Entity70Data *data)
 {
   struct Entity *temp_r1;
-  temp_r1 = data->unk_0C;
-  *((u8 *) (&ENTITY_DATA(temp_r1, Entity70Data)->unk_08)) -= 1;
+  temp_r1 = data->owner;
+  *((u8 *) (&ENTITY_DATA(temp_r1, Entity70Data)->angle)) -= 1;
   if (((s32) self->stats->unk_00) <= 0)
   {
     if (IsWorld10() == 0)
@@ -239,17 +239,17 @@ void Entity70_Update(struct Entity *p)
   s32 v;
   struct Entity *t;
   struct Entity70Data *q = ENTITY_DATA(p, Entity70Data);
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
-    t = Entity_CheckPlayerContact(p, (q->unk_02 >> 3 & 1) == 0, &v);
+    t = Entity_CheckPlayerContact(p, (q->flags >> 3 & 1) == 0, &v);
     if (t)
     {
       Player_RequestKnockback(t, v, 3, 1);
-      q->unk_02 |= 8;
+      q->flags |= 8;
     }
     else
     {
-      q->unk_02 &= 0xFFF7;
+      q->flags &= 0xFFF7;
     }
   }
   gEntity70StateFuncs[p->state](p, q);
@@ -257,13 +257,13 @@ void Entity70_Update(struct Entity *p)
   {
     if (CollisionMap_MoveAndSlide(&p->posX, &p->velX) == 0)
     {
-      q->unk_02 &= 0xFFFE;
+      q->flags &= 0xFFFE;
     }
     else
     {
-      q->unk_02 |= 1;
+      q->flags |= 1;
     }
-    if (!(q->unk_02 & 0x8000))
+    if (!(q->flags & 0x8000))
     {
       struct Stats *s = p->stats;
       if (*((s16 *) (&s->unk_2C)))
@@ -272,13 +272,13 @@ void Entity70_Update(struct Entity *p)
       }
       if (s->unk_00 <= 0)
       {
-        q->unk_02 |= 0x8000;
+        q->flags |= 0x8000;
         p->state = 4;
       }
-      t = ENTITY_DATA(q->unk_0C, Entity70Data);
+      t = ENTITY_DATA(q->owner, Entity70Data);
       if (M2C_FIELD(t, u8 *, 7) == 1)
       {
-        q->unk_02 |= 0x8000;
+        q->flags |= 0x8000;
         p->state = 4;
       }
     }

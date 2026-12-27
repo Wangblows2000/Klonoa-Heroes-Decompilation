@@ -97,6 +97,8 @@ def parse_pal(text):
     try:
         colors = [[int(x) for x in line.split()[:3]] for line in lines[3:3 + int(lines[2])]]
         need(len(colors) == int(lines[2]), "palette has fewer colours than its header says")
+        need(all(len(rgb) == 3 and 0 <= min(rgb) and max(rgb) < 256 for rgb in colors),
+             "palette colours must be three numbers from 0 to 255")
         return [sum(((c * 31 + 127) // 255) << s for c, s in zip(rgb, (0, 5, 10))) for rgb in colors]
     except (ValueError, IndexError):
         raise SourceError("bad palette line") from None
@@ -185,12 +187,17 @@ def load_png(path, palette=None, bpp=4, warn=None):
     try:
         img = Image.open(path)
         img.load()
-    except OSError as e:
+    except FileNotFoundError:
+        raise
+    except (OSError, SyntaxError, ValueError, EOFError, struct.error) as e:     # Pillow: damaged files
         raise SourceError("%s: %s" % (name, e)) from None
     need(img.width % 8 == 0 and img.height % 8 == 0, "%s: width and height must be multiples of 8" % name)
     wt, ht = img.width // 8, img.height // 8
     if img.mode == "P":
-        return pixels_to_cells(img.tobytes(), wt), wt, ht
+        raw = img.tobytes()
+        need(not palette or max(raw) < len(palette), "%s: uses colour %d, the palette file has only %d colours" %
+             (name, max(raw), len(palette or ())))
+        return pixels_to_cells(raw, wt), wt, ht
     need(palette, "%s: must be an indexed (palette) PNG" % name)
     # true colour: find every colour in the palette; all pixels of a 4bpp tile must share one palette
     colors = F.colors(palette)
@@ -280,8 +287,21 @@ def display_palettes(entries, count, base=0):
     return [out.get(i, 0) for i in range(count)]
 
 
-def strip_palette(cells):
-    return [tuple(r & LOW for r in c) for c in cells]
+def strip_palette(cells, wt):
+    """Tiles without palette numbers; a tile with colours of several palettes is an error."""
+    memo = {}
+    for n, c in enumerate(cells):
+        if c not in memo:
+            memo[c] = split_palette(c, (n % wt * 8, n // wt * 8))[0]
+    return [memo[c] for c in cells]
+
+
+def read_sheet(r, suffix, count, wt, palette=None, bpp=4):
+    """The first tiles of a picture that shows them in order, wt per row."""
+    cells, w, h = r.png(suffix, palette, bpp)
+    need(w == wt and len(cells) >= count, "%s: tile sheet must be %d pixels wide and at least %d high" %
+         (os.path.basename(r.stem + suffix), 8 * wt, -(-count // wt) * 8))
+    return strip_palette(cells[:count], wt) if bpp == 4 else cells[:count]
 
 
 # --- text ------------------------------------------------------------------------------
@@ -302,6 +322,7 @@ for _k, _v in sorted(load_charmap().items()):
         GLYPH.setdefault(_v, _k)
 CHARS = {k: c for c, k in GLYPH.items()}                    # other glyphs are written as [#id]
 TEXT_IDS = {n: v for v, n in F.TEXT_COMMANDS.items()}
+LINE_GLYPHS, BOX_LINES = 28, 4                              # maximum in the original scripts
 TOKEN = re.compile(r"\[([^\]\n]*)\]|(.)", re.S)
 
 
@@ -350,6 +371,16 @@ def text_in(text):
         return struct.pack("<%dh" % len(out), *out)
     except struct.error:
         raise SourceError("text command argument out of range") from None
+
+
+def check_box(text, warn, name):
+    """Warn about text that is larger than any text box of the original scripts."""
+    for box in text.split("[Clear]"):
+        lines = box.split("\n")
+        n = max(len(re.findall(r"\[#[^\]]*\]|[^\]]", re.sub(r"\[[^#\]][^\]]*\]", "", x))) for x in lines)
+        if n > LINE_GLYPHS or len(lines) > BOX_LINES:
+            warn("%s: %d lines with up to %d characters; the original has at most %d lines and %d characters" %
+                 (name, len(lines), n, BOX_LINES, LINE_GLYPHS))
 
 
 def blocks_out(blocks):
@@ -423,9 +454,9 @@ def read_graphics(r, m):
     bpp = m["bpp"]
     pal = r.pal(".pal", m) if m.get("palette") else []
     need(len(pal) % 16 == 0, "the number of palette colours must be a multiple of 16")
-    cells, wt, ht = r.png(".png", pal, bpp)
     mode, tmap, affine = m.get("tilemap"), b"", m.get("affine", False)
     if mode == "auto":
+        cells, wt, ht = r.png(".png", pal, bpp)
         need((wt, ht) == (m["width"] // 8, m["height"] // 8),
              "picture must be %d x %d pixels" % (m["width"], m["height"]))
         ts = TileSet(bpp, m.get("palette_base", 0), affine)
@@ -437,8 +468,8 @@ def read_graphics(r, m):
                    (len(ts.tiles), m["tiles"]))
         cells = ts.tiles
     else:
-        need(len(cells) >= m["tiles"], "picture must have room for %d tiles" % m["tiles"])
-        cells = cells[:m["tiles"]]
+        wide = 16 if mode or m["width"] < 8 else m["width"] // 8
+        cells = read_sheet(r, ".png", m["tiles"], wide, pal, bpp)
         if mode == "json":
             entries = unhex_rows(r.json(".json")["tilemap"])
     if mode:
@@ -543,12 +574,11 @@ def read_animation(r, m):
     j = r.json(".json")
     frames, anims = j["frames"], j["animations"]
     pal = r.pal(".pal", m)
-    cells, wt, ht = r.png(".png", pal)
     offsets = {}
     if "tiles" in m:
-        need(len(cells) >= m["tiles"], "picture must have room for %d tiles" % m["tiles"])
-        tiles = cells[:m["tiles"]]
+        tiles = read_sheet(r, ".png", m["tiles"], 16, pal)
     else:
+        cells, wt, ht = r.png(".png", pal)
         sizes = {}
         for f in frames:
             for s in f["sprites"]:
@@ -556,12 +586,12 @@ def read_animation(r, m):
         need(sorted(sizes) == list(range(len(sizes))), "object numbers must be used without gaps")
         places, rows = object_places([sizes[i] for i in range(len(sizes))])
         need(wt == 32 and ht >= rows, "object sheet must be 256 pixels wide and at least %d high" % (rows * 8))
-        tiles = []
+        cells, tiles = strip_palette(cells, 32), []
         for i, (x, y, w, h) in enumerate(places):
             offsets[i] = 32 * len(tiles)
             for row in range(y, y + h):
                 tiles += cells[row * 32 + x:row * 32 + x + w]
-    raw = cells_to_tiles(strip_palette(tiles), 4)
+    raw = cells_to_tiles(tiles, 4)
     groups = j["groups"]
     out = bytearray(32 + 4 * len(groups))
     af_at, as_at, group_offs = {}, {}, []
@@ -687,10 +717,12 @@ def read_map(r, m):
             maps.append((lay["width"], len(e) * 64 // lay["width"], e))
         else:
             cells, wt, ht = r.png("/layer%d.png" % n, pal)
+            need((wt * 8, ht * 8) in ((j["width"], j["height"]), (256, 256)),
+                 "layer%d.png must be %d x %d pixels, or 256 x 256 for a repeated layer" % (n, j["width"], j["height"]))
             e = ts.encode(cells, wt, lay.get("original_entries", ()))
             maps.append((wt * 8, ht * 8, e))
     if m.get("tileset") == "png":
-        own = strip_palette(r.png("/tileset.png", pal)[0][:m["tiles"]])
+        own = read_sheet(r, "/tileset.png", m["tiles"], 16, pal)
     else:
         own = ts.tiles[start:]
         need(len(ts.tiles) <= 1024, "map needs %d different tiles, the limit is 1024" % len(ts.tiles))
@@ -846,10 +878,12 @@ def read_cutscene(r, m):
                     align(body)
                     offs.append(len(body))
                     body += text_in(texts[sub])
+                    check_box(texts[sub], r.warn, sub)
                 struct.pack_into("<%dI" % (len(offs) + 1), body, 0, len(offs), *offs)
                 out += body
             else:
                 out += text_in(t)
+                check_box(t, r.warn, name)
         except SourceError as e:
             raise SourceError("%s: %s" % (name, e)) from None
         align(out)
@@ -967,9 +1001,7 @@ def write_tiles4(w, p, data):
 
 
 def read_tiles4(r, m):
-    cells = r.png(".png")[0]
-    need(len(cells) >= m["tiles"], "picture must have room for %d tiles" % m["tiles"])
-    return cells_to_tiles(strip_palette(cells[:m["tiles"]]), 4)
+    return cells_to_tiles(read_sheet(r, ".png", m["tiles"], 16), 4)
 
 
 def write_worldmap_sprite(w, p, data):
@@ -985,7 +1017,7 @@ def read_worldmap_sprite(r, m):
     need((wt * 8, ht * 8) == (m["width"], m["height"]) and len(pal) == 16,
          "sprite must be %d x %d pixels with 16 colours" % (m["width"], m["height"]))
     head = bytes(m[k] for k in ("width", "height", "shape_bits", "size_bits", "tile_count", "palette_index"))
-    return head + bytes(10) + struct.pack("<16H", *pal) + cells_to_tiles(strip_palette(cells), 4)
+    return head + bytes(10) + struct.pack("<16H", *pal) + cells_to_tiles(strip_palette(cells, wt), 4)
 
 
 def write_worldmap_overlay(w, p, data):

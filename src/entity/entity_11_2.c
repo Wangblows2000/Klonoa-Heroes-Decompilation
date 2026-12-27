@@ -24,7 +24,7 @@ void Entity11_State1(struct Entity *a, struct Entity *b)
     {
       a->direction = Entity_GetHomeRange(a) & 6;
     }
-    if (a->sprite->unk_10)
+    if (a->sprite->anim)
     {
       Sprite_SetAnim(a->sprite, a->direction, 0);
     }
@@ -293,7 +293,7 @@ void Entity11_State11(struct Entity *a, struct Entity *b)
 {
   struct Entity *t = b->posZ;
   (*((s16 *) (&b->active)))--;
-  if (t->posX > 0 && t->posZ > 0 && ((struct Entity11Stats *) t->stats)->unk_00 > 0)
+  if (t->posX > 0 && t->posZ > 0 && ((struct Entity11Stats *) t->stats)->hp > 0)
   {
     s32 x = t->posX - a->posX;
     s32 k = a->posY - 0x1500;
@@ -473,11 +473,11 @@ void Entity11_Update(struct Entity *e)
   }
   if ((*((u16 *) (&p->state)) & 0x8000) == 0)
   {
-    if (st->unk_2C)
-      st->unk_2C--;
-    if (st->unk_00 <= 0)
+    if (st->gaugeTimer)
+      st->gaugeTimer--;
+    if (st->hp <= 0)
     {
-      st->unk_2C = 0;
+      st->gaugeTimer = 0;
       e->state = 13;
       *((u16 *) (&p->state)) |= 0x8000;
     }

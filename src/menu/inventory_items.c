@@ -8,34 +8,34 @@ s32 Inventory_RemoveAccessory(u16 id)
   u8 tmp[64];
   struct Vec2 b;
   s32 i;
-  struct CustomMenuInfo *t;
-  for (i = 0; i < gMenu.unk_200; i++)
-    if (gMenu.unk_288[i >> 5] & 1 << (i & 31))
+  struct CharacterInventory *t;
+  for (i = 0; i < gMenu.accessoryCount; i++)
+    if (gMenu.newAccessoryBits[i >> 5] & 1 << (i & 31))
     tmp[i] = 1;
   else
     tmp[i] = 0;
 
-  for (i = id; i < gMenu.unk_200 - 1; i++)
+  for (i = id; i < gMenu.accessoryCount - 1; i++)
     tmp[i] = tmp[i + 1];
 
   b.x = (b.y = 0);
-  for (i = 0; i < gMenu.unk_200 - 1; i++)
+  for (i = 0; i < gMenu.accessoryCount - 1; i++)
     if (tmp[i])
     ((u32 *) &b)[i >> 5] |= 1 << (i & 31);
 
-  gMenu.unk_288[0] = b.x;
-  gMenu.unk_288[1] = b.y;
-  gMenu.unk_200--;
-  for (i = id; i < gMenu.unk_200; i++)
-    gMenu.unk_202[i] = gMenu.unk_202[i + 1];
+  gMenu.newAccessoryBits[0] = b.x;
+  gMenu.newAccessoryBits[1] = b.y;
+  gMenu.accessoryCount--;
+  for (i = id; i < gMenu.accessoryCount; i++)
+    gMenu.accessories[i] = gMenu.accessories[i + 1];
 
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_058FD8 *) &gMenu)).t[i]);
-    if (id < t->unk_A0[0])
-      t->unk_A0[0]--;
-    if (id < t->unk_A0[1])
-      t->unk_A0[1]--;
+    t = (struct CharacterInventory *) (&(*((G_058FD8 *) &gMenu)).t[i]);
+    if (id < t->wornAccessories[0])
+      t->wornAccessories[0]--;
+    if (id < t->wornAccessories[1])
+      t->wornAccessories[1]--;
   }
 
   return 1;
@@ -43,14 +43,14 @@ s32 Inventory_RemoveAccessory(u16 id)
 
 s32 Inventory_RemoveConsumable(u16 arg0)
 {
-  if (gMenu.unk_39A[arg0] > 0)
-    gMenu.unk_39A[arg0]--;
+  if (gMenu.newConsumableQuantities[arg0] > 0)
+    gMenu.newConsumableQuantities[arg0]--;
   else
-    if (gMenu.unk_392[arg0] > 0)
-    gMenu.unk_392[arg0]--;
+    if (gMenu.consumableQuantities[arg0] > 0)
+    gMenu.consumableQuantities[arg0]--;
   else
     return 0;
-  gMenu.unk_3A2--;
+  gMenu.consumableTotal--;
   return 1;
 }
 
@@ -92,16 +92,16 @@ s32 Inventory_RemoveKeyItemSlot(u16 arg0)
     u16 x42C;
   } G;
   s32 i;
-  gMenu.unk_290--;
-  for (i = arg0; i < gMenu.unk_290; i++)
+  gMenu.keyItemCount--;
+  for (i = arg0; i < gMenu.keyItemCount; i++)
   {
-    gMenu.unk_292[i] = gMenu.unk_292[i + 1];
-    gMenu.unk_312[i] = gMenu.unk_312[i + 1];
-    gMenu.unk_352[i] = gMenu.unk_352[i + 1];
+    gMenu.keyItems[i] = gMenu.keyItems[i + 1];
+    gMenu.keyItemQuantities[i] = gMenu.keyItemQuantities[i + 1];
+    gMenu.newKeyItemQuantities[i] = gMenu.newKeyItemQuantities[i + 1];
   }
 
-  gMenu.unk_312[i] = 0;
-  gMenu.unk_352[i] = 0;
+  gMenu.keyItemQuantities[i] = 0;
+  gMenu.newKeyItemQuantities[i] = 0;
   return 1;
 }
 
@@ -160,51 +160,51 @@ void Inventory_DiscardNewItems(void)
   s32 i;
   s32 j;
   s32 save;
-  struct CustomMenuInfo *t;
-  save = gMenu.unk_04;
+  struct CharacterInventory *t;
+  save = gMenu.characterIndex;
   for (i = 0; i < 3; i++)
   {
-    t = (struct CustomMenuInfo *) (&(*((G_05932C *) &gMenu)).t[i]);
-    for (j = t->unk_10; j >= 0; j--)
-      if (t->unk_54 & 1 << j)
+    t = (struct CharacterInventory *) (&(*((G_05932C *) &gMenu)).t[i]);
+    for (j = t->weaponCount; j >= 0; j--)
+      if (t->newWeaponBits & 1 << j)
     {
-      gMenu.unk_04 = i;
+      gMenu.characterIndex = i;
       Inventory_RemoveWeapon(j);
     }
 
-    t->unk_54 = 0;
-    for (j = t->unk_5A; j >= 0; j--)
-      if (t->unk_9C & 1 << j)
+    t->newWeaponBits = 0;
+    for (j = t->armorCount; j >= 0; j--)
+      if (t->newArmorBits & 1 << j)
     {
-      gMenu.unk_04 = i;
+      gMenu.characterIndex = i;
       Inventory_RemoveArmor(j);
     }
 
-    t->unk_9C = 0;
+    t->newArmorBits = 0;
   }
 
-  for (j = gMenu.unk_200; j >= 0; j--)
-    if (gMenu.unk_288[j >> 5] & 1 << (j & 31))
+  for (j = gMenu.accessoryCount; j >= 0; j--)
+    if (gMenu.newAccessoryBits[j >> 5] & 1 << (j & 31))
     Inventory_RemoveAccessory(j);
 
-  gMenu.unk_288[0] = 0;
-  gMenu.unk_288[1] = 0;
+  gMenu.newAccessoryBits[0] = 0;
+  gMenu.newAccessoryBits[1] = 0;
   for (j = 0; j < 8; j++)
   {
-    gMenu.unk_3A2 -= gMenu.unk_39A[j];
-    gMenu.unk_39A[j] = 0;
+    gMenu.consumableTotal -= gMenu.newConsumableQuantities[j];
+    gMenu.newConsumableQuantities[j] = 0;
   }
 
-  for (j = gMenu.unk_290 - 1; j >= 0; j--)
-    if (gMenu.unk_352[j] > 0)
+  for (j = gMenu.keyItemCount - 1; j >= 0; j--)
+    if (gMenu.newKeyItemQuantities[j] > 0)
   {
-    if (gMenu.unk_312[j] == 0)
+    if (gMenu.keyItemQuantities[j] == 0)
       Inventory_RemoveKeyItemSlot(j);
     else
-      gMenu.unk_352[j] = 0;
+      gMenu.newKeyItemQuantities[j] = 0;
   }
 
-  gMenu.unk_04 = save;
+  gMenu.characterIndex = save;
 }
 
 typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_059480;
@@ -216,22 +216,22 @@ s32 Item_GetPrice(struct InventoryInfo *arg0)
   u16 n = Item_FindIndexByCode(arg0);
   if (n == 0xFFFF)
     goto z;
-  if (arg0->unk_01 == 'W')
+  if (arg0->category == 'W')
   {
     I_059480 *p = ((I_059480 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + n;
     return p->price;
   }
-  if (arg0->unk_01 == 'D')
+  if (arg0->category == 'D')
   {
     I_059480 *p = ((I_059480 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + n;
     return p->price;
   }
-  if (arg0->unk_01 == 'A')
+  if (arg0->category == 'A')
   {
     A_059480 *p = ((A_059480 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + n;
     return p->price;
   }
-  if (arg0->unk_01 != 'I')
+  if (arg0->category != 'I')
   {
     z:
     return 0;
@@ -247,20 +247,20 @@ typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x34]; } I_059518;
 typedef struct { u8 b[0x28]; u32 price; u8 c[0x54]; } A_059518;
 typedef struct { u8 b[8]; u16 h[28]; u32 price; u8 c[0x30]; } O_059518;
 
-struct LogoWork *Item_GetName(struct InventoryInfo *arg0)
+struct FileData *Item_GetName(struct InventoryInfo *arg0)
 {
   u16 n = Item_FindIndexByCode(arg0);
   if (n == 0xFFFF)
     goto z;
-  if (arg0->unk_01 == 'W')
+  if (arg0->category == 'W')
     return (((I_059518 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + n)->h;
-  if (arg0->unk_01 == 'D')
+  if (arg0->category == 'D')
     return (((I_059518 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + n)->h;
-  if (arg0->unk_01 == 'A')
+  if (arg0->category == 'A')
     return ((I_059518 *) (((A_059518 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + n))->h;
-  if (arg0->unk_01 == 'I')
+  if (arg0->category == 'I')
     return (((O_059518 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + n)->h;
-  if (arg0->unk_01 != 'E')
+  if (arg0->category != 'E')
   {
     z:
     return 0;
@@ -278,7 +278,7 @@ s16 Item_GetParam(struct InventoryInfo *arg0, s32 k)
   u16 n = Item_FindIndexByCode(arg0);
   if (n == 0xFFFF)
     return 0;
-  if (arg0->unk_01 == 'W')
+  if (arg0->category == 'W')
   {
     I_0595A4 *p = ((I_0595A4 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + n;
     switch (k)
@@ -302,7 +302,7 @@ s16 Item_GetParam(struct InventoryInfo *arg0, s32 k)
 
   }
   else
-    if (arg0->unk_01 == 'D')
+    if (arg0->category == 'D')
   {
     I_0595A4 *p = ((I_0595A4 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + n;
     switch (k)
@@ -326,7 +326,7 @@ s16 Item_GetParam(struct InventoryInfo *arg0, s32 k)
 
   }
   else
-    if (arg0->unk_01 == 'A')
+    if (arg0->category == 'A')
   {
     A_0595A4 *p = ((A_0595A4 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + n;
     switch (k)
@@ -350,7 +350,7 @@ s16 Item_GetParam(struct InventoryInfo *arg0, s32 k)
 
   }
   else
-    if (arg0->unk_01 == 'I')
+    if (arg0->category == 'I')
   {
     O_0595A4 *p = ((O_0595A4 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + n;
     switch (k)
@@ -401,16 +401,16 @@ void Inventory_GetEquippedWeaponCode(struct InventoryInfo *arg0, s32 arg1)
     s8 f[8];
     u16 g;
   } G;
-  T *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
-  struct InventoryInfo5 *p = ((u8 *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->a[((struct CustomMenuInfo *) t)->unk_0E] * 0x78;
-  arg0->unk_00 = p->unk_00;
-  arg0->unk_01 = p->unk_01;
-  arg0->unk_02 = p->unk_02 + 0x30;
-  arg0->unk_03 = p->unk_03 + 0x30;
-  arg0->unk_04 = p->unk_04 + 0x30;
+  T *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
+  struct WeaponRecordId *p = ((u8 *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->a[((struct CharacterInventory *) t)->equippedWeapon] * 0x78;
+  arg0->character = p->character;
+  arg0->category = p->category;
+  arg0->digit1 = p->digit1 + 0x30;
+  arg0->digit2 = p->digit2 + 0x30;
+  arg0->digit3 = p->digit3 + 0x30;
 }
 
-void Inventory_GetEquippedArmorCode(struct InventoryInfo4 *arg0, s32 arg1)
+void Inventory_GetEquippedArmorCode(struct ArmorCode *arg0, s32 arg1)
 {
   typedef struct
   {
@@ -438,13 +438,13 @@ void Inventory_GetEquippedArmorCode(struct InventoryInfo4 *arg0, s32 arg1)
     s8 f[8];
     u16 g;
   } G;
-  T *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
-  struct InventoryInfo6 *p = ((u8 *) (gItemsPackArmorOffset + ((s32) &gItemsPackWeaponsOffset))) + t->b[((struct CustomMenuInfo *) t)->unk_58] * 0x78;
-  arg0->unk_00 = p->unk_00;
-  arg0->unk_01 = p->unk_01;
-  arg0->unk_02 = p->unk_02 + 0x30;
-  arg0->unk_03 = p->unk_03 + 0x30;
-  arg0->unk_04 = p->unk_04 + 0x30;
+  T *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
+  struct ArmorRecordId *p = ((u8 *) (gItemsPackArmorOffset + ((s32) &gItemsPackWeaponsOffset))) + t->b[((struct CharacterInventory *) t)->equippedArmor] * 0x78;
+  arg0->character = p->character;
+  arg0->category = p->category;
+  arg0->digit1 = p->digit1 + 0x30;
+  arg0->digit2 = p->digit2 + 0x30;
+  arg0->digit3 = p->digit3 + 0x30;
 }
 
 void Inventory_GetEquippedAccessoryCode(struct InventoryInfo *arg0, s32 arg1, s32 arg2)
@@ -475,24 +475,24 @@ void Inventory_GetEquippedAccessoryCode(struct InventoryInfo *arg0, s32 arg1, s3
     s8 f[8];
     u16 g;
   } G;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
-  struct InventoryInfo7 *p = ((u8 *) (gItemsPackAccessoriesOffset + ((s32) &gItemsPackWeaponsOffset))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[arg2]] * 0x80;
-  arg0->unk_00 = p->unk_00;
-  arg0->unk_01 = p->unk_01;
-  arg0->unk_02 = p->unk_02 + 0x30;
-  arg0->unk_03 = p->unk_03 + 0x30;
-  arg0->unk_04 = p->unk_04 + 0x30;
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[arg1]);
+  struct AccessoryRecordId *p = ((u8 *) (gItemsPackAccessoriesOffset + ((s32) &gItemsPackWeaponsOffset))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[arg2]] * 0x80;
+  arg0->character = p->character;
+  arg0->category = p->category;
+  arg0->digit1 = p->digit1 + 0x30;
+  arg0->digit2 = p->digit2 + 0x30;
+  arg0->digit3 = p->digit3 + 0x30;
 }
 
 void Inventory_UnequipAccessory(s32 arg0, s32 arg1)
 {
   u8 *v2;
   u8 *v3;
-  struct InventoryInfo3 *v0;
+  struct MenuCharacter *v0;
   s32 v1;
   v0 = arg0 * 0xA4 + ((u8 *) gMenuCharacters);
   v1 = arg1 * 2;
-  v2 = v0->unk_A0;
+  v2 = v0->wornAccessories;
   v3 = v1 + v2;
   M2C_FIELD(v3, s16 *, 0) = 0;
 }
@@ -504,9 +504,9 @@ void Inventory_ConsumeEquippedAccessory(s32 arg0, s32 arg1)
     u8 pad[0xA0];
     u16 a[2];
   } T;
-  struct InventoryInfo3 *t = (struct InventoryInfo3 *) (&((T *) gMenuCharacters)[arg0]);
-  Inventory_RemoveAccessory(t->unk_A0[arg1]);
-  t->unk_A0[arg1] = 0;
+  struct MenuCharacter *t = (struct MenuCharacter *) (&((T *) gMenuCharacters)[arg0]);
+  Inventory_RemoveAccessory(t->wornAccessories[arg1]);
+  t->wornAccessories[arg1] = 0;
 }
 
 typedef struct { u8 a, b, c, d, e, f, g, h; } Id_059884;
@@ -516,61 +516,61 @@ typedef struct { Id_059884 id; u8 p[0x6C]; } I74_059884;
 
 u16 Item_FindIndexByCode(struct InventoryInfo *s)
 {
-  struct ItemInfo id;
+  struct ItemIdKey id;
   s32 i;
   s32 n;
-  id.unk_00 = s->unk_00;
-  id.unk_01 = s->unk_01;
-  id.unk_02 = s->unk_02 - 48;
-  id.unk_03 = s->unk_03 - 48;
-  id.unk_04 = s->unk_04 - 48;
-  if (id.unk_01 == 87)
+  id.character = s->character;
+  id.category = s->category;
+  id.digit1 = s->digit1 - 48;
+  id.digit2 = s->digit2 - 48;
+  id.digit3 = s->digit3 - 48;
+  if (id.category == 87)
   {
     I78_059884 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[0]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[0];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo2 *) p)->unk_00 == id.unk_00 && ((struct ItemInfo2 *) p)->unk_02 == id.unk_02 && ((struct ItemInfo2 *) p)->unk_03 == id.unk_03 && ((struct ItemInfo2 *) p)->unk_04 == id.unk_04)
+      if (((struct ItemRecordId *) p)->character == id.character && ((struct ItemRecordId *) p)->digit1 == id.digit1 && ((struct ItemRecordId *) p)->digit2 == id.digit2 && ((struct ItemRecordId *) p)->digit3 == id.digit3)
       return i;
 
   }
-  if (id.unk_01 == 68)
+  if (id.category == 68)
   {
     I78_059884 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[1]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[1];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo2 *) p)->unk_00 == id.unk_00 && ((struct ItemInfo2 *) p)->unk_02 == id.unk_02 && ((struct ItemInfo2 *) p)->unk_03 == id.unk_03 && ((struct ItemInfo2 *) p)->unk_04 == id.unk_04)
+      if (((struct ItemRecordId *) p)->character == id.character && ((struct ItemRecordId *) p)->digit1 == id.digit1 && ((struct ItemRecordId *) p)->digit2 == id.digit2 && ((struct ItemRecordId *) p)->digit3 == id.digit3)
       return i;
 
   }
-  if (id.unk_01 == 65)
+  if (id.category == 65)
   {
     I80_059884 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[2]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[2];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo2 *) p)->unk_00 == id.unk_00 && ((struct ItemInfo2 *) p)->unk_02 == id.unk_02 && ((struct ItemInfo2 *) p)->unk_03 == id.unk_03 && ((struct ItemInfo2 *) p)->unk_04 == id.unk_04)
+      if (((struct ItemRecordId *) p)->character == id.character && ((struct ItemRecordId *) p)->digit1 == id.digit1 && ((struct ItemRecordId *) p)->digit2 == id.digit2 && ((struct ItemRecordId *) p)->digit3 == id.digit3)
       return i;
 
   }
-  if (id.unk_01 == 73)
+  if (id.category == 73)
   {
     I74_059884 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[3]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[3];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo2 *) p)->unk_00 == id.unk_00 && ((struct ItemInfo2 *) p)->unk_02 == id.unk_02 && ((struct ItemInfo2 *) p)->unk_03 == id.unk_03 && ((struct ItemInfo2 *) p)->unk_04 == id.unk_04)
+      if (((struct ItemRecordId *) p)->character == id.character && ((struct ItemRecordId *) p)->digit1 == id.digit1 && ((struct ItemRecordId *) p)->digit2 == id.digit2 && ((struct ItemRecordId *) p)->digit3 == id.digit3)
       return i;
 
   }
-  if (id.unk_01 == 69)
+  if (id.category == 69)
   {
     I74_059884 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[4]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[4];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo2 *) p)->unk_00 == id.unk_00 && ((struct ItemInfo2 *) p)->unk_02 == id.unk_02 && ((struct ItemInfo2 *) p)->unk_03 == id.unk_03 && ((struct ItemInfo2 *) p)->unk_04 == id.unk_04)
+      if (((struct ItemRecordId *) p)->character == id.character && ((struct ItemRecordId *) p)->digit1 == id.digit1 && ((struct ItemRecordId *) p)->digit2 == id.digit2 && ((struct ItemRecordId *) p)->digit3 == id.digit3)
       return i;
 
   }
@@ -579,18 +579,18 @@ u16 Item_FindIndexByCode(struct InventoryInfo *s)
 
 typedef struct { u8 a, b, c, d, e, f, g, h; u8 p[0x70]; } I78_059A54;
 
-struct ItemInfo3 *Item_FindWeaponRecord(struct ItemInfo4 *arg0)
+struct WeaponRecord *Item_FindWeaponRecord(struct WeaponIdKey *arg0)
 {
-  struct ItemInfo4 *k = arg0;
+  struct WeaponIdKey *k = arg0;
   s32 i;
   s32 n;
-  if (k->unk_01 == 0x57)
+  if (k->category == 0x57)
   {
     I78_059A54 *p;
     n = *((u16 *) (((u8 *) 0x0825C880) + ((s32 *) 0x0825C884)[0]));
     p = ((u8 *) 0x0825C884) + ((s32 *) 0x0825C884)[0];
     for (i = 0; i < n; i++, p++)
-      if (((struct ItemInfo3 *) p)->unk_00 == k->unk_00 && ((struct ItemInfo3 *) p)->unk_02 == k->unk_02 && ((struct ItemInfo3 *) p)->unk_03 == k->unk_03 && ((struct ItemInfo3 *) p)->unk_04 == k->unk_04)
+      if (((struct WeaponRecord *) p)->character == k->character && ((struct WeaponRecord *) p)->digit1 == k->digit1 && ((struct WeaponRecord *) p)->digit2 == k->digit2 && ((struct WeaponRecord *) p)->digit3 == k->digit3)
       return p;
 
   }
@@ -637,8 +637,8 @@ u8 Inventory_GetEquippedWeaponDigit(void)
   {
     u8 b[0x78];
   } I;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  I *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[t->unk_0E];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  I *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[t->equippedWeapon];
   return p->b[2];
 }
 
@@ -683,10 +683,10 @@ s32 Inventory_GetAccessoryAT(void)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[0]];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[0]];
   s32 s = p->h[14];
-  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[1]];
+  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[1]];
   return s + q->h[14];
 }
 
@@ -731,10 +731,10 @@ s32 Inventory_GetAccessorySP(void)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[0]];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[0]];
   s32 s = p->h[15];
-  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[1]];
+  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[1]];
   return s + q->h[15];
 }
 
@@ -779,10 +779,10 @@ s32 Inventory_GetAccessoryDF(void)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[0]];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[0]];
   s32 s = p->h[16];
-  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[1]];
+  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[1]];
   return s + q->h[16];
 }
 
@@ -827,31 +827,31 @@ s32 Inventory_GetAccessoryAG(void)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[0]];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[0]];
   s32 s = p->h[17];
-  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[1]];
+  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[1]];
   return s + q->h[17];
 }
 
 void Character_SetATPoints(s32 arg0, s32 arg1)
 {
-  ((struct InventoryInfo3 *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->unk_04 = arg1;
+  ((struct MenuCharacter *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->pointsAT = arg1;
 }
 
 void Character_SetSPPoints(s32 arg0, s32 arg1)
 {
-  ((struct InventoryInfo3 *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->unk_06 = arg1;
+  ((struct MenuCharacter *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->pointsSP = arg1;
 }
 
 void Character_SetDFPoints(s32 arg0, s32 arg1)
 {
-  ((struct InventoryInfo3 *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->unk_08 = arg1;
+  ((struct MenuCharacter *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->pointsDF = arg1;
 }
 
 void Character_SetAGPoints(s32 arg0, s32 arg1)
 {
-  ((struct InventoryInfo3 *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->unk_0A = arg1;
+  ((struct MenuCharacter *) (arg0 * 0xA4 + ((u8 *) gMenuCharacters)))->pointsAG = arg1;
 }
 
 s32 Character_GetTotalAT(void)
@@ -895,11 +895,11 @@ s32 Character_GetTotalAT(void)
   {
     u16 h[60];
   } I;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  I *p = ((I *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->unk_12[t->unk_0E];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  I *p = ((I *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->weapons[t->equippedWeapon];
   s32 v = Inventory_GetAccessoryAT();
   s32 f;
-  if (t->unk_00[2] < p->h[13])
+  if (t->stats[2] < p->h[13])
   {
     f = 0;
   }
@@ -907,7 +907,7 @@ s32 Character_GetTotalAT(void)
   {
     f = 1;
   }
-  v += Character_GetGrowthStat(t->unk_00[2], gMenu.unk_04, 0, f);
+  v += Character_GetGrowthStat(t->stats[2], gMenu.characterIndex, 0, f);
   if (v < 0)
   {
     v = 0;
@@ -956,11 +956,11 @@ s32 Character_GetTotalSP(void)
   {
     u16 h[60];
   } I;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  I *p = ((I *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->unk_12[t->unk_0E];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  I *p = ((I *) (*((s32 *) &gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->weapons[t->equippedWeapon];
   s32 v = Inventory_GetAccessorySP();
   s32 f;
-  if (t->unk_00[3] < p->h[14])
+  if (t->stats[3] < p->h[14])
   {
     f = 0;
   }
@@ -968,7 +968,7 @@ s32 Character_GetTotalSP(void)
   {
     f = 1;
   }
-  v += Character_GetGrowthStat(t->unk_00[3], gMenu.unk_04, 1, f);
+  v += Character_GetGrowthStat(t->stats[3], gMenu.characterIndex, 1, f);
   if (v < 0)
   {
     v = 0;
@@ -1017,11 +1017,11 @@ s32 Character_GetTotalDF(void)
   {
     u16 h[60];
   } I;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  I *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->unk_5C[t->unk_58];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  I *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->armors[t->equippedArmor];
   s32 v = Inventory_GetAccessoryDF();
   s32 f;
-  if (t->unk_00[4] < p->h[13])
+  if (t->stats[4] < p->h[13])
   {
     f = 0;
   }
@@ -1029,7 +1029,7 @@ s32 Character_GetTotalDF(void)
   {
     f = 1;
   }
-  v += Character_GetGrowthStat(t->unk_00[4], gMenu.unk_04, 2, f);
+  v += Character_GetGrowthStat(t->stats[4], gMenu.characterIndex, 2, f);
   if (v < 0)
   {
     v = 0;
@@ -1078,11 +1078,11 @@ s32 Character_GetTotalAG(void)
   {
     u16 h[60];
   } I;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  I *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->unk_5C[t->unk_58];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  I *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + t->armors[t->equippedArmor];
   s32 v = Inventory_GetAccessoryAG();
   s32 f;
-  if (t->unk_00[5] < p->h[14])
+  if (t->stats[5] < p->h[14])
   {
     f = 0;
   }
@@ -1090,7 +1090,7 @@ s32 Character_GetTotalAG(void)
   {
     f = 1;
   }
-  v += Character_GetGrowthStat(t->unk_00[5], gMenu.unk_04, 3, f);
+  v += Character_GetGrowthStat(t->stats[5], gMenu.characterIndex, 3, f);
   if (v < 0)
   {
     v = 0;
@@ -1142,10 +1142,10 @@ s32 Character_GetMaxHP(void)
     s16 h[64];
   } E;
   s32 v;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[gMenu.unk_04]);
-  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[0]];
-  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->unk_A0[1]];
-  v = ((s16 (*)(s32, s32)) Character_CalcBaseMaxHp)(gMenu.unk_04, t->unk_00[0]) + p->h[18] + q->h[18];
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[gMenu.characterIndex]);
+  E *p = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[0]];
+  E *q = ((E *) (gItemsPackAccessoriesOffset + ((s32) (&(*((s32 *) &gItemsPackWeaponsOffset)))))) + ((G *) ((u8 *) &gMenu))->d[t->wornAccessories[1]];
+  v = ((s16 (*)(s32, s32)) Character_CalcBaseMaxHp)(gMenu.characterIndex, t->stats[0]) + p->h[18] + q->h[18];
   if (v < 0)
   {
     v = 0;
@@ -1157,42 +1157,42 @@ s32 Character_GetMaxHP(void)
   return v;
 }
 
-u16 ItemRecord_GetField1A(struct ItemInfo3 *arg0)
+u16 ItemRecord_GetField1A(struct WeaponRecord *arg0)
 {
-  return arg0->unk_1A;
+  return arg0->limitAT;
 }
 
-u16 Item_GetField1AByCode(struct ItemInfo4 *arg0)
+u16 Item_GetField1AByCode(struct WeaponIdKey *arg0)
 {
   return ItemRecord_GetField1A(Item_FindWeaponRecord(arg0));
 }
 
-u16 ItemRecord_GetField1C(struct ItemInfo3 *arg0)
+u16 ItemRecord_GetField1C(struct WeaponRecord *arg0)
 {
-  return arg0->unk_1C;
+  return arg0->limitSP;
 }
 
-u16 Item_GetField1CByCode(struct ItemInfo4 *arg0)
+u16 Item_GetField1CByCode(struct WeaponIdKey *arg0)
 {
   return ItemRecord_GetField1C(Item_FindWeaponRecord(arg0));
 }
 
-u16 ItemRecord_GetField1A_2(struct ItemInfo3 *arg0)
+u16 ItemRecord_GetField1A_2(struct WeaponRecord *arg0)
 {
-  return arg0->unk_1A;
+  return arg0->limitAT;
 }
 
-u16 Item_GetField1AByCode_2(struct ItemInfo4 *arg0)
+u16 Item_GetField1AByCode_2(struct WeaponIdKey *arg0)
 {
   return ItemRecord_GetField1A_2(Item_FindWeaponRecord(arg0));
 }
 
-u16 ItemRecord_GetField1C_2(struct ItemInfo3 *arg0)
+u16 ItemRecord_GetField1C_2(struct WeaponRecord *arg0)
 {
-  return arg0->unk_1C;
+  return arg0->limitSP;
 }
 
-u16 Item_GetField1CByCode_2(struct ItemInfo4 *arg0)
+u16 Item_GetField1CByCode_2(struct WeaponIdKey *arg0)
 {
   return ItemRecord_GetField1C_2(Item_FindWeaponRecord(arg0));
 }
@@ -1267,14 +1267,14 @@ void Inventory_SortWeaponsAscending(u16 *a, s32 l, s32 r, s32 who)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[who]);
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[who]);
   s32 i;
   s32 j;
   u8 *q;
   if (l < r)
   {
     u16 tmp;
-    u8 *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[l]];
+    u8 *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[l]];
     i = l;
     j = r + 1;
     while (1)
@@ -1283,13 +1283,13 @@ void Inventory_SortWeaponsAscending(u16 *a, s32 l, s32 r, s32 who)
       do
       {
         i++;
-        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[i]];
+        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[i]];
       }
       while (Item_CompareCodes(q, p) < 0);
       do
       {
         j--;
-        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[j]];
+        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[j]];
       }
       while (Item_CompareCodes(q, p) > 0);
       if (i >= j)
@@ -1359,14 +1359,14 @@ void Inventory_SortWeaponsDescending(u16 *a, s32 l, s32 r, s32 who)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[who]);
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[who]);
   s32 i;
   s32 j;
   u8 *q;
   if (l < r)
   {
     u16 tmp;
-    u8 *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[l]];
+    u8 *p = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[l]];
     i = l;
     j = r + 1;
     while (1)
@@ -1375,13 +1375,13 @@ void Inventory_SortWeaponsDescending(u16 *a, s32 l, s32 r, s32 who)
       do
       {
         i++;
-        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[i]];
+        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[i]];
       }
       while (Item_CompareCodes(q, p) > 0);
       do
       {
         j--;
-        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_12[a[j]];
+        q = ((I *) (*((s32 *) gItemsPackWeaponsOffset) + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->weapons[a[j]];
       }
       while (Item_CompareCodes(q, p) < 0);
       if (i >= j)
@@ -1451,14 +1451,14 @@ void Inventory_SortArmor(u16 *a, s32 l, s32 r, s32 who)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[who]);
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[who]);
   s32 i;
   s32 j;
   u8 *q;
   if (l < r)
   {
     u16 tmp;
-    u8 *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[l]];
+    u8 *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[l]];
     i = l;
     j = r + 1;
     while (1)
@@ -1467,13 +1467,13 @@ void Inventory_SortArmor(u16 *a, s32 l, s32 r, s32 who)
       do
       {
         i++;
-        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[i]];
+        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[i]];
       }
       while (Item_CompareCodes(q, p) < 0);
       do
       {
         j--;
-        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[j]];
+        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[j]];
       }
       while (Item_CompareCodes(q, p) > 0);
       if (i >= j)
@@ -1543,14 +1543,14 @@ void Inventory_SortArmor_2(u16 *a, s32 l, s32 r, s32 who)
   {
     s16 h[64];
   } E;
-  struct CustomMenuInfo *t = (struct CustomMenuInfo *) (&((G *) ((u8 *) &gMenu))->t[who]);
+  struct CharacterInventory *t = (struct CharacterInventory *) (&((G *) ((u8 *) &gMenu))->t[who]);
   s32 i;
   s32 j;
   u8 *q;
   if (l < r)
   {
     u16 tmp;
-    u8 *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[l]];
+    u8 *p = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[l]];
     i = l;
     j = r + 1;
     while (1)
@@ -1559,13 +1559,13 @@ void Inventory_SortArmor_2(u16 *a, s32 l, s32 r, s32 who)
       do
       {
         i++;
-        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[i]];
+        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[i]];
       }
       while (Item_CompareCodes(q, p) < 0);
       do
       {
         j--;
-        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->unk_5C[a[j]];
+        q = ((I *) (gItemsPackArmorOffset + ((s32) (&(*((s32 *) gItemsPackWeaponsOffset)))))) + t->armors[a[j]];
       }
       while (Item_CompareCodes(q, p) > 0);
       if (i >= j)
@@ -1595,7 +1595,7 @@ void Inventory_SortAccessoriesAscending(u16 *a, s32 lo, s32 hi)
   if (lo < hi)
   {
     u16 t;
-    u8 *p = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[lo]];
+    u8 *p = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[lo]];
     i = lo;
     j = hi + 1;
     while (1)
@@ -1604,13 +1604,13 @@ void Inventory_SortAccessoriesAscending(u16 *a, s32 lo, s32 hi)
       do
       {
         i++;
-        q = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[i]];
+        q = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[i]];
       }
       while (Item_CompareCodes(q, p) < 0);
       do
       {
         j--;
-        q = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[j]];
+        q = ((A_05A374 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[j]];
       }
       while (Item_CompareCodes(q, p) > 0);
       if (i >= j)
@@ -1638,7 +1638,7 @@ void Inventory_SortAccessoriesDescending(u16 *a, s32 lo, s32 hi)
   if (lo < hi)
   {
     u16 t;
-    u8 *p = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[lo]];
+    u8 *p = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[lo]];
     i = lo;
     j = hi + 1;
     while (1)
@@ -1647,13 +1647,13 @@ void Inventory_SortAccessoriesDescending(u16 *a, s32 lo, s32 hi)
       do
       {
         i++;
-        q = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[i]];
+        q = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[i]];
       }
       while (Item_CompareCodes(q, p) > 0);
       do
       {
         j--;
-        q = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.unk_202[a[j]];
+        q = ((A_05A474 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + gMenu.accessories[a[j]];
       }
       while (Item_CompareCodes(q, p) < 0);
       if (i >= j)
@@ -1673,10 +1673,10 @@ void Inventory_SortAccessoriesDescending(u16 *a, s32 lo, s32 hi)
 
 void Menu_LoadMedalIcon(s32 arg0)
 {
-  struct LogoWork *temp_r4;
-  struct LogoWork *temp_r4_2;
+  struct FileData *temp_r4;
+  struct FileData *temp_r4_2;
   temp_r4 = gUiPackMedalIconsOffset + ((u8 *) &gUiPack);
-  temp_r4_2 = ((u8 *) temp_r4) + ((struct LogoWork *) (arg0 * 4 + ((u8 *) temp_r4)))->unk_04;
+  temp_r4_2 = ((u8 *) temp_r4) + ((struct FileData *) (arg0 * 4 + ((u8 *) temp_r4)))->unk_04;
   Ct_LoadOnePalette(temp_r4_2, 5, 0, 1);
   Ct_QueueTiles(temp_r4_2, 0x13BC0);
 }

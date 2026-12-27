@@ -30,7 +30,9 @@ Others may exist: many matches came from automated search and agents, and were c
 
 ## Limits
 
-- `M2C_FIELD(ptr, type *, offset)` (about 2,900 uses, down from 10,500) marks a field access that does not fit the shared struct types in `include/structs.h`. Those types come from tracing how pointers flow between functions, so most field names are still `unk_XX` and some struct names are only the subsystem name plus `Info`, `Data` or `Work`. Structs with an `_old` suffix belong to about 30 functions that have not been converted.
+- `M2C_FIELD(ptr, type *, offset)` (about 700 uses, 10,500 at first) marks an access that does not fit the shared struct types in `include/structs.h`. Those types come from tracing how pointers flow between functions. [structs.md](structs.md) gives the evidence for each named field; about 420 fields are still `unk_XX`.
+- Some objects have more than one struct (`...Work`, `...Info`, `...Record` views of the same memory), and some offsets hold different types in different functions. Those accesses cast the field.
+- 18 functions are still `sub_XXXXXXXX`: 17 are empty, and `sub_0802D3C0` loads a file but has no known caller.
 - Asset packs and sound data are built from the files in `assets/` by `tools/assets/build.py`.
 - `src/data/*.c` does not include `variables.h`: the matching code needs most tables declared as byte arrays there.
 - File names and boundaries are inferred.

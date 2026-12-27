@@ -34,7 +34,7 @@ s32 TopicMenu_CheckNewTopics(void)
 
 s32 TopicMenu_BuildUnlockedBits(s32 arg0, u8 *arg1)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   s32 n;
   s32 i;
   s32 c;
@@ -75,7 +75,7 @@ s32 TopicMenu_BuildUnlockedBits(s32 arg0, u8 *arg1)
 
 void TopicMenu_LoadPalettes(s32 arg0)
 {
-  struct LogoWork *temp_r6;
+  struct FileData *temp_r6;
   temp_r6 = ((s32 *) 0x0828FD20)[16] + ((u8 *) 0x0828FD20);
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(temp_r6, 0, 0, 0);
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(temp_r6, 0, 1, 0);
@@ -87,7 +87,7 @@ void TopicMenu_LoadPalettes(s32 arg0)
   Palette_SetColor(0, 0x3FBE);
 }
 
-s32 TopicMenu_LoadBackground(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct LogoWork *arg4)
+s32 TopicMenu_LoadBackground(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct FileData *arg4)
 {
   return Bg_LoadGraphic(Archive_GetFile(gMenuPack, 7), arg4, 0, 0, arg3, arg0, arg1, (arg2 << 0xB) + 0x06000000, 0);
 }
@@ -100,58 +100,58 @@ void TopicMenu_BuildCursorFrame(struct TopicMenuWork *arg0)
   s32 m;
   s32 n;
   s32 k;
-  struct LogoWork *a;
-  struct TopicMenuInfo *b;
-  struct LogoWork *s;
-  struct TopicMenuInfo *d;
+  struct FileData *a;
+  struct CursorFrameGraphic *b;
+  struct FileData *s;
+  struct CursorFrameGraphic *d;
   volatile u32 *r;
   s32 c = arg0->unk_11;
   m = 0;
   for (i = 0; i < c; i++)
   {
-    k = Text_GetLineLength(Archive_GetFile(Archive_GetFile(arg0->unk_04, i), 0));
+    k = Text_GetLineLength(Archive_GetFile(Archive_GetFile(arg0->topicArchive, i), 0));
     if (k > m)
     {
       m = k;
     }
   }
 
-  arg0->unk_10 = m;
-  a = Archive_GetFile(arg0->unk_00, 3);
-  b = arg0->unk_1060;
+  arg0->maxTitleLength = m;
+  a = Archive_GetFile(arg0->uiArchive, 3);
+  b = arg0->frameGraphic;
   r = 0x040000D4;
   {
-    struct TopicMenuInfo2 *r_ = 0x040000D4;
-    r_->unk_00 = a;
-    r_->unk_04 = b;
-    r_->unk_08 = 0x84000008;
-    r_->unk_08;
+    struct CursorFrameDmaRegs *r_ = 0x040000D4;
+    r_->source = a;
+    r_->dest = b;
+    r_->control = 0x84000008;
+    r_->control;
   }
   ;
   {
-    struct TopicMenuInfo2 *r_ = 0x040000D4;
-    r_->unk_00 = ((u8 *) a) + ((s32) a->unk_08);
-    r_->unk_04 = ((u8 *) b) + b->unk_08;
-    r_->unk_08 = M2C_FIELD(a, u8 *, 7) << 3 | 0x84000000;
-    r_->unk_08;
+    struct CursorFrameDmaRegs *r_ = 0x040000D4;
+    r_->source = ((u8 *) a) + ((s32) a->unk_08);
+    r_->dest = ((u8 *) b) + b->paletteOffset;
+    r_->control = M2C_FIELD(a, u8 *, 7) << 3 | 0x84000000;
+    r_->control;
   }
   ;
   {
-    struct TopicMenuInfo2 *r_ = 0x040000D4;
-    r_->unk_00 = ((u8 *) a) + a->unk_14;
-    r_->unk_04 = ((u8 *) b) + b->unk_14;
-    r_->unk_08 = a->unk_10 / 4 | 0x84000000;
-    r_->unk_08;
+    struct CursorFrameDmaRegs *r_ = 0x040000D4;
+    r_->source = ((u8 *) a) + a->unk_14;
+    r_->dest = ((u8 *) b) + b->tilesOffset;
+    r_->control = a->unk_10 / 4 | 0x84000000;
+    r_->control;
   }
   ;
   w = 2 + m;
   n = ((s16) a->unk_02) / 8;
-  b->unk_02 = w * 8;
-  b->unk_04 = 0x10;
-  b->unk_18 = b->unk_02 << 5;
+  b->width = w * 8;
+  b->height = 0x10;
+  b->mapLength = b->width << 5;
   s = ((u8 *) a) + ((s32) a->unk_1C);
-  d = ((u8 *) b) + b->unk_1C;
-  d->unk_00 = s->unk_00;
+  d = ((u8 *) b) + b->mapOffset;
+  d->magic = s->unk_00;
   ((u16 *) d)[w] = ((u16 *) s)[n];
   for (j = 0; j < m; j++)
   {
@@ -175,14 +175,14 @@ s32 TopicMenu_DrawListFrames(struct TopicMenuWork *p, s32 arg1, s32 arg2)
   s32 c;
   s32 j;
   s32 x;
-  struct LogoWork *b;
+  struct FileData *b;
   {
-    s32 z = p->unk_38;
+    s32 z = p->topicCount;
     n = 6;
     if (z < 6)
       n = z;
   }
-  x = p->unk_38;
+  x = p->topicCount;
   if (arg2 < n - 1 || arg2 > x - 1)
     arg2 = x - 1;
   if (arg1 > arg2)
@@ -197,7 +197,7 @@ s32 TopicMenu_DrawListFrames(struct TopicMenuWork *p, s32 arg1, s32 arg2)
     s32 e = arg2 + 1;
     row = e - n;
   }
-  for (i = 0, c = -1; i < 64 && !(tst_0232B8(p->unk_28, i) && ++c == row); i++)
+  for (i = 0, c = -1; i < 64 && !(tst_0232B8(p->unlockedBits, i) && ++c == row); i++)
     ;
 
   for (j = 0; j < n && row <= arg2; j++, row++)
@@ -205,25 +205,25 @@ s32 TopicMenu_DrawListFrames(struct TopicMenuWork *p, s32 arg1, s32 arg2)
     c = 0;
     for (; i < 64; i++)
     {
-      if (tst_0232B8(p->unk_28, i))
+      if (tst_0232B8(p->unlockedBits, i))
       {
         c = i++;
         break;
       }
     }
 
-    b = Archive_GetFile(Archive_GetFile(p->unk_04, c), 0);
+    b = Archive_GetFile(Archive_GetFile(p->topicArchive, c), 0);
     k = j + 1;
     y = (n - k) * 2 + 1;
     if (arg1 != row)
-      Bg_LoadGraphic(p->unk_1060, p->unk_1860, 1, y, 5, 6, p->unk_3C, (s32) p->unk_40, (s32) p->unk_1860);
+      Bg_LoadGraphic(p->frameGraphic, p->graphicBuffer, 1, y, 5, 6, p->frameTile, (s32) p->titleMap, (s32) p->graphicBuffer);
     else
     {
-      Bg_LoadGraphic(p->unk_1060, p->unk_1860, 1, y, 6, 6, p->unk_3C, (s32) p->unk_40, (s32) p->unk_1860);
-      p->unk_14 = c;
-      p->unk_0D = 0;
-      p->unk_0F = 0xFF;
-      p->unk_0E = Text_CountLines(Archive_GetFile(Archive_GetFile(p->unk_04, c), 1));
+      Bg_LoadGraphic(p->frameGraphic, p->graphicBuffer, 1, y, 6, 6, p->frameTile, (s32) p->titleMap, (s32) p->graphicBuffer);
+      p->topicIndex = c;
+      p->textScroll = 0;
+      p->prevTextScroll = 0xFF;
+      p->textLineCount = Text_CountLines(Archive_GetFile(Archive_GetFile(p->topicArchive, c), 1));
     }
   }
 
@@ -243,9 +243,9 @@ void TopicMenu_DrawListTitles(struct TopicMenuWork *p, s32 arg1, s32 arg2)
   s32 c;
   s32 j;
   s32 x;
-  struct LogoWork *b;
-  p->unk_840 = 0x104;
-  x = p->unk_38;
+  struct FileData *b;
+  p->titleTile = 0x104;
+  x = p->topicCount;
   n = 6;
   if (x < 6)
     n = x;
@@ -253,29 +253,29 @@ void TopicMenu_DrawListTitles(struct TopicMenuWork *p, s32 arg1, s32 arg2)
     s32 e = arg2 + 1;
     row = e - n;
   }
-  for (i = 0, c = -1; i < 64 && !(tst_023448(p->unk_28, i) && ++c == row); i++)
+  for (i = 0, c = -1; i < 64 && !(tst_023448(p->unlockedBits, i) && ++c == row); i++)
     ;
 
   for (j = 0; j < n && row <= arg2; j++, row++)
   {
     c = 0;
-    b = p->unk_04;
+    b = p->topicArchive;
     for (; i < 64; i++)
     {
-      if (tst_023448(p->unk_28, i))
+      if (tst_023448(p->unlockedBits, i))
       {
         c = i++;
         break;
       }
     }
 
-    b = Archive_GetFile(Archive_GetFile(p->unk_04, c), 0);
+    b = Archive_GetFile(Archive_GetFile(p->topicArchive, c), 0);
     k = j + 1;
     y = (n - k) * 2 + 1;
     if (arg1 != row)
-      p->unk_840 += Text_DrawSprites(b, 0x10, y * 8, p->unk_840, 1, 3);
+      p->titleTile += Text_DrawSprites(b, 0x10, y * 8, p->titleTile, 1, 3);
     else
-      p->unk_840 += Text_DrawSprites(b, 0x10, y * 8, p->unk_840, 2, 3);
+      p->titleTile += Text_DrawSprites(b, 0x10, y * 8, p->titleTile, 2, 3);
   }
 
 }
@@ -295,48 +295,48 @@ void TopicMenu_DrawDetailText(struct TopicMenuWork *arg0, s32 arg1)
   s32 *h;
   u8 *b;
   u8 *g;
-  struct LogoWork *t;
+  struct FileData *t;
   {
-    struct TopicMenuInfo3 *r_;
+    struct DetailTextDmaRegs *r_;
     tmp = 0;
     r_ = 0x040000D4;
-    r_->unk_00 = &tmp;
-    r_->unk_04 = ((u8 *) arg0) + 0x848;
-    r_->unk_08 = 0x8500000B;
-    r_->unk_08;
+    r_->source = &tmp;
+    r_->dest = ((u8 *) arg0) + 0x848;
+    r_->control = 0x8500000B;
+    r_->control;
   }
   ;
   {
-    struct TopicMenuInfo3 *r_;
+    struct DetailTextDmaRegs *r_;
     tmp = 0;
     r_ = 0x040000D4;
-    r_->unk_00 = &tmp;
-    r_->unk_04 = ((u8 *) arg0) + 0x888;
-    r_->unk_08 = 0x8500000B;
-    r_->unk_08;
+    r_->source = &tmp;
+    r_->dest = ((u8 *) arg0) + 0x888;
+    r_->control = 0x8500000B;
+    r_->control;
   }
   ;
   for (i = 0; i < 12; i++)
   {
-    struct TopicMenuInfo3 *r_;
+    struct DetailTextDmaRegs *r_;
     tmp = 0;
     r_ = 0x040000D4;
-    r_->unk_00 = &tmp;
-    r_->unk_04 = &((u8 *) arg0)[0x948 + i * 0x40];
-    r_->unk_08 = 0x8500000B;
-    r_->unk_08;
+    r_->source = &tmp;
+    r_->dest = &((u8 *) arg0)[0x948 + i * 0x40];
+    r_->control = 0x8500000B;
+    r_->control;
   }
 
   ;
   z = 0;
   h = ((u8 *) arg0) + 0x844;
   *h = 32;
-  t = Archive_GetFile(Archive_GetFile(arg0->unk_04, arg1), 0);
+  t = Archive_GetFile(Archive_GetFile(arg0->topicArchive, arg1), 0);
   x = Text_GetLineLength(t);
   x = (20 - x) / 2;
   b = ((u8 *) arg0) + 0x848;
   *h += ((s32 (*)(s32 a, s32 b, u16 *c, void *d, s32 e, s32 f, s32 g)) Text_DrawToBg)(x, 0, t, b, z, *h, k = 17);
-  *h += ((s32 (*)(s32 a, s32 b, void *c, void *d, s32 e, s32 f, s32 g, s32 h, s32 i)) Text_DrawLinesToBg)(0, 4, Archive_GetFile(Archive_GetFile(arg0->unk_04, arg1), 1), b, z, *h, k, (s8) arg0->unk_0D, 6);
+  *h += ((s32 (*)(s32 a, s32 b, void *c, void *d, s32 e, s32 f, s32 g, s32 h, s32 i)) Text_DrawLinesToBg)(0, 4, Archive_GetFile(Archive_GetFile(arg0->topicArchive, arg1), 1), b, z, *h, k, (s8) arg0->textScroll, 6);
   ((u16 (*)(void *a, s32 b, s32 c)) VramQueue_AddVram)(b, 0x400, 0x3800);
 }
 
@@ -365,54 +365,54 @@ void TopicMenu_UpdateCursorSprite(struct TopicMenuWork *arg0)
   struct Vec3 w;
   s32 *p;
   s32 *q;
-  v.x = arg0->unk_20 + 0xB400;
-  v.z = arg0->unk_24 + 0x1400;
-  w.x = v.x - arg0->unk_104C >> 4;
-  ((struct Entity *) &w)->posY = v.z - arg0->unk_1054 >> 4;
+  v.x = arg0->windowX + 0xB400;
+  v.z = arg0->windowY + 0x1400;
+  w.x = v.x - arg0->cursorX >> 4;
+  ((struct Entity *) &w)->posY = v.z - arg0->cursorZ >> 4;
   VecXZ_ClampLength(&w, 0x100);
-  arg0->unk_104C += w.x;
-  arg0->unk_1054 += ((struct Entity *) &w)->posY;
-  Sprite_DrawBlend(arg0->unk_1048, &arg0->unk_104C, arg0->unk_1058);
+  arg0->cursorX += w.x;
+  arg0->cursorZ += ((struct Entity *) &w)->posY;
+  Sprite_DrawBlend(arg0->cursorSprite, &arg0->cursorX, arg0->cursorDirection);
 }
 
 void TopicMenu_DrawListScrollArrows(struct TopicMenuWork *arg0)
 {
   s32 temp_r1;
-  temp_r1 = arg0->unk_38;
+  temp_r1 = arg0->topicCount;
   if (temp_r1 > 5)
   {
-    if (temp_r1 - 1 != arg0->unk_0A)
+    if (temp_r1 - 1 != arg0->cursorRow)
     {
-      ((void (*)(s16, u16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((arg0->unk_10 << 0x12) + 0x100000 >> 0x10, 6U, 2, (u16) arg0->unk_105C, 0, 0x100, 0xE);
+      ((void (*)(s16, u16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((arg0->maxTitleLength << 0x12) + 0x100000 >> 0x10, 6U, 2, (u16) arg0->arrowTimer, 0, 0x100, 0xE);
     }
-    if (arg0->unk_0A != 5)
+    if (arg0->cursorRow != 5)
     {
-      ((void (*)(s16, u16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((arg0->unk_10 << 0x12) + 0x100000 >> 0x10, 0x6BU, 0, (u16) arg0->unk_105C, 0, 0x100, 0xE);
+      ((void (*)(s16, u16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((arg0->maxTitleLength << 0x12) + 0x100000 >> 0x10, 0x6BU, 0, (u16) arg0->arrowTimer, 0, 0x100, 0xE);
     }
-    arg0->unk_105C += 1;
-    if (((u32) arg0->unk_105C) > 0x18U)
+    arg0->arrowTimer += 1;
+    if (((u32) arg0->arrowTimer) > 0x18U)
     {
-      arg0->unk_105C = 0U;
+      arg0->arrowTimer = 0U;
     }
   }
 }
 
 void TopicMenu_DrawDetailScrollArrows(struct TopicMenuWork *arg0, s32 arg1, s32 arg2)
 {
-  if (arg0->unk_0E > 6)
+  if (arg0->textLineCount > 6)
   {
-    if (((s8) arg0->unk_0D) != 0)
+    if (((s8) arg0->textScroll) != 0)
     {
-      ((void (*)(s16, s16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((s16) (0x60 + arg1), (s16) (arg2 + 0x25), 2, (u16) arg0->unk_105C, 0, 0x100, 0xE);
+      ((void (*)(s16, s16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((s16) (0x60 + arg1), (s16) (arg2 + 0x25), 2, (u16) arg0->arrowTimer, 0, 0x100, 0xE);
     }
-    if (arg0->unk_0E - 6 != ((s8) arg0->unk_0D))
+    if (arg0->textLineCount - 6 != ((s8) arg0->textScroll))
     {
-      ((void (*)(s16, s16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((s16) (arg1 + 0x60), (s16) (arg2 + 0x8B), 0, (u16) arg0->unk_105C, 0, 0x100, 0xE);
+      ((void (*)(s16, s16, s16, u16, s32, s32, s32)) ScrollArrow_Draw)((s16) (arg1 + 0x60), (s16) (arg2 + 0x8B), 0, (u16) arg0->arrowTimer, 0, 0x100, 0xE);
     }
-    arg0->unk_105C += 1;
-    if (((u32) arg0->unk_105C) > 0x18U)
+    arg0->arrowTimer += 1;
+    if (((u32) arg0->arrowTimer) > 0x18U)
     {
-      arg0->unk_105C = 0U;
+      arg0->arrowTimer = 0U;
     }
   }
 }
@@ -432,7 +432,7 @@ void TopicMenu_SetDetailWindowPos(struct TopicMenuWork *arg0, s32 arg1, s32 arg2
   Window_SetRect(1, arg2, arg2 + 144, arg1, arg1 + 192);
   if (arg1 < 240)
   {
-    TopicMenu_DrawDetailNoop(arg0, arg0->unk_14, arg1, arg2);
+    TopicMenu_DrawDetailNoop(arg0, arg0->topicIndex, arg1, arg2);
   }
   if (arg1 == 24)
   {
@@ -493,80 +493,80 @@ void TopicMenu_StateInit(struct TopicMenuWork *p)
 
 void TopicMenu_StateFadeIn(struct TopicMenuWork *arg0)
 {
-  if (((s32) ((s8) arg0->unk_0B)) >= 0)
+  if (((s32) ((s8) arg0->fadeLevel)) >= 0)
   {
-    arg0->unk_0B -= 1;
-    TopicMenu_SetFadeLevel((s8) arg0->unk_0B);
+    arg0->fadeLevel -= 1;
+    TopicMenu_SetFadeLevel((s8) arg0->fadeLevel);
   }
   else
   {
-    arg0->unk_08 += 1;
+    arg0->state += 1;
   }
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_UpdateCursorSprite(arg0);
 }
 
 void TopicMenu_StateList(struct TopicMenuWork *arg0)
 {
   u32 var_r0;
-  if (0x40 & gInput.unk_0C)
+  if (0x40 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_09 + 1;
+    var_r0 = arg0->cursor + 1;
     goto block_8;
   }
-  if (0x80 & gInput.unk_0C)
+  if (0x80 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_09 - 1;
+    var_r0 = arg0->cursor - 1;
     goto block_8;
   }
-  if (0x20 & gInput.unk_0C)
+  if (0x20 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_09 - 6;
+    var_r0 = arg0->cursor - 6;
     goto block_8;
   }
-  if (0x10 & gInput.unk_0C)
+  if (0x10 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_09 + 6;
+    var_r0 = arg0->cursor + 6;
     block_8:
-    arg0->unk_09 = var_r0;
+    arg0->cursor = var_r0;
 
   }
-  if (0xA & gInput.unk_0A)
+  if (0xA & gInput.pressedKeys)
   {
-    arg0->unk_08 += 4;
+    arg0->state += 4;
     m4aSongNumStart(0x26F);
   }
   else
   {
-    if (1 & gInput.unk_0A)
+    if (1 & gInput.pressedKeys)
     {
-      arg0->unk_08 += 1;
+      arg0->state += 1;
       m4aSongNumStart(0x79);
     }
   }
-  if (((s32) ((s8) arg0->unk_09)) >= arg0->unk_38)
+  if (((s32) ((s8) arg0->cursor)) >= arg0->topicCount)
   {
-    arg0->unk_09 = arg0->unk_38 - 1;
+    arg0->cursor = arg0->topicCount - 1;
   }
-  if (((s32) ((s8) arg0->unk_09)) < 0)
+  if (((s32) ((s8) arg0->cursor)) < 0)
   {
-    arg0->unk_09 = 0U;
+    arg0->cursor = 0U;
   }
-  if (arg0->unk_0C != ((s8) arg0->unk_09))
+  if (arg0->prevCursor != ((s8) arg0->cursor))
   {
     m4aSongNumStart(0x78);
   }
-  arg0->unk_0A = TopicMenu_DrawListFrames(arg0, (s8) arg0->unk_09, arg0->unk_0A);
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  arg0->cursorRow = TopicMenu_DrawListFrames(arg0, (s8) arg0->cursor, arg0->cursorRow);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_SetDetailWindowPos(arg0, 0xF0, 8);
   TopicMenu_UpdateCursorSprite(arg0);
   TopicMenu_DrawListScrollArrows(arg0);
-  arg0->unk_0C = arg0->unk_09;
+  arg0->prevCursor = arg0->cursor;
 }
 
 void TopicMenu_StateOpenDetail(struct TopicMenuWork *arg0)
 {
-  s32 t = arg0->unk_20;
+  s32 t = arg0->windowX;
   s32 v = 0x1800 - t;
   v = v / 8;
   if (v < -0x1000)
@@ -579,67 +579,67 @@ void TopicMenu_StateOpenDetail(struct TopicMenuWork *arg0)
   }
   t += v;
   v = t;
-  arg0->unk_20 = v;
+  arg0->windowX = v;
   if (v <= 0x1800)
   {
-    arg0->unk_20 = 0x1800;
-    arg0->unk_08 += 1;
+    arg0->windowX = 0x1800;
+    arg0->state += 1;
   }
-  if (arg0->unk_0F != ((s8) arg0->unk_0D))
+  if (arg0->prevTextScroll != ((s8) arg0->textScroll))
   {
-    TopicMenu_DrawDetailText(arg0, arg0->unk_14);
+    TopicMenu_DrawDetailText(arg0, arg0->topicIndex);
   }
-  arg0->unk_0F = arg0->unk_0D;
-  TopicMenu_SetDetailWindowPos(arg0, arg0->unk_20 >> 8, arg0->unk_24 >> 8);
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  arg0->prevTextScroll = arg0->textScroll;
+  TopicMenu_SetDetailWindowPos(arg0, arg0->windowX >> 8, arg0->windowY >> 8);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_UpdateCursorSprite(arg0);
 }
 
 void TopicMenu_StateDetail(struct TopicMenuWork *arg0)
 {
   u32 var_r0;
-  if (0x40 & gInput.unk_0C)
+  if (0x40 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_0D - 1;
+    var_r0 = arg0->textScroll - 1;
     goto block_4;
   }
-  if (0x80 & gInput.unk_0C)
+  if (0x80 & gInput.repeatKeys)
   {
-    var_r0 = arg0->unk_0D + 1;
+    var_r0 = arg0->textScroll + 1;
     block_4:
-    arg0->unk_0D = var_r0;
+    arg0->textScroll = var_r0;
 
   }
-  if (2 & gInput.unk_0A)
+  if (2 & gInput.pressedKeys)
   {
-    arg0->unk_08 += 1;
+    arg0->state += 1;
     m4aSongNumStart(0x26F);
   }
   else
   {
-    if (8 & gInput.unk_0A)
+    if (8 & gInput.pressedKeys)
     {
-      arg0->unk_08 += 2;
+      arg0->state += 2;
       m4aSongNumStart(0x26F);
     }
   }
-  if (((s32) ((s8) arg0->unk_0D)) >= arg0->unk_0E - 6)
+  if (((s32) ((s8) arg0->textScroll)) >= arg0->textLineCount - 6)
   {
-    arg0->unk_0D = ((u8) arg0->unk_0E) - 6;
+    arg0->textScroll = ((u8) arg0->textLineCount) - 6;
   }
-  if (((s32) ((s8) arg0->unk_0D)) < 0)
+  if (((s32) ((s8) arg0->textScroll)) < 0)
   {
-    arg0->unk_0D = 0U;
+    arg0->textScroll = 0U;
   }
-  if (arg0->unk_0F != ((s8) arg0->unk_0D))
+  if (arg0->prevTextScroll != ((s8) arg0->textScroll))
   {
-    TopicMenu_DrawDetailText(arg0, arg0->unk_14);
+    TopicMenu_DrawDetailText(arg0, arg0->topicIndex);
   }
-  arg0->unk_0F = arg0->unk_0D;
+  arg0->prevTextScroll = arg0->textScroll;
   TopicMenu_SetDetailWindowPos(arg0, 0x18, 8);
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_UpdateCursorSprite(arg0);
-  arg0->unk_0C = (s8) arg0->unk_09;
+  arg0->prevCursor = (s8) arg0->cursor;
 }
 
 void TopicMenu_StateCloseDetail(struct TopicMenuWork *arg0)
@@ -648,7 +648,7 @@ void TopicMenu_StateCloseDetail(struct TopicMenuWork *arg0)
   s32 temp_r2;
   s32 var_r0;
   s32 var_r1;
-  temp_r2 = arg0->unk_20;
+  temp_r2 = arg0->windowX;
   temp_r1 = 0x11800 - temp_r2;
   var_r0 = temp_r1;
   if (temp_r1 < 0)
@@ -665,35 +665,35 @@ void TopicMenu_StateCloseDetail(struct TopicMenuWork *arg0)
     var_r1 = 0x400;
   }
   temp_r1 = temp_r2 + var_r1;
-  arg0->unk_20 = temp_r1;
+  arg0->windowX = temp_r1;
   if (temp_r1 > 0xEFFF)
   {
-    arg0->unk_20 = 0xF000;
-    arg0->unk_08 -= 3;
-    arg0->unk_0D = 0;
+    arg0->windowX = 0xF000;
+    arg0->state -= 3;
+    arg0->textScroll = 0;
   }
-  if (arg0->unk_0F != ((s8) arg0->unk_0D))
+  if (arg0->prevTextScroll != ((s8) arg0->textScroll))
   {
-    TopicMenu_DrawDetailText(arg0, arg0->unk_14);
+    TopicMenu_DrawDetailText(arg0, arg0->topicIndex);
   }
-  arg0->unk_0F = (u8) ((s8) arg0->unk_0D);
-  TopicMenu_SetDetailWindowPos(arg0, arg0->unk_20 >> 8, arg0->unk_24 >> 8);
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  arg0->prevTextScroll = (u8) ((s8) arg0->textScroll);
+  TopicMenu_SetDetailWindowPos(arg0, arg0->windowX >> 8, arg0->windowY >> 8);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_UpdateCursorSprite(arg0);
 }
 
 void TopicMenu_StateFadeOut(struct TopicMenuWork *arg0)
 {
-  if (((s32) ((s8) arg0->unk_0B)) <= 0x10)
+  if (((s32) ((s8) arg0->fadeLevel)) <= 0x10)
   {
-    arg0->unk_0B += 1;
-    TopicMenu_SetFadeLevel((s8) arg0->unk_0B);
+    arg0->fadeLevel += 1;
+    TopicMenu_SetFadeLevel((s8) arg0->fadeLevel);
   }
   else
   {
-    arg0->unk_08 = 0;
+    arg0->state = 0;
   }
-  TopicMenu_DrawListTitles(arg0, (s8) arg0->unk_09, arg0->unk_0A);
+  TopicMenu_DrawListTitles(arg0, (s8) arg0->cursor, arg0->cursorRow);
   TopicMenu_UpdateCursorSprite(arg0);
 }
 
@@ -720,25 +720,25 @@ void TopicMenu_Init(void)
   Bg_SetPosition(1, 0, 0);
   Bg_SetPosition(2, 0, 0);
   Bg_SetPosition(3, 0, 0);
-  gInput.unk_62 = 0;
-  gInput.unk_64 = 0;
-  ((struct TopicMenuWork *) gSharedWork)->unk_18 = gGameState.unk_E4;
-  ((struct TopicMenuWork *) gSharedWork)->unk_1A = gGameState.unk_E6;
-  gGameState.unk_E4 = 0xF0U;
-  gGameState.unk_E6 = 0xA0U;
+  gInput.scrollX = 0;
+  gInput.scrollY = 0;
+  ((struct TopicMenuWork *) gSharedWork)->savedScreenWidth = gGameState.viewWidth;
+  ((struct TopicMenuWork *) gSharedWork)->savedScreenHeight = gGameState.viewHeight;
+  gGameState.viewWidth = 0xF0U;
+  gGameState.viewHeight = 0xA0U;
   EnemyPalette_Reset();
   Stage_LoadCommonObjPalettes();
   TopicMenu_SetBgControl();
   IoRegs_Set(0x04000000, 0x60U);
-  ((struct TopicMenuWork *) gSharedWork)->unk_08 = 1;
+  ((struct TopicMenuWork *) gSharedWork)->state = 1;
 }
 
 void TopicMenu_Update(void)
 {
   struct TopicMenuWork *v0;
   v0 = (struct TopicMenuWork *) gSharedWork;
-  gTopicMenuStates[v0->unk_08](v0);
-  if (((u8) ((s8) ((struct TopicMenuWork *) gSharedWork)->unk_08)) == 0)
+  gTopicMenuStates[v0->state](v0);
+  if (((u8) ((s8) ((struct TopicMenuWork *) gSharedWork)->state)) == 0)
   {
     Game_EndCutscene();
     return;
@@ -750,21 +750,21 @@ void TopicMenu_Update(void)
 
 void BossKill_ClearPending(void)
 {
-  gBossState.unk_02 = 0;
+  gBossState.pendingKillType = 0;
 }
 
 void BossKill_CommitPending(void)
 {
-  if (gBossState.unk_02 != 0)
+  if (gBossState.pendingKillType != 0)
   {
-    KillCount_AddEnemy(gBossState.unk_02);
-    gBossState.unk_02 = 0U;
+    KillCount_AddEnemy(gBossState.pendingKillType);
+    gBossState.pendingKillType = 0U;
   }
 }
 
 void BossKill_SetPending(s32 arg0)
 {
-  gBossState.unk_02 = arg0;
+  gBossState.pendingKillType = arg0;
 }
 
 void TimeScale_SetNormal(void)
@@ -782,39 +782,39 @@ void TimeScale_SetSlow(void)
 void BossTimer_Save(void)
 {
   u32 v0;
-  v0 = gBossState.unk_0C;
-  ((struct MapFlags *) &gGlobalVars)->unk_178 = v0;
-  ((struct MapFlags *) &gGlobalVars)->unk_17A = gBossState.unk_0C >> 0x10;
+  v0 = gBossState.timerFrames;
+  ((struct MapFlags *) &gGlobalVars)->bossTimerLow = v0;
+  ((struct MapFlags *) &gGlobalVars)->bossTimerHigh = gBossState.timerFrames >> 0x10;
 }
 
 void BossTimer_Load(void)
 {
   s32 v0;
-  v0 = ((struct MapFlags *) &gGlobalVars)->unk_178 + (((struct MapFlags *) &gGlobalVars)->unk_17A << 0x10);
-  gBossState.unk_0C = v0;
+  v0 = ((struct MapFlags *) &gGlobalVars)->bossTimerLow + (((struct MapFlags *) &gGlobalVars)->bossTimerHigh << 0x10);
+  gBossState.timerFrames = v0;
 }
 
 void BossTimer_Reset(void)
 {
-  gBossState.unk_08 = 0;
-  gBossState.unk_0C = 0;
+  gBossState.timerStart = 0;
+  gBossState.timerFrames = 0;
   BossTimer_Save();
 }
 
 void BossTimer_Resume(void)
 {
-  gBossState.unk_08 = 0;
+  gBossState.timerStart = 0;
   BossTimer_Load();
 }
 
 void BossTimer_Stop(void)
 {
   u32 temp_r0;
-  temp_r0 = gBossState.unk_0C + (((s32) gGameState.unk_16C) - gBossState.unk_08);
-  gBossState.unk_0C = temp_r0;
+  temp_r0 = gBossState.timerFrames + (((s32) gGameState.frameCounter) - gBossState.timerStart);
+  gBossState.timerFrames = temp_r0;
   if (temp_r0 > 0x57E3FU)
   {
-    gBossState.unk_0C = 0x57E40U;
+    gBossState.timerFrames = 0x57E40U;
   }
   BossTimer_Save();
 }
@@ -822,7 +822,7 @@ void BossTimer_Stop(void)
 void Entity_ApplyPlacement(struct Entity *arg0, struct Entity *arg1)
 {
   s16 temp_r1;
-  struct EnemyStatsInfo *temp_r2;
+  struct EnemyStatsEntry *temp_r2;
   if (arg1 != 0)
   {
     arg0->posX = *((s16 *) (&arg1->posX)) << 8;
@@ -831,20 +831,20 @@ void Entity_ApplyPlacement(struct Entity *arg0, struct Entity *arg1)
     temp_r2 = EnemyStats_GetEntry(0, *((s16 *) (&arg1->active)));
     if (arg1->posY == 0x64)
     {
-      arg1->posY = temp_r2->unk_20;
+      arg1->posY = temp_r2->defaultHomeRange;
     }
     if (arg1->posZ == 0x64)
     {
-      arg1->posZ = temp_r2->unk_22;
+      arg1->posZ = temp_r2->defaultRange1;
     }
     if (arg1->velX == 0x64)
     {
-      arg1->velX = temp_r2->unk_24;
+      arg1->velX = temp_r2->defaultRange2;
     }
     temp_r1 = M2C_FIELD(arg1, s16 *, 0x1E);
     if (temp_r1 == 0 || ((s32) temp_r1) < -1)
     {
-      M2C_FIELD(arg1, s16 *, 0x1E) = temp_r2->unk_00;
+      M2C_FIELD(arg1, s16 *, 0x1E) = temp_r2->hp;
     }
     if (((s32) (*((s16 *) (&arg1->accelX)))) < 0)
     {
@@ -878,9 +878,9 @@ void Entity_ScaleStatsPercent(struct Entity *self, s32 arg1)
   struct Stats *temp_r4;
   temp_r4 = self->stats;
   temp_r4->unk_00 = ScalePercentClamped(temp_r4->unk_00, arg1);
-  temp_r4->unk_02 = ScalePercentClamped(temp_r4->unk_02, arg1);
+  temp_r4->maxHp = ScalePercentClamped(temp_r4->maxHp, arg1);
   temp_r4->unk_14 = ScalePercentClamped((s16) temp_r4->unk_14, arg1);
-  temp_r4->unk_16 = ScalePercentClamped((s16) temp_r4->unk_16, arg1);
+  temp_r4->specialPower = ScalePercentClamped((s16) temp_r4->specialPower, arg1);
   temp_r4->unk_18 = ScalePercentClamped(temp_r4->unk_18, arg1);
   *((s16 *) (&temp_r4->unk_1A)) = ScalePercentClamped(*((s16 *) (&temp_r4->unk_1A)), arg1);
 }
@@ -902,7 +902,7 @@ void Entity_AddAttack(struct Entity *arg0, s32 arg1)
   struct Stats *temp_r2;
   temp_r2 = arg0->stats;
   temp_r2->unk_14 = temp_r2->unk_14 + arg1;
-  temp_r2->unk_16 = temp_r2->unk_16 + arg1;
+  temp_r2->specialPower = temp_r2->specialPower + arg1;
 }
 
 void Entity_ReloadStatsKeepHp(struct Entity *arg0)
@@ -1175,7 +1175,7 @@ s32 GetPlayerIndex(struct Entity *arg0)
   }
   for (i = 0; i < 3; i++)
   {
-    if (arg0 == ((struct PlayerInfo4 *) (((u8 *) &gGameState) + i * 4))->unk_134)
+    if (arg0 == ((struct PlayerSlotView *) (((u8 *) &gGameState) + i * 4))->playerEntity)
     {
       return i;
     }
@@ -1192,7 +1192,7 @@ s32 PlayerMask_Test(s32 arg0, s32 arg1)
     return 1;
   }
   v0 = arg0;
-  return gBossState.unk_00 & 1 << v0;
+  return gBossState.playerMask & 1 << v0;
 }
 
 void PlayerMask_Set(s32 arg0, s32 arg1, s32 arg2)
@@ -1201,16 +1201,16 @@ void PlayerMask_Set(s32 arg0, s32 arg1, s32 arg2)
   {
     if (arg2 != 0)
     {
-      gBossState.unk_00 |= 1 << arg0;
+      gBossState.playerMask |= 1 << arg0;
       return;
     }
-    gBossState.unk_00 &= ~(1 << arg0);
+    gBossState.playerMask &= ~(1 << arg0);
   }
 }
 
 void PlayerMask_Clear(void)
 {
-  gBossState.unk_00 = 0;
+  gBossState.playerMask = 0;
 }
 
 struct Entity *Entity_CreateEnemy(s32 arg0, struct Entity *arg1)
@@ -1287,7 +1287,7 @@ struct Entity *Entity_CreateEnemyFixedAnim(s32 arg0, struct Entity *arg1)
 {
   struct Entity *p;
   struct Entity *new_var;
-  struct LogoWork *new_var4;
+  struct FileData *new_var4;
   int new_var2;
   struct Stats *new_var3;
   struct Stats *q;
@@ -1412,7 +1412,7 @@ struct Entity *Entity_CreateEffectAnim(s32 arg0, s32 arg1)
   p->callback = Entity_DrawSprite2;
   p->onHit = Entity_OnHitNone;
   {
-    struct LogoWork *v;
+    struct FileData *v;
     if (arg1 != 0)
     {
       v = EnemyAnimPack_GetFile(arg1);
@@ -1442,7 +1442,7 @@ void Entity_DrawWithHpBar(struct Entity *arg0)
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 30, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 30, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -1458,7 +1458,7 @@ void Entity_DrawWithHpBarHigh(struct Entity *arg0)
       s32 x = r & 0x1FF;
       s32 y = ((u32) r) >> 16 & 0xFF;
       y -= arg0->posY >> 8;
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 32, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 32, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -1499,11 +1499,11 @@ void Entity_PlaySoundIfOnScreen(struct Entity *self, s32 arg1)
 {
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r1 = (self->posX >> 8) - gInput.unk_62;
-  if (temp_r1 >= -0x20 && temp_r1 <= gGameState.unk_E4 + 0x20)
+  temp_r1 = (self->posX >> 8) - gInput.scrollX;
+  if (temp_r1 >= -0x20 && temp_r1 <= gGameState.viewWidth + 0x20)
   {
-    temp_r1_2 = (self->posZ >> 8) - (self->posY >> 8) - gInput.unk_64;
-    if (temp_r1_2 >= -0x20 && temp_r1_2 <= gGameState.unk_E6 + 0x20)
+    temp_r1_2 = (self->posZ >> 8) - (self->posY >> 8) - gInput.scrollY;
+    if (temp_r1_2 >= -0x20 && temp_r1_2 <= gGameState.viewHeight + 0x20)
     {
       m4aSongNumStart((u16) arg1);
     }
@@ -1522,7 +1522,7 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
   struct Entity *temp_r1;
   arg1->unk_04[4] = 0;
   arg0->direction = 0;
-  temp_r1 = arg1->unk_00;
+  temp_r1 = arg1->targetEntity;
   if (temp_r1->active != 3 || temp_r1->type != arg1->unk_04[5] || ENTITY_DATA(arg0, Entity6FData)->unk_0C != 0)
   {
     Sprite_Free(arg0->sprite);
@@ -1531,20 +1531,20 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
   }
   temp_r5 = temp_r1->posX >> 8;
   temp_r6 = temp_r1->posZ - temp_r1->posY >> 8;
-  if (temp_r5 < gInput.unk_62 - ((s8) arg1->unk_04[3]) || temp_r5 > gInput.unk_62 + gGameState.unk_E4 + ((s8) arg1->unk_04[2]) || temp_r6 < gInput.unk_64 - ((s8) arg1->unk_04[1]) || temp_r6 > gInput.unk_64 + gGameState.unk_E6 + *((s8 *) (&arg1->unk_04)))
+  if (temp_r5 < gInput.scrollX - ((s8) arg1->unk_04[3]) || temp_r5 > gInput.scrollX + gGameState.viewWidth + ((s8) arg1->unk_04[2]) || temp_r6 < gInput.scrollY - ((s8) arg1->unk_04[1]) || temp_r6 > gInput.scrollY + gGameState.viewHeight + *((s8 *) (&arg1->unk_04)))
   {
     arg1->unk_04[4] = 1;
   }
   if (((s8) arg1->unk_04[4]) != 0)
   {
-    if (temp_r5 < ((s32) gInput.unk_62))
+    if (temp_r5 < ((s32) gInput.scrollX))
     {
-      arg0->posX = gInput.unk_62 + 8 << 8;
+      arg0->posX = gInput.scrollX + 8 << 8;
       arg0->direction = 2;
     }
     else
     {
-      temp_r0 = gInput.unk_62 + gGameState.unk_E4;
+      temp_r0 = gInput.scrollX + gGameState.viewWidth;
       if (temp_r5 > temp_r0)
       {
         arg0->posX = temp_r0 - 8 << 8;
@@ -1552,12 +1552,12 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
       }
       else
       {
-        arg0->posX = arg1->unk_00->posX;
+        arg0->posX = arg1->targetEntity->posX;
       }
     }
-    if (temp_r6 < ((s32) gInput.unk_64))
+    if (temp_r6 < ((s32) gInput.scrollY))
     {
-      arg0->posZ = gInput.unk_64 + 8 << 8;
+      arg0->posZ = gInput.scrollY + 8 << 8;
       temp_r0_2 = arg0->direction;
       if (temp_r0_2 == 2)
       {
@@ -1572,7 +1572,7 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
       arg0->direction = 4;
       return;
     }
-    temp_r0_3 = gInput.unk_64 + gGameState.unk_E6;
+    temp_r0_3 = gInput.scrollY + gGameState.viewHeight;
     if (temp_r6 > temp_r0_3)
     {
       arg0->posZ = temp_r0_3 - 8 << 8;
@@ -1590,7 +1590,7 @@ void Entity6F_UpdatePosition(struct Entity *arg0, struct Entity6FData *arg1)
       arg0->direction = 0;
       return;
     }
-    temp_r0_5 = arg1->unk_00;
+    temp_r0_5 = arg1->targetEntity;
     arg0->posZ = temp_r0_5->posZ - temp_r0_5->posY;
   }
 }
@@ -1615,7 +1615,7 @@ struct Entity *Entity6F_SpawnOffscreenArrow(struct Entity *self, u8 arg1, u8 arg
     struct Entity6FData *q;
     p->callback = Entity6F_Draw;
     q = ENTITY_DATA(p, Entity6FData);
-    ENTITY_DATA(p, Entity6FData)->unk_00 = self;
+    ENTITY_DATA(p, Entity6FData)->targetEntity = self;
     q->unk_04[0] = arg1;
     q->unk_04[1] = arg2;
     q->unk_04[2] = arg3;

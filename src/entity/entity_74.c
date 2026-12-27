@@ -28,8 +28,8 @@ struct Entity *Entity74_Spawn(struct Vec3 *a, struct Entity *b, s32 c)
   }
   p->velX = gSineTable[n + 0x40 & 0xFF] >> 4;
   p->velZ = gSineTable[n & 0xFF] >> 4;
-  q->unk_00 = 40;
-  q->unk_08 = b;
+  q->timer = 40;
+  q->parent = b;
   p->state = 1;
   PlayerMask_Clear();
   if (IsWorld10())
@@ -46,15 +46,15 @@ void Entity74_State0(struct Entity *None)
 void Entity74_State1(struct Entity *self, struct Entity74Data *data)
 {
   u16 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = ((u16) data->timer) - 1;
   if (temp_r0 << 0x10 <= 0)
   {
     self->velZ = 0;
     self->velY = 0;
     self->velX = 0;
     self->state = 2;
-    data->unk_00 = 0x3C;
+    data->timer = 0x3C;
   }
 }
 
@@ -63,20 +63,20 @@ extern u16 gSineTable_00AD0C[] __asm__("gSineTable");
 void Entity74_State2(struct Entity *self, struct Entity74Data *data)
 {
   s32 a;
-  if (--data->unk_00 <= 0)
+  if (--data->timer <= 0)
   {
     self->direction = Entity_GetDirection8ToPlayer(self);
     a = Entity_GetAngleToPlayer(self) + Random_Next() % 8 - 4;
     self->velX = (((s16) gSineTable_00AD0C[a + 0x40 & 0xFF]) >> 4) * 4;
     self->velZ = (((s16) gSineTable_00AD0C[a & 0xFF]) >> 4) * 4;
-    data->unk_02 |= 0x400;
+    data->flags |= 0x400;
     self->state = 3;
   }
 }
 
 void Entity74_State3(struct Entity *self, struct Entity74Data *data)
 {
-  if (1 & data->unk_02)
+  if (1 & data->flags)
   {
     self->state = 6;
   }
@@ -85,34 +85,34 @@ void Entity74_State3(struct Entity *self, struct Entity74Data *data)
 void Entity74_State4(struct Entity *a, struct Entity74Data *b)
 {
   struct Vec3 v;
-  struct Entity74Data *q = ENTITY_DATA(b->unk_08, Entity74Data);
+  struct Entity74Data *q = ENTITY_DATA(b->parent, Entity74Data);
   struct Entity *t;
   s32 d;
-  s32 r = Entity_IsAlivePlayer(b->unk_0C);
+  s32 r = Entity_IsAlivePlayer(b->heldPlayer);
   if (r == 0)
   {
-    PlayerMask_Set(GetPlayerIndex(b->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(b->heldPlayer), 0, 0);
     q->unk_07 = r;
-    b->unk_02 &= 0xF7FF;
+    b->flags &= 0xF7FF;
     a->state = 6;
     return;
   }
-  b->unk_00--;
-  if (b->unk_04 == 0x80)
+  b->timer--;
+  if (b->angle == 0x80)
   {
     Sprite_Resume(a->sprite);
     Sprite_SetAnim(a->sprite, a->direction, 0);
     a->state = 5;
-    v.x = (gSineTable[(b->unk_04 + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
-    v.z = (gSineTable[b->unk_04 + 0x40 & 0xFF] >> 4) * 16;
-    t = b->unk_0C;
+    v.x = (gSineTable[(b->angle + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
+    v.z = (gSineTable[b->angle + 0x40 & 0xFF] >> 4) * 16;
+    t = b->heldPlayer;
     a->posX = t->posX + v.x;
     a->posY = -v.z + 0x400;
     a->posZ = t->posZ;
   }
   else
   {
-    d = 0x80 - b->unk_04;
+    d = 0x80 - b->angle;
     if (d > 2)
     {
       d = 2;
@@ -121,17 +121,17 @@ void Entity74_State4(struct Entity *a, struct Entity74Data *b)
     {
       d = -2;
     }
-    b->unk_04 = b->unk_04 + d;
-    v.x = (gSineTable[(b->unk_04 + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
-    v.z = (gSineTable[b->unk_04 + 0x40 & 0xFF] >> 4) * 16;
-    t = b->unk_0C;
+    b->angle = b->angle + d;
+    v.x = (gSineTable[(b->angle + 0x40 & 0xFF) + 0x40 & 0xFF] >> 4) * 16;
+    v.z = (gSineTable[b->angle + 0x40 & 0xFF] >> 4) * 16;
+    t = b->heldPlayer;
     a->posX = t->posX + v.x;
     a->posZ = t->posZ + v.z;
     a->direction = Entity_GetDirection8ToPlayer(a);
-    if (((u8) (b->unk_04 - 0x41)) <= 0x7E)
+    if (((u8) (b->angle - 0x41)) <= 0x7E)
     {
       a->posY = -v.z + 0x400;
-      a->posZ = b->unk_0C->posZ;
+      a->posZ = b->heldPlayer->posZ;
     }
   }
 }
@@ -140,13 +140,13 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
 {
   struct Vec3 v;
   struct Entity *o;
-  struct Entity74Data *q = ENTITY_DATA(b->unk_08, Entity74Data);
-  s32 r = Entity_IsAlivePlayer(b->unk_0C);
+  struct Entity74Data *q = ENTITY_DATA(b->parent, Entity74Data);
+  s32 r = Entity_IsAlivePlayer(b->heldPlayer);
   if (r == 0)
   {
-    PlayerMask_Set(GetPlayerIndex(b->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(b->heldPlayer), 0, 0);
     q->unk_07 = r;
-    b->unk_02 &= 0xF7FF;
+    b->flags &= 0xF7FF;
     a->state = 6;
   }
   else
@@ -154,9 +154,9 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
     s32 z;
     struct Entity *t;
     a->velX = (a->velY = (a->velZ = 0));
-    b->unk_00--;
+    b->timer--;
     v.x = 0;
-    o = b->unk_08;
+    o = b->parent;
     z = a->posZ - 0x4000;
     v.z = o->posZ - z >> 3;
     if (v.z > 0x180)
@@ -190,7 +190,7 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
               if (((u32) (v.x + 16)) <= 31)
               {
                 v.x = o->posX - a->posX;
-                if (b->unk_00 <= 0 && q->unk_07 == 5)
+                if (b->timer <= 0 && q->unk_07 == 5)
                 {
                   q->unk_07 = 6;
                   a->flags |= 0x80000000;
@@ -203,7 +203,7 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
     }
     a->posX += v.x;
     a->posZ += v.z;
-    t = b->unk_0C;
+    t = b->heldPlayer;
     t->posX = a->posX;
     t->posZ = a->posZ;
   }
@@ -212,13 +212,13 @@ void Entity74_State5(struct Entity *a, struct Entity74Data *b)
 void Entity74_State6(struct Entity *self, struct Entity74Data *data)
 {
   struct Entity74Data *temp_r5;
-  temp_r5 = ENTITY_DATA(data->unk_08, Entity74Data);
-  if (0x800 & data->unk_02)
+  temp_r5 = ENTITY_DATA(data->parent, Entity74Data);
+  if (0x800 & data->flags)
   {
     temp_r5->unk_07 = 0;
-    PlayerMask_Set(GetPlayerIndex(data->unk_0C), 0, 0);
+    PlayerMask_Set(GetPlayerIndex(data->heldPlayer), 0, 0);
   }
-  *((u8 *) (&temp_r5->unk_08)) -= 1;
+  *((u8 *) (&temp_r5->parent)) -= 1;
   if (((s32) self->stats->unk_00) <= 0)
   {
     if (IsWorld10() == 0)
@@ -240,22 +240,22 @@ void Entity74_Update(struct Entity *a)
   struct Entity *t;
   struct Entity74Data *o;
   struct Entity74Data *q = ENTITY_DATA(a, Entity74Data);
-  if (!(q->unk_02 & 0x800))
+  if (!(q->flags & 0x800))
   {
     t = Entity_CheckPlayerContact(a, 0, &d);
     if (t)
     {
-      if (q->unk_02 & 0x400)
+      if (q->flags & 0x400)
       {
         if (PlayerMask_Test(GetPlayerIndex(t), 0) == 0)
         {
           PlayerMask_Set(GetPlayerIndex(t), 0, 1);
-          o = ENTITY_DATA(q->unk_08, Entity74Data);
+          o = ENTITY_DATA(q->parent, Entity74Data);
           o->unk_07 = 5;
-          q->unk_04 = Entity_GetAngleToPlayer(a) + 0x40;
-          q->unk_00 = 60;
-          q->unk_0C = t;
-          q->unk_02 |= 0x800;
+          q->angle = Entity_GetAngleToPlayer(a) + 0x40;
+          q->timer = 60;
+          q->heldPlayer = t;
+          q->flags |= 0x800;
           a->state = 4;
           Battle_AttackNearest(a, a->unk_2D, 1, 0);
           m4aSongNumStart(229);
@@ -282,17 +282,17 @@ void Entity74_Update(struct Entity *a)
       a->posX += v.x;
       a->posY += ((struct Entity *) &v)->posX;
       a->posZ += ((struct Entity *) &v)->posY;
-      q->unk_02 &= 0xFFFE;
+      q->flags &= 0xFFFE;
     }
     else
     {
-      q->unk_02 |= 1;
+      q->flags |= 1;
     }
-    if (q->unk_02 & 0x800)
+    if (q->flags & 0x800)
     {
-      Player_RequestHold(q->unk_0C);
+      Player_RequestHold(q->heldPlayer);
     }
-    if (!(q->unk_02 & 0x8000))
+    if (!(q->flags & 0x8000))
     {
       struct Stats *s = a->stats;
       if (*((s16 *) (&s->unk_2C)))
@@ -301,13 +301,13 @@ void Entity74_Update(struct Entity *a)
       }
       if (s->unk_00 <= 0)
       {
-        q->unk_02 |= 0x8000;
+        q->flags |= 0x8000;
         a->state = 6;
       }
-      o = ENTITY_DATA(q->unk_08, Entity74Data);
+      o = ENTITY_DATA(q->parent, Entity74Data);
       if (o->unk_07 == 1)
       {
-        q->unk_02 |= 0x8000;
+        q->flags |= 0x8000;
         a->state = 6;
       }
     }

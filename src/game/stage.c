@@ -2,7 +2,7 @@
 
 void Stage_LoadCommonObjGraphics(s32 a)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   Stage_LoadCommonObjPalettes();
   p = GameplayPack_GetFile(10);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, 7, 1, 1);
@@ -15,11 +15,11 @@ void Stage_LoadCommonObjGraphics(s32 a)
   ((s32 (*)(void *, s32, s32)) Ct_LoadObjTiles)(p, 0x7D80, 1);
 }
 
-struct LogoWork *Hud_LoadFrame(s32 a)
+struct FileData *Hud_LoadFrame(s32 a)
 {
-  struct LogoWork *f;
-  struct LogoWork *p;
-  struct LogoWork *q;
+  struct FileData *f;
+  struct FileData *p;
+  struct FileData *q;
   s32 n;
   s32 m;
   n = a * 2;
@@ -40,60 +40,60 @@ struct LogoWork *Hud_LoadFrame(s32 a)
 
 void Hud_Init(void)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   s32 t;
   p = GameplayPack_GetFile(16);
   Ct_DrawMapToScreenblock(p, 0x40, 0xF, 7, 0x16, 0);
-  p = ((s32 (*)(s32)) Hud_LoadFrame)((s8) gGameState.unk_105);
+  p = ((s32 (*)(s32)) Hud_LoadFrame)((s8) gGameState.windowFrame);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p, 12, 0, 1);
-  t = ((s32 (*)(s32 a)) Inventory_GetItemCount)(gGameState.unk_16A);
+  t = ((s32 (*)(s32 a)) Inventory_GetItemCount)(gGameState.quickItem);
   if (t == 0)
   {
-    gGameState.unk_16A = t;
+    gGameState.quickItem = t;
     ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, 0, 9);
   }
   else
   {
-    ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, gGameState.unk_16A, 9);
+    ((void (*)(s32, s32, s32)) Hud_LoadItemIcon)(0x6280, gGameState.quickItem, 9);
   }
 }
 
 void Game_GotoStageMode(void)
 {
   Inventory_DiscardNewItems();
-  gGameState.unk_00 = 5;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 5;
+  gGameState.modeStep = 0;
   Sound_StopPlayers(0x2A4);
 }
 
 void GameModeStageIntro_Main(void)
 {
-  struct LogoWork *r;
+  struct FileData *r;
   gGameState.unk_107 = 0;
-  if (((s8) gGameState.unk_D2) != 1)
+  if (((s8) gGameState.nextArea) != 1)
   {
-    gGameState.unk_00++;
-    gGameState.unk_01 = 0;
+    gGameState.mode++;
+    gGameState.modeStep = 0;
     return;
   }
   else
   {
-    if (CutsceneFlags_CheckSeen((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, 0) > 0)
+    if (CutsceneFlags_CheckSeen((s8) gGameState.nextWorld, (s8) gGameState.nextStage, 0) > 0)
     {
-      gGameState.unk_00++;
-      gGameState.unk_01 = 0;
+      gGameState.mode++;
+      gGameState.modeStep = 0;
     }
     else
     {
-      r = StoryScript_Get((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, 0);
+      r = StoryScript_Get((s8) gGameState.nextWorld, (s8) gGameState.nextStage, 0);
       if (r == 0)
       {
-        gGameState.unk_00++;
-        gGameState.unk_01 = r;
+        gGameState.mode++;
+        gGameState.modeStep = r;
       }
       else
       {
-        Game_StartCutscene(10, 0, gGameState.unk_00 + 1);
+        Game_StartCutscene(10, 0, gGameState.mode + 1);
         gGameState.unk_107 = 1;
       }
     }
@@ -102,39 +102,39 @@ void GameModeStageIntro_Main(void)
 
 void GameModeStageSetup_Main(void)
 {
-  gGameState.unk_108 = 0;
-  gGameState.unk_122 = 0;
+  gGameState.fadedPlayersMask = 0;
+  gGameState.timedPortraitActive = 0;
   Video_ClearVramAndPalette();
   sub_0804E9FC();
-  gGameState.unk_158 = Party_GetActiveMember();
-  if (((s8) gGameState.unk_D2) == 1)
+  gGameState.activeCharacter = Party_GetActiveMember();
+  if (((s8) gGameState.nextArea) == 1)
   {
-    gGameState.unk_120 = 0;
+    gGameState.stageResult = 0;
   }
   else
   {
-    gGameState.unk_120 = 1;
+    gGameState.stageResult = 1;
   }
   if (Progress_Get() == 0x01010000)
   {
-    gGameState.unk_00 = 5U;
-    gGameState.unk_01 = 0;
-    gGameState.unk_158 = 0;
+    gGameState.mode = 5U;
+    gGameState.modeStep = 0;
+    gGameState.activeCharacter = 0;
     Party_SetActiveMember(0);
   }
   else
   {
-    gGameState.unk_00 = ((u8) gGameState.unk_00) + 1;
-    gGameState.unk_01 = 0;
-    gGameState.unk_03 = 1;
+    gGameState.mode = ((u8) gGameState.mode) + 1;
+    gGameState.modeStep = 0;
+    gGameState.menuMode = 1;
   }
-  gGameState.unk_11F = 1;
-  Party_SetupForStage((s8) gGameState.unk_D0, (s8) gGameState.unk_D1);
+  gGameState.stageTitleId = 1;
+  Party_SetupForStage((s8) gGameState.nextWorld, (s8) gGameState.nextStage);
 }
 
 void Stage_SelectTitleForMap(void)
 {
-  switch (gGameState.unk_D0 << 16 | gGameState.unk_D1 << 8 | gGameState.unk_D2)
+  switch (gGameState.nextWorld << 16 | gGameState.nextStage << 8 | gGameState.nextArea)
   {
     case 0x30507:
 
@@ -171,19 +171,19 @@ void Stage_SelectTitleForMap(void)
     case 0xA0601:
 
     case 0xA0701:
-      gGameState.unk_11F = 2;
+      gGameState.stageTitleId = 2;
       break;
 
     case 0x80102:
 
     case 0xA0802:
-      gGameState.unk_11F = 3;
+      gGameState.stageTitleId = 3;
       break;
 
     case 0x80103:
 
     case 0xA0803:
-      gGameState.unk_11F = 4;
+      gGameState.stageTitleId = 4;
       break;
 
   }
@@ -195,23 +195,23 @@ void Stage_SelectTitleForMap(void)
 void GameModeStage_Init(void)
 {
   BossKill_ClearPending();
-  gGameState.unk_164 = 0;
-  gGameState.unk_16B = 0;
-  gGameState.unk_168 = 0;
-  gGameState.unk_169 = 0;
+  gGameState.stageMoney = 0;
+  gGameState.timeFreezeFlags = 0;
+  gGameState.keyCountA = 0;
+  gGameState.keyCountB = 0;
   Shadow_EnableBlend();
-  gGameState.unk_104 = 0;
-  gGameState.unk_103 = 0;
-  gGameState.unk_106 = 0;
-  gGameState.unk_19C = 0;
-  gGameState.unk_158 = Party_GetActiveMember();
+  gGameState.hitParticleBursts = 0;
+  gGameState.exitDoorState = 0;
+  gGameState.enemiesStopped = 0;
+  gGameState.attachedEntity = 0;
+  gGameState.activeCharacter = Party_GetActiveMember();
   Game_ResetGraphics();
-  gGameState.unk_F6 = 0x5F60;
+  gGameState.displayControl = 0x5F60;
   Camera_InitView(&gGameState);
   EnemyPalette_Reset();
-  gGameState.unk_194 = 12;
-  gGameState.unk_195 = 8;
-  Stage_LoadCommonObjGraphics(gGameState.unk_CD);
+  gGameState.blendEva = 12;
+  gGameState.blendEvb = 8;
+  Stage_LoadCommonObjGraphics(gGameState.stage);
   Hud_Init();
   Map_Load();
   PaletteAnim_SpawnForStage();
@@ -228,19 +228,19 @@ void GameModeStage_Init(void)
   IoRegs_Set(0x400004A, 1);
   *((volatile u16 *) 0x4000200) = 0x2003;
   IoRegs_Set(0x4000004, 24);
-  Party_SetActiveMember(gGameState.unk_158);
-  gGameState.unk_16C = 0;
-  gGameState.unk_01++;
+  Party_SetActiveMember(gGameState.activeCharacter);
+  gGameState.frameCounter = 0;
+  gGameState.modeStep++;
   asm("swi 0x2");
   Camera_CenterOnTarget();
-  Map_UpdateScroll(((u8 *) &gGameState) + 12, gInput.unk_62, gInput.unk_64);
-  if (gGameState.unk_108 != 0)
+  Map_UpdateScroll(((u8 *) &gGameState) + 12, gInput.scrollX, gInput.scrollY);
+  if (gGameState.fadedPlayersMask != 0)
   {
-    Sound_FadeInPlayers(gGameState.unk_108, 3);
+    Sound_FadeInPlayers(gGameState.fadedPlayersMask, 3);
   }
   DelayedVoice_Spawn();
   asm("swi 0x2");
-  IoRegs_Set(0x4000000, gGameState.unk_F6);
+  IoRegs_Set(0x4000000, gGameState.displayControl);
   Stage_SelectTitleForMap();
   Sound_PlayStageBgm();
   PauseMenu_Create();
@@ -248,9 +248,9 @@ void GameModeStage_Init(void)
 
 void Stage_CheckMapChangeRequest(void)
 {
-  if (gGameState.unk_D4 == 1)
+  if (gGameState.mapChangeRequested == 1)
   {
-    gGameState.unk_D4 = 0U;
+    gGameState.mapChangeRequested = 0U;
     ScreenTransition_Spawn(0);
   }
 }
@@ -272,44 +272,44 @@ void GameModeStage_Main(void)
   if ((*((KS_050724 *) &gInput)).p[0] == 0)
   {
     gGameState.unk_F0 = 0;
-    if (gGameState.unk_16B == 0)
+    if (gGameState.timeFreezeFlags == 0)
       Entity_UpdateAll();
     else
       Entity_UpdateFrozen();
     Camera_CenterOnTarget();
     gGameState.unk_F1 = gGameState.unk_F0;
-    gGameState.unk_16C += 1;
+    gGameState.frameCounter += 1;
   }
   else
     Entity_UpdatePaused();
-  if (gGameState.unk_16B == 0)
+  if (gGameState.timeFreezeFlags == 0)
     Entity_DrawAll();
   else
     Entity_DrawFrozen();
   Stage_CheckMapChangeRequest();
-  Map_UpdateScroll(&gMapLayers, gInput.unk_62, gInput.unk_64);
+  Map_UpdateScroll(&gMapLayers, gInput.scrollX, gInput.scrollY);
   Random_Next();
 }
 
 void GameModeStageOutro_Main(void)
 {
   s32 n;
-  struct LogoWork *r;
+  struct FileData *r;
   s32 v;
   gGameState.unk_107 = 0;
-  switch (gGameState.unk_D5)
+  switch (gGameState.mapExitId)
   {
     case 2 ... 6:
-      if (*((u16 *) (&gGameState.unk_D2)) == 0)
+      if (*((u16 *) (&gGameState.nextArea)) == 0)
     {
       n = 1;
       Progress_AdvanceStage();
     }
     else
-      if (gGameState.unk_D5 == 2)
+      if (gGameState.mapExitId == 2)
     {
       n = 2;
-      switch ((s8) ((u8) gGameState.unk_CC))
+      switch ((s8) ((u8) gGameState.world))
       {
         case 1:
 
@@ -318,103 +318,103 @@ void GameModeStageOutro_Main(void)
         case 4:
 
         case 6:
-          gGameState.unk_11F = 2;
+          gGameState.stageTitleId = 2;
           break;
 
         case 5:
-          gGameState.unk_11F = 0xFF;
+          gGameState.stageTitleId = 0xFF;
           break;
 
         case 7:
-          if (((s8) ((u8) gGameState.unk_CD)) == 1)
-          gGameState.unk_11F = 0xFF;
+          if (((s8) ((u8) gGameState.stage)) == 1)
+          gGameState.stageTitleId = 0xFF;
         else
-          gGameState.unk_11F = 2;
+          gGameState.stageTitleId = 2;
           break;
 
         case 3:
-          if (((s8) ((u8) gGameState.unk_CD)) == 5)
-          gGameState.unk_11F = 2;
+          if (((s8) ((u8) gGameState.stage)) == 5)
+          gGameState.stageTitleId = 2;
         else
-          if (((s8) ((u8) gGameState.unk_CD)) == 4)
-          gGameState.unk_11F = 0xFF;
+          if (((s8) ((u8) gGameState.stage)) == 4)
+          gGameState.stageTitleId = 0xFF;
         else
-          gGameState.unk_11F = 2;
+          gGameState.stageTitleId = 2;
           break;
 
       }
 
     }
     else
-      if (gGameState.unk_D5 == 3)
+      if (gGameState.mapExitId == 3)
     {
       n = 3;
-      v = (s8) ((u8) gGameState.unk_CC);
+      v = (s8) ((u8) gGameState.world);
       if (v == 5)
-        gGameState.unk_11F = 0xFF;
+        gGameState.stageTitleId = 0xFF;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) gGameState.unk_CD)) == 1)
-          gGameState.unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.stage)) == 1)
+          gGameState.stageTitleId = 0xFF;
       }
     }
     else
-      if (gGameState.unk_D5 == 4)
+      if (gGameState.mapExitId == 4)
     {
       n = 4;
-      v = (s8) ((u8) gGameState.unk_CC);
+      v = (s8) ((u8) gGameState.world);
       if (v == 5)
-        gGameState.unk_11F = 0xFF;
+        gGameState.stageTitleId = 0xFF;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) gGameState.unk_CD)) == 1)
-          gGameState.unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.stage)) == 1)
+          gGameState.stageTitleId = 0xFF;
       }
     }
     else
-      if (gGameState.unk_D5 == 5)
+      if (gGameState.mapExitId == 5)
     {
       n = 5;
-      v = (s8) ((u8) gGameState.unk_CC);
+      v = (s8) ((u8) gGameState.world);
       if (v == 5)
-        gGameState.unk_11F = 2;
+        gGameState.stageTitleId = 2;
       else
         if (v == 7)
       {
-        if (((s8) ((u8) gGameState.unk_CD)) == 1)
-          gGameState.unk_11F = 0xFF;
+        if (((s8) ((u8) gGameState.stage)) == 1)
+          gGameState.stageTitleId = 0xFF;
       }
     }
     else
     {
       n = 2;
     }
-      if (CutsceneFlags_CheckSeen((s8) ((u8) gGameState.unk_CC), (s8) ((u8) gGameState.unk_CD), n) > 0)
+      if (CutsceneFlags_CheckSeen((s8) ((u8) gGameState.world), (s8) ((u8) gGameState.stage), n) > 0)
     {
-      gGameState.unk_00++;
-      gGameState.unk_01 = 0;
+      gGameState.mode++;
+      gGameState.modeStep = 0;
       return;
     }
-      if (gGameState.unk_11F == 2)
+      if (gGameState.stageTitleId == 2)
       Sound_StopPlayers(0x2A6);
-      r = StoryScript_Get((s8) ((u8) gGameState.unk_CC), (s8) ((u8) gGameState.unk_CD), n);
+      r = StoryScript_Get((s8) ((u8) gGameState.world), (s8) ((u8) gGameState.stage), n);
       if (r == 0)
     {
-      gGameState.unk_00++;
-      gGameState.unk_01 = 0;
+      gGameState.mode++;
+      gGameState.modeStep = 0;
     }
     else
     {
-      Game_StartCutscene(10, n, ((s8) ((u8) gGameState.unk_00)) + 1);
+      Game_StartCutscene(10, n, ((s8) ((u8) gGameState.mode)) + 1);
       gGameState.unk_107 = 1;
     }
       break;
 
     default:
-      gGameState.unk_00++;
-      gGameState.unk_01 = 0;
+      gGameState.mode++;
+      gGameState.modeStep = 0;
       break;
 
   }
@@ -431,18 +431,18 @@ void GameModeStageExit_Main(void)
   for (i = 0; i < 3; i++)
     Party_SetMemberLevel(i, ((s32 (*)(s32 a)) Character_GetLevel)(i));
 
-  Party_SetActiveMember(((struct GameState *) gGameState_050A24)->unk_158);
-  if (((struct GameState *) gGameState_050A24)->unk_CC != 10)
+  Party_SetActiveMember(((struct GameState *) gGameState_050A24)->activeCharacter);
+  if (((struct GameState *) gGameState_050A24)->world != 10)
     MapFlags_Sync(1);
-  ((struct GameState *) gGameState_050A24)->unk_D4 = 0;
-  ((struct GameState *) gGameState_050A24)->unk_120 = 1;
-  if (*((u16 *) (&((struct GameState *) gGameState_050A24)->unk_D2)) == 0)
+  ((struct GameState *) gGameState_050A24)->mapChangeRequested = 0;
+  ((struct GameState *) gGameState_050A24)->stageResult = 1;
+  if (*((u16 *) (&((struct GameState *) gGameState_050A24)->nextArea)) == 0)
   {
-    ((struct GameState *) gGameState_050A24)->unk_D0 = 0;
-    ((struct GameState *) gGameState_050A24)->unk_120 = 2;
-    if (((struct GameState *) gGameState_050A24)->unk_CC == 10)
+    ((struct GameState *) gGameState_050A24)->nextWorld = 0;
+    ((struct GameState *) gGameState_050A24)->stageResult = 2;
+    if (((struct GameState *) gGameState_050A24)->world == 10)
     {
-      ((struct GameState *) gGameState_050A24)->unk_120 = 3;
+      ((struct GameState *) gGameState_050A24)->stageResult = 3;
       for (i = 0; i < 3; i++)
       {
         Character_AddHp(i, 1000);
@@ -451,16 +451,16 @@ void GameModeStageExit_Main(void)
 
     }
     if (Progress_Get() == 0x3020003)
-      ((struct GameState *) gGameState_050A24)->unk_120 = 1;
+      ((struct GameState *) gGameState_050A24)->stageResult = 1;
   }
   if ((M2C_FIELD((struct GameState *) gGameState_050A24, u32 *, 0xCC) & 0xFFFFFF) == 0x30108)
     Game_StartEnding();
   else
   {
     Progress_TryStart3030000();
-    ((struct GameState *) gGameState_050A24)->unk_03 = 1;
-    ((struct GameState *) gGameState_050A24)->unk_00++;
-    ((struct GameState *) gGameState_050A24)->unk_01 = 0;
+    ((struct GameState *) gGameState_050A24)->menuMode = 1;
+    ((struct GameState *) gGameState_050A24)->mode++;
+    ((struct GameState *) gGameState_050A24)->modeStep = 0;
   }
 }
 
@@ -471,40 +471,40 @@ void GameModeStageNext_Init(void)
   IoRegs_Set(0x4000000, 0);
   g = &gGameState;
   {
-    u8 *q = &g->unk_D4;
+    u8 *q = &g->mapChangeRequested;
     z = 0;
     *q = z;
   }
   if (Progress_CheckForced3030000() >= 0)
   {
-    g->unk_00 = 2;
-    g->unk_01 = z;
+    g->mode = 2;
+    g->modeStep = z;
     return;
   }
-  switch (g->unk_D5)
+  switch (g->mapExitId)
   {
     case 2 ... 6:
-      if (*((u16 *) (&g->unk_D2)) == 0)
+      if (*((u16 *) (&g->nextArea)) == 0)
     {
       Party_RestoreAfterStage();
-      if (g->unk_CC == 10)
+      if (g->world == 10)
       {
         Game_GotoMode13();
         return;
       }
-      g->unk_00 = 1;
-      g->unk_01 = z;
+      g->mode = 1;
+      g->modeStep = z;
       return;
     }
 
     case 0:
-      g->unk_00 = 5;
-      g->unk_01 = z;
+      g->mode = 5;
+      g->modeStep = z;
       break;
 
     case 1:
-      g->unk_00 = 1;
-      g->unk_01 = z;
+      g->mode = 1;
+      g->modeStep = z;
       break;
 
   }
@@ -514,17 +514,17 @@ void GameModeStageNext_Init(void)
 void GameModeStageNext_Exit(void)
 {
   IoRegs_Set(0x04000000, 0U);
-  gGameState.unk_00 = 0;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0;
+  gGameState.modeStep = 0;
 }
 
 void Game_InitMode(void)
 {
-  gGameState.unk_00 = 0x15;
-  gGameState.unk_01 = 0;
+  gGameState.mode = 0x15;
+  gGameState.modeStep = 0;
   gGameState.unk_02 = 0;
-  gGameState.unk_D6 = 0;
-  gGameState.unk_121 = 0;
+  gGameState.returnMode = 0;
+  gGameState.soundModeRequest = 0;
 }
 
 extern s8 gGameState_050BC0[] __asm__("gGameState");
@@ -532,10 +532,10 @@ extern void (**const gGameModeFuncs_050BC0[])(void) __asm__("gGameModeFuncs");
 
 void Game_RunMode(void)
 {
-  gGameModeFuncs_050BC0[((struct GameState *) gGameState_050BC0)->unk_00][((struct GameState *) gGameState_050BC0)->unk_01]();
+  gGameModeFuncs_050BC0[((struct GameState *) gGameState_050BC0)->mode][((struct GameState *) gGameState_050BC0)->modeStep]();
 }
 
-s32 Collision_CylinderDistSq(struct Vec3 *arg0, struct BattleInfo *arg1, struct Vec3 *arg2, struct BattleInfo *arg3)
+s32 Collision_CylinderDistSq(struct Vec3 *arg0, struct HitCylinder *arg1, struct Vec3 *arg2, struct HitCylinder *arg3)
 {
   s32 temp_r0;
   s32 temp_r1;
@@ -545,12 +545,12 @@ s32 Collision_CylinderDistSq(struct Vec3 *arg0, struct BattleInfo *arg1, struct 
   s32 temp_r3;
   temp_r3 = arg2->y >> 8;
   temp_r2_2 = arg0->y >> 8;
-  if (temp_r2_2 + arg1->unk_02 >= temp_r3 && temp_r2_2 <= temp_r3 + arg3->unk_02)
+  if (temp_r2_2 + arg1->height >= temp_r3 && temp_r2_2 <= temp_r3 + arg3->height)
   {
     temp_r2_3 = (arg2->x >> 8) - (arg0->x >> 8);
     temp_r1 = (arg2->z >> 8) - (arg0->z >> 8);
     temp_r2 = temp_r2_3 * temp_r2_3 + temp_r1 * temp_r1;
-    temp_r0 = arg1->unk_00 + arg3->unk_00;
+    temp_r0 = arg1->radius + arg3->radius;
     if (temp_r2 <= temp_r0 * temp_r0)
     {
       return temp_r2;
@@ -559,7 +559,7 @@ s32 Collision_CylinderDistSq(struct Vec3 *arg0, struct BattleInfo *arg1, struct 
   return 0x01000000;
 }
 
-struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Vec3 *arg1, struct BattleInfo *arg2, s32 arg3)
+struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Vec3 *arg1, struct HitCylinder *arg2, s32 arg3)
 {
   s32 temp_r0;
   s32 var_r6;
@@ -568,7 +568,7 @@ struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Vec3 
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r4 = gGameState.unk_130;
+  var_r4 = gGameState.entities;
   var_r5 = 0;
   do
   {
@@ -588,7 +588,7 @@ struct Entity *Collision_FindNearestByCategory(struct Entity *arg0, struct Vec3 
   return var_r7;
 }
 
-struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Vec3 *arg1, struct BattleInfo *arg2, s32 arg3, s32 arg4)
+struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Vec3 *arg1, struct HitCylinder *arg2, s32 arg3, s32 arg4)
 {
   s32 temp_r0;
   s32 var_r6;
@@ -597,7 +597,7 @@ struct Entity *Collision_FindNearestByType(struct Entity *arg0, struct Vec3 *arg
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r4 = gGameState.unk_130;
+  var_r4 = gGameState.entities;
   var_r5 = 0;
   do
   {
@@ -628,7 +628,7 @@ struct Entity *Entity_FindNearestByCategory(struct Entity *arg0, s32 arg1)
   struct Entity *var_r7;
   var_r6 = 0x01000000;
   var_r7 = 0;
-  var_r3 = gGameState.unk_130;
+  var_r3 = gGameState.entities;
   var_r5 = 0;
   do
   {
@@ -650,14 +650,14 @@ struct Entity *Entity_FindNearestByCategory(struct Entity *arg0, s32 arg1)
   return var_r7;
 }
 
-struct Entity *Collision_NextByCategory(struct Entity *a, struct Vec3 *b, struct BattleInfo *c, s32 d, s32 *n)
+struct Entity *Collision_NextByCategory(struct Entity *a, struct Vec3 *b, struct HitCylinder *c, s32 d, s32 *n)
 {
   E_050D8C *e;
   u32 i;
   i = *n;
   if (((s32) i) > 71)
     return 0;
-  e = ((E_050D8C *) gGameState.unk_130) + i;
+  e = ((E_050D8C *) gGameState.entities) + i;
   for (; i < 72; i++, e++)
   {
     if (((struct Entity *) e)->active == d && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
@@ -670,14 +670,14 @@ struct Entity *Collision_NextByCategory(struct Entity *a, struct Vec3 *b, struct
   return 0;
 }
 
-struct Entity *Collision_NextByType(struct Entity *a, struct Vec3 *b, struct BattleInfo *c, s32 d, s32 t, s32 *n)
+struct Entity *Collision_NextByType(struct Entity *a, struct Vec3 *b, struct HitCylinder *c, s32 d, s32 t, s32 *n)
 {
   E_050E04 *e;
   u32 i;
   i = *n;
   if (((s32) i) > 71)
     return 0;
-  e = ((E_050E04 *) gGameState.unk_130) + i;
+  e = ((E_050E04 *) gGameState.entities) + i;
   for (; i < 72; i++, e++)
   {
     if (((struct Entity *) e)->active == d && ((struct Entity *) e)->type == t && e != a && Collision_CylinderDistSq(b, c, &((struct Entity *) e)->posX, &(*((s32 *) (&((struct Entity *) e)->unk_28)))) != 0x1000000)
@@ -999,7 +999,7 @@ s32 Vec3_GetDirection8_05125C() __asm__("Vec3_GetDirection8");
 s32 MapCollision_TestMove3Way(struct Entity *a, struct Vec3 *p, struct Vec3 *v)
 {
   s32 r = a->unk_28;
-  u8 *map = gMapLayers.unk_08;
+  u8 *map = gMapLayers.collision;
   VV_05125C n;
   struct Vec3 t;
   VV_05125C o;
@@ -1019,21 +1019,21 @@ s32 MapCollision_TestMove3Way(struct Entity *a, struct Vec3 *p, struct Vec3 *v)
   (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
   x = (*((VV_05125C *) &t)).x >> 5;
   y = (*((VV_05125C *) &t)).z >> 5;
-  f = TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
+  f = TileCollision_Test(map[x + (gMapLayers.width >> 5) * y], a, &t, x, y);
   dir = dir + 1 & 7;
   (*((VV_05125C *) &t)).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
   (*((VV_05125C *) &t)).y = n.y >> 8;
   (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
   x = (*((VV_05125C *) &t)).x >> 5;
   y = (*((VV_05125C *) &t)).z >> 5;
-  f |= TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
+  f |= TileCollision_Test(map[x + (gMapLayers.width >> 5) * y], a, &t, x, y);
   dir = dir + 1 & 7;
   (*((VV_05125C *) &t)).x = n.x + gDirectionVectors2_05125C[dir].x * r >> 8;
   (*((VV_05125C *) &t)).y = n.y >> 8;
   (*((VV_05125C *) &t)).z = n.z + gDirectionVectors2_05125C[dir].z * r >> 8;
   x = (*((VV_05125C *) &t)).x >> 5;
   y = (*((VV_05125C *) &t)).z >> 5;
-  f |= TileCollision_Test(map[x + (gMapLayers.unk_10 >> 5) * y], a, &t, x, y);
+  f |= TileCollision_Test(map[x + (gMapLayers.width >> 5) * y], a, &t, x, y);
   return f;
 }
 
@@ -1084,7 +1084,7 @@ s32 Vec3_GetDirection8_051470() __asm__("Vec3_GetDirection8");
 s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *v, s32 *px, s32 *py, s32 *pd)
 {
   s32 r = a->unk_28;
-  u8 *map = gMapLayers.unk_08;
+  u8 *map = gMapLayers.collision;
   VV_051470 n;
   struct Vec3 t;
   VV_051470 o;
@@ -1107,7 +1107,7 @@ s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *
   y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.width >> 5) * y]);
   if (TileCollision_Test(k, a, &t, x, y) == 1)
     return 1;
   dir = dir + 2 & 7;
@@ -1119,7 +1119,7 @@ s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *
   y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.width >> 5) * y]);
   if (TileCollision_Test(k, a, &t, x, y) == 1)
     return 1;
   dir = dir - 1 & 7;
@@ -1131,7 +1131,7 @@ s32 MapCollision_TestMoveGetTile(struct Entity *a, struct Vec3 *p, struct Vec3 *
   y = (*((VV_051470 *) &t)).z >> 5;
   *px = x;
   *py = y;
-  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.unk_10 >> 5) * y]);
+  ((E_051470 *) a)->f2E = (k = map[x + (gMapLayers.width >> 5) * y]);
   return TileCollision_Test(k, a, &t, x, y);
 }
 
@@ -1167,7 +1167,7 @@ void AgbMain(void)
   Intr_WaitVBlank();
   gGameState.unk_F8 = 0;
   gGameState.unk_110 = 0;
-  f = &gGameState.unk_FB;
+  f = &gGameState.transitionActive;
   v = &(*((VV_051610 *) &gUnk_03005FA8));
   q = &v->c;
   while (1)
@@ -1187,82 +1187,82 @@ void AgbMain(void)
 
 }
 
-void Map_LoadLayer(struct MapLayers *b, struct MapInfo *a1, s32 dst, s32 k, s32 e, s32 f, s32 g, s32 j)
+void Map_LoadLayer(struct MapLayers *b, struct MapLayerHeader *a1, s32 dst, s32 k, s32 e, s32 f, s32 g, s32 j)
 {
-  struct MapInfo *h = a1;
-  struct MapInfo *base = h;
-  s32 z1 = h->unk_1C;
-  s32 z2 = h->unk_28;
-  struct MapInfo2 *d;
+  struct MapLayerHeader *h = a1;
+  struct MapLayerHeader *base = h;
+  s32 z1 = h->tilesSize;
+  s32 z2 = h->sharedTilesSize;
+  struct MapLayerDma *d;
   s32 q;
   s32 t;
   u8 *pal;
   u8 *til;
-  b->unk_00 = h;
-  if (h->unk_04)
-    b->unk_04 = ((u8 *) h) + h->unk_04;
+  b->header = h;
+  if (h->tilemapOffset)
+    b->tilemap = ((u8 *) h) + h->tilemapOffset;
   else
-    b->unk_04 = 0;
-  b->unk_0C = h->unk_14 / 8;
-  b->unk_10 = h->unk_14;
-  b->unk_12 = h->unk_16;
-  b->unk_14 = k;
-  if (b->unk_10 <= 256 && b->unk_12 <= 256)
-    b->unk_15 = 0;
+    b->tilemap = 0;
+  b->widthTiles = h->width / 8;
+  b->width = h->width;
+  b->height = h->height;
+  b->screenBlock = k;
+  if (b->width <= 256 && b->height <= 256)
+    b->isStreamed = 0;
   else
-    b->unk_15 = 1;
-  b->unk_16 = h->unk_38;
+    b->isStreamed = 1;
+  b->scrollMode = h->scrollMode;
   b->unk_17 = h->unk_3A;
-  b->unk_18 = h->unk_3C;
+  b->autoScrollDirection = h->autoScrollDirection;
   b->unk_1A = h->unk_3E;
-  pal = ((u8 *) base) + h->unk_08 + g * 32;
-  til = h->unk_0C + ((u8 *) base);
+  pal = ((u8 *) base) + h->paletteOffset + g * 32;
+  til = h->tilesOffset + ((u8 *) base);
   t = ((s32 (*)(void)) MapPack_GetSharedData)();
-  q = h->unk_24;
+  q = h->sharedTilesOffset;
   q += t;
-  t = h->unk_20;
+  t = h->hasCollision;
   if (t)
-    t = ((u8 *) base) + h->unk_10;
-  b->unk_08 = t;
-  if (z2 && h->unk_24)
+    t = ((u8 *) base) + h->collisionOffset;
+  b->collision = t;
+  if (z2 && h->sharedTilesOffset)
   {
     BytePair_Decompress(q, (s32) gUnk_02020000);
     d = 0x40000D4;
-    d->unk_00 = (u32) gUnk_02020000;
-    d->unk_04 = dst;
-    d->unk_08 = ((u32) z2) >> 2 | 0x84000000;
-    d->unk_08;
+    d->src = (u32) gUnk_02020000;
+    d->dest = dst;
+    d->control = ((u32) z2) >> 2 | 0x84000000;
+    d->control;
   }
-  if (z1 && h->unk_0C)
+  if (z1 && h->tilesOffset)
   {
     d = 0x40000D4;
-    d->unk_00 = til;
-    d->unk_04 = dst + z2;
-    d->unk_08 = ((u32) z1) >> 2 | 0x84000000;
-    d->unk_08;
+    d->src = til;
+    d->dest = dst + z2;
+    d->control = ((u32) z1) >> 2 | 0x84000000;
+    d->control;
   }
   if (j)
     Palette_Load(f, 0, j, pal);
-  if (e && h->unk_04)
+  if (e && h->tilemapOffset)
   {
     d = 0x40000D4;
-    d->unk_00 = b->unk_04;
-    d->unk_04 = (k << 11) + 0x6000000;
-    d->unk_08 = ((u32) e) >> 2 | 0x84000000;
-    d->unk_08;
+    d->src = b->tilemap;
+    d->dest = (k << 11) + 0x6000000;
+    d->control = ((u32) e) >> 2 | 0x84000000;
+    d->control;
   }
 }
 
-void Map_LoadBaseLayer(struct MapLayers *arg0, struct MapInfo *arg1)
+void Map_LoadBaseLayer(struct MapLayers *arg0, struct MapLayerHeader *arg1)
 {
   Map_LoadLayer(arg0, arg1, 0x06008000, 6, 0, 0, 0, 9);
 }
 
 void Map_FillCollision(s32 x, s32 y, s32 w, s32 h, s32 v)
 {
-  u8 *p = gMapLayers.unk_08;
-  s16 mw = gMapLayers.unk_10 / 32;
-  s16 mh = gMapLayers.unk_12 / 32;
+  u8 *p = gMapLayers.collision;
+  s16 mw = gMapLayers.width / 32;
+  s16 mh = gMapLayers.height / 32;
   s32 i;
   s32 j;
   x >>= 13;
@@ -1287,7 +1287,7 @@ u8 *Map_LoadLayers(struct MapLayers *b, u8 *h)
   s32 i;
   s32 *t;
   s32 w;
-  struct MapInfo *q;
+  struct MapLayerHeader *q;
   s32 o;
   if (M2C_FIELD(h, s32 *, 24))
   {
@@ -1295,7 +1295,7 @@ u8 *Map_LoadLayers(struct MapLayers *b, u8 *h)
     Map_LoadLayer(b, q, 0x6008000, 0, 0, 0, 0, 9);
   }
   else
-    b->unk_08 = 0;
+    b->collision = 0;
   t = h + 32;
   {
     s32 z = 0;
@@ -1313,26 +1313,26 @@ u8 *Map_LoadLayers(struct MapLayers *b, u8 *h)
     {
       q = ((s32) h) + t[i];
       Map_LoadLayer((struct MapLayers *) (&((BG_0518DC *) b)[i]), q, 0, pr, 0x800, 0, 0, 0);
-      IoRegs_Set(reg, q->unk_2E | 8 | pr << 8);
+      IoRegs_Set(reg, q->bgControl | 8 | pr << 8);
       gUnk_03003766 |= 0x100 << i;
       pr--;
-      gGameState.unk_11D = 1;
+      gGameState.scrollEnabled = 1;
     }
   }
 
-  if (b->unk_08)
+  if (b->collision)
   {
-    gGameState.unk_08 = b->unk_10;
-    gGameState.unk_0A = b->unk_12;
+    gGameState.mapWidth = b->width;
+    gGameState.mapHeight = b->height;
   }
   else
   {
     for (i = 1; i < 4; i++)
     {
-      if (gGameState.unk_08 < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10 || gGameState.unk_0A < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12)
+      if (gGameState.mapWidth < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->width || gGameState.mapHeight < ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->height)
       {
-        gGameState.unk_08 = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_10;
-        gGameState.unk_0A = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->unk_12;
+        gGameState.mapWidth = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->width;
+        gGameState.mapHeight = ((struct MapLayers *) (&((BG_0518DC *) b)[i]))->height;
       }
     }
 
@@ -1347,7 +1347,7 @@ u8 *Map_LoadLayers(struct MapLayers *b, u8 *h)
 
 }
 
-struct MapInfo5 *Map_GetObjects(u8 *arg0)
+struct MapObjectList *Map_GetObjects(u8 *arg0)
 {
   s32 temp_r0;
   temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -1376,127 +1376,127 @@ void BgScroll_GetAutoOffset(u32 d, s32 t, s32 *px, s32 *py)
   {
     case 0:
       *px = 0;
-      *py = 255 - (gGameState.unk_16C >> k & 255);
+      *py = 255 - (gGameState.frameCounter >> k & 255);
       break;
 
     case 1:
-      *px = gGameState.unk_16C >> k & 255;
-      *py = 255 - (gGameState.unk_16C >> k & 255);
+      *px = gGameState.frameCounter >> k & 255;
+      *py = 255 - (gGameState.frameCounter >> k & 255);
       break;
 
     case 2:
-      *px = gGameState.unk_16C >> k & 255;
+      *px = gGameState.frameCounter >> k & 255;
       *py = 0;
       break;
 
     case 3:
-      *px = gGameState.unk_16C >> k & 255;
-      *py = gGameState.unk_16C >> k & 255;
+      *px = gGameState.frameCounter >> k & 255;
+      *py = gGameState.frameCounter >> k & 255;
       break;
 
     case 4:
       *px = 0;
-      *py = gGameState.unk_16C >> k & 255;
+      *py = gGameState.frameCounter >> k & 255;
       break;
 
     case 5:
-      *px = 255 - (gGameState.unk_16C >> k & 255);
-      *py = gGameState.unk_16C >> k & 255;
+      *px = 255 - (gGameState.frameCounter >> k & 255);
+      *py = gGameState.frameCounter >> k & 255;
       break;
 
     case 6:
-      *px = 255 - (gGameState.unk_16C >> k & 255);
+      *px = 255 - (gGameState.frameCounter >> k & 255);
       *py = 0;
       break;
 
     case 7:
-      *px = 255 - (gGameState.unk_16C >> k & 255);
-      *py = 255 - (gGameState.unk_16C >> k & 255);
+      *px = 255 - (gGameState.frameCounter >> k & 255);
+      *py = 255 - (gGameState.frameCounter >> k & 255);
       break;
 
   }
 
 }
 
-void BgScroll_Parallax(struct BgScrollInfo *b, s32 z, s16 x, s16 y)
+void BgScroll_Parallax(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
 {
   s32 a;
   s32 c;
   switch (b->unk_17)
   {
     case 0:
-      b->unk_20 = x & 7;
-      b->unk_22 = y & 7;
+      b->scrollX = x & 7;
+      b->scrollY = y & 7;
       break;
 
     case 1:
-      b->unk_20 = x >> 1 & 255;
-      b->unk_22 = y >> 1 & 255;
+      b->scrollX = x >> 1 & 255;
+      b->scrollY = y >> 1 & 255;
       break;
 
     case 2:
-      b->unk_20 = x << 1 & 255;
-      b->unk_22 = y << 1 & 255;
+      b->scrollX = x << 1 & 255;
+      b->scrollY = y << 1 & 255;
       break;
 
     case 3:
-      b->unk_20 = x >> 2 & 255;
-      b->unk_22 = y >> 2 & 255;
+      b->scrollX = x >> 2 & 255;
+      b->scrollY = y >> 2 & 255;
       break;
 
     case 4:
-      b->unk_20 = x << 2 & 255;
-      b->unk_22 = y << 2 & 255;
+      b->scrollX = x << 2 & 255;
+      b->scrollY = y << 2 & 255;
       break;
 
     case 5:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = (x >> 1 & 255) + a;
-      b->unk_22 = (y >> 1 & 255) + c;
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = (x >> 1 & 255) + a;
+      b->scrollY = (y >> 1 & 255) + c;
       break;
 
     case 6:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = (x << 1 & 255) + a;
-      b->unk_22 = (y << 1 & 255) + c;
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = (x << 1 & 255) + a;
+      b->scrollY = (y << 1 & 255) + c;
       break;
 
     case 7:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = (x >> 2 & 255) + a;
-      b->unk_22 = (y >> 2 & 255) + c;
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = (x >> 2 & 255) + a;
+      b->scrollY = (y >> 2 & 255) + c;
       break;
 
     case 8:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = (x << 2 & 255) + a;
-      b->unk_22 = (y << 2 & 255) + c;
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = (x << 2 & 255) + a;
+      b->scrollY = (y << 2 & 255) + c;
       break;
 
     case 9:
-      b->unk_20 = x & 255;
-      b->unk_22 = y & 255;
+      b->scrollX = x & 255;
+      b->scrollY = y & 255;
       break;
 
     case 10:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = (x & 255) + a;
-      b->unk_22 = (y & 255) + c;
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = (x & 255) + a;
+      b->scrollY = (y & 255) + c;
       break;
 
   }
 
 }
 
-void BgScroll_FixedBlend(struct BgScrollInfo *arg0)
+void BgScroll_FixedBlend(struct BgScrollLayer *arg0)
 {
-  arg0->unk_20 = 0;
-  arg0->unk_22 = 0;
-  IoRegs_Set(0x04000052, (u16) (((s8) gGameState.unk_195) << 8 | ((s8) gGameState.unk_194)));
+  arg0->scrollX = 0;
+  arg0->scrollY = 0;
+  IoRegs_Set(0x04000052, (u16) (((s8) gGameState.blendEvb) << 8 | ((s8) gGameState.blendEva)));
   IoRegs_Set(0x04000048, 0x3F00U);
 }
 
-void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
+void BgScroll_Wave(struct BgScrollLayer *arg0, s32 arg1, s16 arg2, s16 arg3)
 {
   s32 px;
   s32 py;
@@ -1512,9 +1512,9 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
   unsigned int new_var;
   u32 t;
   s32 mode = arg0->unk_1A;
-  flag = gGameState.unk_189 + 1 & 1;
+  flag = gGameState.hblankDmaBuffer + 1 & 1;
   buf = gHBlankDmaBuffers + flag * 0x400;
-  gGameState.unk_18A = arg1;
+  gGameState.waveLayer = arg1;
   start = 0;
   end = 160;
   switch (mode)
@@ -1522,14 +1522,14 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
     case 0:
 
     default:
-      arg0->unk_20 = arg2 & 7;
-      arg0->unk_22 = arg3 & 7;
+      arg0->scrollX = arg2 & 7;
+      arg0->scrollY = arg3 & 7;
       return;
 
     case 1:
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
       y = arg3 >> 1;
       y &= 0xFF;
       buf[i - start] = x | y << 16;
@@ -1540,18 +1540,18 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
     case 2:
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       buf[i - start] = x | y << 16;
     }
 
       break;
 
     case 3:
-      BgScroll_GetAutoOffset(arg0->unk_18, arg0->unk_17, &px, &py);
+      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->unk_17, &px, &py);
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) + px & 0x1FF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) + px & 0x1FF;
       y = (arg3 >> 1) + py & 0xFF;
       x += px;
       y += py;
@@ -1561,11 +1561,11 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       break;
 
     case 4:
-      BgScroll_GetAutoOffset(arg0->unk_18, arg0->unk_17, &px, &py);
+      BgScroll_GetAutoOffset(arg0->autoScrollDirection, arg0->unk_17, &px, &py);
       for (i = start; i < end; i++)
     {
-      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (arg2 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (arg3 >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       x += px;
       y += py;
       buf[i - start] = x | y << 16;
@@ -1579,7 +1579,7 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       for (i = start; i < end; i++)
     {
       new_var = arg2;
-      x = (new_var >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      x = (new_var >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
       y = arg3 >> 1;
       y &= 0xFF;
       buf[i - start] = x | y << 16;
@@ -1592,8 +1592,8 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
       cy = 96;
       for (i = start; i < end; i++)
     {
-      x = (cx >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
-      y = (cy >> 1) + (gSineTable[(i + (gGameState.unk_16C >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
+      x = (cx >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2)) * 4 & 0xFF] >> 11) & 0x1FF;
+      y = (cy >> 1) + (gSineTable[(i + (gGameState.frameCounter >> 2) & 0xFF) + 0x40] >> 8) & 0xFF;
       buf[i - start] = x | y << 16;
     }
 
@@ -1604,7 +1604,7 @@ void BgScroll_Wave(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
   HBlankDma_SetBuffer(buf, arg1 * 4 + 0x04000010, 0xA6400001, flag);
 }
 
-void BgScroll_ParallaxInverted(struct BgScrollInfo *b, s32 z, s16 x, s16 y)
+void BgScroll_ParallaxInverted(struct BgScrollLayer *b, s32 z, s16 x, s16 y)
 {
   s32 a;
   s32 c;
@@ -1614,52 +1614,52 @@ void BgScroll_ParallaxInverted(struct BgScrollInfo *b, s32 z, s16 x, s16 y)
   switch (m)
   {
     case 0:
-      b->unk_20 = x & 7;
-      b->unk_22 = y & 7;
+      b->scrollX = x & 7;
+      b->scrollY = y & 7;
       break;
 
     case 1:
-      b->unk_20 = 255 - (x >> 1 & 255);
-      b->unk_22 = 255 - (y >> 1 & 255);
+      b->scrollX = 255 - (x >> 1 & 255);
+      b->scrollY = 255 - (y >> 1 & 255);
       break;
 
     case 2:
-      b->unk_20 = 255 - (x << 1 & 255);
-      b->unk_22 = 255 - (y << 1 & 255);
+      b->scrollX = 255 - (x << 1 & 255);
+      b->scrollY = 255 - (y << 1 & 255);
       break;
 
     case 3:
-      b->unk_20 = 255 - (x >> 2 & 255);
-      b->unk_22 = 255 - (y >> 2 & 255);
+      b->scrollX = 255 - (x >> 2 & 255);
+      b->scrollY = 255 - (y >> 2 & 255);
       break;
 
     case 4:
-      b->unk_20 = 255 - (x << 2 & 255);
-      b->unk_22 = 255 - (y << 2 & 255);
+      b->scrollX = 255 - (x << 2 & 255);
+      b->scrollY = 255 - (y << 2 & 255);
       break;
 
     case 5:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = a + 255 - (x >> 1 & 255);
-      b->unk_22 = c + 255 - (y >> 1 & 255);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = a + 255 - (x >> 1 & 255);
+      b->scrollY = c + 255 - (y >> 1 & 255);
       break;
 
     case 6:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = a + 255 - (x << 1 & 255);
-      b->unk_22 = c + 255 - (y << 1 & 255);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = a + 255 - (x << 1 & 255);
+      b->scrollY = c + 255 - (y << 1 & 255);
       break;
 
     case 7:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = a + 255 - (x >> 2 & 255);
-      b->unk_22 = c + 255 - (y >> 2 & 255);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = a + 255 - (x >> 2 & 255);
+      b->scrollY = c + 255 - (y >> 2 & 255);
       break;
 
     case 8:
-      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->unk_18, b->unk_1A, &a, &c);
-      b->unk_20 = a + 255 - (x << 2 & 255);
-      b->unk_22 = c + 255 - (y << 2 & 255);
+      ((void (*)(u32, s32, s32 *, s32 *)) BgScroll_GetAutoOffset)(b->autoScrollDirection, b->unk_1A, &a, &c);
+      b->scrollX = a + 255 - (x << 2 & 255);
+      b->scrollY = c + 255 - (y << 2 & 255);
       break;
 
   }
@@ -1669,9 +1669,9 @@ void BgScroll_ParallaxInverted(struct BgScrollInfo *b, s32 z, s16 x, s16 y)
 extern s8 gGameState_0521DC[] __asm__("gGameState");
 void BgScroll_Wave_0521DC(s32 arg0, s32 arg1, s16 arg2, s16 arg3) __asm__("BgScroll_Wave");
 
-void BgScroll_WaveBlend(struct BgScrollInfo *arg0, s32 arg1, s16 arg2, s16 arg3)
+void BgScroll_WaveBlend(struct BgScrollLayer *arg0, s32 arg1, s16 arg2, s16 arg3)
 {
-  IoRegs_Set(0x04000052, ((s8) ((struct GameState *) gGameState_0521DC)->unk_195) << 8 | ((s8) ((struct GameState *) gGameState_0521DC)->unk_194));
+  IoRegs_Set(0x04000052, ((s8) ((struct GameState *) gGameState_0521DC)->blendEvb) << 8 | ((s8) ((struct GameState *) gGameState_0521DC)->blendEva));
   IoRegs_Set(0x04000048, 0x3F00);
   BgScroll_Wave(arg0, arg1, arg2, arg3);
 }
@@ -1689,14 +1689,14 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
   s32 cy;
   u32 i;
   u32 j;
-  ((struct GameState *) &gGameState_052250)->unk_18C++;
+  ((struct GameState *) &gGameState_052250)->scrollUpdateCount++;
   cx = gGameState_052250.fE4;
   cy = gGameState_052250.fE6;
   x = x;
   y = y;
-  x = x + ((struct GameState *) &gGameState_052250)->unk_12C;
-  y = y + ((struct GameState *) &gGameState_052250)->unk_12E;
-  if (((u8) ((struct GameState *) &gGameState_052250)->unk_11D) == 0)
+  x = x + ((struct GameState *) &gGameState_052250)->shakeX;
+  y = y + ((struct GameState *) &gGameState_052250)->shakeY;
+  if (((u8) ((struct GameState *) &gGameState_052250)->scrollEnabled) == 0)
   {
     return x << 16 | y;
   }
@@ -1708,10 +1708,10 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
   dst = gUnk_0202D040;
   for (i = 0; i < 4; i++, b++)
   {
-    if (((struct MapLayers *) b)->unk_04 != 0)
+    if (((struct MapLayers *) b)->tilemap != 0)
     {
-      gBgScrollFuncs_052250[((struct MapLayers *) b)->unk_16](b, i, x, y);
-      if (((struct MapLayers *) b)->unk_15)
+      gBgScrollFuncs_052250[((struct MapLayers *) b)->scrollMode](b, i, x, y);
+      if (((struct MapLayers *) b)->isStreamed)
       {
         s16 tx;
         s16 ty;
@@ -1725,9 +1725,9 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
         }
         else
         {
-          if (x > ((struct MapLayers *) b)->unk_10 - cx)
+          if (x > ((struct MapLayers *) b)->width - cx)
           {
-            tx = ((struct MapLayers *) b)->unk_10 - cx;
+            tx = ((struct MapLayers *) b)->width - cx;
           }
           else
           {
@@ -1740,9 +1740,9 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
         }
         else
         {
-          if (y > ((struct MapLayers *) b)->unk_12 - cy)
+          if (y > ((struct MapLayers *) b)->height - cy)
           {
-            ty = ((struct MapLayers *) b)->unk_12 - cy;
+            ty = ((struct MapLayers *) b)->height - cy;
           }
           else
           {
@@ -1752,8 +1752,8 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
         a = tx;
         c = ty;
         gLayerTilemapDma[i] = dst;
-        w = ((struct MapLayers *) b)->unk_0C;
-        src = ((struct MapLayers *) b)->unk_04;
+        w = ((struct MapLayers *) b)->widthTiles;
+        src = ((struct MapLayers *) b)->tilemap;
         src += ((a >> 3) + (c >> 3) * w) * 2;
         for (j = 0; j < 24; j++)
         {
@@ -1770,6 +1770,6 @@ s32 Map_UpdateScroll(struct MapLayers *arg0, s16 x, s16 y)
     }
   }
 
-  ((struct GameState *) &gGameState_052250)->unk_11C = 1;
+  ((struct GameState *) &gGameState_052250)->scrollDirty = 1;
   return x << 16 | y;
 }

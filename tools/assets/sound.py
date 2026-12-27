@@ -30,8 +30,9 @@ def read_wav(path):
         with wave.open(path, "rb") as w:
             need(w.getnchannels() == 1, "must be mono")
             width, raw, rate = w.getsampwidth(), w.readframes(w.getnframes()), w.getframerate()
+            need(len(raw) == width * w.getnframes(), "file is truncated")
     except (wave.Error, EOFError) as e:
-        raise SourceError(str(e)) from None
+        raise SourceError("damaged or not a WAV file %s" % e) from None
     need(width in (1, 2), "must have 8 or 16 bits")
     return raw.translate(bytes(i ^ 128 for i in range(256))) if width == 1 else raw[1::2], rate
 

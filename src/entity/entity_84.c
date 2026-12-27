@@ -13,12 +13,12 @@ struct Entity *Entity84_SpawnCameraFollower(struct Entity *arg0, struct Entity *
     p->flags |= 0x100000;
     p->flags |= 0x20000;
     p->flags |= 0x80000000;
-    ENTITY_DATA(p, Entity84Data)->unk_00 = arg0;
-    ENTITY_DATA(p, Entity84Data)->unk_04 = gGameState.unk_198;
+    ENTITY_DATA(p, Entity84Data)->owner = arg0;
+    ENTITY_DATA(p, Entity84Data)->cameraTarget = gGameState.cameraTarget;
     p->posX = arg1->posX;
     p->posY = arg1->posY;
     p->posZ = arg1->posZ;
-    gGameState.unk_198 = p;
+    gGameState.cameraTarget = p;
     r = p;
   }
   else
@@ -31,9 +31,9 @@ struct Entity *Entity84_SpawnCameraFollower(struct Entity *arg0, struct Entity *
 void Entity84_Update(struct Entity *self)
 {
   s32 n;
-  struct Entity *p = ENTITY_DATA(self, Entity84Data)->unk_00;
-  struct Entity *q = ENTITY_DATA(self, Entity84Data)->unk_04;
-  switch (ENTITY_DATA(self, Entity84Data)->unk_0C)
+  struct Entity *p = ENTITY_DATA(self, Entity84Data)->owner;
+  struct Entity *q = ENTITY_DATA(self, Entity84Data)->cameraTarget;
+  switch (ENTITY_DATA(self, Entity84Data)->mode)
   {
     case 0:
       self->posX += p->posX - self->posX >> 4;
@@ -41,55 +41,55 @@ void Entity84_Update(struct Entity *self)
       break;
 
     case 1:
-      ENTITY_DATA(self, Entity84Data)->unk_08 = 0x1E;
-      ENTITY_DATA(self, Entity84Data)->unk_0C = 2;
+      ENTITY_DATA(self, Entity84Data)->timer = 0x1E;
+      ENTITY_DATA(self, Entity84Data)->mode = 2;
 
     case 2:
-      if (ENTITY_DATA(self, Entity84Data)->unk_08 > 0)
+      if (ENTITY_DATA(self, Entity84Data)->timer > 0)
     {
-      ENTITY_DATA(self, Entity84Data)->unk_08 -= 1;
-      if (ENTITY_DATA(self, Entity84Data)->unk_08 & 1)
+      ENTITY_DATA(self, Entity84Data)->timer -= 1;
+      if (ENTITY_DATA(self, Entity84Data)->timer & 1)
       {
         self->posX = p->posX;
-        self->posZ = p->posZ + (ENTITY_DATA(self, Entity84Data)->unk_08 / 10 << 8);
+        self->posZ = p->posZ + (ENTITY_DATA(self, Entity84Data)->timer / 10 << 8);
       }
       else
       {
         self->posX = p->posX;
-        self->posZ = p->posZ - (ENTITY_DATA(self, Entity84Data)->unk_08 / 10 << 8);
+        self->posZ = p->posZ - (ENTITY_DATA(self, Entity84Data)->timer / 10 << 8);
       }
     }
     else
     {
-      ENTITY_DATA(self, Entity84Data)->unk_08 = 0;
-      ENTITY_DATA(self, Entity84Data)->unk_0C = 0;
+      ENTITY_DATA(self, Entity84Data)->timer = 0;
+      ENTITY_DATA(self, Entity84Data)->mode = 0;
     }
       break;
 
     case 3:
-      ENTITY_DATA(self, Entity84Data)->unk_08 = 0x1E;
-      ENTITY_DATA(self, Entity84Data)->unk_0C = 4;
+      ENTITY_DATA(self, Entity84Data)->timer = 0x1E;
+      ENTITY_DATA(self, Entity84Data)->mode = 4;
 
     case 4:
     {
       s32 a;
       s32 b;
       s32 c;
-      a = (q->posX - self->posX) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08) / 30;
-      b = (q->posY - self->posY) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08) / 30;
-      c = (q->posZ - self->posZ) * (0x1E - ENTITY_DATA(self, Entity84Data)->unk_08) / 30;
+      a = (q->posX - self->posX) * (0x1E - ENTITY_DATA(self, Entity84Data)->timer) / 30;
+      b = (q->posY - self->posY) * (0x1E - ENTITY_DATA(self, Entity84Data)->timer) / 30;
+      c = (q->posZ - self->posZ) * (0x1E - ENTITY_DATA(self, Entity84Data)->timer) / 30;
       self->posX += a;
       self->posY += b;
       self->posZ += c;
-      if (--ENTITY_DATA(self, Entity84Data)->unk_08 < 0)
+      if (--ENTITY_DATA(self, Entity84Data)->timer < 0)
       {
-        ENTITY_DATA(self, Entity84Data)->unk_0C = -1;
+        ENTITY_DATA(self, Entity84Data)->mode = -1;
       }
       break;
     }
 
     default:
-      gGameState.unk_198 = q;
+      gGameState.cameraTarget = q;
       Entity_Clear(self);
       break;
 

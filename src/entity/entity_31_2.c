@@ -17,8 +17,8 @@ void Entity31_State1(struct Entity *self)
     }
     return;
   }
-  p = ((struct Entity31Stats *) self->stats)->unk_20;
-  if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x10)
+  p = ((struct Entity31Stats *) self->stats)->placement;
+  if (ENTITY_DATA(self, Entity31Data)->flags & 0x10)
   {
     v = M2C_FIELD(p, s32 *, 0x10);
   }
@@ -29,42 +29,42 @@ void Entity31_State1(struct Entity *self)
   t = Entity_FindTargetablePlayerInRadius(self, v);
   if (t != 0 && Entity_IsPointOutsideHomeRange(self, &t->posX) == 0)
   {
-    ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x10;
+    ENTITY_DATA(self, Entity31Data)->flags |= 0x10;
   }
   else
   {
-    ENTITY_DATA(self, Entity31Data)->unk_08 &= ~0x10;
+    ENTITY_DATA(self, Entity31Data)->flags &= ~0x10;
   }
-  ENTITY_DATA(self, Entity31Data)->unk_08 &= ~0x20;
-  if (ENTITY_DATA(self, Entity31Data)->unk_08 & 1)
+  ENTITY_DATA(self, Entity31Data)->flags &= ~0x20;
+  if (ENTITY_DATA(self, Entity31Data)->flags & 1)
   {
     if (Random_Next() & 1)
     {
-      d = ENTITY_DATA(self, Entity31Data)->unk_04 + 2 & 6;
+      d = ENTITY_DATA(self, Entity31Data)->direction + 2 & 6;
     }
     else
     {
-      d = ENTITY_DATA(self, Entity31Data)->unk_04 - 2 & 6;
+      d = ENTITY_DATA(self, Entity31Data)->direction - 2 & 6;
     }
-    if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x10)
+    if (ENTITY_DATA(self, Entity31Data)->flags & 0x10)
     {
-      if (Entity_IsPlayerInDirection(self, ENTITY_DATA(self, Entity31Data)->unk_04) != 0)
+      if (Entity_IsPlayerInDirection(self, ENTITY_DATA(self, Entity31Data)->direction) != 0)
       {
-        ENTITY_DATA(self, Entity31Data)->unk_04 = ENTITY_DATA(self, Entity31Data)->unk_04 + 4 & 6;
+        ENTITY_DATA(self, Entity31Data)->direction = ENTITY_DATA(self, Entity31Data)->direction + 4 & 6;
       }
     }
   }
   else
   {
-    if (ENTITY_DATA(self, Entity31Data)->unk_08 & 2)
+    if (ENTITY_DATA(self, Entity31Data)->flags & 2)
     {
       d = Entity_GetDirectionToHome(self);
-      ENTITY_DATA(self, Entity31Data)->unk_08 &= ~0x10;
-      ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x20;
+      ENTITY_DATA(self, Entity31Data)->flags &= ~0x10;
+      ENTITY_DATA(self, Entity31Data)->flags |= 0x20;
     }
     else
     {
-      if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x10)
+      if (ENTITY_DATA(self, Entity31Data)->flags & 0x10)
       {
         d = Vec3_GetDirection4(&self->posX, &t->posX, &sp0);
       }
@@ -74,30 +74,30 @@ void Entity31_State1(struct Entity *self)
       }
     }
   }
-  ENTITY_DATA(self, Entity31Data)->unk_04 = Entity_PickOpenDirection4(self->direction, d, &self->posX);
-  Vec3_FromDirection(ENTITY_DATA(self, Entity31Data)->unk_04, &self->velX, 1, 4);
+  ENTITY_DATA(self, Entity31Data)->direction = Entity_PickOpenDirection4(self->direction, d, &self->posX);
+  Vec3_FromDirection(ENTITY_DATA(self, Entity31Data)->direction, &self->velX, 1, 4);
   Vec3_ScaleXZByTimeScale(&self->velX);
   Sprite_SetAnim(self->sprite, self->direction, 5);
   self->state = 2;
-  ENTITY_DATA(self, Entity31Data)->unk_00 = (Random_Next() & 0x7F) + 0xB4;
+  ENTITY_DATA(self, Entity31Data)->timer = (Random_Next() & 0x7F) + 0xB4;
 }
 
 void Entity31_State2(struct Entity *self)
 {
-  if (ENTITY_DATA(self, Entity31Data)->unk_08 & 1)
+  if (ENTITY_DATA(self, Entity31Data)->flags & 1)
   {
     self->state = 1;
     return;
   }
-  if (ENTITY_DATA(self, Entity31Data)->unk_08 & 2)
+  if (ENTITY_DATA(self, Entity31Data)->flags & 2)
   {
-    if (!(ENTITY_DATA(self, Entity31Data)->unk_08 & 0x20))
+    if (!(ENTITY_DATA(self, Entity31Data)->flags & 0x20))
     {
       self->state = 1;
       return;
     }
   }
-  if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x10)
+  if (ENTITY_DATA(self, Entity31Data)->flags & 0x10)
   {
     if (Entity_FindTargetablePlayerInRadius(self, 0x2600 / gTimeScale) != 0)
     {
@@ -107,7 +107,7 @@ void Entity31_State2(struct Entity *self)
       self->velX = 0;
       self->state = 5;
     }
-    if (Entity_IsPlayerInDirection(self, ENTITY_DATA(self, Entity31Data)->unk_04) != 0)
+    if (Entity_IsPlayerInDirection(self, ENTITY_DATA(self, Entity31Data)->direction) != 0)
     {
       self->velZ = 0;
       self->velY = 0;
@@ -127,13 +127,13 @@ void Entity31_State2(struct Entity *self)
       self->state = 5;
     }
   }
-  if (--ENTITY_DATA(self, Entity31Data)->unk_00 <= 0)
+  if (--ENTITY_DATA(self, Entity31Data)->timer <= 0)
   {
     Sprite_SetAnim(self->sprite, self->direction, 3);
     self->velZ = 0;
     self->velY = 0;
     self->velX = 0;
-    ENTITY_DATA(self, Entity31Data)->unk_00 = 0x78;
+    ENTITY_DATA(self, Entity31Data)->timer = 0x78;
     self->state = 3;
   }
 }
@@ -141,28 +141,28 @@ void Entity31_State2(struct Entity *self)
 void Entity31_State3(struct Entity *self)
 {
   s32 temp_r0;
-  if (ENTITY_DATA(self, Entity31Data)->unk_00 == 0x5E)
+  if (ENTITY_DATA(self, Entity31Data)->timer == 0x5E)
   {
     Entity_PlaySoundIfOnScreen(self, 0xBA);
   }
-  if (Sprite_IsAnimDone(self->sprite) != 0 && !(ENTITY_DATA(self, Entity31Data)->unk_08 & 0x100))
+  if (Sprite_IsAnimDone(self->sprite) != 0 && !(ENTITY_DATA(self, Entity31Data)->flags & 0x100))
   {
     Sprite_Stop(self->sprite);
-    ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x100;
+    ENTITY_DATA(self, Entity31Data)->flags |= 0x100;
   }
-  temp_r0 = ENTITY_DATA(self, Entity31Data)->unk_00 - 1;
-  ENTITY_DATA(self, Entity31Data)->unk_00 = temp_r0;
+  temp_r0 = ENTITY_DATA(self, Entity31Data)->timer - 1;
+  ENTITY_DATA(self, Entity31Data)->timer = temp_r0;
   if (temp_r0 <= 0)
   {
     Sprite_Resume(self->sprite);
-    ENTITY_DATA(self, Entity31Data)->unk_08 &= 0xFFFFFEFF;
+    ENTITY_DATA(self, Entity31Data)->flags &= 0xFFFFFEFF;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 4);
     self->state = 4;
   }
   if (Entity_FindTargetablePlayerInRadius(self, 0x2600 / gTimeScale) != 0)
   {
     Sprite_Resume(self->sprite);
-    ENTITY_DATA(self, Entity31Data)->unk_08 &= 0xFFFFFEFF;
+    ENTITY_DATA(self, Entity31Data)->flags &= 0xFFFFFEFF;
     Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 1);
     self->velZ = 0;
     self->velY = 0;
@@ -185,7 +185,7 @@ void Entity31_State5(struct Entity *self)
   struct Vec3 sp0;
   struct Entity *temp_r0;
   self->flags &= 0x7FFFFFFF;
-  if (*((u16 *) (&self->sprite->unk_0C)) == 4)
+  if (*((u16 *) (&self->sprite->frame)) == 4)
   {
     m4aSongNumStart(0xBB);
   }
@@ -199,7 +199,7 @@ void Entity31_State5(struct Entity *self)
       self->direction = 0;
     }
     Sprite_SetAnim(self->sprite, self->direction, 9);
-    ENTITY_DATA(self, Entity31Data)->unk_0C = 0xA;
+    ENTITY_DATA(self, Entity31Data)->timer2 = 0xA;
     self->state = 6;
   }
 }
@@ -218,14 +218,14 @@ void Entity31_State6(struct Entity *self)
       Battle_AttackNearest(self, self->unk_2D, 1, 0);
       self->direction = 0U;
     }
-    temp_r0_2 = ENTITY_DATA(self, Entity31Data)->unk_0C - 1;
-    ENTITY_DATA(self, Entity31Data)->unk_0C = temp_r0_2;
+    temp_r0_2 = ENTITY_DATA(self, Entity31Data)->timer2 - 1;
+    ENTITY_DATA(self, Entity31Data)->timer2 = temp_r0_2;
     if (temp_r0_2 <= 0)
     {
       Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), 2);
       Sprite_Stop(self->sprite);
-      ENTITY_DATA(self, Entity31Data)->unk_00 = 0x78;
-      ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x100;
+      ENTITY_DATA(self, Entity31Data)->timer = 0x78;
+      ENTITY_DATA(self, Entity31Data)->flags |= 0x100;
       self->state = 7;
     }
   }
@@ -234,18 +234,18 @@ void Entity31_State6(struct Entity *self)
 void Entity31_State7(struct Entity *self)
 {
   s32 temp_r0;
-  temp_r0 = ENTITY_DATA(self, Entity31Data)->unk_00;
+  temp_r0 = ENTITY_DATA(self, Entity31Data)->timer;
   if (temp_r0 <= 0)
   {
-    if (ENTITY_DATA(self, Entity31Data)->unk_08 & 0x100)
+    if (ENTITY_DATA(self, Entity31Data)->flags & 0x100)
     {
       Sprite_Resume(self->sprite);
-      ENTITY_DATA(self, Entity31Data)->unk_08 &= 0xFFFFFEFF;
+      ENTITY_DATA(self, Entity31Data)->flags &= 0xFFFFFEFF;
     }
   }
   else
   {
-    ENTITY_DATA(self, Entity31Data)->unk_00 = temp_r0 - 1;
+    ENTITY_DATA(self, Entity31Data)->timer = temp_r0 - 1;
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
@@ -278,36 +278,36 @@ void Entity31_Update(struct Entity *self)
       self->posX += self->velX;
       self->posY += self->velY;
       self->posZ += self->velZ;
-      ENTITY_DATA(self, Entity31Data)->unk_08 &= ~1;
+      ENTITY_DATA(self, Entity31Data)->flags &= ~1;
     }
     else
     {
-      ENTITY_DATA(self, Entity31Data)->unk_08 |= 1;
+      ENTITY_DATA(self, Entity31Data)->flags |= 1;
     }
-    if (Entity_IsOutsideHomeRange(self, ENTITY_DATA(self, Entity31Data)->unk_08 & 2) != 0)
+    if (Entity_IsOutsideHomeRange(self, ENTITY_DATA(self, Entity31Data)->flags & 2) != 0)
     {
-      ENTITY_DATA(self, Entity31Data)->unk_08 |= 2;
+      ENTITY_DATA(self, Entity31Data)->flags |= 2;
     }
     else
     {
-      ENTITY_DATA(self, Entity31Data)->unk_08 &= ~2;
+      ENTITY_DATA(self, Entity31Data)->flags &= ~2;
     }
-    if (!(ENTITY_DATA(self, Entity31Data)->unk_08 & 0x8000))
+    if (!(ENTITY_DATA(self, Entity31Data)->flags & 0x8000))
     {
       t = self->stats;
-      if (t->unk_2C != 0)
+      if (t->gaugeTimer != 0)
       {
-        t->unk_2C -= 1;
+        t->gaugeTimer -= 1;
       }
-      if (t->unk_00 <= 0)
+      if (t->hp <= 0)
       {
-        t->unk_2C = 0;
-        ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x8000;
+        t->gaugeTimer = 0;
+        ENTITY_DATA(self, Entity31Data)->flags |= 0x8000;
         self->state = 8;
       }
       if (self->flags & 0x80000)
       {
-        ENTITY_DATA(self, Entity31Data)->unk_08 |= 0x8000;
+        ENTITY_DATA(self, Entity31Data)->flags |= 0x8000;
         Entity_Destroy(self);
       }
     }

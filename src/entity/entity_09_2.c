@@ -28,7 +28,7 @@ void Entity09_State16(struct Entity *self, struct Entity09Data *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), M2C_FIELD(data->unk_08, u8 *, 0));
+  Sprite_SetAnim(self->sprite, (s8) ((u8) self->direction), M2C_FIELD(data->animSet, u8 *, 0));
   data->unk_00 = 8;
   data->unk_04 = 0;
   self->state += 1;
@@ -38,40 +38,40 @@ void Entity09_State17(struct Entity *self, struct Entity09Info2 *data)
 {
   u16 v0;
   s32 temp_r0;
-  if (self->direction == data->unk_04)
+  if (self->direction == data->direction)
   {
     self->state += 1;
     return;
   }
-  v0 = data->unk_00;
+  v0 = data->timer;
   temp_r0 = v0 - 1;
-  data->unk_00 = temp_r0;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 == 0)
   {
-    data->unk_00 = 8U;
-    self->direction = Direction_StepToward(data->unk_04, self->direction);
+    data->timer = 8U;
+    self->direction = Direction_StepToward(data->direction, self->direction);
   }
 }
 
 void Entity09_State18(struct Entity *self, struct Entity09Info *data)
 {
   s32 temp_r0;
-  temp_r0 = data->unk_00 - 1;
-  data->unk_00 = temp_r0;
+  temp_r0 = data->timer - 1;
+  data->timer = temp_r0;
   if (temp_r0 << 0x10 <= 0)
   {
-    if (self->type == 0xA && !(0x4000 & data->unk_02))
+    if (self->type == 0xA && !(0x4000 & data->flags))
     {
       Entity09_SpawnNextForm(self, data);
-      data->unk_02 = 0x4000 | data->unk_02;
+      data->flags = 0x4000 | data->flags;
     }
     self->accelZ = 0;
     self->accelY = 0;
     self->accelX = 0;
     self->direction = 0;
-    Sprite_SetAnim(self->sprite, 0, M2C_FIELD(data->unk_08, u8 *, 3));
+    Sprite_SetAnim(self->sprite, 0, M2C_FIELD(data->animSet, u8 *, 3));
     Sprite_SetPriorityOffset((s32) self->sprite, 1);
-    data->unk_00 = 0x3CU;
+    data->timer = 0x3CU;
     self->state += 1;
   }
 }
@@ -79,12 +79,12 @@ void Entity09_State18(struct Entity *self, struct Entity09Info *data)
 void Entity09_State19(struct Entity *self, struct Entity09Info *data)
 {
   s32 v0;
-  v0 = data->unk_00 - 1;
-  data->unk_00 = v0;
-  if (self->type == 9 && ((s16) v0) == 0x14 && !(0x4000 & data->unk_02))
+  v0 = data->timer - 1;
+  data->timer = v0;
+  if (self->type == 9 && ((s16) v0) == 0x14 && !(0x4000 & data->flags))
   {
     Entity09_SpawnNextForm(self, data);
-    data->unk_02 = 0x4000 | data->unk_02;
+    data->flags = 0x4000 | data->flags;
   }
   if (Sprite_IsAnimDone(self->sprite) != 0)
   {
@@ -94,7 +94,7 @@ void Entity09_State19(struct Entity *self, struct Entity09Info *data)
     }
     self->callback = 0;
   }
-  if (((s16) data->unk_00) > 0)
+  if (((s16) data->timer) > 0)
   {
     return;
   }

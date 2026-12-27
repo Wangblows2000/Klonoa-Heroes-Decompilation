@@ -1,16 +1,16 @@
 #include "global.h"
 
-s32 Story_InitWork(struct LogoWork *arg0)
+s32 Story_InitWork(struct CutsceneContext *arg0)
 {
   *((s32 *) &gStoryWork) = arg0;
   memset(arg0, 0, 0x40U);
   return 0x40;
 }
 
-s32 Story_AllocBuffers(struct LogoWork *arg0)
+s32 Story_AllocBuffers(struct CutsceneContext *arg0)
 {
   s32 o;
-  struct LogoWork *p = *((s32 **) &gStoryWork);
+  struct FileData *p = *((s32 **) &gStoryWork);
   if (p == 0)
   {
     return 0;
@@ -65,16 +65,16 @@ void Story_Noop(void)
 
 void Story_SetWorld(s32 arg0)
 {
-  gStoryWork->unk_08->unk_318 = arg0;
+  ((struct CutsceneContext *) gStoryWork->unk_08)->world = arg0;
 }
 
 void Story_Start(s32 arg0)
 {
   s32 temp_r1;
-  struct LogoWork *temp_r4;
+  struct FileData *temp_r4;
   s32 temp_r5_2;
   s32 temp_r6;
-  struct LogoWork *temp_r5;
+  struct CutsceneContext *temp_r5;
   if (gStoryScript != 0 && gStoryWork != 0)
   {
     temp_r1 = gStoryWork->unk_0C;
@@ -84,13 +84,13 @@ void Story_Start(s32 arg0)
       if (temp_r5 != 0)
       {
         ((void (*)(void *, s32, s32, s32, s32)) Cutscene_Init)(temp_r5, temp_r1, gStoryScript, *((s32 *) (&gStoryWork->unk_00)), 0);
-        temp_r5->unk_2E4 = gStoryWork->unk_10;
-        temp_r5->unk_2E8 = gStoryWork->unk_14;
-        temp_r5->unk_2EC = gStoryWork->unk_18;
-        temp_r5->unk_2F0 = gStoryWork->unk_1C;
-        temp_r5->unk_308 = gStoryWork->unk_24;
-        temp_r5->unk_30C = gStoryWork->unk_28;
-        ((struct StoryTextInfo *) (*((s32 *) (&gStoryWork->unk_00))))->unk_59 = 0;
+        temp_r5->bgTileBuffer = gStoryWork->unk_10;
+        temp_r5->bgMapBuffer = gStoryWork->unk_14;
+        temp_r5->vignetteMapBuffer = gStoryWork->unk_18;
+        temp_r5->decompressBuffer = gStoryWork->unk_1C;
+        temp_r5->objBuffer = gStoryWork->unk_24;
+        temp_r5->paletteBuffer = gStoryWork->unk_28;
+        ((struct StoryText *) (*((s32 *) (&gStoryWork->unk_00))))->objMode = 0;
         temp_r5_2 = *((s32 *) (&gStoryWork->unk_00));
         temp_r6 = gStoryWork->unk_04;
         temp_r4 = Story_GetFontPalettes();
@@ -101,14 +101,14 @@ void Story_Start(s32 arg0)
   }
 }
 
-void StoryText_InitForObj(struct StoryTextInfo *arg0, s32 arg1, s32 arg2)
+void StoryText_InitForObj(struct StoryText *arg0, s32 arg1, s32 arg2)
 {
-  struct LogoWork *temp_r5;
-  arg0->unk_59 = 1;
+  struct FileData *temp_r5;
+  arg0->objMode = 1;
   temp_r5 = Story_GetFontPalettes();
   StoryText_Init(arg0, arg1, temp_r5, Story_GetFontPaletteCount());
-  arg0->unk_18 &= 0xFFFBFFFF;
-  arg0->unk_28 = 0;
+  arg0->flags &= 0xFFFBFFFF;
+  arg0->hidden = 0;
   Story_LoadTextObjGraphics(arg2);
 }
 
@@ -116,23 +116,23 @@ s32 Story_UpdateScene(void)
 {
   s32 temp_r1;
   s32 temp_r2;
-  struct StoryTextInfo *temp_r4;
-  struct LogoWork *temp_r5;
+  struct StoryText *temp_r4;
+  struct CutsceneContext *temp_r5;
   temp_r5 = gStoryWork->unk_08;
   temp_r4 = *((void **) (&gStoryWork->unk_00));
-  temp_r2 = temp_r5->unk_E4 & 0x20;
+  temp_r2 = temp_r5->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
-    temp_r1 = temp_r4->unk_18;
+    temp_r1 = temp_r4->flags;
     if (0x40000 & temp_r1)
     {
-      temp_r4->unk_18 = temp_r1 & 0xFFFBFFFF;
-      temp_r4->unk_28 = temp_r2;
+      temp_r4->flags = temp_r1 & 0xFFFBFFFF;
+      temp_r4->hidden = temp_r2;
     }
     Cutscene_Update(temp_r5);
     StoryText_Update(temp_r4);
   }
-  if (temp_r5->unk_E4 & 0x80)
+  if (temp_r5->sceneFlags & 0x80)
   {
     return Cutscene_Finish(temp_r5);
   }
@@ -141,12 +141,12 @@ s32 Story_UpdateScene(void)
 
 void Story_DrawScene(s32 arg0)
 {
-  struct LogoWork *a = gStoryWork->unk_08;
-  struct StoryTextInfo *b = *((void **) (&gStoryWork->unk_00));
+  struct CutsceneContext *a = gStoryWork->unk_08;
+  struct StoryText *b = *((void **) (&gStoryWork->unk_00));
   if (arg0 == 0)
   {
     StoryText_Draw(b);
-    if (a->unk_198 & 0x800)
+    if (a->screenFlags & 0x800)
     {
       Cutscene_DrawBanner(a);
     }
@@ -158,24 +158,24 @@ s32 StoryPrompt_UpdateScene(void)
 {
   s32 temp_r1;
   s32 temp_r2;
-  struct StoryTextInfo *temp_r4;
-  struct LogoWork *temp_r5;
+  struct StoryText *temp_r4;
+  struct CutsceneContext *temp_r5;
   temp_r5 = gStoryWork->unk_08;
   temp_r4 = *((void **) (&gStoryWork->unk_00));
-  temp_r2 = temp_r5->unk_E4 & 0x20;
+  temp_r2 = temp_r5->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
-    temp_r1 = temp_r4->unk_18;
+    temp_r1 = temp_r4->flags;
     if (0x40000 & temp_r1)
     {
-      temp_r4->unk_18 = temp_r1 & 0xFFFBFFFF;
-      temp_r4->unk_28 = temp_r2;
+      temp_r4->flags = temp_r1 & 0xFFFBFFFF;
+      temp_r4->hidden = temp_r2;
     }
     TextMenu_Update(temp_r5);
     Cutscene_Update(temp_r5);
     StoryText_Update(temp_r4);
   }
-  if (temp_r5->unk_E4 & 0x80)
+  if (temp_r5->sceneFlags & 0x80)
   {
     return Cutscene_Finish(temp_r5);
   }
@@ -184,15 +184,15 @@ s32 StoryPrompt_UpdateScene(void)
 
 void StoryPrompt_DrawScene(s32 arg0)
 {
-  struct LogoWork *temp_r4;
-  struct StoryTextInfo *temp_r5;
+  struct CutsceneContext *temp_r4;
+  struct StoryText *temp_r5;
   temp_r4 = gStoryWork->unk_08;
   temp_r5 = *((void **) (&gStoryWork->unk_00));
   if (arg0 == 0)
   {
     StoryText_Draw(temp_r5);
     TextMenu_DrawCursor(temp_r4, temp_r5);
-    if (temp_r4->unk_198 & 0x800)
+    if (temp_r4->screenFlags & 0x800)
     {
       Cutscene_DrawBanner(temp_r4);
     }
@@ -205,24 +205,24 @@ s32 StorySelect_UpdateScene(void)
   s32 v0;
   s32 temp_r1;
   s32 temp_r2;
-  struct StoryTextInfo *temp_r3;
-  struct LogoWork *temp_r4;
+  struct StoryText *temp_r3;
+  struct CutsceneContext *temp_r4;
   temp_r4 = gStoryWork->unk_08;
   temp_r3 = *((void **) (&gStoryWork->unk_00));
-  temp_r2 = temp_r4->unk_E4 & 0x20;
+  temp_r2 = temp_r4->sceneFlags & 0x20;
   if (temp_r2 == 0)
   {
-    temp_r1 = temp_r3->unk_18;
+    temp_r1 = temp_r3->flags;
     v0 = 0x40000 & temp_r1;
     if (v0)
     {
-      temp_r3->unk_18 = temp_r1 & -0x40001;
-      temp_r3->unk_28 = temp_r2;
+      temp_r3->flags = temp_r1 & -0x40001;
+      temp_r3->hidden = temp_r2;
     }
     SceneSelect_Update(temp_r4);
     Cutscene_Update(temp_r4);
   }
-  if (temp_r4->unk_E4 & 0x80)
+  if (temp_r4->sceneFlags & 0x80)
   {
     return Cutscene_Finish(temp_r4);
   }
@@ -231,11 +231,11 @@ s32 StorySelect_UpdateScene(void)
 
 void StorySelect_DrawScene(s32 arg0)
 {
-  struct LogoWork *temp_r4;
+  struct CutsceneContext *temp_r4;
   temp_r4 = gStoryWork->unk_08;
   if (arg0 == 0)
   {
-    if (temp_r4->unk_198 & 0x800)
+    if (temp_r4->screenFlags & 0x800)
     {
       Cutscene_DrawBanner(temp_r4);
     }
@@ -247,9 +247,9 @@ void StorySelect_DrawScene(s32 arg0)
 struct V2_02D18C { s32 x, y; };
 struct Cm_02D18C { struct V2_02D18C a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; };
 
-void Motion2D_Clear(struct LogoWork *arg0)
+void Motion2D_Clear(struct FileData *arg0)
 {
-  struct LogoWork *p = arg0;
+  struct CutsceneContext *p = arg0;
   *((s32 *) (&p->unk_00)) = 0;
   p->unk_04 = 0;
   p->unk_08 = 0;
@@ -258,7 +258,7 @@ void Motion2D_Clear(struct LogoWork *arg0)
   ((struct Cm_02D18C *) p)->d = ((struct Cm_02D18C *) p)->a;
   p->unk_24 = 0;
   p->unk_20 = 0;
-  p->unk_32 = 0;
+  p->motionEaseAxes = 0;
 }
 
 void Motion1D_Clear(s32 arg0)
@@ -266,7 +266,7 @@ void Motion1D_Clear(s32 arg0)
   memset(arg0, 0, 0x30U);
 }
 
-void Motion2D_Integrate(struct LogoWork *arg0)
+void Motion2D_Integrate(struct FileData *arg0)
 {
   s32 temp_r2;
   s32 temp_r3;
@@ -280,74 +280,74 @@ void Motion2D_Integrate(struct LogoWork *arg0)
 
 typedef struct { s32 x, y; } V2_02D1E0;
 
-void Ease_Evaluate(struct EaseInfo *arg0, struct LogoWork *arg1, struct LogoWork *arg2, s32 arg3)
+void Ease_Evaluate(struct EaseParams *arg0, struct FileData *arg1, struct FileData *arg2, s32 arg3)
 {
   V2_02D1E0 r;
   s32 v;
   s32 k;
   s32 n;
-  if (arg0->unk_0C == 0)
+  if (arg0->speedDelta == 0)
   {
     ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * arg3;
     ((struct Vec2 *) &r)->y = arg2->unk_04 * arg3;
-    ((struct Vec2 *) &r)->x /= arg0->unk_10;
-    ((struct Vec2 *) &r)->y /= arg0->unk_10;
-    ((struct Vec2 *) &r)->x += arg0->unk_00;
-    ((struct Vec2 *) &r)->y += arg0->unk_04;
+    ((struct Vec2 *) &r)->x /= arg0->duration;
+    ((struct Vec2 *) &r)->y /= arg0->duration;
+    ((struct Vec2 *) &r)->x += arg0->startX;
+    ((struct Vec2 *) &r)->y += arg0->startY;
   }
   else
   {
-    if (arg0->unk_0C > 0)
+    if (arg0->speedDelta > 0)
     {
-      n = arg0->unk_0E + arg0->unk_0C * arg3 / arg0->unk_10;
-      k = n * n - arg0->unk_0E * arg0->unk_0E;
+      n = arg0->startSpeed + arg0->speedDelta * arg3 / arg0->duration;
+      k = n * n - arg0->startSpeed * arg0->startSpeed;
       ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
       ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
-      ((struct Vec2 *) &r)->x /= arg0->unk_14;
-      ((struct Vec2 *) &r)->y /= arg0->unk_14;
-      ((struct Vec2 *) &r)->x += arg0->unk_00;
-      ((struct Vec2 *) &r)->y += arg0->unk_04;
+      ((struct Vec2 *) &r)->x /= arg0->speedSquareDelta;
+      ((struct Vec2 *) &r)->y /= arg0->speedSquareDelta;
+      ((struct Vec2 *) &r)->x += arg0->startX;
+      ((struct Vec2 *) &r)->y += arg0->startY;
     }
     else
     {
-      n = arg0->unk_0E + arg0->unk_0C * arg3 / arg0->unk_10;
+      n = arg0->startSpeed + arg0->speedDelta * arg3 / arg0->duration;
       n = n * -n;
-      k = n + arg0->unk_0E * arg0->unk_0E;
+      k = n + arg0->startSpeed * arg0->startSpeed;
       ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
       ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
-      ((struct Vec2 *) &r)->x /= -arg0->unk_14;
-      ((struct Vec2 *) &r)->y /= -arg0->unk_14;
-      ((struct Vec2 *) &r)->x += arg0->unk_00;
-      ((struct Vec2 *) &r)->y += arg0->unk_04;
+      ((struct Vec2 *) &r)->x /= -arg0->speedSquareDelta;
+      ((struct Vec2 *) &r)->y /= -arg0->speedSquareDelta;
+      ((struct Vec2 *) &r)->x += arg0->startX;
+      ((struct Vec2 *) &r)->y += arg0->startY;
     }
   }
-  if (arg0->unk_0A & 1)
+  if (arg0->axes & 1)
   {
     *((s32 *) (&arg1->unk_00)) = ((struct Vec2 *) &r)->x;
   }
-  if (arg0->unk_0A & 2)
+  if (arg0->axes & 2)
   {
     arg1->unk_04 = ((struct Vec2 *) &r)->y;
   }
 }
 
-void Motion2D_Update(struct LogoWork *arg0)
+void Motion2D_Update(struct CutsceneContext *arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
-  if (arg0->unk_32 == 0)
+  if (arg0->motionEaseAxes == 0)
   {
     Motion2D_Integrate(arg0);
     return;
   }
-  Ease_Evaluate(&arg0->unk_28, arg0, &arg0->unk_08, arg0->unk_38 - arg0->unk_24);
-  if (!(1 & arg0->unk_32))
+  Ease_Evaluate(&arg0->unk_28, arg0, &arg0->unk_08, arg0->motionEaseDuration - arg0->unk_24);
+  if (!(1 & arg0->motionEaseAxes))
   {
     temp_r0 = ((s32) arg0->unk_08) + arg0->unk_10;
     arg0->unk_08 = temp_r0;
     *((s32 *) (&arg0->unk_00)) = *((s32 *) (&arg0->unk_00)) + temp_r0;
   }
-  if (!(2 & arg0->unk_32))
+  if (!(2 & arg0->motionEaseAxes))
   {
     temp_r0_2 = arg0->unk_0C + arg0->unk_14;
     arg0->unk_0C = temp_r0_2;
@@ -358,62 +358,62 @@ void Motion2D_Update(struct LogoWork *arg0)
 struct V2_02D340 { s32 x, y; };
 struct Cm_02D340 { struct V2_02D340 a, b, c, d; s32 f; s32 g; u8 p[10]; u16 h; };
 
-void Motion2D_Stop(struct LogoWork *arg0)
+void Motion2D_Stop(struct FileData *arg0)
 {
-  struct LogoWork *p = arg0;
+  struct CutsceneContext *p = arg0;
   p->unk_08 = 0;
   p->unk_0C = 0;
   ((struct Cm_02D340 *) p)->c = ((struct Cm_02D340 *) p)->b;
   p->unk_20 &= ~1;
-  p->unk_32 = 0;
+  p->motionEaseAxes = 0;
 }
 
-void Motion1D_Integrate(struct Motion1DInfo *arg0)
+void Motion1D_Integrate(struct Motion1D *arg0)
 {
   s32 temp_r2;
-  temp_r2 = arg0->unk_04 + arg0->unk_08;
-  arg0->unk_04 = temp_r2;
-  arg0->unk_00 = arg0->unk_00 + temp_r2;
+  temp_r2 = arg0->velocity + arg0->acceleration;
+  arg0->velocity = temp_r2;
+  arg0->value = arg0->value + temp_r2;
 }
 
 struct V2_02D36C { s32 x, y; };
 
-void Motion1D_Update(struct Motion1DInfo *arg0)
+void Motion1D_Update(struct Motion1D *arg0)
 {
   struct V2_02D36C a;
   struct V2_02D36C b;
-  if (((u16) arg0->unk_22) == 0)
+  if (((u16) arg0->easeAxes) == 0)
   {
     Motion1D_Integrate(arg0);
   }
   else
   {
-    a.x = arg0->unk_00;
-    ((struct LogoWork *) &a)->unk_04 = a.x;
-    b.x = arg0->unk_04;
-    ((struct LogoWork *) &b)->unk_04 = b.x;
-    Ease_Evaluate(((u8 *) arg0) + 24, (struct LogoWork *) &a, (struct LogoWork *) &b, arg0->unk_28 - arg0->unk_14);
-    arg0->unk_00 = a.x;
+    a.x = arg0->value;
+    ((struct FileData *) &a)->unk_04 = a.x;
+    b.x = arg0->velocity;
+    ((struct FileData *) &b)->unk_04 = b.x;
+    Ease_Evaluate(((u8 *) arg0) + 24, (struct FileData *) &a, (struct FileData *) &b, arg0->easeDuration - arg0->timer);
+    arg0->value = a.x;
   }
 }
 
-void Motion1D_Stop(struct Motion1DInfo *arg0)
+void Motion1D_Stop(struct Motion1D *arg0)
 {
-  arg0->unk_08 = 0;
-  arg0->unk_04 = 0;
-  arg0->unk_10 = arg0->unk_10 & ~1;
-  arg0->unk_22 = 0;
+  arg0->acceleration = 0;
+  arg0->velocity = 0;
+  arg0->flags = arg0->flags & ~1;
+  arg0->easeAxes = 0;
 }
 
-struct LogoWork *sub_0802D3C0(void)
+struct FileData *sub_0802D3C0(void)
 {
   return TpArchive_GetFile(GameplayPack_GetFile(0x18), 0x17);
 }
 
-struct LogoWork *StoryArchive_GetFile(struct LogoWork *arg0, u32 arg1)
+struct FileData *StoryArchive_GetFile(struct FileData *arg0, u32 arg1)
 {
   u32 o;
-  struct LogoWork *q;
+  struct FileData *q;
   if (arg0 != 0 && *((u32 *) (&arg0->unk_00)) > arg1)
   {
     q = ((u8 *) arg0) + arg1 * 4;
@@ -426,7 +426,7 @@ struct LogoWork *StoryArchive_GetFile(struct LogoWork *arg0, u32 arg1)
   return 0;
 }
 
-s32 Archive_GetCount(struct LogoWork *arg0)
+s32 Archive_GetCount(struct FileData *arg0)
 {
   if (arg0 == 0)
   {
@@ -437,7 +437,7 @@ s32 Archive_GetCount(struct LogoWork *arg0)
 
 void Story_LoadWindowGraphic(u16 arg0, u8 arg1)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   temp_r0 = StoryArchive_GetFile(gUnk_0873D350, 5U);
   if (temp_r0 != 0)
   {
@@ -491,7 +491,7 @@ void Story_SetBg0Cnt4bpp(void)
 
 void Story_InitVideo(s32 arg0, s32 arg1)
 {
-  struct LogoWork *temp_r0_2;
+  struct FileData *temp_r0_2;
   u16 v;
   if (arg0 != 0)
   {
@@ -534,7 +534,7 @@ void Story_InitVideo(s32 arg0, s32 arg1)
 
 void Story_LoadTextObjGraphics(s32 arg0)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   ((s32 (*)(void *, s32, s32, u32, s32, s32)) Ct_LoadPaletteRange)(Story_GetFont(), 9, 1, 1U, 1, 1);
   ((s32 (*)(void *, s32, s32, u32, s32, s32)) Ct_LoadPaletteRange)(StoryName_GetFile(0), 8, 0, 1U, 1, 1);
   temp_r0 = StoryArchive_GetFile(gUnk_0873D350, 8U);
@@ -545,9 +545,9 @@ void Story_LoadTextObjGraphics(s32 arg0)
   StoryText_QueuePromptGlyph(0x1840);
 }
 
-struct LogoWork *Story_GetFontPalettes(void)
+struct FileData *Story_GetFontPalettes(void)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   temp_r0 = Story_GetFont();
   if (0 == temp_r0)
   {
@@ -559,7 +559,7 @@ struct LogoWork *Story_GetFontPalettes(void)
 s32 Story_GetFontPaletteCount(void)
 {
   s32 r;
-  struct LogoWork *p = Story_GetFont();
+  struct FileData *p = Story_GetFont();
   if (p != 0)
   {
     r = ((s32 (*)(void *)) Ct_GetPaletteCount)(p);
@@ -571,9 +571,9 @@ s32 Story_GetFontPaletteCount(void)
   return r;
 }
 
-s32 StoryBg_DecompressPart(s32 arg0, u32 arg1, struct LogoWork *arg2)
+s32 StoryBg_DecompressPart(s32 arg0, u32 arg1, struct FileData *arg2)
 {
-  struct LogoWork *temp_r0;
+  struct FileData *temp_r0;
   temp_r0 = StoryArchive_GetFile(gUnk_0873D350, 0U);
   if (0 != temp_r0 && arg1 <= 2U)
   {
@@ -597,7 +597,7 @@ s32 StoryBg_DecompressPart(s32 arg0, u32 arg1, struct LogoWork *arg2)
 
 }
 
-void Graphic_CopyMap(struct LogoWork *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void Graphic_CopyMap(struct FileData *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
   s32 v0;
   u16 *s;
@@ -624,14 +624,14 @@ void Graphic_CopyMap(struct LogoWork *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 ar
       u16 b;
       u16 c;
       u16 v;
-      a = ((struct LogoWork *) s)->unk_00 & 0x3FF;
+      a = ((struct FileData *) s)->unk_00 & 0x3FF;
       a += arg2;
       a &= 0x3FF;
-      b = ((struct LogoWork *) s)->unk_00 & 0xF000;
+      b = ((struct FileData *) s)->unk_00 & 0xF000;
       b += arg3;
       b &= 0xF000;
       a |= b;
-      b = ((struct LogoWork *) s)->unk_00 & 0xC00;
+      b = ((struct FileData *) s)->unk_00 & 0xC00;
       a |= b;
       *d = a;
     }
@@ -640,7 +640,7 @@ void Graphic_CopyMap(struct LogoWork *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 ar
 
 }
 
-void Graphic_CopyTiles8bpp(struct LogoWork *arg0, u8 *arg1, s32 arg2)
+void Graphic_CopyTiles8bpp(struct FileData *arg0, u8 *arg1, s32 arg2)
 {
   u32 n;
   u32 i;
@@ -663,7 +663,7 @@ void Graphic_CopyTiles8bpp(struct LogoWork *arg0, u8 *arg1, s32 arg2)
         k <<= 4;
         for (i = 0; i < n; i++)
         {
-          *arg1 = k + *((u8 *) (&((struct LogoWork *) s)->unk_00));
+          *arg1 = k + *((u8 *) (&((struct FileData *) s)->unk_00));
           arg1++;
           s++;
         }
@@ -706,7 +706,7 @@ void StoryBg_QueueParts12(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   VramQueue_AddVram(StoryBg_GetPart2Buffer(arg1), arg3, 0x7080);
 }
 
-void StoryBg_LoadPalette(struct LogoWork *arg0, s32 arg1, u8 *arg2)
+void StoryBg_LoadPalette(struct FileData *arg0, s32 arg1, u8 *arg2)
 {
   u32 n;
   u32 o;
@@ -757,17 +757,17 @@ void StoryBg_LoadPalette(struct LogoWork *arg0, s32 arg1, u8 *arg2)
   }
 }
 
-struct LogoWork *StoryBg_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct LogoWork *arg4, s32 *arg5, s32 *arg6, s32 *arg7, u8 *arg8)
+struct FileData *StoryBg_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct FileData *arg4, s32 *arg5, s32 *arg6, s32 *arg7, u8 *arg8)
 {
-  struct LogoWork *p;
+  struct FileData *p;
   s32 new_var3;
-  struct LogoWork *b;
+  struct FileData *b;
   s32 new_var;
-  struct LogoWork *q;
+  struct FileData *q;
   s32 a;
   s32 c;
   s32 n;
-  struct LogoWork *new_var2;
+  struct FileData *new_var2;
   ((struct Vec3 *) arg7)->x = 0;
   ((struct Vec3 *) arg7)->z = (((struct Vec3 *) arg7)->y = 0);
   b = arg4;
@@ -853,7 +853,7 @@ struct LogoWork *StoryBg_Load(s32 arg0, s32 arg1, s32 arg2, s32 arg3, struct Log
   }
 }
 
-s32 StoryBg_DecompressPart0(s32 arg0, struct LogoWork *arg1, struct Vec3 *arg2)
+s32 StoryBg_DecompressPart0(s32 arg0, struct FileData *arg1, struct Vec3 *arg2)
 {
   s32 temp_r0;
   temp_r0 = StoryBg_DecompressPart(arg0, 0U, arg1);
@@ -861,7 +861,7 @@ s32 StoryBg_DecompressPart0(s32 arg0, struct LogoWork *arg1, struct Vec3 *arg2)
   return temp_r0;
 }
 
-struct LogoWork *StoryBg_UploadPart0(s32 arg0, s32 arg1, struct LogoWork *arg2)
+struct FileData *StoryBg_UploadPart0(s32 arg0, s32 arg1, struct FileData *arg2)
 {
   if (arg1 == 0)
   {

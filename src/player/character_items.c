@@ -11,7 +11,7 @@ void GuntzShot11_HitUntilTimeout(struct Entity *arg0)
   u8 *temp_r5;
   temp_r5 = arg0->stats;
   M2C_FIELD(arg0, s32 *, 0x44) -= 1;
-  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.unk_16C) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
+  if ((M2C_FIELD(temp_r5, s32 *, 0x2C) & 7) == (((s32) gGameState.frameCounter) & 7) && Battle_AttackNearest(arg0, arg0->unk_2D, 0x800000, 0) != 0)
   {
     M2C_FIELD(temp_r5, s16 *, 0) = 0;
   }
@@ -23,7 +23,7 @@ void GuntzShot11_HitUntilTimeout(struct Entity *arg0)
 
 void GuntzShot11_StartEndAnim(struct Entity *arg0)
 {
-  struct LogoWork *v0;
+  struct FileData *v0;
   v0 = GameplayPack_GetFile(0x2E);
   Sprite_InitFile(arg0->sprite, v0);
   if (1 == arg0->unk_2D)
@@ -103,9 +103,9 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   if (!(e->flags & 0xC000000))
     return v;
   if (e->flags & 0x8000000)
-    q = ((struct AccessoryStats *) e->stats)->unk_20;
+    q = ((struct AccessoryPlayerStats *) e->stats)->characterRecord;
   else
-    q = ((struct AccessoryStats *) gGameState.unk_134->stats)->unk_20;
+    q = ((struct AccessoryPlayerStats *) gGameState.playerEntity->stats)->characterRecord;
   m = 1 << a;
   if (!(m & q->f38))
     return v;
@@ -118,16 +118,16 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A >= 0 && ((struct AccessoryInfo *) (&s[i]))->unk_00 == b)
+      if (((struct AccessoryEffect *) (&s[i]))->effectType >= 0 && ((struct AccessoryEffect *) (&s[i]))->effectSubtype == b)
       {
-        switch (((struct AccessoryInfo *) (&s[i]))->unk_00)
+        switch (((struct AccessoryEffect *) (&s[i]))->effectSubtype)
         {
           case 2:
-            v = q->f2 * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 100;
+            v = q->f2 * ((struct AccessoryEffect *) (&s[i]))->amount / 100;
             break;
 
           case 4:
-            v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+            v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
             break;
 
           case 1:
@@ -149,8 +149,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 2 && ((struct AccessoryInfo *) (&s[i]))->unk_00 == b)
-        v = v * (100 - ((struct AccessoryInfo *) (&s[i]))->unk_02) / 100;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 2 && ((struct AccessoryEffect *) (&s[i]))->effectSubtype == b)
+        v = v * (100 - ((struct AccessoryEffect *) (&s[i]))->amount) / 100;
     }
 
   }
@@ -159,8 +159,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 3)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 3)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -169,8 +169,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 4)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 4)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -179,8 +179,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 5)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 5)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -189,8 +189,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 6)
-        v = v * (100 - ((struct AccessoryInfo *) (&s[i]))->unk_02) / 100;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 6)
+        v = v * (100 - ((struct AccessoryEffect *) (&s[i]))->amount) / 100;
     }
 
   }
@@ -199,8 +199,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 7)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 7)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -209,8 +209,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 8)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 8)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -219,8 +219,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 9)
-        v = v * ((struct AccessoryInfo *) (&s[i]))->unk_02 / 10;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 9)
+        v = v * ((struct AccessoryEffect *) (&s[i]))->amount / 10;
     }
 
   }
@@ -229,8 +229,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
   {
     for (i = 0; i < 2; i++)
     {
-      if (((struct AccessoryInfo *) (&s[i]))->unk_0A == 10)
-        v = v * (100 - ((struct AccessoryInfo *) (&s[i]))->unk_02) / 100;
+      if (((struct AccessoryEffect *) (&s[i]))->effectType == 10)
+        v = v * (100 - ((struct AccessoryEffect *) (&s[i]))->amount) / 100;
     }
 
   }
@@ -240,8 +240,8 @@ s32 Accessory_ApplyEffect(struct Entity *e, s32 a, s32 b, s32 v)
 s32 Accessory_LoadEffects(struct Entity *e)
 {
   s32 buf[2];
-  Eq_03DE74 *q = ((struct AccessoryStats *) e->stats)->unk_20;
-  s32 n = ((struct AccessoryStats *) e->stats)->unk_27;
+  Eq_03DE74 *q = ((struct AccessoryPlayerStats *) e->stats)->characterRecord;
+  s32 n = ((struct AccessoryPlayerStats *) e->stats)->characterIndex;
   s32 m = 0;
   s32 i;
   s32 r;
@@ -250,24 +250,24 @@ s32 Accessory_LoadEffects(struct Entity *e)
     Inventory_GetEquippedAccessoryCode(buf, n, i);
     if (ItemId_Equals(buf, gEmptyAccessoryId) == 1)
     {
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[5] = -1;
+      ((struct AccessoryParams *) (&q->s[i]))->params[5] = -1;
     }
     else
     {
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[0] = Item_GetParam(buf, 0);
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[1] = Item_GetParam(buf, 1);
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[2] = Item_GetParam(buf, 2);
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[3] = Item_GetParam(buf, 3);
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[4] = Item_GetParam(buf, 4);
-      ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[5] = Item_GetParam(buf, 16);
-      m |= 1 << ((struct AccessoryInfo2 *) (&q->s[i]))->unk_00[5];
+      ((struct AccessoryParams *) (&q->s[i]))->params[0] = Item_GetParam(buf, 0);
+      ((struct AccessoryParams *) (&q->s[i]))->params[1] = Item_GetParam(buf, 1);
+      ((struct AccessoryParams *) (&q->s[i]))->params[2] = Item_GetParam(buf, 2);
+      ((struct AccessoryParams *) (&q->s[i]))->params[3] = Item_GetParam(buf, 3);
+      ((struct AccessoryParams *) (&q->s[i]))->params[4] = Item_GetParam(buf, 4);
+      ((struct AccessoryParams *) (&q->s[i]))->params[5] = Item_GetParam(buf, 16);
+      m |= 1 << ((struct AccessoryParams *) (&q->s[i]))->params[5];
     }
   }
 
   q->f38 = m;
-  ((struct AccessoryStats *) e->stats)->unk_2C &= ~0xC00;
+  ((struct AccessoryPlayerStats *) e->stats)->statusFlags &= ~0xC00;
   if (Accessory_ApplyEffect(e, 1, 3, 0) != 0)
-    ((struct AccessoryStats *) e->stats)->unk_2C |= 0xC00;
+    ((struct AccessoryPlayerStats *) e->stats)->statusFlags |= 0xC00;
 }
 
 void Player_RefreshAccessoryState(struct Entity *arg0)
@@ -339,7 +339,7 @@ s32 Accessory_ShareExp(s32 *arg0)
       continue;
     }
     p = (struct Entity *) (&((Pc_03DFE8 *) &gCharacterRecords)[i]);
-    if (ENTITY_DATA(p, AccessoryData)->unk_06 < 0 && ENTITY_DATA(p, AccessoryData)->unk_08[5] < 0)
+    if (ENTITY_DATA(p, AccessoryRecordData)->unk_06 < 0 && ENTITY_DATA(p, AccessoryRecordData)->unk_08[5] < 0)
     {
       continue;
     }
@@ -349,7 +349,7 @@ s32 Accessory_ShareExp(s32 *arg0)
       {
         *arg0 = Accessory_ScaleByEffect(p, 4, *arg0);
         M2C_FIELD(p, u16 *, 0x16) += *arg0;
-        ENTITY_DATA(p, AccessoryData)->unk_26 += *arg0;
+        ENTITY_DATA(p, AccessoryRecordData)->stageExp += *arg0;
         f = 1;
         Character_CheckLevelUp(p);
       }
@@ -365,18 +365,18 @@ s32 Accessory_ShareExp(s32 *arg0)
 
 void TimeFreeze_BeginForSpecial(void)
 {
-  gGameState.unk_16B = 3 | gGameState.unk_16B;
+  gGameState.timeFreezeFlags = 3 | gGameState.timeFreezeFlags;
   Sound_FadeOutPlayers(0x2A0U, 1);
 }
 
 void TimeFreeze_EndForSpecial(void)
 {
   u8 temp_r0;
-  temp_r0 = 0xFD & gGameState.unk_16B;
-  gGameState.unk_16B = temp_r0;
+  temp_r0 = 0xFD & gGameState.timeFreezeFlags;
+  gGameState.timeFreezeFlags = temp_r0;
   if (temp_r0 == 1)
   {
-    gGameState.unk_16B = 0U;
+    gGameState.timeFreezeFlags = 0U;
     Sound_FadeInPlayers(0x2A0U, 1);
     return;
   }
@@ -385,18 +385,18 @@ void TimeFreeze_EndForSpecial(void)
 
 void TimeFreeze_BeginForItem(void)
 {
-  gGameState.unk_16B = 5 | gGameState.unk_16B;
+  gGameState.timeFreezeFlags = 5 | gGameState.timeFreezeFlags;
   Sound_FadeOutPlayers(0x282U, 1);
 }
 
 void TimeFreeze_EndForItem(void)
 {
   u8 temp_r0;
-  temp_r0 = 0xFB & gGameState.unk_16B;
-  gGameState.unk_16B = temp_r0;
+  temp_r0 = 0xFB & gGameState.timeFreezeFlags;
+  gGameState.timeFreezeFlags = temp_r0;
   if (temp_r0 == 1)
   {
-    gGameState.unk_16B = 0U;
+    gGameState.timeFreezeFlags = 0U;
     Sound_FadeInPlayers(0x282U, 1);
     return;
   }
@@ -552,11 +552,11 @@ extern u8 gGameState_03E31C[] __asm__("gGameState");
 
 void QuickItem_SelectNext(void)
 {
-  u8 cur = ((struct GameState *) gGameState_03E31C)->unk_16A;
+  u8 cur = ((struct GameState *) gGameState_03E31C)->quickItem;
   u32 i = cur;
   s32 j;
   s32 t;
-  ((struct GameState *) gGameState_03E31C)->unk_16A = 0;
+  ((struct GameState *) gGameState_03E31C)->quickItem = 0;
   for (j = 0; j < 8; j++)
   {
     i++;
@@ -566,12 +566,12 @@ void QuickItem_SelectNext(void)
     }
     if (((s32 (*)(s32)) Inventory_GetItemCount)(i))
     {
-      ((struct GameState *) gGameState_03E31C)->unk_16A = i;
+      ((struct GameState *) gGameState_03E31C)->quickItem = i;
       break;
     }
   }
 
-  t = ((struct GameState *) gGameState_03E31C)->unk_16A;
+  t = ((struct GameState *) gGameState_03E31C)->quickItem;
   if (t != cur)
   {
     Hud_LoadItemIcon(0x6280, t, 9);
@@ -585,13 +585,13 @@ void Player_UseQuickItem(struct Entity *e)
   struct Stats *st = e->stats;
   struct Entity *q = st->unk_20;
   u8 *p;
-  switch (((struct GameState *) gGameState_03E374)->unk_16A)
+  switch (((struct GameState *) gGameState_03E374)->quickItem)
   {
     case 0:
       break;
 
     case 1:
-      if (st->unk_00 == st->unk_02)
+      if (st->unk_00 == st->maxHp)
       return;
       Player_AddHpPercent(e, 30);
       PlayerEffect_Spawn(2);
@@ -605,7 +605,7 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 2:
-      if (st->unk_00 == st->unk_02)
+      if (st->unk_00 == st->maxHp)
       return;
       Player_AddHpPercent(e, 60);
       PlayerEffect_Spawn(2);
@@ -619,7 +619,7 @@ void Player_UseQuickItem(struct Entity *e)
       break;
 
     case 3:
-      if (st->unk_00 == st->unk_02)
+      if (st->unk_00 == st->maxHp)
       return;
       Player_AddHpPercent(e, 100);
       PlayerEffect_Spawn(2);
@@ -674,17 +674,17 @@ void Player_UseQuickItem(struct Entity *e)
     case 7:
       if (((s32) e->stats->unk_2C) & 0xFF0000)
       return;
-      if (((struct GameState *) gGameState_03E374)->unk_16B != 0)
+      if (((struct GameState *) gGameState_03E374)->timeFreezeFlags != 0)
       return;
       ((void (*)(s32 a)) EnemyStopTimer_Spawn)(0);
       break;
 
   }
 
-  Inventory_UseItem(((struct GameState *) gGameState_03E374)->unk_16A);
-  if (((s32 (*)(s32 a)) Inventory_GetItemCount)(((struct GameState *) gGameState_03E374)->unk_16A) == 0)
+  Inventory_UseItem(((struct GameState *) gGameState_03E374)->quickItem);
+  if (((s32 (*)(s32 a)) Inventory_GetItemCount)(((struct GameState *) gGameState_03E374)->quickItem) == 0)
   {
-    ((struct GameState *) gGameState_03E374)->unk_16A = 0;
+    ((struct GameState *) gGameState_03E374)->quickItem = 0;
     Hud_LoadItemIcon(0x6280, 0, 9);
   }
 }
@@ -738,16 +738,16 @@ struct Entity *Entity_AllocWithStatsAndSprite(void)
 
 void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
 {
-  s32 r = (u16) (gGameState.unk_CC << 8 | gGameState.unk_CD);
-  s32 k = gGameState.unk_CC << 16 | gGameState.unk_CD << 8 | gGameState.unk_CE;
+  s32 r = (u16) (gGameState.world << 8 | gGameState.stage);
+  s32 k = gGameState.world << 16 | gGameState.stage << 8 | gGameState.area;
   if (k == 0x80102 || k == 0xA0802)
   {
     ((void (*)(Ent_03E60C *a, s16 b, s16 c)) Entity_SetHitboxSize)(e, 20, 16);
     *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
     Sprite_InitGameplay(e->sprite, a);
     Sprite_SetShadow(e->sprite, 4);
-    gGameState.unk_194 = 8;
-    gGameState.unk_195 = 10;
+    gGameState.blendEva = 8;
+    gGameState.blendEvb = 10;
     TimeScale_SetSlow();
     return;
   }
@@ -772,8 +772,8 @@ void Player_SetupMoveModeForMap(struct Entity *e, s32 a, s32 b, s32 c)
       *((s32 *) (&e->stats->unk_2C)) |= 0x1C00;
       Sprite_InitGameplay(e->sprite, a);
       Sprite_SetShadow(e->sprite, 4);
-      gGameState.unk_194 = 7;
-      gGameState.unk_195 = 12;
+      gGameState.blendEva = 7;
+      gGameState.blendEvb = 12;
       TimeScale_SetSlow();
       break;
 
@@ -1280,7 +1280,7 @@ void Characters_ResetStageGains(void)
     ((struct S5_03ED4C *) &gCharacterRecords)[i].a[0x35] = 0;
   }
 
-  g->unk_164 = 0;
+  g->stageMoney = 0;
 }
 
 typedef struct { u8 p0[0x58]; u16 f58; u8 p5A[0x12]; } B6C_03ED80;
@@ -1453,8 +1453,8 @@ void Character_GetStageResults(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
   {
     M2C_FIELD(arg1, u16 *, 0) = M2C_FIELD(arg2, s16 *, 0);
   }
-  M2C_FIELD(arg3, u16 *, 0) = ENTITY_DATA(temp_r6, CharacterData)->unk_26;
-  M2C_FIELD(arg4, s32 *, 0) = gGameState.unk_164;
+  M2C_FIELD(arg3, u16 *, 0) = ENTITY_DATA(temp_r6, CharacterData)->stageExp;
+  M2C_FIELD(arg4, s32 *, 0) = gGameState.stageMoney;
 }
 
 struct E31_03EFE4 { s16 a0, a2, a4, a6; u8 p8[12]; s16 a14, a16, a18; u8 p1a[0x22]; s32 a3c; u8 p40[0x28]; s16 a68; u8 p6a[2]; };
@@ -1464,7 +1464,7 @@ s32 Character_GetSummary(s32 arg0, s16 *arg1, s16 *arg2, s32 *arg3)
   struct Entity *p = (struct Entity *) (&((struct E31_03EFE4 *) &gCharacterRecords)[arg0]);
   s32 old;
   s32 r;
-  *arg3 = gGameState.unk_160;
+  *arg3 = gGameState.money;
   old = Party_GetActiveMember();
   Party_SetActiveMember(arg0);
   *arg2 = (*((s16 *) (&p->state)) = ((s16 (*)(void)) Character_GetMaxHP)());

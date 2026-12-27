@@ -12,7 +12,7 @@ void Map_FlushScroll(BGS_0523F4 *a)
   {
     s32 k;
     for (k = 0; k < 4; k++)
-      if (((struct MapLayers *) (&a[k]))->unk_00 == 0)
+      if (((struct MapLayers *) (&a[k]))->header == 0)
       n++;
 
   }
@@ -20,26 +20,26 @@ void Map_FlushScroll(BGS_0523F4 *a)
     return;
   p = 0x4000010;
   q = 0x4000012;
-  if (gGameState.unk_11C == 1)
+  if (gGameState.scrollDirty == 1)
   {
     for (i = 0; i < 4; i++, a++, p += 4, q += 4)
     {
-      if (((struct MapLayers *) a)->unk_04)
+      if (((struct MapLayers *) a)->tilemap)
       {
-        IoRegs_Set(p, ((struct MapLayers *) a)->unk_20);
-        IoRegs_Set(q, ((struct MapLayers *) a)->unk_22);
-        if (((struct MapLayers *) a)->unk_15 && gLayerTilemapDma_0523F4[i])
+        IoRegs_Set(p, ((struct MapLayers *) a)->scrollX);
+        IoRegs_Set(q, ((struct MapLayers *) a)->scrollY);
+        if (((struct MapLayers *) a)->isStreamed && gLayerTilemapDma_0523F4[i])
         {
           d = 0x40000D4;
           d[0] = gLayerTilemapDma_0523F4[i];
-          d[1] = (((struct MapLayers *) a)->unk_14 << 11) + 0x6000000;
+          d[1] = (((struct MapLayers *) a)->screenBlock << 11) + 0x6000000;
           d[2] = 0x84000180;
           d[2];
         }
       }
     }
 
-    gGameState.unk_11C = 0;
+    gGameState.scrollDirty = 0;
   }
 }
 
@@ -47,10 +47,10 @@ struct S_0524AC { u8 a, b, c, d; u8 e[12]; };
 
 s32 MapPack_GetMapRecord(struct MapFlags *a, u32 b)
 {
-  struct MapPackInfo *h = gMapPack;
-  struct MapPackInfo2 *p = ((u8 *) h) + h->unk_08;
+  struct MapPackHeader *h = gMapPack;
+  struct MapPackEntry *p = ((u8 *) h) + h->mapsOffset;
   struct S_0524AC *q;
-  if (b >= h->unk_04)
+  if (b >= h->mapCount)
   {
     return -1;
   }
@@ -66,24 +66,24 @@ s32 MapPack_GetMapRecord(struct MapFlags *a, u32 b)
   return b + 1;
 }
 
-struct MapPackInfo2 *MapPack_GetSharedData(void)
+struct MapPackEntry *MapPack_GetSharedData(void)
 {
-  return ((void *) gMapPack) + gMapPack->unk_10;
+  return ((void *) gMapPack) + gMapPack->sharedDataOffset;
 }
 
 struct S_052504 { u8 a, b, c, d; s32 v; s32 e[2]; };
 
 s32 MapPack_FindMap(s32 a, s32 b, s32 c, s32 *d)
 {
-  struct MapPackInfo *h = gMapPack;
-  struct S_052504 *p = ((u8 *) h) + h->unk_08;
+  struct MapPackHeader *h = gMapPack;
+  struct S_052504 *p = ((u8 *) h) + h->mapsOffset;
   u32 i;
-  for (i = 0; i < h->unk_04; i++, p++)
+  for (i = 0; i < h->mapCount; i++, p++)
   {
-    if (a == ((struct MapPackInfo2 *) p)->unk_00 && b == ((struct MapPackInfo2 *) p)->unk_01 && c == ((struct MapPackInfo2 *) p)->unk_02)
+    if (a == ((struct MapPackEntry *) p)->world && b == ((struct MapPackEntry *) p)->stage && c == ((struct MapPackEntry *) p)->area)
     {
-      *d = ((struct MapPackInfo2 *) p)->unk_03;
-      return ((struct MapPackInfo2 *) p)->unk_04;
+      *d = ((struct MapPackEntry *) p)->isCompressed;
+      return ((struct MapPackEntry *) p)->offset;
     }
   }
 
@@ -93,25 +93,25 @@ s32 MapPack_FindMap(s32 a, s32 b, s32 c, s32 *d)
 void Map_Load(void)
 {
   s32 n = 0;
-  struct MapPackInfo *base = *((u8 **) &gMapPack);
+  struct MapPackHeader *base = *((u8 **) &gMapPack);
   s32 fl;
   s32 off;
   u8 *p;
   void *r;
-  struct MapInfo5 *q;
+  struct MapObjectList *q;
   volatile u32 *d;
-  off = MapPack_FindMap((s8) gGameState.unk_D0, (s8) gGameState.unk_D1, (s8) gGameState.unk_D2, &fl);
+  off = MapPack_FindMap((s8) gGameState.nextWorld, (s8) gGameState.nextStage, (s8) gGameState.nextArea, &fl);
   if (off)
   {
-    if (((s8) ((u8) gGameState.unk_CC)) == 0)
+    if (((s8) ((u8) gGameState.world)) == 0)
     {
       n = 1;
     }
-    gGameState.unk_CC = gGameState.unk_D0;
-    gGameState.unk_CD = gGameState.unk_D1;
-    gGameState.unk_CE = gGameState.unk_D2;
-    gGameState.unk_CF = gGameState.unk_D3;
-    gGameState.unk_D4 = 0;
+    gGameState.world = gGameState.nextWorld;
+    gGameState.stage = gGameState.nextStage;
+    gGameState.area = gGameState.nextArea;
+    gGameState.entrance = gGameState.nextEntrance;
+    gGameState.mapChangeRequested = 0;
     if (fl == 0)
     {
       d = 0x40000D4;
@@ -127,9 +127,9 @@ void Map_Load(void)
       p = gDecompressionBuffer;
     }
     r = Map_LoadLayers(&gMapLayers, p);
-    gMapLayers.unk_BC = r;
+    gMapLayers.enemyList = r;
     q = Map_GetObjects(p);
-    gMapLayers.unk_B4 = q;
+    gMapLayers.objectList = q;
     Map_SpawnPlayers(q, n);
     EnemyList_SpawnInitial(r);
     Map_SpawnObjects(q);
@@ -138,9 +138,9 @@ void Map_Load(void)
 
 void Map_SetDestination(s32 arg0, s32 arg1, s32 arg2)
 {
-  gGameState.unk_D0 = arg0;
-  gGameState.unk_D1 = arg1;
-  gGameState.unk_D2 = arg2;
+  gGameState.nextWorld = arg0;
+  gGameState.nextStage = arg1;
+  gGameState.nextArea = arg2;
 }
 
 s32 StatsPool_Reset(void)
@@ -245,17 +245,17 @@ void Oam_AddSorted(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
   u8 *v0;
   u32 temp_r6;
   u8 *temp_r0;
-  struct OamInfo2 *temp_r2;
+  struct OamListNode *temp_r2;
   temp_r6 = arg5 + 0x40;
   if (temp_r6 <= 0x11FU)
   {
     temp_r2 = gOamNodeCount * 0xC + ((u8 *) gOamNodes);
     v0 = gOamDepthLists;
     temp_r0 = temp_r6 * 4 + v0;
-    temp_r2->unk_00 = M2C_FIELD(temp_r0, void **, 0);
+    temp_r2->next = M2C_FIELD(temp_r0, void **, 0);
     M2C_FIELD(temp_r0, void **, 0) = temp_r2;
-    ((struct OamInfo2 *) M2C_FIELD(temp_r0, void **, 0))->unk_04 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3;
-    ((struct OamInfo2 *) M2C_FIELD(temp_r0, void **, 0))->unk_08 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
+    ((struct OamListNode *) M2C_FIELD(temp_r0, void **, 0))->attr01 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3;
+    ((struct OamListNode *) M2C_FIELD(temp_r0, void **, 0))->attr2 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
     gOamNodeCount += 1;
   }
 }
@@ -266,43 +266,43 @@ extern void *gOamDepthLists_0527DC[] __asm__("gOamDepthLists");
 
 void Oam_AddSortedBlend(s32 a, s32 b, s32 c, s32 d, u32 e, s32 f)
 {
-  struct OamInfo2 *o;
+  struct OamListNode *o;
   u32 n = f + 64;
   if (n <= 0x11F)
   {
     o = &gOamNodes[gOamNodeCount];
-    o->unk_00 = gOamDepthLists_0527DC[n];
+    o->next = gOamDepthLists_0527DC[n];
     gOamDepthLists_0527DC[n] = o;
-    o->unk_04 = e | (c & 0x1FF) << 16 | d & 0xFF | 0x400;
-    o->unk_08 = b << 12 | a & 0x3FF | 0x800;
+    o->attr01 = e | (c & 0x1FF) << 16 | d & 0xFF | 0x400;
+    o->attr2 = b << 12 | a & 0x3FF | 0x800;
     gOamNodeCount++;
   }
 }
 
 void Oam_AddBack(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-  struct OamInfo2 *temp_r2;
+  struct OamListNode *temp_r2;
   if (((u32) (arg5 + 0x40)) <= 0x11FU)
   {
     temp_r2 = gOamNodeCount * 0xC + ((u8 *) gOamNodes);
-    temp_r2->unk_00 = *((void **) gOamDepthLists);
+    temp_r2->next = *((void **) gOamDepthLists);
     *((void **) gOamDepthLists) = temp_r2;
-    temp_r2->unk_04 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3;
-    temp_r2->unk_08 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
+    temp_r2->attr01 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3;
+    temp_r2->attr2 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
     gOamNodeCount += 1;
   }
 }
 
 void Oam_AddBackBlend(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-  struct OamInfo2 *temp_r2;
+  struct OamListNode *temp_r2;
   if (((u32) (arg5 + 0x40)) <= 0x11FU)
   {
     temp_r2 = gOamNodeCount * 0xC + ((u8 *) gOamNodes);
-    temp_r2->unk_00 = *((void **) gOamDepthLists);
+    temp_r2->next = *((void **) gOamDepthLists);
     *((void **) gOamDepthLists) = temp_r2;
-    temp_r2->unk_04 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3 | 0x400;
-    temp_r2->unk_08 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
+    temp_r2->attr01 = arg4 | (0x1FF & arg2) << 0x10 | 0xFF & arg3 | 0x400;
+    temp_r2->attr2 = arg1 << 0xC | arg0 & 0x3FF | 0x800;
     gOamNodeCount += 1;
   }
 }
@@ -312,17 +312,17 @@ void Oam_AddSortedRaw(u16 arg0, u16 arg1, u16 arg2, s32 arg3)
   u8 *v0;
   u8 *temp_r0;
   u32 temp_r5;
-  struct OamInfo2 *temp_r1;
+  struct OamListNode *temp_r1;
   temp_r5 = arg3 + 0x40;
   if (temp_r5 <= 0x11FU)
   {
     temp_r1 = gOamNodeCount * 0xC + ((u8 *) gOamNodes);
     v0 = gOamDepthLists;
     temp_r0 = temp_r5 * 4 + v0;
-    temp_r1->unk_00 = M2C_FIELD(temp_r0, void **, 0);
+    temp_r1->next = M2C_FIELD(temp_r0, void **, 0);
     M2C_FIELD(temp_r0, void **, 0) = temp_r1;
-    temp_r1->unk_04 = arg1 << 0x10 | arg0;
-    temp_r1->unk_08 = arg2;
+    temp_r1->attr01 = arg1 << 0x10 | arg0;
+    temp_r1->attr2 = arg2;
     gOamNodeCount += 1;
   }
 }
@@ -338,7 +338,7 @@ void Oam_FlushSorted(void)
     struct N_0529D0 *p;
     for (p = *h; p; p = p->n)
     {
-      struct OamInfo *t;
+      struct OamBufferEntry *t;
       u32 n = gOamCount;
       if (gOamCount >= 127)
       {
@@ -348,10 +348,10 @@ void Oam_FlushSorted(void)
         struct Vec2 *z;
         u32 m = gOamCount;
         z = &gOamBuffer;
-        t = (struct OamInfo *) (&z[m]);
+        t = (struct OamBufferEntry *) (&z[m]);
       }
-      t->unk_00 = p->a;
-      t->unk_04 = p->b;
+      t->attr01 = p->a;
+      t->attr2 = p->b;
       gOamCount++;
     }
 
@@ -364,13 +364,13 @@ void Oam_Add(s32 a, s32 b, s32 c, s32 d, s32 e)
   u32 n = gOamCount;
   if (gOamCount < 127)
   {
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     struct Vec2 *t;
     u32 m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = e | (c & 0x1FF) << 16 | d & 0xFF;
-    p->unk_04 = b << 12 | a & 0x3FF | 0x800;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = e | (c & 0x1FF) << 16 | d & 0xFF;
+    p->attr2 = b << 12 | a & 0x3FF | 0x800;
     gOamCount++;
   }
 }
@@ -380,15 +380,15 @@ void Oam_AddPriority(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f)
   u32 n = gOamCount;
   if (gOamCount < 127)
   {
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     struct Vec2 *t;
     u32 m;
     f &= 3;
     m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = e | (c & 0x1FF) << 16 | d & 0xFF;
-    p->unk_04 = b << 12 | a & 0x3FF | f << 10;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = e | (c & 0x1FF) << 16 | d & 0xFF;
+    p->attr2 = b << 12 | a & 0x3FF | f << 10;
     gOamCount++;
   }
 }
@@ -398,14 +398,14 @@ void Oam_AddAffine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
   u32 n = gOamCount;
   if (gOamCount < 127)
   {
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     struct Vec2 *t;
     u32 m;
     m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = e | (c & 0x1FF) << 16 | f << 25 | g << 8 | d & 0xFF;
-    p->unk_04 = b << 12 | a & 0x3FF | 0x800;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = e | (c & 0x1FF) << 16 | f << 25 | g << 8 | d & 0xFF;
+    p->attr2 = b << 12 | a & 0x3FF | 0x800;
     gOamCount++;
   }
 }
@@ -415,15 +415,15 @@ void Oam_AddAffinePriority(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
   u32 n = gOamCount;
   if (gOamCount < 127)
   {
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     struct Vec2 *t;
     u32 m;
     f &= 3;
     m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = e | (c & 0x1FF) << 16 | g << 25 | h << 8 | d & 0xFF;
-    p->unk_04 = b << 12 | a & 0x3FF | f << 10;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = e | (c & 0x1FF) << 16 | g << 25 | h << 8 | d & 0xFF;
+    p->attr2 = b << 12 | a & 0x3FF | f << 10;
     gOamCount++;
   }
 }
@@ -433,15 +433,15 @@ void Oam_Add256Color(s32 a, s32 b, s32 c, s32 d, s32 f)
   u32 n = gOamCount;
   if (gOamCount < 127)
   {
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     struct Vec2 *t;
     u32 m;
     f &= 3;
     m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = d | (b & 0x1FF) << 16 | 0x2000 | c & 0xFF;
-    p->unk_04 = a & 0x3FF | f << 10;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = d | (b & 0x1FF) << 16 | 0x2000 | c & 0xFF;
+    p->attr2 = a & 0x3FF | f << 10;
     gOamCount++;
   }
 }
@@ -452,12 +452,12 @@ void Oam_AddRaw(u16 a, u16 b, u16 c)
   if (gOamCount < 127)
   {
     struct Vec2 *t;
-    struct OamInfo *p;
+    struct OamBufferEntry *p;
     u32 m = gOamCount;
     t = &gOamBuffer;
-    p = (struct OamInfo *) (&t[m]);
-    p->unk_00 = a | b << 16;
-    p->unk_04 = c;
+    p = (struct OamBufferEntry *) (&t[m]);
+    p->attr01 = a | b << 16;
+    p->attr2 = c;
     gOamCount++;
   }
 }
@@ -672,7 +672,7 @@ s32 Entity_Clear(struct Entity *self)
 s32 EntityPool_Reset(void)
 {
   s32 sp0;
-  gGameState.unk_130 = gEntities;
+  gGameState.entities = gEntities;
   sp0 = 0;
   ((struct
   {

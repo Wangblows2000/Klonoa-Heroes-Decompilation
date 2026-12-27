@@ -17,10 +17,10 @@ struct Entity *Entity55_Spawn(struct Entity *self, struct Vec3 *arg1, s32 arg2)
   p->posY = arg1->y;
   p->posZ = arg1->z;
   p->direction = 0;
-  ENTITY_DATA(p, Entity55Data)->unk_00 = 0x708;
+  ENTITY_DATA(p, Entity55Data)->lifeTimer = 0x708;
   ENTITY_DATA(p, Entity55Data)->unk_04 = (Random_Next() % 40 + 0x50) * 2 | 0x07D00000;
-  ENTITY_DATA(p, Entity55Data)->unk_08 = 0;
-  ENTITY_DATA(p, Entity55Data)->unk_0C = self;
+  ENTITY_DATA(p, Entity55Data)->flags = 0;
+  ENTITY_DATA(p, Entity55Data)->owner = self;
   r = Random_Next() % 150 + 0xC8;
   p->velX = (gSineTable[arg2 + 0x40 & 0xFF] >> 4) * r / 0x100;
   p->velY = 0;
@@ -57,22 +57,22 @@ void Entity55_Update(struct Entity *e)
   s32 k;
   s32 m;
   struct Stats *st = e->stats;
-  if (Entity_CheckPlayerContact(e, (ENTITY_DATA(e, Entity55Data)->unk_08 & 1) == 0, 0))
+  if (Entity_CheckPlayerContact(e, (ENTITY_DATA(e, Entity55Data)->flags & 1) == 0, 0))
   {
-    ENTITY_DATA(e, Entity55Data)->unk_08 |= 1;
-    st->unk_00 -= st->unk_02 >> 1;
+    ENTITY_DATA(e, Entity55Data)->flags |= 1;
+    st->unk_00 -= st->maxHp >> 1;
     if (st->unk_00 < 0)
       st->unk_00 = 0;
   }
   else
   {
-    ENTITY_DATA(e, Entity55Data)->unk_08 &= ~1;
+    ENTITY_DATA(e, Entity55Data)->flags &= ~1;
   }
   e->posX += e->velX;
   e->posY += e->velY;
   e->posZ += e->velZ;
   VecXZ_ClampAndDecelerate(&e->velX, 0x200, 3);
-  if ((ENTITY_DATA(e, Entity55Data)->unk_08 & 0x100) == 0 && st->unk_00 <= st->unk_02 >> 1)
+  if ((ENTITY_DATA(e, Entity55Data)->flags & 0x100) == 0 && st->unk_00 <= st->maxHp >> 1)
   {
     if (*((s8 *) (&st->unk_30)) == 1)
       Sprite_SetAnim(e->sprite, e->direction, 5);
@@ -80,9 +80,9 @@ void Entity55_Update(struct Entity *e)
       Sprite_SetAnim(e->sprite, e->direction, 7);
     Entity_SetHitboxSize(e, 8, 8);
     Entity_SetAttackRecord(e, 7);
-    ENTITY_DATA(e, Entity55Data)->unk_08 |= 0x100;
+    ENTITY_DATA(e, Entity55Data)->flags |= 0x100;
   }
-  o = ENTITY_DATA(e, Entity55Data)->unk_0C;
+  o = ENTITY_DATA(e, Entity55Data)->owner;
   if ((*((u32 *) (&o->active)) & 0xFFFF) != 0x3C03 || o->stats->unk_00 <= 0)
     goto zero;
   q = ENTITY_DATA(o, Entity55Data);
@@ -111,7 +111,7 @@ void Entity55_Update(struct Entity *e)
 
   }
 
-  if (--ENTITY_DATA(e, Entity55Data)->unk_00 <= 0)
+  if (--ENTITY_DATA(e, Entity55Data)->lifeTimer <= 0)
     st->unk_00 = 0;
   if (st->unk_00 <= 0)
   {

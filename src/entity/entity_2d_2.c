@@ -13,18 +13,18 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
   s32 fire = 0;
   u8 dir;
   s32 x;
-  struct EnemyStatsInfo *t;
-  data->unk_00 -= 1;
-  if (((u16) data->unk_02) & 0x100)
+  struct EnemyStatsEntry *t;
+  data->timer -= 1;
+  if (((u16) data->flags) & 0x100)
   {
-    if (data->unk_00 == 30)
+    if (data->timer == 30)
     {
       fire = 1;
     }
   }
   else
   {
-    if (data->unk_00 == 20)
+    if (data->timer == 20)
     {
       fire = 1;
     }
@@ -34,15 +34,15 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
     for (i = 0; i < 2; i++)
     {
       t = EnemyStats_GetEntry(0, self->type);
-      if (((u16) data->unk_02) & 0x100)
+      if (((u16) data->flags) & 0x100)
       {
         a.x = self->posX + (gEntity2DShotOffsetsB_00E078[self->direction][i * 2] << 8);
         ((struct Entity *) &a)->posX = self->posY + 0x1000;
         ((struct Entity *) &a)->posY = self->posZ + (gEntity2DShotOffsetsB_00E078[self->direction][i * 2 + 1] << 8);
-        x = data->unk_04;
+        x = data->targetX;
         b.x = gEntity2DShotOffsetsB_00E078[self->direction][i * 2] + x << 8;
-        b.y = data->unk_06 << 8;
-        x = data->unk_08;
+        b.y = data->targetY << 8;
+        x = data->targetZ;
         b.z = gEntity2DShotOffsetsB_00E078[self->direction][i * 2 + 1] + x << 8;
         Entity53_SpawnLobbed_00E078(&a, &b, 32, 60, (s16) t->unk_16, t->unk_1E, self->flags & 0xE00, 0x200);
       }
@@ -51,12 +51,12 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
         a.x = self->posX + (gEntity2DShotOffsetsA_00E078[self->direction][i * 2] << 8);
         ((struct Entity *) &a)->posX = self->posY + 0x800;
         ((struct Entity *) &a)->posY = self->posZ + (gEntity2DShotOffsetsA_00E078[self->direction][i * 2 + 1] << 8);
-        x = data->unk_04;
+        x = data->targetX;
         b.x = gEntity2DShotOffsetsA_00E078[self->direction][i * 2] + x << 8;
-        b.y = (data->unk_06 << 8) + 0x800;
-        x = data->unk_08;
+        b.y = (data->targetY << 8) + 0x800;
+        x = data->targetZ;
         b.z = gEntity2DShotOffsetsA_00E078[self->direction][i * 2 + 1] + x << 8;
-        if (((u16) data->unk_02) & 0xC0)
+        if (((u16) data->flags) & 0xC0)
         {
           dir = ArcTan2(b.x - a.x >> 8, b.z - ((struct Entity *) &a)->posY >> 8) >> 8;
         }
@@ -74,11 +74,11 @@ void Entity2D_State8(struct Entity *self, struct Entity2DData *data)
   {
     Sprite_Stop(self->sprite);
   }
-  if (data->unk_00 <= 0)
+  if (data->timer <= 0)
   {
     Sprite_Resume(self->sprite);
-    Sprite_SetAnim(self->sprite, self->direction, data->unk_0C->unk_00);
-    data->unk_00 = 60;
+    Sprite_SetAnim(self->sprite, self->direction, data->animSet->unk_00);
+    data->timer = 60;
     self->state = 9;
     self->substate = 1;
   }
@@ -92,7 +92,7 @@ void Entity2D_Update(struct Entity *self)
   struct Entity *r;
   struct Entity2DData *q = ENTITY_DATA(self, Entity2DData);
   u8 *t = self->stats;
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
     r = Entity_CheckPlayerContact(self, 0, &tmp);
     if (r != 0)
@@ -119,37 +119,37 @@ void Entity2D_Update(struct Entity *self)
   {
     self->posX += v.x;
     self->posZ += ((struct Entity *) &v)->posY;
-    q->unk_02 &= ~1;
+    q->flags &= ~1;
   }
   else
   {
-    q->unk_02 |= 1;
+    q->flags |= 1;
   }
   Vec3_DecayByTimeScale(&self->accelX, 0x20);
-  if (!(((u16) q->unk_02) & 4))
+  if (!(((u16) q->flags) & 4))
   {
     if (Entity14_IsPlayerInRange(self) != 0)
     {
-      q->unk_02 |= 4;
+      q->flags |= 4;
     }
   }
   if (Entity_FindTargetablePlayerInRadius(self, Entity_GetRange2(self)) != 0)
   {
-    q->unk_02 |= 8;
+    q->flags |= 8;
   }
   else
   {
-    q->unk_02 &= ~8;
+    q->flags &= ~8;
   }
-  if (Entity_IsOutsideHomeRange(self, q->unk_02 & 2) != 0)
+  if (Entity_IsOutsideHomeRange(self, q->flags & 2) != 0)
   {
-    q->unk_02 |= 2;
+    q->flags |= 2;
   }
   else
   {
-    q->unk_02 &= ~2;
+    q->flags &= ~2;
   }
-  if (!(q->unk_02 & 0x8000))
+  if (!(q->flags & 0x8000))
   {
     if (M2C_FIELD(t, s16 *, 0x2C) > 0)
     {
@@ -158,12 +158,12 @@ void Entity2D_Update(struct Entity *self)
     if (M2C_FIELD(t, s16 *, 0) <= 0)
     {
       M2C_FIELD(t, s16 *, 0x2C) = 0;
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
       self->state = 10;
     }
     if (self->flags & 0x80000)
     {
-      q->unk_02 |= 0x8000;
+      q->flags |= 0x8000;
       Entity97_SpawnOrRemove(self);
     }
   }

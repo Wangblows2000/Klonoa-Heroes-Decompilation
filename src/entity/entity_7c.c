@@ -16,7 +16,7 @@ void Entity7D_DrawWithGauge(struct Entity *arg0)
     {
       s32 x = r & 0x1FF;
       s32 y = (((u32) r) >> 16 & 0xFF) - (arg0->posY >> 8);
-      Sprite_DrawTenStepGauge(p->unk_00, p->unk_02, x, y - 16, *((s8 *) (&p->unk_30)));
+      Sprite_DrawTenStepGauge(p->unk_00, p->maxHp, x, y - 16, *((s8 *) (&p->unk_30)));
     }
   }
 }
@@ -65,9 +65,9 @@ void Entity7C_SetAnimation(struct Entity *self, s32 arg1)
   s32 k;
   s32 t;
   struct Entity7CWork *g = (struct Entity7CWork *) gSharedWork;
-  if (*((s32 *) (&g->unk_40)) == 0)
+  if (*((s32 *) (&g->arms)) == 0)
   {
-    t = g->unk_40[1];
+    t = g->arms[1];
     k = 1;
     if (t == 0)
     {
@@ -76,7 +76,7 @@ void Entity7C_SetAnimation(struct Entity *self, s32 arg1)
   }
   else
   {
-    t = g->unk_40[1];
+    t = g->arms[1];
     k = 0;
     if (t == 0)
     {
@@ -84,7 +84,7 @@ void Entity7C_SetAnimation(struct Entity *self, s32 arg1)
     }
   }
   Sprite_SetAnim(self->sprite, self->direction, gEntity7CAnimations[k + arg1 * 4]);
-  g->unk_06 = arg1;
+  g->animAction = arg1;
 }
 
 struct Entity *Entity7C_Spawn(struct Entity *a)
@@ -97,7 +97,7 @@ struct Entity *Entity7C_Spawn(struct Entity *a)
   struct Entity7CData *q;
   struct Entity7CWork *g;
   struct Entity *p;
-  struct EnemyStatsInfo *t;
+  struct EnemyStatsEntry *t;
   struct Sprite *s;
   if (Enemy_IsWorld10OrUndefeated(124) == 0 || (p = Entity_CreateEnemyEx(124, a, 3)) == 0)
   {
@@ -118,37 +118,37 @@ struct Entity *Entity7C_Spawn(struct Entity *a)
   d[2];
   q = ENTITY_DATA(p, Entity7CData);
   q->unk_00 = z;
-  q->unk_0C = 0xC00;
-  g->unk_20[0] = p;
+  q->partHeight = 0xC00;
+  g->parts[0] = p;
   {
     struct Entity *u = Entity85_Spawn(p);
     k = 1;
-    g->unk_20[1] = u;
+    g->parts[1] = u;
   }
-  g->unk_20[2] = ((void *(*)()) Entity7D_Spawn)();
-  g->unk_20[3] = ((void *(*)()) Entity7E_Spawn)();
-  g->unk_20[4] = ((void *(*)()) Entity7F_Spawn)();
-  g->unk_1C = 5;
-  g->unk_40[0] = Entity86_Spawn(p);
-  g->unk_40[1] = Entity87_Spawn(p);
-  g->unk_08 = p->posX;
-  g->unk_0C = p->posY;
-  g->unk_10 = p->posZ;
+  g->parts[2] = ((void *(*)()) Entity7D_Spawn)();
+  g->parts[3] = ((void *(*)()) Entity7E_Spawn)();
+  g->parts[4] = ((void *(*)()) Entity7F_Spawn)();
+  g->partCount = 5;
+  g->arms[0] = Entity86_Spawn(p);
+  g->arms[1] = Entity87_Spawn(p);
+  g->spawnX = p->posX;
+  g->spawnY = p->posY;
+  g->spawnZ = p->posZ;
   g->unk_16 = z;
   g->unk_18 = z;
   Entity7C_SetAnimation(p, 0);
   p->state = k;
   Entity6F_SpawnOffscreenArrow(p, 64, 16, 32, 32);
   {
-    struct EnemyStatsInfo *t = EnemyStats_GetEntry(0, p->type);
-    p->stats->unk_02 = t->unk_16;
+    struct EnemyStatsEntry *t = EnemyStats_GetEntry(0, p->type);
+    p->stats->maxHp = t->unk_16;
     p->stats->unk_00 = t->unk_16;
   }
   if (IsWorld10())
   {
     Entity_ScaleStatsPercent(p, 120);
   }
-  sub_08024FF0(p, 0);
+  EnemyGauge_CreateForEntity(p, 0);
   s = ((u8 *) g) + 0x2EC;
   Sprite_InitEnemy(s, 124);
   Sprite_ClearShadow(s);
@@ -168,7 +168,7 @@ void Entity7C_State0(struct Entity *None)
 
 void Entity7C_State1(struct Entity *self, struct Entity7CWork *data)
 {
-  data->unk_00 = 0x96;
+  data->timer = 0x96;
   self->substate = 2;
   self->state = 5;
 }
@@ -188,7 +188,7 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
     {
       if (Random_Next() & 1)
       {
-        b->unk_07 = 4;
+        b->partCommands = 4;
       }
     }
     else
@@ -197,47 +197,47 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
       {
         if (Random_Next() & 1)
         {
-          b->unk_07 = 8;
+          b->partCommands = 8;
         }
       }
     }
   }
-  if (b->unk_07 == 0)
+  if (b->partCommands == 0)
   {
     switch (Random_Next() % 6)
     {
       case 0:
-        b->unk_07 = 1;
+        b->partCommands = 1;
         break;
 
       case 1:
-        b->unk_07 = 2;
+        b->partCommands = 2;
         break;
 
       default:
-        b->unk_07 = 0;
+        b->partCommands = 0;
         break;
 
     }
 
   }
-  if (b->unk_20[2] == 0)
+  if (b->parts[2] == 0)
   {
-    b->unk_07 &= ~1;
+    b->partCommands &= ~1;
   }
-  if (b->unk_20[3] == 0)
+  if (b->parts[3] == 0)
   {
-    b->unk_07 &= ~2;
+    b->partCommands &= ~2;
   }
-  if (*((s32 *) (&b->unk_40)) == 0)
+  if (*((s32 *) (&b->arms)) == 0)
   {
-    b->unk_07 &= ~4;
+    b->partCommands &= ~4;
   }
-  if (b->unk_40[1] == 0)
+  if (b->arms[1] == 0)
   {
-    b->unk_07 &= ~8;
+    b->partCommands &= ~8;
   }
-  t = (s8) (b->unk_07 & 4);
+  t = (s8) (b->partCommands & 4);
   if (t)
   {
     Entity7C_SetAnimation(a, 2);
@@ -245,13 +245,13 @@ void Entity7C_State2(struct Entity *a, struct Entity7CWork *b)
   }
   else
   {
-    if (b->unk_07 & 8)
+    if (b->partCommands & 8)
     {
       Entity7C_SetAnimation(a, 3);
       a->direction = 0;
     }
   }
-  if (b->unk_07)
+  if (b->partCommands)
   {
     a->state = 6;
   }
@@ -265,22 +265,22 @@ void Entity7C_State3(struct Entity *self, struct Entity7CWork *data)
 {
   struct Vec3 v;
   s32 i;
-  data->unk_04 = Random_Next() & 6;
+  data->direction = Random_Next() & 6;
   for (i = 0; i < 4; i++)
   {
-    Vec3_FromDirection(data->unk_04, &v, 100, 1);
+    Vec3_FromDirection(data->direction, &v, 100, 1);
     v.x += self->posX;
     ((struct Entity *) &v)->posY += self->posZ;
     if (CollisionMap_GetWallTypeAt(v.x, ((struct Entity *) &v)->posY) == 0)
     {
       break;
     }
-    data->unk_04 = ((u8) data->unk_04) + 2 & 7;
+    data->direction = ((u8) data->direction) + 2 & 7;
   }
 
-  Vec3_FromDirection(data->unk_04, &self->velX, 2, 1);
-  data->unk_00 = 60;
-  data->unk_02 &= ~0x10;
+  Vec3_FromDirection(data->direction, &self->velX, 2, 1);
+  data->timer = 60;
+  data->flags &= ~0x10;
   Entity7C_SetAnimation(self, 1);
   self->state = 4;
   m4aSongNumStart(209);
@@ -289,19 +289,19 @@ void Entity7C_State3(struct Entity *self, struct Entity7CWork *data)
 void Entity7C_State4(struct Entity *self, struct Entity7CWork *data)
 {
   struct Vec3 v;
-  if (--data->unk_00 <= 0 || data->unk_02 & 1)
+  if (--data->timer <= 0 || data->flags & 1)
   {
     self->velX = 0;
     self->velY = 0;
     self->velZ = 0;
-    data->unk_02 |= 0x10;
-    data->unk_00 = 180;
+    data->flags |= 0x10;
+    data->timer = 180;
     self->substate = 2;
     self->state = 5;
     Sound_StopSongIfCurrent(209);
     return;
   }
-  Vec3_FromDirection(data->unk_04, &v, 48, 1);
+  Vec3_FromDirection(data->direction, &v, 48, 1);
   v.x += self->posX;
   ((struct Entity *) &v)->posY += self->posZ;
   if (CollisionMap_GetWallTypeAt(v.x, ((struct Entity *) &v)->posY))
@@ -309,8 +309,8 @@ void Entity7C_State4(struct Entity *self, struct Entity7CWork *data)
     self->velX = 0;
     self->velY = 0;
     self->velZ = 0;
-    data->unk_02 |= 0x10;
-    data->unk_00 = 180;
+    data->flags |= 0x10;
+    data->timer = 180;
     self->substate = 2;
     self->state = 5;
     Sound_StopSongIfCurrent(209);
@@ -320,8 +320,8 @@ void Entity7C_State4(struct Entity *self, struct Entity7CWork *data)
 void Entity7C_State5(struct Entity *self, struct Entity7CWork *data)
 {
   u16 temp_r0;
-  temp_r0 = ((u16) data->unk_00) - 1;
-  data->unk_00 = ((u16) data->unk_00) - 1;
+  temp_r0 = ((u16) data->timer) - 1;
+  data->timer = ((u16) data->timer) - 1;
   if (0 >= temp_r0 << 0x10)
   {
     self->state = self->substate;
@@ -333,28 +333,28 @@ void Entity7C_State6(struct Entity *self, struct Entity7CWork *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_02 = 0xFFEF & data->unk_02;
+  data->flags = 0xFFEF & data->flags;
   self->state = 7;
 }
 
 void Entity7C_State7(struct Entity *self, struct Entity7CWork *data)
 {
-  if (((u8) data->unk_07) & 3)
+  if (((u8) data->partCommands) & 3)
   {
     Entity7C_SetAnimation(self, 1);
-    data->unk_02 |= 0x10;
-    data->unk_00 = 0x3C;
-    data->unk_07 = 0;
+    data->flags |= 0x10;
+    data->timer = 0x3C;
+    data->partCommands = 0;
     self->substate = 2;
     self->state = 5;
   }
   else
   {
-    if (((s8) (data->unk_07 & ~3)) == 0)
+    if (((s8) (data->partCommands & ~3)) == 0)
     {
       Entity7C_SetAnimation(self, 1);
-      data->unk_02 |= 0x10;
-      data->unk_00 = 0x3C;
+      data->flags |= 0x10;
+      data->timer = 0x3C;
       self->substate = 2;
       self->state = 5;
     }
@@ -366,7 +366,7 @@ void Entity7C_State8(struct Entity *self, struct Entity7CWork *data)
   self->velZ = 0;
   self->velY = 0;
   self->velX = 0;
-  data->unk_00 = 0xB4;
+  data->timer = 0xB4;
   self->state = 9;
   m4aSongNumStart(0x108);
   BossKill_SetPending(self->type);
@@ -375,14 +375,14 @@ void Entity7C_State8(struct Entity *self, struct Entity7CWork *data)
 void Entity7C_State9(struct Entity *a, struct Entity7CWork *b)
 {
   struct Vec3 v;
-  if (--b->unk_00 <= 0)
+  if (--b->timer <= 0)
   {
     Sound_StopSongIfCurrent(0x108);
     m4aSongNumStart(0x109);
     Entity8A_Spawn(&a->posX, 0x200);
     a->state = 10;
   }
-  if (b->unk_00 % 8 == 0)
+  if (b->timer % 8 == 0)
   {
     s32 x;
     s32 y;
@@ -417,7 +417,7 @@ void Entity7C_State10(struct Entity *a)
   }
   for (i = 0; i < 8; i++)
   {
-    t = ((struct Entity7CWork *) gSharedWork)->unk_20[i];
+    t = ((struct Entity7CWork *) gSharedWork)->parts[i];
     if (t)
     {
       if (t->type != 127)
@@ -441,12 +441,12 @@ void Entity7C_State10(struct Entity *a)
         *((s16 *) (&t->stats->unk_2C)) = 0;
       }
     }
-    ((struct Entity7CWork *) gSharedWork)->unk_20[i] = 0;
+    ((struct Entity7CWork *) gSharedWork)->parts[i] = 0;
   }
 
   for (i = 0; i < 2; i++)
   {
-    t = ((struct Entity7CWork *) gSharedWork)->unk_40[i];
+    t = ((struct Entity7CWork *) gSharedWork)->arms[i];
     if (t)
     {
       Entity8A_Spawn(&t->posX, 0x100);
@@ -460,7 +460,7 @@ void Entity7C_State10(struct Entity *a)
       }
       Entity_Clear(t);
     }
-    ((struct Entity7CWork *) gSharedWork)->unk_40[i] = 0;
+    ((struct Entity7CWork *) gSharedWork)->arms[i] = 0;
   }
 
   if ((s32) a->stats)

@@ -42,8 +42,8 @@ struct Entity *Entity89_Spawn(struct Entity *self, s32 arg1)
     Entity_SetHitboxSize(p, 16, 64);
     p->flags |= 0x800000;
     p->flags |= 0x100;
-    ENTITY_DATA(p, Entity89Data)->unk_00 = self;
-    ENTITY_DATA(p, Entity89Data)->unk_04 = arg1;
+    ENTITY_DATA(p, Entity89Data)->parent = self;
+    ENTITY_DATA(p, Entity89Data)->mirrored = arg1;
     p->posX = self->posX;
     p->posY = self->posY;
     p->posZ = self->posZ;
@@ -69,12 +69,12 @@ void Entity89_Update(struct Entity *e)
   s32 x;
   s32 y;
   struct Entity *t;
-  struct Entity *o = ENTITY_DATA(e, Entity89Data)->unk_00;
+  struct Entity *o = ENTITY_DATA(e, Entity89Data)->parent;
   if (*((u16 *) (&o->active)) == 0x7603)
   {
     f = ((s8 *) o->sprite)[0x10];
     d = o->direction;
-    if (ENTITY_DATA(e, Entity89Data)->unk_04)
+    if (ENTITY_DATA(e, Entity89Data)->mirrored)
       d = 8 - d & 7;
     switch (f)
     {
@@ -125,22 +125,22 @@ void Entity89_Update(struct Entity *e)
 
     }
 
-    if (ENTITY_DATA(e, Entity89Data)->unk_04)
+    if (ENTITY_DATA(e, Entity89Data)->mirrored)
       x = -x;
     e->posX = o->posX + (x << 8);
     e->posY = o->posY;
     e->posZ = o->posZ + (y << 8);
     if (((St_01D6D8 *) e->stats)->f0)
     {
-      t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity89Data)->unk_08) >> 3 & 1) == 0, &d);
+      t = Entity_CheckPlayerContact(e, (((u32) ENTITY_DATA(e, Entity89Data)->flags) >> 3 & 1) == 0, &d);
       if (t)
       {
         Player_RequestKnockback(t, d, 2, 1);
-        ENTITY_DATA(e, Entity89Data)->unk_08 |= 8;
+        ENTITY_DATA(e, Entity89Data)->flags |= 8;
       }
       else
       {
-        ENTITY_DATA(e, Entity89Data)->unk_08 &= ~8;
+        ENTITY_DATA(e, Entity89Data)->flags &= ~8;
       }
     }
   }

@@ -58,7 +58,8 @@ Size: every pack has a fixed place, because the code contains addresses. A pack 
 the free space behind the maps (about 175 KB, which larger maps use too); `build.py` prints a note. The sound data, the voice
 groups, the two tables and the text fields of items have no such reserve. `build.py` stops with the number of missing
 bytes. It does not know the limits of video memory and of the decompression buffers; it warns if a picture needs more
-tiles than the original.
+tiles than the original, or if a cutscene text has more than 28 characters in a line or 4 lines in a box.
+Tile sheets keep their width; a map layer has the size of the map, or 256x256 pixels if it repeats.
 
 ## ROM map
 
