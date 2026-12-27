@@ -3,6 +3,8 @@
 
   patch.py ROM PATCH OUT [--merge ORIGINAL] [--variant regular|sram]
 
+PATCH is a .bps file or a .zip archive with one .bps file per variant.
+
 Without --merge the ROM must be the one the patch was made for. With --merge, ROM may be a changed build
 of ORIGINAL: the patch is applied to ORIGINAL, and its changes are combined with the changes in ROM.
 """
@@ -10,16 +12,17 @@ import argparse
 import hashlib
 import os
 import sys
+import zipfile
 import zlib
 
 MAX_ROM = 32 << 20
 
-# MD5 of the published patches: (release, variant, MD5 of the patched ROM)
+# MD5 of the published patches: (release, variant, MD5 of the patched ROM), from the Readme.txt of the release
 KNOWN = {
-    '85eb76199f06b3b9e2997d20af0cc351':
-        ('English translation 1.1.9', 'regular', '214fd38f121edda327979dbeef76c008'),
-    'aff6e8f9ba8729d9f3ed33aae362a19d':
-        ('English translation 1.1.9, SRAM saves', 'sram', 'd6cef4cc50c1ae10ee95211714fc4755'),
+    'b1dd24809e7767239cb62393eb861b45':
+        ('English translation 1.1.9', 'regular', '32afdd172d30d7e52c195a655fe06ddf'),
+    'd6e7d73c75c27e7dd1d5fbb63d030fe8':
+        ('English translation 1.1.9, SRAM saves', 'sram', 'e9951288fff886a41bf1873a22b8de3e'),
 }
 
 
@@ -28,13 +31,29 @@ class PatchError(Exception):
 
 
 def crc(b):
-    return zlib.crc32(b) & 0xFFFFFFFF
+    return zlib.crc32(b)
+
+
+def read_patch(path, variant):
+    """Return a patch file, or the patch of this variant from a .zip release."""
+    if not zipfile.is_zipfile(path):
+        with open(path, 'rb') as f:
+            return f.read()
+    with zipfile.ZipFile(path) as z:
+        found = [i for i in z.infolist() if i.filename.lower().endswith('.bps')]
+        if len(found) > 1:
+            found = [i for i in found if ('sram' in os.path.basename(i.filename).lower()) == (variant == 'sram')]
+        if len(found) != 1:
+            raise PatchError('cannot tell which .bps file of the archive to use, unpack it')
+        if found[0].file_size > 2 * MAX_ROM:
+            raise PatchError('the patch in the archive is too large')
+        return z.read(found[0])
 
 
 def apply_bps(source, patch):
     """Return the patched copy of source. Checks all three checksums of the patch."""
     if patch[:4] != b'BPS1' or len(patch) < 19:
-        raise PatchError('not a BPS patch (unpack the archive first and use the .bps file)')
+        raise PatchError('not a BPS patch (.7z archives must be unpacked)')
     if crc(patch[:-4]) != int.from_bytes(patch[-4:], 'little'):
         raise PatchError('the patch file is damaged')
     if crc(source) != int.from_bytes(patch[-12:-8], 'little'):
@@ -140,8 +159,7 @@ def main():
     try:
         with open(args.rom, 'rb') as f:
             rom = f.read()
-        with open(args.patch, 'rb') as f:
-            patch = f.read()
+        patch = read_patch(args.patch, args.variant)
         name, variant, md5 = KNOWN.get(hashlib.md5(patch).hexdigest(), (None, None, None))
         if name and args.variant and variant != args.variant:
             raise PatchError('this is the patch "%s", not the %s variant' % (name, args.variant))
@@ -158,7 +176,7 @@ def main():
         with open(args.out + '.tmp', 'wb') as f:
             f.write(result)
         os.replace(args.out + '.tmp', args.out)
-    except (OSError, PatchError) as e:
+    except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, PatchError) as e:
         sys.exit('%s: %s' % (args.patch, e))
     print('%s: OK (%s%s)' % (args.out, name or 'patch not in the list of known releases, its own checksums match',
                              ', combined with your changes' if changed else ''))

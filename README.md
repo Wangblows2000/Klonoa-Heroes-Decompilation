@@ -43,18 +43,18 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 with 
 ## English version
 
 The build can apply the English fan translation by the KMC (Klonoa Mega Chat) Translation team. The patch is their work and is not
-stored here. Download it from [GameBrew](https://www.gamebrew.org/wiki/Klonoa_Heroes_-_Densetsu_no_Star_Medal_GBA), unpack the archive
-and save the `.bps` file in this folder under the name from the table.
+stored here. Get the release (tested: 1.1.9; see [GameBrew](https://www.gamebrew.org/wiki/Klonoa_Heroes_-_Densetsu_no_Star_Medal_GBA)) and save
+the `.zip` in this folder as `english.zip`, or the unpacked patch under the name from the table.
 
-| Command | Patch file | Result |
+| Command | Patch, if not `english.zip` | Result |
 |---|---|---|
 | `make ENGLISH=1` | `english.bps` | `klonoaheroes_en.gba`, normal saves |
 | `make ENGLISH=sram` | `english_sram.bps` | `klonoaheroes_en_sram.gba`, SRAM saves for flash carts |
 
-- `ENGLISH_PATCH=<file>` uses another patch file. Any BPS patch for the original ROM works.
-- `klonoaheroes.gba` is still built and checked first. `tools/patch.py` checks the patch's checksums, and for release 1.1.9 also the published MD5.
-- `make mod ENGLISH=1` combines the translation with your own changes. It stops if both change the same place. Changes to a file that the translation
-  replaces with its own copy have no effect in the English ROM.
+- `ENGLISH_PATCH=<file>` uses another file. Any BPS patch for the original ROM works.
+- `klonoaheroes.gba` is still built and checked first. `tools/patch.py` checks the patch's own checksums, and for release 1.1.9 also the MD5 from its readme.
+- `make mod ENGLISH=1` combines the translation with your own changes, if they fit in their original place. The translation uses the free space at the
+  end of the ROM, so changes that move files there stop with an error. Changes to a file that the translation replaces have no effect in the English ROM.
 
 ## Layout
 

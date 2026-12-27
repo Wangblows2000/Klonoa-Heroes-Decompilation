@@ -31,11 +31,11 @@ $(error ENGLISH must be 1 or sram)
 endif
 ifeq ($(ENGLISH),1)
 ENGLISH_ROM     := $(ROM:.gba=_en.gba)
-ENGLISH_PATCH   ?= english.bps
+ENGLISH_PATCH   ?= $(firstword $(wildcard english.bps) english.zip)
 ENGLISH_VARIANT := regular
 else ifeq ($(ENGLISH),sram)
 ENGLISH_ROM     := $(ROM:.gba=_en_sram.gba)
-ENGLISH_PATCH   ?= english_sram.bps
+ENGLISH_PATCH   ?= $(firstword $(wildcard english_sram.bps) english.zip)
 ENGLISH_VARIANT := sram
 endif
 
@@ -57,7 +57,7 @@ $(ENGLISH_ROM): $(ROM) $(ENGLISH_PATCH) FORCE
 	@python3 tools/patch.py $(ROM) "$(ENGLISH_PATCH)" $@ --variant $(ENGLISH_VARIANT) $(if $(filter mod,$(MAKECMDGOALS)),--merge baserom.gba)
 
 $(ENGLISH_PATCH):
-	@echo "$@ is missing. Get the English translation patch (README.md, English version) and save its .bps file there." >&2; false
+	@echo "$@ is missing. Get the English translation patch (README.md, English version) and save it under this name." >&2; false
 endif
 
 $(ROM): $(ELF)
