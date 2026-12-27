@@ -715,6 +715,7 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0802D35C | `Motion1D_Integrate` | velocity += acceleration; position += velocity |
 | 0802D36C | `Motion1D_Update` | eased or integrated scalar |
 | 0802D3AC | `Motion1D_Stop` | clears velocity, acceleration, active flag |
+| 0802D3C0 | `CutsceneVignette_GetFile` | file 0x17 of the archive in pack entry 0x18; CutsceneCmd_ShowPicture draws it through vignetteMapBuffer |
 | 0802D3D4 | `StoryArchive_GetFile` | bounds-checked file pointer of offset archive |
 | 0802D3F8 | `Archive_GetCount` | file count, 0 for null |
 | 0802D408 | `Story_LoadWindowGraphic` | map (optional) and palette of story file 5 |
@@ -2023,6 +2024,7 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0804AA3C | `PangoBomb_SpawnNone` | empty entry in bomb spawn table |
 | 0804AA40 | `PangoBomb_Spawn` | calls spawn table 082521FC by attack data type |
 | 0804AA60 | `PangoBomb_Update` | dispatches by state, moves, stops at walls and ground |
+| 0804AADC | `PangoBomb_UnusedStub` | empty, never called; named by position |
 | 0804AAE0 | `Sound_SetMasterVolume` | m4aSoundMode with nonzero volume in bits 12-15 |
 | 0804AAF8 | `PauseMenu_TryOpen` | if paused flag, enters menu state, fades music |
 | 0804AB38 | `StageTitle_Init` | maps stage id to title picture, loads it, sets window/blend |
@@ -2123,21 +2125,28 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0804CFB0 | `Guntz_EnterState6` | flag 0x800000 to 0x400000, stops, state 6 |
 | 0804D008 | `Guntz_State6Init` | clears counter, animation |
 | 0804D020 | `Guntz_State6Run` | turns by d-pad; attack input makes direct hit |
+| 0804D080 | `Guntz_State6Nop1` | state 6 substate 2, empty |
+| 0804D084 | `Guntz_State6Nop2` | state 6 substate 3, empty |
 | 0804D088 | `Guntz_State6` | dispatches table 08252560 |
 | 0804D0A0 | `Guntz_EnterState7` | shared setter with state 7 |
 | 0804D0AC | `Guntz_State7Init` | movement input and animation |
 | 0804D0CC | `Guntz_State7Run` | movement input only |
+| 0804D0D8 | `Guntz_State7Nop` | state 7 last substate, empty |
 | 0804D0DC | `Guntz_State7` | dispatches table 08252570 |
 | 0804D0F4 | `Guntz_EnterState8` | shared setter with state 8 |
 | 0804D100 | `Guntz_State8Init` | clears counter |
+| 0804D10C | `Guntz_State8Update` | state 8 substate 1, empty |
+| 0804D110 | `Guntz_State8Nop` | state 8 last substate, empty |
 | 0804D114 | `Guntz_State8` | dispatches table 0825257C |
 | 0804D12C | `Guntz_EnterState9` | shared setter with state 9 |
 | 0804D138 | `Guntz_State9Init` | clears counter |
 | 0804D144 | `Guntz_State9Run` | returns to idle |
+| 0804D150 | `Guntz_State9Nop` | state 9 last substate, empty |
 | 0804D154 | `Guntz_State9` | dispatches table 08252588 |
 | 0804D16C | `Guntz_ApplyStatusFlag100000` | turns pending 0x200000 into active 0x100000, stops |
 | 0804D1B0 | `Guntz_State10Init` | movement input and animation |
 | 0804D1D0 | `Guntz_State10Run` | movement input only |
+| 0804D1DC | `Guntz_State10Nop` | state 10 last substate, empty |
 | 0804D1E0 | `Guntz_State10` | dispatches table 08252594 |
 | 0804D1F8 | `Guntz_Special1Init` | voice, popup, stops, 30 frame timer |
 | 0804D294 | `Guntz_Special1Jump` | upward velocity, music fade |
@@ -2156,6 +2165,7 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0804D684 | `Guntz_Special2End` | clears flags, returns to idle |
 | 0804D69C | `Guntz_StateSpecial2` | state 12; dispatches table 082525C4 |
 | 0804D6B4 | `Guntz_Update` | player type 2 update; dispatches table 082525D8, wall collision |
+| 0804D770 | `Guntz_UnusedStub` | empty, never called; named by position |
 | 0804D774 | `EntityCat4_Update` | category 4 entry of 082528E0; dispatches by type |
 | 0804D78C | `Battle_CalcPlayerHitEnemy` | player attacker branch: damage, returns miss/hit/critical bits |
 | 0804DA80 | `Battle_CalcEnemyHitPlayer` | hit chance, critical, damage subtraction from HP |
@@ -2198,6 +2208,14 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0804E9AC | `Ct_LoadPaletteRange` | loads n palettes from index |
 | 0804E9E0 | `Ct_GetPalette` | pointer to 16-colour palette by index |
 | 0804E9EC | `Ct_GetPaletteColor` | one colour of palette |
+| 0804E9FC | `DebugText_Init` | emptied; called when boot, stage setup and Game_ResetGraphics clear the display, directly before the DebugText functions |
+| 0804EA00 | `DebugText_DrawString` | emptied; gets text, x, y; debug menu and StoryDebug_Draw pass labels |
+| 0804EA04 | `DebugText_DrawValue8` | emptied; gets value, x, y; callers pass small values (world, actor index, menu state). Width inferred |
+| 0804EA08 | `DebugText_DrawValue16` | emptied; gets value, x, y; callers pass 16-bit values (world map position, move duration). Width inferred |
+| 0804EA0C | `DebugText_DrawValue32` | emptied; gets value, x, y; callers pass 32-bit values (POSX, POSY, ROT). Width inferred |
+| 0804EA10 | `DebugText_DrawNumber` | emptied; gets value, x, y; debug menu passes level and stats |
+| 0804EA14 | `DebugText_UnusedStub1` | empty, never called; named by position |
+| 0804EA18 | `DebugText_UnusedStub2` | empty, never called; named by position |
 | 0804EA1C | `Sound_RequestMode1` | sets request 1, applied in VBlank |
 | 0804EA30 | `Sound_RequestMode2` | sets request 2, applied in VBlank |
 | 0804EA44 | `Menu_CheckClearResult` | returns 0 when menu submode is 6, else -1 |
@@ -2241,6 +2259,7 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 0804F7DC | `Game_InitNewGame` | money, party, button masks and options defaults |
 | 0804F8AC | `Game_VBlankCallback` | OAM, DMA queue, BG, palette, register flush |
 | 0804F8D0 | `Game_EnableInterrupts` | installs VBlank callback, IME/IE/DISPSTAT |
+| 0804F90C | `Game_UnusedStub` | empty, never called; named by position |
 | 0804F910 | `GameMode0_Init` | mode table entry, empty |
 | 0804F914 | `GameMode0_Main` | mode table entry, empty |
 | 0804F918 | `GameMode18_Init` | mode 18 substate 0 |
@@ -2376,6 +2395,7 @@ Why each recovered name was chosen. Entity handlers named `EntityXX_Update`, `_S
 | 080530C4 | `Entity_UpdatePaused` | updates entities with flag 0x1000 only |
 | 080530FC | `Entity_UpdateFrozen` | skips living enemies during freeze |
 | 08053158 | `Entity_DrawFrozen` | draws, stopping animation of living enemies |
+| 080531CC | `Entity_UnusedStub` | empty, never called; named by position |
 | 080531D0 | `Entity_CountByType` | counts category and type matches |
 | 08053200 | `Vec3_GetDirection8` | eight way direction and unit vector |
 | 080532FC | `Vec3_GetDirection4` | four way direction and unit vector |

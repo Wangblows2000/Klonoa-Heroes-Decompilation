@@ -1648,7 +1648,7 @@ void WorldMap_Update(void)
       gWorldMapWork->world = 8;
       if (((struct Input *) &gInput_029D30)->pressedKeys & 1)
       WorldMap_RequestExit(0, 0);
-      sub_0804EA04(gWorldMapWork->world, 112, 152);
+      DebugText_DrawValue8(gWorldMapWork->world, 112, 152);
       break;
 
     case -2:
@@ -2658,7 +2658,7 @@ void WorldMap_UpdateArea(void)
     {
       ((Gm_02C16C *) gWorldMapWork)->f105C -= 8;
     }
-      sub_0804EA0C(((Gm_02C16C *) gWorldMapWork)->f105C, 120, 48);
+      DebugText_DrawValue32(((Gm_02C16C *) gWorldMapWork)->f105C, 120, 48);
       break;
 
     case 2:
@@ -2670,7 +2670,7 @@ void WorldMap_UpdateArea(void)
     {
       ((Gm_02C16C *) gWorldMapWork)->f1036 -= 4;
     }
-      sub_0804EA08(((Gm_02C16C *) gWorldMapWork)->f1036, 120, 56);
+      DebugText_DrawValue16(((Gm_02C16C *) gWorldMapWork)->f1036, 120, 56);
       break;
 
     case 3:
@@ -2682,13 +2682,13 @@ void WorldMap_UpdateArea(void)
     {
       ((Gm_02C16C *) gWorldMapWork)->f1030 -= 4;
     }
-      sub_0804EA08(((Gm_02C16C *) gWorldMapWork)->f1030, 120, 64);
+      DebugText_DrawValue16(((Gm_02C16C *) gWorldMapWork)->f1030, 120, 64);
       break;
 
     case 0:
-      sub_0804EA0C(((Gm_02C16C *) gWorldMapWork)->f105C, 120, 48);
-      sub_0804EA08(((Gm_02C16C *) gWorldMapWork)->f1036, 120, 56);
-      sub_0804EA08(((Gm_02C16C *) gWorldMapWork)->f1030, 120, 64);
+      DebugText_DrawValue32(((Gm_02C16C *) gWorldMapWork)->f105C, 120, 48);
+      DebugText_DrawValue16(((Gm_02C16C *) gWorldMapWork)->f1036, 120, 56);
+      DebugText_DrawValue16(((Gm_02C16C *) gWorldMapWork)->f1030, 120, 64);
       if (((Gm_02C16C *) gWorldMapWork)->f1000 & 0x40)
     {
       ((Gm_02C16C *) gWorldMapWork)->f1034--;
@@ -3026,7 +3026,7 @@ void StoryDebug_Draw(u8 *arg0)
     return;
   }
   DebugText_DrawString((s32) gStoryDebugTextCall, 0xA8, 0);
-  sub_0804EA04(gStoryDebugActor, 0xD0, 0);
+  DebugText_DrawValue8(gStoryDebugActor, 0xD0, 0);
   p = M2C_FIELD(arg0, u8 **, 0x100) + gStoryDebugActor * 0xE4;
   if (M2C_FIELD(p, s32 *, 0xB0) != 0)
   {
@@ -3049,12 +3049,12 @@ void StoryDebug_Draw(u8 *arg0)
 
       case 3:
         DebugText_DrawString((s32) gStoryDebugTextC, 0xBE, 8);
-        sub_0804EA04(p[0xDC], 0xA8, 0x10);
+        DebugText_DrawValue8(p[0xDC], 0xA8, 0x10);
         return;
 
       case 4:
         DebugText_DrawString((s32) gStoryDebugTextTime, 0xBE, 8);
-        sub_0804EA08(M2C_FIELD(p, s32 *, 0xC4), 0xA8, 0x10);
+        DebugText_DrawValue16(M2C_FIELD(p, s32 *, 0xC4), 0xA8, 0x10);
         return;
 
       default:
@@ -3062,7 +3062,7 @@ void StoryDebug_Draw(u8 *arg0)
 
     }
 
-    sub_0804EA0C(M2C_FIELD(p, s32 *, 0), 0xA8, 0x10);
+    DebugText_DrawValue32(M2C_FIELD(p, s32 *, 0), 0xA8, 0x10);
   }
 }
 

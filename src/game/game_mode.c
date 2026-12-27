@@ -29,7 +29,7 @@ void Game_ResetGraphics(void)
   gGameState.shakeX = 0;
   gGameState.shakeY = 0;
   Palette_ClearBuffer();
-  sub_0804E9FC();
+  DebugText_Init();
   gGameState.hblankDmaEnabled = 0;
   gGameState.scrollUpdateCount = 0;
   gGameState.transitionActive = 0;
@@ -109,7 +109,7 @@ void Game_EnableInterrupts(void)
   IoRegs_Set(0x4000004, 24);
 }
 
-void sub_0804F90C(void)
+void Game_UnusedStub(void)
 {
 }
 

@@ -105,7 +105,7 @@ void GameModeStageSetup_Main(void)
   gGameState.fadedPlayersMask = 0;
   gGameState.timedPortraitActive = 0;
   Video_ClearVramAndPalette();
-  sub_0804E9FC();
+  DebugText_Init();
   gGameState.activeCharacter = Party_GetActiveMember();
   if (((s8) gGameState.nextArea) == 1)
   {
@@ -1147,7 +1147,7 @@ void AgbMain(void)
   Intr_Init();
   System_Init();
   Oam_Reset();
-  sub_0804E9FC();
+  DebugText_Init();
   Keys_Init();
   Intr_SetVBlankFlag();
   Game_InitMode();

@@ -342,7 +342,7 @@ void PangoBomb_Update(struct Entity *a)
   }
 }
 
-void sub_0804AADC(void)
+void PangoBomb_UnusedStub(void)
 {
 }
 

@@ -73,32 +73,32 @@ void (*gGuntzDeadFuncs[])(u8 *) = {
 void (*gGuntzState6Funcs[])(u8 *) = {
     Guntz_State6Init,
     Guntz_State6Run,
-    sub_0804D080,
-    sub_0804D084,
+    Guntz_State6Nop1,
+    Guntz_State6Nop2,
 };
 
 void (*gGuntzState7Funcs[])(u8 *) = {
     Guntz_State7Init,
     Guntz_State7Run,
-    sub_0804D0D8,
+    Guntz_State7Nop,
 };
 
 void (*gGuntzState8Funcs[])(u8 *) = {
     Guntz_State8Init,
-    sub_0804D10C,
-    sub_0804D110,
+    Guntz_State8Update,
+    Guntz_State8Nop,
 };
 
 void (*gGuntzState9Funcs[])(u8 *) = {
     Guntz_State9Init,
     Guntz_State9Run,
-    sub_0804D150,
+    Guntz_State9Nop,
 };
 
 void (*gGuntzState10Funcs[])(u8 *) = {
     Guntz_State10Init,
     Guntz_State10Run,
-    sub_0804D1DC,
+    Guntz_State10Nop,
 };
 
 void (*gGuntzSpecial1Funcs[])(u8 *) = {

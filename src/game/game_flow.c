@@ -4,15 +4,15 @@ void DebugText_DrawString(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
-void sub_0804EA04(s32 arg0, s32 arg1, s32 arg2)
+void DebugText_DrawValue8(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
-void sub_0804EA08(s32 arg0, s32 arg1, s32 arg2)
+void DebugText_DrawValue16(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
-void sub_0804EA0C(s32 arg0, s32 arg1, s32 arg2)
+void DebugText_DrawValue32(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
@@ -20,11 +20,11 @@ void DebugText_DrawNumber(s32 arg0, s32 arg1, s32 arg2)
 {
 }
 
-void sub_0804EA14(void)
+void DebugText_UnusedStub1(void)
 {
 }
 
-void sub_0804EA18(void)
+void DebugText_UnusedStub2(void)
 {
 }
 

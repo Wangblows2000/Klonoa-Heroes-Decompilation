@@ -34,7 +34,7 @@ void Guntz_Update(struct Entity *a)
     Guntz_CheckDeath(a);
 }
 
-void sub_0804D770(void)
+void Guntz_UnusedStub(void)
 {
 }
 
@@ -1138,6 +1138,6 @@ u16 Ct_GetPaletteColor(u8 *arg0, s32 arg1, s32 arg2)
   return M2C_FIELD(2 * arg2 + v1, u16 *, 0);
 }
 
-void sub_0804E9FC(void)
+void DebugText_Init(void)
 {
 }

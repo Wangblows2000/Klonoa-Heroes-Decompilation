@@ -834,7 +834,7 @@ void Entity_DrawFrozen(void)
 
 }
 
-void sub_080531CC(void)
+void Entity_UnusedStub(void)
 {
 }
 

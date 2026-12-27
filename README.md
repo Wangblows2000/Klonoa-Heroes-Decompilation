@@ -7,7 +7,7 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-27 02:17:30Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-27 10:59:00Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
@@ -23,7 +23,7 @@ _Verified progress, updated 2026-12-27 02:17:30Z. Regenerate with `make report`.
 
 - ROM SHA-1: **OK, byte-identical**
 - Data and layout after the code: **OK**
-- Functions with an evidence-based name: 3,638 / 3,655 (99.5%)
+- Functions with an evidence-based name: 3,655 / 3,655 (100.0%)
 - "Matched" means compiled from source and identical to the original. Assembly that was hand-written in the original (startup, BIOS wrappers, sound mixer) is counted under SDK.
 
 <!-- dashboard:end -->

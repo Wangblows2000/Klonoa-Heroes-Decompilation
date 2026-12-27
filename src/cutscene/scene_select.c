@@ -702,9 +702,9 @@ void CutsceneMode_RunSceneSelect(void)
     return;
   }
   StorySelect_DrawScene(0);
-  sub_0804EA04(M2C_FIELD(temp_r4, u16 *, 0x310), 0x20, 0x78);
-  sub_0804EA04(M2C_FIELD(temp_r4, u16 *, 0x312), 0x20, 0x82);
-  sub_0804EA04(M2C_FIELD(temp_r4, u16 *, 0x31A), 0x20, 0x8C);
+  DebugText_DrawValue8(M2C_FIELD(temp_r4, u16 *, 0x310), 0x20, 0x78);
+  DebugText_DrawValue8(M2C_FIELD(temp_r4, u16 *, 0x312), 0x20, 0x82);
+  DebugText_DrawValue8(M2C_FIELD(temp_r4, u16 *, 0x31A), 0x20, 0x8C);
 }
 
 void CutsceneMode_RunText(void)

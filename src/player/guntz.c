@@ -907,11 +907,11 @@ void Guntz_State6Run(struct Entity *arg0)
   return;
 }
 
-void sub_0804D080(void)
+void Guntz_State6Nop1(void)
 {
 }
 
-void sub_0804D084(void)
+void Guntz_State6Nop2(void)
 {
 }
 
@@ -937,7 +937,7 @@ void Guntz_State7Run(struct Entity *arg0)
   Guntz_HandleMoveInput(arg0);
 }
 
-void sub_0804D0D8(void)
+void Guntz_State7Nop(void)
 {
 }
 
@@ -957,11 +957,11 @@ void Guntz_State8Init(struct Entity *arg0)
   ENTITY_DATA(arg0, PlayerData)->unk_00 = 0;
 }
 
-void sub_0804D10C(void)
+void Guntz_State8Update(void)
 {
 }
 
-void sub_0804D110(void)
+void Guntz_State8Nop(void)
 {
 }
 
@@ -986,7 +986,7 @@ void Guntz_State9Run(struct Entity *arg0)
   Guntz_EndStatusState(arg0);
 }
 
-void sub_0804D150(void)
+void Guntz_State9Nop(void)
 {
 }
 
@@ -1026,7 +1026,7 @@ void Guntz_State10Run(struct Entity *arg0)
   Guntz_HandleMoveInput(arg0);
 }
 
-void sub_0804D1DC(void)
+void Guntz_State10Nop(void)
 {
 }
 
