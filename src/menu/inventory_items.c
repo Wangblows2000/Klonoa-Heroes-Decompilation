@@ -1675,8 +1675,8 @@ void Menu_LoadMedalIcon(s32 arg0)
 {
   struct FileData *temp_r4;
   struct FileData *temp_r4_2;
-  temp_r4 = gUiPackMedalIconsOffset + ((u8 *) &gUiPack);
-  temp_r4_2 = ((u8 *) temp_r4) + ((struct FileData *) (arg0 * 4 + ((u8 *) temp_r4)))->unk_04;
+  temp_r4 = gUiPackMedalIconsOffset + ((u8 *) (&gUiPack));
+  temp_r4_2 = ((u8 *) temp_r4) + ((struct ArchiveFile *) (arg0 * 4 + ((u8 *) temp_r4)))->fileOffsets[0];
   Ct_LoadOnePalette(temp_r4_2, 5, 0, 1);
   Ct_QueueTiles(temp_r4_2, 0x13BC0);
 }

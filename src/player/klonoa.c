@@ -898,7 +898,7 @@ s32 Klonoa_CheckAttackInput(struct Entity *arg0)
   s32 r = 0;
   if (0 == M2C_FIELD(s, s8 *, 0x26))
   {
-    s32 k = (*((struct G5_0460BC *) &gGameState)).k[arg0->playerIndexOrRewardSlot].b;
+    s32 k = (*((struct G5_0460BC *) (&gGameState))).k[arg0->playerIndexOrRewardSlot].b;
     if (!(k & 3))
     {
     }

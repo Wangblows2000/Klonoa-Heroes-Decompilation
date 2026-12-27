@@ -594,7 +594,7 @@ void Hud_LoadItemIcon(s32 a, s32 b, s32 c)
   else
   {
     p = *((s32 *) 0x0828FD94) + 0x0828FD20;
-    p = p + ((struct FileData *) p)->unk_04;
+    p = p + ((struct ArchiveFile *) p)->fileOffsets[0];
   }
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(p, c, 0, 1);
   Ct_QueueTiles(p, a);
@@ -1080,7 +1080,7 @@ void Menu_DrawTileRect(s32 x, s32 y, s32 w, s32 h, s32 tile, s32 pal)
 
 }
 
-void Ct_LoadOnePalette(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
+void Ct_LoadOnePalette(struct CtHeader *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 v2;
   s32 v1;
@@ -1088,12 +1088,12 @@ void Ct_LoadOnePalette(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
   v0 = 1 & arg3;
   v1 = 0xF & arg1;
   v2 = arg2 & 0xF;
-  Palette_Load(v1, v0, 1, ((u32) arg0->unk_08) + ((u8 *) arg0) + (v2 << 5));
+  Palette_Load(v1, v0, 1, ((u32) arg0->paletteOffset) + ((u8 *) arg0) + (v2 << 5));
 }
 
-void Ct_QueueTiles(struct FileData *arg0, s32 arg1)
+void Ct_QueueTiles(struct CtHeader *arg0, s32 arg1)
 {
-  VramQueue_AddVram(((u8 *) arg0) + arg0->unk_14, arg0->unk_10, arg1);
+  VramQueue_AddVram(((u8 *) arg0) + arg0->tileSetOffset, arg0->tileSetSize, arg1);
 }
 
 void Ct_QueueOneTile(u8 *arg0, s32 arg1, s32 arg2)

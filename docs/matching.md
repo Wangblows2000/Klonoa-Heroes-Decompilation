@@ -30,7 +30,7 @@ Others may exist: many matches came from automated search and agents, and were c
 
 ## Limits
 
-- `M2C_FIELD(ptr, type *, offset)` (about 700 uses, 10,500 at first) marks an access that does not fit the shared struct types in `include/structs.h`. Those types come from tracing how pointers flow between functions. [structs.md](structs.md) gives the evidence for each named field; about 420 fields are still `unk_XX`.
+- `M2C_FIELD(ptr, type *, offset)` (about 640 uses, 10,500 at first) marks an access that does not fit the shared struct types in `include/structs.h`. Those types come from tracing how pointers flow between functions. [structs.md](structs.md) gives the evidence for each named field; 30 fields that the game never reads are still `unk_XX`.
 - Some objects have more than one struct (`...Work`, `...Info`, `...Record` views of the same memory), and some offsets hold different types in different functions. Those accesses cast the field.
 - The debug text functions and seven Guntz substates are empty in the ROM. Their names come from their callers, tables and arguments; six `..._UnusedStub` functions have no caller and are named only by position.
 - Asset packs and sound data are built from the files in `assets/` by `tools/assets/build.py`.

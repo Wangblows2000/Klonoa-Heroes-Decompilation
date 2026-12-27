@@ -244,8 +244,8 @@ void DollExchange_StateInit(struct DollExchangeMenu *arg0)
   arg0->heldCount = DollExchange_GetHeldCount();
   arg0->givenCount = (arg0->settledCount = DollExchange_GetGivenCount());
   arg0->transferCount = 0;
-  arg0->placeholderChar1 = Archive_GetFile(arg0->textArchive, 11)->unk_00;
-  arg0->placeholderChar2 = Archive_GetFile(arg0->textArchive, 11)->unk_02;
+  arg0->placeholderChar1 = *((u16 *) Archive_GetFile(arg0->textArchive, 11));
+  arg0->placeholderChar2 = ((u16 *) Archive_GetFile(arg0->textArchive, 11))[1];
   arg0->fadeLevel = 16;
   DollExchange_SetFadeLevel(16);
   IoRegs_Set(0x4000000, 0x5F60);

@@ -549,11 +549,11 @@ void EnemyPalette_Reset(void)
 
 void EnemyPalette_Load(s32 arg0, struct FileData *arg1, s32 arg2)
 {
-  if (((s32) (*((s8 *) &gNextEnemyPaletteSlot))) <= 0xE && (arg2 != 0 || M2C_FIELD(arg0 + gEnemyPaletteSlots, u8 *, 0) == 0))
+  if (((s32) (*((s8 *) (&gNextEnemyPaletteSlot)))) <= 0xE && (arg2 != 0 || M2C_FIELD(arg0 + gEnemyPaletteSlots, u8 *, 0) == 0))
   {
     EnemyPalette_AssignSlot(arg0, arg2);
-    Palette_LoadSlot(*((s8 *) &gNextEnemyPaletteSlot), 1, arg1);
-    *((s8 *) &gNextEnemyPaletteSlot) = ((u8) (*((s8 *) &gNextEnemyPaletteSlot))) + 1;
+    Palette_LoadSlot(*((s8 *) (&gNextEnemyPaletteSlot)), 1, arg1);
+    *((s8 *) (&gNextEnemyPaletteSlot)) = ((u8) (*((s8 *) (&gNextEnemyPaletteSlot)))) + 1;
   }
 }
 
@@ -643,7 +643,7 @@ void Palette_Load(s32 arg0, s32 arg1, s32 arg2, struct FileData *arg3)
   {
     do
     {
-      ((struct StagedColor *) var_r1)->color = ((struct FileData *) var_r3)->unk_00;
+      ((struct StagedColor *) var_r1)->color = *((u16 *) var_r3);
       ((struct StagedColor *) var_r1)->isStaged = 1;
       var_r2 -= 1;
       var_r1 += 8;

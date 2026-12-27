@@ -1210,7 +1210,7 @@ s32 VecXZ_ClampAndDecelerate(struct Vec3 *v, s32 lim, s32 dec)
   return d;
 }
 
-s32 Graphics_QueueTilesChunk(struct FileData *a, s32 b, s32 c, s32 d)
+s32 Graphics_QueueTilesChunk(struct CtHeader *a, s32 b, s32 c, s32 d)
 {
   s32 s;
   s32 e;
@@ -1223,11 +1223,11 @@ s32 Graphics_QueueTilesChunk(struct FileData *a, s32 b, s32 c, s32 d)
   else
   {
     n = b + c;
-    s = ((s32) (((u8 *) a) + a->unk_14)) + c;
+    s = ((s32) (((u8 *) a) + a->tileSetOffset)) + c;
     e = c + d;
-    if (a->unk_10 <= e)
+    if (a->tileSetSize <= e)
     {
-      d = a->unk_10 - c;
+      d = a->tileSetSize - c;
       VramQueue_AddVram(s, d, n);
       r = -1;
     }
@@ -1240,7 +1240,7 @@ s32 Graphics_QueueTilesChunk(struct FileData *a, s32 b, s32 c, s32 d)
   return r;
 }
 
-s32 Graphics_QueueTilemapChunk(struct FileData *a, s32 b, s32 c, s32 d)
+s32 Graphics_QueueTilemapChunk(struct CtHeader *a, s32 b, s32 c, s32 d)
 {
   s32 s;
   s32 e;
@@ -1253,11 +1253,11 @@ s32 Graphics_QueueTilemapChunk(struct FileData *a, s32 b, s32 c, s32 d)
   else
   {
     n = b + c;
-    s = ((s32) (((u8 *) a) + ((s32) a->unk_1C))) + c;
+    s = ((s32) (((u8 *) a) + a->tilemapOffset)) + c;
     e = c + d;
-    if (a->unk_18 <= e)
+    if (a->tilemapSize <= e)
     {
-      d = a->unk_18 - c;
+      d = a->tilemapSize - c;
       VramQueue_AddVram(s, d, n);
       r = -1;
     }
@@ -1270,13 +1270,13 @@ s32 Graphics_QueueTilemapChunk(struct FileData *a, s32 b, s32 c, s32 d)
   return r;
 }
 
-void Graphics_LoadPaletteRotated(struct FileData *arg0, s32 arg1, s32 arg2)
+void Graphics_LoadPaletteRotated(struct CtHeader *arg0, s32 arg1, s32 arg2)
 {
   u16 b[16];
   u16 *d;
   u16 *s;
   u32 n;
-  s = ((u8 *) arg0) + ((s32) arg0->unk_08);
+  s = ((u8 *) arg0) + arg0->paletteOffset;
   d = b;
   d++;
   s++;
@@ -1306,14 +1306,14 @@ void Graphics_LoadPaletteRotated(struct FileData *arg0, s32 arg1, s32 arg2)
   Palette_LoadSlot(arg1, 0, b);
 }
 
-void Graphics_LoadPaletteCycled(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
+void Graphics_LoadPaletteCycled(struct CtHeader *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   u16 b[16];
   u16 *d;
   u16 *s;
   s32 n;
   s32 k;
-  s = ((u8 *) arg0) + ((s32) arg0->unk_08);
+  s = ((u8 *) arg0) + arg0->paletteOffset;
   b[0] = 0;
   d = b;
   d++;

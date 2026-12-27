@@ -291,7 +291,7 @@ extern SB_060FE0 gSongTable_060FE0[] __asm__("gSongTable");
 void Shop_Init(void)
 {
   struct ShopInitArchive *a;
-  struct FileData *q;
+  struct ArchiveFile *q;
   s32 t1;
   s32 t2;
   s32 t3;
@@ -308,19 +308,19 @@ void Shop_Init(void)
   CpuSet(&t2, 0x6003000, 0x5000200);
   t3 = 0;
   CpuSet(&t3, 0x6004000, 0x5000008);
-  Shop_LoadStock(((struct Shop *) &gShop_060FE0)->shopId);
+  Shop_LoadStock(((struct Shop *) (&gShop_060FE0))->shopId);
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 2];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '1') * 4 + 2];
   Ct_LoadBgTiles(q, 0xAF40, 1);
   Ct_LoadOnePalette(q, 6, 0, 1);
   Ct_QueueTiles(q, 0x141C0);
-  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 1];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '1') * 4 + 1];
   Ct_LoadOnePalette(q, 8, 0, 0);
   Ct_LoadBgTiles(q, 0x6940, 1);
   Ct_DrawMapToScreenblock(q, 0x14A, 8, 6, 0, 0);
-  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 4];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '1') * 4 + 4];
   Ct_LoadBgTiles(q, 0xB740, 1);
-  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) &gShop_060FE0)->shopId->townDigit - '1') * 4 + 3];
+  q = ((u8 *) a) + a->townGraphicsOffset + ((s32 *) (((u8 *) a) + a->townGraphicsOffset))[(((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '1') * 4 + 3];
   Ct_LoadBgTiles(q, 0xB900, 1);
   q = ((u8 *) a) + a->equipmentPanelOffset;
   Ct_LoadBgTiles(q, 0xB400, 1);
@@ -331,27 +331,27 @@ void Shop_Init(void)
   Ct_LoadBgTiles(q, 0xB400, 1);
   q = ((u8 *) a) + a->itemPanelOffset;
   Ct_LoadBgTiles(q, 0xB700, 1);
-  switch (((struct Shop *) &gShop_060FE0)->shopKind)
+  switch (((struct Shop *) (&gShop_060FE0))->shopKind)
   {
     case 0:
 
     case 1:
-      q = ((u8 *) a) + a->weaponShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->weaponShopPortraitsOffset))[((struct Shop *) &gShop_060FE0)->shopId->townDigit - '0'];
+      q = ((u8 *) a) + a->weaponShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->weaponShopPortraitsOffset))[((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '0'];
       break;
 
     default:
-      q = ((u8 *) a) + a->armorShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->armorShopPortraitsOffset))[((struct Shop *) &gShop_060FE0)->shopId->townDigit - '0'];
+      q = ((u8 *) a) + a->armorShopPortraitsOffset + ((s32 *) (((u8 *) a) + a->armorShopPortraitsOffset))[((struct Shop *) (&gShop_060FE0))->shopId->townDigit - '0'];
       break;
 
   }
 
-  Ct_LoadOnePalette(((u8 *) q) + q->unk_04, 0, 0, 1);
-  Ct_LoadOnePalette(((u8 *) q) + q->unk_04, 1, 1, 1);
-  Ct_QueueTiles(((u8 *) q) + q->unk_04, 0x10000);
-  Ct_QueueTiles(((u8 *) q) + ((s32) q->unk_08), 0x10400);
-  Ct_QueueTiles(((u8 *) q) + q->unk_0C, 0x10600);
-  Ct_QueueTiles(((u8 *) q) + q->unk_10, 0x10680);
-  Ct_QueueTiles(((u8 *) q) + q->unk_14, 0x10700);
+  Ct_LoadOnePalette(((u8 *) q) + q->fileOffsets[0], 0, 0, 1);
+  Ct_LoadOnePalette(((u8 *) q) + q->fileOffsets[0], 1, 1, 1);
+  Ct_QueueTiles(((u8 *) q) + q->fileOffsets[0], 0x10000);
+  Ct_QueueTiles(((u8 *) q) + q->fileOffsets[1], 0x10400);
+  Ct_QueueTiles(((u8 *) q) + q->fileOffsets[2], 0x10600);
+  Ct_QueueTiles(((u8 *) q) + q->fileOffsets[3], 0x10680);
+  Ct_QueueTiles(((u8 *) q) + q->fileOffsets[4], 0x10700);
   Menu_LoadDigitTiles();
   Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[23] + ((s32 *) (((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[23]))[1], 0, 0, 0);
   Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[16], 4, 0, 0);
@@ -370,18 +370,18 @@ void Shop_Init(void)
   Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[42], 13, 4, 1);
   Ct_LoadObjTiles(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[42], 0x3900, 1);
   Ct_LoadOnePalette(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[37], 10, 3, 1);
-  TownBg_LoadTiles(((struct Shop *) &gShop_060FE0)->shopId, 14, 0, 7, 6, 10, 1, 1, 0, 0x26A, gUnk_020320C0);
-  ((struct Menu *) &gMenu_060FE0)->cursor = 0;
-  ((struct Menu *) &gMenu_060FE0)->listScroll = 0;
-  ((struct Menu *) &gMenu_060FE0)->subState = 0;
-  ((struct Shop *) &gShop_060FE0)->mainCursor = 0;
-  ((struct Shop *) &gShop_060FE0)->sellCharacterCursors[0] = 0;
-  ((struct Shop *) &gShop_060FE0)->sellCharacterCursors[1] = 0;
-  ((struct Shop *) &gShop_060FE0)->sellCategoryCursor = 0;
-  ((struct Shop *) &gShop_060FE0)->savedCharacterIndex = ((struct Menu *) &gMenu_060FE0)->characterIndex;
-  ((struct Shop *) &gShop_060FE0)->drawFlags = 0;
-  ((struct Menu *) &gMenu_060FE0)->menuState = 9;
-  if (((struct Shop *) &gShop_060FE0)->shopId->townDigit < 0x36)
+  TownBg_LoadTiles(((struct Shop *) (&gShop_060FE0))->shopId, 14, 0, 7, 6, 10, 1, 1, 0, 0x26A, gUnk_020320C0);
+  ((struct Menu *) (&gMenu_060FE0))->cursor = 0;
+  ((struct Menu *) (&gMenu_060FE0))->listScroll = 0;
+  ((struct Menu *) (&gMenu_060FE0))->subState = 0;
+  ((struct Shop *) (&gShop_060FE0))->mainCursor = 0;
+  ((struct Shop *) (&gShop_060FE0))->sellCharacterCursors[0] = 0;
+  ((struct Shop *) (&gShop_060FE0))->sellCharacterCursors[1] = 0;
+  ((struct Shop *) (&gShop_060FE0))->sellCategoryCursor = 0;
+  ((struct Shop *) (&gShop_060FE0))->savedCharacterIndex = ((struct Menu *) (&gMenu_060FE0))->characterIndex;
+  ((struct Shop *) (&gShop_060FE0))->drawFlags = 0;
+  ((struct Menu *) (&gMenu_060FE0))->menuState = 9;
+  if (((struct Shop *) (&gShop_060FE0))->shopId->townDigit < 0x36)
   {
     s = 19;
   }
@@ -543,7 +543,7 @@ void Shop_DrawWeaponInfo(struct EquipmentRecord *w)
   s32 t;
   s32 i;
   s32 k;
-  struct FileData *p;
+  struct ArchiveFile *p;
   struct CharacterInventory *e;
   t = gMenu.frameCounter >> 2 & 7;
   if (t > 4)
@@ -583,25 +583,25 @@ void Shop_DrawWeaponInfo(struct EquipmentRecord *w)
   }
 
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[27];
-  p = ((u8 *) p) + ((struct FileData *) (k * 4 + ((u8 *) p)))->unk_04;
-  p = ((u8 *) p) + ((struct FileData *) (w->itemId[2] * 4 + ((u8 *) p)))->unk_04;
+  p = ((u8 *) p) + ((struct ArchiveFile *) (k * 4 + ((u8 *) p)))->fileOffsets[0];
+  p = ((u8 *) p) + ((struct ArchiveFile *) (w->itemId[2] * 4 + ((u8 *) p)))->fileOffsets[0];
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(p, 4, 1, 1);
   Ct_QueueTiles(p, 0x144C0);
   Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-  e = (struct CharacterInventory *) (&(*((G_061720 *) &gMenu)).t[k]);
+  e = (struct CharacterInventory *) (&(*((G_061720 *) (&gMenu))).t[k]);
   w = ((I_061720 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + e->weapons[e->equippedWeapon];
   Menu_DrawText(16, 3, w->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x36A, 20);
   Menu_DrawGauge(15, 6, (u8 *) ((struct MenuWork *) gSharedWork), w->nameAndStats[9], e->stats[2], 34);
   Menu_DrawGauge(15, 9, (u8 *) ((struct MenuWork *) gSharedWork), w->nameAndStats[10], e->stats[3], 35);
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[25];
-  p = ((u8 *) p) + ((struct FileData *) (k * 4 + ((u8 *) p)))->unk_04;
-  p = ((u8 *) p) + ((struct FileData *) (w->itemId[2] * 4 + ((u8 *) p)))->unk_04;
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 5, 0, 1);
-  Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12640);
-  Ct_QueueTiles(((u8 *) p) + ((s32) p->unk_08), 0x12A40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x12C40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12D40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_14, 0x12E40);
+  p = ((u8 *) p) + ((struct ArchiveFile *) (k * 4 + ((u8 *) p)))->fileOffsets[0];
+  p = ((u8 *) p) + ((struct ArchiveFile *) (w->itemId[2] * 4 + ((u8 *) p)))->fileOffsets[0];
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 5, 0, 1);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[0], 0x12640);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[1], 0x12A40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[2], 0x12C40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[3], 0x12D40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[4], 0x12E40);
   Oam_AddPriority(306, 5, 152, 39, 0xC0004000, 1);
   Oam_AddPriority(338, 5, 216, 39, 0x80000000, 1);
   Oam_AddPriority(354, 5, 152, 71, 0x80004000, 1);
@@ -622,7 +622,7 @@ void Shop_DrawArmorInfo(struct EquipmentRecord *w)
   s32 t;
   s32 i;
   s32 k;
-  struct FileData *p;
+  struct ArchiveFile *p;
   struct CharacterInventory *e;
   t = gMenu.frameCounter >> 2 & 7;
   if (t > 4)
@@ -662,24 +662,24 @@ void Shop_DrawArmorInfo(struct EquipmentRecord *w)
   }
 
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[28];
-  p = ((u8 *) p) + ((struct FileData *) (k * 4 + ((u8 *) p)))->unk_04;
-  p = ((u8 *) p) + ((struct FileData *) (w->itemId[2] * 4 + ((u8 *) p)))->unk_04;
+  p = ((u8 *) p) + ((struct ArchiveFile *) (k * 4 + ((u8 *) p)))->fileOffsets[0];
+  p = ((u8 *) p) + ((struct ArchiveFile *) (w->itemId[2] * 4 + ((u8 *) p)))->fileOffsets[0];
   ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(p, 4, 1, 1);
   Ct_QueueTiles(p, 0x144C0);
   Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-  e = (struct CharacterInventory *) (&(*((G_061A5C *) &gMenu)).t[k]);
+  e = (struct CharacterInventory *) (&(*((G_061A5C *) (&gMenu))).t[k]);
   w = ((I_061A5C *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + e->armors[e->equippedArmor];
   Menu_DrawText(16, 3, w->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x36A, 20);
   Menu_DrawGauge(15, 6, (u8 *) ((struct MenuWork *) gSharedWork), w->nameAndStats[9], e->stats[4], 34);
   Menu_DrawGauge(15, 9, (u8 *) ((struct MenuWork *) gSharedWork), w->nameAndStats[10], e->stats[5], 35);
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[26];
-  p = ((u8 *) p) + ((struct FileData *) (k * 4 + ((u8 *) p)))->unk_04;
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 5, 0, 1);
-  Ct_QueueTiles(((u8 *) p) + p->unk_04, 0x12640);
-  Ct_QueueTiles(((u8 *) p) + ((s32) p->unk_08), 0x12A40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_0C, 0x12C40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_10, 0x12D40);
-  Ct_QueueTiles(((u8 *) p) + p->unk_14, 0x12E40);
+  p = ((u8 *) p) + ((struct ArchiveFile *) (k * 4 + ((u8 *) p)))->fileOffsets[0];
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 5, 0, 1);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[0], 0x12640);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[1], 0x12A40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[2], 0x12C40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[3], 0x12D40);
+  Ct_QueueTiles(((u8 *) p) + p->fileOffsets[4], 0x12E40);
   Oam_AddPriority(306, 5, 152, 39, 0xC0004000, 1);
   Oam_AddPriority(338, 5, 216, 39, 0x80000000, 1);
   Oam_AddPriority(354, 5, 152, 71, 0x80004000, 1);
@@ -712,72 +712,72 @@ void Shop_BuyListUpdate(s32 mode)
   s32 t;
   u16 v;
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  if ((*((K_061DA0 *) &gInput)).rep & 0x40)
+  if ((*((K_061DA0 *) (&gInput))).rep & 0x40)
   {
-    (*((G_061DA0 *) &gMenu)).x8--;
-    if ((*((G_061DA0 *) &gMenu)).x8 >= 0 || (*((G_061DA0 *) &gMenu)).x284 > 0)
+    (*((G_061DA0 *) (&gMenu))).x8--;
+    if ((*((G_061DA0 *) (&gMenu))).x8 >= 0 || (*((G_061DA0 *) (&gMenu))).x284 > 0)
       m4aSongNumStart(0x78);
-    if ((*((G_061DA0 *) &gMenu)).x8 < 0)
+    if ((*((G_061DA0 *) (&gMenu))).x8 < 0)
     {
-      if ((*((G_061DA0 *) &gMenu)).x284 > 0)
-        (*((G_061DA0 *) &gMenu)).x284--;
-      (*((G_061DA0 *) &gMenu)).x8 = 0;
+      if ((*((G_061DA0 *) (&gMenu))).x284 > 0)
+        (*((G_061DA0 *) (&gMenu))).x284--;
+      (*((G_061DA0 *) (&gMenu))).x8 = 0;
     }
   }
   else
-    if ((*((K_061DA0 *) &gInput)).rep & 0x80)
+    if ((*((K_061DA0 *) (&gInput))).rep & 0x80)
   {
-    (*((G_061DA0 *) &gMenu)).x8++;
-    if ((*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284 <= (*((P_061DA0 *) &gShop)).n - 1)
+    (*((G_061DA0 *) (&gMenu))).x8++;
+    if ((*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284 <= (*((P_061DA0 *) (&gShop))).n - 1)
       m4aSongNumStart(0x78);
-    if ((*((G_061DA0 *) &gMenu)).x8 > 4)
+    if ((*((G_061DA0 *) (&gMenu))).x8 > 4)
     {
-      if ((*((G_061DA0 *) &gMenu)).x284 + 5 < (*((P_061DA0 *) &gShop)).n)
-        (*((G_061DA0 *) &gMenu)).x284++;
-      (*((G_061DA0 *) &gMenu)).x8 = 4;
+      if ((*((G_061DA0 *) (&gMenu))).x284 + 5 < (*((P_061DA0 *) (&gShop))).n)
+        (*((G_061DA0 *) (&gMenu))).x284++;
+      (*((G_061DA0 *) (&gMenu))).x8 = 4;
     }
   }
-  v = (*((K_061DA0 *) &gInput)).press & 0x10;
+  v = (*((K_061DA0 *) (&gInput))).press & 0x10;
   if (v)
   {
-    if ((*((G_061DA0 *) &gMenu)).x284 + 5 < (*((P_061DA0 *) &gShop)).n)
+    if ((*((G_061DA0 *) (&gMenu))).x284 + 5 < (*((P_061DA0 *) (&gShop))).n)
       m4aSongNumStart(0x78);
-    (*((G_061DA0 *) &gMenu)).x284 += 5;
-    if ((*((G_061DA0 *) &gMenu)).x284 + 5 > (*((P_061DA0 *) &gShop)).n)
+    (*((G_061DA0 *) (&gMenu))).x284 += 5;
+    if ((*((G_061DA0 *) (&gMenu))).x284 + 5 > (*((P_061DA0 *) (&gShop))).n)
     {
-      (*((G_061DA0 *) &gMenu)).x284 = (*((P_061DA0 *) &gShop)).n - 5;
-      if ((*((G_061DA0 *) &gMenu)).x284 < 0)
-        (*((G_061DA0 *) &gMenu)).x284 = 0;
+      (*((G_061DA0 *) (&gMenu))).x284 = (*((P_061DA0 *) (&gShop))).n - 5;
+      if ((*((G_061DA0 *) (&gMenu))).x284 < 0)
+        (*((G_061DA0 *) (&gMenu))).x284 = 0;
     }
   }
   else
-    if ((*((K_061DA0 *) &gInput)).press & 0x20)
+    if ((*((K_061DA0 *) (&gInput))).press & 0x20)
   {
-    if ((*((G_061DA0 *) &gMenu)).x284 > 0)
+    if ((*((G_061DA0 *) (&gMenu))).x284 > 0)
       m4aSongNumStart(0x78);
-    (*((G_061DA0 *) &gMenu)).x284 -= 5;
-    if ((*((G_061DA0 *) &gMenu)).x284 < 0)
-      (*((G_061DA0 *) &gMenu)).x284 = 0;
+    (*((G_061DA0 *) (&gMenu))).x284 -= 5;
+    if ((*((G_061DA0 *) (&gMenu))).x284 < 0)
+      (*((G_061DA0 *) (&gMenu))).x284 = 0;
   }
   Shop_DrawScrollArrows();
   Shop_CopyStockToList();
   Shop_DrawBuyList();
-  if ((*((P_061DA0 *) &gShop)).n > 0)
+  if ((*((P_061DA0 *) (&gShop))).n > 0)
   {
     len = 0;
-    if ((*((G_061DA0 *) &gMenu)).x8 > (*((P_061DA0 *) &gShop)).n - 1)
-      (*((G_061DA0 *) &gMenu)).x8 = (*((P_061DA0 *) &gShop)).n - 1;
-    if ((*((G_061DA0 *) &gMenu)).x8 > 4)
-      (*((G_061DA0 *) &gMenu)).x8 = 4;
-    t = (*((G_061DA0 *) &gMenu)).p426 >> 2 & 7;
+    if ((*((G_061DA0 *) (&gMenu))).x8 > (*((P_061DA0 *) (&gShop))).n - 1)
+      (*((G_061DA0 *) (&gMenu))).x8 = (*((P_061DA0 *) (&gShop))).n - 1;
+    if ((*((G_061DA0 *) (&gMenu))).x8 > 4)
+      (*((G_061DA0 *) (&gMenu))).x8 = 4;
+    t = (*((G_061DA0 *) (&gMenu))).p426 >> 2 & 7;
     if (t > 4)
       t = 8 - t;
-    Menu_DrawCursorRow(0x1FA, 2, (*((G_061DA0 *) &gMenu)).x8, (*((G_061DA0 *) &gMenu)).p426);
-    switch ((*((P_061DA0 *) &gShop)).kind[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284])
+    Menu_DrawCursorRow(0x1FA, 2, (*((G_061DA0 *) (&gMenu))).x8, (*((G_061DA0 *) (&gMenu))).p426);
+    switch ((*((P_061DA0 *) (&gShop))).kind[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284])
     {
       case 0:
       {
-        I_061DA0 *w = ((I_061DA0 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + (*((P_061DA0 *) &gShop)).ids[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284];
+        I_061DA0 *w = ((I_061DA0 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + (*((P_061DA0 *) (&gShop))).ids[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284];
         len = Menu_DrawText(9, 14, w->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Menu_DrawText(9, 16, w->c, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
         Shop_DrawWeaponInfo(w);
@@ -786,7 +786,7 @@ void Shop_BuyListUpdate(s32 mode)
 
       case 1:
       {
-        I_061DA0 *w = ((I_061DA0 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + (*((P_061DA0 *) &gShop)).ids[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284];
+        I_061DA0 *w = ((I_061DA0 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + (*((P_061DA0 *) (&gShop))).ids[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284];
         len = Menu_DrawText(9, 14, w->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Menu_DrawText(9, 16, w->c, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
         Shop_DrawArmorInfo(w);
@@ -795,11 +795,11 @@ void Shop_BuyListUpdate(s32 mode)
 
       case 2:
       {
-        A_061DA0 *w = ((A_061DA0 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((P_061DA0 *) &gShop)).ids[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284];
+        A_061DA0 *w = ((A_061DA0 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((P_061DA0 *) (&gShop))).ids[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284];
         len = Menu_DrawText(9, 14, ((struct EquipmentRecord *) w)->nameAndStats, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Menu_DrawText(9, 16, w->c + 36, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
         q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[29];
-        q = ((u8 *) q) + *(&((struct FileData *) (*((u16 *) (&w->b[26])) * 4 + ((u8 *) q)))->unk_04);
+        q = ((u8 *) q) + *(&((struct ArchiveFile *) (*((u16 *) (&w->b[26])) * 4 + ((u8 *) q)))->fileOffsets[0]);
         ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
         Ct_QueueTiles(q, 0x144C0);
         Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
@@ -808,7 +808,7 @@ void Shop_BuyListUpdate(s32 mode)
 
       case 3:
       {
-        O_061DA0 *w = ((O_061DA0 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_061DA0 *) &gShop)).ids[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284];
+        O_061DA0 *w = ((O_061DA0 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_061DA0 *) (&gShop))).ids[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284];
         len = Menu_DrawText(9, 14, w->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Menu_DrawText(9, 16, w->c, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x33E, 20);
         q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[30];
@@ -816,7 +816,7 @@ void Shop_BuyListUpdate(s32 mode)
         ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
         Ct_QueueTiles(q, 0x144C0);
         Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-        k = (*((G_061DA0 *) &gMenu)).e[(*((P_061DA0 *) &gShop)).ids[(*((G_061DA0 *) &gMenu)).x8 + (*((G_061DA0 *) &gMenu)).x284]];
+        k = (*((G_061DA0 *) (&gMenu))).e[(*((P_061DA0 *) (&gShop))).ids[(*((G_061DA0 *) (&gMenu))).x8 + (*((G_061DA0 *) (&gMenu))).x284]];
         if (k > 9)
         {
           Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
@@ -836,19 +836,19 @@ void Shop_BuyListUpdate(s32 mode)
       Menu_DrawText(len + 10, 14, q, (u8 *) ((struct MenuWork *) gSharedWork), 1, len * 2 + 0x312, 20);
     }
   }
-  if ((*((K_061DA0 *) &gInput)).press & 1)
+  if ((*((K_061DA0 *) (&gInput))).press & 1)
   {
-    (*((G_061DA0 *) &gMenu)).x10 = 2;
-    (*((G_061DA0 *) &gMenu)).xA = 1;
+    (*((G_061DA0 *) (&gMenu))).x10 = 2;
+    (*((G_061DA0 *) (&gMenu))).xA = 1;
     m4aSongNumStart(0x79);
   }
   else
-    if ((*((K_061DA0 *) &gInput)).press & 2)
+    if ((*((K_061DA0 *) (&gInput))).press & 2)
   {
     m4aSongNumStart(0x26F);
-    (*((G_061DA0 *) &gMenu)).x8 = 0;
-    (*((G_061DA0 *) &gMenu)).x284 = 0;
-    (*((G_061DA0 *) &gMenu)).x10 = 0;
+    (*((G_061DA0 *) (&gMenu))).x8 = 0;
+    (*((G_061DA0 *) (&gMenu))).x284 = 0;
+    (*((G_061DA0 *) (&gMenu))).x10 = 0;
     Menu_ClearTilemapBuffer((u8 *) ((struct MenuWork *) gSharedWork));
   }
 }
@@ -884,69 +884,69 @@ void Shop_BuyConfirmUpdate(s32 mode)
   m = Money_Get();
   Shop_CopyStockToList();
   Shop_DrawBuyList();
-  if ((*((K_062300 *) &gInput)).press & 0x10)
+  if ((*((K_062300 *) (&gInput))).press & 0x10)
   {
-    if ((*((G_062300 *) &gMenu)).xA <= 0)
+    if ((*((G_062300 *) (&gMenu))).xA <= 0)
     {
       m4aSongNumStart(0x78);
-      (*((G_062300 *) &gMenu)).xA = 1;
+      (*((G_062300 *) (&gMenu))).xA = 1;
     }
   }
   else
-    if ((*((K_062300 *) &gInput)).press & 0x20)
+    if ((*((K_062300 *) (&gInput))).press & 0x20)
   {
-    if ((*((G_062300 *) &gMenu)).xA > 0)
+    if ((*((G_062300 *) (&gMenu))).xA > 0)
     {
       m4aSongNumStart(0x78);
-      (*((G_062300 *) &gMenu)).xA = 0;
+      (*((G_062300 *) (&gMenu))).xA = 0;
     }
   }
-  k = (*((G_062300 *) &gMenu)).p426 >> 2 & 7;
+  k = (*((G_062300 *) (&gMenu))).p426 >> 2 & 7;
   if (k > 4)
     k = 8 - k;
-  Menu_DrawRowHighlight(0x1FA, 2, (*((G_062300 *) &gMenu)).x8);
+  Menu_DrawRowHighlight(0x1FA, 2, (*((G_062300 *) (&gMenu))).x8);
   {
     s32 x;
-    Oam_AddPriority(0x1FA, 2, (*((G_062300 *) &gMenu)).xA * 40 + (x = k + 88), k + 140, 0x80000000, 0);
+    Oam_AddPriority(0x1FA, 2, (*((G_062300 *) (&gMenu))).xA * 40 + (x = k + 88), k + 140, 0x80000000, 0);
   }
-  Oam_AddPriority(0x20A, 2, (*((G_062300 *) &gMenu)).xA * 32 + 80, 128, 0x40000000, 1);
-  if ((*((G_062300 *) &gMenu)).xA == 1)
-    Oam_AddPriority(0x20A, 2, (*((G_062300 *) &gMenu)).xA * 40 + 80, 128, 0x40000000, 1);
+  Oam_AddPriority(0x20A, 2, (*((G_062300 *) (&gMenu))).xA * 32 + 80, 128, 0x40000000, 1);
+  if ((*((G_062300 *) (&gMenu))).xA == 1)
+    Oam_AddPriority(0x20A, 2, (*((G_062300 *) (&gMenu))).xA * 40 + 80, 128, 0x40000000, 1);
   Shop_DrawScrollArrows();
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  switch ((*((P_062300 *) &gShop)).kind[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284])
+  switch ((*((P_062300 *) (&gShop))).kind[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284])
   {
     case 0:
-      w0 = ((I_062300 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + (*((P_062300 *) &gShop)).ids[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284];
+      w0 = ((I_062300 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + (*((P_062300 *) (&gShop))).ids[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284];
       len = Menu_DrawText(9, 14, ((I_062300 *) w0)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       Shop_DrawWeaponInfo(w0);
       break;
 
     case 1:
-      w1 = ((I_062300 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + (*((P_062300 *) &gShop)).ids[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284];
+      w1 = ((I_062300 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + (*((P_062300 *) (&gShop))).ids[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284];
       len = Menu_DrawText(9, 14, ((I_062300 *) w1)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       Shop_DrawArmorInfo(w1);
       break;
 
     case 2:
-      w2 = ((A_062300 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((P_062300 *) &gShop)).ids[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284];
+      w2 = ((A_062300 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((P_062300 *) (&gShop))).ids[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284];
       len = Menu_DrawText(9, 14, w2->b + 8, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[29];
-      q = ((u8 *) q) + *(&((struct FileData *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->unk_04);
+      q = ((u8 *) q) + *(&((struct ArchiveFile *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->fileOffsets[0]);
       ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
       Ct_QueueTiles(q, 0x144C0);
       Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
       break;
 
     case 3:
-      w3 = ((O_062300 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_062300 *) &gShop)).ids[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284];
+      w3 = ((O_062300 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_062300 *) (&gShop))).ids[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284];
       len = Menu_DrawText(9, 14, w3->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[30];
       q = ((u8 *) q) + ((s32 *) q)[w3->h[9]];
       ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
       Ct_QueueTiles(q, 0x144C0);
       Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-      k = (*((G_062300 *) &gMenu)).e[(*((P_062300 *) &gShop)).ids[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284]];
+      k = (*((G_062300 *) (&gMenu))).e[(*((P_062300 *) (&gShop))).ids[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284]];
       if (k > 9)
     {
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
@@ -967,11 +967,11 @@ void Shop_BuyConfirmUpdate(s32 mode)
   n++;
   e += n;
   Menu_DrawText(14, 16, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x342, 20);
-  if ((*((K_062300 *) &gInput)).press & 1)
+  if ((*((K_062300 *) (&gInput))).press & 1)
   {
-    if ((*((G_062300 *) &gMenu)).xA == 0)
+    if ((*((G_062300 *) (&gMenu))).xA == 0)
     {
-      switch ((*((P_062300 *) &gShop)).kind[(*((G_062300 *) &gMenu)).x8 + (*((G_062300 *) &gMenu)).x284])
+      switch ((*((P_062300 *) (&gShop))).kind[(*((G_062300 *) (&gMenu))).x8 + (*((G_062300 *) (&gMenu))).x284])
       {
         case 0:
           c = ((I_062300 *) w0)->price;
@@ -981,17 +981,17 @@ void Shop_BuyConfirmUpdate(s32 mode)
           {
             Money_Add(-c);
             m4aSongNumStart(0x79);
-            (*((G_062300 *) &gMenu)).x10 = 3;
+            (*((G_062300 *) (&gMenu))).x10 = 3;
           }
           else
           {
-            (*((G_062300 *) &gMenu)).x10 = 5;
+            (*((G_062300 *) (&gMenu))).x10 = 5;
             m4aSongNumStart(0x7C);
           }
         }
         else
         {
-          (*((G_062300 *) &gMenu)).x10 = 4;
+          (*((G_062300 *) (&gMenu))).x10 = 4;
           m4aSongNumStart(0x7C);
         }
           break;
@@ -1004,17 +1004,17 @@ void Shop_BuyConfirmUpdate(s32 mode)
           {
             Money_Add(-c);
             m4aSongNumStart(0x79);
-            (*((G_062300 *) &gMenu)).x10 = 3;
+            (*((G_062300 *) (&gMenu))).x10 = 3;
           }
           else
           {
-            (*((G_062300 *) &gMenu)).x10 = 5;
+            (*((G_062300 *) (&gMenu))).x10 = 5;
             m4aSongNumStart(0x7C);
           }
         }
         else
         {
-          (*((G_062300 *) &gMenu)).x10 = 4;
+          (*((G_062300 *) (&gMenu))).x10 = 4;
           m4aSongNumStart(0x7C);
         }
           break;
@@ -1027,17 +1027,17 @@ void Shop_BuyConfirmUpdate(s32 mode)
           {
             Money_Add(-c);
             m4aSongNumStart(0x79);
-            (*((G_062300 *) &gMenu)).x10 = 3;
+            (*((G_062300 *) (&gMenu))).x10 = 3;
           }
           else
           {
-            (*((G_062300 *) &gMenu)).x10 = 5;
+            (*((G_062300 *) (&gMenu))).x10 = 5;
             m4aSongNumStart(0x7C);
           }
         }
         else
         {
-          (*((G_062300 *) &gMenu)).x10 = 4;
+          (*((G_062300 *) (&gMenu))).x10 = 4;
           m4aSongNumStart(0x7C);
         }
           break;
@@ -1050,17 +1050,17 @@ void Shop_BuyConfirmUpdate(s32 mode)
           {
             Money_Add(-c);
             m4aSongNumStart(0x79);
-            (*((G_062300 *) &gMenu)).x10 = 3;
+            (*((G_062300 *) (&gMenu))).x10 = 3;
           }
           else
           {
-            (*((G_062300 *) &gMenu)).x10 = 5;
+            (*((G_062300 *) (&gMenu))).x10 = 5;
             m4aSongNumStart(0x7C);
           }
         }
         else
         {
-          (*((G_062300 *) &gMenu)).x10 = 4;
+          (*((G_062300 *) (&gMenu))).x10 = 4;
           m4aSongNumStart(0x7C);
         }
           break;
@@ -1070,14 +1070,14 @@ void Shop_BuyConfirmUpdate(s32 mode)
     }
     else
     {
-      (*((G_062300 *) &gMenu)).x10 = 1;
+      (*((G_062300 *) (&gMenu))).x10 = 1;
       m4aSongNumStart(0x26F);
     }
   }
   else
-    if ((*((K_062300 *) &gInput)).press & 2)
+    if ((*((K_062300 *) (&gInput))).press & 2)
   {
-    (*((G_062300 *) &gMenu)).x10 = 1;
+    (*((G_062300 *) (&gMenu))).x10 = 1;
     m4aSongNumStart(0x26F);
   }
 }
@@ -1745,7 +1745,7 @@ void Shop_SellCategorySelect(void)
   s32 s;
   s32 t;
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-  a += ((struct FileData *) a)->sellCategoryTextOffset;
+  a += ((struct ArchiveFile *) a)->fileOffsets[18];
   e = a;
   n = Menu_DrawText(9, 14, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
   n++;
@@ -1851,7 +1851,7 @@ void Shop_SellListUpdate(s32 arg)
   w1 = 0;
   w2 = 0;
   w3 = 0;
-  t = (struct CharacterInventory *) (&(*((G_063B48 *) &gMenu)).t[(*((G_063B48 *) &gMenu)).cur]);
+  t = (struct CharacterInventory *) (&(*((G_063B48 *) (&gMenu))).t[(*((G_063B48 *) (&gMenu))).cur]);
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
   switch (arg)
   {
@@ -1873,67 +1873,67 @@ void Shop_SellListUpdate(s32 arg)
 
   }
 
-  if ((*((P_063B48 *) &gShop)).n <= 0)
+  if ((*((P_063B48 *) (&gShop))).n <= 0)
   {
     struct FileData *q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
     q = ((u8 *) q) + ((s32 *) q)[23];
     Menu_DrawText(9, 14, q, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
-    if (!((*((K_063B48 *) &gInput)).press & 0xF3))
+    if (!((*((K_063B48 *) (&gInput))).press & 0xF3))
       return;
-    (*((G_063B48 *) &gMenu)).x8 = 0;
-    (*((G_063B48 *) &gMenu)).x284 = 0;
+    (*((G_063B48 *) (&gMenu))).x8 = 0;
+    (*((G_063B48 *) (&gMenu))).x284 = 0;
     if (arg == 0 || arg == 1)
-      (*((G_063B48 *) &gMenu)).x10 = 6;
+      (*((G_063B48 *) (&gMenu))).x10 = 6;
     else
-      (*((G_063B48 *) &gMenu)).x10 = 7;
+      (*((G_063B48 *) (&gMenu))).x10 = 7;
     return;
   }
-  if ((*((K_063B48 *) &gInput)).rep & 0x40)
+  if ((*((K_063B48 *) (&gInput))).rep & 0x40)
   {
-    (*((G_063B48 *) &gMenu)).x8--;
-    if ((*((G_063B48 *) &gMenu)).x8 >= 0 || (*((G_063B48 *) &gMenu)).x284 > 0)
+    (*((G_063B48 *) (&gMenu))).x8--;
+    if ((*((G_063B48 *) (&gMenu))).x8 >= 0 || (*((G_063B48 *) (&gMenu))).x284 > 0)
       m4aSongNumStart(0x78);
-    if ((*((G_063B48 *) &gMenu)).x8 < 0)
+    if ((*((G_063B48 *) (&gMenu))).x8 < 0)
     {
-      if ((*((G_063B48 *) &gMenu)).x284 > 0)
-        (*((G_063B48 *) &gMenu)).x284--;
-      (*((G_063B48 *) &gMenu)).x8 = 0;
+      if ((*((G_063B48 *) (&gMenu))).x284 > 0)
+        (*((G_063B48 *) (&gMenu))).x284--;
+      (*((G_063B48 *) (&gMenu))).x8 = 0;
     }
   }
   else
-    if ((*((K_063B48 *) &gInput)).rep & 0x80)
+    if ((*((K_063B48 *) (&gInput))).rep & 0x80)
   {
-    (*((G_063B48 *) &gMenu)).x8++;
-    if ((*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284 <= (*((P_063B48 *) &gShop)).n - 1)
+    (*((G_063B48 *) (&gMenu))).x8++;
+    if ((*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284 <= (*((P_063B48 *) (&gShop))).n - 1)
       m4aSongNumStart(0x78);
-    if ((*((G_063B48 *) &gMenu)).x8 > 4)
+    if ((*((G_063B48 *) (&gMenu))).x8 > 4)
     {
-      if ((*((G_063B48 *) &gMenu)).x284 + 5 < (*((P_063B48 *) &gShop)).n)
-        (*((G_063B48 *) &gMenu)).x284++;
-      (*((G_063B48 *) &gMenu)).x8 = 4;
+      if ((*((G_063B48 *) (&gMenu))).x284 + 5 < (*((P_063B48 *) (&gShop))).n)
+        (*((G_063B48 *) (&gMenu))).x284++;
+      (*((G_063B48 *) (&gMenu))).x8 = 4;
     }
   }
-  v = (*((K_063B48 *) &gInput)).press & 0x10;
+  v = (*((K_063B48 *) (&gInput))).press & 0x10;
   if (v)
   {
-    if ((*((G_063B48 *) &gMenu)).x284 + 5 < (*((P_063B48 *) &gShop)).n)
+    if ((*((G_063B48 *) (&gMenu))).x284 + 5 < (*((P_063B48 *) (&gShop))).n)
       m4aSongNumStart(0x78);
-    (*((G_063B48 *) &gMenu)).x284 += 5;
-    if ((*((G_063B48 *) &gMenu)).x284 + 5 > (*((P_063B48 *) &gShop)).n)
+    (*((G_063B48 *) (&gMenu))).x284 += 5;
+    if ((*((G_063B48 *) (&gMenu))).x284 + 5 > (*((P_063B48 *) (&gShop))).n)
     {
-      (*((G_063B48 *) &gMenu)).x284 = (*((P_063B48 *) &gShop)).n - 5;
-      if ((*((G_063B48 *) &gMenu)).x284 < 0)
-        (*((G_063B48 *) &gMenu)).x284 = 0;
+      (*((G_063B48 *) (&gMenu))).x284 = (*((P_063B48 *) (&gShop))).n - 5;
+      if ((*((G_063B48 *) (&gMenu))).x284 < 0)
+        (*((G_063B48 *) (&gMenu))).x284 = 0;
     }
   }
   else
-    if ((*((K_063B48 *) &gInput)).press & 0x20)
+    if ((*((K_063B48 *) (&gInput))).press & 0x20)
   {
-    if ((*((G_063B48 *) &gMenu)).x284 > 0)
+    if ((*((G_063B48 *) (&gMenu))).x284 > 0)
       m4aSongNumStart(0x78);
-    (*((G_063B48 *) &gMenu)).x284 -= 5;
-    if ((*((G_063B48 *) &gMenu)).x284 < 0)
-      (*((G_063B48 *) &gMenu)).x284 = 0;
+    (*((G_063B48 *) (&gMenu))).x284 -= 5;
+    if ((*((G_063B48 *) (&gMenu))).x284 < 0)
+      (*((G_063B48 *) (&gMenu))).x284 = 0;
   }
   switch (arg)
   {
@@ -1955,50 +1955,50 @@ void Shop_SellListUpdate(s32 arg)
 
   }
 
-  if ((*((P_063B48 *) &gShop)).n > 0)
+  if ((*((P_063B48 *) (&gShop))).n > 0)
   {
     len = 0;
-    if ((*((G_063B48 *) &gMenu)).x8 > (*((P_063B48 *) &gShop)).n - 1)
-      (*((G_063B48 *) &gMenu)).x8 = (*((P_063B48 *) &gShop)).n - 1;
-    if ((*((G_063B48 *) &gMenu)).x8 > 4)
-      (*((G_063B48 *) &gMenu)).x8 = 4;
-    k = (*((G_063B48 *) &gMenu)).p426 >> 2 & 7;
+    if ((*((G_063B48 *) (&gMenu))).x8 > (*((P_063B48 *) (&gShop))).n - 1)
+      (*((G_063B48 *) (&gMenu))).x8 = (*((P_063B48 *) (&gShop))).n - 1;
+    if ((*((G_063B48 *) (&gMenu))).x8 > 4)
+      (*((G_063B48 *) (&gMenu))).x8 = 4;
+    k = (*((G_063B48 *) (&gMenu))).p426 >> 2 & 7;
     if (k > 4)
       k = 8 - k;
-    Menu_DrawCursorRow(0x1FA, 2, (*((G_063B48 *) &gMenu)).x8, (*((G_063B48 *) &gMenu)).p426);
+    Menu_DrawCursorRow(0x1FA, 2, (*((G_063B48 *) (&gMenu))).x8, (*((G_063B48 *) (&gMenu))).p426);
     switch (arg)
     {
       case 0:
-        w0 = ((I_063B48 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + ((T_063B48 *) t)->a[(*((P_063B48 *) &gShop)).ids[(*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284]];
+        w0 = ((I_063B48 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + ((T_063B48 *) t)->a[(*((P_063B48 *) (&gShop))).ids[(*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284]];
         len = Menu_DrawText(9, 14, ((I_063B48 *) w0)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Shop_DrawWeaponInfo(w0);
         break;
 
       case 1:
-        w1 = ((I_063B48 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + ((T_063B48 *) t)->b[(*((P_063B48 *) &gShop)).ids[(*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284]];
+        w1 = ((I_063B48 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + ((T_063B48 *) t)->b[(*((P_063B48 *) (&gShop))).ids[(*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284]];
         len = Menu_DrawText(9, 14, ((I_063B48 *) w1)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         Shop_DrawArmorInfo(w1);
         break;
 
       case 2:
-        w2 = ((A_063B48 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((G_063B48 *) &gMenu)).d[(*((P_063B48 *) &gShop)).ids[(*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284]];
+        w2 = ((A_063B48 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((G_063B48 *) (&gMenu))).d[(*((P_063B48 *) (&gShop))).ids[(*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284]];
         len = Menu_DrawText(9, 14, w2->b + 8, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[29];
-        q = ((u8 *) q) + *(&((struct FileData *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->unk_04);
+        q = ((u8 *) q) + *(&((struct ArchiveFile *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->fileOffsets[0]);
         ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
         Ct_QueueTiles(q, 0x144C0);
         Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
         break;
 
       case 3:
-        w3 = ((O_063B48 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_063B48 *) &gShop)).ids[(*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284];
+        w3 = ((O_063B48 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_063B48 *) (&gShop))).ids[(*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284];
         len = Menu_DrawText(9, 14, w3->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
         q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[30];
         q = ((u8 *) q) + ((s32 *) q)[w3->h[9]];
         ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
         Ct_QueueTiles(q, 0x144C0);
         Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-        k = (*((G_063B48 *) &gMenu)).e[(*((P_063B48 *) &gShop)).ids[(*((G_063B48 *) &gMenu)).x8 + (*((G_063B48 *) &gMenu)).x284]];
+        k = (*((G_063B48 *) (&gMenu))).e[(*((P_063B48 *) (&gShop))).ids[(*((G_063B48 *) (&gMenu))).x8 + (*((G_063B48 *) (&gMenu))).x284]];
         if (k > 9)
       {
         Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
@@ -2040,21 +2040,21 @@ void Shop_SellListUpdate(s32 arg)
     Menu_DrawText(len + 14, 16, ((u16 *) e) + n, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x348, 20);
   }
   Shop_DrawScrollArrows();
-  if ((*((K_063B48 *) &gInput)).press & 1)
+  if ((*((K_063B48 *) (&gInput))).press & 1)
   {
-    (*((G_063B48 *) &gMenu)).x10 = 9;
-    (*((G_063B48 *) &gMenu)).xA = 1;
+    (*((G_063B48 *) (&gMenu))).x10 = 9;
+    (*((G_063B48 *) (&gMenu))).xA = 1;
     m4aSongNumStart(0x79);
   }
-  if ((*((K_063B48 *) &gInput)).press & 2)
+  if ((*((K_063B48 *) (&gInput))).press & 2)
   {
     m4aSongNumStart(0x26F);
-    (*((G_063B48 *) &gMenu)).x8 = 0;
-    (*((G_063B48 *) &gMenu)).x284 = 0;
+    (*((G_063B48 *) (&gMenu))).x8 = 0;
+    (*((G_063B48 *) (&gMenu))).x284 = 0;
     if (arg == 0 || arg == 1)
-      (*((G_063B48 *) &gMenu)).x10 = 6;
+      (*((G_063B48 *) (&gMenu))).x10 = 6;
     else
-      (*((G_063B48 *) &gMenu)).x10 = 7;
+      (*((G_063B48 *) (&gMenu))).x10 = 7;
   }
 }
 
@@ -2088,7 +2088,7 @@ void Shop_SellConfirmUpdate(s32 arg)
   w3 = 0;
   len = 0;
   pr = 0;
-  t = (struct CharacterInventory *) (&(*((G_064214 *) &gMenu)).t[(*((G_064214 *) &gMenu)).cur]);
+  t = (struct CharacterInventory *) (&(*((G_064214 *) (&gMenu))).t[(*((G_064214 *) (&gMenu))).cur]);
   Money_Get();
   switch (arg)
   {
@@ -2113,65 +2113,65 @@ void Shop_SellConfirmUpdate(s32 arg)
 
   }
 
-  v = (*((K_064214 *) &gInput)).press & 0x10;
+  v = (*((K_064214 *) (&gInput))).press & 0x10;
   if (v)
   {
-    if ((*((G_064214 *) &gMenu)).xA <= 0)
+    if ((*((G_064214 *) (&gMenu))).xA <= 0)
     {
       m4aSongNumStart(0x78);
-      (*((G_064214 *) &gMenu)).xA = 1;
+      (*((G_064214 *) (&gMenu))).xA = 1;
     }
   }
   else
-    if ((*((K_064214 *) &gInput)).press & 0x20)
+    if ((*((K_064214 *) (&gInput))).press & 0x20)
   {
-    if ((*((G_064214 *) &gMenu)).xA > 0)
+    if ((*((G_064214 *) (&gMenu))).xA > 0)
     {
       m4aSongNumStart(0x78);
-      (*((G_064214 *) &gMenu)).xA = 0;
+      (*((G_064214 *) (&gMenu))).xA = 0;
     }
   }
-  k = (*((G_064214 *) &gMenu)).p426 >> 2 & 7;
+  k = (*((G_064214 *) (&gMenu))).p426 >> 2 & 7;
   if (k > 4)
     k = 8 - k;
-  Menu_DrawRowHighlight(0x1FA, 2, (*((G_064214 *) &gMenu)).x8);
+  Menu_DrawRowHighlight(0x1FA, 2, (*((G_064214 *) (&gMenu))).x8);
   {
     s32 x;
-    Oam_AddPriority(0x1FA, 2, (*((G_064214 *) &gMenu)).xA * 40 + (x = k + 88), k + 140, 0x80000000, 0);
+    Oam_AddPriority(0x1FA, 2, (*((G_064214 *) (&gMenu))).xA * 40 + (x = k + 88), k + 140, 0x80000000, 0);
   }
-  Oam_AddPriority(0x20A, 2, (*((G_064214 *) &gMenu)).xA * 32 + 80, 128, 0x40000000, 1);
-  if ((*((G_064214 *) &gMenu)).xA == 1)
-    Oam_AddPriority(0x20A, 2, (*((G_064214 *) &gMenu)).xA * 40 + 80, 128, 0x40000000, 1);
+  Oam_AddPriority(0x20A, 2, (*((G_064214 *) (&gMenu))).xA * 32 + 80, 128, 0x40000000, 1);
+  if ((*((G_064214 *) (&gMenu))).xA == 1)
+    Oam_AddPriority(0x20A, 2, (*((G_064214 *) (&gMenu))).xA * 40 + 80, 128, 0x40000000, 1);
   a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
   switch (arg)
   {
     case 0:
-      w0 = ((I_064214 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + ((T_064214 *) t)->a[(*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]];
+      w0 = ((I_064214 *) (((s32 *) 0x0825C884)[0] + 0x0825C884)) + ((T_064214 *) t)->a[(*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]];
       len = Menu_DrawText(9, 14, ((I_064214 *) w0)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       pr = ((I_064214 *) w0)->price;
       Shop_DrawWeaponInfo(w0);
       break;
 
     case 1:
-      w1 = ((I_064214 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + ((T_064214 *) t)->b[(*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]];
+      w1 = ((I_064214 *) (((s32 *) 0x0825C884)[1] + 0x0825C884)) + ((T_064214 *) t)->b[(*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]];
       len = Menu_DrawText(9, 14, ((I_064214 *) w1)->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       pr = ((I_064214 *) w1)->price;
       Shop_DrawArmorInfo(w1);
       break;
 
     case 2:
-      w2 = ((A_064214 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((G_064214 *) &gMenu)).d[(*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]];
+      w2 = ((A_064214 *) (((s32 *) 0x0825C884)[2] + 0x0825C884)) + (*((G_064214 *) (&gMenu))).d[(*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]];
       len = Menu_DrawText(9, 14, w2->b + 8, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       pr = w2->price;
       q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[29];
-      q = ((u8 *) q) + *(&((struct FileData *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->unk_04);
+      q = ((u8 *) q) + *(&((struct ArchiveFile *) (*((u16 *) (&w2->b[26])) * 4 + ((u8 *) q)))->fileOffsets[0]);
       ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
       Ct_QueueTiles(q, 0x144C0);
       Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
       break;
 
     case 3:
-      w3 = ((O_064214 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284];
+      w3 = ((O_064214 *) (((s32 *) 0x0825C884)[3] + 0x0825C884)) + (*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284];
       len = Menu_DrawText(9, 14, w3->h, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20);
       pr = w3->price;
       q = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[30];
@@ -2179,7 +2179,7 @@ void Shop_SellConfirmUpdate(s32 arg)
       ((s32 (*)(void *a, s32 b, s32 c, s32 d)) Ct_LoadPalettes)(q, 4, 1, 1);
       Ct_QueueTiles(q, 0x144C0);
       Oam_AddPriority(0x226, 4, 48, 120, 0x40000000, 0);
-      k = (*((G_064214 *) &gMenu)).e[(*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]];
+      k = (*((G_064214 *) (&gMenu))).e[(*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]];
       if (k > 9)
     {
       Ct_QueueOneTile(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[17], 0x7AE0, k / 10 + 162);
@@ -2201,13 +2201,13 @@ void Shop_SellConfirmUpdate(s32 arg)
   e += n;
   Menu_DrawText(14, 16, e, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x342, 20);
   Shop_DrawScrollArrows();
-  if ((*((K_064214 *) &gInput)).press & 1)
+  if ((*((K_064214 *) (&gInput))).press & 1)
   {
-    if ((*((G_064214 *) &gMenu)).xA == 0)
+    if ((*((G_064214 *) (&gMenu))).xA == 0)
     {
       if (pr <= 0)
       {
-        (*((G_064214 *) &gMenu)).x10 = 11;
+        (*((G_064214 *) (&gMenu))).x10 = 11;
         m4aSongNumStart(0x7C);
       }
       else
@@ -2218,50 +2218,50 @@ void Shop_SellConfirmUpdate(s32 arg)
         {
           case 0:
             Money_Add(((I_064214 *) w0)->price >> 1);
-            Inventory_RemoveWeapon((*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]);
+            Inventory_RemoveWeapon((*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]);
             break;
 
           case 1:
             Money_Add(((I_064214 *) w1)->price >> 1);
-            Inventory_RemoveArmor((*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]);
+            Inventory_RemoveArmor((*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]);
             break;
 
           case 2:
             Money_Add(w2->price >> 1);
-            Inventory_RemoveAccessory((*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]);
+            Inventory_RemoveAccessory((*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]);
             break;
 
           case 3:
             Money_Add(w3->price >> 1);
-            Inventory_RemoveConsumable((*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284]);
-            k = (*((P_064214 *) &gShop)).ids[(*((G_064214 *) &gMenu)).x8 + (*((G_064214 *) &gMenu)).x284];
-            if ((*((G_064214 *) &gMenu)).f[k] > 0 || (*((G_064214 *) &gMenu)).e[k] > 0)
+            Inventory_RemoveConsumable((*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284]);
+            k = (*((P_064214 *) (&gShop))).ids[(*((G_064214 *) (&gMenu))).x8 + (*((G_064214 *) (&gMenu))).x284];
+            if ((*((G_064214 *) (&gMenu))).f[k] > 0 || (*((G_064214 *) (&gMenu))).e[k] > 0)
             keep = 1;
             break;
 
         }
 
-        (*((G_064214 *) &gMenu)).x10 = 10;
+        (*((G_064214 *) (&gMenu))).x10 = 10;
         if (!keep)
         {
-          (*((P_064214 *) &gShop)).n--;
-          if ((*((P_064214 *) &gShop)).n <= (*((G_064214 *) &gMenu)).xA)
-            (*((G_064214 *) &gMenu)).xA = (*((P_064214 *) &gShop)).n - 1;
-          if ((*((G_064214 *) &gMenu)).x284 > 0 && (*((P_064214 *) &gShop)).n - (*((G_064214 *) &gMenu)).x284 < 5)
-            (*((G_064214 *) &gMenu)).x284--;
+          (*((P_064214 *) (&gShop))).n--;
+          if ((*((P_064214 *) (&gShop))).n <= (*((G_064214 *) (&gMenu))).xA)
+            (*((G_064214 *) (&gMenu))).xA = (*((P_064214 *) (&gShop))).n - 1;
+          if ((*((G_064214 *) (&gMenu))).x284 > 0 && (*((P_064214 *) (&gShop))).n - (*((G_064214 *) (&gMenu))).x284 < 5)
+            (*((G_064214 *) (&gMenu))).x284--;
         }
       }
     }
     else
     {
-      (*((G_064214 *) &gMenu)).x10 = 8;
+      (*((G_064214 *) (&gMenu))).x10 = 8;
       m4aSongNumStart(0x26F);
     }
   }
   else
-    if ((*((K_064214 *) &gInput)).press & 2)
+    if ((*((K_064214 *) (&gInput))).press & 2)
   {
-    (*((G_064214 *) &gMenu)).x10 = 8;
+    (*((G_064214 *) (&gMenu))).x10 = 8;
     m4aSongNumStart(0x26F);
   }
 }
@@ -2298,7 +2298,7 @@ void Shop_SellThanksUpdate(s32 arg0)
   if (gShop.listCount > 0)
   {
     a = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[77];
-    a += ((struct FileData *) a)->sellThanksTextOffset;
+    a += ((struct ArchiveFile *) a)->fileOffsets[21];
     p = a;
     n = Menu_DrawText(9, 14, p, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x312, 20) + 1;
     p += n;

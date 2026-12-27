@@ -362,9 +362,9 @@ void TimeAttack_DrawCourseList(struct TimeAttackWork *arg0)
 
 }
 
-s32 LoadGraphicsToBg(struct FileData *arg0, struct FileData *arg1, s32 arg2, s32 arg3)
+s32 LoadGraphicsToBg(struct CtHeader *arg0, struct FileData *arg1, s32 arg2, s32 arg3)
 {
-  if (0x5443 != arg0->unk_00)
+  if (0x5443 != arg0->magic)
   {
     BytePair_Decompress(arg0, arg1);
   }
@@ -400,7 +400,7 @@ void TimeAttack_DrawScrollArrows(struct TimeAttackCourseMenu *arg0)
   }
 }
 
-void TimeAttack_FormatTime(u32 arg0, struct FileData *arg1)
+void TimeAttack_FormatTime(u32 arg0, u16 *arg1)
 {
   u16 a = Text_GetSymbol10();
   u16 b = Text_GetSymbol0();
@@ -427,7 +427,7 @@ void TimeAttack_FormatTime(u32 arg0, struct FileData *arg1)
       ((u16 *) arg1)[2] = c;
       Text_FormatNumber(59, 2, ((u16 *) arg1) + 3);
       ((u16 *) arg1)[5] = d;
-      Text_FormatNumber(99, 2, &arg1->unk_0C);
+      Text_FormatNumber(99, 2, &arg1[6]);
     }
     else
     {
@@ -435,7 +435,7 @@ void TimeAttack_FormatTime(u32 arg0, struct FileData *arg1)
       ((u16 *) arg1)[2] = c;
       Text_FormatNumber(arg0 / 60 % 60, 2, ((u16 *) arg1) + 3);
       ((u16 *) arg1)[5] = d;
-      Text_FormatNumber(arg0 % 60 * 100 / 60, 2, &arg1->unk_0C);
+      Text_FormatNumber(arg0 % 60 * 100 / 60, 2, &arg1[6]);
       if (((u16 *) arg1)[0] == a)
       {
         ((u16 *) arg1)[0] = b;
@@ -521,7 +521,7 @@ void TimeAttack_StateInit(struct TimeAttackInitWork *arg0)
   LoadGraphicsToBg(Archive_GetFile(arg0->graphicsArchive, 3), ((u8 *) arg0) + 0x19D4, 0x3880, 14);
   StoryText_InitForObj(((u8 *) arg0) + 0x478, ((u8 *) arg0) + 0x4D4, 0);
   TimeAttack_BuildCourseList(arg0);
-  arg0->placeholderChar = Archive_GetFile(arg0->textArchive, 14)->unk_00;
+  arg0->placeholderChar = *((u16 *) Archive_GetFile(arg0->textArchive, 14));
   if (arg0->returnedFromCourse != 0)
   {
     v = TimeAttack_LoadMenuState();

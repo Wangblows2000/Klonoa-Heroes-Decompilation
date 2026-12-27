@@ -24,20 +24,20 @@ s8 Sprite_GetFrame(struct Sprite *arg0)
 
 s32 Sprite_GetLastFrame(struct Sprite *arg0)
 {
-  return ((s16) arg0->animData->unk_02) - 1;
+  return ((s16) arg0->animData->frameCount) - 1;
 }
 
 void Sprite_Animate(struct Sprite *p, s32 b)
 {
   if (gInput.pauseFlags[0] != 0 && gInput.pauseFlags[2] == 0)
     return;
-  *((s16 *) &gSpriteAffineAttr0) = 0;
-  *((s16 *) &gSpriteAffineAttr1) = 0;
+  *((s16 *) (&gSpriteAffineAttr0)) = 0;
+  *((s16 *) (&gSpriteAffineAttr1)) = 0;
   if (p->flags & 0x20)
     return;
   p->flags &= 0xFFBF;
   p->frameTimer++;
-  if (p->frameTimer < *((s8 *) (&p->frameData->unk_02)))
+  if (p->frameTimer < *((s8 *) (&p->frameData->duration)))
     return;
   p->flags &= 0xFF7F;
   p->flags |= 0x40;
@@ -48,81 +48,81 @@ void Sprite_Animate(struct Sprite *p, s32 b)
     if (p->frame == 0)
       p->flags |= 0x80;
     if (p->frame < 0)
-      p->frame = ((s16) p->animData->unk_02) - 1;
+      p->frame = ((s16) p->animData->frameCount) - 1;
   }
   else
   {
     p->frame++;
-    if (p->frame == ((s16) p->animData->unk_02) - 1)
+    if (p->frame == ((s16) p->animData->frameCount) - 1)
       p->flags |= 0x80;
-    if (p->frame == ((s16) p->animData->unk_02))
+    if (p->frame == ((s16) p->animData->frameCount))
       p->frame = 0;
   }
   Sprite_UpdateFramePtr(p, b);
 }
 
-s32 SpritePart_GetDoubleSizePos(struct FileData *arg0, s16 x, s16 y, u16 *ox, u16 *oy)
+s32 SpritePart_GetDoubleSizePos(struct SpritePart *arg0, s16 x, s16 y, u16 *ox, u16 *oy)
 {
-  switch ((*((u16 *) (&arg0->unk_04)) << 16 | arg0->unk_02 & 0xFF00) & 0xC000C000)
+  switch ((arg0->attr1 << 16 | arg0->attr0 & 0xFF00) & 0xC000C000)
   {
     case 0x00000000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 4 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 4 & 0xFF;
+      *ox = x + arg0->x - 4 & 0x1FF;
+      *oy = y + arg0->y - 4 & 0xFF;
       break;
 
     case 0x40000000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 8 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 8 & 0xFF;
+      *ox = x + arg0->x - 8 & 0x1FF;
+      *oy = y + arg0->y - 8 & 0xFF;
       break;
 
     case 0x80000000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 16 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 16 & 0xFF;
+      *ox = x + arg0->x - 16 & 0x1FF;
+      *oy = y + arg0->y - 16 & 0xFF;
       break;
 
     case 0xC0000000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 32 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 32 & 0xFF;
+      *ox = x + arg0->x - 32 & 0x1FF;
+      *oy = y + arg0->y - 32 & 0xFF;
       break;
 
     case 0x00004000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 8 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 4 & 0xFF;
+      *ox = x + arg0->x - 8 & 0x1FF;
+      *oy = y + arg0->y - 4 & 0xFF;
       break;
 
     case 0x40004000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 16 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 4 & 0xFF;
+      *ox = x + arg0->x - 16 & 0x1FF;
+      *oy = y + arg0->y - 4 & 0xFF;
       break;
 
     case 0x80004000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 16 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 8 & 0xFF;
+      *ox = x + arg0->x - 16 & 0x1FF;
+      *oy = y + arg0->y - 8 & 0xFF;
       break;
 
     case 0xC0004000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 32 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 16 & 0xFF;
+      *ox = x + arg0->x - 32 & 0x1FF;
+      *oy = y + arg0->y - 16 & 0xFF;
       break;
 
     case 0x00008000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 4 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 8 & 0xFF;
+      *ox = x + arg0->x - 4 & 0x1FF;
+      *oy = y + arg0->y - 8 & 0xFF;
       break;
 
     case 0x40008000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 4 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 16 & 0xFF;
+      *ox = x + arg0->x - 4 & 0x1FF;
+      *oy = y + arg0->y - 16 & 0xFF;
       break;
 
     case 0x80008000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 8 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 16 & 0xFF;
+      *ox = x + arg0->x - 8 & 0x1FF;
+      *oy = y + arg0->y - 16 & 0xFF;
       break;
 
     case 0xC0008000:
-      *ox = x + *((s8 *) (&arg0->unk_00)) - 16 & 0x1FF;
-      *oy = y + M2C_FIELD(arg0, s8 *, 1) - 32 & 0xFF;
+      *ox = x + arg0->x - 16 & 0x1FF;
+      *oy = y + arg0->y - 32 & 0xFF;
       break;
 
   }
@@ -180,18 +180,18 @@ s32 Sprite_Draw(struct Sprite *p, struct Vec3 *v, s32 c)
   if (p->shadowSize)
     Shadow_Draw(sx, sz, p->shadowSize);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + ((struct SpritePart *) o)->x & 0x1FF;
+      at.yBits = sz + ((struct SpritePart *) o)->y - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
+      Oam_AddSortedRaw(((struct SpritePart *) o)->attr0 & 0xFF00 | at.yBits, ((struct SpritePart *) o)->attr1 | at.xBits, ((struct SpritePart *) o)->attr2 | t | p->palette << 12, ((s8) ((struct SpritePart *) o)->attr0) + sz + p->priorityOffset);
     }
   }
 
@@ -250,18 +250,18 @@ s32 Sprite_DrawWithMargin(struct Sprite *p, struct Vec3 *v, s32 c, s32 m)
     Shadow_Draw(sx, sz, p->shadowSize);
   }
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + ((struct SpritePart *) o)->x & 0x1FF;
+      at.yBits = sz + ((struct SpritePart *) o)->y - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
+      Oam_AddSortedRaw(((struct SpritePart *) o)->attr0 & 0xFF00 | at.yBits, ((struct SpritePart *) o)->attr1 | at.xBits, ((struct SpritePart *) o)->attr2 | t | p->palette << 12, ((s8) ((struct SpritePart *) o)->attr0) + sz + p->priorityOffset);
     }
   }
 
@@ -290,18 +290,18 @@ s32 Sprite_DrawAtPacked(struct Sprite *p, s32 pos, s32 c)
   if (p->direction != c)
     Sprite_SetDirection(p, c);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (((s16) r) >= 0)
     {
-      *((u16 *) (&at.xBits)) = x + *((s8 *) (&((struct FileData *) o)->unk_00));
-      at.yBits = y + M2C_FIELD((struct FileData *) o, s8 *, 1);
+      *((u16 *) (&at.xBits)) = x + ((struct SpritePart *) o)->x;
+      at.yBits = y + ((struct SpritePart *) o)->y;
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits, *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, ((s8) ((struct FileData *) o)->unk_02) + y + p->priorityOffset);
+      Oam_AddSortedRaw(((struct SpritePart *) o)->attr0 & 0xFF00 | at.yBits, ((struct SpritePart *) o)->attr1 | at.xBits, ((struct SpritePart *) o)->attr2 | t | p->palette << 12, ((s8) ((struct SpritePart *) o)->attr0) + y + p->priorityOffset);
     }
   }
 
@@ -325,21 +325,21 @@ s32 Sprite_DrawScreenBlend(struct Sprite *p, s32 sx, s32 sz, s32 c)
   if (p->direction != c)
     Sprite_SetDirection(p, c);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + ((struct SpritePart *) o)->x & 0x1FF;
+      at.yBits = sz + ((struct SpritePart *) o)->y & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits;
-        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
+        u16 a = ((struct SpritePart *) o)->attr0 & 0xFF00 | at.yBits;
+        u16 b = ((struct SpritePart *) o)->attr1 | at.xBits;
+        u16 w = ((struct SpritePart *) o)->attr2 | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);
@@ -363,7 +363,7 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
     volatile u16 x;
   } at;
   u8 *tl;
-  struct FileData *o;
+  struct SpritePart *o;
   s32 i;
   s32 t;
   s16 r;
@@ -399,17 +399,17 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
     Sprite_SetDirection(p, c);
   if (p->shadowSize)
     Shadow_Draw(sx, sz, p->shadowSize);
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
   {
-    u16 q = sx + *((s8 *) (&o->unk_00)) & 0x1FF;
-    ((struct OamPosition *) &at)->xBits = q;
+    u16 q = sx + o->x & 0x1FF;
+    ((struct OamPosition *) (&at))->xBits = q;
   }
-  ((struct OamPosition *) &at)->yBits = sz + M2C_FIELD(o, s8 *, 1) - y & 0xFF;
+  ((struct OamPosition *) (&at))->yBits = sz + o->y - y & 0xFF;
   p->palette = pal;
   {
-    u16 a = o->unk_02 & 0xFF00 | ((struct OamPosition *) &at)->yBits;
-    u16 b = *((u16 *) (&o->unk_04)) | ((struct OamPosition *) &at)->xBits;
-    u16 w = attr | M2C_FIELD(o, u16 *, 6) | p->palette << 12;
+    u16 a = o->attr0 & 0xFF00 | ((struct OamPosition *) (&at))->yBits;
+    u16 b = o->attr1 | ((struct OamPosition *) (&at))->xBits;
+    u16 w = attr | o->attr2 | p->palette << 12;
     if (hi)
     {
       w &= 0xF3FF;
@@ -418,7 +418,7 @@ s32 Sprite_DrawPartWithTile(struct Sprite *p, struct Vec3 *v, s32 c, s32 attr, s
     }
     else
     {
-      Oam_AddSortedRaw(a, b, w, ((s8) o->unk_02) + sz + p->priorityOffset);
+      Oam_AddSortedRaw(a, b, w, ((s8) o->attr0) + sz + p->priorityOffset);
     }
   }
   {
@@ -476,12 +476,12 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
     Shadow_Draw(sx, sz, p->shadowSize);
   }
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
   new_var = 0x80000000;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
@@ -491,15 +491,15 @@ s32 Sprite_DrawAffine(struct Sprite *p, struct Vec3 *v, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+        ax = sx + ((struct SpritePart *) o)->x & 0x1FF;
+        ay = sz + ((struct SpritePart *) o)->y - y & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | ax | gSpriteAffineAttr1;
-        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
-        Oam_AddSortedRaw(a, b, w, ((s8) ((struct FileData *) o)->unk_02) + sz + p->priorityOffset);
+        u16 a = ((struct SpritePart *) o)->attr0 & 0xFF00 | ay | gSpriteAffineAttr0;
+        u16 b = ((struct SpritePart *) o)->attr1 | ax | gSpriteAffineAttr1;
+        u16 w = ((struct SpritePart *) o)->attr2 | t | p->palette << 12;
+        Oam_AddSortedRaw(a, b, w, ((s8) ((struct SpritePart *) o)->attr0) + sz + p->priorityOffset);
       }
     }
   }
@@ -526,11 +526,11 @@ s32 Sprite_DrawScreen(struct Sprite *p, s32 sx, s32 sz, s32 c)
   if (p->direction != c)
     Sprite_SetDirection(p, c);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
@@ -540,11 +540,11 @@ s32 Sprite_DrawScreen(struct Sprite *p, s32 sx, s32 sz, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) & 0xFF;
+        ax = sx + ((struct SpritePart *) o)->x & 0x1FF;
+        ay = sz + ((struct SpritePart *) o)->y & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
-      Oam_AddSortedRaw(((struct FileData *) o)->unk_02 & 0xFF00 | ay, *((u16 *) (&((struct FileData *) o)->unk_04)) | ax, M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12, sz + ((s8) ((struct FileData *) o)->unk_02) + p->priorityOffset);
+      Oam_AddSortedRaw(((struct SpritePart *) o)->attr0 & 0xFF00 | ay, ((struct SpritePart *) o)->attr1 | ax, ((struct SpritePart *) o)->attr2 | t | p->palette << 12, sz + ((s8) ((struct SpritePart *) o)->attr0) + p->priorityOffset);
     }
   }
 
@@ -599,22 +599,22 @@ s32 Sprite_DrawBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   if (p->shadowSize)
     Shadow_Draw(sx, sz, p->shadowSize);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  o += M2C_FIELD(p->frameData, s8 *, 3) - 1;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o--)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  o += p->frameData->partCount - 1;
+  for (i = 0; i < p->frameData->partCount; i++, o--)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
-      *((u16 *) (&at.xBits)) = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-      at.yBits = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+      *((u16 *) (&at.xBits)) = sx + ((struct SpritePart *) o)->x & 0x1FF;
+      at.yBits = sz + ((struct SpritePart *) o)->y - y & 0xFF;
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | at.yBits;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | at.xBits;
-        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
+        u16 a = ((struct SpritePart *) o)->attr0 & 0xFF00 | at.yBits;
+        u16 b = ((struct SpritePart *) o)->attr1 | at.xBits;
+        u16 w = ((struct SpritePart *) o)->attr2 | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);
@@ -673,12 +673,12 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
   if (p->shadowSize)
     Shadow_Draw(sx, sz, p->shadowSize);
   p->paletteSlotsUsed = 0;
-  tl = ((u8 *) p->file) + p->file->unk_10;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  o += M2C_FIELD(p->frameData, s8 *, 3) - 1;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o--)
+  tl = ((u8 *) p->file) + p->file->tileSetOffset;
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  o += p->frameData->partCount - 1;
+  for (i = 0; i < p->frameData->partCount; i++, o--)
   {
-    r = ObjTiles_Load(((u8 *) tl) + ((struct FileData *) o)->unk_0C, M2C_FIELD((struct FileData *) o, u16 *, 0xA));
+    r = ObjTiles_Load(((u8 *) tl) + ((struct SpritePart *) o)->tileOffset, ((struct SpritePart *) o)->tileLength);
     t = (u16) r;
     if (r >= 0)
     {
@@ -688,14 +688,14 @@ s32 Sprite_DrawAffineBlend(struct Sprite *p, struct Vec3 *v, s32 c)
       }
       else
       {
-        ax = sx + *((s8 *) (&((struct FileData *) o)->unk_00)) & 0x1FF;
-        ay = sz + M2C_FIELD((struct FileData *) o, s8 *, 1) - y & 0xFF;
+        ax = sx + ((struct SpritePart *) o)->x & 0x1FF;
+        ay = sz + ((struct SpritePart *) o)->y - y & 0xFF;
       }
       SpritePart_ApplyPalette(p, o);
       {
-        u16 a = ((struct FileData *) o)->unk_02 & 0xFF00 | ay | gSpriteAffineAttr0;
-        u16 b = *((u16 *) (&((struct FileData *) o)->unk_04)) | ax | gSpriteAffineAttr1;
-        u16 w = M2C_FIELD((struct FileData *) o, u16 *, 6) | t | p->palette << 12;
+        u16 a = ((struct SpritePart *) o)->attr0 & 0xFF00 | ay | gSpriteAffineAttr0;
+        u16 b = ((struct SpritePart *) o)->attr1 | ax | gSpriteAffineAttr1;
+        u16 w = ((struct SpritePart *) o)->attr2 | t | p->palette << 12;
         w &= 0xF3FF;
         w |= 0x400;
         Oam_AddRaw(a, b, w);

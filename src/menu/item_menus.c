@@ -749,13 +749,13 @@ void AccessoryMenu_Update(void)
 
 void OrganizeMenu_LoadCategoryButton(struct FileData *a, s32 b)
 {
-  struct FileData *p = a;
+  struct ArchiveFile *p = a;
   s32 o;
   struct FileData *q;
-  Ct_LoadObjTiles(((u8 *) p) + p->unk_04, b, 1);
-  q = ((u8 *) p) + ((s32) p->unk_08);
+  Ct_LoadObjTiles(((u8 *) p) + p->fileOffsets[0], b, 1);
+  q = ((u8 *) p) + p->fileOffsets[1];
   Ct_LoadObjTiles(q, b + 0x100, 1);
-  o = p->unk_0C;
+  o = p->fileOffsets[2];
   q = ((u8 *) p) + o;
   b += 0x180;
   Ct_LoadObjTiles(q, b, 1);
@@ -857,7 +857,7 @@ void OrganizeMenu_DrawListCursor(s32 arg0)
 
 void OrganizeMenu_Init(void)
 {
-  struct FileData *p;
+  struct ArchiveFile *p;
   gUnk_03002F94 = 0;
   IoRegs_Set(0x4000000, 0x1360);
   IoRegs_Set(0x4000008, 0x704);
@@ -889,8 +889,8 @@ void OrganizeMenu_Init(void)
   Ct_LoadBgTiles(p, 0x6940, 1);
   Menu_LoadCharacterGraphics();
   p = *((s32 *) 0x0828FDD0) + 0x0828FD20;
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 7, 0, 0);
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 8, 1, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 7, 0, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 8, 1, 0);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDE4) + 0x0828FD20, 0x7CC0, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDE8) + 0x0828FD20, 0x7E40, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDEC) + 0x0828FD20, 0x7FC0, 1);
@@ -926,12 +926,12 @@ void OrganizeMenu_Init(void)
 
 void OrganizeMenu_CategoryInit(void)
 {
-  struct FileData *temp_r5;
-  temp_r5 = gUiPackOrganizeCategoryBgOffset + ((u8 *) &gUiPack);
+  struct ArchiveFile *temp_r5;
+  temp_r5 = gUiPackOrganizeCategoryBgOffset + ((u8 *) (&gUiPack));
   Ct_DrawMapToScreenblock(temp_r5, 0x14A, 0xE, 6, 0U, 0);
-  temp_r5 = gUiPackWeaponButtonOffset + ((u8 *) &gUiPack);
-  Ct_LoadOnePalette(((u8 *) temp_r5) + temp_r5->unk_04, 0xB, 0, 1);
-  Ct_LoadOnePalette(((u8 *) temp_r5) + temp_r5->unk_04, 0xA, 1, 1);
+  temp_r5 = gUiPackWeaponButtonOffset + ((u8 *) (&gUiPack));
+  Ct_LoadOnePalette(((u8 *) temp_r5) + temp_r5->fileOffsets[0], 0xB, 0, 1);
+  Ct_LoadOnePalette(((u8 *) temp_r5) + temp_r5->fileOffsets[0], 0xA, 1, 1);
   gMenu.subState = 1;
 }
 
@@ -2932,7 +2932,7 @@ void CustomMenu_Update(void)
 
 void SaveMenu_Init(void)
 {
-  struct FileData *p;
+  struct ArchiveFile *p;
   s32 t1;
   s32 t2;
   s32 t3;
@@ -2978,8 +2978,8 @@ void SaveMenu_Init(void)
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[78] + ((s32 *) (((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[78]))[14];
   Ct_LoadBgTiles(p, 0xA600, 1);
   p = ((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[44];
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 4, 0, 0);
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 5, 1, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 4, 0, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 5, 1, 0);
   Ct_LoadBgTiles(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[51], 0xA2C0, 1);
   Ct_LoadBgTiles(((u8 *) 0x0828FD20) + ((s32 *) 0x0828FD20)[52], 0xA440, 1);
   Menu_LoadDigitTiles();
@@ -3007,8 +3007,8 @@ void SaveMenu_ReturnToTitleConfirm(void)
   s32 a;
   s32 b;
   Menu_ClearTilemapBuffer((u8 *) ((struct MenuWork *) gSharedWork));
-  q = gUnk_0828FE58 + ((u8 *) &gUiPack);
-  q += ((struct FileData *) q)->returnToTitleTextOffset;
+  q = gUnk_0828FE58 + ((u8 *) (&gUiPack));
+  q += ((struct ArchiveFile *) q)->fileOffsets[14];
   p = q;
   n = Menu_DrawText(10, 4, p, (u8 *) ((struct MenuWork *) gSharedWork), 1, 0x332, 17);
   n++;

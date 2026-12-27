@@ -657,11 +657,11 @@ void CutsceneMode_Init(void)
   gUnk_03000072 = 0;
   h = gDecompressionBuffer;
   gCutsceneWorkSize = Story_InitWork(h);
-  *((Hd_0341F4 **) &gCutsceneWork) = h;
+  *((Hd_0341F4 **) (&gCutsceneWork)) = h;
   h = gCutsceneWorkSize + ((u8 *) h);
   gCutsceneWorkSize = Story_AllocBuffers(h);
   Story_InitVideo(1, 1);
-  StoryBg_Load(0, 1, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_10, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_14, ((struct FileData *) (*((Hd_0341F4 **) &gCutsceneWork)))->unk_1C, &b, &c, &a, 0);
+  StoryBg_Load(0, 1, ((struct StoryBuffers *) (*((Hd_0341F4 **) (&gCutsceneWork))))->bgTileBuffer, ((struct StoryBuffers *) (*((Hd_0341F4 **) (&gCutsceneWork))))->bgMapBuffer, ((struct StoryBuffers *) (*((Hd_0341F4 **) (&gCutsceneWork))))->decompressBuffer, &b, &c, &a, 0);
 }
 
 void CutsceneMode_StateNop(void)

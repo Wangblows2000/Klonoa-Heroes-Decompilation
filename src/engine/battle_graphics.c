@@ -818,19 +818,19 @@ s32 BytePair_Decompress(u32 *arg0, s32 arg1)
   return o;
 }
 
-s16 Ct_GetWidth(struct FileData *arg0)
+s16 Ct_GetWidth(struct CtHeader *arg0)
 {
-  return arg0->unk_02;
+  return arg0->width;
 }
 
-s16 Ct_GetHeight(struct FileData *arg0)
+s16 Ct_GetHeight(struct CtHeader *arg0)
 {
-  return *((s16 *) (&arg0->unk_04));
+  return arg0->height;
 }
 
-s16 Ct_GetTileSetWidth(struct FileData *arg0)
+s16 Ct_GetTileSetWidth(struct CtHeader *arg0)
 {
-  return *((s16 *) (&arg0->unk_0C));
+  return arg0->tileCount;
 }
 
 s16 Ct_GetTileSetHeight(u8 *arg0)
@@ -838,9 +838,9 @@ s16 Ct_GetTileSetHeight(u8 *arg0)
   return M2C_FIELD(arg0, s16 *, 0xE);
 }
 
-s32 Ct_GetTileSize(struct FileData *arg0)
+s32 Ct_GetTileSize(struct CtHeader *arg0)
 {
-  return arg0->unk_10;
+  return arg0->tileSetSize;
 }
 
 s32 Ct_GetMapSize(u8 *arg0)
@@ -858,109 +858,109 @@ u8 Ct_GetBpp(struct FileData *arg0)
   return M2C_FIELD(arg0, u8 *, 6);
 }
 
-struct FileData *Ct_GetTiles(struct FileData *arg0)
+struct FileData *Ct_GetTiles(struct CtHeader *arg0)
 {
-  return ((u8 *) arg0) + arg0->unk_14;
+  return ((u8 *) arg0) + arg0->tileSetOffset;
 }
 
-struct FileData *Ct_GetMap(struct FileData *arg0)
+struct FileData *Ct_GetMap(struct CtHeader *arg0)
 {
-  return ((u8 *) arg0) + ((s32) arg0->unk_1C);
+  return ((u8 *) arg0) + arg0->tilemapOffset;
 }
 
-struct FileData *Ct_GetPalettes(struct FileData *arg0)
+struct FileData *Ct_GetPalettes(struct CtHeader *arg0)
 {
-  return ((u8 *) arg0) + ((s32) arg0->unk_08);
+  return ((u8 *) arg0) + arg0->paletteOffset;
 }
 
 struct D_04E594 { u32 s, d, c; };
 
-s32 Ct_LoadBgTiles(struct FileData *a, u32 b, s32 c)
+s32 Ct_LoadBgTiles(struct CtHeader *a, u32 b, s32 c)
 {
   b += 0x6000000;
   if (c)
   {
     volatile struct D_04E594 *d = 0x40000D4;
-    d->s = ((u8 *) a) + a->unk_14;
+    d->s = ((u8 *) a) + a->tileSetOffset;
     d->d = b;
-    d->c = a->unk_10 / 4 | 0x84000000;
+    d->c = a->tileSetSize / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + a->unk_14, b, a->unk_10 / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->tileSetOffset, b, a->tileSetSize / 4 & 0x1FFFFF | 0x4000000);
   }
-  return a->unk_10;
+  return a->tileSetSize;
 }
 
 struct D_04E5EC { u32 s, d, c; };
 
-s32 Ct_LoadObjTiles(struct FileData *a, u32 b, s32 c)
+s32 Ct_LoadObjTiles(struct CtHeader *a, u32 b, s32 c)
 {
   b += 0x6010000;
   if (c)
   {
     volatile struct D_04E5EC *d = 0x40000D4;
-    d->s = ((u8 *) a) + a->unk_14;
+    d->s = ((u8 *) a) + a->tileSetOffset;
     d->d = b;
-    d->c = a->unk_10 / 4 | 0x84000000;
+    d->c = a->tileSetSize / 4 | 0x84000000;
     d->c;
   }
   else
   {
-    CpuSet(((u8 *) a) + a->unk_14, b, a->unk_10 / 4 & 0x1FFFFF | 0x4000000);
+    CpuSet(((u8 *) a) + a->tileSetOffset, b, a->tileSetSize / 4 & 0x1FFFFF | 0x4000000);
   }
-  return a->unk_10;
+  return a->tileSetSize;
 }
 
-s32 Ct_LoadBgTilesShiftPalette(struct FileData *a, u32 b, s32 c, s32 d)
+s32 Ct_LoadBgTilesShiftPalette(struct CtHeader *a, u32 b, s32 c, s32 d)
 {
   u32 *p;
   u8 *q;
   s32 i;
-  if (M2C_FIELD(a, u8 *, 6) != 8)
+  if (a->bitsPerPixel != 8)
   {
     return 0;
   }
   p = b + 0x6000000;
-  q = ((u8 *) a) + a->unk_14;
+  q = ((u8 *) a) + a->tileSetOffset;
   c <<= 4;
-  for (i = 0; i < a->unk_10; i += 4)
+  for (i = 0; i < a->tileSetSize; i += 4)
   {
-    *(p++) = *((u8 *) (&((struct FileData *) q)->unk_00)) + c & 0xFF | (M2C_FIELD((struct FileData *) q, u8 *, 1) + c & 0xFF) << 8 | (*((u8 *) (&((struct FileData *) q)->unk_02)) + c & 0xFF) << 16 | (M2C_FIELD((struct FileData *) q, u8 *, 3) + c & 0xFF) << 24;
+    *(p++) = *((u8 *) (&(*((u16 *) q)))) + c & 0xFF | (M2C_FIELD((struct FileData *) q, u8 *, 1) + c & 0xFF) << 8 | (*((u8 *) (&((u16 *) q)[1])) + c & 0xFF) << 16 | (M2C_FIELD((struct FileData *) q, u8 *, 3) + c & 0xFF) << 24;
     q += 4;
   }
 
-  return a->unk_10;
+  return a->tileSetSize;
 }
 
-s32 Ct_LoadBgTilesShiftPaletteKeep0(struct FileData *a, s32 b, s32 c)
+s32 Ct_LoadBgTilesShiftPaletteKeep0(struct CtHeader *a, s32 b, s32 c)
 {
   u32 *o;
   u8 *p;
   s32 i;
   u32 v;
-  if (M2C_FIELD(a, u8 *, 6) != 8)
+  if (a->bitsPerPixel != 8)
   {
     return 0;
   }
   o = b + 0x6000000;
-  p = ((u8 *) a) + a->unk_14;
+  p = ((u8 *) a) + a->tileSetOffset;
   c <<= 4;
-  for (i = 0; i < a->unk_10; i += 4)
+  for (i = 0; i < a->tileSetSize; i += 4)
   {
     v = 0;
-    if (*((u8 *) (&((struct FileData *) p)->unk_00)))
+    if (*((u8 *) (&(*((u16 *) p)))))
     {
-      v = *((u8 *) (&((struct FileData *) p)->unk_00)) + c & 0xFF;
+      v = *((u8 *) (&(*((u16 *) p)))) + c & 0xFF;
     }
     if (M2C_FIELD((struct FileData *) p, u8 *, 1))
     {
       v |= (M2C_FIELD((struct FileData *) p, u8 *, 1) + c & 0xFF) << 8;
     }
-    if (*((u8 *) (&((struct FileData *) p)->unk_02)))
+    if (*((u8 *) (&((u16 *) p)[1])))
     {
-      v |= (*((u8 *) (&((struct FileData *) p)->unk_02)) + c & 0xFF) << 16;
+      v |= (*((u8 *) (&((u16 *) p)[1])) + c & 0xFF) << 16;
     }
     if (M2C_FIELD((struct FileData *) p, u8 *, 3))
     {
@@ -970,12 +970,12 @@ s32 Ct_LoadBgTilesShiftPaletteKeep0(struct FileData *a, s32 b, s32 c)
     p += 4;
   }
 
-  return a->unk_10;
+  return a->tileSetSize;
 }
 
 struct D_04E710 { u32 s, d, c; };
 
-s32 Ct_CopyMap(struct CtInfo2 *a, void *b, s32 c)
+s32 Ct_CopyMap(struct CtHeader *a, void *b, s32 c)
 {
   if (c)
   {
@@ -994,7 +994,7 @@ s32 Ct_CopyMap(struct CtInfo2 *a, void *b, s32 c)
 
 s32 Ct_DrawMapToScreenblock(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-  struct FileData *m = arg0;
+  struct CtHeader *m = arg0;
   u16 *s;
   u16 *d;
   s32 w;
@@ -1005,34 +1005,34 @@ s32 Ct_DrawMapToScreenblock(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3,
   s32 t;
   int new_var;
   s32 ret;
-  s = ((u8 *) m) + ((s32) m->unk_1C);
+  s = ((u8 *) m) + m->tilemapOffset;
   arg4 &= 0x1F;
   arg5 &= 0x1F;
-  w = ((s16) m->unk_02) / 8;
-  h = *((s16 *) (&m->unk_04)) / 8;
+  w = m->width / 8;
+  h = m->height / 8;
   arg3 &= 0x1F;
   t = arg3 << 11;
   arg4 = arg4 * 2 + 0x06000000;
   base = t + arg4 + (arg5 << 6);
   i = 0;
-  ret = m->unk_18;
+  ret = m->tilemapSize;
   for (; i < h; i++)
   {
     d = base + i * 64;
     for (j = 0; j < w; j++, s++, d++)
     {
-      new_var = (((struct FileData *) s)->unk_00 & 0x3FF) + arg1 & 0x3FF | ((((struct FileData *) s)->unk_00 >> 12) + arg2 & 0xF) << 12 | ((struct FileData *) s)->unk_00 & 0xC00;
+      new_var = (*((u16 *) s) & 0x3FF) + arg1 & 0x3FF | ((*((u16 *) s) >> 12) + arg2 & 0xF) << 12 | *((u16 *) s) & 0xC00;
       *d = new_var;
     }
 
   }
 
-  return m->unk_18;
+  return m->tilemapSize;
 }
 
 s32 Ct_DrawMapToVram(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct FileData *m = arg0;
+  struct CtHeader *m = arg0;
   u16 *s;
   u16 *d;
   s32 h;
@@ -1041,25 +1041,25 @@ s32 Ct_DrawMapToVram(struct FileData *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 i;
   s32 j;
   s32 ret;
-  s = ((u8 *) m) + ((s32) m->unk_1C);
-  w = ((s16) m->unk_02) / 8;
-  h = *((s16 *) (&m->unk_04)) / 8;
-  s = ((u8 *) m) + ((s32) m->unk_1C);
+  s = ((u8 *) m) + m->tilemapOffset;
+  w = m->width / 8;
+  h = m->height / 8;
+  s = ((u8 *) m) + m->tilemapOffset;
   arg3 += 0x06000000;
   i = 0;
-  ret = m->unk_18;
+  ret = m->tilemapSize;
   for (; i < h; i++)
   {
     d = arg3 + i * 64;
     for (j = 0; j < w; j++, s++, d++)
     {
-      new_var = (((struct FileData *) s)->unk_00 & 0x3FF) + arg1 & 0x3FF | ((((struct FileData *) s)->unk_00 >> 12) + arg2 & 0xF) * 0x1000 | ((struct FileData *) s)->unk_00 & 0xC00;
+      new_var = (*((u16 *) s) & 0x3FF) + arg1 & 0x3FF | ((*((u16 *) s) >> 12) + arg2 & 0xF) * 0x1000 | *((u16 *) s) & 0xC00;
       *d = new_var;
     }
 
   }
 
-  return m->unk_18;
+  return m->tilemapSize;
 }
 
 s32 Ct_DrawMapToBuffer(struct CtHeader *arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -1094,9 +1094,9 @@ s32 Ct_DrawMapToBuffer(struct CtHeader *arg0, s32 arg1, s32 arg2, s32 arg3)
   return m->tilemapSize;
 }
 
-s32 Ct_LoadPalettes(struct FileData *a, s32 b, s32 c)
+s32 Ct_LoadPalettes(struct CtHeader *a, s32 b, s32 c)
 {
-  u32 n = M2C_FIELD(a, u8 *, 7);
+  u32 n = a->paletteCount;
   if (n == 0)
   {
     return 0;
@@ -1107,10 +1107,10 @@ s32 Ct_LoadPalettes(struct FileData *a, s32 b, s32 c)
   }
   c &= 1;
   b &= 15;
-  return ((s32 (*)(s32, s32, s32, u8 *)) Palette_Load)(b, c, n, ((u8 *) a) + ((s32) a->unk_08));
+  return ((s32 (*)(s32, s32, s32, u8 *)) Palette_Load)(b, c, n, ((u8 *) a) + a->paletteOffset);
 }
 
-s32 Ct_LoadPaletteRange(struct FileData *a, s32 b, s32 c, u32 d, s32 e)
+s32 Ct_LoadPaletteRange(struct CtHeader *a, s32 b, s32 c, u32 d, s32 e)
 {
   u32 n = d;
   if (n == 0)
@@ -1123,12 +1123,12 @@ s32 Ct_LoadPaletteRange(struct FileData *a, s32 b, s32 c, u32 d, s32 e)
   }
   e &= 1;
   b &= 15;
-  return ((s32 (*)(s32, s32, s32, u8 *)) Palette_Load)(b, e, n, ((u8 *) a) + ((s32) a->unk_08) + c * 32);
+  return ((s32 (*)(s32, s32, s32, u8 *)) Palette_Load)(b, e, n, ((u8 *) a) + a->paletteOffset + c * 32);
 }
 
-struct FileData *Ct_GetPalette(struct FileData *arg0, s32 arg1)
+struct FileData *Ct_GetPalette(struct CtHeader *arg0, s32 arg1)
 {
-  return ((u8 *) arg0) + ((s32) arg0->unk_08) + (arg1 << 5);
+  return ((u8 *) arg0) + arg0->paletteOffset + (arg1 << 5);
 }
 
 u16 Ct_GetPaletteColor(u8 *arg0, s32 arg1, s32 arg2)

@@ -686,11 +686,11 @@ void SpeechText_DrawFrame(s32 arg0)
 void SpeechText_Draw(u32 arg0)
 {
   struct FileData *temp_r4;
-  struct FileData *temp_r0;
+  struct TextFile *temp_r0;
   temp_r0 = GameplayPack_GetFile(0x17);
-  if (arg0 <= ((u32) (*((s16 *) (&temp_r0->unk_04)))))
+  if (arg0 <= ((u32) temp_r0->textCount))
   {
-    temp_r4 = ((u8 *) temp_r0) + M2C_FIELD(temp_r0, s16 *, 6) + M2C_FIELD(temp_r0, s16 *, 0xE) * arg0;
+    temp_r4 = ((u8 *) temp_r0) + temp_r0->symbolsOffset + M2C_FIELD(temp_r0, s16 *, 0xE) * arg0;
     SpeechText_DrawFrame(Text_GetLength(temp_r4));
     Menu_DrawText(0, 0, temp_r4, 0, 1, 0x80, 0x21B);
   }
@@ -767,7 +767,7 @@ void InnText_InitTilemap(void)
 
 s32 InnText_DrawStringColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-  struct FileData *p;
+  struct TextFile *p;
   struct FileData *q;
   s32 c;
   s32 x;
@@ -777,11 +777,11 @@ s32 InnText_DrawStringColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return arg1;
   }
   p = GameplayPack_GetFile(23);
-  if (arg0 > *((s16 *) (&p->unk_04)))
+  if (arg0 > p->textCount)
   {
     return arg1;
   }
-  q = ((u8 *) p) + M2C_FIELD(p, s16 *, 6) + M2C_FIELD(p, s16 *, 0xE) * arg0;
+  q = ((u8 *) p) + p->symbolsOffset + M2C_FIELD(p, s16 *, 0xE) * arg0;
   x = arg1 * 2;
   y = arg2 * 44 + 16;
   x += y;
@@ -820,7 +820,7 @@ s32 InnText_DrawNumberColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   u16 buf[16];
   u16 *p;
-  struct FileData *tbl;
+  u16 *tbl;
   s32 n;
   s32 div;
   s32 started;
@@ -856,7 +856,7 @@ s32 InnText_DrawNumberColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       if (arg2 == 2)
       {
-        *(p++) = *((u16 *) (&tbl->unk_14));
+        *(p++) = tbl[10];
         n++;
       }
     }
@@ -908,8 +908,8 @@ s32 InnText_DrawNumber(s32 arg0, s32 arg1, s32 arg2)
 s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   u16 buf[16];
-  struct FileData *tbl;
-  struct FileData *p;
+  u16 *tbl;
+  u16 *p;
   s32 n;
   s32 pal;
   s16 d;
@@ -929,17 +929,17 @@ s32 Text_DrawNumber2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
   n = 0;
   if (d == 0)
   {
-    buf[n] = *((u16 *) (&tbl->unk_14));
+    buf[n] = tbl[10];
   }
   else
   {
     p = buf;
     v = d * 2;
-    p->unk_00 = ((struct FileData *) (((u8 *) tbl) + v))->unk_00;
+    *p = *((u16 *) (((u8 *) tbl) + v));
   }
   n++;
   t = 2;
-  buf[n] = ((struct FileData *) (arg0 * t + ((u8 *) tbl)))->unk_00;
+  buf[n] = *((u16 *) (arg0 * t + ((u8 *) tbl)));
   n++;
   buf[n] = 0xFFFF;
   pal = 0xF;
@@ -990,9 +990,9 @@ s32 Text_DrawNumber2ZeroPadded(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
   arg0 -= d * 10;
   p = buf;
   v = d * 2;
-  *(p++) = ((struct FileData *) (((u8 *) tbl) + v))->unk_00;
+  *(p++) = *((u16 *) (((u8 *) tbl) + v));
   w = arg0 * 2;
-  *(p++) = ((struct FileData *) (((u8 *) tbl) + w))->unk_00;
+  *(p++) = *((u16 *) (((u8 *) tbl) + w));
   n = 2;
   buf[n] = 0xFFFF;
   pal = 0xF;
@@ -1028,14 +1028,14 @@ s32 Text_DrawScrollingString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   s32 u;
   s32 k;
   s32 x;
-  struct FileData *f;
+  struct TextFile *f;
   struct FileData *str;
   f = GameplayPack_GetFile(0x17);
-  if (arg0 > *((s16 *) (&f->unk_04)))
+  if (arg0 > f->textCount)
   {
     return arg1;
   }
-  str = ((u8 *) f) + M2C_FIELD(f, s16 *, 6) + M2C_FIELD(f, s16 *, 0xE) * arg0;
+  str = ((u8 *) f) + f->symbolsOffset + M2C_FIELD(f, s16 *, 0xE) * arg0;
   pal = 0xF;
   if (arg6 != 0)
   {

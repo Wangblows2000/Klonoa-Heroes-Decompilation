@@ -113,10 +113,10 @@ struct Entity *KlonoaShot_Alloc(struct Entity *arg0, s32 arg1)
     return 0;
   }
   p->stats = s;
-  ((struct InventoryInfo *) &l)->fillValue = 0;
+  ((struct InventoryInfo *) (&l))->fillValue = 0;
   {
     volatile u32 *d = 0x040000D4;
-    d[0] = &((struct InventoryInfo *) &l)->fillValue;
+    d[0] = &((struct InventoryInfo *) (&l))->fillValue;
     d[1] = s;
     d[2] = 0x85000012;
     d[2];

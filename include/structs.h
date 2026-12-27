@@ -9,7 +9,18 @@ struct AttackData;
 struct Entity;
 struct Sprite;
 struct Stats;
-struct FileData;
+struct FileData; /* a loaded file of any type */
+struct CtHeader;
+struct ArchiveFile;
+struct TpArchive;
+struct TextFile;
+struct AnimFile;
+struct AnimDirections;
+struct AnimFrames;
+struct AnimFrame;
+struct SpritePart;
+struct Motion2D;
+struct StoryBuffers;
 struct CutsceneContext;
 struct Menu;
 struct GameState;
@@ -314,7 +325,6 @@ struct OrganizeDiscardCharacter;
 struct ShopSellCharacter;
 struct OamPosition;
 struct ChargeEffectInfo;
-struct CtInfo2;
 struct Entity09Info2;
 struct Entity2AInfo5;
 struct Entity2AInfo6;
@@ -404,10 +414,113 @@ struct Entity {
     /* 0x40 */ void (*onHit)();
 };
 
+/* Picture file (`CT`), see docs/formats.md. */
+struct CtHeader {
+    /* 0x00 */ u16 magic;
+    /* 0x02 */ s16 width;
+    /* 0x04 */ s16 height;
+    /* 0x06 */ u8 bitsPerPixel;
+    /* 0x07 */ u8 paletteCount;
+    /* 0x08 */ s32 paletteOffset;
+    /* 0x0C */ s16 tileCount;
+    /* 0x0E */ s16 tileSize;
+    /* 0x10 */ s32 tileSetSize;
+    /* 0x14 */ s32 tileSetOffset;
+    /* 0x18 */ s32 tilemapSize;
+    /* 0x1C */ s32 tilemapOffset;
+};
+
+/* Archive: file count, then one offset per file. */
+struct ArchiveFile {
+    /* 0x00 */ s32 count;
+    /* 0x04 */ s32 fileOffsets[1];
+};
+
+/* Archive whose offset table starts at offsetTableOffset. */
+struct TpArchive {
+    /* 0x00 */ u8 pad_00[8];
+    /* 0x08 */ s32 offsetTableOffset;
+};
+
+/* Text file with a symbol list (digits first) at symbolsOffset. */
+struct TextFile {
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ s16 textCount;
+    /* 0x06 */ s16 symbolsOffset;
+};
+
+/* Sprite animation file (`AN`), see docs/formats.md. */
+struct AnimFile {
+    /* 0x00 */ u8 pad_00[4];
+    /* 0x04 */ s16 paletteCount;
+    /* 0x06 */ s16 animCount;
+    /* 0x08 */ s32 paletteOffset;
+    /* 0x0C */ s32 animTableOffset;
+    /* 0x10 */ s32 tileSetOffset;
+};
+
+/* One animation of an AnimFile (`AD`): frame lists for the eight directions. */
+struct AnimDirections {
+    /* 0x00 */ u8 pad_00[2];
+    /* 0x02 */ s16 directionCount;
+    /* 0x04 */ s32 base;
+    /* 0x08 */ u8 pad_08[8];
+    /* 0x10 */ s32 offsets[1];
+};
+
+/* Frame list (`AF`). */
+struct AnimFrames {
+    /* 0x00 */ u8 pad_00[2];
+    /* 0x02 */ u16 frameCount;
+    /* 0x04 */ s32 frameTableOffset;
+};
+
+/* One frame (`AS`). */
+struct AnimFrame {
+    /* 0x00 */ u8 pad_00[2];
+    /* 0x02 */ u8 duration;
+    /* 0x03 */ s8 partCount;
+    /* 0x04 */ s32 partsOffset;
+};
+
+/* One hardware sprite of a frame. */
+struct SpritePart {
+    /* 0x00 */ s8 x;
+    /* 0x01 */ s8 y;
+    /* 0x02 */ u16 attr0;
+    /* 0x04 */ u16 attr1;
+    /* 0x06 */ u16 attr2;
+    /* 0x08 */ u8 paletteAndMode;
+    /* 0x09 */ u8 paletteSlot;
+    /* 0x0A */ u16 tileLength;
+    /* 0x0C */ s32 tileOffset;
+};
+
+/* Buffers that Story_AllocBuffers lays out in the decompression buffer. */
+struct StoryBuffers {
+    /* 0x00 */ s32 storyText;
+    /* 0x04 */ s32 glyphBuffer;
+    /* 0x08 */ s32 cutscene;
+    /* 0x0C */ s32 contexts;
+    /* 0x10 */ s32 bgTileBuffer;
+    /* 0x14 */ s32 bgMapBuffer;
+    /* 0x18 */ s32 vignetteMapBuffer;
+    /* 0x1C */ s32 decompressBuffer;
+    /* 0x20 */ s32 size;
+    /* 0x24 */ s32 objBuffer;
+    /* 0x28 */ s32 paletteBuffer;
+};
+
+/* Text of a single symbol. */
+struct SymbolText {
+    /* 0x00 */ u16 symbol;
+    /* 0x02 */ u16 end;
+};
+
 struct Sprite {
-    /* 0x00 */ struct FileData *file;
-    /* 0x04 */ struct FileData *animData;
-    /* 0x08 */ struct FileData *frameData;
+    /* 0x00 */ struct AnimFile *file;
+    /* 0x04 */ struct AnimFrames *animData;
+    /* 0x08 */ struct AnimFrame *frameData;
     /* 0x0C */ s8 frame;
     /* 0x0D */ s8 frameTimer;
     /* 0x0E */ s8 direction;
@@ -511,8 +624,8 @@ struct AttackData {
     u16 unk_16;
     u16 unk_18;
     u16 targetMode; // 0 none, 1 by category, 2 by entity flags
-    s32 unk_1C;
-    s32 unk_20;
+    s32 pad_1C;
+    s32 pad_20;
 };
 
 struct HitCylinder {
@@ -740,21 +853,6 @@ struct CoinData {
     /* 0x04 */ s32 lifetime;
     /* 0x08 */ s32 visible;
     /* 0x0C */ s32 tile;
-};
-
-struct CtHeader {
-    /* 0x00 */ u8 pad_00[0x2];
-    /* 0x02 */ s16 width;
-    /* 0x04 */ s16 height;
-    /* 0x06 */ u8 pad_06[0x12];
-    /* 0x18 */ s32 tilemapSize;
-    /* 0x1C */ s32 tilemapOffset;
-};
-
-struct CtInfo2 {
-    /* 0x00 */ u8 pad_00[0x18];
-    /* 0x18 */ s32 tilemapSize;
-    /* 0x1C */ s32 tilemapOffset;
 };
 
 struct CharacterInventory {
@@ -1008,6 +1106,21 @@ struct EaseParams {
     /* 0x0E */ s16 startSpeed;
     /* 0x10 */ s32 duration;
     /* 0x14 */ s32 speedSquareDelta;
+};
+
+/* Moving 2D value; flags: 1 active, 2 and 4 axis with a target. */
+struct Motion2D {
+    /* 0x00 */ s32 posX;
+    /* 0x04 */ s32 posY;
+    /* 0x08 */ s32 velX;
+    /* 0x0C */ s32 velY;
+    /* 0x10 */ s32 accelX;
+    /* 0x14 */ s32 accelY;
+    /* 0x18 */ s32 targetX;
+    /* 0x1C */ s32 targetY;
+    /* 0x20 */ s32 flags;
+    /* 0x24 */ s32 timer;
+    /* 0x28 */ struct EaseParams ease;
 };
 
 struct EffectSpreadData {
@@ -2830,28 +2943,6 @@ struct CutsceneContext {
     /* 0x39C */ u8 paletteFades[0x20][0x34];
 };
 
-/* Loaded file: a pack, archive, tile set or palette, seen through its header words. */
-struct FileData {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ struct FileData *unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ struct FileData *unk_1C;
-    /* 0x20 */ s32 unk_20;
-    /* 0x24 */ s32 motionTimerOrObjBuffer;
-    /* 0x28 */ s32 motionEaseOrPaletteBuffer;
-    /* 0x2C */ u8 pad_2C[0x10];
-    /* 0x3C */ s32 returnToTitleTextOffset;
-    /* 0x40 */ u8 pad_40[0xC];
-    /* 0x4C */ s32 sellCategoryTextOffset;
-    /* 0x50 */ u8 pad_50[0x8];
-    /* 0x58 */ s32 sellThanksTextOffset;
-};
-
 struct LoopSoundSlot {
     /* 0x00 */ u16 soundId;
     /* 0x02 */ s8 active;
@@ -4268,7 +4359,7 @@ struct SharedWork {
     /* 0x16 */ s8 trailSpawnCount;
     /* 0x17 */ u8 pad_17[0x1];
     /* 0x18 */ s16 entity80Count;
-    /* 0x1A */ u16 unk_1A;
+    /* 0x1A */ u16 pad_1A;
     /* 0x1C */ u16 partCountLow;
     /* 0x1E */ u16 partCountHigh;
     /* 0x20 */ u8 pad_20[0x4];

@@ -2,17 +2,17 @@
 
 struct FileData *GameplayPack_GetFile(s32 arg0)
 {
-  return gGameplayPackPtr + *((s32 *) (&((struct FileData *) (arg0 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))))->unk_00));
+  return gGameplayPackPtr + *((s32 *) (arg0 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))));
 }
 
 struct FileData *EnemyAnimPack_GetFile(s32 arg0)
 {
-  return gEnemyAnimationsPackPtr + *((s32 *) (&((struct FileData *) (arg0 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
+  return gEnemyAnimationsPackPtr + *((s32 *) (arg0 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))));
 }
 
-struct FileData *TpArchive_GetFile(struct FileData *arg0, s32 arg1)
+struct FileData *TpArchive_GetFile(struct TpArchive *arg0, s32 arg1)
 {
-  return ((u8 *) arg0) + *((s32 *) (&((struct FileData *) (arg1 * 4 + (((u8 *) arg0) + ((s32) arg0->unk_08))))->unk_00));
+  return ((u8 *) arg0) + *((s32 *) (arg1 * 4 + (((u8 *) arg0) + arg0->offsetTableOffset)));
 }
 
 void Sprite_InitPool(void)
@@ -76,12 +76,12 @@ u32 Sprite_Free(u32 arg0)
 
 s32 Sprite_SetAnimAtFrame(struct Sprite *p, s32 a, u32 b, s32 c)
 {
-  struct FileData *h;
+  struct AnimFile *h;
   struct FileData *t;
-  struct FileData *q;
+  struct AnimDirections *q;
   p->flags &= 0xFF5F;
   h = p->file;
-  if (b < M2C_FIELD(h, s16 *, 6))
+  if (b < h->animCount)
   {
     p->frame = c;
     p->frameTimer = 0;
@@ -95,39 +95,39 @@ s32 Sprite_SetAnimAtFrame(struct Sprite *p, s32 a, u32 b, s32 c)
     p->direction = a & 7;
     p->anim = 0;
   }
-  t = ((u8 *) h) + h->unk_0C;
+  t = ((u8 *) h) + h->animTableOffset;
   q = ((u8 *) h) + ((s32 *) t)[p->anim];
-  t = &q->unk_10;
-  q = ((u8 *) q) + q->unk_04;
+  t = &q->offsets[0];
+  q = ((u8 *) q) + q->base;
   q = ((u8 *) q) + ((s32 *) t)[p->direction];
   p->animData = q;
-  t = ((u8 *) q) + q->unk_04;
+  t = ((u8 *) q) + q->base;
   q = ((u8 *) q) + ((s32 *) t)[p->frame];
   p->frameData = q;
 }
 
 s32 Sprite_SwitchAnim(struct Sprite *p, s32 a, u32 b)
 {
-  struct FileData *h;
+  struct AnimFile *h;
   struct FileData *t;
-  struct FileData *q;
-  struct FileData *n;
+  struct AnimDirections *q;
+  struct AnimFrames *n;
   p->flags &= 0xFFDF;
   h = p->file;
   p->direction = a & 7;
-  if (b < M2C_FIELD(h, s16 *, 6))
+  if (b < h->animCount)
     p->anim = b;
   else
     p->anim = 0;
-  t = ((u8 *) h) + h->unk_0C;
+  t = ((u8 *) h) + h->animTableOffset;
   q = ((u8 *) h) + ((s32 *) t)[p->anim];
-  t = &q->unk_10;
-  q = ((u8 *) q) + q->unk_04;
+  t = &q->offsets[0];
+  q = ((u8 *) q) + q->base;
   n = ((u8 *) q) + ((s32 *) t)[p->direction];
   p->animData = n;
-  if (p->frame >= ((s16) n->unk_02))
+  if (p->frame >= ((s16) n->frameCount))
     p->frame = 0;
-  t = ((u8 *) n) + n->unk_04;
+  t = ((u8 *) n) + n->frameTableOffset;
   p->frameData = ((u8 *) n) + ((s32 *) t)[p->frame];
 }
 
@@ -272,13 +272,13 @@ void Sprite_SetDirection(struct Sprite *arg0, s32 arg1)
   u8 *p = arg0->file;
   struct FileData *q;
   arg0->direction = arg1 & 7;
-  q = p + ((struct FileData *) p)->unk_0C;
+  q = p + ((struct AnimFile *) p)->animTableOffset;
   p += ((s32 *) q)[arg0->anim];
-  q = &((struct FileData *) p)->unk_10;
-  p += ((struct FileData *) p)->unk_04;
+  q = &((struct AnimDirections *) p)->offsets[0];
+  p += ((struct AnimDirections *) p)->base;
   p += ((s32 *) q)[arg0->direction];
   arg0->animData = p;
-  q = p + ((struct FileData *) p)->unk_04;
+  q = p + ((struct AnimDirections *) p)->base;
   p += ((s32 *) q)[arg0->frame];
   arg0->frameData = p;
 }
@@ -286,13 +286,13 @@ void Sprite_SetDirection(struct Sprite *arg0, s32 arg1)
 void Sprite_UpdateFramePtr(struct Sprite *arg0, s32 arg1)
 {
   struct FileData *v0;
-  v0 = ((void *) arg0->animData) + arg0->animData->unk_04;
-  arg0->frameData = ((void *) arg0->animData) + *((s32 *) (&((struct FileData *) (arg0->frame * 4 + ((void *) v0)))->unk_00));
+  v0 = ((void *) arg0->animData) + arg0->animData->frameTableOffset;
+  arg0->frameData = ((void *) arg0->animData) + *((s32 *) (arg0->frame * 4 + ((void *) v0)));
 }
 
 s32 Sprite_IsAnimDone(struct Sprite *arg0)
 {
-  if (0x80 & arg0->flags && arg0->frameTimer == ((s8) (*((u8 *) (&arg0->frameData->unk_02)))) - 1)
+  if (0x80 & arg0->flags && arg0->frameTimer == ((s8) arg0->frameData->duration) - 1)
   {
     return 1;
   }
@@ -331,13 +331,13 @@ void Sprite_LoadPalette(struct Sprite *arg0, s32 arg1)
   s32 v2;
   struct FileData *v1;
   u8 v0;
-  struct FileData *temp_r2;
-  struct FileData *temp_r2_2;
+  struct AnimFrame *temp_r2;
+  struct AnimFile *temp_r2_2;
   temp_r2 = arg0->frameData;
-  v0 = *((u8 *) (&((struct FileData *) (((u8 *) temp_r2) + ((u32) temp_r2->unk_04)))->unk_08));
+  v0 = ((struct SpritePart *) (((u8 *) temp_r2) + ((u32) temp_r2->partsOffset)))->paletteAndMode;
   v2 = v0 >> 4;
   temp_r2_2 = arg0->file;
-  v1 = ((s32) temp_r2_2->unk_08) + ((u8 *) temp_r2_2) + (v2 << 5);
+  v1 = temp_r2_2->paletteOffset + ((u8 *) temp_r2_2) + (v2 << 5);
   Palette_LoadSlot(arg1, 1, v1);
 }
 
@@ -366,10 +366,10 @@ void SpritePart_PaletteFixed(struct Sprite *arg0, struct FileData *arg1)
   arg0->palette = M2C_FIELD(arg1, u8 *, 9);
 }
 
-void SpritePart_PaletteAllocated(struct Sprite *p, struct FileData *o)
+void SpritePart_PaletteAllocated(struct Sprite *p, struct SpritePart *o)
 {
   s32 m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->paletteVariant);
-  s32 t = (*((u8 *) (&o->unk_08)) >> 4) + p->paletteOffset;
+  s32 t = (o->paletteAndMode >> 4) + p->paletteOffset;
   s32 i;
   if (p->paletteSlotsUsed == 0U)
   {
@@ -406,11 +406,11 @@ void SpritePart_PaletteMinus10(struct Sprite *arg0, struct FileData *arg1)
   arg0->palette = M2C_FIELD(arg1, u8 *, 9) - 0xA;
 }
 
-void SpritePart_PaletteLoad(struct Sprite *arg0, struct FileData *arg1)
+void SpritePart_PaletteLoad(struct Sprite *arg0, struct SpritePart *arg1)
 {
-  s32 v = M2C_FIELD(arg1, u8 *, 9);
+  s32 v = arg1->paletteSlot;
   s32 n;
-  struct FileData *p;
+  struct AnimFile *p;
   arg0->palette = v;
   if (v == 1 && arg0->flags & 16)
   {
@@ -431,17 +431,17 @@ void SpritePart_PaletteLoad(struct Sprite *arg0, struct FileData *arg1)
   }
   if (v == 1)
   {
-    n = (*((u8 *) (&arg1->unk_08)) >> 4) + arg0->paletteOffset + arg0->paletteVariant;
+    n = (arg1->paletteAndMode >> 4) + arg0->paletteOffset + arg0->paletteVariant;
   }
   else
   {
-    n = *((u8 *) (&arg1->unk_08)) >> 4;
+    n = arg1->paletteAndMode >> 4;
   }
   p = arg0->file;
-  Palette_LoadSlot(v, 1, ((u8 *) p) + ((s32) p->unk_08) + n * 32);
+  Palette_LoadSlot(v, 1, ((u8 *) p) + p->paletteOffset + n * 32);
 }
 
-void SpritePart_ApplyPalette(struct Sprite *arg0, struct FileData *arg1)
+void SpritePart_ApplyPalette(struct Sprite *arg0, struct SpritePart *arg1)
 {
   s32 t;
   s32 v;
@@ -455,13 +455,13 @@ void SpritePart_ApplyPalette(struct Sprite *arg0, struct FileData *arg1)
   {
     t = v;
   }
-  if (*((u8 *) (&arg1->unk_08)) & 0x80)
+  if (arg1->paletteAndMode & 0x80)
   {
     SpritePart_PaletteLoad(arg0, arg1);
   }
   else
   {
-    gUnk_08251390[*((u8 *) (&arg1->unk_08)) & 0xF](arg0, arg1);
+    gUnk_08251390[arg1->paletteAndMode & 0xF](arg0, arg1);
     v = t;
   }
 }
@@ -471,7 +471,7 @@ void Sprite_AllocPalettes(struct Sprite *arg0, s32 arg1)
   s32 n;
   s32 i;
   u8 *p;
-  struct FileData *h;
+  struct AnimFrame *h;
   struct B
   {
     u8 a : 4;
@@ -483,14 +483,14 @@ void Sprite_AllocPalettes(struct Sprite *arg0, s32 arg1)
   }
   n = 0;
   h = arg0->frameData;
-  p = ((u8 *) h) + h->unk_04;
+  p = ((u8 *) h) + h->partsOffset;
   for (i = 0; i < ((s8) M2C_FIELD(arg0->frameData, u8 *, 3)); i++, p += 16)
   {
-    if ((*((u8 *) (&((struct FileData *) p)->unk_08)) & 15) == 1)
+    if ((((struct SpritePart *) p)->paletteAndMode & 15) == 1)
     {
-      s32 k = (*((u8 *) (&((struct FileData *) p)->unk_08)) >> 4 & 15) + arg0->paletteOffset;
+      s32 k = (((struct SpritePart *) p)->paletteAndMode >> 4 & 15) + arg0->paletteOffset;
       s32 q = arg0->file;
-      q += (s32) ((struct FileData *) q)->unk_08;
+      q += ((struct AnimFile *) q)->paletteOffset;
       q += k * 32;
       EnemyPalette_Load(arg0->paletteVariant, q, n);
       n++;
@@ -513,13 +513,13 @@ void Sprite_AllocPalettesMin(struct Sprite *p, s32 b, u32 c)
     p->paletteVariant = b;
   s = 0;
   n = 0;
-  o = ((u8 *) p->frameData) + p->frameData->unk_04;
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  o = ((u8 *) p->frameData) + p->frameData->partsOffset;
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    if ((*((u8 *) (&((struct FileData *) o)->unk_08)) & 15) == 1)
+    if ((((struct SpritePart *) o)->paletteAndMode & 15) == 1)
     {
-      t = (*((u8 *) (&((struct FileData *) o)->unk_08)) >> 4 & 15) + p->paletteOffset;
-      q = ((u8 *) p->file) + ((s32) p->file->unk_08);
+      t = (((struct SpritePart *) o)->paletteAndMode >> 4 & 15) + p->paletteOffset;
+      q = ((u8 *) p->file) + p->file->paletteOffset;
       q += t * 32;
       s = q;
       EnemyPalette_Load(p->paletteVariant, s, n);
@@ -543,7 +543,7 @@ void Sprite_AllocPalettesMin(struct Sprite *p, s32 b, u32 c)
 void Sprite_ReloadPalettes(struct Sprite *p, s32 b)
 {
   Pa_034B2C *o;
-  struct FileData *fr;
+  struct AnimFrame *fr;
   u8 *s;
   s32 i;
   s32 j;
@@ -554,18 +554,18 @@ void Sprite_ReloadPalettes(struct Sprite *p, s32 b)
   if (p->paletteVariant == 0)
     p->paletteVariant = b;
   fr = p->frameData;
-  o = ((u8 *) fr) + fr->unk_04;
+  o = ((u8 *) fr) + fr->partsOffset;
   m = ((s32 (*)(s32)) EnemyPalette_GetSlot)(p->paletteVariant);
   n = 0;
   for (i = 0; i < 8; i++)
     gSpritePaletteMap[i] |= 0xFF;
 
-  for (i = 0; i < M2C_FIELD(p->frameData, s8 *, 3); i++, o++)
+  for (i = 0; i < p->frameData->partCount; i++, o++)
   {
-    if ((*((u8 *) (&((struct FileData *) o)->unk_08)) & 15) == 1)
+    if ((((struct SpritePart *) o)->paletteAndMode & 15) == 1)
     {
       f = 1;
-      t = (*((u8 *) (&((struct FileData *) o)->unk_08)) >> 4 & 15) + p->paletteOffset;
+      t = (((struct SpritePart *) o)->paletteAndMode >> 4 & 15) + p->paletteOffset;
       for (j = 0; j < 8 && gSpritePaletteMap[j] != 0xFF; j++)
       {
         if (gSpritePaletteMap[j] == t)
@@ -578,7 +578,7 @@ void Sprite_ReloadPalettes(struct Sprite *p, s32 b)
       if (f == 1)
       {
         s = p->file;
-        s += (s32) ((struct FileData *) s)->unk_08;
+        s += ((struct AnimFile *) s)->paletteOffset;
         s += t * 32;
         Palette_LoadSlot(m + n, 1, s);
         gSpritePaletteMap[n] = t;
@@ -626,7 +626,7 @@ void Sprite_InitEnemyAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
   {
     arg0->paletteVariant = arg1;
   }
-  arg0->file = gEnemyAnimationsPackPtr + *((s32 *) (&((struct FileData *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
+  arg0->file = gEnemyAnimationsPackPtr + *((s32 *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))));
   arg0->fileIndex = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
   Sprite_AllocPalettes(arg0, arg0->paletteVariant);
@@ -638,7 +638,7 @@ void Sprite_InitEnemyMinPalettes(struct Sprite *arg0, s32 arg1, s32 arg2)
   {
     arg0->paletteVariant = arg1;
   }
-  arg0->file = gEnemyAnimationsPackPtr + *((s32 *) (&((struct FileData *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))))->unk_00));
+  arg0->file = gEnemyAnimationsPackPtr + *((s32 *) (arg1 * 4 + (gEnemyAnimationsPackPtr + M2C_FIELD(gEnemyAnimationsPackPtr, s32 *, 8))));
   arg0->fileIndex = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, 0U, 0);
   Sprite_AllocPalettesMin(arg0, arg0->paletteVariant, arg2);
@@ -651,7 +651,7 @@ void Sprite_InitEnemy(struct Sprite *arg0, s32 arg1)
 
 void Sprite_InitGameplayAnim(struct Sprite *arg0, s32 arg1, s32 arg2)
 {
-  arg0->file = gGameplayPackPtr + *((s32 *) (&((struct FileData *) (arg1 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))))->unk_00));
+  arg0->file = gGameplayPackPtr + *((s32 *) (arg1 * 4 + (gGameplayPackPtr + M2C_FIELD(gGameplayPackPtr, s32 *, 8))));
   arg0->fileIndex = arg1;
   Sprite_SetAnimAtFrame(arg0, 0, arg2, 0);
 }

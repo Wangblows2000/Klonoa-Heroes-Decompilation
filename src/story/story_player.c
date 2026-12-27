@@ -10,30 +10,30 @@ s32 Story_InitWork(struct CutsceneContext *arg0)
 s32 Story_AllocBuffers(struct CutsceneContext *arg0)
 {
   s32 o;
-  struct FileData *p = *((s32 **) &gStoryWork);
+  struct StoryBuffers *p = *((s32 **) (&gStoryWork));
   if (p == 0)
   {
     return 0;
   }
-  p->unk_08 = arg0;
+  p->cutscene = arg0;
   o = 0xA1C;
   if (o & 15)
   {
     o = AlignUp(o, 16);
   }
-  *((s32 *) (&p->unk_00)) = ((s32) arg0) + o;
+  p->storyText = ((s32) arg0) + o;
   o += 0x5C;
   if (o & 15)
   {
     o = AlignUp(o, 16);
   }
-  p->unk_0C = ((s32) arg0) + o;
+  p->contexts = ((s32) arg0) + o;
   o += 0xE40;
   if (o & 15)
   {
     o = AlignUp(o, 16);
   }
-  p->unk_04 = ((s32) arg0) + o;
+  p->glyphBuffer = ((s32) arg0) + o;
   o += 0x1500;
   if (o & 15)
   {
@@ -43,19 +43,19 @@ s32 Story_AllocBuffers(struct CutsceneContext *arg0)
   {
     o = AlignUp(o, 32);
   }
-  p->unk_10 = ((s32) arg0) + o;
+  p->bgTileBuffer = ((s32) arg0) + o;
   o += 0xA000;
-  p->unk_14 = ((s32) arg0) + o;
+  p->bgMapBuffer = ((s32) arg0) + o;
   o += 0x800;
-  p->unk_18 = ((s32) arg0) + o;
+  p->vignetteMapBuffer = ((s32) arg0) + o;
   o += 0x800;
-  p->motionTimerOrObjBuffer = ((s32) arg0) + o;
+  p->objBuffer = ((s32) arg0) + o;
   o += 0x500;
-  p->motionEaseOrPaletteBuffer = ((s32) arg0) + o;
+  p->paletteBuffer = ((s32) arg0) + o;
   o += 0x200;
-  p->unk_1C = ((s32) arg0) + o;
+  p->decompressBuffer = ((s32) arg0) + o;
   o += 0xC000;
-  p->unk_20 = o;
+  p->size = o;
   return o;
 }
 
@@ -266,21 +266,21 @@ void Motion1D_Clear(s32 arg0)
   memset(arg0, 0, 0x30U);
 }
 
-void Motion2D_Integrate(struct FileData *arg0)
+void Motion2D_Integrate(struct Motion2D *arg0)
 {
   s32 temp_r2;
   s32 temp_r3;
-  temp_r3 = ((s32) arg0->unk_08) + arg0->unk_10;
-  arg0->unk_08 = temp_r3;
-  temp_r2 = arg0->unk_0C + arg0->unk_14;
-  arg0->unk_0C = temp_r2;
-  *((s32 *) (&arg0->unk_00)) = *((s32 *) (&arg0->unk_00)) + temp_r3;
-  arg0->unk_04 = arg0->unk_04 + temp_r2;
+  temp_r3 = arg0->velX + arg0->accelX;
+  arg0->velX = temp_r3;
+  temp_r2 = arg0->velY + arg0->accelY;
+  arg0->velY = temp_r2;
+  arg0->posX = arg0->posX + temp_r3;
+  arg0->posY = arg0->posY + temp_r2;
 }
 
 typedef struct { s32 x, y; } V2_02D1E0;
 
-void Ease_Evaluate(struct EaseParams *arg0, struct FileData *arg1, struct FileData *arg2, s32 arg3)
+void Ease_Evaluate(struct EaseParams *arg0, struct Vec2 *arg1, struct Vec2 *arg2, s32 arg3)
 {
   V2_02D1E0 r;
   s32 v;
@@ -288,12 +288,12 @@ void Ease_Evaluate(struct EaseParams *arg0, struct FileData *arg1, struct FileDa
   s32 n;
   if (arg0->speedDelta == 0)
   {
-    ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * arg3;
-    ((struct Vec2 *) &r)->y = arg2->unk_04 * arg3;
-    ((struct Vec2 *) &r)->x /= arg0->duration;
-    ((struct Vec2 *) &r)->y /= arg0->duration;
-    ((struct Vec2 *) &r)->x += arg0->startX;
-    ((struct Vec2 *) &r)->y += arg0->startY;
+    ((struct Vec2 *) (&r))->x = arg2->x * arg3;
+    ((struct Vec2 *) (&r))->y = arg2->y * arg3;
+    ((struct Vec2 *) (&r))->x /= arg0->duration;
+    ((struct Vec2 *) (&r))->y /= arg0->duration;
+    ((struct Vec2 *) (&r))->x += arg0->startX;
+    ((struct Vec2 *) (&r))->y += arg0->startY;
   }
   else
   {
@@ -301,33 +301,33 @@ void Ease_Evaluate(struct EaseParams *arg0, struct FileData *arg1, struct FileDa
     {
       n = arg0->startSpeed + arg0->speedDelta * arg3 / arg0->duration;
       k = n * n - arg0->startSpeed * arg0->startSpeed;
-      ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
-      ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
-      ((struct Vec2 *) &r)->x /= arg0->speedSquareDelta;
-      ((struct Vec2 *) &r)->y /= arg0->speedSquareDelta;
-      ((struct Vec2 *) &r)->x += arg0->startX;
-      ((struct Vec2 *) &r)->y += arg0->startY;
+      ((struct Vec2 *) (&r))->x = arg2->x * k;
+      ((struct Vec2 *) (&r))->y = arg2->y * k;
+      ((struct Vec2 *) (&r))->x /= arg0->speedSquareDelta;
+      ((struct Vec2 *) (&r))->y /= arg0->speedSquareDelta;
+      ((struct Vec2 *) (&r))->x += arg0->startX;
+      ((struct Vec2 *) (&r))->y += arg0->startY;
     }
     else
     {
       n = arg0->startSpeed + arg0->speedDelta * arg3 / arg0->duration;
       n = n * -n;
       k = n + arg0->startSpeed * arg0->startSpeed;
-      ((struct Vec2 *) &r)->x = *((s32 *) (&arg2->unk_00)) * k;
-      ((struct Vec2 *) &r)->y = arg2->unk_04 * k;
-      ((struct Vec2 *) &r)->x /= -arg0->speedSquareDelta;
-      ((struct Vec2 *) &r)->y /= -arg0->speedSquareDelta;
-      ((struct Vec2 *) &r)->x += arg0->startX;
-      ((struct Vec2 *) &r)->y += arg0->startY;
+      ((struct Vec2 *) (&r))->x = arg2->x * k;
+      ((struct Vec2 *) (&r))->y = arg2->y * k;
+      ((struct Vec2 *) (&r))->x /= -arg0->speedSquareDelta;
+      ((struct Vec2 *) (&r))->y /= -arg0->speedSquareDelta;
+      ((struct Vec2 *) (&r))->x += arg0->startX;
+      ((struct Vec2 *) (&r))->y += arg0->startY;
     }
   }
   if (arg0->axes & 1)
   {
-    *((s32 *) (&arg1->unk_00)) = ((struct Vec2 *) &r)->x;
+    arg1->x = ((struct Vec2 *) (&r))->x;
   }
   if (arg0->axes & 2)
   {
-    arg1->unk_04 = ((struct Vec2 *) &r)->y;
+    arg1->y = ((struct Vec2 *) (&r))->y;
   }
 }
 
@@ -389,10 +389,10 @@ void Motion1D_Update(struct Motion1D *arg0)
   else
   {
     a.x = arg0->value;
-    ((struct FileData *) &a)->unk_04 = a.x;
+    ((struct Vec2 *) (&a))->y = a.x;
     b.x = arg0->velocity;
-    ((struct FileData *) &b)->unk_04 = b.x;
-    Ease_Evaluate(((u8 *) arg0) + 24, (struct FileData *) &a, (struct FileData *) &b, arg0->easeDuration - arg0->timer);
+    ((struct Vec2 *) (&b))->y = b.x;
+    Ease_Evaluate(((u8 *) arg0) + 24, (struct FileData *) (&a), (struct FileData *) (&b), arg0->easeDuration - arg0->timer);
     arg0->value = a.x;
   }
 }
@@ -410,14 +410,14 @@ struct FileData *CutsceneVignette_GetFile(void)
   return TpArchive_GetFile(GameplayPack_GetFile(0x18), 0x17);
 }
 
-struct FileData *StoryArchive_GetFile(struct FileData *arg0, u32 arg1)
+struct FileData *StoryArchive_GetFile(struct ArchiveFile *arg0, u32 arg1)
 {
   u32 o;
-  struct FileData *q;
-  if (arg0 != 0 && *((u32 *) (&arg0->unk_00)) > arg1)
+  struct ArchiveFile *q;
+  if (arg0 != 0 && *((u32 *) (&arg0->count)) > arg1)
   {
     q = ((u8 *) arg0) + arg1 * 4;
-    o = q->unk_04;
+    o = q->fileOffsets[0];
     if (o != 0)
     {
       return o + ((u32) arg0);
@@ -426,13 +426,13 @@ struct FileData *StoryArchive_GetFile(struct FileData *arg0, u32 arg1)
   return 0;
 }
 
-s32 Archive_GetCount(struct FileData *arg0)
+s32 Archive_GetCount(struct ArchiveFile *arg0)
 {
   if (arg0 == 0)
   {
     return 0;
   }
-  return *((s32 *) (&arg0->unk_00));
+  return arg0->count;
 }
 
 void Story_LoadWindowGraphic(u16 arg0, u8 arg1)
@@ -624,14 +624,14 @@ void Graphic_CopyMap(struct FileData *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 ar
       u16 b;
       u16 c;
       u16 v;
-      a = ((struct FileData *) s)->unk_00 & 0x3FF;
+      a = *((u16 *) s) & 0x3FF;
       a += arg2;
       a &= 0x3FF;
-      b = ((struct FileData *) s)->unk_00 & 0xF000;
+      b = *((u16 *) s) & 0xF000;
       b += arg3;
       b &= 0xF000;
       a |= b;
-      b = ((struct FileData *) s)->unk_00 & 0xC00;
+      b = *((u16 *) s) & 0xC00;
       a |= b;
       *d = a;
     }
@@ -663,7 +663,7 @@ void Graphic_CopyTiles8bpp(struct FileData *arg0, u8 *arg1, s32 arg2)
         k <<= 4;
         for (i = 0; i < n; i++)
         {
-          *arg1 = k + *((u8 *) (&((struct FileData *) s)->unk_00));
+          *arg1 = k + *((u8 *) (&(*((u16 *) s))));
           arg1++;
           s++;
         }

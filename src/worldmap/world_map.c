@@ -3174,7 +3174,7 @@ void LcdShadow_LoadBgMap(s32 arg0, s32 arg1, u32 arg2, u8 arg3, s32 arg4, s32 ar
       ((void (*)(s32, s32, s32, s32, s32, s32)) Graphic_CopyMap)(p->graphic, arg1, arg5, arg3, 0, 0);
       ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(arg1, ((s32 (*)(u8 *)) Ct_GetHeight)(p->graphic) << 3, arg4 << 11);
       ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(p->graphic, arg3, 0, 1);
-      if (arg3 == 0 && ((struct FileData *) ((void *(*)(void *)) Ct_GetPalettes)(p->graphic))->unk_00 != 0)
+      if (arg3 == 0 && *((u16 *) ((void *(*)(void *)) Ct_GetPalettes)(p->graphic)) != 0)
       {
         Palette_SetColor(0, 0);
       }

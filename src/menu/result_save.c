@@ -658,9 +658,9 @@ s32 Menu_DrawText(s32 x, s32 y, struct FileData *str, s32 map, s32 bg, s32 tile,
   }
   if (!(f & 16))
   {
-    while (((struct FileData *) p)->unk_00 != 0xFFFF && ((struct FileData *) p)->unk_00 != 0xFFFD)
+    while (*((u16 *) p) != 0xFFFF && *((u16 *) p) != 0xFFFD)
     {
-      Ct_QueueOneTile(font, addr, ((struct FileData *) p)->unk_00);
+      Ct_QueueOneTile(font, addr, *((u16 *) p));
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
       if (map)
       {
@@ -675,9 +675,9 @@ s32 Menu_DrawText(s32 x, s32 y, struct FileData *str, s32 map, s32 bg, s32 tile,
   }
   else
   {
-    while (((struct FileData *) p)->unk_00 != 0xFFFF && ((struct FileData *) p)->unk_00 != 0xFFFD)
+    while (*((u16 *) p) != 0xFFFF && *((u16 *) p) != 0xFFFD)
     {
-      u16 c = ((struct FileData *) p)->unk_00;
+      u16 c = *((u16 *) p);
       c = (c & 31) + (c >> 5 << 6);
       Ct_QueueOneTile(font, addr, c);
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
@@ -686,7 +686,7 @@ s32 Menu_DrawText(s32 x, s32 y, struct FileData *str, s32 map, s32 bg, s32 tile,
         *((u16 *) ((y << 6) + (x * 2 + map))) = t | pal << 12;
       }
       addr += 32;
-      c = ((struct FileData *) p)->unk_00;
+      c = *((u16 *) p);
       c = (c & 31) + (c >> 5 << 6);
       Ct_QueueOneTile(font, addr, c + 32);
       t = (u16) (((u32) (addr - bg * 0x4000)) >> 5);
@@ -710,7 +710,7 @@ s32 Text_SkipLines(u16 *arg0, s32 arg1)
   s32 k = 0;
   for (i = 0; i < arg1; i++)
   {
-    while (((struct FileData *) arg0)->unk_00 != 0xFFFF && ((struct FileData *) arg0)->unk_00 != 0xFFFD)
+    while (*((u16 *) arg0) != 0xFFFF && *((u16 *) arg0) != 0xFFFD)
     {
       k++;
       arg0++;
@@ -926,9 +926,9 @@ typedef struct { u32 f0; s32 f4; u8 p8[12]; MRow_0576F4 rows[3]; u8 p200[0x228];
 void ResultMenu_Init(void)
 {
   struct CharacterInventory *r;
-  struct FileData *p;
+  struct ArchiveFile *p;
   s32 i;
-  r = (struct CharacterInventory *) (&(*((Men_0576F4 *) &gMenu)).rows[gMenu.characterIndex]);
+  r = (struct CharacterInventory *) (&(*((Men_0576F4 *) (&gMenu))).rows[gMenu.characterIndex]);
   IoRegs_Set(0x04000000, 0x1360);
   IoRegs_Set(0x04000008, 0x704);
   IoRegs_Set(0x0400000A, 0x605);
@@ -967,8 +967,8 @@ void ResultMenu_Init(void)
   Menu_LoadAccessoryIcon(0x3F40, r->wornAccessories[0], 9);
   Menu_LoadAccessoryIcon(0x3FC0, r->wornAccessories[1], 10);
   p = *((s32 *) 0x0828FDD0) + 0x0828FD20;
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 7, 0, 0);
-  Ct_LoadOnePalette(((u8 *) p) + p->unk_04, 8, 1, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 7, 0, 0);
+  Ct_LoadOnePalette(((u8 *) p) + p->fileOffsets[0], 8, 1, 0);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDF4) + 0x0828FD20, 0x7CC0, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDF8) + 0x0828FD20, 0x7F40, 1);
   Ct_LoadBgTiles(*((s32 *) 0x0828FDFC) + 0x0828FD20, 0x81C0, 1);

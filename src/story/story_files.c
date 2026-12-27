@@ -191,7 +191,7 @@ s32 StoryPicture2_ShowMap(s32 arg0, s32 arg1, s32 arg2)
   ((void (*)(s32, s32, s32, s32, s32, s32)) Graphic_CopyMap)(arg2, arg1, 0, k, 0, 0);
   ((u16 (*)(s32, s32, s32)) VramQueue_AddVram)(arg1, 0x500, 0xF800);
   ((s32 (*)(void *, s32, s32, s32)) Ct_LoadPalettes)(arg2, k, 0, 1);
-  if (((struct FileData *) ((void *(*)(void *)) Ct_GetPalettes)(arg2))->unk_00 != 0)
+  if (*((u16 *) ((void *(*)(void *)) Ct_GetPalettes)(arg2)) != 0)
   {
     Palette_SetColor(0, 0);
   }
@@ -732,9 +732,9 @@ u32 StoryText_BufferString(struct StoryText *arg0, u16 *arg1, s32 arg2, s32 arg3
   s32 i;
   for (i = 0; i < 32; arg1++, i++)
   {
-    if (!(((struct FileData *) arg1)->unk_00 & 0x8000))
+    if (!(*((u16 *) arg1) & 0x8000))
     {
-      u16 c = ((struct FileData *) arg1)->unk_00;
+      u16 c = *((u16 *) arg1);
       if (c != 0xA0)
       {
         StoryText_AppendGlyph(arg0, c);
@@ -742,7 +742,7 @@ u32 StoryText_BufferString(struct StoryText *arg0, u16 *arg1, s32 arg2, s32 arg3
     }
     else
     {
-      if (((struct FileData *) arg1)->unk_00 != 0xFFFD)
+      if (*((u16 *) arg1) != 0xFFFD)
       {
         break;
       }
@@ -775,9 +775,9 @@ void StoryText_DrawString(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
   x = arg2;
   for (i = 0; i < 32; i++, arg0++)
   {
-    if (((struct FileData *) arg0)->unk_00 & 0x8000)
+    if (*((u16 *) arg0) & 0x8000)
     {
-      if (((struct FileData *) arg0)->unk_00 != 0xFFFD)
+      if (*((u16 *) arg0) != 0xFFFD)
       {
         break;
       }
@@ -786,7 +786,7 @@ void StoryText_DrawString(u16 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     else
     {
-      if (((struct FileData *) arg0)->unk_00 != 0xA0)
+      if (*((u16 *) arg0) != 0xA0)
       {
         Oam_AddPriority(arg1, arg4, x, arg3, f, arg5);
         arg1 += 2;

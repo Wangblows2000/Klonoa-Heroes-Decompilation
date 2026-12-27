@@ -449,9 +449,9 @@ s32 StoryText_ProcessCharacter(struct StoryText *a)
   s32 r;
   a->typedCount++;
   r = 0;
-  if (!(a->cursor->unk_00 & 0x8000))
+  if (!(*((u16 *) a->cursor) & 0x8000))
   {
-    StoryText_AppendGlyph(a, a->cursor->unk_00);
+    StoryText_AppendGlyph(a, *((u16 *) a->cursor));
     (*((u16 **) (&a->cursor)))++;
     if (a->flags & 0x202000)
       r = 1;
@@ -461,7 +461,7 @@ s32 StoryText_ProcessCharacter(struct StoryText *a)
   }
   else
   {
-    switch (a->cursor->unk_00)
+    switch (*((u16 *) a->cursor))
     {
       case 0xFFFF:
         StoryText_BeginWait(a, 16);
@@ -489,7 +489,7 @@ s32 StoryText_ProcessCharacter(struct StoryText *a)
         if (a->nameCount < 3)
       {
         a->dirtyNames |= 1 << a->nameCount;
-        a->nameIds[a->nameCount] = a->cursor->unk_00;
+        a->nameIds[a->nameCount] = *((u16 *) a->cursor);
         a->nameCount++;
       }
         (*((u16 **) (&a->cursor)))++;
@@ -508,15 +508,15 @@ s32 StoryText_ProcessCharacter(struct StoryText *a)
         if (a->flags & 0x202000)
         r++;
       else
-        a->charTimer += a->cursor->unk_00;
+        a->charTimer += *((u16 *) a->cursor);
 
       case 0xFFFA:
         (*((u16 **) (&a->cursor)))++;
         break;
 
       case 0xFFF4:
-        a->charTimer = a->cursor->unk_02;
-        a->charDelay = a->cursor->unk_02;
+        a->charTimer = ((u16 *) a->cursor)[1];
+        a->charDelay = ((u16 *) a->cursor)[1];
         *((u16 **) (&a->cursor)) += 2;
         r++;
         break;
@@ -530,7 +530,7 @@ s32 StoryText_ProcessCharacter(struct StoryText *a)
 
       case 0xFFF3:
         *((u16 **) (&a->cursor)) += 2;
-        if (a->cursor->unk_00 == 0xFFF0)
+        if (*((u16 *) a->cursor) == 0xFFF0)
         *((u16 **) (&a->cursor)) += 2;
         r++;
         break;
@@ -1389,7 +1389,7 @@ s32 StoryCmd_SetGraphic(struct CutsceneContext *arg0)
   return 1;
 }
 
-void Vec2_SetFixed(struct FileData *arg0, s16 arg1, s16 arg2, s32 arg3)
+void Vec2_SetFixed(struct Vec2 *arg0, s16 arg1, s16 arg2, s32 arg3)
 {
   s32 v = arg1;
   s32 w = arg2;
@@ -1408,8 +1408,8 @@ void Vec2_SetFixed(struct FileData *arg0, s16 arg1, s16 arg2, s32 arg3)
       w >>= arg3;
     }
   }
-  *((s32 *) (&arg0->unk_00)) = v;
-  arg0->unk_04 = w;
+  arg0->x = v;
+  arg0->y = w;
 }
 
 void SetFixed(struct Motion1D *arg0, s16 arg1, s32 arg2)
@@ -1453,27 +1453,27 @@ s32 StoryCmd_SetPosition(struct CutsceneContext *arg0)
   return 1;
 }
 
-s32 Vec2_IsZero(struct FileData *arg0)
+s32 Vec2_IsZero(struct Vec2 *arg0)
 {
-  if (*((s32 *) (&arg0->unk_00)) == 0 && arg0->unk_04 == 0)
+  if (arg0->x == 0 && arg0->y == 0)
   {
     return 1;
   }
   return 0;
 }
 
-void Motion2D_Start(struct FileData *arg0)
+void Motion2D_Start(struct Motion2D *arg0)
 {
   s32 temp_r0;
-  temp_r0 = Vec2_IsZero(&arg0->unk_08);
+  temp_r0 = Vec2_IsZero(&arg0->velX);
   if (temp_r0 != 0)
   {
     Motion2D_Stop(arg0);
     return;
   }
-  arg0->unk_20 |= 1;
-  arg0->unk_10 = temp_r0;
-  arg0->unk_14 = temp_r0;
+  arg0->flags |= 1;
+  arg0->accelX = temp_r0;
+  arg0->accelY = temp_r0;
 }
 
 s32 StoryCmd_SetVelocity(struct CutsceneContext *arg0)
@@ -1505,28 +1505,28 @@ void StoryCmd_ReadEasedVec2Axis(struct CutsceneContext *arg0, struct FileData *a
   gCutsceneCmdBytes = gUnk_0300004C;
 }
 
-void Motion2D_SetTarget(struct FileData *arg0, s32 arg1)
+void Motion2D_SetTarget(struct Motion2D *arg0, s32 arg1)
 {
-  if (arg0->unk_08 != 0)
+  if (arg0->velX != 0)
   {
-    arg0->unk_20 |= 2;
+    arg0->flags |= 2;
   }
-  if (arg0->unk_0C != 0)
+  if (arg0->velY != 0)
   {
-    arg0->unk_20 |= 4;
+    arg0->flags |= 4;
   }
-  arg0->motionTimerOrObjBuffer = arg1;
-  arg0->unk_20 |= 1;
+  arg0->timer = arg1;
+  arg0->flags |= 1;
 }
 
-void Ease_Init(struct EaseParams *p, struct FileData *arg1, struct FileData *q, s32 arg3, u8 arg4, u8 arg5)
+void Ease_Init(struct EaseParams *p, struct FileData *arg1, struct Vec2 *q, s32 arg3, u8 arg4, u8 arg5)
 {
   ((struct FE_02FE3C *) p)->a = *((struct V2_02FE3C *) arg1);
   p->duration = arg3;
   p->speedDelta = arg5 - arg4;
   p->startSpeed = arg4;
   p->speedSquareDelta = arg5 * arg5 - arg4 * arg4;
-  if (*((s32 *) (&q->unk_00)))
+  if (q->x)
   {
     p->axes = 1;
   }
@@ -1534,7 +1534,7 @@ void Ease_Init(struct EaseParams *p, struct FileData *arg1, struct FileData *q, 
   {
     p->axes = 0;
   }
-  if (q->unk_04 != 0)
+  if (q->y != 0)
   {
     p->axes |= 2;
   }
@@ -1542,52 +1542,52 @@ void Ease_Init(struct EaseParams *p, struct FileData *arg1, struct FileData *q, 
 
 s32 Vec2_ClampScale(struct FileData *arg0)
 {
-  struct FileData *p = arg0;
+  struct Vec2 *p = arg0;
   s32 m = 0x200;
   s32 n = 0;
-  if (*((s32 *) (&p->unk_00)) < 0)
+  if (p->x < 0)
   {
-    *((s32 *) (&p->unk_00)) = 0;
+    p->x = 0;
     n = 1;
   }
   else
   {
-    if (*((s32 *) (&p->unk_00)) > m)
+    if (p->x > m)
     {
-      *((s32 *) (&p->unk_00)) = m;
+      p->x = m;
       n = 1;
     }
   }
-  if (p->unk_04 < 0)
+  if (p->y < 0)
   {
-    p->unk_04 = 0;
+    p->y = 0;
     n++;
   }
   else
   {
-    if (p->unk_04 > m)
+    if (p->y > m)
     {
-      p->unk_04 = m;
+      p->y = m;
       n++;
     }
   }
   return n;
 }
 
-void Motion2D_SetLinearAxis(struct FileData *arg0, struct CutsceneContext *arg1, s32 arg2)
+void Motion2D_SetLinearAxis(struct Vec2 *arg0, struct CutsceneContext *arg1, s32 arg2)
 {
   s16 temp_r5;
   s16 var_r0;
   temp_r5 = *((s16 *) (&gUnk_0300004C->param4));
   if (temp_r5 == 0)
   {
-    arg1->velYOrContexts = arg0->unk_04 / arg2;
+    arg1->velYOrContexts = arg0->y / arg2;
     arg1->accelYOrBgMapBuffer = temp_r5;
     var_r0 = 1;
   }
   else
   {
-    arg1->velXOrCutscene = *((s32 *) (&arg0->unk_00)) / arg2;
+    arg1->velXOrCutscene = arg0->x / arg2;
     arg1->accelXOrBgTileBuffer = 0;
     var_r0 = 2;
   }
@@ -1596,32 +1596,32 @@ void Motion2D_SetLinearAxis(struct FileData *arg0, struct CutsceneContext *arg1,
 
 typedef struct { s32 x, y; } Pt_02FF00;
 
-void Motion2D_StartMoveBy(struct CutsceneContext *arg0, struct FileData *arg1, s32 arg2, s32 arg3)
+void Motion2D_StartMoveBy(struct CutsceneContext *arg0, struct Motion2D *arg1, s32 arg2, s32 arg3)
 {
   Pt_02FF00 sp8;
   if (arg3 == 0)
   {
-    StoryCmd_ReadEasedVec2(arg0, &arg1->unk_08);
+    StoryCmd_ReadEasedVec2(arg0, &arg1->velX);
   }
   else
   {
-    StoryCmd_ReadEasedVec2Axis(arg0, &arg1->unk_08);
+    StoryCmd_ReadEasedVec2Axis(arg0, &arg1->velX);
   }
   if (arg0->moveDuration == 0)
   {
     Motion2D_Stop(arg1);
     return;
   }
-  arg1->unk_18 = *((s32 *) (&arg1->unk_00)) + ((s32) arg1->unk_08);
-  arg1->unk_1C = arg1->unk_04 + arg1->unk_0C;
-  if (arg2 != 0 && Vec2_ClampScale(&arg1->unk_18) != 0)
+  arg1->targetX = arg1->posX + arg1->velX;
+  arg1->targetY = arg1->posY + arg1->velY;
+  if (arg2 != 0 && Vec2_ClampScale(&arg1->targetX) != 0)
   {
-    arg1->unk_08 = arg1->unk_18 - *((s32 *) (&arg1->unk_00));
-    arg1->unk_0C = ((s32) arg1->unk_1C) - arg1->unk_04;
+    arg1->velX = arg1->targetX - arg1->posX;
+    arg1->velY = arg1->targetY - arg1->posY;
   }
   sp8 = M2C_FIELD(arg1, Pt_02FF00 *, 8);
   Motion2D_SetTarget(arg1, arg0->moveDuration);
-  Ease_Init(&arg1->motionEaseOrPaletteBuffer, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->ease, arg1, &arg1->velX, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct FileData *) (&sp8), arg1, arg0->moveDuration);
@@ -1630,21 +1630,21 @@ void Motion2D_StartMoveBy(struct CutsceneContext *arg0, struct FileData *arg1, s
 
 typedef struct { s32 x, y; } Pt_02FFBC;
 
-void Motion2D_StartMoveTo(struct CutsceneContext *arg0, struct FileData *arg1, s32 arg2, s32 arg3)
+void Motion2D_StartMoveTo(struct CutsceneContext *arg0, struct Motion2D *arg1, s32 arg2, s32 arg3)
 {
   Pt_02FFBC spC;
   s32 temp_r2;
   if (arg3 == 0)
   {
-    StoryCmd_ReadEasedVec2(arg0, &arg1->unk_18);
+    StoryCmd_ReadEasedVec2(arg0, &arg1->targetX);
   }
   else
   {
-    StoryCmd_ReadEasedVec2Axis(arg0, &arg1->unk_18);
+    StoryCmd_ReadEasedVec2Axis(arg0, &arg1->targetX);
   }
   if (arg2 != 0)
   {
-    Vec2_ClampScale(&arg1->unk_18);
+    Vec2_ClampScale(&arg1->targetX);
   }
   temp_r2 = arg0->moveDuration;
   if (temp_r2 == 0)
@@ -1652,11 +1652,11 @@ void Motion2D_StartMoveTo(struct CutsceneContext *arg0, struct FileData *arg1, s
     Motion2D_Stop(arg1);
     return;
   }
-  arg1->unk_08 = arg1->unk_18 - *((s32 *) (&arg1->unk_00));
-  arg1->unk_0C = ((s32) arg1->unk_1C) - arg1->unk_04;
+  arg1->velX = arg1->targetX - arg1->posX;
+  arg1->velY = arg1->targetY - arg1->posY;
   spC = M2C_FIELD(arg1, Pt_02FFBC *, 8);
   Motion2D_SetTarget(arg1, temp_r2);
-  Ease_Init(&arg1->motionEaseOrPaletteBuffer, arg1, &arg1->unk_08, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  Ease_Init(&arg1->ease, arg1, &arg1->velX, arg0->moveDuration, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
   if (arg3 != 0)
   {
     Motion2D_SetLinearAxis((struct FileData *) (&spC), arg1, arg0->moveDuration);
@@ -1673,10 +1673,10 @@ void Motion1D_InitEase(struct CutsceneContext *arg0, struct Motion1D *arg1)
   s32 t = p->timer = arg0->moveDuration;
   p->flags |= 1;
   a.x = p->velocity;
-  ((struct FileData *) &a)->unk_04 = a.x;
+  ((struct Vec2 *) (&a))->y = a.x;
   b.x = p->value;
-  ((struct FileData *) &b)->unk_04 = b.x;
-  Ease_Init(((s32 *) p) + 6, (struct FileData *) &b, (struct FileData *) &a, t, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
+  ((struct Vec2 *) (&b))->y = b.x;
+  Ease_Init(((s32 *) p) + 6, (struct FileData *) (&b), (struct FileData *) (&a), t, *((u8 *) (&gCutsceneCmdBytes->param1)), M2C_FIELD(gCutsceneCmdBytes, u8 *, 3));
 }
 
 void Motion1D_StartMoveBy(struct CutsceneContext *arg0, struct Motion1D *arg1)
@@ -1725,16 +1725,16 @@ s32 StoryCmd_SetPositionFromActor(struct CutsceneContext *arg0, struct StoryScen
 {
   struct V2_030170 v;
   struct V2_030170 *r;
-  *((s16 **) &gCutsceneCmdS16x2) = arg0->script;
-  *((struct V2_030170 **) &gUnk_03003088) = arg0;
-  Motion2D_Clear(*((struct V2_030170 **) &gUnk_03003088));
-  r = Cutscene_FindContextById(arg1, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param1);
+  *((s16 **) (&gCutsceneCmdS16x2)) = arg0->script;
+  *((struct V2_030170 **) (&gUnk_03003088)) = arg0;
+  Motion2D_Clear(*((struct V2_030170 **) (&gUnk_03003088)));
+  r = Cutscene_FindContextById(arg1, ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param1);
   if (r)
   {
-    *(*((struct V2_030170 **) &gUnk_03003088)) = *r;
-    Vec2_SetFixed((struct FileData *) &v, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param2, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param3, 4);
-    (*((struct V2_030170 **) &gUnk_03003088))->x += v.x;
-    ((struct FileData *) (*((struct V2_030170 **) &gUnk_03003088)))->unk_04 += ((struct FileData *) &v)->unk_04;
+    *(*((struct V2_030170 **) (&gUnk_03003088))) = *r;
+    Vec2_SetFixed((struct FileData *) (&v), ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param2, ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param3, 4);
+    (*((struct V2_030170 **) (&gUnk_03003088)))->x += v.x;
+    ((struct Vec2 *) (*((struct V2_030170 **) (&gUnk_03003088))))->y += ((struct Vec2 *) (&v))->y;
   }
   *((s32 *) (&arg0->script)) += 8;
   return 1;
@@ -1793,17 +1793,17 @@ s32 StoryCmd_SetScaleFromActor(struct CutsceneContext *arg0, struct StoryScene *
 {
   struct V2_03028C v;
   struct V2_03028C *r;
-  *((s16 **) &gCutsceneCmdS16x2) = arg0->script;
-  *((struct V2_03028C **) &gUnk_03003088) = &arg0->scaleX;
-  Motion2D_Clear(*((struct V2_03028C **) &gUnk_03003088));
-  r = Cutscene_FindContextById(arg1, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param1);
+  *((s16 **) (&gCutsceneCmdS16x2)) = arg0->script;
+  *((struct V2_03028C **) (&gUnk_03003088)) = &arg0->scaleX;
+  Motion2D_Clear(*((struct V2_03028C **) (&gUnk_03003088)));
+  r = Cutscene_FindContextById(arg1, ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param1);
   if (r)
   {
-    *(*((struct V2_03028C **) &gUnk_03003088)) = r[8];
-    Vec2_SetFixed((struct FileData *) &v, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param2, ((struct CutsceneCommand *) (*((s16 **) &gCutsceneCmdS16x2)))->param3, 4);
-    (*((struct V2_03028C **) &gUnk_03003088))->x += v.x;
-    ((struct FileData *) (*((struct V2_03028C **) &gUnk_03003088)))->unk_04 += ((struct FileData *) &v)->unk_04;
-    Vec2_ClampScale(*((struct V2_03028C **) &gUnk_03003088));
+    *(*((struct V2_03028C **) (&gUnk_03003088))) = r[8];
+    Vec2_SetFixed((struct FileData *) (&v), ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param2, ((struct CutsceneCommand *) (*((s16 **) (&gCutsceneCmdS16x2))))->param3, 4);
+    (*((struct V2_03028C **) (&gUnk_03003088)))->x += v.x;
+    ((struct Vec2 *) (*((struct V2_03028C **) (&gUnk_03003088))))->y += ((struct Vec2 *) (&v))->y;
+    Vec2_ClampScale(*((struct V2_03028C **) (&gUnk_03003088)));
   }
   *((s32 *) (&arg0->script)) += 8;
   return 1;

@@ -180,10 +180,10 @@ void Cutscene_Init(struct CutsceneContext *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 var_r2;
   u8 *var_r1;
-  struct FileData *temp_r4;
-  struct FileData *temp_r4_2;
-  struct FileData *temp_r5;
-  struct FileData *temp_r5_2;
+  struct Motion2D *temp_r4;
+  struct Motion2D *temp_r4_2;
+  struct Motion2D *temp_r5;
+  struct Motion2D *temp_r5_2;
   memset(arg0, 0, 0xA1CU);
   if (arg1 != 0)
   {
@@ -196,18 +196,18 @@ void Cutscene_Init(struct CutsceneContext *arg0, s32 arg1, s32 arg2, s32 arg3)
     Motion2D_Clear(temp_r4);
     temp_r5 = ((u8 *) arg0) + 0x218;
     Motion2D_Clear(temp_r5);
-    *((s32 *) (&temp_r4->unk_00)) = 0;
-    temp_r4->unk_04 = 0;
-    *((s32 *) (&temp_r5->unk_00)) = 0xF000;
-    temp_r5->unk_04 = 0xA000;
+    temp_r4->posX = 0;
+    temp_r4->posY = 0;
+    temp_r5->posX = 0xF000;
+    temp_r5->posY = 0xA000;
     temp_r5_2 = ((u8 *) arg0) + 0x258;
     Motion2D_Clear(temp_r5_2);
     temp_r4_2 = ((u8 *) arg0) + 0x298;
     Motion2D_Clear(temp_r4_2);
-    *((s32 *) (&temp_r5_2->unk_00)) = 0;
-    temp_r5_2->unk_04 = 0;
-    *((s32 *) (&temp_r4_2->unk_00)) = 0xF000;
-    temp_r4_2->unk_04 = 0xA000;
+    temp_r5_2->posX = 0;
+    temp_r5_2->posY = 0;
+    temp_r4_2->posX = 0xF000;
+    temp_r4_2->posY = 0xA000;
     arg0->windowPalette = 6;
     Cutscene_InitLcdRegs(arg0->lcdShadow);
     for (var_r2 = 0; var_r2 < 2; var_r2++)
@@ -218,31 +218,31 @@ void Cutscene_Init(struct CutsceneContext *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
 }
 
-void CutsceneMover_TickTimer(struct FileData *arg0)
+void CutsceneMover_TickTimer(struct Motion2D *arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
   s32 temp_r1;
   s32 temp_r1_2;
-  temp_r0 = arg0->motionTimerOrObjBuffer;
+  temp_r0 = arg0->timer;
   if (temp_r0 != 0)
   {
     temp_r0_2 = temp_r0 - 1;
-    arg0->motionTimerOrObjBuffer = temp_r0_2;
+    arg0->timer = temp_r0_2;
     if (temp_r0_2 == 0)
     {
       Motion2D_Stop(arg0);
-      temp_r1 = arg0->unk_20;
+      temp_r1 = arg0->flags;
       if (temp_r1 & 2)
       {
-        *((s32 *) (&arg0->unk_00)) = arg0->unk_18;
-        arg0->unk_20 = temp_r1 ^ 2;
+        arg0->posX = arg0->targetX;
+        arg0->flags = temp_r1 ^ 2;
       }
-      temp_r1_2 = arg0->unk_20;
+      temp_r1_2 = arg0->flags;
       if (temp_r1_2 & 4)
       {
-        arg0->unk_04 = arg0->unk_1C;
-        arg0->unk_20 = temp_r1_2 ^ 4;
+        arg0->posY = arg0->targetY;
+        arg0->flags = temp_r1_2 ^ 4;
       }
     }
   }
@@ -822,7 +822,7 @@ s32 EaseQuadratic(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   return temp_r0;
 }
 
-void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct FileData *d, struct FileData *e, u16 f, u16 g, u16 h)
+void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct Motion2D *d, struct Motion2D *e, u16 f, u16 g, u16 h)
 {
   u16 v;
   u16 x1;
@@ -852,7 +852,7 @@ void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct F
       }
     }
   }
-  t = *((s32 *) (&d->unk_00)) >> 8;
+  t = d->posX >> 8;
   if (t < 0)
   {
     t = 0;
@@ -865,7 +865,7 @@ void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct F
     }
   }
   x0 = t;
-  t = *((s32 *) (&e->unk_00)) >> 8;
+  t = e->posX >> 8;
   if (t < 0)
   {
     t = 0;
@@ -879,7 +879,7 @@ void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct F
   }
   x1 = t;
   wx = x0 << 8 | x1;
-  t = d->unk_04 >> 8;
+  t = d->posY >> 8;
   if (t < 0)
   {
     t = 0;
@@ -892,7 +892,7 @@ void Cutscene_UpdateWindowRegs(struct CutsceneContext *a, s32 b, s32 c, struct F
     }
   }
   x0 = t;
-  t = e->unk_04 >> 8;
+  t = e->posY >> 8;
   if (t < 0)
   {
     t = 0;

@@ -34,13 +34,13 @@ s32 TopicMenu_CheckNewTopics(void)
 
 s32 TopicMenu_BuildUnlockedBits(s32 arg0, u8 *arg1)
 {
-  struct FileData *p;
+  struct ArchiveFile *p;
   s32 n;
   s32 i;
   s32 c;
   u32 v;
   p = Archive_GetFile(Archive_GetFile(gMenuPack, 8), 5);
-  n = *((s32 *) (&p->unk_00));
+  n = p->count;
   c = 0;
   for (i = 0; i < n; i++)
   {
@@ -100,9 +100,9 @@ void TopicMenu_BuildCursorFrame(struct TopicMenuWork *arg0)
   s32 m;
   s32 n;
   s32 k;
-  struct FileData *a;
+  struct CtHeader *a;
   struct CursorFrameGraphic *b;
-  struct FileData *s;
+  u16 *s;
   struct CursorFrameGraphic *d;
   volatile u32 *r;
   s32 c = arg0->totalTopicCount;
@@ -130,32 +130,32 @@ void TopicMenu_BuildCursorFrame(struct TopicMenuWork *arg0)
   ;
   {
     struct CursorFrameDmaRegs *r_ = 0x040000D4;
-    r_->source = ((u8 *) a) + ((s32) a->unk_08);
+    r_->source = ((u8 *) a) + a->paletteOffset;
     r_->dest = ((u8 *) b) + b->paletteOffset;
-    r_->control = M2C_FIELD(a, u8 *, 7) << 3 | 0x84000000;
+    r_->control = a->paletteCount << 3 | 0x84000000;
     r_->control;
   }
   ;
   {
     struct CursorFrameDmaRegs *r_ = 0x040000D4;
-    r_->source = ((u8 *) a) + a->unk_14;
+    r_->source = ((u8 *) a) + a->tileSetOffset;
     r_->dest = ((u8 *) b) + b->tilesOffset;
-    r_->control = a->unk_10 / 4 | 0x84000000;
+    r_->control = a->tileSetSize / 4 | 0x84000000;
     r_->control;
   }
   ;
   w = 2 + m;
-  n = ((s16) a->unk_02) / 8;
+  n = a->width / 8;
   b->width = w * 8;
   b->height = 0x10;
   b->mapLength = b->width << 5;
-  s = ((u8 *) a) + ((s32) a->unk_1C);
+  s = ((u8 *) a) + a->tilemapOffset;
   d = ((u8 *) b) + b->mapOffset;
-  d->magic = s->unk_00;
+  d->magic = *s;
   ((u16 *) d)[w] = ((u16 *) s)[n];
   for (j = 0; j < m; j++)
   {
-    ((u16 *) d)[j + 1] = s->unk_02;
+    ((u16 *) d)[j + 1] = s[1];
     ((u16 *) d)[w + j + 1] = ((u16 *) s)[n + 1];
   }
 

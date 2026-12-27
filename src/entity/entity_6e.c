@@ -4,7 +4,7 @@ typedef struct Sc_s00A344 { u8 p[98]; s16 x, y; } Sc_00A344;
 
 void Entity6E_DrawFloor(void)
 {
-  struct FileData *p;
+  struct CtHeader *p;
   u8 *src;
   u8 *dst;
   s32 sx;
@@ -18,8 +18,8 @@ void Entity6E_DrawFloor(void)
   u8 *tb = gFloorGridFlags;
   u8 *g;
   p = Archive_GetFile(gMenuPack, 0);
-  sx = (*((Sc_00A344 *) &gInput)).x >> 5;
-  y = (*((Sc_00A344 *) &gInput)).y >> 5;
+  sx = (*((Sc_00A344 *) (&gInput))).x >> 5;
+  y = (*((Sc_00A344 *) (&gInput))).y >> 5;
   g = gSharedWork;
   off = (((s32 *) g)[1] >> 1) * 8;
   for (i = 0; i < 6; i++, y++)
@@ -28,7 +28,7 @@ void Entity6E_DrawFloor(void)
     for (j = 0; j < 7; j++, x++)
     {
       n = tb[y * 16 + x];
-      src = ((u8 *) p) + *((s32 *) (&p->unk_1C)) + (n << 6) + off;
+      src = ((u8 *) p) + p->tilemapOffset + (n << 6) + off;
       dst = g + (i * 256 + 0x208) + j * 8;
       for (k = 0; k < 4; k++)
       {
@@ -46,8 +46,8 @@ void Entity6E_DrawFloor(void)
   }
 
   VramQueue_AddVram(g + 0x208, 0x600, 0xF800);
-  IoRegs_Set(0x4000018, (*((Sc_00A344 *) &gInput)).x & 31);
-  IoRegs_Set(0x400001A, (*((Sc_00A344 *) &gInput)).y & 31);
+  IoRegs_Set(0x4000018, (*((Sc_00A344 *) (&gInput))).x & 31);
+  IoRegs_Set(0x400001A, (*((Sc_00A344 *) (&gInput))).y & 31);
 }
 
 struct Entity *Entity6E_Spawn(struct Entity *self)

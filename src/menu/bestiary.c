@@ -31,7 +31,7 @@ void Bestiary_DrawDescription(struct BestiaryWork *arg0, s32 arg1)
   u16 buf[4];
   s32 v;
   s32 n;
-  v = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->entryArchive, arg0->entryIndex), 0)->unk_00));
+  v = *((s32 *) (&(*((u16 *) Archive_GetFile(Archive_GetFile(arg0->entryArchive, arg0->entryIndex), 0)))));
   if (Bestiary_KillsUntilDescription(v) == 0)
   {
     arg0->textTile += Text_DrawLinesToBg(13, 3, Archive_GetFile(Archive_GetFile(arg0->entryArchive, arg1), 4), arg0->textMap, 3, arg0->textTile, 17, arg0->textScroll, 7);
@@ -100,7 +100,7 @@ void Bestiary_DrawStats(struct BestiaryWork *arg0, s32 arg1)
   memcpy(s2, gBestiaryRankText2, 6);
   memcpy(s3, gBestiaryRankText3, 6);
   memcpy(s4, gBestiaryRankTextDefault, 6);
-  id = *((s32 *) (&Archive_GetFile(Archive_GetFile(arg0->entryArchive, arg1), 0)->unk_00));
+  id = *((s32 *) (&(*((u16 *) Archive_GetFile(Archive_GetFile(arg0->entryArchive, arg1), 0)))));
   e = EnemyStats_GetEntry(0, id);
   switch (id)
   {
@@ -300,7 +300,7 @@ typedef struct { u8 p0[0x1204]; void *a[32]; s32 b[8]; } S7_027074;
 void Bestiary_StateInit(struct BestiaryWork *s)
 {
   s32 i;
-  struct FileData *r;
+  u16 *r;
   u32 v;
   u32 w;
   u32 x;
@@ -331,11 +331,11 @@ void Bestiary_StateInit(struct BestiaryWork *s)
   s->bgTile += Bg_LoadGraphic(Archive_GetFile(s->uiArchive, 0), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->bgTile, x, 0);
   s->bgTile += Bg_LoadGraphic(Archive_GetFile(s->uiArchive, 6), ((u8 *) s) + 0x12E4, 0, 0, 0, 2, s->bgTile, y, 0);
   r = Archive_GetFile(gMenuPack, 5);
-  s->questionMarksAndPlaceholder[0] = *((u16 *) (&r->unk_18));
-  s->questionMarksAndPlaceholder[1] = *((u16 *) (&r->unk_18));
-  s->questionMarksAndPlaceholder[2] = *((u16 *) (&r->unk_18));
+  s->questionMarksAndPlaceholder[0] = r[12];
+  s->questionMarksAndPlaceholder[1] = r[12];
+  s->questionMarksAndPlaceholder[2] = r[12];
   s->questionMarksAndPlaceholder[3] = 0xFFFF;
-  s->questionMarksAndPlaceholder[4] = Archive_GetFile(s->uiArchive, 11)->unk_00;
+  s->questionMarksAndPlaceholder[4] = *((u16 *) Archive_GetFile(s->uiArchive, 11));
   ScrollArrow_LoadGraphics(0x39C, 15);
   s->arrowTimer = 0;
   s->clearedWithArrowTimer = 0;
@@ -516,7 +516,7 @@ void Bestiary_StateGrid(struct BestiaryWork *a)
   a->pageCursor = a->entryIndex % 6;
   if (gInput.pressedKeys & 1)
   {
-    if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(a->entryArchive, a->entryIndex), 0)->unk_00))) != 0)
+    if (KillCount_Get(*((s32 *) (&(*((u16 *) Archive_GetFile(Archive_GetFile(a->entryArchive, a->entryIndex), 0)))))) != 0)
     {
       a->state = 10;
       m4aSongNumStart(121);
@@ -603,7 +603,7 @@ void Bestiary_StateDetail(struct BestiaryWork *s)
       s->entryIndex = s->entryCount - 1;
     for (i = 0; i < s->entryCount; i++)
     {
-      if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(s->entryArchive, s->entryIndex), 0)->unk_00))) == 0)
+      if (KillCount_Get(*((s32 *) (&(*((u16 *) Archive_GetFile(Archive_GetFile(s->entryArchive, s->entryIndex), 0)))))) == 0)
       {
         s->entryIndex--;
         if (s->entryIndex < 0)
@@ -620,7 +620,7 @@ void Bestiary_StateDetail(struct BestiaryWork *s)
       s->entryIndex = 0;
     for (i = 0; i < s->entryCount; i++)
     {
-      if (KillCount_Get(*((s32 *) (&Archive_GetFile(Archive_GetFile(s->entryArchive, s->entryIndex), 0)->unk_00))) == 0)
+      if (KillCount_Get(*((s32 *) (&(*((u16 *) Archive_GetFile(Archive_GetFile(s->entryArchive, s->entryIndex), 0)))))) == 0)
       {
         s->entryIndex++;
         if (s->entryIndex >= s->entryCount)
