@@ -23,17 +23,42 @@ C_SRCS   := $(shell find src -name '*.c')
 S_SRCS   := $(wildcard asm/*.s) $(wildcard data/*.s)
 OBJS     := $(C_SRCS:%.c=$(BUILD)/%.o) $(S_SRCS:%.s=$(BUILD)/%.o)
 
+# ENGLISH=1 also builds the ROM with the English fan translation, ENGLISH=sram its variant with SRAM saves.
+# The patch is not part of this repository, see README.md.
+ENGLISH  ?=
+ifneq ($(filter-out 0 1 sram,$(ENGLISH)),)
+$(error ENGLISH must be 1 or sram)
+endif
+ifeq ($(ENGLISH),1)
+ENGLISH_ROM     := $(ROM:.gba=_en.gba)
+ENGLISH_PATCH   ?= english.bps
+ENGLISH_VARIANT := regular
+else ifeq ($(ENGLISH),sram)
+ENGLISH_ROM     := $(ROM:.gba=_en_sram.gba)
+ENGLISH_PATCH   ?= english_sram.bps
+ENGLISH_VARIANT := sram
+endif
+
 .PHONY: all compare mod clean report
 .DELETE_ON_ERROR:
 
-all: compare
+all: compare $(ENGLISH_ROM)
 
 compare: $(ROM)
 	@sha1sum -c checksum.sha1
 
 # the ROM with changed assets or code, without the checksum
-mod: $(ROM)
+mod: $(ROM) $(ENGLISH_ROM)
 	@sha1sum -c checksum.sha1 >/dev/null 2>&1 || echo "$(ROM): built, differs from the original"
+
+ifneq ($(ENGLISH_ROM),)
+# always run: ENGLISH_PATCH may name another file than last time
+$(ENGLISH_ROM): $(ROM) $(ENGLISH_PATCH) FORCE
+	@python3 tools/patch.py $(ROM) "$(ENGLISH_PATCH)" $@ --variant $(ENGLISH_VARIANT) $(if $(filter mod,$(MAKECMDGOALS)),--merge baserom.gba)
+
+$(ENGLISH_PATCH):
+	@echo "$@ is missing. Get the English translation patch (README.md, English version) and save its .bps file there." >&2; false
+endif
 
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary -j .rom $< $@
@@ -73,7 +98,7 @@ report: $(ELF)
 	python3 tools/report.py --json $(BUILD)/report.json --markdown docs/progress.md --readme README.md
 
 clean:
-	rm -rf $(BUILD) $(ROM) $(ELF)
+	rm -rf $(BUILD) $(ROM) $(ELF) $(ROM:.gba=_en.gba) $(ROM:.gba=_en_sram.gba)
 
 # asm files disappear as functions get matched; stale dependency lists must not break the build
 asm/nonmatchings/%.s: ;
