@@ -12,11 +12,53 @@ Fields named `unknown_XX` round-trip, but their meaning is not established.
 
 | Command | Result |
 |---|---|
-| `tools/assets/extract.py [--rom R] [--out DIR] [PART ...]` | PNG, palettes, maps, animations, text, sound |
-| `tools/assets/roundtrip.py [--no-encode] [PACK ...]` | rebuilds every container, prints coverage |
+| `make` | extracts to `assets/` if that is missing, builds the changed packs, links and checks the ROM |
+| `make mod` | the same without insisting on the checksum |
+| `make extract` | deletes `assets/` and extracts again: **changes are lost** |
+| `make preview` | assembled animation frames, maps and MIDI files in `build/preview/`, only for viewing |
+| `make check-assets` | rebuilds every container from the parsed fields, prints coverage |
 | `tools/assets/make_layout.py --data2 data/data2.s` | writes `layout.json` (regions, files, existing symbols) |
 
-All need Python 3; `extract.py` also needs Pillow. Extracted files are game content and must not be committed.
+All need Python 3 and Pillow. `assets/` and `build/` are game content and must not be committed.
+
+## Editing assets
+
+`extract.py` converts every file back right after writing it; a file that does not come out identical is stored as
+`.bin`. **At present there is none**: all files from 0x259E00 on and the sound data have an editable form. The fields
+named `unknown_XX` and the hexadecimal strings in it are lossless, but not understood.
+`build.py` writes `build/assets/*.bin`, which `data/data2.s` and `data/rodata2.s` include. It computes all
+offsets, lengths, counts, tile maps and compressed streams; `index.json` of a pack lists the files of its archives.
+
+| Files | Contents |
+|---|---|
+| `<Pack>/texts.txt` | short texts, each after a line `=== name` |
+| `StoryPack/*cutscenes*/**.txt`, `11_world_names` | scripts: commands with labels, then the texts |
+| `*.png` | pictures and tile sheets, 8-bit indexed. 4bpp: palette number * 16 + colour |
+| `*.pal` | palettes (JASC). The colours in the PNG are only for display; edit this file |
+| `MapsPack/map_*/layerN.png`, `map.json` | BG layers; enemies, objects, collision |
+| `MapsPack/shared/*.png` | tile sets that several maps use |
+| animations: `.png`, `.json` | sheet of the objects in number order, rows of up to 256 pixels; frames, animations, groups |
+| `Tables/`, `ItemsPack/`, other `.json` | tables |
+| `Sound/samples/*.wav`, `samples.json` | 8-bit samples; loop start, frequency (1/1024 Hz). A wav with another rate brings its own |
+| `Sound/songs/*.txt` | event lists, see below |
+| `Sound/voicegroups.json`, `waves.json`, `songs.json` | instruments, programmable waves, song table |
+
+- Text: a line feed is the line break command, `[Name]` and `[Name:n]` are the commands listed under Text,
+  `[#0E7]` is a glyph without a unique character. The end code is implied. Only characters in `charmap.txt` exist.
+- Pictures with `"tilemap": "auto"` and map layers are cut into tiles again. An 8x8 tile must use one palette, and a
+  map can have 1024 different tiles including its shared set. `original_entries` keeps choices of the original tool
+  that do not follow from the picture; they are ignored where the picture has changed.
+- 20 pictures (`"tilemap": "json"`) and 8 maps (`"tileset": "png"`) have an order of tiles that does not follow from
+  the picture. They are stored as tile sheet and tile map.
+- Keep the PNG files indexed. True colour works if the file has its own palette, but equal colours cannot be told apart.
+- Songs: `WAIT n`, `NOTEn key velocity gate`, `TIE`, `EOT` and the m4a commands; missing note arguments repeat the last
+  ones. Repeated commands use running status, `!` writes the command again, `~` uses running status after a label.
+
+Size: every pack has a fixed place, because the code contains addresses. A pack that becomes too large moves files to
+the free space behind the maps (about 175 KB, which larger maps use too); `build.py` prints a note. The sound data, the voice
+groups, the two tables and the text fields of items have no such reserve. `build.py` stops with the number of missing
+bytes. It does not know the limits of video memory and of the decompression buffers; it warns if a picture needs more
+tiles than the original.
 
 ## ROM map
 
@@ -86,7 +128,7 @@ per block, hash size) are found by `bytepair.find_params`; 5000/5/200/4096 fits 
 | 0x06 | u8 | bits per pixel, 4 or 8 |
 | 0x07 | u8 | number of 16-colour palettes (0: palette comes from another file) |
 | 0x08 | u32 | palette offset |
-| 0x0C | u16, u16 | tile set width, height |
+| 0x0C | u16, u16 | number of tiles, bytes per tile (named tile set width, height in `formats.py`) |
 | 0x10 | u32, u32 | tile set length, offset |
 | 0x18 | u32, u32 | tile map length (0: none), offset |
 

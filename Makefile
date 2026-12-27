@@ -23,13 +23,17 @@ C_SRCS   := $(shell find src -name '*.c')
 S_SRCS   := $(wildcard asm/*.s) $(wildcard data/*.s)
 OBJS     := $(C_SRCS:%.c=$(BUILD)/%.o) $(S_SRCS:%.s=$(BUILD)/%.o)
 
-.PHONY: all compare clean report
+.PHONY: all compare mod clean report
 .DELETE_ON_ERROR:
 
 all: compare
 
 compare: $(ROM)
 	@sha1sum -c checksum.sha1
+
+# the ROM with changed assets or code, without the checksum
+mod: $(ROM)
+	@sha1sum -c checksum.sha1 >/dev/null 2>&1 || echo "$(ROM): built, differs from the original"
 
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary -j .rom $< $@
@@ -48,6 +52,23 @@ $(BUILD)/%.o: %.s baserom.gba
 	@mkdir -p $(@D)
 	@$(AS) $(ASFLAGS) --MD $(@:.o=.d) -o $@ $<
 
+# assets/ is written from the ROM once; its files are the sources of build/assets/*.bin
+ASSETS      := assets/.complete
+ASSET_STAMP := $(BUILD)/assets/stamp
+
+$(ASSETS): | baserom.gba
+	python3 tools/assets/extract.py --rom baserom.gba --out assets --cache $(BUILD)/assets
+
+# always run: build.py finds the changed files itself and touches the stamp only if a pack changed
+$(ASSET_STAMP): $(ASSETS) FORCE
+	@python3 tools/assets/build.py --assets assets --out $(BUILD)/assets
+
+$(BUILD)/assets/%.bin: $(ASSET_STAMP) ;
+
+.PHONY: FORCE
+
+$(BUILD)/data/data2.o $(BUILD)/data/rodata2.o: $(ASSET_STAMP)
+
 report: $(ELF)
 	python3 tools/report.py --json $(BUILD)/report.json --markdown docs/progress.md --readme README.md
 
@@ -59,9 +80,14 @@ asm/nonmatchings/%.s: ;
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: extract check-assets
+.PHONY: extract preview check-assets
+# start over with the assets of the original game; discards all changes in assets/
 extract:
-	python3 tools/assets/extract.py --rom baserom.gba --out assets
+	python3 tools/assets/extract.py --rom baserom.gba --out assets --cache $(BUILD)/assets --force
+
+# assembled animation frames, maps and MIDI files, only for viewing
+preview:
+	python3 tools/assets/preview.py --rom baserom.gba --out $(BUILD)/preview
 
 check-assets:
 	python3 tools/assets/roundtrip.py --rom baserom.gba

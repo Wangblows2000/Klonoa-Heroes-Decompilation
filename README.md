@@ -7,7 +7,7 @@ The build produces `klonoaheroes.gba`, SHA-1 `323465c8a36517a1e8b0dde2d500bbcd4c
 
 <!-- dashboard:start -->
 
-_Verified progress, updated 2026-12-27 00:13:47Z. Regenerate with `make report`._
+_Verified progress, updated 2026-12-27 00:29:01Z. Regenerate with `make report`._
 
 | Module | Matched code | Bytes | Functions | Remaining |
 | ------ | ------------ | ----- | --------- | --------- |
@@ -32,13 +32,13 @@ No game data is stored here. You need your own copy of the ROM.
 
 ## Build
 
-Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [agbcc](https://github.com/pret/agbcc).
+Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 with Pillow and [agbcc](https://github.com/pret/agbcc).
 
 1. Put the original ROM at `baserom.gba`.
 2. Build agbcc, then run its `./install.sh <path to this repo>`. It installs to `tools/agbcc`.
 3. Run `make -j4`. It builds the ROM and checks its SHA-1.
 4. Run `make report` for matching statistics (also written to `docs/progress.md` and the table above).
-5. Optional: `make extract` writes graphics, animations, maps, text, tables and sound to `assets/` (needs Pillow). `make check-assets` parses every asset container, rebuilds it and compares it with the ROM. Formats: [docs/formats.md](docs/formats.md).
+5. The first `make` extracts graphics, animations, maps, text, tables and sound to `assets/` (about half a minute) and builds the ROM from these files. Edit them and run `make mod` for a changed ROM. Editing and formats: [docs/formats.md](docs/formats.md).
 
 ## Layout
 
@@ -48,7 +48,7 @@ Requirements: `make`, a C preprocessor, `arm-none-eabi` binutils, Python 3 and [
 | `asm/` | Cartridge header, startup code, BIOS call wrappers and the hand-written sound mixer, which were assembly in the original too |
 | `data/` | Sound data and asset packs |
 | `include/` | Types, prototypes and variables |
-| `tools/assets/` | Asset extraction and round-trip check |
+| `tools/assets/` | Asset extraction, asset build and round-trip check |
 | `tools/save.py` | Shows, checks and edits save files ([docs/save.md](docs/save.md)) |
 | `docs/` | Progress, matching notes, symbol evidence, asset and save formats, verification |
 
